@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1061,
+  "model_count": 1062,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 265
+    "model_reports": 266
   },
   "multiple_sources": 151,
   "organizations": [
@@ -11306,7 +11306,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 5
+        "model_reports": 4
       }
     },
     {
@@ -11318,6 +11318,17 @@
       ],
       "source_counts": {
         "llm_stats": 1
+      }
+    },
+    {
+      "key": "xai-grok-4-20-reasoning",
+      "model": "Grok 4.20 reasoning",
+      "organization": "xAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
