@@ -296,7 +296,9 @@ Sources:
 
 ---
 
-## 18. What is next
+<!-- Hidden to keep the talk within 60 minutes. Remove this comment wrapper to bring the slide back.
+
+## What is next
 
 *Roadmap*
 
@@ -307,9 +309,12 @@ Sources:
 
 > **Speaker notes:** Four directions. The audit layer is the one with the most leverage, and it depends on people like June Kim publishing audits. Interop: we would rather feed shared efforts than build a silo.
 
+
+-->
+
 ---
 
-## 19. Let your agent draft Related Work
+## 18. Let your agent draft Related Work
 
 *For your paper*
 
@@ -318,11 +323,13 @@ Sources:
 - Get LaTeX and BibTeX. A cited Related Work draft and the missing BibTeX entries, ready to edit.
 - `npx skills add ktwu01/benchmark-radar --skill benchmark-radar`
 
-> **Speaker notes:** First ask, for anyone writing a paper. One command gives your agent the Skill to write a cited Related Work draft and the BibTeX to go with it. It searches the Radar catalog plus arXiv, Hugging Face Papers, Semantic Scholar, OpenAlex, and Crossref. Read every entry before you keep it.
+> **Speaker notes:** One ask for anyone writing a paper. One command gives your agent the Skill to write a cited Related Work draft and the BibTeX to go with it. It searches the Radar catalog plus arXiv, Hugging Face Papers, Semantic Scholar, OpenAlex, and Crossref. Read every entry before you keep it.
 
 ---
 
-## 20. Search for it. If it is missing, add it.
+<!-- Hidden to keep the talk within 60 minutes; the ask is one line on Get involved. Remove this comment wrapper to bring the slide back.
+
+## Search for it. If it is missing, add it.
 
 *For your benchmark*
 
@@ -333,9 +340,14 @@ Sources:
 
 > **Speaker notes:** Second ask. Search for the benchmark you built or the one you rely on. If Radar missed it, the form takes two minutes, and the next team will find it.
 
+
+-->
+
 ---
 
-## 21. Get new benchmarks by email
+<!-- Hidden to keep the talk within 60 minutes; the ask is one line on Get involved. Remove this comment wrapper to bring the slide back.
+
+## Get new benchmarks by email
 
 *For your inbox*
 
@@ -347,24 +359,28 @@ Sources:
 
 > **Speaker notes:** Third ask. If you want to keep up without checking the site, the email brings new benchmarks to you, daily or weekly.
 
+
+-->
+
 ---
 
-## 22. Get involved
+## 19. Get involved
 
 *Join in*
 
 - Use the dataset. The full record set is open: huggingface.co/datasets/ktwu01/benchmark-radar
-- Contribute a benchmark. If Radar missed one you care about, adding it is a small issue.
+- Search, then add. If Radar missed a benchmark, the "Submit a benchmark" form on GitHub takes two minutes.
+- Get new benchmarks by email. Daily or weekly; sign up on the homepage.
 - Report an error. A wrong score or a missing source is worth a flag.
 - Publish an audit. Radar links it next to the scores it examines.
 - Start at benchmark-radar.org. Code and issues: github.com/ktwu01/benchmark-radar
 - QR codes: Discord (Benchmark Radar) and WeChat (Koutian Wu).
 
-> **Speaker notes:** Concrete asks. The audit ask is new: if your team rechecks a benchmark, publish it and Radar will link it.
+> **Speaker notes:** Concrete asks. Search for the benchmark you built or rely on; if Radar missed it, the form takes two minutes. If you want new benchmarks without checking the site, the email comes daily or weekly. The audit ask is new: if your team rechecks a benchmark, publish it and Radar will link it.
 
 ---
 
-## 23. My career journey
+## 20. My career journey
 
 *Career path*
 
@@ -379,7 +395,7 @@ Sources:
 
 ---
 
-## 24. Questions I asked myself
+## 21. Questions I asked myself
 
 *Moving from the Ph.D. track to the M.A. track*
 
@@ -391,7 +407,7 @@ Sources:
 
 ---
 
-## 25. Acknowledgments
+## 22. Acknowledgments
 
 *Thank you*
 
@@ -402,7 +418,7 @@ Sources:
 
 ---
 
-## 26. Questions
+## 23. Questions
 
 *Q&A*
 
