@@ -205,7 +205,7 @@ body.export .progress { display: none; }
 /* ===========================================
    METHOD: numbered columns
    =========================================== */
-.method { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin-top: 64px; }
+.method { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 64px; }
 .method > div { border-top: 6px solid var(--teal); padding-top: 24px; }
 .method > div:last-child { border-top-color: var(--amber); }
 .method .k { font-family: var(--font-mono); font-size: 22px; color: var(--teal); }
@@ -293,6 +293,10 @@ body.export .info, body.export .src-pop { display: none !important; }
 .ladder.tall li { padding: 10px 0; }
 .ladder.wide li { grid-template-columns: 70px 380px 1fr auto; }
 .ladder .num.none { color: var(--ink-soft); font-style: italic; }
+/* Census slide: four level bands, wider level column for ranges like L0–L2. */
+.ladder.bands { margin-top: 36px; }
+.ladder.bands li { grid-template-columns: 170px 420px 1fr; padding: 14px 0; }
+.ladder.bands .lv { font-size: 38px; }
 .ladder .num { font-weight: 600; color: var(--teal); font-size: 29px; text-align: right; white-space: nowrap; }
 </style>
 </head>
@@ -609,24 +613,46 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">A second independent auditor. James Zhu's Benchmarks' Last Exam reviews each task's statement, environment, reference answer and grader, and marks it accepted, doubtful, or refused. Refused means a confirmed material defect. Terminal-Bench 4.0: 50 of 66 refused. Harvey's legal agent benchmark and AutomationBench: 71 of 100 each. But HLE-Diamond had 5 of 100 refused and AA-Omniscience 1 of 100, so refusal rates differ widely from one benchmark to the next. These are the reviews' findings, not Radar's. DeepSWE appears in both audits, but June's count covers reference solutions in v1.0 and this review covers task-level defects in v1.1, so do not compare the numbers. Credit James Zhu.</aside>
 </section>
 
-<!-- === 16. TAKE HOME === -->
+<!-- === 16. CENSUS: 13 LEVELS OF AI BENCHMARKS === -->
+<section class="slide" data-title="13 Levels of AI Benchmarks">
+  <div class="frame">
+    <div class="kicker reveal">Census · 13 Levels of AI Benchmarks</div>
+    <h2 class="reveal">Hard is not the same as unknown</h2>
+    <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-top:40px">
+      <div class="stat reveal"><div class="n">74.0%</div><div class="l">of levelled new benchmarks still score a single answer to a question. The share did not fall from August to November.</div></div>
+      <div class="stat hot reveal"><div class="n">1 of 4,631</div><div class="l">levelled benchmarks reaches L9 or above: a question whose answer nobody held when it was posed.</div></div>
+    </div>
+    <ol class="ladder bands">
+      <li class="reveal"><span class="lv">L0–L2</span><span class="nm">A single held answer</span><span>Retrieval, closed-form reasoning, expert questions</span></li>
+      <li class="reveal"><span class="lv">L3–L5</span><span class="nm">Inside an environment</span><span>Real code, long agent tasks, whole jobs</span></li>
+      <li class="reveal"><span class="lv">L6–L8</span><span class="nm">Research and evaluation</span><span>Testing the tests, reproducing research, self-improvement: outcomes already known</span></li>
+      <li class="reveal"><span class="lv">L9+</span><span class="nm">Answers nobody held</span><span>Open problems, forecasts, chaotic systems, Laplace’s demon</span></li>
+    </ol>
+    <div class="source reveal">Koutian Wu, 13 Levels of AI Benchmarks, v0.1.0, Nov 2026, <a style="color:inherit" href="https://doi.org/10.5281/zenodo.24616508">doi:10.5281/zenodo.24616508</a>. KW-Bench L0–L12 over 33,735 Benchmark Radar records, Jul 23 to Nov 23, 2026; 4,631 benchmarks received a level.</div>
+  </div>
+  <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
+  <aside class="notes">This is the same ladder from slides 7 and 8, now counted. The paper puts every record Benchmark Radar collected from July to November, 33,735 of them, on one thirteen-level scale; 4,631 benchmarks received a level. Three in four levelled new benchmarks, 74.0 percent, still score a single answer to a question, and that share did not fall from August to November. Only one of the 4,631 reaches Level 9 or above, where nobody held the answer when the question was posed. Hard is not the same as unknown: Humanity's Last Exam is hard, but someone wrote down every answer. This is also why the audit findings belong in this talk. Audits sit at Level 6, Testing the tests: they check whether a score means what it claims. The paper is sole-author, released this week, on Zenodo and GitHub.</aside>
+</section>
+
+<!-- === 17. TAKE HOME === -->
 <section class="slide" data-title="Take home">
   <div class="frame">
     <div class="kicker reveal">Take home</div>
-    <h2 class="reveal">A five-step check</h2>
+    <h2 class="reveal">A six-step check</h2>
     <div class="method">
       <div class="reveal"><div class="k">01 · Finding 1</div><h3>Discover wide</h3><p>Start from the full landscape, not from what is trending.</p></div>
-      <div class="reveal"><div class="k">02 · Findings 2–3</div><h3>Check provenance</h3><p>Find the paper, the repo, and who reported each score. Confirm the repo still exists.</p></div>
-      <div class="reveal"><div class="k">03 · Finding 4</div><h3>Check saturation</h3><p>Ask whether it still separates your candidate models.</p></div>
-      <div class="reveal"><div class="k">04 · Finding 5</div><h3>Check audits</h3><p>Look for an independent recheck before you rely on it.</p></div>
-      <div class="reveal"><div class="k">05</div><h3>Schedule retirement</h3><p>Decide in advance when the eval gets dropped, and write the date down.</p></div>
+      <div class="reveal"><div class="k">02 · Census</div><h3>Check the level</h3><p>Find its KW-Bench level, so you know whether a passing score means the answer was already held.</p></div>
+      <div class="reveal"><div class="k">03 · Findings 2–3</div><h3>Check provenance</h3><p>Find the paper, the repo, and who reported each score. Confirm the repo still exists.</p></div>
+      <div class="reveal"><div class="k">04 · Finding 4</div><h3>Check saturation</h3><p>Ask whether it still separates your candidate models.</p></div>
+      <div class="reveal"><div class="k">05 · Finding 5</div><h3>Check audits</h3><p>Look for an independent recheck before you rely on it.</p></div>
+      <div class="reveal"><div class="k">06</div><h3>Schedule retirement</h3><p>Decide in advance when the eval gets dropped, and write the date down.</p></div>
     </div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
-  <aside class="notes">Each step maps to a finding. Discover wide, because attention is a power law. Check provenance, because many repos go quiet or disappear. Check saturation. Check audits. Then schedule retirement: the step teams skip. Radar helps with the first four; the fifth is a team decision.</aside>
+  <aside class="notes">Each step maps to a finding. Discover wide, because attention is a power law. Check the level, because below Level 9 a passing score means the answer was already held. Check provenance, because many repos go quiet or disappear. Check saturation. Check audits. Then schedule retirement: the step teams skip. Radar helps with the first five; the sixth is a team decision.</aside>
 </section>
 
-<!-- === 17. ROADMAP === -->
+<!-- === 18. ROADMAP === -->
 <section class="slide" data-title="Roadmap">
   <div class="frame">
     <div class="kicker reveal">Roadmap</div>
@@ -642,7 +668,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">Four directions. The audit layer is the one with the most leverage, and it depends on people like June Kim publishing audits. Interop: we would rather feed shared efforts than build a silo.</aside>
 </section>
 
-<!-- === 18. ASK 1: RELATED WORK FROM THE CLI === -->
+<!-- === 19. ASK 1: RELATED WORK FROM THE CLI === -->
 <section class="slide" data-title="Ask 1: Related Work">
   <div class="frame">
     <div class="kicker reveal">For your paper</div>
@@ -660,7 +686,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">First ask, for anyone writing a paper. One command gives your agent the Skill to write a cited Related Work draft and the BibTeX to go with it. It searches the Radar catalog plus arXiv, Hugging Face Papers, Semantic Scholar, OpenAlex, and Crossref. Read every entry before you keep it.</aside>
 </section>
 
-<!-- === 19. ASK 2: SEARCH AND ADD A BENCHMARK === -->
+<!-- === 20. ASK 2: SEARCH AND ADD A BENCHMARK === -->
 <section class="slide" data-title="Ask 2: Add your benchmark">
   <div class="frame">
     <div class="kicker reveal">For your benchmark</div>
@@ -681,7 +707,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">Second ask. Search for the benchmark you built or the one you rely on. If Radar missed it, the form takes two minutes, and the next team will find it.</aside>
 </section>
 
-<!-- === 20. ASK 3: EMAIL === -->
+<!-- === 21. ASK 3: EMAIL === -->
 <section class="slide" data-title="Ask 3: Email">
   <div class="frame">
     <div class="kicker reveal">For your inbox</div>
@@ -706,7 +732,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">Third ask. If you want to keep up without checking the site, the email brings new benchmarks to you, daily or weekly.</aside>
 </section>
 
-<!-- === 21. GET INVOLVED === -->
+<!-- === 22. GET INVOLVED === -->
 <section class="slide" data-title="Get involved">
   <div class="frame">
     <div class="kicker reveal">Join in</div>
@@ -729,7 +755,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">Concrete asks. The audit ask is new: if your team rechecks a benchmark, publish it and Radar will link it.</aside>
 </section>
 
-<!-- === 22. MY CAREER JOURNEY === -->
+<!-- === 23. MY CAREER JOURNEY === -->
 <section class="slide" data-title="My career journey">
   <div class="frame">
     <div class="kicker reveal">Career path</div>
@@ -746,7 +772,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">Keep this to one minute. The short version: physics training, a benchmark for AI changes to a physics model, then a map of everyone else's benchmarks. If asked about papers: first author of "What Git Does Not Record" (NeurIPS 2026 AI-Native Academia Workshop); co-author of ResearchClawBench, MatrAIx, and ScienceIDE. The move from the Ph.D. track to the M.A. track is the next slide.</aside>
 </section>
 
-<!-- === 23. QUESTIONS I ASKED MYSELF === -->
+<!-- === 24. QUESTIONS I ASKED MYSELF === -->
 <section class="slide" data-title="Questions I asked myself">
   <div class="frame">
     <div class="kicker reveal">Moving from the Ph.D. track to the M.A. track</div>
@@ -761,7 +787,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">Read the questions out loud, and stop there. Do not answer them for the audience; the point is that these are the questions, not a verdict on either track.</aside>
 </section>
 
-<!-- === 24. ACKNOWLEDGMENTS === -->
+<!-- === 25. ACKNOWLEDGMENTS === -->
 <section class="slide" data-title="Acknowledgments">
   <div class="frame">
     <div class="kicker reveal">Thank you</div>
@@ -775,7 +801,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">Read both names. June Kim's audits are the work behind Finding 5; Radar only links them. Thank Prahitha and Cohere Labs again for hosting. The sixteen authors are on the title slide. Then say out loud: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere.</aside>
 </section>
 
-<!-- === 25. Q&A === -->
+<!-- === 26. Q&A === -->
 <section class="slide dark" data-title="Questions">
   <div class="frame">
     <div class="kicker reveal">Q&amp;A</div>

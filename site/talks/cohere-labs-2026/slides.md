@@ -265,21 +265,38 @@ Sources:
 
 ---
 
-## 16. A five-step check
+## 16. Hard is not the same as unknown
+
+*Census · 13 Levels of AI Benchmarks*
+
+- 74.0% · of levelled new benchmarks still score a single answer to a question. The share did not fall from August to November.
+- 1 of 4,631 · levelled benchmarks reaches L9 or above: a question whose answer nobody held when it was posed.
+- L0–L2 · A single held answer · Retrieval, closed-form reasoning, expert questions
+- L3–L5 · Inside an environment · Real code, long agent tasks, whole jobs
+- L6–L8 · Research and evaluation · Testing the tests, reproducing research, self-improvement: outcomes already known
+- L9+ · Answers nobody held · Open problems, forecasts, chaotic systems, Laplace's demon
+- Koutian Wu, 13 Levels of AI Benchmarks, v0.1.0, Nov 2026, doi:10.5281/zenodo.24616508 (https://doi.org/10.5281/zenodo.24616508 ; https://github.com/ktwu01/levels-of-benchmarks-paper). KW-Bench L0–L12 over 33,735 Benchmark Radar records, Jul 23 to Nov 23, 2026; 4,631 benchmarks received a level.
+
+> **Speaker notes:** This is the same ladder from slides 7 and 8, now counted. The paper puts every record Benchmark Radar collected from July to November, 33,735 of them, on one thirteen-level scale; 4,631 benchmarks received a level. Three in four levelled new benchmarks, 74.0 percent, still score a single answer to a question, and that share did not fall from August to November. Only one of the 4,631 reaches Level 9 or above, where nobody held the answer when the question was posed. Hard is not the same as unknown: Humanity's Last Exam is hard, but someone wrote down every answer. This is also why the audit findings belong in this talk. Audits sit at Level 6, Testing the tests: they check whether a score means what it claims. The paper is sole-author, released this week, on Zenodo and GitHub.
+
+---
+
+## 17. A six-step check
 
 *Take home*
 
 - 01 · Finding 1 · Discover wide · Start from the full landscape, not from what is trending.
-- 02 · Findings 2–3 · Check provenance · Find the paper, the repo, and who reported each score. Confirm the repo still exists.
-- 03 · Finding 4 · Check saturation · Ask whether it still separates your candidate models.
-- 04 · Finding 5 · Check audits · Look for an independent recheck before you rely on it.
-- 05 · Schedule retirement · Decide in advance when the eval gets dropped, and write the date down.
+- 02 · Census · Check the level · Find its KW-Bench level, so you know whether a passing score means the answer was already held.
+- 03 · Findings 2–3 · Check provenance · Find the paper, the repo, and who reported each score. Confirm the repo still exists.
+- 04 · Finding 4 · Check saturation · Ask whether it still separates your candidate models.
+- 05 · Finding 5 · Check audits · Look for an independent recheck before you rely on it.
+- 06 · Schedule retirement · Decide in advance when the eval gets dropped, and write the date down.
 
-> **Speaker notes:** Each step maps to a finding. Discover wide, because attention is a power law. Check provenance, because many repos go quiet or disappear. Check saturation. Check audits. Then schedule retirement: the step teams skip. Radar helps with the first four; the fifth is a team decision.
+> **Speaker notes:** Each step maps to a finding. Discover wide, because attention is a power law. Check the level, because below Level 9 a passing score means the answer was already held. Check provenance, because many repos go quiet or disappear. Check saturation. Check audits. Then schedule retirement: the step teams skip. Radar helps with the first five; the sixth is a team decision.
 
 ---
 
-## 17. What is next
+## 18. What is next
 
 *Roadmap*
 
@@ -292,7 +309,7 @@ Sources:
 
 ---
 
-## 18. Let your agent draft Related Work
+## 19. Let your agent draft Related Work
 
 *For your paper*
 
@@ -305,7 +322,7 @@ Sources:
 
 ---
 
-## 19. Search for it. If it is missing, add it.
+## 20. Search for it. If it is missing, add it.
 
 *For your benchmark*
 
@@ -318,7 +335,7 @@ Sources:
 
 ---
 
-## 20. Get new benchmarks by email
+## 21. Get new benchmarks by email
 
 *For your inbox*
 
@@ -332,7 +349,7 @@ Sources:
 
 ---
 
-## 21. Get involved
+## 22. Get involved
 
 *Join in*
 
@@ -347,7 +364,7 @@ Sources:
 
 ---
 
-## 22. My career journey
+## 23. My career journey
 
 *Career path*
 
@@ -362,7 +379,7 @@ Sources:
 
 ---
 
-## 23. Questions I asked myself
+## 24. Questions I asked myself
 
 *Moving from the Ph.D. track to the M.A. track*
 
@@ -374,7 +391,7 @@ Sources:
 
 ---
 
-## 24. Acknowledgments
+## 25. Acknowledgments
 
 *Thank you*
 
@@ -385,7 +402,7 @@ Sources:
 
 ---
 
-## 25. Questions
+## 26. Questions
 
 *Q&A*
 
