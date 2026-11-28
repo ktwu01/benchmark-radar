@@ -847,8 +847,9 @@ class SlidePresentation {
     this.slides.forEach((s, i) => { const pg = s.querySelector('.pg'); if (pg) pg.textContent = `${i + 1} / ${this.slides.length}`; });
     this.scale(); window.addEventListener('resize', () => this.scale());
     this.bindNav();
-    const start = parseInt(new URLSearchParams(location.search).get('slide') || location.hash.slice(1) || '1', 10) - 1;
+    const start = parseInt(location.hash.slice(1) || new URLSearchParams(location.search).get('slide') || '1', 10) - 1;
     this.show(isNaN(start) ? 0 : start);
+    addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10) - 1; if (!isNaN(n) && n !== this.i) this.show(n); });
   }
   scale() {
     const f = Math.min(innerWidth / 1920, innerHeight / 1080);
@@ -858,7 +859,10 @@ class SlidePresentation {
     this.i = Math.max(0, Math.min(i, this.slides.length - 1));
     this.slides.forEach((s, k) => { s.classList.toggle('active', k === this.i); s.classList.toggle('visible', k === this.i); });
     this.progress.style.width = `${((this.i + 1) / this.slides.length) * 100}%`;
-    history.replaceState(null, '', `#${this.i + 1}`);
+    /* #N is the one address: drop ?slide=N (export deep link) so a reload or a copied URL
+       opens the slide on screen, not the slide the page was first opened at. */
+    const q = new URLSearchParams(location.search); q.delete('slide');
+    history.replaceState(null, '', `${location.pathname}${q.toString() ? `?${q}` : ''}#${this.i + 1}`);
   }
   bindNav() {
     document.addEventListener('keydown', e => {
