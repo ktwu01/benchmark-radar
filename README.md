@@ -44,8 +44,8 @@ web. It pulls evidence from 41 public sources every day, and keeps updating.
 **Find a benchmark in seconds, then see how model scores change over time. Click
 the GIF below to watch SWE-bench Verified move toward saturation.**
 
-<a href="https://benchmark-radar.org/saturation/?lfrontier=swe_bench_verified">
-  <img src="assets/swe-bench-verified.gif" alt="Animated demo of searching for SWE-bench Verified and viewing its model scores over time" width="720" />
+<a href="https://benchmark-radar.org/saturation/?lscore=70&lfrontier=llm-stats-swe-bench-verified">
+  <img src="assets/swe-bench-verified.gif" alt="Animated demo of the Benchmark Radar Saturation page: SWE-bench Verified on LLM Stats, with model scores filling in over time as the best reported score climbs to 95" width="720" />
 </a>
 
 ## Why Benchmark Radar exists
