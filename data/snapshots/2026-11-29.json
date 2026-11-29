@@ -103560,5 +103560,102 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Simbian"
+        ],
+        "authors": [],
+        "blurb": "The newly released Cyber Defense Benchmark tests whether a large language model agent can investigate an intrusion by querying raw Windows event logs with Structured Query Language and returning the attack-event timestamps.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-11-28T23:28:38+00:00",
+        "source": "Hugging Face",
+        "title": "simbian/cyber-defense-benchmark",
+        "url": "https://huggingface.co/datasets/simbian/cyber-defense-benchmark"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Muzammal Hussain"
+        ],
+        "blurb": "The newly released ReAct Abstention Benchmark contains 5,000 synthetic agent episodes that vary whether available evidence is sufficient, missing, irrelevant, or contradictory.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-11-28T15:30:14+00:00",
+        "source": "Hugging Face",
+        "title": "MHkhan50/react-abstention-benchmark",
+        "url": "https://huggingface.co/datasets/MHkhan50/react-abstention-benchmark"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Shansha Yang"
+        ],
+        "blurb": "The newly released clinical-agent package provides aggregate benchmark tables and blinded ratings from five specialists on 30 de-identified cases for a multimodal brain-metastasis system.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-11-29T13:22:42+00:00",
+        "source": "DataCite",
+        "title": "Derived summary tables and anonymized specialist evaluation dataset for: Leakage-controlled structured multimodal clinical agent for brain metastasis, survival, and MRI surveillance in non-small cell lung cancer",
+        "url": "https://doi.org/10.6084/m9.figshare.35151184.v1"
+      },
+      {
+        "affiliations": [
+          "Tigre Gótico Lda"
+        ],
+        "authors": [],
+        "blurb": "The newly released numtag dataset explicitly defines itself as a multilingual regression set, meaning a test for detecting behavior changes between software versions, rather than an accuracy benchmark.",
+        "categories": [
+          "benchmark",
+          "dataset"
+        ],
+        "published_at": "2026-11-28T17:17:58+00:00",
+        "source": "Hugging Face",
+        "title": "TigreGotico/numtag-benchmark",
+        "url": "https://huggingface.co/datasets/TigreGotico/numtag-benchmark"
+      },
+      {
+        "affiliations": [
+          "Tesla (United States)",
+          "Independent Researcher, Leander, TX 78641, USA"
+        ],
+        "authors": [
+          "Ashwin Krishnappa Kumar",
+          "Srihari Srithar"
+        ],
+        "blurb": "The newly released CrossSysMfg benchmark simulates four manufacturing systems reporting on the same plant and injects identifier, timing, latency, and value faults across 27 scenarios.",
+        "categories": [
+          "benchmark",
+          "dataset"
+        ],
+        "published_at": "2026-11-28T18:46:50+00:00",
+        "source": "DataCite",
+        "title": "CrossSysMfg: A Synthetic Benchmark Dataset of Cross-System Manufacturing Records with Injected Faults and Ground Truth",
+        "url": "https://doi.org/10.5281/zenodo.24634443"
+      }
+    ],
+    "date": "2026-11-29",
+    "schema_version": 1,
+    "top": [
+      "https://huggingface.co/datasets/simbian/cyber-defense-benchmark",
+      "https://huggingface.co/datasets/MHkhan50/react-abstention-benchmark",
+      "https://doi.org/10.6084/m9.figshare.35151184.v1"
+    ]
+  },
   "since": "2026-11-27T13:52:31.359634+00:00"
 }
