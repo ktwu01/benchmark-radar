@@ -83,19 +83,15 @@ Second, papers. Most new benchmark repos ship without an arXiv paper, yet most o
 
 *(If asked: 146 repos with a paper vs. 878 without; median 8.5 stars vs. 0; 21 of 29 repos with 100+ stars have a paper.)*
 
-## 13. Abandoned repos
-
-Third, maintenance. More than a third of new benchmark repos never get another commit after day one. Uploading a finished benchmark once isn't automatically bad — it shows activity, not quality. What really hurts is the slice of repos that now return a GitHub 404. GitHub follows renames, so these weren't moved — they were deleted or made private. Before a decision rests on a benchmark, make sure its repo still exists.
-
-## 14. Saturation
+## 13. Saturation
 
 *[Live demo: open the Saturation page, type `SWE-bench Verified`, and open its score history; the GIF is the backup.]*
 
-Fourth, saturation. Look at SWE-bench Verified on LLM Stats: the best score climbed rapidly toward the ceiling, and most reported runs now crowd at the top. Saturated does not mean solved. It often just means the test stopped separating the best models.
+Third, saturation. Look at SWE-bench Verified on LLM Stats: the best score climbed rapidly toward the ceiling, and most reported runs now crowd at the top. Saturated does not mean solved. It often just means the test stopped separating the best models.
 
 *(If asked: one leaderboard, LLM Stats, 111 reported scores; not a cross-source saturation metric.)*
 
-## 15. Broken tasks and graders (June Kim)
+## 14. Broken tasks and graders (June Kim)
 
 That brings us back to Level 6 — Testing the tests — because how a score was produced matters as much as the number. Independent auditors actually re-run benchmark setups, and these are their findings, not Radar's.
 
@@ -103,7 +99,7 @@ First, June Kim. On SWE-bench Pro, June found a large chunk of public tasks didn
 
 *(If asked: June's 15% and OpenAI's ~30% on SWE-bench Pro measure different defect types, so don't add or compare them.)*
 
-## 16. Benchmarks’ Last Exam (James Zhu)
+## 15. Benchmarks’ Last Exam (James Zhu)
 
 And here is the bookend to *Benchmarks' First Exam*. First Exam grades what a benchmark claims to test at the start of the line. James Zhu's *Benchmarks' Last Exam* is the audit in action at the end of the line.
 
@@ -111,27 +107,27 @@ James went task by task across eight frontier benchmarks — checking every prom
 
 *(If asked: DeepSWE appears in both audits, but June checked official solutions in v1.0 while James checked task-level bugs in v1.1, so keep those counts separate.)*
 
-## 17. Six checks before you trust a benchmark
+## 16. Six checks before you trust a benchmark
 
 So here are six checks to run before your team trusts a benchmark, starting Monday.
 
 One: search wide, because attention is a power law. Two: check its Benchmarks' First Exam level, so you know if the answer was already known. Three: check the source and make sure the repo is still alive. Four: check saturation, to see if it still separates models. Five: check independent audits before you trust the score. Six: set a retirement date up front. Radar helps with the first five; the sixth is a team habit.
 
-## 18. Let your agent draft Related Work
+## 17. Let your agent draft Related Work
 
 One practical tool if you're writing a paper right now. One command connects Benchmark Radar to your coding agent. Give it your themes, and it searches Radar plus arXiv, Hugging Face Papers, Semantic Scholar, OpenAlex, and Crossref to draft a cited Related Work section and the missing BibTeX. Always read every citation before you keep it.
 
-## 19. Get involved
+## 18. Get involved
 
 Here are five easy ways to join in. Grab the open dataset on Hugging Face. Search for your benchmark — if we missed it, add it on GitHub in two minutes. Sign up on the homepage for daily or weekly email briefs. Flag any wrong score or missing source. And if your team audits a benchmark, publish it and we'll link it next to the scores.
 
-## 20. My career journey
+## 19. My career journey
 
 *(Keep to one minute.)* A quick word on how I got here. I started in space physics at USTC, then joined UT Austin on the Ph.D. track working on Noah-MP, a land model inside climate models. For my M.A. report, I built Noah-MP-bench to check if AI code edits stay physically consistent. Tencent Hunyuan then offered me an AI for Science data and evaluation internship. Then I started mapping everyone else's benchmarks with Benchmark Radar. Next, I'm looking for an AI eval role starting February 2027. The next slide shows why I switched from the Ph.D. track to the M.A. track.
 
 *(If asked about other papers: first author of "What Git Does Not Record" at NeurIPS 2026 AI-Native Academia Workshop; co-author of ResearchClawBench, MatrAIx, and ScienceIDE.)*
 
-## 21. Questions I asked myself
+## 20. Questions I asked myself
 
 *(Read the three questions slowly and pause. Do not answer them for the room.)*
 
@@ -139,12 +135,12 @@ What's the thing I love?
 What's the thing people care about?  
 What's the most important topic?
 
-## 22. Acknowledgments
+## 21. Acknowledgments
 
 Thank you again to Prahitha Movva and Cohere Labs for hosting me. Thank you to June Kim and James Zhu for their independent audits — Radar only links their work. And thank you to all sixteen Benchmark Radar co-authors on the title slide.
 
 One quick hi to pass along: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere!
 
-## 23. Questions
+## 22. Questions
 
 I'll leave this question up for Q&A: which eval does your team trust most, and when did you last check it? I'm also looking for my next role in AI evaluation starting February 2027 — if your team is hiring or can refer me, please email me at ktwu@utexas.edu. Thanks everyone — happy to take questions!
