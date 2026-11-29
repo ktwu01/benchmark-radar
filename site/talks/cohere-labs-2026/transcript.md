@@ -123,7 +123,7 @@ Here are five easy ways to join in. Grab the open dataset on Hugging Face. Searc
 
 ## 19. My career journey
 
-*(Keep to one minute.)* A quick word on how I got here. I started in space physics at USTC, then joined UT Austin on the Ph.D. track working on Noah-MP, a land model inside climate models. For my M.A. report, I built Noah-MP-bench to check if AI code edits stay physically consistent. Tencent Hunyuan then offered me an AI for Science data and evaluation internship. Then I started mapping everyone else's benchmarks with Benchmark Radar. Next, I'm looking for an AI eval role starting February 2027. The next slide shows why I switched from the Ph.D. track to the M.A. track.
+*(Keep to one minute.)* A quick word on how I got here. I started in space physics at USTC, then joined UT Austin on the Ph.D. track working on Noah-MP, a land model inside climate models. From 2025 to 2026, I built benchmarks: ESM-Bench, ResearchClawBench, and Noah-MP-bench. Tencent Hunyuan then offered me an AI for Science data and evaluation internship. Then I started mapping everyone else's benchmarks with Benchmark Radar. Next, I'm looking for an AI eval role starting February 2027. The next slide shows why I switched from the Ph.D. track to the M.A. track.
 
 ## 20. Questions I asked myself
 
