@@ -82,3 +82,6 @@ repositories:
   - full_name: 14H034160212/faith-manip
     issue: https://github.com/ktwu01/benchmark-radar/issues/1340
     requested_at: 2026-11-24
+  - full_name: ktwu01/benchmark-first-exam
+    issue: https://github.com/ktwu01/benchmark-radar/issues/1383
+    requested_at: 2026-11-29
