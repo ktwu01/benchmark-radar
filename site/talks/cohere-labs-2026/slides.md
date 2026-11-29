@@ -52,11 +52,11 @@ Cohere Labs Open Science Community · Koutian Wu, UT Austin · benchmark-radar.o
 
 - 52,120 · benchmark records collected
 - 41 · public sources, crawled daily
-- 400+ · GitHub stars
+- 410+ · GitHub stars
 - 300+ · users
 - Every record keeps its original source and its score history.
 - Open: code on GitHub (pipeline MIT, web UI AGPL-3.0), dataset on Hugging Face (MIT; third-party data keeps its own terms).
-- Records: benchmark-radar.org records badge, Nov 17, 2026. Stars: GitHub, 409 on Nov 17, 2026. Sources: Nov 13, 2026.
+- Records: benchmark-radar.org records badge, Nov 17, 2026. Stars: GitHub, 413 on Nov 28, 2026. Sources: Nov 13, 2026.
 
 > **Speaker notes:** One line: a living database and search engine for AI benchmarks. 52,120 is records collected, not distinct benchmarks; many records point at the same benchmark from different sources. Everything is open: the code and the dataset.
 
@@ -229,11 +229,11 @@ Sources:
 - 16.8 → 95.0 · best reported SWE-bench Verified score, May 2024 → June 2026
 - 65 of 111 · reported scores are 70 or higher
 - Saturated is not solved. A crowded top means the test separates fewer models, not that the task is done.
-- SWE-Bench Verified, LLM Stats leaderboard, Benchmark Radar Saturation page, Nov 13, 2026.
+- SWE-Bench Verified, LLM Stats leaderboard, Benchmark Radar Saturation page.
 
-![SWE-Bench Verified score history on LLM Stats, 111 reported scores, best 95](assets/swe-verified-saturation.jpg)
+![Animated SWE-Bench Verified score history on LLM Stats: reported scores fill in by model release date, and the best reported score climbs to 95](assets/swe-verified-saturation.gif)
 
-> **Speaker notes:** Live demo: on the Saturation page, type SWE-bench Verified and open its score history to show where the best score flattens; this screenshot is the fallback. One leaderboard, LLM Stats, 111 reported scores. The best reported score went from 16.8 in May 2024 to 95.0 in June 2026, as dated by LLM Stats. 65 of the 111 are 70 or higher, so the top is crowded. Saturated does not mean solved; it can mean the test stopped measuring the hard part. These are reported scores from one source, not a cross-source saturation metric.
+> **Speaker notes:** Live demo: on the Saturation page, type SWE-bench Verified and open its score history to show where the best score flattens; this recording is the fallback. One leaderboard, LLM Stats, 111 reported scores. The best reported score went from 16.8 in May 2024 to 95.0 in June 2026, as dated by LLM Stats. 65 of the 111 are 70 or higher, so the top is crowded. Saturated does not mean solved; it can mean the test stopped measuring the hard part. These are reported scores from one source, not a cross-source saturation metric.
 
 ---
 
@@ -265,21 +265,40 @@ Sources:
 
 ---
 
-## 16. A five-step check
+## 16. Hard is not the same as unknown
+
+*Census · 13 Levels of AI Benchmarks*
+
+- 74.0% · of levelled new benchmarks still score a single answer to a question. The share did not fall from August to November.
+- 1 of 4,631 · levelled benchmarks reaches L9 or above: a question whose answer nobody held when it was posed.
+- L0–L2 · A single held answer · Retrieval, closed-form reasoning, expert questions
+- L3–L5 · Inside an environment · Real code, long agent tasks, whole jobs
+- L6–L8 · Research and evaluation · Testing the tests, reproducing research, self-improvement: outcomes already known
+- L9+ · Answers nobody held · Open problems, forecasts, chaotic systems, Laplace's demon
+- Koutian Wu, 13 Levels of AI Benchmarks, v0.1.0, Nov 2026, doi:10.5281/zenodo.24616508 (https://doi.org/10.5281/zenodo.24616508 ; https://github.com/ktwu01/levels-of-benchmarks-paper). KW-Bench L0–L12 over 33,735 Benchmark Radar records, Jul 23 to Nov 23, 2026; 4,631 benchmarks received a level.
+
+> **Speaker notes:** This is the same ladder from slides 7 and 8, now counted. The paper puts every record Benchmark Radar collected from July to November, 33,735 of them, on one thirteen-level scale; 4,631 benchmarks received a level. Three in four levelled new benchmarks, 74.0 percent, still score a single answer to a question, and that share did not fall from August to November. Only one of the 4,631 reaches Level 9 or above, where nobody held the answer when the question was posed. Hard is not the same as unknown: Humanity's Last Exam is hard, but someone wrote down every answer. This is also why the audit findings belong in this talk. Audits sit at Level 6, Testing the tests: they check whether a score means what it claims. The paper is sole-author, released this week, on Zenodo and GitHub.
+
+---
+
+## 17. A six-step check
 
 *Take home*
 
 - 01 · Finding 1 · Discover wide · Start from the full landscape, not from what is trending.
-- 02 · Findings 2–3 · Check provenance · Find the paper, the repo, and who reported each score. Confirm the repo still exists.
-- 03 · Finding 4 · Check saturation · Ask whether it still separates your candidate models.
-- 04 · Finding 5 · Check audits · Look for an independent recheck before you rely on it.
-- 05 · Schedule retirement · Decide in advance when the eval gets dropped, and write the date down.
+- 02 · Census · Check the level · Find its KW-Bench level, so you know whether a passing score means the answer was already held.
+- 03 · Findings 2–3 · Check provenance · Find the paper, the repo, and who reported each score. Confirm the repo still exists.
+- 04 · Finding 4 · Check saturation · Ask whether it still separates your candidate models.
+- 05 · Finding 5 · Check audits · Look for an independent recheck before you rely on it.
+- 06 · Schedule retirement · Decide in advance when the eval gets dropped, and write the date down.
 
-> **Speaker notes:** Each step maps to a finding. Discover wide, because attention is a power law. Check provenance, because many repos go quiet or disappear. Check saturation. Check audits. Then schedule retirement: the step teams skip. Radar helps with the first four; the fifth is a team decision.
+> **Speaker notes:** Each step maps to a finding. Discover wide, because attention is a power law. Check the level, because below Level 9 a passing score means the answer was already held. Check provenance, because many repos go quiet or disappear. Check saturation. Check audits. Then schedule retirement: the step teams skip. Radar helps with the first five; the sixth is a team decision.
 
 ---
 
-## 17. What is next
+<!-- Hidden to keep the talk within 60 minutes. Remove this comment wrapper to bring the slide back.
+
+## What is next
 
 *Roadmap*
 
@@ -289,6 +308,9 @@ Sources:
 - Better history views. Score movement over time, readable at a glance.
 
 > **Speaker notes:** Four directions. The audit layer is the one with the most leverage, and it depends on people like June Kim publishing audits. Interop: we would rather feed shared efforts than build a silo.
+
+
+-->
 
 ---
 
@@ -301,11 +323,13 @@ Sources:
 - Get LaTeX and BibTeX. A cited Related Work draft and the missing BibTeX entries, ready to edit.
 - `npx skills add ktwu01/benchmark-radar --skill benchmark-radar`
 
-> **Speaker notes:** First ask, for anyone writing a paper. One command gives your agent the Skill to write a cited Related Work draft and the BibTeX to go with it. It searches the Radar catalog plus arXiv, Hugging Face Papers, Semantic Scholar, OpenAlex, and Crossref. Read every entry before you keep it.
+> **Speaker notes:** One ask for anyone writing a paper. One command gives your agent the Skill to write a cited Related Work draft and the BibTeX to go with it. It searches the Radar catalog plus arXiv, Hugging Face Papers, Semantic Scholar, OpenAlex, and Crossref. Read every entry before you keep it.
 
 ---
 
-## 19. Search for it. If it is missing, add it.
+<!-- Hidden to keep the talk within 60 minutes; the ask is one line on Get involved. Remove this comment wrapper to bring the slide back.
+
+## Search for it. If it is missing, add it.
 
 *For your benchmark*
 
@@ -316,9 +340,14 @@ Sources:
 
 > **Speaker notes:** Second ask. Search for the benchmark you built or the one you rely on. If Radar missed it, the form takes two minutes, and the next team will find it.
 
+
+-->
+
 ---
 
-## 20. Get new benchmarks by email
+<!-- Hidden to keep the talk within 60 minutes; the ask is one line on Get involved. Remove this comment wrapper to bring the slide back.
+
+## Get new benchmarks by email
 
 *For your inbox*
 
@@ -330,24 +359,28 @@ Sources:
 
 > **Speaker notes:** Third ask. If you want to keep up without checking the site, the email brings new benchmarks to you, daily or weekly.
 
+
+-->
+
 ---
 
-## 21. Get involved
+## 19. Get involved
 
 *Join in*
 
 - Use the dataset. The full record set is open: huggingface.co/datasets/ktwu01/benchmark-radar
-- Contribute a benchmark. If Radar missed one you care about, adding it is a small issue.
+- Search, then add. If Radar missed a benchmark, the "Submit a benchmark" form on GitHub takes two minutes.
+- Get new benchmarks by email. Daily or weekly; sign up on the homepage.
 - Report an error. A wrong score or a missing source is worth a flag.
 - Publish an audit. Radar links it next to the scores it examines.
 - Start at benchmark-radar.org. Code and issues: github.com/ktwu01/benchmark-radar
 - QR codes: Discord (Benchmark Radar) and WeChat (Koutian Wu).
 
-> **Speaker notes:** Concrete asks. The audit ask is new: if your team rechecks a benchmark, publish it and Radar will link it.
+> **Speaker notes:** Concrete asks. Search for the benchmark you built or rely on; if Radar missed it, the form takes two minutes. If you want new benchmarks without checking the site, the email comes daily or weekly. The audit ask is new: if your team rechecks a benchmark, publish it and Radar will link it.
 
 ---
 
-## 22. My career journey
+## 20. My career journey
 
 *Career path*
 
@@ -362,7 +395,7 @@ Sources:
 
 ---
 
-## 23. Questions I asked myself
+## 21. Questions I asked myself
 
 *Moving from the Ph.D. track to the M.A. track*
 
@@ -374,18 +407,19 @@ Sources:
 
 ---
 
-## 24. Acknowledgments
+## 22. Acknowledgments
 
 *Thank you*
 
-- June Kim: independent audits of SWE-bench Pro, Terminal-Bench 2.1, DeepSWE, and five more benchmarks: the evidence behind Finding 5.
 - Prahitha Movva and Cohere Labs: for hosting this talk in the Open Science Community.
+- June Kim: independent audits of SWE-bench Pro, Terminal-Bench 2.1, DeepSWE, and five more benchmarks: the evidence behind Finding 5.
+- James Zhu: founder of Benchmarks’ Last Exam: task-by-task reviews of Terminal-Bench 4.0, HLE-Diamond, and six more benchmarks, the second audit behind Finding 5.
 
-> **Speaker notes:** Read both names. June Kim's audits are the work behind Finding 5; Radar only links them. Thank Prahitha and Cohere Labs again for hosting. The sixteen authors are on the title slide. Then say out loud: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere.
+> **Speaker notes:** Read all three names. Thank Prahitha and Cohere Labs again for hosting. June Kim's audits and James Zhu's Benchmarks' Last Exam reviews are the work behind Finding 5; Radar only links them. The sixteen authors are on the title slide. Then say out loud: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere.
 
 ---
 
-## 25. Questions
+## 23. Questions
 
 *Q&A*
 
