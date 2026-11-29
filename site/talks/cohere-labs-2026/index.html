@@ -195,6 +195,12 @@ body.export .progress { display: none; }
 .ack-cards .card { padding: 48px; }
 .ack-cards h3 { font-size: 54px; }
 .ack-cards p { font-size: 32px; margin-top: 20px; }
+.ack-authors { margin-top: 44px; font-size: 28px; line-height: 1.5; color: var(--ink-soft); max-width: 1680px; }
+.ack-authors b { color: var(--ink); font-weight: 600; }
+.ack-authors span { white-space: nowrap; }
+.papers { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); max-width: 1500px; }
+.papers-k { font-size: 26px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); font-weight: 600; }
+.papers ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; font-size: 32px; line-height: 1.4; }
 
 /* ===========================================
    REACH: logo strip
@@ -745,7 +751,7 @@ body.export .info, body.export .src-pop { display: none !important; }
     <ol class="steps reveal" style="margin-top:48px;max-width:1500px">
       <li><div><b>USTC, Space Science and Technology (2020–2024)</b>Space physics research and a first-author paper in <i>JGR: Space Physics</i>.</div></li>
       <li><div><b>UT Austin, Ph.D. track</b>Research on Noah-MP, the land surface model inside weather and climate models.</div></li>
-      <li><div><b>Noah-MP-bench, M.A. report (Dec 2026)</b>A benchmark for whether AI-generated changes to Noah-MP stay physically consistent.</div></li>
+      <li><div><b>Building benchmarks (2025–2026)</b>ESM-Bench, ResearchClawBench, Noah-MP-bench.</div></li>
       <li><div><b>Tencent Hunyuan, intern offer</b>AI for Science Data &amp; Evaluation.</div></li>
       <li><div><b>Benchmark Radar</b>I lead the living map in this talk.</div></li>
     </ol>
@@ -764,6 +770,13 @@ body.export .info, body.export .src-pop { display: none !important; }
       <li class="reveal">What&rsquo;s the thing people care about?</li>
       <li class="reveal">What&rsquo;s the most important topic?</li>
     </ul>
+    <div class="papers reveal">
+      <div class="papers-k">Also based on my academic work</div>
+      <ul>
+        <li><b>First author:</b> &ldquo;What Git Does Not Record&rdquo;, NeurIPS 2026 AI-Native Academia Workshop</li>
+        <li><b>Co-author:</b> ResearchClawBench, MatrAIx, ScienceIDE</li>
+      </ul>
+    </div>
   </div>
   <div class="footer"><span>Koutian Wu · benchmark-radar.org</span><span class="pg"></span></div>
 </section>
@@ -778,6 +791,7 @@ body.export .info, body.export .src-pop { display: none !important; }
       <div class="card reveal"><h3>June Kim</h3><p>Independent audits of SWE-bench Pro, Terminal-Bench 2.1, DeepSWE, and five more benchmarks.</p></div>
       <div class="card reveal"><h3>James Zhu</h3><p>Benchmarks’ Last Exam: task-by-task audits of Terminal-Bench 4.0, HLE-Diamond, and six more benchmarks.</p></div>
     </div>
+    <div class="ack-authors reveal"><b>The sixteen Benchmark Radar co-authors:</b> <span>Koutian Wu</span>, <span>Wenjun Zhang</span>, <span>Junjie Zhou</span>, <span>Pengqian Han</span>, <span>Qiming Bao</span>, <span>Ergan Shang</span>, <span>Jiayu Wang</span>, <span>Junkai Wang</span>, <span>Wanghan Xu</span>, <span>Songyuanyi Lu</span>, <span>Yixuan Li</span>, <span>Rudy Mizrahi Celekli</span>, <span>Lazizbek Ravshanov</span>, <span>Yaoliang Bian</span>, <span>Xudong Han</span>, <span>Lin Shi</span></div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>

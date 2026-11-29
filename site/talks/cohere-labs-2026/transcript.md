@@ -123,9 +123,7 @@ Here are five easy ways to join in. Grab the open dataset on Hugging Face. Searc
 
 ## 19. My career journey
 
-*(Keep to one minute.)* A quick word on how I got here. I started in space physics at USTC, then joined UT Austin on the Ph.D. track working on Noah-MP, a land model inside climate models. For my M.A. report, I built Noah-MP-bench to check if AI code edits stay physically consistent. Tencent Hunyuan then offered me an AI for Science data and evaluation internship. Then I started mapping everyone else's benchmarks with Benchmark Radar. Next, I'm looking for an AI eval role starting February 2027. The next slide shows why I switched from the Ph.D. track to the M.A. track.
-
-*(If asked about other papers: first author of "What Git Does Not Record" at NeurIPS 2026 AI-Native Academia Workshop; co-author of ResearchClawBench, MatrAIx, and ScienceIDE.)*
+*(Keep to one minute.)* A quick word on how I got here. I started in space physics at USTC, then joined UT Austin on the Ph.D. track working on Noah-MP, a land model inside climate models. From 2025 to 2026, I built benchmarks: ESM-Bench, ResearchClawBench, and Noah-MP-bench. Tencent Hunyuan then offered me an AI for Science data and evaluation internship. Then I started mapping everyone else's benchmarks with Benchmark Radar. Next, I'm looking for an AI eval role starting February 2027. The next slide shows why I switched from the Ph.D. track to the M.A. track.
 
 ## 20. Questions I asked myself
 
@@ -135,9 +133,11 @@ What's the thing I love?
 What's the thing people care about?  
 What's the most important topic?
 
+These questions also shaped my academic work. I'm first author of "What Git Does Not Record" at the NeurIPS 2026 AI-Native Academia Workshop, and a co-author of ResearchClawBench, MatrAIx, and ScienceIDE.
+
 ## 21. Acknowledgments
 
-Thank you again to Prahitha Movva and Cohere Labs for hosting me. Thank you to June Kim and James Zhu for their independent audits — Radar only links their work. And thank you to all sixteen Benchmark Radar co-authors on the title slide.
+Thank you again to Prahitha Movva and Cohere Labs for hosting me. Thank you to June Kim and James Zhu for their independent audits — Radar only links their work. And thank you to all sixteen Benchmark Radar co-authors listed here.
 
 One quick hi to pass along: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere!
 
