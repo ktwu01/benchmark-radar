@@ -411,11 +411,11 @@ Sources:
 
 *Thank you*
 
+- Prahitha Movva and Cohere Labs: for hosting this talk in the Open Science Community.
 - June Kim: independent audits of SWE-bench Pro, Terminal-Bench 2.1, DeepSWE, and five more benchmarks: the evidence behind Finding 5.
 - James Zhu: founder of Benchmarks’ Last Exam: task-by-task reviews of Terminal-Bench 4.0, HLE-Diamond, and six more benchmarks, the second audit behind Finding 5.
-- Prahitha Movva and Cohere Labs: for hosting this talk in the Open Science Community.
 
-> **Speaker notes:** Read all three names. June Kim's audits and James Zhu's Benchmarks' Last Exam reviews are the work behind Finding 5; Radar only links them. Thank Prahitha and Cohere Labs again for hosting. The sixteen authors are on the title slide. Then say out loud: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere.
+> **Speaker notes:** Read all three names. Thank Prahitha and Cohere Labs again for hosting. June Kim's audits and James Zhu's Benchmarks' Last Exam reviews are the work behind Finding 5; Radar only links them. The sixteen authors are on the title slide. Then say out loud: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere.
 
 ---
 
