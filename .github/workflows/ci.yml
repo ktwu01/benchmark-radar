@@ -19,6 +19,13 @@ on:
 permissions:
   contents: read
 
+# A newer commit on the same pull request makes the older run useless, so it is
+# cancelled. Pushes to main group by commit, so every merge keeps its own run
+# and a failure still points at one merge.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
