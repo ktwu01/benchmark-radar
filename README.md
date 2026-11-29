@@ -44,8 +44,8 @@ web. It pulls evidence from 41 public sources every day, and keeps updating.
 **Find a benchmark in seconds, then see how model scores change over time. Click
 the GIF below to watch SWE-bench Verified move toward saturation.**
 
-<a href="https://benchmark-radar.org/saturation/?lfrontier=swe_bench_verified">
-  <img src="assets/swe-bench-verified.gif" alt="Animated demo of searching for SWE-bench Verified and viewing its model scores over time" width="720" />
+<a href="https://benchmark-radar.org/saturation/?lscore=70&lfrontier=llm-stats-swe-bench-verified">
+  <img src="assets/swe-bench-verified.gif" alt="Animated demo of the Benchmark Radar Saturation page: SWE-bench Verified on LLM Stats, with model scores filling in over time as the best reported score climbs to 95" width="720" />
 </a>
 
 ## Why Benchmark Radar exists
@@ -88,6 +88,14 @@ Compare reported scores, release dates and the number of models tested.**
   <img src="assets/benchmark-frontier.jpg" alt="Benchmark Frontier with tested-model counts, scores and dates; legends below the chart and explanations inside one information note" width="720" />
 </a>
 
+**Trends: which research directions are producing new benchmarks? Compare
+the last 30 days with the 30 days before, per direction, with a 16-week trend
+and the newest releases.**
+
+<a href="https://benchmark-radar.org/trends/">
+  <img src="assets/trends-research-directions.png" alt="Trends page: new benchmark records by research direction over the last 30 days, compared with the previous period, with a weekly chart and newest releases for Deep Research and Search" width="720" />
+</a>
+
 Model reports, OpenCompass Hub, Artificial Analysis and LLM Stats feed one
 catalog. Each record keeps its scores, test conditions and citations.
 
@@ -121,7 +129,7 @@ written in the
 - [Public corpus schema](docs/cumulative-corpus.schema.json)
 - [Citation information](https://benchmark-radar.org/cite/)
 - [Talks: slides and speaker notes](https://benchmark-radar.org/talks/)
-- [Technical report](https://arxiv.org/abs/2609.11115) (LaTeX source: [`main.tex`](https://github.com/ktwu01/benchmark-radar-paper/blob/main/main.tex))
+- [Technical report](https://arxiv.org/abs/2609.11115)
 - [Configuration](config.yml)
 - **Developer setup:** `python -m pip install -e '.[dev]' && benchmark-radar normalize-catalog`
 - **Support / bugs:** [open an issue](https://github.com/ktwu01/benchmark-radar/issues)

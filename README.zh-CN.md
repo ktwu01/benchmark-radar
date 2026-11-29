@@ -36,8 +36,8 @@ github.com/ktwu01/benchmark-radar，每天更新，并支持一键导出数据
 **几秒找到一个 benchmark，再看模型成绩如何随时间变化。点击下面的动图，查看
 SWE-bench Verified 的 saturation 过程。**
 
-<a href="https://benchmark-radar.org/saturation/?lfrontier=swe_bench_verified">
-  <img src="assets/swe-bench-verified.gif" alt="搜索 SWE-bench Verified 并查看模型成绩随时间变化的动画演示" width="720" />
+<a href="https://benchmark-radar.org/saturation/?lscore=70&lfrontier=llm-stats-swe-bench-verified">
+  <img src="assets/swe-bench-verified.gif" alt="Benchmark Radar Saturation 页面的动画演示：LLM Stats 上的 SWE-bench Verified，模型成绩按时间出现，最高报告成绩升到 95" width="720" />
 </a>
 
 ## 为什么做 Benchmark Radar
@@ -75,6 +75,13 @@ Google、Meta、Microsoft、NVIDIA、Amazon、IBM、ByteDance 和 Unitree 的研
   <img src="assets/benchmark-frontier.jpg" alt="Benchmark Frontier 展示模型数量、分数和日期；图例在图下方，说明收进一个信息按钮" width="720" />
 </a>
 
+**Trends：哪些研究方向在冒出新 benchmark？按方向对比最近 30 天和前 30 天，
+再看 16 周走势和最新发布。**
+
+<a href="https://benchmark-radar.org/trends/">
+  <img src="assets/trends-research-directions.png" alt="Trends 页面：按研究方向统计最近 30 天的新 benchmark 记录，对比上一周期，并展示 Deep Research & Search 方向的每周柱状图和最新发布" width="720" />
+</a>
+
 模型报告、OpenCompass Hub、Artificial Analysis 和 LLM Stats 的数据进入同一个
 benchmark 目录。每条记录保留自己的分数、评测条件和引用来源。
 
@@ -107,7 +114,7 @@ npx skills add ktwu01/benchmark-radar
 - [公开语料 schema](docs/cumulative-corpus.schema.json)
 - [引用信息](https://benchmark-radar.org/cite/)
 - [演讲：幻灯片与讲稿](https://benchmark-radar.org/talks/)
-- [技术报告](https://arxiv.org/abs/2609.11115)（LaTeX 源文件：[`main.tex`](https://github.com/ktwu01/benchmark-radar-paper/blob/main/main.tex)）
+- [技术报告](https://arxiv.org/abs/2609.11115)
 - [配置](config.yml)
 - **开发环境：** `python -m pip install -e '.[dev]' && benchmark-radar normalize-catalog`
 - **支持 / 反馈：** [提交 issue](https://github.com/ktwu01/benchmark-radar/issues)

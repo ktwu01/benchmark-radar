@@ -235,6 +235,14 @@
   min-width: 0;
 }
 
+/* The About badge sits in the hero, outside .blog-prose, so it needs its own
+   width cap or a 360px image overflows phones narrower than the column. */
+.blog-page .about-badge img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 /* Written posts can carry a tall share image; keep it inside the column. */
 .blog-page .blog-prose figure {
   margin: 1.5rem 0;
