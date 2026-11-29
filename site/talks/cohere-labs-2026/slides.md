@@ -11,7 +11,7 @@ Cohere Labs Open Science Community · Koutian Wu, UT Austin · benchmark-radar.o
 - Koutian Wu · M.A. candidate in AI for Sciences, UT Austin
 - Koutian Wu\*, Wenjun Zhang\*, Junjie Zhou, Pengqian Han, Qiming Bao, Ergan Shang, Jiayu Wang, Junkai Wang, Wanghan Xu, Songyuanyi Lu, Yixuan Li, Rudy Mizrahi Celekli, Lazizbek Ravshanov, Yaoliang Bian, Xudong Han, Lin Shi
 - \*Equal contribution to the paper and the code.
-- benchmark-radar.org · ktwu@utexas.edu
+- ktwu@utexas.edu
 
 > **Speaker notes:** In the first 15 seconds, thank Prahitha Movva and Cohere Labs for hosting. One sentence on who I am. Benchmark Radar is the work of the sixteen people on this slide. Today: what a living record of AI benchmarks shows, and a method your team can use on Monday.
 
@@ -22,9 +22,9 @@ Cohere Labs Open Science Community · Koutian Wu, UT Austin · benchmark-radar.o
 *Where it started*
 
 - The answers are scattered. arXiv, GitHub, dataset pages, model cards, technical reports, leaderboards.
-- A name is only the start. What does it measure? Is the code still up? Who reported scores, and under which prompt, tools, and attempts?
+- A name is only the start. What does it measure? Is the code still up? Who reported scores, and with what prompt, tools, and number of tries?
 - And the pile keeps growing: 2,940 new benchmark releases in 90 days.
-- Lin Shi, a core contributor to harbor-framework and Terminal-Bench, advised us and helped bring this work about.
+- Lin Shi (harbor-framework, Terminal-Bench) advised us and pushed us to build this.
 
 > **Speaker notes:** Start with the moment every benchmark researcher knows. You have an idea for an eval, and the first job is to check whether someone already measured it. The answers sit in six different places, and a benchmark name only opens more questions. Then the scale: 2,940 new releases in 90 days. We had not thought much about this until Lin Shi pushed us; credit Lin by name. Benchmark Radar began as a tool for our own research, because we wanted to follow benchmarks every day and the collecting was too repetitive.
 
@@ -34,9 +34,9 @@ Cohere Labs Open Science Community · Koutian Wu, UT Austin · benchmark-radar.o
 
 *A real case*
 
-- Ask. Jiayu Wang planned an eval and asked: does it duplicate August 2026 work on credit assignment in agentic training, with small Qwen baselines?
-- Search. A coding agent installed the Radar Skill and ran several topic variants.
-- Judge. Opening each paper left SRPO and HindSearch: August, credit assignment, small Qwen backbone, released code.
+- Ask. Jiayu Wang planned an eval and asked: does it duplicate August 2026 work on credit assignment in agent training, using small Qwen baselines?
+- Search. A coding agent connected to Benchmark Radar and ran several search queries.
+- Judge. Opening each paper left SRPO and HindSearch: August, credit assignment, small Qwen model, released code.
 - Matches: 225 · matched every query word: 47 · dated August 2026: 38 · met all four conditions: 2.
 - Radar finds the candidates and the evidence. The researcher judges what is relevant.
 
@@ -61,11 +61,9 @@ Cohere Labs Open Science Community · Koutian Wu, UT Austin · benchmark-radar.o
 
 ## 5. Who is viewing or using it
 
-*Reach*
+*37 labs, companies, and universities*
 
-- Viewed or used by researchers across 37 labs, companies, and universities.
-
-![Logos of 37 institutions whose researchers viewed/using Benchmark Radar](assets/researchers.svg)
+![Logos of 37 institutions whose researchers viewed or use Benchmark Radar](assets/researchers.svg)
 
 > **Speaker notes:** Keep this short. The point is not the logos; it is that the people who build and report on benchmarks already look things up here. 37 institutions on the strip. Wording is deliberate: viewed or using.
 
@@ -78,7 +76,7 @@ Cohere Labs Open Science Community · Koutian Wu, UT Austin · benchmark-radar.o
 - Discover. New benchmarks are found as they appear in papers, repos, datasets, and leaderboards.
 - Extract. Each record keeps its original source, the reported score, who reported it, and the date.
 - Track. Score history is followed over time, so new results and new versions stay visible.
-- The live site: search at the top, today's new benchmarks ranked below, each linked to its source.
+- Search, daily rankings, and linked sources.
 
 ![Benchmark Radar homepage: search bar, ranked new benchmarks, daily briefing](assets/home.jpg)
 
@@ -134,13 +132,13 @@ Sources:
 
 | Level | Capability | Example task | Closest benchmark today |
 | --- | --- | --- | --- |
-| 8 | Self-improvement | Design the next chip and its own successor | RE-Bench, MLE-bench: set engineering tasks |
+| 8 | Self-improvement | Design the next chip and its own successor | RE-Bench, MLE-bench: fixed engineering tasks |
 | 9 | Open problems | Unsolved math; fusion; aging | Formal Conjectures, FrontierMath: Open Problems: math only |
 | 10 | Hidden facts | Infer what is not public from what is | ForecastBench: future events only |
 | 11 | Chaotic systems | Predict weather, turbulence, markets | WeatherBench 2: weather only, scored on past data |
 | 12 | Laplace's demon | Predict everything | none: cannot be benchmarked |
 
-- **Only 32 of 361 AI-for-science benchmark listings ask a question nobody could answer when it was built.**
+- **Only 32 of 361 AI-for-science benchmarks ask a question nobody could answer when they were built.**
 
 Inspired by Hejia Geng @ AItonomy Foundation, Jakub Pachocki @ OpenAI, and Brian Keating's Artificial Einstein Test (https://keating.ai/einstein-test/).
 
@@ -176,12 +174,12 @@ Sources:
 
 ## 10. Attention
 
-*Finding 1 of 5*
+*What the data shows*
 
 - Repos with zero GitHub stars · 70%
 - Stars held by the top 1% of repos · 78%
 - Stars held by the top 10% of repos · 98%
-- 1,024 GitHub repos behind 2,940 new benchmark releases from the last 90 days. Attention is a power law: a handful of benchmarks get almost all of it.
+- 1,024 GitHub repos behind 2,940 new benchmark releases in 90 days. A handful of benchmarks get almost all the attention.
 - Stars measure attention, not quality. The benchmark your product needs may be in the 70%.
 
 > **Speaker notes:** This is where the record starts to say something. Of the 1,024 repos we have facts for, 70% have zero stars. The top 1%, about ten repos, hold 78% of all stars. If your team discovers benchmarks through what is trending, you are sampling the top 1%. Careful: stars are attention, not quality.
@@ -190,26 +188,26 @@ Sources:
 
 ## 11. Papers
 
-*Finding 2 of 5*
+*What the data shows*
 
 - 8.5★ vs 0★ · median stars, repos with an arXiv paper vs without
 - 21 of 29 · repos with 100+ stars have a paper
-- 14% · of repos in the cohort have a paper
-- This is an association, not a cause. A paper and stars can both come from a well-resourced team.
-- For your team: a paper-less benchmark is not wrong, but its setup is harder to check.
+- 14% · of recent benchmark repos have a paper
+- Correlation, not cause. Well-resourced teams tend to get both papers and stars.
+- For your team: a benchmark without a paper isn't wrong, just harder to check.
 
-> **Speaker notes:** Paper repos are one in seven of the cohort (146 with a paper, 878 without) but 21 of the 29 that reached 100 stars. Say releases versus repos clearly: 2,940 releases come from 1,081 repos. Median 8.5 versus 0. Say the caveat out loud: association. The practical reading for industry: a paper makes the setup easier to check.
+> **Speaker notes:** Paper repos are one in seven of the cohort (146 with a paper, 878 without) but 21 of the 29 that reached 100 stars. Say releases versus repos clearly: 2,940 releases come from 1,081 repos. Median 8.5 versus 0. Say the caveat out loud: correlation, not cause. The practical reading for industry: a paper makes the setup easier to check.
 
 ---
 
 ## 12. Abandoned repos
 
-*Finding 3 of 5*
+*What the data shows*
 
-- 35% · never pushed again after the day they were created (363 of 1,024)
-- 5.3% · of repos are gone or made private: GitHub returns 404 (57 of 1,081)
-- A finished benchmark can be pushed once. One-day repos measure activity, not quality.
-- A missing repo is a dead citation. Radar now lists gone and archived repos without ranking them.
+- 35% · never updated after day one (363 of 1,024)
+- 5.3% · deleted or made private: GitHub 404 (57 of 1,081)
+- A finished benchmark can be uploaded once. One-day repos show activity, not quality.
+- A missing repo is a dead citation. Radar lists deleted and archived repos unranked.
 
 > **Speaker notes:** One in three new benchmark repos never gets a second day of commits. And 57 of 1,081 repos are gone: a 404 on the endpoint that follows renames, so these are not renames. They were deleted or made private. If a decision rests on a benchmark, check that its repo still exists.
 
@@ -217,7 +215,7 @@ Sources:
 
 ## 13. Saturation
 
-*Finding 4 of 5*
+*What the data shows*
 
 - 16.8 → 95.0 · best reported SWE-bench Verified score, May 2024 → June 2026
 - 65 of 111 · reported scores are 70 or higher
@@ -230,47 +228,47 @@ Sources:
 
 ---
 
-## 14. Audits
+## 14. Broken tasks and graders
 
-*Finding 5 of 5*
+*Independent audits · June Kim*
 
-- SWE-bench Pro · 109 of 728 · public tasks underdetermined (15.0% floor); 3 gold patches fail the benchmark's own verifier. · Published June 21, 2026: 17 days before OpenAI's audit (July 8) estimated ~30% of tasks broken.
-- Terminal-Bench 2.1 · 40 of 83 · gold-passing tasks still pass after a careless in-workspace deletion.
-- DeepSWE · 4 of 113 · reference solutions fail their own verifiers (v1.0). The v1.1 re-grade fixed 3 of them.
-- Radar lists 9 audits of 8 benchmarks, all by June Kim: also ProgramBench, MirrorCode, FrontierCode, SlopCodeBench, and Frontier-Bench.
-- Sources: june.kim · GitHub · Zenodo
+- SWE-bench Pro · 109 of 728 · public tasks lack enough detail to solve (at least 15%); 3 official solutions fail the benchmark's own grader. · Published June 21, 2026 — 17 days before OpenAI's audit (July 8) estimated ~30% broken.
+- Terminal-Bench 2.1 · 40 of 83 · passing tasks still pass the grader even after deleting files in the workspace.
+- DeepSWE · 4 of 113 · official solutions fail their own graders (v1.0). v1.1 fixed 3 of them.
+- June Kim also audited five more coding benchmarks: ProgramBench, MirrorCode, FrontierCode, SlopCodeBench, and Frontier-Bench.
+- june.kim · GitHub · Zenodo
 
-> **Speaker notes:** How a score was produced matters as much as the number. Independent audits re-run the setup. These are the audit's findings, not Radar's. SWE-bench Pro: at least 15% of public tasks underdetermined. June published this on June 21, 2026, 17 days before OpenAI's own audit on July 8 estimated about 30% of tasks broken. The two measure different defect types, so do not add or compare the percentages. Terminal-Bench 2.1: a careless deletion goes unnoticed on 40 of 83 tasks. DeepSWE: four reference solutions failed their own verifiers, and the v1.1 re-grade fixed three. Radar shows the audit next to the scores it examines. Credit June Kim.
+> **Speaker notes:** How a score was produced matters as much as the number. Independent audits re-run the setup. These are the audit's findings, not Radar's. SWE-bench Pro: at least 15% of public tasks underspecified. June published this on June 21, 2026, 17 days before OpenAI's own audit on July 8 estimated about 30% of tasks broken. The two measure different defect types, so do not add or compare the percentages. Terminal-Bench 2.1: deleting workspace files goes unnoticed on 40 of 83 tasks. DeepSWE: four reference solutions failed their own verifiers, and the v1.1 re-grade fixed three. Radar shows the audit next to the scores it examines. Credit June Kim.
 
 ---
 
 ## 15. Benchmarks’ Last Exam
 
-*Finding 5 of 5, continued · Audits by James Zhu*
+*Independent audits · James Zhu*
 
-- Terminal-Bench 4.0 · 50 of 66 · tasks refused: a confirmed material defect in the task or its grading (75.8%).
-- Harvey Legal Agent Benchmark · 71 of 100 · tasks refused. AutomationBench 1.0.6: also 71 of 100.
-- HLE-Diamond · 5 of 100 · tasks refused; AA-Omniscience v1.1: 1 of 100. Refusal rates differ widely across benchmarks.
-- Across 8 benchmarks: 336 of 749 reviewed tasks refused and 67 doubtful, in five failure classes from wrong reference answers to scoring bypasses and answer leakage.
+- Terminal-Bench 4.0 · 50 of 66 · tasks failed review: broken task or grader (75.8%).
+- Harvey Legal Agent Benchmark · 71 of 100 · tasks failed review. AutomationBench 1.0.6: also 71 of 100.
+- HLE-Diamond · 5 of 100 · tasks failed review; AA-Omniscience v1.1: 1 of 100. Defect rates vary widely.
+- Across 8 benchmarks: 336 of 749 tasks failed review and 67 were doubtful — from wrong answers to grader bypasses and answer leakage.
 - [benchmarks-last-exam.com](https://benchmarks-last-exam.com/)
 
-> **Speaker notes:** A second independent auditor. James Zhu's Benchmarks' Last Exam reviews each task's statement, environment, reference answer and grader, and marks it accepted, doubtful, or refused. Refused means a confirmed material defect. Terminal-Bench 4.0: 50 of 66 refused. Harvey's legal agent benchmark and AutomationBench: 71 of 100 each. But HLE-Diamond had 5 of 100 refused and AA-Omniscience 1 of 100, so refusal rates differ widely from one benchmark to the next. These are the reviews' findings, not Radar's. DeepSWE appears in both audits, but June's count covers reference solutions in v1.0 and this review covers task-level defects in v1.1, so do not compare the numbers. Credit James Zhu.
+> **Speaker notes:** A second independent auditor. James Zhu's Benchmarks' Last Exam reviews each task's statement, environment, reference answer and grader, and marks it accepted, doubtful, or refused. Refused means a confirmed material defect. Terminal-Bench 4.0: 50 of 66 refused. Harvey's legal agent benchmark and AutomationBench: 71 of 100 each. But HLE-Diamond had 5 of 100 refused and AA-Omniscience 1 of 100, so defect rates differ widely from one benchmark to the next. These are the reviews' findings, not Radar's. DeepSWE appears in both audits, but June's count covers reference solutions in v1.0 and this review covers task-level defects in v1.1, so do not compare the numbers. Credit James Zhu.
 
 ---
 
 ## 16. Hard is not the same as unknown
 
-*Census · 13 Levels of AI Benchmarks*
+*13 Levels of AI Benchmarks*
 
-- 74.0% · of levelled new benchmarks still score a single answer to a question. The share did not fall from August to November.
-- 1 of 4,631 · levelled benchmarks reaches L9 or above: a question whose answer nobody held when it was posed.
-- L0–L2 · A single held answer · Retrieval, closed-form reasoning, expert questions
+- 74.0% · of 4,631 new benchmarks still score a single known answer. That share did not fall from August to November.
+- 1 of 4,631 · reaches L9 or above: a question whose answer nobody knew when it was asked.
+- L0–L2 · A single known answer · Retrieval, closed-form reasoning, expert questions
 - L3–L5 · Inside an environment · Real code, long agent tasks, whole jobs
 - L6–L8 · Research and evaluation · Testing the tests, reproducing research, self-improvement: outcomes already known
-- L9+ · Answers nobody held · Open problems, forecasts, chaotic systems, Laplace's demon
-- 13 Levels of AI Benchmarks · doi:10.5281/zenodo.24616508 (https://doi.org/10.5281/zenodo.24616508) · 33,735 records
+- L9+ · Answers nobody knew · Open problems, forecasts, chaotic systems, Laplace's demon
+- doi:10.5281/zenodo.24616508 (https://doi.org/10.5281/zenodo.24616508) · 33,735 records
 
-> **Speaker notes:** This is the same ladder from slides 7 and 8, now counted. The paper puts every record Benchmark Radar collected from July to November, 33,735 of them, on one thirteen-level scale; 4,631 benchmarks received a level. Three in four levelled new benchmarks, 74.0 percent, still score a single answer to a question, and that share did not fall from August to November. Only one of the 4,631 reaches Level 9 or above, where nobody held the answer when the question was posed. Hard is not the same as unknown: Humanity's Last Exam is hard, but someone wrote down every answer. This is also why the audit findings belong in this talk. Audits sit at Level 6, Testing the tests: they check whether a score means what it claims. The paper is sole-author, released this week, on Zenodo and GitHub.
+> **Speaker notes:** This is the same ladder from slides 7 and 8, now counted. The paper puts every record Benchmark Radar collected from July to November, 33,735 of them, on one thirteen-level scale; 4,631 benchmarks received a level. Three in four new benchmarks, 74.0 percent, still score a single answer to a question, and that share did not fall from August to November. Only one of the 4,631 reaches Level 9 or above, where nobody held the answer when the question was posed. Hard is not the same as unknown: Humanity's Last Exam is hard, but someone wrote down every answer. This is also why the audit slides belong in this talk. Audits sit at Level 6, Testing the tests: they check whether a score means what it claims. The paper is sole-author, released this week, on Zenodo and GitHub.
 
 ---
 
@@ -278,9 +276,9 @@ Sources:
 
 *Take home*
 
-- 01 · Discover wide · Start from the full landscape, not from what is trending.
-- 02 · Check the level · Find its KW-Bench level, so you know whether a passing score means the answer was already held.
-- 03 · Check provenance · Find the paper, the repo, and who reported each score. Confirm the repo still exists.
+- 01 · Search wide · Start from the full landscape, not from what is trending.
+- 02 · Check the level · Find its level (L0–L12), so you know whether the answer was already known.
+- 03 · Check the source · Find the paper, the repo, and who reported each score. Confirm the repo still exists.
 - 04 · Check saturation · Ask whether it still separates your candidate models.
 - 05 · Check audits · Look for an independent recheck before you rely on it.
 - 06 · Schedule retirement · Decide in advance when the eval gets dropped, and write the date down.
@@ -311,7 +309,7 @@ Sources:
 
 *For your paper*
 
-- Install once. One command adds the Benchmark Radar Skill to your coding agent.
+- Install once. One command adds Benchmark Radar to your coding agent.
 - Name your themes. Ask your agent for a Related Work section, one paragraph per theme.
 - Get LaTeX and BibTeX. A cited Related Work draft and the missing BibTeX entries, ready to edit.
 - `npx skills add ktwu01/benchmark-radar --skill benchmark-radar`
@@ -404,10 +402,10 @@ Sources:
 *Thank you*
 
 - Prahitha Movva and Cohere Labs: for hosting this talk in the Open Science Community.
-- June Kim: independent audits of SWE-bench Pro, Terminal-Bench 2.1, DeepSWE, and five more benchmarks: the evidence behind Finding 5.
-- James Zhu: founder of Benchmarks’ Last Exam: task-by-task reviews of Terminal-Bench 4.0, HLE-Diamond, and six more benchmarks, the second audit behind Finding 5.
+- June Kim: independent audits of SWE-bench Pro, Terminal-Bench 2.1, DeepSWE, and five more benchmarks.
+- James Zhu: Benchmarks’ Last Exam — task-by-task audits of Terminal-Bench 4.0, HLE-Diamond, and six more benchmarks.
 
-> **Speaker notes:** Read all three names. Thank Prahitha and Cohere Labs again for hosting. June Kim's audits and James Zhu's Benchmarks' Last Exam reviews are the work behind Finding 5; Radar only links them. The sixteen authors are on the title slide. Then say out loud: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere.
+> **Speaker notes:** Read all three names. Thank Prahitha and Cohere Labs again for hosting. June Kim's audits and James Zhu's Benchmarks' Last Exam reviews are the independent audit work in this talk; Radar only links them. The sixteen authors are on the title slide. Then say out loud: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere.
 
 ---
 

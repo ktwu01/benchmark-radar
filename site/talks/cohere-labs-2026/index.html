@@ -319,7 +319,7 @@ body.export .info, body.export .src-pop { display: none !important; }
 <div class="contact reveal">November 29, 2026</div>
     <div class="authors reveal">Koutian Wu<sup>*</sup>, Wenjun Zhang<sup>*</sup>, Junjie Zhou, Pengqian Han, Qiming Bao, Ergan Shang, Jiayu Wang, Junkai Wang, Wanghan Xu, Songyuanyi Lu, Yixuan Li, Rudy Mizrahi Celekli, Lazizbek Ravshanov, Yaoliang Bian, Xudong Han, Lin Shi</div>
     <div class="equal reveal"><sup>*</sup>Equal contribution to the paper and the code.</div>
-    <div class="contact reveal">benchmark-radar.org · ktwu@utexas.edu</div>
+    <div class="contact reveal">ktwu@utexas.edu</div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
   <aside class="notes">In the first 15 seconds, thank Prahitha Movva and Cohere Labs for hosting. One sentence on who I am. Benchmark Radar is the work of the sixteen people on this slide. Today: what a living record of AI benchmarks shows, and a method your team can use on Monday.</aside>
@@ -332,10 +332,10 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2 class="reveal">Before you build an eval: has anyone measured this already?</h2>
     <ul class="points" style="margin-top:44px;gap:28px">
       <li class="reveal"><b>The answers are scattered.</b> arXiv, GitHub, dataset pages, model cards, technical reports, leaderboards.</li>
-      <li class="reveal"><b>A name is only the start.</b> What does it measure? Is the code still up? Who reported scores, and under which prompt, tools, and attempts?</li>
+      <li class="reveal"><b>A name is only the start.</b> What does it measure? Is the code still up? Who reported scores, and with what prompt, tools, and number of tries?</li>
       <li class="reveal"><b>And the pile keeps growing:</b> 2,940 new benchmark releases in 90 days.</li>
     </ul>
-    <div class="note reveal" style="margin-top:44px;max-width:1500px"><b style="color:var(--ink)">Lin Shi</b>, a core contributor to harbor-framework and Terminal-Bench, advised us and helped bring this work about.</div>
+    <div class="note reveal" style="margin-top:44px;max-width:1500px"><b style="color:var(--ink)">Lin Shi</b> (harbor-framework, Terminal-Bench) advised us and pushed us to build this.</div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
   <aside class="notes">Start with the moment every benchmark researcher knows. You have an idea for an eval, and the first job is to check whether someone already measured it. The answers sit in six different places, and a benchmark name only opens more questions. Then the scale: 2,940 new releases in 90 days. We had not thought much about this until Lin Shi pushed us; credit Lin by name. Benchmark Radar began as a tool for our own research, because we wanted to follow benchmarks every day and the collecting was too repetitive.</aside>
@@ -348,9 +348,9 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2 class="reveal">Credit assignment: 225 leads, 2 papers</h2>
     <div class="finding-grid case">
       <ul class="steps reveal">
-        <li><div><b>Ask.</b>Jiayu Wang planned an eval and asked: does it duplicate August 2026 work on credit assignment in agentic training, with small Qwen baselines?</div></li>
-        <li><div><b>Search.</b>A coding agent installed the Radar Skill and ran several topic variants.</div></li>
-        <li><div><b>Judge.</b>Opening each paper left SRPO and HindSearch: August, credit assignment, small Qwen backbone, released code.</div></li>
+        <li><div><b>Ask</b>Jiayu Wang planned an eval and asked: does it duplicate August 2026 work on credit assignment in agent training, using small Qwen baselines?</div></li>
+        <li><div><b>Search</b>A coding agent connected to Benchmark Radar and ran several search queries.</div></li>
+        <li><div><b>Judge</b>Opening each paper left SRPO and HindSearch: August, credit assignment, small Qwen model, released code.</div></li>
       </ul>
       <div class="bar-block reveal">
         <div class="bar-row"><div class="lbl">Matches <b>225</b></div><div class="bar"><span style="--w:100%"></span></div></div>
@@ -388,12 +388,9 @@ body.export .info, body.export .src-pop { display: none !important; }
 <!-- === 5. REACH === -->
 <section class="slide" data-title="Reach">
   <div class="frame">
-    <div class="kicker reveal">Reach</div>
+    <div class="kicker reveal">37 labs, companies, and universities</div>
     <h2 class="reveal">Who is viewing or using it</h2>
-    <ul class="points" style="margin-top:36px;gap:20px">
-      <li class="reveal"><b>Viewed or used by researchers across 37 labs, companies, and universities.</b></li>
-    </ul>
-    <div class="logos reveal"><img src="assets/researchers.svg" alt="Logos of 37 institutions whose researchers viewed/using Benchmark Radar"></div>
+    <div class="logos reveal" style="margin-top:44px"><img src="assets/researchers.svg" style="width:940px" alt="Logos of 37 institutions whose researchers viewed or use Benchmark Radar"></div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
   <aside class="notes">Keep this short. The point is not the logos; it is that the people who build and report on benchmarks already look things up here. 37 institutions on the strip. Wording is deliberate: viewed or using.</aside>
@@ -412,7 +409,7 @@ body.export .info, body.export .src-pop { display: none !important; }
       </ol>
       <div class="reveal">
         <div class="shot"><img src="assets/home.jpg" alt="Benchmark Radar homepage: search bar, ranked new benchmarks, daily briefing"></div>
-        <div class="caption">The live site: search at the top, today's new benchmarks ranked below, each linked to its source.</div>
+        <div class="caption">Search, daily rankings, and linked sources.</div>
       </div>
     </div>
   </div>
@@ -461,13 +458,13 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2 class="reveal">The ladder keeps going</h2>
     <ol class="ladder tall wide">
       <li class="hd" aria-hidden="true"><span>Level</span><span>Capability</span><span>Example task</span><span class="num">Closest benchmark today</span></li>
-      <li class="reveal"><span class="lv">8</span><span class="nm">Self-improvement</span><span>Design the next chip and its own successor</span><span class="num">RE-Bench, MLE-bench<span class="cite"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>RE-Bench</b> (METR, 2024) <a href="https://arxiv.org/abs/2411.15114" target="_blank" rel="noopener">arXiv 2411.15114</a> and <b>MLE-bench</b> (OpenAI, 2024) <a href="https://arxiv.org/abs/2410.07095" target="_blank" rel="noopener">arXiv 2410.07095</a>: execution, the method is known. Stage labels: <b>The AI4S Benchmark Index Tree</b>, Hejia Geng, AItonomy Foundation, <a href="https://aitonomy.org/projects/benchmark" target="_blank" rel="noopener">aitonomy.org/projects/benchmark</a>.</span></span><small>set engineering tasks</small></span></li>
+      <li class="reveal"><span class="lv">8</span><span class="nm">Self-improvement</span><span>Design the next chip and its own successor</span><span class="num">RE-Bench, MLE-bench<span class="cite"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>RE-Bench</b> (METR, 2024) <a href="https://arxiv.org/abs/2411.15114" target="_blank" rel="noopener">arXiv 2411.15114</a> and <b>MLE-bench</b> (OpenAI, 2024) <a href="https://arxiv.org/abs/2410.07095" target="_blank" rel="noopener">arXiv 2410.07095</a>: execution, the method is known. Stage labels: <b>The AI4S Benchmark Index Tree</b>, Hejia Geng, AItonomy Foundation, <a href="https://aitonomy.org/projects/benchmark" target="_blank" rel="noopener">aitonomy.org/projects/benchmark</a>.</span></span><small>fixed engineering tasks</small></span></li>
       <li class="reveal"><span class="lv">9</span><span class="nm">Open problems</span><span>Unsolved math; fusion; aging</span><span class="num">Formal Conjectures, FrontierMath: Open Problems<span class="cite"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>FrontierMath: Open Problems</b> (Epoch AI): “unsolved mathematics problems that have resisted serious attempts by professional mathematicians”, checked by a verifier program <a href="https://epoch.ai/frontiermath/open-problems" target="_blank" rel="noopener">Epoch AI</a>. <b>Formal Conjectures</b> (Google DeepMind): open conjectures stated in Lean <a href="https://github.com/google-deepmind/formal-conjectures" target="_blank" rel="noopener">GitHub</a>. Nothing comparable for fusion or aging.</span></span><small>math only</small></span></li>
       <li class="reveal"><span class="lv">10</span><span class="nm">Hidden facts</span><span>Infer what is not public from what is</span><span class="num">ForecastBench<span class="cite up"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>ForecastBench</b> (Karger et al., 2024): questions about future events with no known answer at submission time <a href="https://arxiv.org/abs/2409.19839" target="_blank" rel="noopener">arXiv 2409.19839</a>.</span></span><small>future events only</small></span></li>
       <li class="reveal"><span class="lv">11</span><span class="nm">Chaotic systems</span><span>Predict weather, turbulence, markets</span><span class="num">WeatherBench 2<span class="cite up"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>WeatherBench 2</b> (Rasp et al., 2023): global medium-range weather forecasts <a href="https://arxiv.org/abs/2308.15560" target="_blank" rel="noopener">arXiv 2308.15560</a>. No shared benchmark covers turbulence or markets the same way.</span></span><small>weather only, scored on past data</small></span></li>
       <li class="reveal"><span class="lv">12</span><span class="nm">Laplace’s demon</span><span>Predict everything</span><span class="num none">none<small>cannot be benchmarked</small></span></li>
     </ol>
-    <p class="reveal" style="margin-top:28px;font-size:28px;color:var(--ink)"><b>Only 32 of 361 AI-for-science benchmark listings ask a question nobody could answer when it was built.</b><span class="cite up"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>The AI4S Benchmark Index Tree</b>, Hejia Geng, AItonomy Foundation: 32 of 361 listings are in stage L5, “Frontier advancement”: “When the benchmark was built, nobody knew the answer.” <a href="https://aitonomy.org/projects/benchmark" target="_blank" rel="noopener">aitonomy.org/projects/benchmark</a></span></span></p>
+    <p class="reveal" style="margin-top:28px;font-size:28px;color:var(--ink)"><b>Only 32 of 361 AI-for-science benchmarks ask a question nobody could answer when they were built.</b><span class="cite up"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>The AI4S Benchmark Index Tree</b>, Hejia Geng, AItonomy Foundation: 32 of 361 listings are in stage L5, “Frontier advancement”: “When the benchmark was built, nobody knew the answer.” <a href="https://aitonomy.org/projects/benchmark" target="_blank" rel="noopener">aitonomy.org/projects/benchmark</a></span></span></p>
     <div class="source reveal">Inspired by Hejia Geng @ AItonomy Foundation, Jakub Pachocki @ OpenAI, and Brian Keating’s <a style="color:inherit" href="https://keating.ai/einstein-test/" target="_blank" rel="noopener">Artificial Einstein Test</a></div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
@@ -489,10 +486,10 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">This is the one-slide version of the whole review. As you climb, the unit changes: the model alone, then the model with tools and budget, then the occupation. The failure mode changes too: saturation, then label errors, then flawed tests and gamed graders, then sampling the wrong work. The SWE-bench pair comes from two sources with different harnesses; Anthropic's own Pro number is 52.0%, still about 29 points lower. Abstract reasoning shows the same gap: in the IJCAI 2024 study by our co-author Qiming Bao and colleagues, the LLMs it tested did well on other language tasks but achieved very limited performance on abstract reasoning. Qiming's multi-step deduction dataset, PARARULE-Plus, is part of OpenAI Evals. Progress is real: GDPval went from 47.6% to 70.9% in three months. But each level's headline number overstates the next level. The five findings that follow look different depending on the level you stand on.</aside>
 </section>
 
-<!-- === 10. FINDING 1: ATTENTION === -->
-<section class="slide" data-title="Finding 1">
+<!-- === 10. ATTENTION === -->
+<section class="slide" data-title="Attention">
   <div class="frame">
-    <div class="kicker reveal">Finding 1 of 5</div>
+    <div class="kicker reveal">What the data shows</div>
     <h2 class="reveal">Attention</h2>
     <div class="finding-grid">
       <div class="bar-block reveal">
@@ -501,7 +498,7 @@ body.export .info, body.export .src-pop { display: none !important; }
         <div class="bar-row"><div class="lbl"><span>Stars held by the top 10% of repos</span><b>98%</b></div><div class="bar"><span style="--w:98%"></span></div></div>
       </div>
       <div class="bar-block reveal">
-        <div class="note">1,024 GitHub repos behind 2,940 new benchmark releases from the last 90 days. Attention is a power law: a handful of benchmarks get almost all of it.</div>
+        <div class="note">1,024 GitHub repos behind 2,940 new benchmark releases in 90 days. A handful of benchmarks get almost all the attention.</div>
         <div class="note">Stars measure attention, not quality. The benchmark your product needs may be in the 70%.</div>
       </div>
     </div>
@@ -510,47 +507,47 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">This is where the record starts to say something. Of the 1,024 repos we have facts for, 70% have zero stars. The top 1%, about ten repos, hold 78% of all stars. If your team discovers benchmarks through what is trending, you are sampling the top 1%. Careful: stars are attention, not quality.</aside>
 </section>
 
-<!-- === 11. FINDING 2: PAPER SIGNAL === -->
-<section class="slide" data-title="Finding 2">
+<!-- === 11. PAPERS === -->
+<section class="slide" data-title="Papers">
   <div class="frame">
-    <div class="kicker reveal">Finding 2 of 5</div>
+    <div class="kicker reveal">What the data shows</div>
     <h2 class="reveal">Papers</h2>
     <div class="stats" style="grid-template-columns:repeat(3,1fr)">
       <div class="stat reveal"><div class="n" style="font-size:76px">8.5★ <span style="color:var(--ink-soft);font-weight:400">vs</span> 0★</div><div class="l">median stars, repos with an arXiv paper vs without</div></div>
       <div class="stat hot reveal"><div class="n">21 of 29</div><div class="l">repos with 100+ stars have a paper</div></div>
-      <div class="stat reveal"><div class="n">14%</div><div class="l">of repos in the cohort have a paper</div></div>
+      <div class="stat reveal"><div class="n">14%</div><div class="l">of recent benchmark repos have a paper</div></div>
     </div>
     <ul class="points" style="margin-top:48px">
-      <li class="reveal"><b>This is an association, not a cause.</b> A paper and stars can both come from a well-resourced team.</li>
-      <li class="reveal"><b>For your team:</b> a paper-less benchmark is not wrong, but its setup is harder to check.</li>
+      <li class="reveal"><b>Correlation, not cause.</b> Well-resourced teams tend to get both papers and stars.</li>
+      <li class="reveal"><b>For your team:</b> a benchmark without a paper isn’t wrong, just harder to check.</li>
     </ul>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
-  <aside class="notes">Paper repos are one in seven of the cohort (146 with a paper, 878 without) but 21 of the 29 that reached 100 stars. Say releases versus repos clearly: 2,940 releases come from 1,081 repos. Median 8.5 versus 0. Say the caveat out loud: association. The practical reading for industry: a paper makes the setup easier to check.</aside>
+  <aside class="notes">Paper repos are one in seven of the cohort (146 with a paper, 878 without) but 21 of the 29 that reached 100 stars. Say releases versus repos clearly: 2,940 releases come from 1,081 repos. Median 8.5 versus 0. Say the caveat out loud: correlation, not cause. The practical reading for industry: a paper makes the setup easier to check.</aside>
 </section>
 
-<!-- === 12. FINDING 3: DECAY === -->
-<section class="slide" data-title="Finding 3">
+<!-- === 12. ABANDONED REPOS === -->
+<section class="slide" data-title="Abandoned repos">
   <div class="frame">
-    <div class="kicker reveal">Finding 3 of 5</div>
+    <div class="kicker reveal">What the data shows</div>
     <h2 class="reveal">Abandoned repos</h2>
     <div class="stats" style="grid-template-columns:repeat(2,1fr)">
-      <div class="stat hot reveal"><div class="n">35%</div><div class="l">never pushed again after the day they were created (363 of 1,024)</div></div>
-      <div class="stat hot reveal"><div class="n">5.3%</div><div class="l">of repos are gone or made private: GitHub returns 404 (57 of 1,081)</div></div>
+      <div class="stat hot reveal"><div class="n">35%</div><div class="l">never updated after day one (363 of 1,024)</div></div>
+      <div class="stat hot reveal"><div class="n">5.3%</div><div class="l">deleted or made private: GitHub 404 (57 of 1,081)</div></div>
     </div>
     <ul class="points" style="margin-top:48px">
-      <li class="reveal"><b>A finished benchmark can be pushed once.</b> One-day repos measure activity, not quality.</li>
-      <li class="reveal"><b>A missing repo is a dead citation.</b> Radar now lists gone and archived repos without ranking them.</li>
+      <li class="reveal"><b>A finished benchmark can be uploaded once.</b> One-day repos show activity, not quality.</li>
+      <li class="reveal"><b>A missing repo is a dead citation.</b> Radar lists deleted and archived repos unranked.</li>
     </ul>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
   <aside class="notes">One in three new benchmark repos never gets a second day of commits. And 57 of 1,081 repos are gone: a 404 on the endpoint that follows renames, so these are not renames. They were deleted or made private. If a decision rests on a benchmark, check that its repo still exists.</aside>
 </section>
 
-<!-- === 13. FINDING 4: SATURATION === -->
-<section class="slide" data-title="Finding 4">
+<!-- === 13. SATURATION === -->
+<section class="slide" data-title="Saturation">
   <div class="frame">
-    <div class="kicker reveal">Finding 4 of 5</div>
+    <div class="kicker reveal">What the data shows</div>
     <h2 class="reveal">Saturation</h2>
     <div class="split" style="grid-template-columns:600px 1fr">
       <div class="bar-block reveal">
@@ -568,63 +565,63 @@ body.export .info, body.export .src-pop { display: none !important; }
   <aside class="notes">Live demo: on the Saturation page, type SWE-bench Verified and open its score history to show where the best score flattens; this recording is the fallback. One leaderboard, LLM Stats, 111 reported scores. The best reported score went from 16.8 in May 2024 to 95.0 in June 2026, as dated by LLM Stats. 65 of the 111 are 70 or higher, so the top is crowded. Saturated does not mean solved; it can mean the test stopped measuring the hard part. These are reported scores from one source, not a cross-source saturation metric.</aside>
 </section>
 
-<!-- === 14. FINDING 5: AUDITS === -->
-<section class="slide" data-title="Finding 5">
+<!-- === 14. AUDITS: JUNE KIM === -->
+<section class="slide" data-title="Independent audits: June Kim">
   <div class="frame">
-    <div class="kicker reveal">Finding 5 of 5</div>
-    <h2 class="reveal">Audits</h2>
+    <div class="kicker reveal">Independent audits · June Kim</div>
+    <h2 class="reveal">Broken tasks and graders</h2>
     <div class="cards">
-      <div class="card reveal"><h3>SWE-bench Pro</h3><div class="big">109 of 728</div><p>public tasks underdetermined (15.0% floor); 3 gold patches fail the benchmark's own verifier.</p><p class="first">Published June 21, 2026: 17 days before OpenAI's audit (July 8) estimated ~30% of tasks broken.</p></div>
-      <div class="card reveal"><h3>Terminal-Bench 2.1</h3><div class="big">40 of 83</div><p>gold-passing tasks still pass after a careless in-workspace deletion.</p></div>
-      <div class="card reveal"><h3>DeepSWE</h3><div class="big">4 of 113</div><p>reference solutions fail their own verifiers (v1.0). The v1.1 re-grade fixed 3 of them.</p></div>
+      <div class="card reveal"><h3>SWE-bench Pro</h3><div class="big">109 of 728</div><p>public tasks lack enough detail to solve (at least 15%); 3 official solutions fail the benchmark’s own grader.</p><p class="first">Published June 21, 2026 — 17 days before OpenAI’s audit (July 8) estimated ~30% broken.</p></div>
+      <div class="card reveal"><h3>Terminal-Bench 2.1</h3><div class="big">40 of 83</div><p>passing tasks still pass the grader even after deleting files in the workspace.</p></div>
+      <div class="card reveal"><h3>DeepSWE</h3><div class="big">4 of 113</div><p>official solutions fail their own graders (v1.0). v1.1 fixed 3 of them.</p></div>
     </div>
     <ul class="points" style="margin-top:40px">
-      <li class="reveal"><b>Radar lists 9 audits of 8 benchmarks, all by June Kim:</b> also ProgramBench, MirrorCode, FrontierCode, SlopCodeBench, and Frontier-Bench.</li>
+      <li class="reveal"><b>June Kim also audited five more coding benchmarks:</b> ProgramBench, MirrorCode, FrontierCode, SlopCodeBench, and Frontier-Bench.</li>
     </ul>
-    <div class="source reveal">Sources: june.kim · GitHub · Zenodo</div>
+    <div class="source reveal">june.kim · GitHub · Zenodo</div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
-  <aside class="notes">How a score was produced matters as much as the number. Independent audits re-run the setup. These are the audit's findings, not Radar's. SWE-bench Pro: at least 15% of public tasks underdetermined. June published this on June 21, 2026, 17 days before OpenAI's own audit on July 8 estimated about 30% of tasks broken. The two measure different defect types, so do not add or compare the percentages. Terminal-Bench 2.1: a careless deletion goes unnoticed on 40 of 83 tasks. DeepSWE: four reference solutions failed their own verifiers, and the v1.1 re-grade fixed three. Radar shows the audit next to the scores it examines. Credit June Kim.</aside>
+  <aside class="notes">How a score was produced matters as much as the number. Independent audits re-run the setup. These are the audit's findings, not Radar's. SWE-bench Pro: at least 15% of public tasks underspecified. June published this on June 21, 2026, 17 days before OpenAI's own audit on July 8 estimated about 30% of tasks broken. The two measure different defect types, so do not add or compare the percentages. Terminal-Bench 2.1: deleting workspace files goes unnoticed on 40 of 83 tasks. DeepSWE: four reference solutions failed their own verifiers, and the v1.1 re-grade fixed three. Radar shows the audit next to the scores it examines. Credit June Kim.</aside>
 </section>
 
-<!-- === 15. AUDITS, CONTINUED === -->
-<section class="slide" data-title="Finding 5, continued">
+<!-- === 15. AUDITS: BENCHMARKS' LAST EXAM === -->
+<section class="slide" data-title="Independent audits: Benchmarks’ Last Exam">
   <div class="frame">
-    <div class="kicker reveal">Finding 5 of 5, continued · Audits by James Zhu</div>
+    <div class="kicker reveal">Independent audits · James Zhu</div>
     <h2 class="reveal">Benchmarks’ Last Exam</h2>
     <div class="cards">
-      <div class="card reveal"><h3>Terminal-Bench 4.0</h3><div class="big">50 of 66</div><p>tasks refused: a confirmed material defect in the task or its grading (75.8%).</p></div>
-      <div class="card reveal"><h3>Harvey Legal Agent Benchmark</h3><div class="big">71 of 100</div><p>tasks refused. AutomationBench 1.0.6: also 71 of 100.</p></div>
-      <div class="card reveal"><h3>HLE-Diamond</h3><div class="big">5 of 100</div><p>tasks refused; AA-Omniscience v1.1: 1 of 100. Refusal rates differ widely across benchmarks.</p></div>
+      <div class="card reveal"><h3>Terminal-Bench 4.0</h3><div class="big">50 of 66</div><p>tasks failed review: broken task or grader (75.8%).</p></div>
+      <div class="card reveal"><h3>Harvey Legal Agent Benchmark</h3><div class="big">71 of 100</div><p>tasks failed review. AutomationBench 1.0.6: also 71 of 100.</p></div>
+      <div class="card reveal"><h3>HLE-Diamond</h3><div class="big">5 of 100</div><p>tasks failed review; AA-Omniscience v1.1: 1 of 100. Defect rates vary widely.</p></div>
     </div>
     <ul class="points" style="margin-top:40px">
-      <li class="reveal"><b>Across 8 benchmarks: 336 of 749 reviewed tasks refused and 67 doubtful,</b> in five failure classes from wrong reference answers to scoring bypasses and answer leakage.</li>
+      <li class="reveal"><b>Across 8 benchmarks: 336 of 749 tasks failed review and 67 were doubtful</b> — from wrong answers to grader bypasses and answer leakage.</li>
     </ul>
     <div class="source reveal"><a style="color:inherit" href="https://benchmarks-last-exam.com/">benchmarks-last-exam.com</a></div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
-  <aside class="notes">A second independent auditor. James Zhu's Benchmarks' Last Exam reviews each task's statement, environment, reference answer and grader, and marks it accepted, doubtful, or refused. Refused means a confirmed material defect. Terminal-Bench 4.0: 50 of 66 refused. Harvey's legal agent benchmark and AutomationBench: 71 of 100 each. But HLE-Diamond had 5 of 100 refused and AA-Omniscience 1 of 100, so refusal rates differ widely from one benchmark to the next. These are the reviews' findings, not Radar's. DeepSWE appears in both audits, but June's count covers reference solutions in v1.0 and this review covers task-level defects in v1.1, so do not compare the numbers. Credit James Zhu.</aside>
+  <aside class="notes">A second independent auditor. James Zhu's Benchmarks' Last Exam reviews each task's statement, environment, reference answer and grader, and marks it accepted, doubtful, or refused. Refused means a confirmed material defect. Terminal-Bench 4.0: 50 of 66 refused. Harvey's legal agent benchmark and AutomationBench: 71 of 100 each. But HLE-Diamond had 5 of 100 refused and AA-Omniscience 1 of 100, so defect rates differ widely from one benchmark to the next. These are the reviews' findings, not Radar's. DeepSWE appears in both audits, but June's count covers reference solutions in v1.0 and this review covers task-level defects in v1.1, so do not compare the numbers. Credit James Zhu.</aside>
 </section>
 
 <!-- === 16. CENSUS: 13 LEVELS OF AI BENCHMARKS === -->
 <section class="slide" data-title="13 Levels of AI Benchmarks">
   <div class="frame">
-    <div class="kicker reveal">Census · 13 Levels of AI Benchmarks</div>
+    <div class="kicker reveal">13 Levels of AI Benchmarks</div>
     <h2 class="reveal">Hard is not the same as unknown</h2>
     <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-top:40px">
-      <div class="stat reveal"><div class="n">74.0%</div><div class="l">of levelled new benchmarks still score a single answer to a question. The share did not fall from August to November.</div></div>
-      <div class="stat hot reveal"><div class="n">1 of 4,631</div><div class="l">levelled benchmarks reaches L9 or above: a question whose answer nobody held when it was posed.</div></div>
+      <div class="stat reveal"><div class="n">74.0%</div><div class="l">of 4,631 new benchmarks still score a single known answer. That share did not fall from August to November.</div></div>
+      <div class="stat hot reveal"><div class="n">1 of 4,631</div><div class="l">reaches L9 or above: a question whose answer nobody knew when it was asked.</div></div>
     </div>
     <ol class="ladder bands">
-      <li class="reveal"><span class="lv">L0–L2</span><span class="nm">A single held answer</span><span>Retrieval, closed-form reasoning, expert questions</span></li>
+      <li class="reveal"><span class="lv">L0–L2</span><span class="nm">A single known answer</span><span>Retrieval, closed-form reasoning, expert questions</span></li>
       <li class="reveal"><span class="lv">L3–L5</span><span class="nm">Inside an environment</span><span>Real code, long agent tasks, whole jobs</span></li>
       <li class="reveal"><span class="lv">L6–L8</span><span class="nm">Research and evaluation</span><span>Testing the tests, reproducing research, self-improvement: outcomes already known</span></li>
-      <li class="reveal"><span class="lv">L9+</span><span class="nm">Answers nobody held</span><span>Open problems, forecasts, chaotic systems, Laplace’s demon</span></li>
+      <li class="reveal"><span class="lv">L9+</span><span class="nm">Answers nobody knew</span><span>Open problems, forecasts, chaotic systems, Laplace’s demon</span></li>
     </ol>
-    <div class="source reveal">13 Levels of AI Benchmarks · <a style="color:inherit" href="https://doi.org/10.5281/zenodo.24616508">doi:10.5281/zenodo.24616508</a> · 33,735 records</div>
+    <div class="source reveal"><a style="color:inherit" href="https://doi.org/10.5281/zenodo.24616508">doi:10.5281/zenodo.24616508</a> · 33,735 records</div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
-  <aside class="notes">This is the same ladder from slides 7 and 8, now counted. The paper puts every record Benchmark Radar collected from July to November, 33,735 of them, on one thirteen-level scale; 4,631 benchmarks received a level. Three in four levelled new benchmarks, 74.0 percent, still score a single answer to a question, and that share did not fall from August to November. Only one of the 4,631 reaches Level 9 or above, where nobody held the answer when the question was posed. Hard is not the same as unknown: Humanity's Last Exam is hard, but someone wrote down every answer. This is also why the audit findings belong in this talk. Audits sit at Level 6, Testing the tests: they check whether a score means what it claims. The paper is sole-author, released this week, on Zenodo and GitHub.</aside>
+  <aside class="notes">This is the same ladder from slides 7 and 8, now counted. The paper puts every record Benchmark Radar collected from July to November, 33,735 of them, on one thirteen-level scale; 4,631 benchmarks received a level. Three in four new benchmarks, 74.0 percent, still score a single answer to a question, and that share did not fall from August to November. Only one of the 4,631 reaches Level 9 or above, where nobody held the answer when the question was posed. Hard is not the same as unknown: Humanity's Last Exam is hard, but someone wrote down every answer. This is also why the audit slides belong in this talk. Audits sit at Level 6, Testing the tests: they check whether a score means what it claims. The paper is sole-author, released this week, on Zenodo and GitHub.</aside>
 </section>
 
 <!-- === 17. TAKE HOME === -->
@@ -633,9 +630,9 @@ body.export .info, body.export .src-pop { display: none !important; }
     <div class="kicker reveal">Take home</div>
     <h2 class="reveal">A six-step check</h2>
     <div class="method">
-      <div class="reveal"><div class="k">01</div><h3>Discover wide</h3><p>Start from the full landscape, not from what is trending.</p></div>
-      <div class="reveal"><div class="k">02</div><h3>Check the level</h3><p>Find its KW-Bench level, so you know whether a passing score means the answer was already held.</p></div>
-      <div class="reveal"><div class="k">03</div><h3>Check provenance</h3><p>Find the paper, the repo, and who reported each score. Confirm the repo still exists.</p></div>
+      <div class="reveal"><div class="k">01</div><h3>Search wide</h3><p>Start from the full landscape, not from what is trending.</p></div>
+      <div class="reveal"><div class="k">02</div><h3>Check the level</h3><p>Find its level (L0–L12), so you know whether the answer was already known.</p></div>
+      <div class="reveal"><div class="k">03</div><h3>Check the source</h3><p>Find the paper, the repo, and who reported each score. Confirm the repo still exists.</p></div>
       <div class="reveal"><div class="k">04</div><h3>Check saturation</h3><p>Ask whether it still separates your candidate models.</p></div>
       <div class="reveal"><div class="k">05</div><h3>Check audits</h3><p>Look for an independent recheck before you rely on it.</p></div>
       <div class="reveal"><div class="k">06</div><h3>Schedule retirement</h3><p>Decide in advance when the eval gets dropped, and write the date down.</p></div>
@@ -670,9 +667,9 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2 class="reveal">Let your agent draft Related Work</h2>
     <div class="split ask">
       <ul class="steps reveal">
-        <li><div><b>Install once.</b>One command adds the Benchmark Radar Skill to your coding agent.</div></li>
-        <li><div><b>Name your themes.</b>Ask your agent for a Related Work section, one paragraph per theme.</div></li>
-        <li><div><b>Get LaTeX and BibTeX.</b>A cited Related Work draft and the missing BibTeX entries, ready to edit.</div></li>
+        <li><div><b>Install once</b>One command adds Benchmark Radar to your coding agent.</div></li>
+        <li><div><b>Name your themes</b>Ask your agent for a Related Work section, one paragraph per theme.</div></li>
+        <li><div><b>Get LaTeX and BibTeX</b>A cited Related Work draft and the missing BibTeX entries, ready to edit.</div></li>
       </ul>
 <pre class="code reveal"><span class="p">$</span> npx skills add ktwu01/benchmark-radar --skill benchmark-radar</pre>
     </div>
@@ -793,12 +790,12 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2 class="reveal">Acknowledgments</h2>
     <div class="cards ack-cards" style="grid-template-columns:repeat(3,1fr)">
       <div class="card reveal"><h3>Prahitha Movva and Cohere Labs</h3><p>For hosting this talk in the Open Science Community.</p></div>
-      <div class="card reveal"><h3>June Kim</h3><p>Independent audits of SWE-bench Pro, Terminal-Bench 2.1, DeepSWE, and five more benchmarks: the evidence behind Finding 5.</p></div>
-      <div class="card reveal"><h3>James Zhu</h3><p>Founder of Benchmarks’ Last Exam: task-by-task reviews of Terminal-Bench 4.0, HLE-Diamond, and six more benchmarks, the second audit behind Finding 5.</p></div>
+      <div class="card reveal"><h3>June Kim</h3><p>Independent audits of SWE-bench Pro, Terminal-Bench 2.1, DeepSWE, and five more benchmarks.</p></div>
+      <div class="card reveal"><h3>James Zhu</h3><p>Benchmarks’ Last Exam: task-by-task audits of Terminal-Bench 4.0, HLE-Diamond, and six more benchmarks.</p></div>
     </div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
-  <aside class="notes">Read all three names. Thank Prahitha and Cohere Labs again for hosting. June Kim's audits and James Zhu's Benchmarks' Last Exam reviews are the work behind Finding 5; Radar only links them. The sixteen authors are on the title slide. Then say out loud: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere.</aside>
+  <aside class="notes">Read all three names. Thank Prahitha and Cohere Labs again for hosting. June Kim's audits and James Zhu's Benchmarks' Last Exam reviews are the independent audit work in this talk; Radar only links them. The sixteen authors are on the title slide. Then say out loud: Martin Ma at Thinking Machines Lab says hi to Brydon Eastman at Cohere.</aside>
 </section>
 
 <!-- === 23. Q&A === -->
