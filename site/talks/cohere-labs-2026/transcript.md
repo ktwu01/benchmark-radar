@@ -1,7 +1,7 @@
 # Transcript — Benchmark Radar: Keeping a Living Map of AI Evaluation
 
 Cohere Labs Open Science Community · November 29, 2026 · Koutian Wu  
-Slides: [`index.html`](index.html) (`#1`–`#23`)
+Slides: [`index.html`](index.html) (`#1`–`#22`)
 
 ---
 
@@ -53,7 +53,7 @@ At Levels 6 and 7, we test the tests themselves — where audits sit — and rep
 
 Above Level 7, the ladder keeps going, and the right column shows how thin our coverage is today. Self-improvement tests are still fixed engineering tasks. Open problems only have a real foothold in math, where a verifier can check a brand-new proof. Forecasting covers future events, weather tests mostly score past data, and Level 12 — Laplace's demon — is the honest ceiling no test can reach.
 
-Big credit to Hejia Geng and the AItonomy Foundation's AI4S Benchmark Index Tree for the stage names and that science count at the bottom, plus Jakub Pachocki and Brian Keating's Artificial Einstein Test. Quick disclosure: I'm a co-author of ResearchClawBench on the last slide. If your team builds evals, almost all the open space is at the top of this ladder.
+Big credit to Hejia Geng and the AItonomy Foundation's AI4S Benchmark Index Tree for the stage names and that science count at the bottom, plus Jakub Pachocki and Brian Keating's Artificial Einstein Test. Quick disclosure: I'm a co-author of ResearchClawBench on the previous slide. If your team builds evals, almost all the open space is at the top of this ladder.
 
 ## 9. What changes as you climb
 
@@ -143,4 +143,4 @@ One quick hi to pass along: Martin Ma at Thinking Machines Lab says hi to Brydon
 
 ## 22. Questions
 
-I'll leave this question up for Q&A: which eval does your team trust most, and when did you last check it? I'm also looking for my next role in AI evaluation starting February 2027 — if your team is hiring or can refer me, please email me at ktwu@utexas.edu. Thanks everyone — happy to take questions!
+I'll leave this question up for Q&A: which eval does your team trust most, and when did you last check it? I'm also open to work: AI evaluation roles, starting February 2027. Before this, Tencent Hunyuan offered me an AI for Science data and evaluation internship. If your team is hiring, or you can refer me, please email me at ktwu@utexas.edu. Thanks everyone — happy to take questions!
