@@ -79,6 +79,11 @@ _ELSEWHERE: tuple[tuple[str, str, str], ...] = (
         "How the catalog is collected, scored, and kept current, written up on arXiv.",
     ),
     (
+        "Benchmarks' First Exam (BFE 1.0)",
+        "https://benchmarkfirstexam.com/",
+        "Thirteen-level taxonomy (L0–L12) and census of 33,735 Benchmark Radar records.",
+    ),
+    (
         "Download the full dataset",
         "https://huggingface.co/datasets/ktwu01/benchmark-radar",
         "The benchmark catalog, scores, and daily discovery records.",
@@ -136,6 +141,11 @@ _INSIDE: tuple[tuple[str, str, str], ...] = (
         MEDIA_PATH,
         "Media",
         "Read press, paper summaries, and community posts about the project",
+    ),
+    (
+        "/talks/",
+        "Talks",
+        "Slides and spoken transcripts from Benchmark Radar talks",
     ),
 )
 
