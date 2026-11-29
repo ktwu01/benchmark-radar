@@ -548,7 +548,27 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/saturation</span><span class="pg"></span></div>
 </section>
 
-<!-- === 14. AUDITS: JUNE KIM === -->
+<!-- === 14. CENSUS: BENCHMARKS' FIRST EXAM === -->
+<section class="slide" data-title="Benchmarks’ First Exam">
+  <div class="frame">
+    <div class="kicker reveal">13 Levels of AI Benchmarks · Hard is not the same as unknown</div>
+    <h2 class="reveal">Benchmarks’ First Exam</h2>
+    <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-top:40px">
+      <div class="stat reveal"><div class="n">74.0%</div><div class="l">of 2,555 new benchmarks still score a single known answer (90.4% in catalogs). That share did not fall from August to November.</div></div>
+      <div class="stat hot reveal"><div class="n">1 of 4,631</div><div class="l">benchmarks with a level (1 of 4,525 deduplicated) reaches L9 or above: a question whose answer nobody knew when it was asked.</div></div>
+    </div>
+    <ol class="ladder bands">
+      <li class="reveal"><span class="lv">L0–L2</span><span class="nm">A single known answer</span><span>Retrieval, quiz questions, expert-level questions</span></li>
+      <li class="reveal"><span class="lv">L3–L5</span><span class="nm">Inside an environment</span><span>Real coding work, long agent tasks, whole jobs</span></li>
+      <li class="reveal"><span class="lv">L6–L8</span><span class="nm">Research and evaluation</span><span>Testing the tests (audits), reproducing research, self-improvement</span></li>
+      <li class="reveal"><span class="lv">L9+</span><span class="nm">Answers nobody knew</span><span>Open problems, hidden facts, chaotic systems, Laplace’s demon</span></li>
+    </ol>
+    <div class="source reveal"><a style="color:inherit" href="https://benchmarkfirstexam.com" target="_blank" rel="noopener">benchmarkfirstexam.com</a> · <a style="color:inherit" href="https://doi.org/10.5281/zenodo.24616507" target="_blank" rel="noopener">doi:10.5281/zenodo.24616507</a> · <a style="color:inherit" href="https://www.alphaxiv.org/abs/2611.ai-benchmarks-difficulty-levels" target="_blank" rel="noopener">alphaXiv</a> · 33,735 records</div>
+  </div>
+  <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
+</section>
+
+<!-- === 15. AUDITS: JUNE KIM === -->
 <section class="slide" data-title="Independent audits: June Kim">
   <div class="frame">
     <div class="kicker reveal">Independent audits · June Kim</div>
@@ -566,7 +586,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 15. AUDITS: BENCHMARKS' LAST EXAM === -->
+<!-- === 16. AUDITS: BENCHMARKS' LAST EXAM === -->
 <section class="slide" data-title="Independent audits: Benchmarks’ Last Exam">
   <div class="frame">
     <div class="kicker reveal">Independent audits · James Zhu</div>
@@ -584,26 +604,6 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 16. CENSUS: 13 LEVELS OF AI BENCHMARKS === -->
-<section class="slide" data-title="13 Levels of AI Benchmarks">
-  <div class="frame">
-    <div class="kicker reveal">13 Levels of AI Benchmarks</div>
-    <h2 class="reveal">Hard is not the same as unknown</h2>
-    <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-top:40px">
-      <div class="stat reveal"><div class="n">74.0%</div><div class="l">of 4,631 new benchmarks still score a single known answer. That share did not fall from August to November.</div></div>
-      <div class="stat hot reveal"><div class="n">1 of 4,631</div><div class="l">reaches L9 or above: a question whose answer nobody knew when it was asked.</div></div>
-    </div>
-    <ol class="ladder bands">
-      <li class="reveal"><span class="lv">L0–L2</span><span class="nm">A single known answer</span><span>Retrieval, closed-form reasoning, expert questions</span></li>
-      <li class="reveal"><span class="lv">L3–L5</span><span class="nm">Inside an environment</span><span>Real code, long agent tasks, whole jobs</span></li>
-      <li class="reveal"><span class="lv">L6–L8</span><span class="nm">Research and evaluation</span><span>Testing the tests, reproducing research, self-improvement: outcomes already known</span></li>
-      <li class="reveal"><span class="lv">L9+</span><span class="nm">Answers nobody knew</span><span>Open problems, forecasts, chaotic systems, Laplace’s demon</span></li>
-    </ol>
-    <div class="source reveal"><a style="color:inherit" href="https://doi.org/10.5281/zenodo.24616508">doi:10.5281/zenodo.24616508</a> · 33,735 records</div>
-  </div>
-  <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
-</section>
-
 <!-- === 17. TAKE HOME === -->
 <section class="slide" data-title="Take home">
   <div class="frame">
@@ -611,7 +611,7 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2 class="reveal">A six-step check</h2>
     <div class="method">
       <div class="reveal"><div class="k">01</div><h3>Search wide</h3><p>Start from the full landscape, not from what is trending.</p></div>
-      <div class="reveal"><div class="k">02</div><h3>Check the level</h3><p>Find its level (L0–L12), so you know whether the answer was already known.</p></div>
+      <div class="reveal"><div class="k">02</div><h3>Check the level</h3><p>Find its Benchmarks’ First Exam level (L0–L12), so you know whether the answer was already known.</p></div>
       <div class="reveal"><div class="k">03</div><h3>Check the source</h3><p>Find the paper, the repo, and who reported each score. Confirm the repo still exists.</p></div>
       <div class="reveal"><div class="k">04</div><h3>Check saturation</h3><p>Ask whether it still separates your candidate models.</p></div>
       <div class="reveal"><div class="k">05</div><h3>Check audits</h3><p>Look for an independent recheck before you rely on it.</p></div>

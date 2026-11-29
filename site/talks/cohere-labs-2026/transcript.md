@@ -59,21 +59,21 @@ One in three new benchmark repos never gets a second day of commits. And 57 of 1
 
 One leaderboard, LLM Stats, 111 reported scores. The best score climbed from 16.8 in May 2024 to 95.0 in June 2026, as dated by LLM Stats. 65 of the 111 are 70 or higher, so the top is crowded. Saturated does not mean solved; it can mean the test stopped measuring the hard part. Note: these are reported scores from one source, not a cross-source saturation metric.
 
-## 14. Broken tasks and graders (June Kim)
+## 14. Benchmarks’ First Exam
+
+This is the same ladder from slides 7 and 8, now counted. Benchmarks' First Exam — my sole-author paper, live at benchmarkfirstexam.com, Zenodo, and alphaXiv — places all 33,735 records Benchmark Radar collected from July to November on a 13-level scale that grades what a benchmark actually tests; 4,631 records received a level (4,525 after exact-identifier deduplication). Three in four new benchmarks — 74.0% of 2,555 — still score a single known answer (90.4% in catalogs), and that share did not fall from August to November. Only 1 of the 4,631 reaches Level 9 or above, where nobody knew the answer when the question was asked. Hard is not the same as unknown: Humanity's Last Exam is hard, yet someone wrote down every answer. First Exam sets the frame at the start of the line; next come independent audits at Level 6, Testing the tests — June Kim, then James Zhu's Benchmarks' Last Exam — checking whether the tasks and graders actually hold up.
+
+## 15. Broken tasks and graders (June Kim)
 
 How a score was produced matters as much as the number. Independent audits re-run the setup; these are the auditor's findings, not Radar's. SWE-bench Pro: at least 15% of public tasks underspecified — June published this on June 21, 2026, 17 days before OpenAI's July 8 audit estimated about 30% broken. The two measure different defect types, so don't add or compare the percentages. Terminal-Bench 2.1: deleting workspace files goes unnoticed on 40 of 83 tasks. DeepSWE: 4 official solutions failed their own graders in v1.0, and v1.1 fixed 3. Radar shows the audit next to the scores it examines. Credit June Kim.
 
-## 15. Benchmarks’ Last Exam (James Zhu)
+## 16. Benchmarks’ Last Exam (James Zhu)
 
-A second independent auditor. James Zhu's Benchmarks' Last Exam reviews each task's statement, environment, reference answer, and grader, and marks it accepted, doubtful, or failed/refused (confirmed material defect). Terminal-Bench 4.0: 50 of 66 failed. Harvey's legal agent benchmark and AutomationBench: 71 of 100 each. Meanwhile HLE-Diamond had 5 of 100 and AA-Omniscience 1 of 100, so defect rates vary widely across benchmarks. These are the reviews' findings, not Radar's. DeepSWE appears in both audits, but June's count covers official solutions in v1.0 and James's covers task-level defects in v1.1, so don't compare the numbers. Credit James Zhu.
-
-## 16. Hard is not the same as unknown
-
-This is the same ladder from slides 7 and 8, now counted. My sole-author paper, released this week on Zenodo and GitHub, puts all 33,735 records Benchmark Radar collected from July to November on the 13-level scale; 4,631 benchmarks received a level. Three in four — 74.0% — still score a single known answer, and that share did not fall from August to November. Only 1 of the 4,631 reaches Level 9 or above, where nobody knew the answer when the question was asked. Hard is not the same as unknown: Humanity's Last Exam is hard, yet someone wrote down every answer. This is also why the audit slides belong in this talk: audits sit at Level 6, Testing the tests — checking whether a score means what it claims.
+A second independent auditor, and the audit in action after Benchmarks' First Exam. James Zhu's Benchmarks' Last Exam reviews 749 tasks across eight frontier benchmarks — each task's statement, environment, reference answer, and grader — and marks it accepted, doubtful, or failed/refused (confirmed material defect). Terminal-Bench 4.0: 50 of 66 failed. Harvey's legal agent benchmark and AutomationBench: 71 of 100 each. Meanwhile HLE-Diamond had 5 of 100 and AA-Omniscience 1 of 100, so defect rates vary widely across benchmarks. These are the reviews' findings, not Radar's. DeepSWE appears in both audits, but June's count covers official solutions in v1.0 and James's covers task-level defects in v1.1, so don't compare the numbers. Credit James Zhu.
 
 ## 17. A six-step check
 
-Each step ties back to what we just saw. Search wide, because attention is a power law. Check the level, because below Level 9 the answer was already known. Check the source, because many repos go quiet or disappear. Check saturation. Check audits. Then schedule retirement — the step teams skip. Radar helps with the first five; the sixth is a team decision.
+Each step ties back to what we just saw. Search wide, because attention is a power law. Check the Benchmarks' First Exam level, because below Level 9 the answer was already known. Check the source, because many repos go quiet or disappear. Check saturation. Check audits. Then schedule retirement — the step teams skip. Radar helps with the first five; the sixth is a team decision.
 
 ## 18. Let your agent draft Related Work
 
