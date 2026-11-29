@@ -229,7 +229,7 @@ Sources:
 - 16.8 → 95.0 · best reported SWE-bench Verified score, May 2024 → June 2026
 - 65 of 111 · reported scores are 70 or higher
 - Saturated is not solved. A crowded top means the test separates fewer models, not that the task is done.
-- SWE-Bench Verified, LLM Stats leaderboard, Benchmark Radar Saturation page. Counts Nov 13, 2026; recording Nov 28, 2026.
+- SWE-Bench Verified, LLM Stats leaderboard, Benchmark Radar Saturation page.
 
 ![Animated SWE-Bench Verified score history on LLM Stats: reported scores fill in by model release date, and the best reported score climbs to 95](assets/swe-verified-saturation.gif)
 
