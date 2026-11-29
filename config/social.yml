@@ -212,7 +212,7 @@ social:
 
       1. Benchmarks' First Exam: 13 Levels of AI Benchmarks (BFE 1.0)
          EN: Hard is not the same as unknown. We placed 33,735 Benchmark Radar records (Jul-Nov 2026) on Benchmarks' First Exam (L0-L12): 74.0% of 2,555 levelled new benchmarks still score a single known answer, and only 1 of 4,525 deduplicated levelled benchmarks reaches L9+ (unknown answers). Site + rubric: https://benchmarkfirstexam.com | Zenodo: https://doi.org/10.5281/zenodo.24616507 | alphaXiv: https://www.alphaxiv.org/abs/2611.ai-benchmarks-difficulty-levels | Repo: https://github.com/ktwu01/benchmark-first-exam
-         ZH: 难和未知不是一回事。我们用 Benchmarks' First Exam (BFE 1.0, L0-L12) 普查了 Benchmark Radar 33,735 条记录：74.0% 的新基准仍在考单一已知答案，4,525 条去重已分级基准里只有 1 条达到 L9+（未知答案）。主页：https://benchmarkfirstexam.com | Zenodo：https://doi.org/10.5281/zenodo.24616507
+         ZH: 难和未知不是一回事。我们用 Benchmarks' First Exam (BFE 1.0, L0-L12) 普查了 Benchmark Radar 33,735 条记录：74.0% 的新 benchmark 仍在考单一已知答案，4,525 条去重已分级 benchmark 里只有 1 条达到 L9+（未知答案）。主页：https://benchmarkfirstexam.com | Zenodo：https://doi.org/10.5281/zenodo.24616507
 
       2. Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation
          EN: A living, open-source database and search engine tracking AI benchmarks across 41 public sources daily, with score provenance, saturation tracking, and an offline CLI / agent skill for Related Work. Site: https://benchmark-radar.org | arXiv: https://arxiv.org/abs/2609.11115 | GitHub: https://github.com/ktwu01/benchmark-radar
