@@ -2389,29 +2389,45 @@ def test_today_items_name_their_catalog_record_only_by_exact_unique_url(tmp_path
     assert attach_catalog_cards(dashboard, tmp_path / "missing.json") == 0
 
 
-def test_dashboard_leaves_out_declared_copies_and_counts_them(tmp_path):
-    """Issue #1232: days scored before v7 still hold declared copies. The
-    snapshot keeps them as recorded; the site leaves them out and says how many."""
+def test_dashboard_hides_a_copy_only_where_its_original_is_present(tmp_path):
+    """Issue #1232 and review on #1368: a copy whose original the radar holds
+    is left out and counted; a copy of a dataset the radar never saw stays,
+    so its benchmark is still searchable. Snapshots stay as recorded."""
     snapshot_dir = tmp_path / "snapshots"
     run = radar_run(27)
-    original = run.items[0]
+    original = replace(
+        run.items[0],
+        source="Hugging Face",
+        source_id="nvidia/cvdp-benchmark-dataset",
+        title="nvidia/cvdp-benchmark-dataset",
+        url="https://huggingface.co/datasets/nvidia/cvdp-benchmark-dataset",
+    )
     copy = replace(
         original,
-        source="Hugging Face",
         source_id="HYUKI5/nvidia__cvdp-benchmark-dataset",
         title="HYUKI5/nvidia__cvdp-benchmark-dataset",
         url="https://huggingface.co/datasets/HYUKI5/nvidia__cvdp-benchmark-dataset",
         summary="nvidia/cvdp-benchmark-dataset（複製） データの内容 CVDP ベンチマーク。",
     )
-    run.items = [original, copy]
+    lone_copy = replace(
+        original,
+        source_id="HYUKI5/acme__solo-bench",
+        title="HYUKI5/acme__solo-bench",
+        url="https://huggingface.co/datasets/HYUKI5/acme__solo-bench",
+        summary="acme/solo-bench（複製） データの内容 ベンチマーク。",
+    )
+    run.items = [original, copy, lone_copy]
     write_snapshot(run, snapshot_dir)
-    assert len(load_snapshots(snapshot_dir)[0]["evidence_items"]) == 2
+    assert len(load_snapshots(snapshot_dir)[0]["evidence_items"]) == 3
 
     data = rebuild_dashboard(snapshot_dir, tmp_path / "radar.json")
 
     day = data["days"][0]
-    assert [item["source_id"] for item in day["evidence_items"]] == [original.source_id]
-    assert day["evidence_count"] == 1
+    assert sorted(item["source_id"] for item in day["evidence_items"]) == [
+        "HYUKI5/acme__solo-bench",
+        "nvidia/cvdp-benchmark-dataset",
+    ]
     assert day["declared_copies_hidden"] == 1
-    # Nor does the corpus behind search and "all dates" hold the copy.
-    assert "HYUKI5" not in json.dumps(data["corpus"], ensure_ascii=False)
+    corpus = json.dumps(data["corpus"], ensure_ascii=False)
+    assert "HYUKI5/nvidia__cvdp-benchmark-dataset" not in corpus
+    assert "HYUKI5/acme__solo-bench" in corpus

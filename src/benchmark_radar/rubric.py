@@ -145,7 +145,11 @@ LOW_VALUE_SIGNALS: tuple[dict[str, Any], ...] = (
         # A dataset whose own card opens by naming another dataset and marking
         # itself a copy: "nvidia/cvdp-benchmark-dataset（複製） データの内容 ..."
         # (#1232). The benchmark is the original's; the copy adds a second
-        # record of it under someone else's account.
+        # record of it under someone else's account. Demoted, not suppressed:
+        # for most copies the radar holds no original, and suppressing them
+        # would make those benchmarks unsearchable (principle.md, review on
+        # #1368). A copy is hidden only where its original is in the radar;
+        # see hide_copies_of_present_originals.
         #
         # Matched against the summary alone, from its first character, so it
         # can never start in the record's own title. The name is ASCII only:
@@ -155,9 +159,9 @@ LOW_VALUE_SIGNALS: tuple[dict[str, Any], ...] = (
         # ("snips built in intents").
         "label": "declared copy of another dataset",
         "field": "summary",
-        "pattern": r"^\s*[a-z0-9_.-]+/[a-z0-9_. -]+（複製）",
+        "pattern": r"^\s*([a-z0-9_.-]+/[a-z0-9_. -]+?)\s*（複製）",
         "deduction": 30.0,
-        "action": "suppress",
+        "action": "demote",
     },
 )
 MAX_LOW_VALUE_DEDUCTION = 60.0
@@ -169,23 +173,55 @@ V6_SIGNAL_LABELS = ("paper supplement",)
 V7_SIGNAL_LABELS = ("declared copy of another dataset",)
 
 
-def declared_copy(summary: str) -> bool:
-    """Whether a record's own text declares it a copy of another dataset (#1232).
+def declared_original(summary: str) -> str | None:
+    """The dataset a record's own card declares it a copy of, if any (#1232).
 
-    The same rule the pipeline suppresses with, so the site can leave out the
-    copies that snapshots scored before v7 still hold.
+    Read with the same pattern the pipeline demotes with.
     """
     (signal,) = (s for s in LOW_VALUE_SIGNALS if s["label"] == V7_SIGNAL_LABELS[0])
-    return bool(re.search(str(signal["pattern"]), summary.lower()))
+    match = re.search(str(signal["pattern"]), summary.lower())
+    return match.group(1) if match else None
 
 
-def without_declared_copies(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """A stored day's evidence without its declared copies (#1232).
+def _dataset_key(dataset_id: str) -> str:
+    # The card writes the original's underscores as spaces, and Hub ids are
+    # case-insensitive, so "Sonos/snips built in intents" and
+    # "sonos/snips_built_in_intents" name the same dataset.
+    return re.sub(r"[\s_-]+", "-", dataset_id.strip().lower())
 
-    Every surface that reads snapshots (the site build and QueryService)
-    applies this one function, so web search and CLI/HTTP search agree.
+
+def hide_copies_of_present_originals(
+    snapshots: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """Snapshots without the declared copies whose original the radar holds.
+
+    A copy is hidden only when the dataset it names appears somewhere in the
+    snapshots, so its benchmark stays findable under the original. A copy of a
+    dataset the radar never saw stays listed (demoted from v7 on), so no
+    benchmark becomes unsearchable. Returns the snapshots and, per date, how
+    many copies were hidden. The site build and QueryService both apply this
+    one function, so web, CLI and HTTP search agree.
     """
-    return [item for item in items if not declared_copy(str(item.get("summary") or ""))]
+    present = {
+        _dataset_key(str(item.get("source_id") or ""))
+        for snapshot in snapshots
+        for item in snapshot["evidence_items"]
+    }
+
+    def duplicate(item: dict[str, Any]) -> bool:
+        original = declared_original(str(item.get("summary") or ""))
+        if original is None:
+            return False
+        key = _dataset_key(original)
+        return key in present and key != _dataset_key(str(item.get("source_id") or ""))
+
+    shown: list[dict[str, Any]] = []
+    hidden: dict[str, int] = {}
+    for snapshot in snapshots:
+        kept = [item for item in snapshot["evidence_items"] if not duplicate(item)]
+        hidden[snapshot["date"]] = len(snapshot["evidence_items"]) - len(kept)
+        shown.append({**snapshot, "evidence_items": kept})
+    return shown, hidden
 
 
 V6_SUPPRESSION_LIMIT = (
@@ -196,7 +232,8 @@ V6_SUPPRESSION_LIMIT = (
 )
 V7_SUPPRESSION_LIMIT = (
     V6_SUPPRESSION_LIMIT[: -len(".")]
-    + ". A dataset whose own card declares it a copy of another dataset is suppressed."
+    + ". A dataset whose own card declares it a copy of another dataset is demoted,"
+    " and hidden only where the radar holds the dataset it names."
 )
 V5_SUPPRESSION_LIMIT = (
     "Negative signals demote only named artifact patterns. Result indexes, "

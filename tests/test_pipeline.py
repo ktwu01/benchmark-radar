@@ -2206,9 +2206,10 @@ def test_digest_cursor_survives_failure_and_ignores_older_activity(monkeypatch):
     assert stale.discovery_state["xbsleepy"] == first.discovery_state["xbsleepy"]
 
 
-def test_a_dataset_declaring_itself_a_copy_is_suppressed():
+def test_a_dataset_declaring_itself_a_copy_is_demoted_not_suppressed():
     """Issue #1232: a Hugging Face copy whose own card names the original and
-    marks itself "（複製）" (copy) is not a second record of that benchmark."""
+    marks itself "（複製）" (copy) ranks below the original, but stays in the
+    corpus: for most copies the radar holds no original (review on #1368)."""
     taxonomy = {"benchmark": ["benchmark"], "dataset": ["dataset"]}
     now = datetime(2026, 11, 17, 1, tzinfo=UTC)
     copy = score_item(
@@ -2231,7 +2232,9 @@ def test_a_dataset_declaring_itself_a_copy_is_suppressed():
         taxonomy,
         now,
     )
-    assert copy.suppression_reasons == ["declared copy of another dataset"]
+    assert copy.suppression_reasons == []
+    assert "Demoted: declared copy of another dataset (-30 relevance)" in copy.rationale
+    assert copy.relevance_score == original.relevance_score - 30
     assert original.suppression_reasons == []
 
 

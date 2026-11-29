@@ -3275,9 +3275,10 @@ def test_trace_cli_rejects_a_non_object_provenance(tmp_path: Path, capsys) -> No
     assert "Traceback" not in captured.out + captured.err
 
 
-def test_declared_copies_are_left_out_of_cli_and_http_search(tmp_path: Path) -> None:
+def test_cli_and_http_search_hide_only_copies_of_present_originals(tmp_path: Path) -> None:
     """Issue #1232: QueryService applies the site build's copy filter, so web
-    search, CLI and HTTP search all agree."""
+    search, CLI and HTTP search all agree: a copy of a present original is
+    hidden, a copy of an absent one is kept."""
     paths = _catalog(tmp_path)
     generated_at = datetime(2026, 8, 30, 8, 0, tzinfo=UTC)
 
@@ -3302,6 +3303,8 @@ def test_declared_copies_are_left_out_of_cli_and_http_search(tmp_path: Path) -> 
                     "HYUKI5/nvidia__cvdp-benchmark-dataset",
                     "nvidia/cvdp-benchmark-dataset（複製） データの内容 CVDP ベンチマーク。",
                 ),
+                # Its original is not in the radar, so it stays findable.
+                hub("HYUKI5/acme__cvdp-solo", "acme/cvdp-solo（複製） データの内容 ベンチマーク。"),
             ],
             health=[
                 SourceHealth(source=source, ok=True, item_count=1, method="API")
@@ -3315,6 +3318,9 @@ def test_declared_copies_are_left_out_of_cli_and_http_search(tmp_path: Path) -> 
     searched = service.search("cvdp", scope="radar", limit=10)
     recent = service.recent(limit=10)
 
-    radar_ids = [r["source_id"] for r in searched["results"] if r["kind"] == "radar"]
-    assert radar_ids == ["nvidia/cvdp-benchmark-dataset"]
-    assert [r["source_id"] for r in recent["results"]] == ["nvidia/cvdp-benchmark-dataset"]
+    radar_ids = sorted(r["source_id"] for r in searched["results"] if r["kind"] == "radar")
+    assert radar_ids == ["HYUKI5/acme__cvdp-solo", "nvidia/cvdp-benchmark-dataset"]
+    assert sorted(r["source_id"] for r in recent["results"]) == [
+        "HYUKI5/acme__cvdp-solo",
+        "nvidia/cvdp-benchmark-dataset",
+    ]

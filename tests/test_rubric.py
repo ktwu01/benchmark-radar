@@ -260,9 +260,9 @@ def test_v6_reference_is_not_relabelled_with_the_v7_copy_rule():
         return next(c for c in reference["components"] if c["key"] == "relevance")["bands"]
 
     assert current["scoring_version"] == rubric.SCORING_VERSION == 7
-    assert any(
-        "declared copy of another dataset; suppressed" in band for band in relevance(current)
-    )
+    # Demoted, not suppressed (review on #1368).
+    assert "-30 for declared copy of another dataset" in relevance(current)
+    assert "demoted, and hidden only where the radar holds" in rubric.V7_SUPPRESSION_LIMIT
     for frozen in (v6, rubric.v5_rubric_reference(), rubric.v4_rubric_reference()):
         assert not any("declared copy" in band for band in relevance(frozen))
         assert rubric.V7_SUPPRESSION_LIMIT not in frozen["limits"]
@@ -274,16 +274,55 @@ def test_v6_reference_is_not_relabelled_with_the_v7_copy_rule():
 def test_a_declared_copy_is_recognised_only_by_its_own_declaration():
     # As HYUKI5's copies open their cards, with the original's id written
     # both with underscores and with spaces.
-    assert rubric.declared_copy(
-        "nvidia/cvdp-benchmark-dataset（複製） データの内容 Verilog の設計課題を集めた"
+    assert (
+        rubric.declared_original(
+            "nvidia/cvdp-benchmark-dataset（複製） データの内容 Verilog の設計課題"
+        )
+        == "nvidia/cvdp-benchmark-dataset"
     )
-    assert rubric.declared_copy(
-        "sonos-nlu-benchmark/snips built in intents（複製） データの内容 10 種類の意図"
+    assert (
+        rubric.declared_original("sonos-nlu-benchmark/snips built in intents（複製） データの内容")
+        == "sonos-nlu-benchmark/snips built in intents"
     )
     # The original itself, and a card that only talks about copying, are not.
-    assert not rubric.declared_copy("Verilog design problems for the CVDP benchmark.")
-    assert not rubric.declared_copy("複製 を禁止します。（複製）不可")
+    assert rubric.declared_original("Verilog design problems for the CVDP benchmark.") is None
+    assert rubric.declared_original("複製 を禁止します。（複製）不可") is None
     # Review on #1368: Japanese counts as a word character, so a pattern
     # read across title and summary could start in the title and run on.
-    assert not rubric.declared_copy("複製を禁止（複製）不可")
-    assert not rubric.declared_copy("See nvidia/cvdp-benchmark-dataset（複製） for the copy.")
+    assert rubric.declared_original("複製を禁止（複製）不可") is None
+    assert (
+        rubric.declared_original("See nvidia/cvdp-benchmark-dataset（複製） for the copy.") is None
+    )
+
+
+def _day(date: str, *items: tuple[str, str]) -> dict:
+    return {
+        "date": date,
+        "evidence_items": [{"source_id": sid, "summary": summary} for sid, summary in items],
+    }
+
+
+def test_a_copy_is_hidden_only_where_the_radar_holds_its_original():
+    """Review on #1368: hiding a copy of a dataset the radar never saw would
+    make that benchmark unsearchable, so only duplicates of a present
+    original are hidden, matched across days and across "_" written as " "."""
+    copy_of_present = ("HYUKI5/nvidia__cvdp", "nvidia/cvdp（複製） データの内容")
+    copy_of_absent = ("HYUKI5/acme__solo", "acme/solo（複製） データの内容")
+    spaced_copy = ("HYUKI5/sonos__snips_intents", "sonos/snips intents（複製） データ")
+    snapshots = [
+        _day("2026-11-11", copy_of_present, copy_of_absent, spaced_copy),
+        _day(
+            "2026-11-12", ("nvidia/cvdp", "Verilog problems."), ("Sonos/snips_intents", "Intents.")
+        ),
+    ]
+
+    shown, hidden = rubric.hide_copies_of_present_originals(snapshots)
+
+    assert [item["source_id"] for item in shown[0]["evidence_items"]] == ["HYUKI5/acme__solo"]
+    assert [item["source_id"] for item in shown[1]["evidence_items"]] == [
+        "nvidia/cvdp",
+        "Sonos/snips_intents",
+    ]
+    assert hidden == {"2026-11-11": 2, "2026-11-12": 0}
+    # The snapshots themselves are not changed.
+    assert len(snapshots[0]["evidence_items"]) == 3

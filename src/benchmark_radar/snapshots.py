@@ -42,6 +42,7 @@ from .release_leaderboard import (
 from .release_signals import ReleaseSignals, load_release_signals
 from .rubric import (
     SCORING_VERSION,
+    hide_copies_of_present_originals,
     legacy_rubric_reference,
     rubric_reference,
     taxonomy_version,
@@ -50,7 +51,6 @@ from .rubric import (
     v4_rubric_reference,
     v5_rubric_reference,
     v6_rubric_reference,
-    without_declared_copies,
 )
 from .science_domains import science_domains_for_record
 from .search_index import write_search_index
@@ -1242,17 +1242,11 @@ def dashboard_data(
     organizations: set[str] = set()
     event_kinds: set[str] = set()
     science_domains: set[str] = set()
-    # Records whose own card declares them a copy of another dataset (#1232)
-    # are suppressed from v7 on. Days scored earlier still hold them; the
-    # snapshots stay as recorded and the site leaves them out, counting them
-    # per day as `declared_copies_hidden` so the drop is visible.
-    hidden_copies: dict[str, int] = {}
-    shown: list[dict[str, Any]] = []
-    for snapshot in snapshots:
-        kept = without_declared_copies(snapshot["evidence_items"])
-        hidden_copies[snapshot["date"]] = len(snapshot["evidence_items"]) - len(kept)
-        shown.append({**snapshot, "evidence_items": kept})
-    snapshots = shown
+    # A record whose own card declares it a copy of another dataset (#1232)
+    # is left out only where the radar holds that original; the snapshots
+    # stay as recorded, and each day counts what it hid as
+    # `declared_copies_hidden` so the drop is visible.
+    snapshots, hidden_copies = hide_copies_of_present_originals(snapshots)
     for snapshot in snapshots:
         # Snapshot schema v2 predates scoring-version metadata. Preserve those
         # historical 0-4 values explicitly so a current 0-100 label and formula
