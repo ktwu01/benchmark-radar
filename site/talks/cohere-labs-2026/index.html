@@ -289,6 +289,13 @@ body.export .info, body.export .src-pop { display: none !important; }
 .ladder .num small { display: block; font-size: 21px; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
 .ladder.tall li { padding: 10px 0; }
 .ladder.wide li { grid-template-columns: 70px 380px 1fr auto; }
+/* Eight-row ladder (L0–L7) fits cleanly on one 1080p slide. */
+.ladder.eight { margin-top: 22px; }
+.ladder.eight li { padding: 8px 0; font-size: 25px; }
+.ladder.eight .lv { font-size: 38px; }
+.ladder.eight .nm { font-size: 28px; }
+.ladder.eight .num { font-size: 26px; }
+.ladder.eight .num small { font-size: 19px; }
 .ladder .num.none { color: var(--ink-soft); font-style: italic; }
 /* Census slide: four level bands, wider level column for ranges like L0–L2. */
 .ladder.bands { margin-top: 36px; }
@@ -372,7 +379,7 @@ body.export .info, body.export .src-pop { display: none !important; }
     </div>
     <ul class="points" style="margin-top:56px">
       <li class="reveal"><b>Every record keeps its original source</b> and its score history.</li>
-      <li class="reveal"><b>Open:</b> code on GitHub, dataset on Hugging Face.</li>
+      <li class="reveal"><b>Open:</b> pipeline MIT &amp; web UI AGPL-3.0 on GitHub; dataset MIT on Hugging Face (third-party data keeps its own terms).</li>
     </ul>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
@@ -383,7 +390,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="frame">
     <div class="kicker reveal">37 labs, companies, and universities</div>
     <h2 class="reveal">Who is viewing or using it</h2>
-    <div class="logos reveal" style="margin-top:44px"><img src="assets/researchers.svg" style="width:940px" alt="Logos of 37 institutions whose researchers viewed or use Benchmark Radar"></div>
+    <div class="logos reveal" style="margin-top:24px;padding:18px 24px"><img src="assets/researchers.svg" style="width:1420px;height:auto" alt="Logos of 37 institutions whose researchers viewed or use Benchmark Radar"></div>
   </div>
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
@@ -421,13 +428,14 @@ body.export .info, body.export .src-pop { display: none !important; }
 </section>
 -->
 
-<!-- === 7. BENCHMARKS' FIRST EXAM (L1–L7) === -->
+<!-- === 7. BENCHMARKS' FIRST EXAM (L0–L7) === -->
 <section class="slide" data-title="Benchmarks’ First Exam">
   <div class="frame">
     <div class="kicker reveal">The map has floors · 13 Levels of AI Benchmarks</div>
     <h2 class="reveal">Benchmarks’ First Exam</h2>
-    <ol class="ladder tall wide">
+    <ol class="ladder wide eight">
       <li class="hd" aria-hidden="true"><span>Level</span><span>Capability</span><span>Example task</span><span class="num">Example benchmarks</span></li>
+      <li class="reveal"><span class="lv">0</span><span class="nm">Retrieval</span><span>Return information that exists in a source</span><span class="num">Needle-in-a-haystack, RAG lookup<small>answer sits in the source — copied, not derived</small></span></li>
       <li class="reveal"><span class="lv">1</span><span class="nm">Quiz questions</span><span>Answer one fact or one short problem</span><span class="num">MMLU, GSM8K, HumanEval<span class="cite"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Meta, Llama 3.1 405B Instruct model card (2024):</b> MMLU 87.3, HumanEval 89.0, GSM8K 96.8. Newer frontier model cards no longer report these three. <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md" target="_blank" rel="noopener">Model card</a></span></span><small>top scores 87–97%: basically solved</small></span></li>
       <li class="reveal"><span class="lv">2</span><span class="nm">Expert-level questions</span><span>Questions written to stump PhDs</span><span class="num">Humanity’s Last Exam, FrontierMath<span class="cite"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Launch:</b> HLE best 9.4% (Phan et al., Jan 2025, Table 1) <a href="https://arxiv.org/html/2501.14249v1" target="_blank" rel="noopener">arXiv 2501.14249</a>; FrontierMath under 2% (Glazer et al., Nov 2024) <a href="https://arxiv.org/abs/2411.04872" target="_blank" rel="noopener">arXiv 2411.04872</a>. <b>Now:</b> HLE 54.8% (GPT-6 Astra, Scale/CAIS leaderboard) <a href="https://labs.scale.com/leaderboard/humanitys_last_exam" target="_blank" rel="noopener">Leaderboard</a>; FrontierMath Tiers 1–3 52.4% (Apr 2026, original version, Epoch AI) <a href="https://epoch.ai/data/benchmark_data.zip" target="_blank" rel="noopener">Epoch data</a></span></span><small>under 10% at launch → about 50% today</small></span></li>
       <li class="reveal"><span class="lv">3</span><span class="nm">Real coding work</span><span>Fix and build code in real projects</span><span class="num">SWE-bench<span class="cite"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Rahman, Khatoonabadi, Shihab (2025):</b> the same LLMs reach 84–89% correctness on synthetic code tasks and 25–34% on real-world classes. <a href="https://arxiv.org/abs/2510.26130" target="_blank" rel="noopener">arXiv 2510.26130</a></span></span><small>same models: 84–89% on toy code, 25–34% on real code</small></span></li>
