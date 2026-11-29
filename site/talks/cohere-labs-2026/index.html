@@ -421,11 +421,11 @@ body.export .info, body.export .src-pop { display: none !important; }
 </section>
 -->
 
-<!-- === 7. SIX LEVELS OF BENCHMARKS === -->
-<section class="slide" data-title="Levels of benchmarks">
+<!-- === 7. BENCHMARKS' FIRST EXAM (L1–L7) === -->
+<section class="slide" data-title="Benchmarks’ First Exam">
   <div class="frame">
-    <div class="kicker reveal">The map has floors</div>
-    <h2 class="reveal">Levels of benchmarks</h2>
+    <div class="kicker reveal">The map has floors · 13 Levels of AI Benchmarks</div>
+    <h2 class="reveal">Benchmarks’ First Exam</h2>
     <ol class="ladder tall wide">
       <li class="hd" aria-hidden="true"><span>Level</span><span>Capability</span><span>Example task</span><span class="num">Example benchmarks</span></li>
       <li class="reveal"><span class="lv">1</span><span class="nm">Quiz questions</span><span>Answer one fact or one short problem</span><span class="num">MMLU, GSM8K, HumanEval<span class="cite"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Meta, Llama 3.1 405B Instruct model card (2024):</b> MMLU 87.3, HumanEval 89.0, GSM8K 96.8. Newer frontier model cards no longer report these three. <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md" target="_blank" rel="noopener">Model card</a></span></span><small>top scores 87–97%: basically solved</small></span></li>
@@ -440,10 +440,10 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 8. THE LADDER KEEPS GOING === -->
+<!-- === 8. BENCHMARKS' FIRST EXAM: THE LADDER KEEPS GOING === -->
 <section class="slide" data-title="The ladder keeps going">
   <div class="frame">
-    <div class="kicker reveal">Still a long way to measure</div>
+    <div class="kicker reveal">Benchmarks’ First Exam · Still a long way to measure</div>
     <h2 class="reveal">The ladder keeps going</h2>
     <ol class="ladder tall wide">
       <li class="hd" aria-hidden="true"><span>Level</span><span>Capability</span><span>Example task</span><span class="num">Closest benchmark today</span></li>
@@ -459,10 +459,10 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 9. WHAT CHANGES AS YOU CLIMB === -->
+<!-- === 9. BENCHMARKS' FIRST EXAM: WHAT CHANGES AS YOU CLIMB === -->
 <section class="slide" data-title="What changes as you climb">
   <div class="frame">
-    <div class="kicker reveal">One floor does not predict the next</div>
+    <div class="kicker reveal">Benchmarks’ First Exam · One floor does not predict the next</div>
     <h2 class="reveal">What changes as you climb</h2>
     <ul class="points" style="margin-top:56px">
       <li class="reveal"><b>Levels do not predict each other.</b> Claude Opus 4.5: 80.9% on SWE-bench Verified, 45.9% on SWE-bench Pro. OpenAI o3: 53% on ARC-AGI-1, 2.9% on ARC-AGI-2. In a 2024 study, LLMs strong on other language tasks were weak on abstract reasoning.<span class="cite"><button class="info" type="button" aria-label="Show source" aria-expanded="false">i</button><span class="src-pop" role="note"><b>SWE-bench:</b> Anthropic, Claude Opus 4.5 System Card, Table 2.4.A (Verified 80.9%) <a href="https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf" target="_blank" rel="noopener">System card</a>; Scale SWE-Bench Pro public leaderboard, standardized harness (45.89%) <a href="https://labs.scale.com/leaderboard/swe_bench_pro_public" target="_blank" rel="noopener">Leaderboard</a>. <b>ARC-AGI:</b> ARC Prize, o3 (medium), semi-private set, Apr 22, 2025 <a href="https://arcprize.org/blog/analyzing-o3-with-arc-agi" target="_blank" rel="noopener">ARC Prize</a>. <b>Abstract reasoning:</b> Gendron, Bao, Witbrock, Dobbie, “Large Language Models Are Not Strong Abstract Reasoners”: state-of-the-art LLMs “achieve very limited performance in contrast with other natural language tasks.” <a href="https://www.ijcai.org/proceedings/2024/693" target="_blank" rel="noopener">IJCAI 2024</a>. <b>PARARULE-Plus</b> (multi-step deduction) is part of OpenAI Evals <a href="https://github.com/openai/evals/pull/651" target="_blank" rel="noopener">openai/evals#651</a></span></span></li>
@@ -473,7 +473,27 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 10. ATTENTION === -->
+<!-- === 10. BENCHMARKS' FIRST EXAM: CENSUS === -->
+<section class="slide" data-title="Hard is not the same as unknown">
+  <div class="frame">
+    <div class="kicker reveal">Benchmarks’ First Exam · Census</div>
+    <h2 class="reveal">Hard is not the same as unknown</h2>
+    <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-top:40px">
+      <div class="stat reveal"><div class="n">74.0%</div><div class="l">of 2,555 new benchmarks still score a single known answer (90.4% in catalogs). That share did not fall from August to November.</div></div>
+      <div class="stat hot reveal"><div class="n">1 of 4,631</div><div class="l">benchmarks with a level (1 of 4,525 deduplicated) reaches L9 or above: a question whose answer nobody knew when it was asked.</div></div>
+    </div>
+    <ol class="ladder bands">
+      <li class="reveal"><span class="lv">L0–L2</span><span class="nm">A single known answer</span><span>Retrieval, quiz questions, expert-level questions</span></li>
+      <li class="reveal"><span class="lv">L3–L5</span><span class="nm">Inside an environment</span><span>Real coding work, long agent tasks, whole jobs</span></li>
+      <li class="reveal"><span class="lv">L6–L8</span><span class="nm">Research and evaluation</span><span>Testing the tests (audits), reproducing research, self-improvement</span></li>
+      <li class="reveal"><span class="lv">L9+</span><span class="nm">Answers nobody knew</span><span>Open problems, hidden facts, chaotic systems, Laplace’s demon</span></li>
+    </ol>
+    <div class="source reveal"><a style="color:inherit" href="https://benchmarkfirstexam.com" target="_blank" rel="noopener">benchmarkfirstexam.com</a> · <a style="color:inherit" href="https://doi.org/10.5281/zenodo.24616507" target="_blank" rel="noopener">doi:10.5281/zenodo.24616507</a> · <a style="color:inherit" href="https://www.alphaxiv.org/abs/2611.ai-benchmarks-difficulty-levels" target="_blank" rel="noopener">alphaXiv</a> · 33,735 records</div>
+  </div>
+  <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
+</section>
+
+<!-- === 11. ATTENTION === -->
 <section class="slide" data-title="Attention">
   <div class="frame">
     <div class="kicker reveal">What the data shows</div>
@@ -493,7 +513,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 11. PAPERS === -->
+<!-- === 12. PAPERS === -->
 <section class="slide" data-title="Papers">
   <div class="frame">
     <div class="kicker reveal">What the data shows</div>
@@ -511,7 +531,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 12. ABANDONED REPOS === -->
+<!-- === 13. ABANDONED REPOS === -->
 <section class="slide" data-title="Abandoned repos">
   <div class="frame">
     <div class="kicker reveal">What the data shows</div>
@@ -528,7 +548,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 13. SATURATION === -->
+<!-- === 14. SATURATION === -->
 <section class="slide" data-title="Saturation">
   <div class="frame">
     <div class="kicker reveal">What the data shows</div>
@@ -546,26 +566,6 @@ body.export .info, body.export .src-pop { display: none !important; }
     </div>
   </div>
   <div class="footer"><span>benchmark-radar.org/saturation</span><span class="pg"></span></div>
-</section>
-
-<!-- === 14. CENSUS: BENCHMARKS' FIRST EXAM === -->
-<section class="slide" data-title="Benchmarks’ First Exam">
-  <div class="frame">
-    <div class="kicker reveal">13 Levels of AI Benchmarks · Hard is not the same as unknown</div>
-    <h2 class="reveal">Benchmarks’ First Exam</h2>
-    <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-top:40px">
-      <div class="stat reveal"><div class="n">74.0%</div><div class="l">of 2,555 new benchmarks still score a single known answer (90.4% in catalogs). That share did not fall from August to November.</div></div>
-      <div class="stat hot reveal"><div class="n">1 of 4,631</div><div class="l">benchmarks with a level (1 of 4,525 deduplicated) reaches L9 or above: a question whose answer nobody knew when it was asked.</div></div>
-    </div>
-    <ol class="ladder bands">
-      <li class="reveal"><span class="lv">L0–L2</span><span class="nm">A single known answer</span><span>Retrieval, quiz questions, expert-level questions</span></li>
-      <li class="reveal"><span class="lv">L3–L5</span><span class="nm">Inside an environment</span><span>Real coding work, long agent tasks, whole jobs</span></li>
-      <li class="reveal"><span class="lv">L6–L8</span><span class="nm">Research and evaluation</span><span>Testing the tests (audits), reproducing research, self-improvement</span></li>
-      <li class="reveal"><span class="lv">L9+</span><span class="nm">Answers nobody knew</span><span>Open problems, hidden facts, chaotic systems, Laplace’s demon</span></li>
-    </ol>
-    <div class="source reveal"><a style="color:inherit" href="https://benchmarkfirstexam.com" target="_blank" rel="noopener">benchmarkfirstexam.com</a> · <a style="color:inherit" href="https://doi.org/10.5281/zenodo.24616507" target="_blank" rel="noopener">doi:10.5281/zenodo.24616507</a> · <a style="color:inherit" href="https://www.alphaxiv.org/abs/2611.ai-benchmarks-difficulty-levels" target="_blank" rel="noopener">alphaXiv</a> · 33,735 records</div>
-  </div>
-  <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
 <!-- === 15. AUDITS: JUNE KIM === -->
