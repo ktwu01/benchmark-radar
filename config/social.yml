@@ -208,6 +208,75 @@ social:
       produces a daily briefing from cited, collected evidence. It does not score
       records or predict future popularity.
 
+    - [ ] Our benchmark papers — ready-to-post copy for the 40+ channels below:
+
+      1. Benchmarks' First Exam: 13 Levels of AI Benchmarks (BFE 1.0)
+         EN: Hard is not the same as unknown. We placed 33,735 Benchmark Radar records (Jul-Nov 2026) on Benchmarks' First Exam (L0-L12): 74.0% of 2,555 levelled new benchmarks still score a single known answer, and only 1 of 4,525 deduplicated levelled benchmarks reaches L9+ (unknown answers). Site + rubric: https://benchmarkfirstexam.com | Zenodo: https://doi.org/10.5281/zenodo.24616507 | alphaXiv: https://www.alphaxiv.org/abs/2611.ai-benchmarks-difficulty-levels | Repo: https://github.com/ktwu01/benchmark-first-exam
+         ZH: 难和未知不是一回事。我们用 Benchmarks' First Exam (BFE 1.0, L0-L12) 普查了 Benchmark Radar 33,735 条记录：74.0% 的新 benchmark 仍在考单一已知答案，4,525 条去重已分级 benchmark 里只有 1 条达到 L9+（未知答案）。主页：https://benchmarkfirstexam.com | Zenodo：https://doi.org/10.5281/zenodo.24616507
+
+      2. Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation
+         EN: A living, open-source database and search engine tracking AI benchmarks across 41 public sources daily, with score provenance, saturation tracking, and an offline CLI / agent skill for Related Work. Site: https://benchmark-radar.org | arXiv: https://arxiv.org/abs/2609.11115 | GitHub: https://github.com/ktwu01/benchmark-radar
+         ZH: 开源的 AI Benchmark 实时数据库与搜索引擎，每天追踪 41 个公开来源，保留分数出处与饱和度轨迹，附带 CLI 与一键生成 Related Work 的 agent skill。主页：https://benchmark-radar.org | 论文：https://arxiv.org/abs/2609.11115
+
+      3. ESM-Bench: Evaluating Whether AI Agents Understand Earth System Model Physics and Code
+         EN: ESM-Bench tests whether AI agents genuinely understand Earth System Model physics and scientific Fortran/climate code rather than merely producing plausible-looking edits. arXiv: https://arxiv.org/abs/2611.28477
+         ZH: ESM-Bench 评估 AI Agent 是否真正理解地球系统模式的物理机制与科学代码，而不是只写出看起来能跑的补丁。论文：https://arxiv.org/abs/2611.28477
+
+      4. Noah-MP-bench: Are AI-Generated Land Surface Model Changes Physically Consistent?
+         EN: Noah-MP-bench evaluates whether AI-generated edits to the Noah-MP land surface model stay physically consistent, not just syntactically valid. Zenodo: https://doi.org/10.5281/zenodo.24616163 | alphaXiv: https://www.alphaxiv.org/abs/2611.noah-mp-bench-are-ai-generated-land-surface-model-changes-physically-consistent
+         ZH: Noah-MP-bench 检验 AI 修改陆面模式 Noah-MP 代码后是否保持物理一致性，而不只是跑通测试。Zenodo：https://doi.org/10.5281/zenodo.24616163
+
+      5. ResearchClawBench: A Benchmark for End-to-End Autonomous Scientific Research
+         EN: ResearchClawBench evaluates autonomous AI agents on end-to-end scientific rediscovery tasks across real research domains. arXiv: https://arxiv.org/abs/2606.07591 | GitHub: https://github.com/InternScience/ResearchClawBench
+         ZH: ResearchClawBench 评估端到端自主科研智能体在真实科学发现任务上的能力。论文：https://arxiv.org/abs/2606.07591
+
+      6. ASI-Bench: At the Dawn of Artificial Superintelligence
+         EN: ASI-Bench probes frontier AI capabilities on long-horizon, high-difficulty tasks toward artificial superintelligence. arXiv: https://arxiv.org/abs/2608.17271
+         ZH: ASI-Bench 面向前沿高难度长程任务，探索通用人工智能向更强能力演进的评测边界。论文：https://arxiv.org/abs/2608.17271
+
+      7. MicroVerse: Measuring Self-Authored Identity Drift in Long-Horizon Multi-Agent LLM Simulations
+         EN: MicroVerse is an instrument for measuring self-authored identity drift in long-horizon multi-agent LLM simulations. arXiv: https://arxiv.org/abs/2608.15844
+         ZH: MicroVerse 用于测量长程多智能体大模型模拟中的自发身份漂移现象。论文：https://arxiv.org/abs/2608.15844
+
+      8. ScienceIDE: Turning World's Scientific Codebase into Agent Learnable Environments
+         EN: ScienceIDE turns real scientific codebases into executable, agent-learnable environments for AI-for-science evaluation and training. arXiv: https://arxiv.org/abs/2609.19134
+         ZH: ScienceIDE 将真实科学代码库转化为智能体可交互、可学习与可评测的环境。论文：https://arxiv.org/abs/2609.19134
+
+  # Structured catalog of our own benchmark papers targeted across the 40+
+  # social and launch channels below (issue #1384).
+  papers:
+    - id: benchmarks-first-exam
+      title: "Benchmarks' First Exam: 13 Levels of AI Benchmarks"
+      website: "https://benchmarkfirstexam.com"
+      zenodo: "https://doi.org/10.5281/zenodo.24616507"
+      alphaxiv: "https://www.alphaxiv.org/abs/2611.ai-benchmarks-difficulty-levels"
+      github: "https://github.com/ktwu01/benchmark-first-exam"
+    - id: benchmark-radar
+      title: "Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation"
+      website: "https://benchmark-radar.org"
+      arxiv: "https://arxiv.org/abs/2609.11115"
+      github: "https://github.com/ktwu01/benchmark-radar"
+    - id: esm-bench
+      title: "ESM-Bench: A Benchmark for Evaluating Whether AI Agents Understand Earth System Model Physics and Code"
+      arxiv: "https://arxiv.org/abs/2611.28477"
+    - id: noah-mp-bench
+      title: "Noah-MP-bench: Are AI-Generated Land Surface Model Changes Physically Consistent?"
+      zenodo: "https://doi.org/10.5281/zenodo.24616163"
+      alphaxiv: "https://www.alphaxiv.org/abs/2611.noah-mp-bench-are-ai-generated-land-surface-model-changes-physically-consistent"
+    - id: researchclawbench
+      title: "ResearchClawBench: A Benchmark for End-to-End Autonomous Scientific Research"
+      arxiv: "https://arxiv.org/abs/2606.07591"
+      github: "https://github.com/InternScience/ResearchClawBench"
+    - id: asi-bench
+      title: "ASI-Bench: At the Dawn of Artificial Superintelligence"
+      arxiv: "https://arxiv.org/abs/2608.17271"
+    - id: microverse
+      title: "MicroVerse: An Instrument for Measuring Self-Authored Identity Drift in Long-Horizon Multi-Agent Language-Model Simulations"
+      arxiv: "https://arxiv.org/abs/2608.15844"
+    - id: scienceide
+      title: "ScienceIDE: Turning World's Scientific Codebase into Agent Learnable Environments"
+      arxiv: "https://arxiv.org/abs/2609.19134"
+
   channels:
     # Special method requested for every issue. It stays above the ranked list.
     - name: "众筹-social：请 benchmark 群友转发到自己的社群"
@@ -475,6 +544,26 @@ social:
     - name: "Hugging Face Papers"
       daily: false
     - name: "Manifund"
+      daily: false
+
+    # Per-paper 40+ channel distribution tracks for our own benchmark papers
+    # (issue #1384). Kept weekly/one-shot (`daily: false`) so every paper stays
+    # visible in the checklist alongside the 40+ channels above.
+    - name: "Paper -> 40+ channels: Benchmarks' First Exam (https://benchmarkfirstexam.com)"
+      daily: false
+    - name: "Paper -> 40+ channels: Benchmark Radar (https://arxiv.org/abs/2609.11115)"
+      daily: false
+    - name: "Paper -> 40+ channels: ESM-Bench (https://arxiv.org/abs/2611.28477)"
+      daily: false
+    - name: "Paper -> 40+ channels: Noah-MP-bench (https://doi.org/10.5281/zenodo.24616163)"
+      daily: false
+    - name: "Paper -> 40+ channels: ResearchClawBench (https://arxiv.org/abs/2606.07591)"
+      daily: false
+    - name: "Paper -> 40+ channels: ASI-Bench (https://arxiv.org/abs/2608.17271)"
+      daily: false
+    - name: "Paper -> 40+ channels: MicroVerse (https://arxiv.org/abs/2608.15844)"
+      daily: false
+    - name: "Paper -> 40+ channels: ScienceIDE (https://arxiv.org/abs/2609.19134)"
       daily: false
 
     # Low-frequency professional posting and paid experiments.
