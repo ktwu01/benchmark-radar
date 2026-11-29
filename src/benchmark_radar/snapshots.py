@@ -1971,12 +1971,18 @@ def rebuild_dashboard(
         about = write_about(sitemap_output.parent)
         page_entries = [(path, site_updated) for path in about["paths"]]
         page_entries.extend(talk_page_entries(sitemap_output.parent))
-        write_feed(snapshots, feed_output)
+        # The feed, blog and sitemap read the same published history as the
+        # dashboard (#1232): a copy hidden from radar.json and search must not
+        # reappear in a feed entry or a day's blog page. dashboard_data takes
+        # the stored snapshots and filters them itself, so it can count what
+        # each day hid; these consumers only need the filtered history.
+        published, _ = hide_copies_of_present_originals(snapshots)
+        write_feed(published, feed_output)
         # One page per collection day, plus the blog's own feed. Built from the
         # same validated snapshots the dashboard is, in the same run, so a
         # brief can never describe a day the published corpus has moved past.
         blog = write_blog(
-            snapshots,
+            published,
             sitemap_output.parent,
             catalog_pages=catalog_pages_by_url(benchmark_shard_dir.parent / "benchmark-index.json"),
             articles_dir=sitemap_output.parent.parent / "data" / "blog_posts",

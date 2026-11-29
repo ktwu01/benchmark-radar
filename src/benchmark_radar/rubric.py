@@ -184,10 +184,22 @@ def declared_original(summary: str) -> str | None:
 
 
 def _dataset_key(dataset_id: str) -> str:
-    # The card writes the original's underscores as spaces, and Hub ids are
-    # case-insensitive, so "Sonos/snips built in intents" and
-    # "sonos/snips_built_in_intents" name the same dataset.
-    return re.sub(r"[\s_-]+", "-", dataset_id.strip().lower())
+    # Hub ids are case-insensitive, and the copies' cards write the original's
+    # underscores as spaces ("snips built in intents"), so spaces become
+    # underscores. Nothing else is folded: "org/foo-bar" and "org/foo_bar"
+    # are different datasets (review on #1368).
+    return re.sub(r"\s+", "_", dataset_id.strip().lower())
+
+
+_HUB_DATASET_URL = re.compile(r"^https?://huggingface\.co/datasets/([^/?#]+/[^/?#]+)", re.I)
+
+
+def _hub_dataset_id(item: dict[str, Any]) -> str | None:
+    # Only a Hugging Face dataset can be the original a copy names: a Space or
+    # a GitHub repository with the same owner/name is a different artifact
+    # (review on #1368), so the record's own URL must say "datasets".
+    match = _HUB_DATASET_URL.match(str(item.get("url") or ""))
+    return match.group(1) if match else None
 
 
 def hide_copies_of_present_originals(
@@ -195,17 +207,19 @@ def hide_copies_of_present_originals(
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Snapshots without the declared copies whose original the radar holds.
 
-    A copy is hidden only when the dataset it names appears somewhere in the
-    snapshots, so its benchmark stays findable under the original. A copy of a
+    A copy is hidden only when the Hugging Face dataset it names appears
+    somewhere in the snapshots, so its benchmark stays findable under the
+    original. A copy of a
     dataset the radar never saw stays listed (demoted from v7 on), so no
     benchmark becomes unsearchable. Returns the snapshots and, per date, how
     many copies were hidden. The site build and QueryService both apply this
     one function, so web, CLI and HTTP search agree.
     """
     present = {
-        _dataset_key(str(item.get("source_id") or ""))
+        _dataset_key(dataset_id)
         for snapshot in snapshots
         for item in snapshot["evidence_items"]
+        if (dataset_id := _hub_dataset_id(item))
     }
 
     def duplicate(item: dict[str, Any]) -> bool:
@@ -213,7 +227,7 @@ def hide_copies_of_present_originals(
         if original is None:
             return False
         key = _dataset_key(original)
-        return key in present and key != _dataset_key(str(item.get("source_id") or ""))
+        return key in present and key != _dataset_key(_hub_dataset_id(item) or "")
 
     shown: list[dict[str, Any]] = []
     hidden: dict[str, int] = {}

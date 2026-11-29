@@ -2431,3 +2431,40 @@ def test_dashboard_hides_a_copy_only_where_its_original_is_present(tmp_path):
     corpus = json.dumps(data["corpus"], ensure_ascii=False)
     assert "HYUKI5/nvidia__cvdp-benchmark-dataset" not in corpus
     assert "HYUKI5/acme__solo-bench" in corpus
+
+
+def test_feed_and_blog_publish_the_same_history_as_the_dashboard(tmp_path, site_shell):
+    """Review on #1368: a copy hidden from radar.json and search must not
+    reappear in the site feed or a day's blog page."""
+    snapshot_dir = tmp_path / "snapshots"
+    run = radar_run(27)
+    original = replace(
+        run.items[0],
+        source="Hugging Face",
+        source_id="nvidia/cvdp-benchmark-dataset",
+        title="nvidia/cvdp-benchmark-dataset",
+        url="https://huggingface.co/datasets/nvidia/cvdp-benchmark-dataset",
+    )
+    copy = replace(
+        original,
+        source_id="HYUKI5/nvidia__cvdp-benchmark-dataset",
+        title="HYUKI5/nvidia__cvdp-benchmark-dataset",
+        url="https://huggingface.co/datasets/HYUKI5/nvidia__cvdp-benchmark-dataset",
+        summary="nvidia/cvdp-benchmark-dataset（複製） データの内容 CVDP ベンチマーク。",
+    )
+    run.items = [original, copy]
+    write_snapshot(run, snapshot_dir)
+    site_dir = tmp_path / "site"
+    site_shell(site_dir)
+
+    rebuild_dashboard(
+        snapshot_dir,
+        site_dir / "data" / "radar.json",
+        feed_output=site_dir / "feed.xml",
+    )
+
+    feed = (site_dir / "feed.xml").read_text(encoding="utf-8")
+    blog_day = (site_dir / "blog" / "2026-07-27" / "index.html").read_text(encoding="utf-8")
+    assert "nvidia/cvdp-benchmark-dataset" in blog_day
+    for published in (feed, blog_day):
+        assert "HYUKI5" not in published

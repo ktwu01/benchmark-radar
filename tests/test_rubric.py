@@ -298,7 +298,10 @@ def test_a_declared_copy_is_recognised_only_by_its_own_declaration():
 def _day(date: str, *items: tuple[str, str]) -> dict:
     return {
         "date": date,
-        "evidence_items": [{"source_id": sid, "summary": summary} for sid, summary in items],
+        "evidence_items": [
+            {"source_id": sid, "url": f"https://huggingface.co/datasets/{sid}", "summary": summary}
+            for sid, summary in items
+        ],
     }
 
 
@@ -326,3 +329,23 @@ def test_a_copy_is_hidden_only_where_the_radar_holds_its_original():
     assert hidden == {"2026-11-11": 2, "2026-11-12": 0}
     # The snapshots themselves are not changed.
     assert len(snapshots[0]["evidence_items"]) == 3
+
+
+def test_only_the_exact_hub_dataset_counts_as_the_original():
+    """Review on #1368: a Space or GitHub repository with the same owner/name
+    is not the dataset, and a hyphen is not an underscore."""
+    copy = ("HYUKI5/org__foo_bar", "org/foo bar（複製） データの内容")
+    snapshots = [
+        _day("2026-11-11", copy, ("org/foo-bar", "A different dataset.")),
+        {
+            "date": "2026-11-12",
+            "evidence_items": [
+                {"source_id": "org/foo_bar", "url": "https://huggingface.co/spaces/org/foo_bar"},
+                {"source_id": "org/foo_bar", "url": "https://github.com/org/foo_bar"},
+            ],
+        },
+    ]
+
+    _, hidden = rubric.hide_copies_of_present_originals(snapshots)
+
+    assert hidden == {"2026-11-11": 0, "2026-11-12": 0}
