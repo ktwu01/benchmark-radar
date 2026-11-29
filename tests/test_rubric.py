@@ -349,3 +349,24 @@ def test_only_the_exact_hub_dataset_counts_as_the_original():
     _, hidden = rubric.hide_copies_of_present_originals(snapshots)
 
     assert hidden == {"2026-11-11": 0, "2026-11-12": 0}
+
+
+def test_a_space_that_opens_like_a_copy_is_never_hidden():
+    """Review on #1368: only a Hugging Face dataset can be a dataset copy."""
+    snapshots = [
+        _day("2026-11-11", ("org/foo", "The original dataset.")),
+        {
+            "date": "2026-11-12",
+            "evidence_items": [
+                {
+                    "source_id": "someone/foo-demo",
+                    "url": "https://huggingface.co/spaces/someone/foo-demo",
+                    "summary": "org/foo（複製） デモ",
+                }
+            ],
+        },
+    ]
+
+    _, hidden = rubric.hide_copies_of_present_originals(snapshots)
+
+    assert hidden == {"2026-11-11": 0, "2026-11-12": 0}

@@ -2217,6 +2217,7 @@ def test_a_dataset_declaring_itself_a_copy_is_demoted_not_suppressed():
             source="Hugging Face",
             source_id="HYUKI5/nvidia__cvdp-benchmark-dataset",
             title="HYUKI5/nvidia__cvdp-benchmark-dataset",
+            url="https://huggingface.co/datasets/HYUKI5/nvidia__cvdp-benchmark-dataset",
             summary="nvidia/cvdp-benchmark-dataset（複製） データの内容 CVDP ベンチマーク。",
         ),
         taxonomy,
@@ -2227,6 +2228,7 @@ def test_a_dataset_declaring_itself_a_copy_is_demoted_not_suppressed():
             source="Hugging Face",
             source_id="nvidia/cvdp-benchmark-dataset",
             title="nvidia/cvdp-benchmark-dataset",
+            url="https://huggingface.co/datasets/nvidia/cvdp-benchmark-dataset",
             summary="Verilog design problems: the CVDP benchmark dataset.",
         ),
         taxonomy,
@@ -2253,3 +2255,35 @@ def test_the_copy_rule_never_starts_in_the_records_own_title():
         datetime(2026, 11, 17, 1, tzinfo=UTC),
     )
     assert original.suppression_reasons == []
+
+
+def test_the_copy_rule_demotes_only_hugging_face_datasets():
+    """Review on #1368: a Space whose card opens like a dataset copy is a
+    separate artifact, so it is not demoted."""
+    taxonomy = {"benchmark": ["benchmark"], "dataset": ["dataset"]}
+    now = datetime(2026, 11, 17, 1, tzinfo=UTC)
+    summary = "org/foo（複製） データの内容 ベンチマーク dataset。"
+    dataset_copy = score_item(
+        item(
+            source="Hugging Face",
+            source_id="HYUKI5/org__foo",
+            title="HYUKI5/org__foo",
+            url="https://huggingface.co/datasets/HYUKI5/org__foo",
+            summary=summary,
+        ),
+        taxonomy,
+        now,
+    )
+    space = score_item(
+        item(
+            source="Hugging Face",
+            source_id="someone/foo-demo",
+            title="someone/foo-demo",
+            url="https://huggingface.co/spaces/someone/foo-demo",
+            summary=summary,
+        ),
+        taxonomy,
+        now,
+    )
+    assert "Demoted: declared copy of another dataset (-30 relevance)" in dataset_copy.rationale
+    assert not any("declared copy" in reason for reason in space.rationale)

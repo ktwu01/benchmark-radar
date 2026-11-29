@@ -159,6 +159,10 @@ LOW_VALUE_SIGNALS: tuple[dict[str, Any], ...] = (
         # ("snips built in intents").
         "label": "declared copy of another dataset",
         "field": "summary",
+        # Only a Hugging Face dataset can be a dataset copy: a Space or any
+        # other record whose text happens to open this way is left alone
+        # (review on #1368).
+        "hub_dataset_only": True,
         "pattern": r"^\s*([a-z0-9_.-]+/[a-z0-9_. -]+?)\s*（複製）",
         "deduction": 30.0,
         "action": "demote",
@@ -194,12 +198,19 @@ def _dataset_key(dataset_id: str) -> str:
 _HUB_DATASET_URL = re.compile(r"^https?://huggingface\.co/datasets/([^/?#]+/[^/?#]+)", re.I)
 
 
-def _hub_dataset_id(item: dict[str, Any]) -> str | None:
-    # Only a Hugging Face dataset can be the original a copy names: a Space or
-    # a GitHub repository with the same owner/name is a different artifact
-    # (review on #1368), so the record's own URL must say "datasets".
-    match = _HUB_DATASET_URL.match(str(item.get("url") or ""))
+def hub_dataset_id(url: str) -> str | None:
+    """The owner/name of a Hugging Face dataset URL, or None for anything else.
+
+    Both sides of the copy rule must be datasets: a Space or a GitHub
+    repository with the same owner/name is a different artifact, and only a
+    dataset can be a dataset copy (review on #1368).
+    """
+    match = _HUB_DATASET_URL.match(url or "")
     return match.group(1) if match else None
+
+
+def _hub_dataset_id(item: dict[str, Any]) -> str | None:
+    return hub_dataset_id(str(item.get("url") or ""))
 
 
 def hide_copies_of_present_originals(
@@ -223,11 +234,12 @@ def hide_copies_of_present_originals(
     }
 
     def duplicate(item: dict[str, Any]) -> bool:
+        own = _hub_dataset_id(item)
         original = declared_original(str(item.get("summary") or ""))
-        if original is None:
+        if own is None or original is None:
             return False
         key = _dataset_key(original)
-        return key in present and key != _dataset_key(_hub_dataset_id(item) or "")
+        return key in present and key != _dataset_key(own)
 
     shown: list[dict[str, Any]] = []
     hidden: dict[str, int] = {}
