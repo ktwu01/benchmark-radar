@@ -7,7 +7,7 @@ Slides: [`index.html`](index.html) (`#1`–`#23`)
 
 ## 1. Benchmark Radar
 
-Hi everyone. Thanks to Prahitha Movva and Cohere Labs for having me. I'm Koutian Wu at UT Austin. Benchmark Radar is built by the sixteen people on this slide. Today I'll show what a living map of AI benchmarks reveals, and leave you with a simple six-step check your team can use on Monday.
+Hi everyone. Thanks to Prahitha Movva and Cohere Labs for having me. I'm Koutian Wu at UT Austin. Benchmark Radar is built by the sixteen people on this slide. Today I'll show what a living map of AI benchmarks reveals, and leave you with six simple checks to run before you trust a benchmark.
 
 ## 2. Before you build an eval
 
@@ -111,9 +111,9 @@ James went task by task across eight frontier benchmarks — checking every prom
 
 *(If asked: DeepSWE appears in both audits, but June checked official solutions in v1.0 while James checked task-level bugs in v1.1, so keep those counts separate.)*
 
-## 17. A six-step check
+## 17. Six checks before you trust a benchmark
 
-So here is a six-step check your team can use on Monday.
+So here are six checks to run before your team trusts a benchmark, starting Monday.
 
 One: search wide, because attention is a power law. Two: check its Benchmarks' First Exam level, so you know if the answer was already known. Three: check the source and make sure the repo is still alive. Four: check saturation, to see if it still separates models. Five: check independent audits before you trust the score. Six: set a retirement date up front. Radar helps with the first five; the sixth is a team habit.
 
