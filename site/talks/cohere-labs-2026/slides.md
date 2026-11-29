@@ -52,11 +52,11 @@ Cohere Labs Open Science Community · Koutian Wu, UT Austin · benchmark-radar.o
 
 - 52,120 · benchmark records collected
 - 41 · public sources, crawled daily
-- 400+ · GitHub stars
+- 410+ · GitHub stars
 - 300+ · users
 - Every record keeps its original source and its score history.
 - Open: code on GitHub (pipeline MIT, web UI AGPL-3.0), dataset on Hugging Face (MIT; third-party data keeps its own terms).
-- Records: benchmark-radar.org records badge, Nov 17, 2026. Stars: GitHub, 409 on Nov 17, 2026. Sources: Nov 13, 2026.
+- Records: benchmark-radar.org records badge, Nov 17, 2026. Stars: GitHub, 413 on Nov 28, 2026. Sources: Nov 13, 2026.
 
 > **Speaker notes:** One line: a living database and search engine for AI benchmarks. 52,120 is records collected, not distinct benchmarks; many records point at the same benchmark from different sources. Everything is open: the code and the dataset.
 
