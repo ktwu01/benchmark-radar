@@ -370,3 +370,20 @@ def test_a_space_that_opens_like_a_copy_is_never_hidden():
     _, hidden = rubric.hide_copies_of_present_originals(snapshots)
 
     assert hidden == {"2026-11-11": 0, "2026-11-12": 0}
+
+
+def test_two_cards_naming_each_other_both_stay():
+    """Review on #1368: a declared copy is never anyone's original, so a
+    cycle keeps both records instead of hiding the benchmark entirely."""
+    snapshots = [
+        _day(
+            "2026-11-11",
+            ("org/a", "org/b（複製） データの内容"),
+            ("org/b", "org/a（複製） データの内容"),
+        )
+    ]
+
+    shown, hidden = rubric.hide_copies_of_present_originals(snapshots)
+
+    assert [item["source_id"] for item in shown[0]["evidence_items"]] == ["org/a", "org/b"]
+    assert hidden == {"2026-11-11": 0}

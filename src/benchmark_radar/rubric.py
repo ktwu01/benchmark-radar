@@ -226,11 +226,15 @@ def hide_copies_of_present_originals(
     many copies were hidden. The site build and QueryService both apply this
     one function, so web, CLI and HTTP search agree.
     """
+    # A record that itself declares a copy cannot stand as an original:
+    # otherwise two cards naming each other would both be hidden and the
+    # benchmark would vanish (review on #1368). They both stay, demoted.
     present = {
         _dataset_key(dataset_id)
         for snapshot in snapshots
         for item in snapshot["evidence_items"]
         if (dataset_id := _hub_dataset_id(item))
+        and declared_original(str(item.get("summary") or "")) is None
     }
 
     def duplicate(item: dict[str, Any]) -> bool:
