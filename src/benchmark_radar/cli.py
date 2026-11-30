@@ -217,8 +217,11 @@ def main() -> None:
     parser.add_argument(
         "--channels",
         type=Path,
-        default=Path("config/social.yml"),
-        help="social only: channel checklist source (config/social.yml).",
+        default=None,
+        help=(
+            "social only, required: the posting playbook YAML (channels and post "
+            "sample). It is kept outside this public repository (#1415)."
+        ),
     )
     parser.add_argument(
         "--existing-body",
@@ -707,6 +710,8 @@ def main() -> None:
         # Config-independent: dispatched before load_config so the command
         # works against explicit --items/--repo/--channels paths outside the
         # repository without needing an unrelated radar config.yml.
+        if args.channels is None:
+            parser.error("social needs --channels <playbook.yml>")
         items: list[dict] = []
         share_block = None
         if args.items.exists():

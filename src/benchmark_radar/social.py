@@ -3,7 +3,7 @@
 Every day the radar workflow opens one GitHub Issue whose body is this short
 "Daily social post" section (issue #88): a benchmark insight read off the day's
 evidence, a repo-change summary read off the day's git history, a ready-to-copy
-发布文案 sample from config/social.yml, plus a per-channel posting checklist.
+发布文案 sample from the posting playbook (--channels), plus a per-channel posting checklist.
 The dashboard and site/feed.xml remain the reading surface (issue #37), so the
 Issue carries only this section, not the full report. When a previous render is
 supplied with ``--existing-body``, ticks already made are re-applied so a re-run
@@ -103,14 +103,14 @@ def _card_text(card: dict) -> list[str]:
 
 
 def load_post_sample(path: Path) -> str | None:
-    """Read the ready-to-copy 发布文案 from config/social.yml, if any."""
+    """Read the ready-to-copy 发布文案 from the posting playbook, if any."""
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     sample = (data.get("social") or {}).get("post_sample")
     return str(sample).strip() if sample else None
 
 
 def load_channels(path: Path, *, daily_only: bool = False) -> list[dict]:
-    """Read the channel checklist from config/social.yml.
+    """Read the channel checklist from the posting playbook.
 
     With daily_only, only channels marked ``daily: true`` are returned. The
     launch-only channels (Discord communities, DEV/Hashnode articles, and the

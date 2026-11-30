@@ -7,11 +7,10 @@ drives the day's cards. Nothing here writes new copy beyond fixed framing
 lines, and no count is hard-coded: the item count and source list come from
 the snapshot, the corpus total from the live records badge.
 
-Two scheduled workflows call this script, one fixed UTC time each:
-
-- post-x-en.yml at 13:00 UTC, posting the English briefing;
-- post-x-zh.yml at 03:00 UTC, posting the Chinese briefing from
-  ``briefing.bullets_zh`` for the latest committed snapshot.
+No workflow calls this script any more: daily posting moved to a manual
+routine, and the post-x-en/post-x-zh workflows were deleted (#1415). It can
+still be run by hand with ``--lang en`` or ``--lang zh``; the Chinese post
+reads ``briefing.bullets_zh`` for the latest committed snapshot.
 
 The post body never carries a link; the maintainer adds benchmark-radar.org
 as the first reply himself. Posting uses the official X API with OAuth 1.0a
