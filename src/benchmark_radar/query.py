@@ -34,6 +34,7 @@ DEFAULT_SNAPSHOT_DIR = Path("data/snapshots")
 # source family joins this set when the pipeline starts publishing it.
 REQUIRED_CATALOG_SOURCES = frozenset(
     {
+        "aider",
         "artificial_analysis",
         "benchmark_saturation",
         "claire_radar",

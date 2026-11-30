@@ -575,6 +575,7 @@ const I18N = {
     "skyline.regions": "时间轴从 2024 年 1 月 1 日开始，包含当天。优先使用 benchmark 发布日期，其次使用最早的 LLM 数值成绩报告日期。如果来源按模型发布日期记录成绩，则采用最早一条成绩记录的日期，并明确标为模型发布日期估算；它不代表已核实的成绩发表日期。抓取时间和只有采用记录的文档不能代替日期。已知日期早于 2024 年的排除；完全没有日期的记录仍在标明的区域各自显示。底面的文字只是读图提示。",
     "Release date / first LLM score →": "发布日期／首次 LLM 成绩日期 →",
     "First LLM score reported": "首次 LLM 成绩报告日期",
+    "First LLM score measured": "首次 LLM 成绩测量日期",
     "First dated LLM score (model-release proxy)": "首条有日期的 LLM 成绩（按模型发布日期估算）",
     "First score date uses model release": "首条成绩日期按模型发布日期估算",
     "Exact dates; nearby benchmarks stack vertically": "按实际日期排列，日期相近的点上下错开",
@@ -1086,6 +1087,12 @@ const I18N = {
     "{count} scores reported to {source}, placed at each model's release date, which is the only date recorded and is not when the score was measured. Highest {best} by {model}, lowest {low}.":
       "向 {source} 报告的 {count} 个分数,按各模型的发布日期排布;这是唯一记录在案的日期,并非分数的测量时间。最高 {best},来自 {model};最低 {low}。",
     "Date (model release)": "日期（模型发布）",
+    "Date measured": "测量日期",
+    "date measured": "测量日期",
+    Measured: "测量于",
+    "measured {date}": "测量于 {date}",
+    "{count} scores measured by {source}, placed by the day each run was made. Best measured {best} by {model}, lowest observed {low}.":
+      "{source} 测量的 {count} 个分数,按每次运行的日期排布。最高 {best},来自 {model};最低 {low}。",
     "Benchmark home ↗": "benchmark主页 ↗",
     "Top cards": "头部模型卡",
     "Disclosure": "披露",
@@ -5816,7 +5823,7 @@ function scoreBrowseResultRow(row) {
     element("span", { className: "benchmark-result-facts", text: [scoreSourceLabel(row.source),
       row.date ? `${t(benchmarkDateLabel(row))} ${formatDate(row.date, { dateStyle: "medium" })}` : t("Date unknown"),
       matchesScoreCutoff(row.summary, 100) ? "" : t("No score reported"),
-      matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
+      matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : matchedModel.date_precision === "measurement" ? "Measured" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
     ].filter(Boolean).join(" · ") }),
   ]);
   button.addEventListener("click", () => {
@@ -6928,7 +6935,7 @@ function modelSeriesScale(series) {
 // What a column's date is: aggregators date a score by the model's
 // announcement, model reports by the document's publication. Ties keep the
 // first source in name order. Mirrors model_scores.latest_date.
-const MODEL_DATE_LABELS = { model_announcement: "announced {date}", document_publication: "reported {date}" };
+const MODEL_DATE_LABELS = { model_announcement: "announced {date}", document_publication: "reported {date}", measurement: "measured {date}" };
 
 function modelLatestDate(dates, source = "") {
   const entries = source ? (dates[source] ? [dates[source]] : []) : Object.keys(dates).sort().map((key) => dates[key]);
@@ -8220,6 +8227,14 @@ const CATALOG_SOURCE_META = {
       "The top-performing models the Benchmark Saturation study (arXiv:2602.16763) reports for this benchmark, up to five, with scores as the study states them. No evaluation protocol or date is recorded.",
     emptyKey: "The Benchmark Saturation study recorded no scores for this benchmark.",
   },
+  aider: {
+    name: "Aider",
+    noteKey:
+      // Like Artificial Analysis, Aider ran every model itself; unlike it,
+      // each run carries its own date, so the date here is the test date.
+      "Scores measured by Aider running its own leaderboard benchmark, not numbers reported by the model makers. Each row is one run, so a model tried with two edit formats appears twice. Higher values are better. The date shown is the day the run was made.",
+    emptyKey: "Aider recorded no scores for this benchmark.",
+  },
 };
 
 function catalogSourceMeta(source) {
@@ -8638,7 +8653,9 @@ function catalogScoreChart(source, payload) {
     "aria-label": t(
       plotted.every((row) => row.date_precision === "model_announcement")
         ? "{count} scores reported to {source}, placed at each model's release date, which is the only date recorded and is not when the score was measured. Best reported {best} by {model}, lowest observed {low}."
-        : "{count} scores from {source}, placed by document publication date. Best reported {best} by {model}, lowest observed {low}.",
+        : plotted.every((row) => row.date_precision === "measurement")
+          ? "{count} scores measured by {source}, placed by the day each run was made. Best measured {best} by {model}, lowest observed {low}."
+          : "{count} scores from {source}, placed by document publication date. Best reported {best} by {model}, lowest observed {low}.",
       {
         count: plotted.length.toLocaleString(),
         source: meta.name,
@@ -8798,7 +8815,7 @@ function catalogScoreChart(source, payload) {
         ...(row.reported_date
           ? [
               {
-                label: t(row.date_precision === "model_announcement" ? "Date (model release)" : "Document publication date"),
+                label: t(row.date_precision === "model_announcement" ? "Date (model release)" : row.date_precision === "measurement" ? "Date measured" : "Document publication date"),
                 value: formatDate(row.reported_date, { dateStyle: "medium" }),
               },
             ]
@@ -8909,7 +8926,7 @@ function catalogScoreChart(source, payload) {
       // reader has to open. Nothing here records when any of these scores was
       // actually measured; that qualification lives in the (i) note and the
       // chart's aria-label, so the axis names the date and stops.
-      t(plotted.every((row) => row.date_precision === "model_announcement") ? "model release date" : "document publication date"),
+      t(plotted.every((row) => row.date_precision === "model_announcement") ? "model release date" : plotted.every((row) => row.date_precision === "measurement") ? "date measured" : "document publication date"),
     ),
   );
   return svg;
@@ -8996,7 +9013,7 @@ function catalogScoreResults(source, rows) {
         ]),
         element("p", { className: "catalog-result-meta", text: [
           row.organization,
-          row.reported_date ? `${t(row.date_precision === "model_announcement" ? "model release date" : "Document publication date")} ${formatDate(row.reported_date, { dateStyle: "medium" })}` : t("Date unknown"),
+          row.reported_date ? `${t(row.date_precision === "model_announcement" ? "model release date" : row.date_precision === "measurement" ? "Date measured" : "Document publication date")} ${formatDate(row.reported_date, { dateStyle: "medium" })}` : t("Date unknown"),
         ].filter(Boolean).join(" · ") }),
         row.instrument || row.protocol ? element("p", { className: "catalog-result-meta", text: [row.instrument, row.protocol].filter(Boolean).join(" · ") }) : null,
         safeHttpUrl(row.source_url) ? element("a", { className: "catalog-result-source", text: t("Open source record ↗"), attrs: {
@@ -12441,6 +12458,7 @@ const SCORE_SOURCE_LINKS = [
   ["Artificial Analysis", "https://artificialanalysis.ai"],
   ["OpenCompass Hub", "https://hub.opencompass.org.cn"],
   ["Benchmark Saturation", "https://github.com/evaleval/benchmark-saturation"],
+  ["Aider", "https://aider.chat/docs/leaderboards/"],
 ];
 
 // Deliberately quiet: it closes the card as a footnote under the formats the

@@ -367,3 +367,53 @@ snapshots:
       # The study names models, not model ids, and one name can fill two
       # positions (two settings of one model), so a row is its position.
       row_id: rank
+
+  - id: aider_2026-11-27
+    source: Aider
+    source_url: https://github.com/Aider-AI/aider
+    crawled_at: "2026-11-27T15:40:00Z"
+    description: >-
+      The three leaderboards Aider publishes as YAML in aider/website/_data/,
+      Apache-2.0, at upstream commit 5dc9490bb35f9729ef2c95d00a19ccd30c26339c
+      (polyglot_leaderboard.yml sha256
+      85a50b25953512d18ba4bb0c23c0b8e626fcf9a5b52d287644b8a0b44b9535de,
+      edit_leaderboard.yml sha256
+      4c437c9e22c7fff8b0d61cb8fd4bf9bdf44370783ac9b00a840a80c81319d36e,
+      refactor_leaderboard.yml sha256
+      e01b88adf869b88501d48f9b041dbbb37e77e464e1bed886bb62f6b335c60561,
+      committed byte for byte with the licence under aider/; the reshape
+      checks these digests before reading). Each leaderboard is
+      its own benchmark: Polyglot (225 exercises, pass_rate_2), Code Editing
+      (133 Python exercises, pass_rate_2) and Refactoring (89 exercises,
+      pass_rate_1). Aider ran every model itself, so each score is third
+      party, measured by Aider, on a percent scale, and dated by its run. One
+      row is one run, keyed by Aider's run directory as run_id, so a model
+      tried with two edit formats stays two rows. model_id is Aider's own
+      label for the checkpoint and configuration a run used; where another
+      source records that model, the reviewed aider_model_identity.yml gives
+      the run that model's display name and organization. Of 181 published
+      runs, 177 are kept: those that covered their leaderboard's full
+      exercise set, or fell at most two exercises short of it, with the
+      count in the row's protocol ("224 of 225 exercises"). The 4 that
+      covered a different set (33 and 36 Code Editing exercises, a
+      225-exercise Polyglot run filed in the edit file, 83 of 89 Refactoring
+      exercises) are left out and listed by the reshape. Reshaped by scripts/reshape_aider.py (#1317).
+    benchmark_file: leaderboard_snapshots/aider_benchmarks_2026-11-27.csv
+    benchmark_sha256: d291412a284afea6e49ff198c2e6133c2220ce3cef5195e3a0712d887c7cce48
+    benchmark_count: 3
+    score_series_policy: preserve_empty
+    benchmark_columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name
+    scores_file: leaderboard_snapshots/aider_benchmark_scores_2026-11-27.csv
+    scores_sha256: c9956f33a34bb9a0ee59b7037e61ee96749c7a74cb4591498e3cc907d2415ce0
+    score_row_count: 177
+    columns:
+      benchmark_id: benchmark_id
+      benchmark_name: benchmark_name
+      model: model_name
+      model_id: model_id
+      row_id: run_id
+      organization: organization_name
+      rank: rank
+      score: benchmark_score

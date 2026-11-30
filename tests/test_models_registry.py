@@ -55,6 +55,8 @@ def test_a_model_is_one_record_no_matter_which_layer_reported_it():
             "llm_stats",
             "artificial_analysis",
             "opencompass",
+            # Aider's runs join a model the catalog already records (#1366).
+            "aider",
         }
 
 
@@ -86,9 +88,10 @@ def test_evidence_stays_labelled_rather_than_flattened():
                 "llm_stats",
                 "artificial_analysis",
                 "opencompass",
+                "aider",
             )
             assert entry.evidence_id
-            if entry.source in ("llm_stats", "artificial_analysis"):
+            if entry.source in ("llm_stats", "artificial_analysis", "aider"):
                 # Never promoted onto the record itself.
                 assert entry.payload.get("comparable_group") is None
                 assert "url" not in entry.payload or entry.payload.get("source_url")

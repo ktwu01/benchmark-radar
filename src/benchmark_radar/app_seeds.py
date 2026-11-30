@@ -533,7 +533,7 @@ def _benchmark_date(
         if isinstance(row.get("value"), (int, float))
         and not isinstance(row["value"], bool)
         and math.isfinite(row["value"])
-        and row.get("date_precision") not in {"model_announcement", "crawl"}
+        and row.get("date_precision") not in {"model_announcement", "measurement", "crawl"}
     ]
     first = min((value for value in reports if valid(value)), default=None)
     if first:
@@ -541,15 +541,15 @@ def _benchmark_date(
     first_record = record.get("first_score_record") or {}
     if first_record.get("date_precision") in {
         "day",
+        "measurement",
         "document_publication",
         "score_publication",
         "model_announcement",
     } and valid(first_record.get("reported_at")):
-        label = (
-            "First dated LLM score (model-release proxy)"
-            if first_record.get("date_precision") == "model_announcement"
-            else "First LLM score reported"
-        )
+        label = {
+            "model_announcement": "First dated LLM score (model-release proxy)",
+            "measurement": "First LLM score measured",
+        }.get(first_record.get("date_precision"), "First LLM score reported")
         return first_record["reported_at"], label
     return None, None
 
@@ -1535,6 +1535,7 @@ SCORE_SOURCE_LINKS: tuple[tuple[str, str], ...] = (
     ("Artificial Analysis", "https://artificialanalysis.ai"),
     ("OpenCompass Hub", "https://hub.opencompass.org.cn"),
     ("Benchmark Saturation", "https://github.com/evaleval/benchmark-saturation"),
+    ("Aider", "https://aider.chat/docs/leaderboards/"),
 )
 CITE_CREDIT_LEAD = "Benchmark score data comes from lab model reports and from"
 

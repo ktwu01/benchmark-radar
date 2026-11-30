@@ -200,7 +200,10 @@ def test_every_model_that_draws_a_point_has_a_card_whichever_layer_it_came_from(
         "model_reports",
         "llm_stats",
         "artificial_analysis",
+        # Aider only adds evidence to models another source records (#1366).
+        "aider",
     }
+    assert all(set(value) != {"aider"} for value in sources.values())
     # The case that was reported: Xiaomi ships MiMo through the crawled layer.
     assert any(k.endswith("␟Xiaomi") for k in models), "Xiaomi has no model card"
     # And the curated side is still there rather than displaced.
@@ -217,6 +220,6 @@ def test_every_source_uses_the_same_provenance_chips_and_filters():
     assert 'fetch("data/models.json")' in logos
     assert "record.provenance_sources" in logos
     assert "chip-source-${name}" in logos
-    for name in ("model_reports", "llm_stats", "artificial_analysis"):
+    for name in ("model_reports", "llm_stats", "artificial_analysis", "aider"):
         assert f'data-filter="{name}"' in html
     assert "not a curated card" not in html

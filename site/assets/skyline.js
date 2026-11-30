@@ -26,7 +26,7 @@ export function benchmarkDate(record, entry = {}) {
   // A model-card mention or batch crawl does not date a benchmark.
   const dates = [record.first_reported_at, record.first_score_reported_at,
     ...(record.observations || []).filter((row) => Number.isFinite(row.value)
-      && !["model_announcement", "crawl"].includes(row.date_precision))
+      && !["model_announcement", "measurement", "crawl"].includes(row.date_precision))
       .map((row) => row.reported_at || row.reported_date)]
     .filter(validDate).sort();
   if (dates.length) return { date: dates[0], dateBasis: "first_score" };
@@ -34,10 +34,13 @@ export function benchmarkDate(record, entry = {}) {
   // that earliest score-record date as an explicitly labelled proxy; never
   // relabel it as the benchmark's release or a score publication date.
   const firstRecord = record.first_score_record;
-  if (["day", "document_publication", "score_publication", "model_announcement"].includes(firstRecord?.date_precision)
+  // "measurement" is the day a third party ran the benchmark (Aider, #1317):
+  // it dates the benchmark under its own basis, never as a reported score.
+  if (["day", "measurement", "document_publication", "score_publication", "model_announcement"].includes(firstRecord?.date_precision)
     && validDate(firstRecord?.reported_at)) return {
     date: firstRecord.reported_at,
-    dateBasis: firstRecord.date_precision === "model_announcement" ? "score_record_proxy" : "first_score",
+    dateBasis: firstRecord.date_precision === "model_announcement" ? "score_record_proxy"
+      : firstRecord.date_precision === "measurement" ? "first_measurement" : "first_score",
   };
   return { date: null, dateBasis: null };
 }
@@ -45,7 +48,8 @@ export function benchmarkDate(record, entry = {}) {
 export function benchmarkDateLabel(row) {
   return row.dateBasis === "released" ? "Released"
     : row.dateBasis === "score_record_proxy" ? "First dated LLM score (model-release proxy)"
-      : "First LLM score reported";
+      : row.dateBasis === "first_measurement" ? "First LLM score measured"
+        : "First LLM score reported";
 }
 
 // This is the population used by the chart, rankings and browser. Keeping a
