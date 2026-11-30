@@ -9,15 +9,6 @@ on:
     # but place it after the source we promise to cover has published.
     - cron: "0 5 * * *"
   workflow_dispatch:
-    inputs:
-      publish:
-        # Issue #88: the daily Issue is back as the posting checklist surface.
-        # Default to true so a plain manual dispatch still creates or updates
-        # today's Issue; opting out is the explicit minority case.
-        description: Publish or update today's daily social-checklist Issue
-        required: true
-        type: boolean
-        default: true
 
 concurrency:
   group: daily-benchmark-radar
@@ -106,22 +97,6 @@ jobs:
           OPENAI_BRIEFING_ZH: "true"
           OPENAI_QUESTIONS_ZH: "true"
         run: benchmark-radar
-      # The day's social post material used to live on a daily GitHub Issue
-      # (issue #88), but that Issue stopped earning its keep once the dashboard
-      # and site/feed.xml became the reading and subscription surfaces (issue
-      # #37). The material is now rendered deterministically here as
-      # out/social.md and fetched from the evidence artifact. The full-history
-      # checkout above feeds the repo-change sentence; a shallow clone would
-      # report "no code changes" on most days.
-      - name: Render daily social post material
-        # Social copy is non-vital: never let it block the snapshot upload.
-        continue-on-error: true
-        run: >
-          benchmark-radar social
-          --items out/items.json
-          --repo .
-          --channels config/social.yml
-          --social-output out/social.md
       - name: Isolate the target-day snapshot
         shell: bash
         run: |
@@ -392,94 +367,3 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           }
-
-  # Issue #88: one daily Issue carrying only the day's social posting checklist.
-  # The dashboard and site/feed.xml remain the reading surface (issue #37), so
-  # the Issue does not duplicate the report; its body is just the rendered
-  # out/social.md section. A rerun re-applies ticks the user already made on
-  # that day's OPEN Issue so posting progress is never reset. A closed Issue is
-  # never reused: once the user closes that day's checklist, the next trigger
-  # opens a fresh one for the same day with the re-rendered channel list. The
-  # social section is rendered deterministically here (never by a model) from
-  # the artifact's items.json plus the last 24 hours of git history.
-  publish-issue:
-    needs: [build-report, persist-snapshot, publish-share-images]
-    # The checklist still goes out when the images could not be published.
-    if: >-
-      always() && needs.persist-snapshot.result == 'success' &&
-      (github.event_name == 'schedule' ||
-      (github.event_name == 'workflow_dispatch' && inputs.publish))
-    permissions:
-      contents: read
-      issues: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      # Checkout before downloading the artifact: actions/checkout clears a
-      # non-repository workspace, which would delete a previously downloaded
-      # generated/ directory. main is checked out explicitly so the repo-change
-      # sentence also counts the snapshot commit persist-snapshot pushes while
-      # this workflow is running, instead of the stale event SHA.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: main
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Download validated report
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: benchmark-radar-${{ github.run_id }}
-          path: generated/
-      # The repo-change sentence reads the last 24 hours of git history, which
-      # the full fetch above provides rather than the default shallow single
-      # commit.
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-          cache: pip
-      - name: Install
-        run: python -m pip install .
-      - name: Create idempotent daily social-checklist issue
-        env:
-          SHARE_IMAGES_RESULT: ${{ needs.publish-share-images.result }}
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          # The issue must be tied to the report's own day, not the wall clock:
-          # a manual or delayed run crossing midnight UTC would otherwise date
-          # today's checklist with tomorrow, and the next day's run would then
-          # update that same issue and conflate two checklists.
-          date_key="$(python -c 'import json,sys,datetime,os
-          body=json.load(open("generated/out/items.json", encoding="utf-8"))
-          print(datetime.datetime.fromisoformat(body["generated_at"]).astimezone(datetime.timezone.utc).strftime("%Y-%m-%d"))')"
-          title="🗣 Daily social checklist — ${date_key}"
-          existing="$(gh issue list --state open --search "\"${title}\" in:title" \
-            --json number,title --jq ".[] | select(.title == \"${title}\") | .number" | head -1)"
-          existing_body_args=()
-          # A failed image push also leaves the share block uncommitted, and
-          # the checklist must not embed images that were never published.
-          share_args=()
-          if [[ "${SHARE_IMAGES_RESULT}" != "success" ]]; then
-            share_args=(--skip-share-images)
-          fi
-          if [[ -n "${existing}" ]]; then
-            gh issue view "${existing}" --json body --jq .body > generated/out/current_body.md
-            existing_body_args=(--existing-body generated/out/current_body.md)
-          fi
-          benchmark-radar social \
-            --items generated/out/items.json \
-            --repo . \
-            --channels config/social.yml \
-            "${existing_body_args[@]}" \
-            "${share_args[@]}" \
-            --social-output generated/out/body.md
-          if [[ -n "${existing}" ]]; then
-            gh issue edit "${existing}" --body-file generated/out/body.md \
-              --add-label automated --add-label traction --remove-label daily-radar
-            echo "Updated issue #${existing}"
-          else
-            gh issue create --title "${title}" --body-file generated/out/body.md \
-              --label automated --label traction
-          fi

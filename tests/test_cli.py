@@ -696,33 +696,6 @@ def test_zh_flags_reach_the_briefing_and_questions_generators(monkeypatch, tmp_p
     assert captured == {"briefing": True, "questions": True}
 
 
-def test_daily_radar_yml_renders_social_material_instead_of_an_issue():
-    """Issue #88: the dashboard and site/feed.xml remain the reading surface
-    (issue #37), so the daily Issue carries only the social posting checklist.
-    The publish-issue job must render out/social.md as the issue body so each
-    day gets exactly one checkable posting checklist."""
-    workflow_path = Path(".github/workflows/daily-radar.yml")
-    workflow = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))
-    publish_issue = workflow["jobs"].get("publish-issue")
-    assert publish_issue is not None
-    step = next(
-        step
-        for step in publish_issue["steps"]
-        if step.get("name") == "Create idempotent daily social-checklist issue"
-    )
-    assert "--social-output generated/out/body.md" in step["run"]
-    assert "gh issue create --title" in step["run"]
-    assert "--label automated --label traction" in step["run"]
-    assert "--add-label automated --add-label traction --remove-label daily-radar" in step["run"]
-    assert "--label daily-radar" not in step["run"]
-    social_step = next(
-        step
-        for step in workflow["jobs"]["build-report"]["steps"]
-        if step.get("name") == "Render daily social post material"
-    )
-    assert "--social-output out/social.md" in social_step["run"]
-
-
 def test_questions_required_raises_without_a_flag_or_key(monkeypatch, tmp_path):
     monkeypatch.setenv("OPENAI_QUESTIONS_REQUIRED", "true")
     _stub_sources(monkeypatch, datetime.now(UTC))
