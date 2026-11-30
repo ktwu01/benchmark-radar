@@ -231,14 +231,14 @@ def test_v4_reference_is_not_relabelled_with_v5_bands_or_limits():
 
 def test_v5_reference_is_not_relabelled_with_the_v6_supplement_rule():
     """Issue #936: August to October snapshots scored under v5 keep v5's rules."""
-    current = rubric.rubric_reference()
+    current = rubric.v6_rubric_reference()
     v5 = rubric.v5_rubric_reference()
     v4 = rubric.v4_rubric_reference()
 
     def relevance(reference):
         return next(c for c in reference["components"] if c["key"] == "relevance")["bands"]
 
-    assert current["scoring_version"] == rubric.SCORING_VERSION == 6
+    assert current["scoring_version"] == 6
     assert v5["scoring_version"] == 5
     assert any("paper supplement" in band for band in relevance(current))
     for frozen in (v5, v4, rubric.v3_rubric_reference(), rubric.v2_rubric_reference()):
@@ -249,3 +249,141 @@ def test_v5_reference_is_not_relabelled_with_the_v6_supplement_rule():
     # v5 keeps every v5 rule; only the v6 addition is removed.
     assert all(limit in v5["limits"] for limit in rubric.V5_LIMITS)
     assert len(relevance(v5)) == len(relevance(current)) - len(rubric.V6_SIGNAL_LABELS)
+
+
+def test_v6_reference_is_not_relabelled_with_the_v7_copy_rule():
+    """Issue #1232: November snapshots scored under v6 keep v6's rules."""
+    current = rubric.rubric_reference()
+    v6 = rubric.v6_rubric_reference()
+
+    def relevance(reference):
+        return next(c for c in reference["components"] if c["key"] == "relevance")["bands"]
+
+    assert current["scoring_version"] == rubric.SCORING_VERSION == 7
+    # Demoted, not suppressed (review on #1368).
+    assert "-30 for declared copy of another dataset" in relevance(current)
+    assert "demoted, and hidden only where the radar holds" in rubric.V7_SUPPRESSION_LIMIT
+    for frozen in (v6, rubric.v5_rubric_reference(), rubric.v4_rubric_reference()):
+        assert not any("declared copy" in band for band in relevance(frozen))
+        assert rubric.V7_SUPPRESSION_LIMIT not in frozen["limits"]
+    assert rubric.V7_SUPPRESSION_LIMIT in current["limits"]
+    assert rubric.V6_SUPPRESSION_LIMIT in v6["limits"]
+    assert len(relevance(v6)) == len(relevance(current)) - len(rubric.V7_SIGNAL_LABELS)
+
+
+def test_a_declared_copy_is_recognised_only_by_its_own_declaration():
+    # As HYUKI5's copies open their cards, with the original's id written
+    # both with underscores and with spaces.
+    assert (
+        rubric.declared_original(
+            "nvidia/cvdp-benchmark-dataset（複製） データの内容 Verilog の設計課題"
+        )
+        == "nvidia/cvdp-benchmark-dataset"
+    )
+    assert (
+        rubric.declared_original("sonos-nlu-benchmark/snips built in intents（複製） データの内容")
+        == "sonos-nlu-benchmark/snips built in intents"
+    )
+    # The original itself, and a card that only talks about copying, are not.
+    assert rubric.declared_original("Verilog design problems for the CVDP benchmark.") is None
+    assert rubric.declared_original("複製 を禁止します。（複製）不可") is None
+    # Review on #1368: Japanese counts as a word character, so a pattern
+    # read across title and summary could start in the title and run on.
+    assert rubric.declared_original("複製を禁止（複製）不可") is None
+    assert (
+        rubric.declared_original("See nvidia/cvdp-benchmark-dataset（複製） for the copy.") is None
+    )
+
+
+def _day(date: str, *items: tuple[str, str]) -> dict:
+    return {
+        "date": date,
+        "evidence_items": [
+            {"source_id": sid, "url": f"https://huggingface.co/datasets/{sid}", "summary": summary}
+            for sid, summary in items
+        ],
+    }
+
+
+def test_a_copy_is_hidden_only_where_the_radar_holds_its_original():
+    """Review on #1368: hiding a copy of a dataset the radar never saw would
+    make that benchmark unsearchable, so only duplicates of a present
+    original are hidden, matched across days and across "_" written as " "."""
+    copy_of_present = ("HYUKI5/nvidia__cvdp", "nvidia/cvdp（複製） データの内容")
+    copy_of_absent = ("HYUKI5/acme__solo", "acme/solo（複製） データの内容")
+    spaced_copy = ("HYUKI5/sonos__snips_intents", "sonos/snips intents（複製） データ")
+    snapshots = [
+        _day("2026-11-11", copy_of_present, copy_of_absent, spaced_copy),
+        _day(
+            "2026-11-12", ("nvidia/cvdp", "Verilog problems."), ("Sonos/snips_intents", "Intents.")
+        ),
+    ]
+
+    shown, hidden = rubric.hide_copies_of_present_originals(snapshots)
+
+    assert [item["source_id"] for item in shown[0]["evidence_items"]] == ["HYUKI5/acme__solo"]
+    assert [item["source_id"] for item in shown[1]["evidence_items"]] == [
+        "nvidia/cvdp",
+        "Sonos/snips_intents",
+    ]
+    assert hidden == {"2026-11-11": 2, "2026-11-12": 0}
+    # The snapshots themselves are not changed.
+    assert len(snapshots[0]["evidence_items"]) == 3
+
+
+def test_only_the_exact_hub_dataset_counts_as_the_original():
+    """Review on #1368: a Space or GitHub repository with the same owner/name
+    is not the dataset, and a hyphen is not an underscore."""
+    copy = ("HYUKI5/org__foo_bar", "org/foo bar（複製） データの内容")
+    snapshots = [
+        _day("2026-11-11", copy, ("org/foo-bar", "A different dataset.")),
+        {
+            "date": "2026-11-12",
+            "evidence_items": [
+                {"source_id": "org/foo_bar", "url": "https://huggingface.co/spaces/org/foo_bar"},
+                {"source_id": "org/foo_bar", "url": "https://github.com/org/foo_bar"},
+            ],
+        },
+    ]
+
+    _, hidden = rubric.hide_copies_of_present_originals(snapshots)
+
+    assert hidden == {"2026-11-11": 0, "2026-11-12": 0}
+
+
+def test_a_space_that_opens_like_a_copy_is_never_hidden():
+    """Review on #1368: only a Hugging Face dataset can be a dataset copy."""
+    snapshots = [
+        _day("2026-11-11", ("org/foo", "The original dataset.")),
+        {
+            "date": "2026-11-12",
+            "evidence_items": [
+                {
+                    "source_id": "someone/foo-demo",
+                    "url": "https://huggingface.co/spaces/someone/foo-demo",
+                    "summary": "org/foo（複製） デモ",
+                }
+            ],
+        },
+    ]
+
+    _, hidden = rubric.hide_copies_of_present_originals(snapshots)
+
+    assert hidden == {"2026-11-11": 0, "2026-11-12": 0}
+
+
+def test_two_cards_naming_each_other_both_stay():
+    """Review on #1368: a declared copy is never anyone's original, so a
+    cycle keeps both records instead of hiding the benchmark entirely."""
+    snapshots = [
+        _day(
+            "2026-11-11",
+            ("org/a", "org/b（複製） データの内容"),
+            ("org/b", "org/a（複製） データの内容"),
+        )
+    ]
+
+    shown, hidden = rubric.hide_copies_of_present_originals(snapshots)
+
+    assert [item["source_id"] for item in shown[0]["evidence_items"]] == ["org/a", "org/b"]
+    assert hidden == {"2026-11-11": 0}

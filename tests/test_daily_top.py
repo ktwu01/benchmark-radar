@@ -628,3 +628,27 @@ def test_arxiv_papers_from_any_source_get_institutions():
     ):
         item = _item("k", 1, source=source, url=url)
         assert resolve_creators(item, fetch=fetch)["affiliations"] == ["Tsinghua University"]
+
+
+def test_a_hidden_copy_is_never_a_share_card_pick():
+    """Review on #1368: share cards, the posts built from them and the blog
+    lead pick from the same history as the site, so a copy hidden there
+    (its original is in the radar) is never picked here."""
+    original = _item(
+        "RogoAI/big-finance-benchmark",
+        10,
+        source="Hugging Face",
+        source_id="RogoAI/big-finance-benchmark",
+        url="https://huggingface.co/datasets/RogoAI/big-finance-benchmark",
+    )
+    copy = _item(
+        "HYUKI5/RogoAI__big-finance-benchmark",
+        90,
+        source="Hugging Face",
+        source_id="HYUKI5/RogoAI__big-finance-benchmark",
+        url="https://huggingface.co/datasets/HYUKI5/RogoAI__big-finance-benchmark",
+        summary="RogoAI/big-finance-benchmark（複製） データの内容 金融の調査タスク",
+        authors=["HYUKI5"],
+    )
+    selected = select_top_items(_days(copy, earlier=[original]), "2026-10-23")
+    assert selected == []

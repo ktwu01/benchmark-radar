@@ -1,5 +1,6 @@
 import gzip
 import json
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -2386,3 +2387,84 @@ def test_today_items_name_their_catalog_record_only_by_exact_unique_url(tmp_path
     searchable = dashboard_search_index(dashboard)["observations"][0]
     assert searchable["catalog_card"] == card
     assert attach_catalog_cards(dashboard, tmp_path / "missing.json") == 0
+
+
+def test_dashboard_hides_a_copy_only_where_its_original_is_present(tmp_path):
+    """Issue #1232 and review on #1368: a copy whose original the radar holds
+    is left out and counted; a copy of a dataset the radar never saw stays,
+    so its benchmark is still searchable. Snapshots stay as recorded."""
+    snapshot_dir = tmp_path / "snapshots"
+    run = radar_run(27)
+    original = replace(
+        run.items[0],
+        source="Hugging Face",
+        source_id="nvidia/cvdp-benchmark-dataset",
+        title="nvidia/cvdp-benchmark-dataset",
+        url="https://huggingface.co/datasets/nvidia/cvdp-benchmark-dataset",
+    )
+    copy = replace(
+        original,
+        source_id="HYUKI5/nvidia__cvdp-benchmark-dataset",
+        title="HYUKI5/nvidia__cvdp-benchmark-dataset",
+        url="https://huggingface.co/datasets/HYUKI5/nvidia__cvdp-benchmark-dataset",
+        summary="nvidia/cvdp-benchmark-dataset（複製） データの内容 CVDP ベンチマーク。",
+    )
+    lone_copy = replace(
+        original,
+        source_id="HYUKI5/acme__solo-bench",
+        title="HYUKI5/acme__solo-bench",
+        url="https://huggingface.co/datasets/HYUKI5/acme__solo-bench",
+        summary="acme/solo-bench（複製） データの内容 ベンチマーク。",
+    )
+    run.items = [original, copy, lone_copy]
+    write_snapshot(run, snapshot_dir)
+    assert len(load_snapshots(snapshot_dir)[0]["evidence_items"]) == 3
+
+    data = rebuild_dashboard(snapshot_dir, tmp_path / "radar.json")
+
+    day = data["days"][0]
+    assert sorted(item["source_id"] for item in day["evidence_items"]) == [
+        "HYUKI5/acme__solo-bench",
+        "nvidia/cvdp-benchmark-dataset",
+    ]
+    assert day["declared_copies_hidden"] == 1
+    corpus = json.dumps(data["corpus"], ensure_ascii=False)
+    assert "HYUKI5/nvidia__cvdp-benchmark-dataset" not in corpus
+    assert "HYUKI5/acme__solo-bench" in corpus
+
+
+def test_feed_and_blog_publish_the_same_history_as_the_dashboard(tmp_path, site_shell):
+    """Review on #1368: a copy hidden from radar.json and search must not
+    reappear in the site feed or a day's blog page."""
+    snapshot_dir = tmp_path / "snapshots"
+    run = radar_run(27)
+    original = replace(
+        run.items[0],
+        source="Hugging Face",
+        source_id="nvidia/cvdp-benchmark-dataset",
+        title="nvidia/cvdp-benchmark-dataset",
+        url="https://huggingface.co/datasets/nvidia/cvdp-benchmark-dataset",
+    )
+    copy = replace(
+        original,
+        source_id="HYUKI5/nvidia__cvdp-benchmark-dataset",
+        title="HYUKI5/nvidia__cvdp-benchmark-dataset",
+        url="https://huggingface.co/datasets/HYUKI5/nvidia__cvdp-benchmark-dataset",
+        summary="nvidia/cvdp-benchmark-dataset（複製） データの内容 CVDP ベンチマーク。",
+    )
+    run.items = [original, copy]
+    write_snapshot(run, snapshot_dir)
+    site_dir = tmp_path / "site"
+    site_shell(site_dir)
+
+    rebuild_dashboard(
+        snapshot_dir,
+        site_dir / "data" / "radar.json",
+        feed_output=site_dir / "feed.xml",
+    )
+
+    feed = (site_dir / "feed.xml").read_text(encoding="utf-8")
+    blog_day = (site_dir / "blog" / "2026-07-27" / "index.html").read_text(encoding="utf-8")
+    assert "nvidia/cvdp-benchmark-dataset" in blog_day
+    for published in (feed, blog_day):
+        assert "HYUKI5" not in published

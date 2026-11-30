@@ -39,6 +39,7 @@ from .corpus import organizations_for_item
 from .creator_names import clean_creators
 from .http import RequestError, get_json, get_text
 from .paper_institutions import arxiv_html_affiliations, arxiv_id, openalex_institutions
+from .rubric import hide_copies_of_present_originals
 from .snapshots import _write_json, load_snapshots, validate_snapshot
 
 # A lookup that fails in any of these ways costs the card one fact. An
@@ -109,6 +110,10 @@ def select_top_items(
     days: list[dict[str, Any]], date: str, *, limit: int = DEFAULT_LIMIT
 ) -> list[dict[str, Any]]:
     """Return the highest-scored new items first seen on ``date``, one per owner."""
+    # Share cards, the posts built from them, and the blog lead pick from the
+    # same published history as the site (#1232): a copy hidden there is never
+    # a pick here.
+    days, _ = hide_copies_of_present_originals(days)
     earlier: set[str] = set()
     target: dict[str, Any] | None = None
     for day in days:

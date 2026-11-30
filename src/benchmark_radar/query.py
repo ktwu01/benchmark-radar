@@ -17,6 +17,7 @@ import yaml
 
 from .citation import citation_block, required_citations
 from .corpus import exact_artifact_key
+from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
 from .snapshots import REQUIRED_SOURCES, load_snapshots
 
@@ -1483,7 +1484,10 @@ class QueryService:
 
     def _radar_candidates(self) -> list[dict[str, Any]]:
         latest_by_identity: dict[tuple[str, str], dict[str, Any]] = {}
-        for snapshot in self._load_snapshots():
+        # Same filter as the site build (#1232), so a declared copy the web
+        # search leaves out is not returned by CLI or HTTP search either.
+        snapshots, _ = hide_copies_of_present_originals(self._load_snapshots())
+        for snapshot in snapshots:
             for item in snapshot["evidence_items"]:
                 source = str(item.get("source") or "")
                 source_id = str(item.get("source_id") or "")
@@ -2200,7 +2204,7 @@ class QueryService:
                 code="invalid_limit",
                 status=400,
             )
-        latest = self._load_snapshots()[-1]
+        latest = hide_copies_of_present_originals(self._load_snapshots())[0][-1]
         results = []
         for item in latest["evidence_items"]:
             if category and _filter_value(category) not in {

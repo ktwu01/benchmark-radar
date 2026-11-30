@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from typing import Any
 
-SCORING_VERSION = 6
+SCORING_VERSION = 7
 SCORE_MAX = 100.0
 DEFAULT_LOOKBACK_HOURS = 48.0
 
@@ -140,17 +141,129 @@ LOW_VALUE_SIGNALS: tuple[dict[str, Any], ...] = (
         "deduction": 30.0,
         "action": "demote",
     },
+    {
+        # A dataset whose own card opens by naming another dataset and marking
+        # itself a copy: "nvidia/cvdp-benchmark-dataset（複製） データの内容 ..."
+        # (#1232). The benchmark is the original's; the copy adds a second
+        # record of it under someone else's account. Demoted, not suppressed:
+        # for most copies the radar holds no original, and suppressing them
+        # would make those benchmarks unsearchable (principle.md, review on
+        # #1368). A copy is hidden only where its original is in the radar;
+        # see hide_copies_of_present_originals.
+        #
+        # Matched against the summary alone, from its first character, so it
+        # can never start in the record's own title. The name is ASCII only:
+        # Python's \w also matches Japanese, which let "複製を禁止（複製）不可"
+        # ("copying forbidden") pass for a declaration. Spaces are allowed
+        # because the card writes the original's underscores as spaces
+        # ("snips built in intents").
+        "label": "declared copy of another dataset",
+        "field": "summary",
+        # Only a Hugging Face dataset can be a dataset copy: a Space or any
+        # other record whose text happens to open this way is left alone
+        # (review on #1368).
+        "hub_dataset_only": True,
+        "pattern": r"^\s*([a-z0-9_.-]+/[a-z0-9_. -]+?)\s*（複製）",
+        "deduction": 30.0,
+        "action": "demote",
+    },
 )
 MAX_LOW_VALUE_DEDUCTION = 60.0
 
 # Rules added in v6. Earlier references must not list them: a v5 score was
 # produced without them, and explaining it with them would relabel history.
 V6_SIGNAL_LABELS = ("paper supplement",)
+# Rules added in v7, kept out of the v6 reference for the same reason.
+V7_SIGNAL_LABELS = ("declared copy of another dataset",)
+
+
+def declared_original(summary: str) -> str | None:
+    """The dataset a record's own card declares it a copy of, if any (#1232).
+
+    Read with the same pattern the pipeline demotes with.
+    """
+    (signal,) = (s for s in LOW_VALUE_SIGNALS if s["label"] == V7_SIGNAL_LABELS[0])
+    match = re.search(str(signal["pattern"]), summary.lower())
+    return match.group(1) if match else None
+
+
+def _dataset_key(dataset_id: str) -> str:
+    # Hub ids are case-insensitive, and the copies' cards write the original's
+    # underscores as spaces ("snips built in intents"), so spaces become
+    # underscores. Nothing else is folded: "org/foo-bar" and "org/foo_bar"
+    # are different datasets (review on #1368).
+    return re.sub(r"\s+", "_", dataset_id.strip().lower())
+
+
+_HUB_DATASET_URL = re.compile(r"^https?://huggingface\.co/datasets/([^/?#]+/[^/?#]+)", re.I)
+
+
+def hub_dataset_id(url: str) -> str | None:
+    """The owner/name of a Hugging Face dataset URL, or None for anything else.
+
+    Both sides of the copy rule must be datasets: a Space or a GitHub
+    repository with the same owner/name is a different artifact, and only a
+    dataset can be a dataset copy (review on #1368).
+    """
+    match = _HUB_DATASET_URL.match(url or "")
+    return match.group(1) if match else None
+
+
+def _hub_dataset_id(item: dict[str, Any]) -> str | None:
+    return hub_dataset_id(str(item.get("url") or ""))
+
+
+def hide_copies_of_present_originals(
+    snapshots: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """Snapshots without the declared copies whose original the radar holds.
+
+    A copy is hidden only when the Hugging Face dataset it names appears
+    somewhere in the snapshots, so its benchmark stays findable under the
+    original. A copy of a
+    dataset the radar never saw stays listed (demoted from v7 on), so no
+    benchmark becomes unsearchable. Returns the snapshots and, per date, how
+    many copies were hidden. The site build and QueryService both apply this
+    one function, so web, CLI and HTTP search agree.
+    """
+    # A record that itself declares a copy cannot stand as an original:
+    # otherwise two cards naming each other would both be hidden and the
+    # benchmark would vanish (review on #1368). They both stay, demoted.
+    present = {
+        _dataset_key(dataset_id)
+        for snapshot in snapshots
+        for item in snapshot["evidence_items"]
+        if (dataset_id := _hub_dataset_id(item))
+        and declared_original(str(item.get("summary") or "")) is None
+    }
+
+    def duplicate(item: dict[str, Any]) -> bool:
+        own = _hub_dataset_id(item)
+        original = declared_original(str(item.get("summary") or ""))
+        if own is None or original is None:
+            return False
+        key = _dataset_key(original)
+        return key in present and key != _dataset_key(own)
+
+    shown: list[dict[str, Any]] = []
+    hidden: dict[str, int] = {}
+    for snapshot in snapshots:
+        kept = [item for item in snapshot["evidence_items"] if not duplicate(item)]
+        hidden[snapshot["date"]] = len(snapshot["evidence_items"]) - len(kept)
+        shown.append({**snapshot, "evidence_items": kept})
+    return shown, hidden
+
+
 V6_SUPPRESSION_LIMIT = (
     "Negative signals demote only named artifact patterns. Result indexes, "
     "submission placeholders, and visualization-only companions are suppressed; "
     "the selection funnel reports how many were removed. Paper supplements are "
     "demoted, not removed, because some carry the benchmark itself."
+)
+V7_SUPPRESSION_LIMIT = (
+    V6_SUPPRESSION_LIMIT[: -len(".")]
+    + ". A dataset whose own card declares it a copy of another dataset is demoted,"
+    " and hidden only where the radar holds the dataset it names."
 )
 V5_SUPPRESSION_LIMIT = (
     "Negative signals demote only named artifact patterns. Result indexes, "
@@ -398,7 +511,7 @@ def rubric_reference(
             "review, a quality verdict, or an endorsement.",
             "Relevance reads only the title and source-published description. Nothing "
             "this project writes about a record can earn it points.",
-            V6_SUPPRESSION_LIMIT,
+            V7_SUPPRESSION_LIMIT,
             "Adoption measures attention, not correctness. Counters that accumulate "
             "without a human decision (downloads, likes) are capped below the top of "
             "the adoption scale; stars and citations are not.",
@@ -413,13 +526,39 @@ def rubric_reference(
     return value
 
 
+def _without_bands(value: dict[str, Any], labels: tuple[str, ...]) -> None:
+    for component in value["components"]:
+        if component["key"] == "relevance":
+            component["bands"] = [
+                band
+                for band in component["bands"]
+                if not any(f"for {label}" in band for label in labels)
+            ]
+
+
+def v6_rubric_reference(*, lookback_hours: float = DEFAULT_LOOKBACK_HOURS) -> dict[str, Any]:
+    """Describe v6 without retroactively applying v7's declared-copy rule.
+
+    November snapshots scored under v6 published declared copies (#1232);
+    their scores must be explained by the rules that ran.
+    """
+    value = rubric_reference(lookback_hours=lookback_hours)
+    value["scoring_version"] = 6
+    _without_bands(value, V7_SIGNAL_LABELS)
+    value["limits"] = [
+        V6_SUPPRESSION_LIMIT if limit == V7_SUPPRESSION_LIMIT else limit
+        for limit in value["limits"]
+    ]
+    return value
+
+
 def v5_rubric_reference(*, lookback_hours: float = DEFAULT_LOOKBACK_HOURS) -> dict[str, Any]:
     """Describe v5 without retroactively applying v6's paper-supplement rule.
 
     August to October snapshots scored under v5 contain unsuppressed paper
     supplements; their scores must be explained by the rules that ran.
     """
-    value = rubric_reference(lookback_hours=lookback_hours)
+    value = v6_rubric_reference(lookback_hours=lookback_hours)
     value["scoring_version"] = 5
     for component in value["components"]:
         if component["key"] == "relevance":

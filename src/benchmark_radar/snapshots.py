@@ -42,6 +42,7 @@ from .release_leaderboard import (
 from .release_signals import ReleaseSignals, load_release_signals
 from .rubric import (
     SCORING_VERSION,
+    hide_copies_of_present_originals,
     legacy_rubric_reference,
     rubric_reference,
     taxonomy_version,
@@ -49,6 +50,7 @@ from .rubric import (
     v3_rubric_reference,
     v4_rubric_reference,
     v5_rubric_reference,
+    v6_rubric_reference,
 )
 from .science_domains import science_domains_for_record
 from .search_index import write_search_index
@@ -1240,6 +1242,11 @@ def dashboard_data(
     organizations: set[str] = set()
     event_kinds: set[str] = set()
     science_domains: set[str] = set()
+    # A record whose own card declares it a copy of another dataset (#1232)
+    # is left out only where the radar holds that original; the snapshots
+    # stay as recorded, and each day counts what it hid as
+    # `declared_copies_hidden` so the drop is visible.
+    snapshots, hidden_copies = hide_copies_of_present_originals(snapshots)
     for snapshot in snapshots:
         # Snapshot schema v2 predates scoring-version metadata. Preserve those
         # historical 0-4 values explicitly so a current 0-100 label and formula
@@ -1322,6 +1329,7 @@ def dashboard_data(
                 "since": snapshot["since"],
                 "item_count": len(evidence_items),
                 "evidence_count": len(evidence_items),
+                "declared_copies_hidden": hidden_copies[snapshot["date"]],
                 "category_counts": dict(sorted(category_counts.items())),
                 "category_counts_released": dict(sorted(category_counts_released.items())),
                 "source_counts": dict(sorted(source_counts.items())),
@@ -1443,6 +1451,11 @@ def dashboard_data(
                 ),
             ),
             "5": v5_rubric_reference(
+                lookback_hours=(
+                    (days[-1].get("selection") or {}).get("lookback_hours") or 48 if days else 48
+                ),
+            ),
+            "6": v6_rubric_reference(
                 lookback_hours=(
                     (days[-1].get("selection") or {}).get("lookback_hours") or 48 if days else 48
                 ),
@@ -1958,12 +1971,18 @@ def rebuild_dashboard(
         about = write_about(sitemap_output.parent)
         page_entries = [(path, site_updated) for path in about["paths"]]
         page_entries.extend(talk_page_entries(sitemap_output.parent))
-        write_feed(snapshots, feed_output)
+        # The feed, blog and sitemap read the same published history as the
+        # dashboard (#1232): a copy hidden from radar.json and search must not
+        # reappear in a feed entry or a day's blog page. dashboard_data takes
+        # the stored snapshots and filters them itself, so it can count what
+        # each day hid; these consumers only need the filtered history.
+        published, _ = hide_copies_of_present_originals(snapshots)
+        write_feed(published, feed_output)
         # One page per collection day, plus the blog's own feed. Built from the
         # same validated snapshots the dashboard is, in the same run, so a
         # brief can never describe a day the published corpus has moved past.
         blog = write_blog(
-            snapshots,
+            published,
             sitemap_output.parent,
             catalog_pages=catalog_pages_by_url(benchmark_shard_dir.parent / "benchmark-index.json"),
             articles_dir=sitemap_output.parent.parent / "data" / "blog_posts",
