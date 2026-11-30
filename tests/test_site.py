@@ -463,7 +463,7 @@ def test_every_index_html_image_carries_an_alt_attribute():
     its empty alt is the correct value, not a missing one. This guards the
     failure Bing reported: an img tag added to index.html without an alt
     fails here. Images built in script are not parsed here; the share card
-    image is checked directly below.
+    and share queue images are checked directly below.
     """
 
     class Images(HTMLParser):
@@ -495,17 +495,19 @@ def test_every_index_html_image_carries_an_alt_attribute():
     # source would also block a future accessible image.
 
 
-def test_share_card_image_carries_an_alt():
-    """Issue #1169: the share dialog builds its image in script, so the
-    index.html check above never sees it. share-card.js passes the alt in the
-    attrs object of its node("img", ...) call; dropping it fails here.
+@pytest.mark.parametrize("script", ["share-card.js", "share-queue.js"])
+def test_script_built_share_image_carries_an_alt(script):
+    """Issue #1169: the share dialog and the share queue build their images in
+    script, so the index.html check above never sees them. Each passes its
+    alt in the attrs object of its node("img", ...) call; dropping it fails
+    here. The queue thumbnail was added on Codex review of #1363.
 
-    A direct check of this one call, not a JavaScript parser (#1363 review).
+    A direct check of each call, not a JavaScript parser (#1363 review).
     """
-    source = Path("site/assets/share-card.js").read_text(encoding="utf-8")
+    source = Path("site/assets", script).read_text(encoding="utf-8")
     call = re.search(r"""node\(\s*["']img["']\s*,\s*\{[^;]*?\battrs:\s*\{([^}]*)""", source)
-    assert call, 'share-card.js no longer builds its image with node("img", {...})'
-    assert re.search(r"\balt:", call.group(1)), "the share card image has no alt"
+    assert call, f'{script} no longer builds its image with node("img", {{...}})'
+    assert re.search(r"\balt:", call.group(1)), f"the {script} image has no alt"
 
 
 def test_language_toggle_click_handler_is_wired():
