@@ -3285,33 +3285,6 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-11-27'
-  cerottas/benchmarke:
-    full_name: cerottas/benchmarke
-    size_kb: 958
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-01'
-    pushed_at: '2026-09-01'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-11-27'
-    root:
-    - .gitattributes
-    - .github
-    - .gitignore
-    - .pre-commit-config.yaml
-    - LICENSE
-    - MANIFEST.in
-    - Makefile
-    - README.md
-    - README_LOCAL.md
-    - assets
-    - docs
-    - examples
-    - pyproject.toml
-    - setup.py
-    - src
-    - tests
   ch4570/columbus:
     full_name: ch4570/columbus
     size_kb: 32121
@@ -10235,16 +10208,6 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-11-27'
-  maps-research/evogenui-bench:
-    full_name: MAPS-research/EvoGenUI-Bench
-    size_kb: 2161
-    stars_at_check: 4
-    archived: false
-    created_at: '2026-08-28'
-    pushed_at: '2026-09-22'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-11-27'
   marbdalftah72-spec/statistical-data-analysis-python:
     full_name: marbdalftah72-spec/Statistical-Data-Analysis-Python
     size_kb: 3
@@ -12209,28 +12172,6 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-11-27'
-  orestispsom/clinical-ai-evaluation:
-    full_name: orestispsom/clinical-ai-evaluation
-    size_kb: 58
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-01'
-    pushed_at: '2026-09-07'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-11-27'
-    root:
-    - .github
-    - AGENTS.md
-    - CLAUDE.md
-    - LICENSE
-    - METHOD.md
-    - README.md
-    - RUBRIC.md
-    - cases
-    - examples
-    - templates
-    - tools
   oriahproductions-eng/oriahproductions-eng:
     full_name: oriahproductions-eng/oriahproductions-eng
     size_kb: 2
@@ -13306,16 +13247,6 @@ repos:
     - frontend
     - scripts
     - security
-  qwenlm/e-commercebench:
-    full_name: QwenLM/E-CommerceBench
-    size_kb: 9877
-    stars_at_check: 133
-    archived: false
-    created_at: '2026-08-26'
-    pushed_at: '2026-09-13'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-11-27'
   qze1ov/rdna3-local-llm-notes:
     full_name: qze1ov/rdna3-local-llm-notes
     size_kb: 221
@@ -15032,20 +14963,6 @@ repos:
     - golden_assets
     - tests
     - workbook
-  shashi-gifd/surface-defects-classification-of-the-hot-rolled-steel-strip:
-    full_name: shashi-gifd/Surface-defects-classification-of-the-hot-rolled-steel-strip
-    size_kb: 672
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-01'
-    pushed_at: '2026-09-01'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-11-27'
-    root:
-    - LICENSE
-    - README.md
-    - results
   shawnrucks/deverus-t3-scoreboard:
     full_name: shawnrucks/deverus-t3-scoreboard
     size_kb: 255
@@ -15531,28 +15448,6 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-11-27'
-  sophon-llc/voice-agent-benchmark-landscape:
-    full_name: Sophon-LLC/voice-agent-benchmark-landscape
-    size_kb: 43
-    stars_at_check: 1
-    archived: false
-    created_at: '2026-09-01'
-    pushed_at: '2026-09-06'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-11-27'
-    root:
-    - .github
-    - CITATION.cff
-    - CONTRIBUTING.md
-    - LICENSE
-    - README.md
-    - data
-    - docs
-    - huggingface
-    - package.json
-    - scripts
-    - test
   souravdebnath109/jev-bbq-bias-evaluation:
     full_name: souravdebnath109/jev-bbq-bias-evaluation
     size_kb: 86
@@ -15860,16 +15755,6 @@ repos:
   suhail-akhtar/agent-harness-web:
     unavailable: true
     placeholder: null
-    retrieved_at: '2026-11-27'
-  sujayghosh13/hybrid-agentic-rag:
-    full_name: sujayghosh13/hybrid-agentic-rag
-    size_kb: 2349
-    stars_at_check: 1
-    archived: false
-    created_at: '2026-09-01'
-    pushed_at: '2026-09-08'
-    unavailable: false
-    placeholder: false
     retrieved_at: '2026-11-27'
   sunblaze-ucb/cyberbingym:
     full_name: sunblaze-ucb/cyberbingym
@@ -16288,28 +16173,6 @@ repos:
     - data
     - docs
     - scripts
-  tehmina124/llm-cost-optimisation:
-    full_name: Tehmina124/LLM-Cost-Optimisation
-    size_kb: 1464
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-01'
-    pushed_at: '2026-09-01'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-11-27'
-    root:
-    - .env.example
-    - .gitignore
-    - LLM.png
-    - README.md
-    - app.py
-    - baseline.py
-    - cost_analysis.py
-    - data
-    - evaluator.py
-    - optimized.py
-    - requirements.txt
   tencent-hunyuan/hyperlogic:
     full_name: Tencent-Hunyuan/HyperLogic
     size_kb: 1284
@@ -17282,16 +17145,6 @@ repos:
     unavailable: true
     placeholder: null
     retrieved_at: '2026-11-28'
-  vetralab/vetra-screening-benchmarks:
-    full_name: vetralab-research/vetra-screening-benchmarks
-    size_kb: 6059
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-08-31'
-    pushed_at: '2026-10-09'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-11-27'
   vibeprevisbench/vibeprevisbench:
     full_name: vibeprevisbench/vibeprevisbench
     size_kb: 24469

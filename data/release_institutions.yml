@@ -34,54 +34,6 @@ papers:
     institutions:
     - King Abdullah University of Science and Technology
     - Miami University
-  '2608.29387':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7204963629
-    retrieved_at: '2026-11-05'
-    institutions:
-    - New York University Shanghai
-  '2608.29607':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7204917865
-    retrieved_at: '2026-11-05'
-    institutions:
-    - The Hong Kong University of Science and Technology (Guangzhou)
-    - Tsinghua University
-    - Tencent (China)
-  '2608.30005':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7204964375
-    retrieved_at: '2026-11-05'
-    institutions:
-    - New York University
-    - Yale University
-  '2608.30241':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7204910996
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of California, Los Angeles
-    - University of Illinois Urbana-Champaign
-    - Peking University
-  '2608.30730':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7204931996
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Hong Kong University of Science and Technology
-    - Alibaba Group (China)
-    - Alibaba Group (United States)
-  '2608.31100':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-11-29'
-    institutions: []
-  '2608.31111':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7204903604
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Singapore University of Technology and Design
   '2609.00646':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7206161216
@@ -1729,7 +1681,7 @@ papers:
   '2611.17621':
     basis: null
     source_url: null
-    retrieved_at: '2026-11-27'
+    retrieved_at: '2026-11-30'
     institutions: []
   '2611.17955':
     basis: openalex_linked_institutions
@@ -1863,9 +1815,15 @@ papers:
     - Carnegie Mellon University
     - Stanford University
   '2611.27494':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7238844199
+    retrieved_at: '2026-11-30'
+    institutions:
+    - AI Singapore
+  '2611.29798':
     basis: null
     source_url: null
-    retrieved_at: '2026-11-27'
+    retrieved_at: '2026-11-30'
     institutions: []
   '2611.30017':
     basis: null
@@ -1873,10 +1831,23 @@ papers:
     retrieved_at: '2026-11-29'
     institutions: []
   '2611.30157':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-11-27'
-    institutions: []
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7239367453
+    retrieved_at: '2026-11-30'
+    institutions:
+    - The Hong Kong University of Science and Technology (Guangzhou)
+    - Shanghai Jiao Tong University
+    - Nagoya University
+    - China University of Mining and Technology - Beijing
+    - Karlsruhe Institute of Technology
+    - Politecnico di Torino
+    - Agency for Science, Technology and Research
+    - Chinese University of Hong Kong
+    - KU Leuven
+    - King Abdullah University of Science and Technology
+    - Hong Kong University of Science and Technology
+    - University of Trento
+    - Great Bay University
   '2611.30564':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7239413827
@@ -1885,10 +1856,13 @@ papers:
     - UNSW Sydney
     - The Hong Kong University of Science and Technology (Guangzhou)
   '2611.30771':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2611.30771
-    retrieved_at: '2026-11-27'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7239444119
+    retrieved_at: '2026-11-30'
     institutions:
+    - Tsinghua University
+    - Chinese Academy of Sciences
+    - University of Chinese Academy of Sciences
     - University of Macau
     - National University of Singapore
     - University of Hong Kong
@@ -1901,6 +1875,24 @@ papers:
     - Great Bay University
     - Beijing Jiaotong University
     - Nanjing University
+  '2611.32172':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2611.32172
+    retrieved_at: '2026-11-30'
+    institutions:
+    - NTU
+    - SJTU
+    - FDU
+    - NJU
+    - MediaStorm
+    - UCAS
+  '2611.32445':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7239854539
+    retrieved_at: '2026-11-30'
+    institutions:
+    - Seoul National University
+    - Stanford University
   '2611.32649':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.32649
@@ -1935,10 +1927,12 @@ papers:
     - Peking University
     - University of Hong Kong
   '2611.34852':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-11-27'
-    institutions: []
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7240104886
+    retrieved_at: '2026-11-30'
+    institutions:
+    - Zhejiang University
+    - Tencent (China)
   '2611.34907':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7240064849
@@ -1946,3 +1940,25 @@ papers:
     institutions:
     - Chinese University of Hong Kong
     - Massachusetts Institute of Technology
+  '2611.34920':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7240104639
+    retrieved_at: '2026-11-30'
+    institutions:
+    - Shanghai Jiao Tong University
+    - Shanghai Artificial Intelligence Laboratory
+    - University of Chinese Academy of Sciences
+    - Fudan University
+    - Tsinghua University
+  '2611.36565':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2611.36565
+    retrieved_at: '2026-11-30'
+    institutions:
+    - HKUST MMLab Beihang University Tsinghua University Peking University † Project leader
+  '2611.36888':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2611.36888
+    retrieved_at: '2026-11-30'
+    institutions:
+    - The Hong Kong Polytechnic University
