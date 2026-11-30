@@ -2400,6 +2400,10 @@ benchmarks:
     aliases: ["BioSecBench-Function", "BioSecBench Function"]
     domain: biology
     url: https://github.com/latchbio/biosecbench-function/blob/893cde2b9e0ad80a3cb51004b708180092e7f29a/README.md
+    # Crossref release record 10.64898/2026.09.03.749010, published
+    # 2026-09-08 (data/snapshots/2026-09-09.json). The repository's results
+    # (the score source, 2026-08-27) came out before the paper.
+    released: 2026-09-08
     caveat: >-
       Whether agents recover biological function, or a biosecurity-relevant
       conclusion, from assay readouts, structures or sequences, graded
@@ -2414,9 +2418,9 @@ benchmarks:
     aliases: ["BioSecBench-Surveillance", "BioSecBench Surveillance"]
     domain: biology
     url: https://github.com/latchbio/biosecbench-surveillance/blob/3112b221410cebb673b76a58b5b06b861bc46903/README.md
-    # The repository published its results on 2026-07-08 (the score source
-    # below), before arXiv 2607.19262 (2026-07-21, claire-radar:2607.19262).
-    released: 2026-07-08
+    # arXiv 2607.19262, recorded as claire-radar:2607.19262. The repository's
+    # results (the score source, 2026-07-08) came out before the paper.
+    released: 2026-07-21
     caveat: >-
       Whether agents turn raw pathogen sequencing data into a surveillance
       result, graded deterministically. Timeouts count as failures, but

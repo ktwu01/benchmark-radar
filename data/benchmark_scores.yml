@@ -9264,10 +9264,11 @@ results:
   # names map the table's API ids to registry labels (claude-opus-4-8 ->
   # Claude Opus 4.8, kimi-k2p6 -> Kimi K2.6); the harness goes in protocol, so
   # one model under two harnesses stays two rows. Every value equals its own
-  # passed/72 count.
+  # passed/72 count: 24 evaluations with three independent replicates each
+  # (arXiv 2605.28065, Table 1).
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Claude Code harness; 72 runs; endpoint pass rate"
+    protocol: "Claude Code harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Claude Opus 4.8
     organization: Anthropic
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9277,7 +9278,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Gemini 3.5 Flash
     organization: Google
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9287,7 +9288,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "OpenAI Codex harness; 72 runs; endpoint pass rate"
+    protocol: "OpenAI Codex harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: GPT-5.5
     organization: OpenAI
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9297,7 +9298,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: GPT-5.5
     organization: OpenAI
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9307,7 +9308,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Claude Code harness; 72 runs; endpoint pass rate"
+    protocol: "Claude Code harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Claude Opus 4.6
     organization: Anthropic
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9317,7 +9318,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Claude Code harness; 72 runs; endpoint pass rate"
+    protocol: "Claude Code harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Claude Opus 4.7
     organization: Anthropic
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9327,7 +9328,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Claude Opus 4.8
     organization: Anthropic
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9337,7 +9338,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Grok 4.20 Beta 0309 (reasoning)
     organization: xAI
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9347,7 +9348,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Claude Opus 4.6
     organization: Anthropic
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9357,7 +9358,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Claude Opus 4.7
     organization: Anthropic
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9367,7 +9368,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Kimi K2.6
     organization: Moonshot AI
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9377,7 +9378,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: GPT-5.4
     organization: OpenAI
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9387,7 +9388,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Claude Sonnet 4.6
     organization: Anthropic
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9397,7 +9398,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Gemini 3.1 Pro Preview
     organization: Google
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9407,7 +9408,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "OpenAI Codex harness; 72 runs; endpoint pass rate"
+    protocol: "OpenAI Codex harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: GPT-5.4
     organization: OpenAI
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9417,7 +9418,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Grok 4.3
     organization: xAI
     source_id: latchbio_spatialbench_long_results_b693be2
@@ -9427,7 +9428,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: latchbio_spatialbench_long
     instrument: latchbio_spatialbench_long_72_runs
-    protocol: "Pi harness; 72 runs; endpoint pass rate"
+    protocol: "Pi harness; 24 evaluations, 3 runs each (72); endpoint pass rate"
     model: Gemini 2.5 Pro
     organization: Google
     source_id: latchbio_spatialbench_long_results_b693be2
