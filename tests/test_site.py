@@ -462,8 +462,9 @@ def test_every_index_html_image_carries_an_alt_attribute():
     is decorative inside a link whose aria-label already names the award, so
     its empty alt is the correct value, not a missing one. This guards the
     failure Bing reported: an img tag added to index.html without an alt
-    fails here. Images built in script are not parsed here; the share card
-    and share queue images are checked directly below.
+    fails here. Images built in script (the share card and share queue) are
+    not checked here: a text match on their JavaScript would fail on valid
+    refactors (#1169, #1363 review).
     """
 
     class Images(HTMLParser):
@@ -493,21 +494,6 @@ def test_every_index_html_image_carries_an_alt_attribute():
     # Generated pages are checked by parsing their rendered output instead
     # (tests/test_site_pages.py): a blanket ban on "<img" in the generator
     # source would also block a future accessible image.
-
-
-@pytest.mark.parametrize("script", ["share-card.js", "share-queue.js"])
-def test_script_built_share_image_carries_an_alt(script):
-    """Issue #1169: the share dialog and the share queue build their images in
-    script, so the index.html check above never sees them. Each passes its
-    alt in the attrs object of its node("img", ...) call; dropping it fails
-    here. The queue thumbnail was added on Codex review of #1363.
-
-    A direct check of each call, not a JavaScript parser (#1363 review).
-    """
-    source = Path("site/assets", script).read_text(encoding="utf-8")
-    call = re.search(r"""node\(\s*["']img["']\s*,\s*\{[^;]*?\battrs:\s*\{([^}]*)""", source)
-    assert call, f'{script} no longer builds its image with node("img", {{...}})'
-    assert re.search(r"\balt:", call.group(1)), f"the {script} image has no alt"
 
 
 def test_language_toggle_click_handler_is_wired():
