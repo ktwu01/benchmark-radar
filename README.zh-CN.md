@@ -125,7 +125,7 @@ npx skills add ktwu01/benchmark-radar
 
 扫码加入微信群，获取每日 benchmark 更新、交流评测相关话题：
 
-<img src="assets/benchmark-radar-qr-group2.png" alt="微信群二维码" width="280" />
+<img src="assets/wechat-group-qr.jpg" alt="微信群二维码" width="280" />
 
 <img src="assets/discord-group-qr.jpg" alt="加入 Benchmark Radar Discord 群组的永久二维码" width="360" />
 
