@@ -383,9 +383,13 @@ assert.deepEqual(benchmarkDate({first_observed:'2026-08-17',collected_at:'2026-0
   {date:null,dateBasis:null},'neither a crawl nor a model release can become a benchmark date');
 assert.equal(benchmarkDate({first_score_reported_at:'2024-02-29'}).date,'2024-02-29');
 // #1366: a third party's run day (Aider) dates the benchmark from the browser
-// index too, where only first_score_record is present.
+// index too, where only first_score_record is present, under its own basis:
+// a run day is not a reported score.
 assert.deepEqual(benchmarkDate({first_score_record:{date_precision:'measurement',reported_at:'2023-11-06'}}),
-  {date:'2023-11-06',dateBasis:'first_score'});
+  {date:'2023-11-06',dateBasis:'first_measurement'});
+assert.equal(benchmarkDateLabel({dateBasis:'first_measurement'}),'First LLM score measured');
+assert.equal(benchmarkDate({observations:[{value:40,reported_date:'2023-11-06',date_precision:'measurement'}]}).dateBasis,
+  null,'a measured run is not a reported score');
 assert.equal(benchmarkDate({released:'2026-02-30',first_score_reported_at:'2024-02-30'}).date,null);
 const proxyRecord={first_score_record:{reported_at:'2024-02-29',date_precision:'model_announcement',obs_id:'first-score'}};
 assert.deepEqual(benchmarkDate(proxyRecord),{date:'2024-02-29',dateBasis:'score_record_proxy'},

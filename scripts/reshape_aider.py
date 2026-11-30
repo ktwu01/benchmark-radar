@@ -50,9 +50,9 @@ unmapped, each with its reason:
     names the catalog spells two ways, or does not record at all
 
 A mapped run takes the catalog's organization and model name, so it joins
-that model's row. Every run has a model_id: the mapped model name, or else
-Aider's label without the run setting, so "o1-mini" and "o1-mini (whole)"
-count as one model. An architect pair keeps its full label.
+that model's row. Every run's model_id is Aider's own label, the checkpoint
+and configuration it ran, so gpt-4o-2024-05-13 and gpt-4o-2024-08-06, or
+gpt-5 (high) and gpt-5 (low), stay distinct models.
 
 The upstream files are pinned by SHA-256 and checked before anything is read.
 edit_leaderboard.yml has CRLF line endings on some lines, and a patch or an
@@ -233,12 +233,16 @@ def reshape() -> tuple[list[dict[str, str]], list[dict[str, str]], list[str]]:
                 raise SystemExit(
                     f"{label!r} is not in {IDENTITY}; run with --identity and review the file."
                 )
+            # model_id is Aider's own label: the checkpoint and configuration
+            # it ran, so gpt-4o-2024-05-13 and gpt-4o-2024-08-06, or gpt-5
+            # (high) and (low), stay distinct models even where the catalog
+            # gives them one display name (review on #1366). The catalog
+            # supplies only the display name and organization that place the
+            # run on that model's row.
+            model_id = label
             if match:
-                model_id = model_name = match["model_name"]
-                organization = match["organization"]
+                model_name, organization = match["model_name"], match["organization"]
             else:
-                pair = "architect pair" in identity["unmapped"][label]
-                model_id = label if pair else base_label(label)
                 model_name, organization = label, ""
             scores.append(
                 {

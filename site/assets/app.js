@@ -575,6 +575,7 @@ const I18N = {
     "skyline.regions": "时间轴从 2024 年 1 月 1 日开始，包含当天。优先使用 benchmark 发布日期，其次使用最早的 LLM 数值成绩报告日期。如果来源按模型发布日期记录成绩，则采用最早一条成绩记录的日期，并明确标为模型发布日期估算；它不代表已核实的成绩发表日期。抓取时间和只有采用记录的文档不能代替日期。已知日期早于 2024 年的排除；完全没有日期的记录仍在标明的区域各自显示。底面的文字只是读图提示。",
     "Release date / first LLM score →": "发布日期／首次 LLM 成绩日期 →",
     "First LLM score reported": "首次 LLM 成绩报告日期",
+    "First LLM score measured": "首次 LLM 成绩测量日期",
     "First dated LLM score (model-release proxy)": "首条有日期的 LLM 成绩（按模型发布日期估算）",
     "First score date uses model release": "首条成绩日期按模型发布日期估算",
     "Exact dates; nearby benchmarks stack vertically": "按实际日期排列，日期相近的点上下错开",

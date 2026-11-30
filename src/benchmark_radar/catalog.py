@@ -438,9 +438,13 @@ def first_score_record(
     observations: list[dict[str, Any]], *, allow_model_dates: bool = True
 ) -> dict[str, Any] | None:
     """Earliest dated numeric score, preserving the source's date precision."""
-    precisions = {"day", "measurement", "document_publication", "score_publication"}
+    precisions = {"day", "document_publication", "score_publication"}
     if allow_model_dates:
-        precisions.add("model_announcement")
+        # Neither is a score report: a model's release date, and the day a
+        # third party ran the benchmark (Aider). Both still date the first
+        # score record, each under its own label, but never fill the report
+        # fields (review on #1366).
+        precisions |= {"model_announcement", "measurement"}
     reports = []
     for row in observations:
         value = row.get("value")

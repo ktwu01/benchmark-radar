@@ -400,7 +400,7 @@ snapshots:
       benchmark_id: benchmark_id
       benchmark_name: name
     scores_file: leaderboard_snapshots/aider_benchmark_scores_2026-11-27.csv
-    scores_sha256: 9101ccedadc128b1e99787f1564d03b722cd4e69b72d5e254c393cb323f7d305
+    scores_sha256: 86ca0a97e4c37e953ee0ac95de8166bbf77d2dba5ef5af606e1fa7ca5bda840b
     score_row_count: 167
     columns:
       benchmark_id: benchmark_id

@@ -533,7 +533,7 @@ def _benchmark_date(
         if isinstance(row.get("value"), (int, float))
         and not isinstance(row["value"], bool)
         and math.isfinite(row["value"])
-        and row.get("date_precision") not in {"model_announcement", "crawl"}
+        and row.get("date_precision") not in {"model_announcement", "measurement", "crawl"}
     ]
     first = min((value for value in reports if valid(value)), default=None)
     if first:
@@ -546,11 +546,10 @@ def _benchmark_date(
         "score_publication",
         "model_announcement",
     } and valid(first_record.get("reported_at")):
-        label = (
-            "First dated LLM score (model-release proxy)"
-            if first_record.get("date_precision") == "model_announcement"
-            else "First LLM score reported"
-        )
+        label = {
+            "model_announcement": "First dated LLM score (model-release proxy)",
+            "measurement": "First LLM score measured",
+        }.get(first_record.get("date_precision"), "First LLM score reported")
         return first_record["reported_at"], label
     return None, None
 

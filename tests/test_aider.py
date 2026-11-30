@@ -158,10 +158,11 @@ def test_runs_are_observations_not_models():
     }
     polyglot = series["aider:polyglot:default"]
     assert polyglot["unit"] == "percent"
-    # 63 runs of 54 models (#1366): the run is the observation, model_id the
-    # model it ran, so a model tried in two edit formats counts once.
+    # 63 runs of 62 models (#1366): the run is the observation, and model_id
+    # Aider's own label for the checkpoint and configuration it ran, so the
+    # one label run in two edit formats counts once.
     assert polyglot["observation_count"] == 63
-    assert polyglot["score_summary"]["model_count"] == 54
+    assert polyglot["score_summary"]["model_count"] == 62
     assert polyglot["score_summary"]["model_count_basis"] == "source_model_id"
 
 
@@ -294,3 +295,19 @@ def test_mapped_runs_join_the_models_matrix():
     values = records.values() if isinstance(records, dict) else records
     with_aider = [m for m in values if "aider" in json.dumps(m.get("provenance_sources") or [])]
     assert len(with_aider) >= 40
+
+
+def test_checkpoints_the_catalog_names_alike_stay_distinct_models():
+    """Review on #1366: two GPT-4o checkpoints share the catalog's display
+    name, but each keeps Aider's own label as its model_id."""
+    _, scores, _ = reshape.reshape()
+    gpt4o = {
+        (row["model_id"], row["model_name"])
+        for row in scores
+        if row["model_id"] in {"gpt-4o-2024-05-13", "gpt-4o-2024-08-06"}
+    }
+    assert gpt4o == {("gpt-4o-2024-05-13", "GPT-4o"), ("gpt-4o-2024-08-06", "GPT-4o")}
+    assert all(
+        row["model_id"] == row["protocol"].split(" · ")[0].removeprefix("as Aider labels it: ")
+        for row in scores
+    )
