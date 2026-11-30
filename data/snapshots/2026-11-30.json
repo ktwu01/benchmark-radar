@@ -107043,5 +107043,136 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "The Hong Kong Polytechnic University"
+        ],
+        "authors": [
+          "Maojun Sun",
+          "Jian Huang",
+          "Ruijian Han",
+          "Yancheng Yuan"
+        ],
+        "blurb": "DSArena is a new evaluation platform for data-science agents that replaces single-answer grading with blinded, randomized comparisons of two complete analyses on tasks and datasets submitted by users.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-11-30T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "DSArena: Evaluating LLMs as Data Science Agents through Human Preferences",
+        "url": "https://arxiv.org/abs/2611.36888"
+      },
+      {
+        "affiliations": [
+          "UC Santa Cruz",
+          "UC Berkeley"
+        ],
+        "authors": [
+          "Vincent Siu",
+          "Tianneng Shi",
+          "Shangding Gu",
+          "Zhun Wang",
+          "Dawn Song",
+          "Chenguang Wang"
+        ],
+        "blurb": "SudoBench is a new benchmark of 135 paired authorization scenarios for large language model agents.",
+        "categories": [
+          "benchmark",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-11-30T08:06:33+00:00",
+        "source": "DataCite",
+        "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
+        "url": "https://doi.org/10.48550/arxiv.2611.35886"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Kangcheng Deng",
+          "Qixuan Yang",
+          "Hui Cai",
+          "Jiacheng Lu",
+          "Xianwei Li",
+          "Rui Sun",
+          "Beidi Luan",
+          "Jing Li",
+          "Zuo Bai"
+        ],
+        "blurb": "AutoAlphaBench is a new benchmark for autonomous quantitative research that separates choosing a hypothesis from executing an investigation.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-11-30T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "AutoAlphaBench: Can an Agent Find Alpha that Survives the Future?",
+        "url": "https://arxiv.org/abs/2611.37610"
+      },
+      {
+        "affiliations": [
+          "School of Dentistry, West Kazakhstan Marat Ospanov Medical University, Aktobe, Kazakhstan",
+          "West Kazakhstan Marat Ospanov Medical University, Aktobe, Kazakhstan",
+          "Department of Natural Sciences, West Kazakhstan Marat Ospanov Medical University, Aktobe, Kazakhstan",
+          "School of Mathematical and Computer Sciences, Heriot-Watt University Aktobe Campus, Zhubanov University, Aktobe, Kazakhstan",
+          "School of Dentistry, West Kazakhstan Marat Ospanov Medical University, Aktobe, Kazakhstan Копировать"
+        ],
+        "authors": [
+          "Madina A. Kurmanalina",
+          "Nadiar M. Mussin",
+          "Amin Tamadon",
+          "Aimzhan M. Aitmukhanbetova",
+          "Aibek A. Sissenaliyev"
+        ],
+        "blurb": "The new periapical-lesion benchmark and reproducibility package evaluates dental-image models across two public radiograph datasets containing 1,366 files.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "data_quality"
+        ],
+        "published_at": "2026-11-30T06:28:26+00:00",
+        "source": "DataCite",
+        "title": "Cross-Dataset Generalization and Probability Calibration of Deep Learning for Periapical Lesion Detection: Computational Benchmark and Reproducibility Package",
+        "url": "https://doi.org/10.5281/zenodo.24672413"
+      },
+      {
+        "affiliations": [
+          "Sofia University \"St. Kliment Ohridski\"",
+          "ETH Zurich"
+        ],
+        "authors": [
+          "Ivo Petrov",
+          "Jasper Dekoninck",
+          "Martin Vechev"
+        ],
+        "blurb": "BrokenMath is a new theorem-proving benchmark aimed at sycophancy: producing convincing proofs for incorrect statements supplied by a user.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-11-30T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "BrokenMath: A Benchmark for Sycophancy in Theorem Proving with LLMs",
+        "url": "https://arxiv.org/abs/2510.04721"
+      }
+    ],
+    "date": "2026-11-30",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2611.36888",
+      "https://doi.org/10.48550/arxiv.2611.35886",
+      "https://arxiv.org/abs/2611.37610"
+    ]
+  },
   "since": "2026-11-28T16:22:14.722813+00:00"
 }
