@@ -2329,6 +2329,8 @@ benchmarks:
     aliases: ["SpatialBench-Long", "SpatialBench Long"]
     domain: biology
     url: https://github.com/latchbio/spatialbench-long/blob/b693be22d32755c2c0c3c376a8b3b71d226e2685/README.md
+    # arXiv 2605.28065, recorded as claire-radar:2605.28065.
+    released: 2026-05-27
     caveat: >-
       Long-horizon spatial biology: agents must recover biological claims from
       raw or near-raw data without a prescribed method. Each model-harness pair
@@ -2342,6 +2344,8 @@ benchmarks:
     aliases: ["EpiBench", "LatchBio EpiBench"]
     domain: biology
     url: https://github.com/latchbio/epibench/blob/46c69cba20b41c6da337766f9b24df3ab4bf7687/README.md
+    # arXiv 2606.13602, recorded as claire-radar:2606.13602.
+    released: 2026-06-11
     caveat: >-
       Short-horizon epigenomics analysis over 106 evaluations, three attempts
       each (318 per model-harness pair), scored on the endpoint answer. The
@@ -2369,6 +2373,8 @@ benchmarks:
     aliases: ["TxBench-PP", "TherapeuticsBench Preclinical Pharmacology", "TxBench Preclinical Pharmacology"]
     domain: biology
     url: https://github.com/latchbio/txbench/blob/920bff72157cb2a6106ff4f534f160eccca8ad85/README.md
+    # arXiv 2606.19245, recorded as claire-radar:2606.19245.
+    released: 2026-06-17
     caveat: >-
       Small-molecule preclinical pharmacology, the first focused slice of a
       broader TherapeuticsBench effort across drug-discovery stages and
@@ -2408,6 +2414,9 @@ benchmarks:
     aliases: ["BioSecBench-Surveillance", "BioSecBench Surveillance"]
     domain: biology
     url: https://github.com/latchbio/biosecbench-surveillance/blob/3112b221410cebb673b76a58b5b06b861bc46903/README.md
+    # The repository published its results on 2026-07-08 (the score source
+    # below), before arXiv 2607.19262 (2026-07-21, claire-radar:2607.19262).
+    released: 2026-07-08
     caveat: >-
       Whether agents turn raw pathogen sequencing data into a surveillance
       result, graded deterministically. Timeouts count as failures, but
@@ -2437,6 +2446,8 @@ benchmarks:
     aliases: ["VIALS", "ATLAS-VIALS", "ATLAS Visual Life Sciences"]
     domain: multimodal
     url: https://github.com/Handshake-AI-Research/vials/blob/6f130acccb8c02e12b943a437af9b713b537db12/README.md
+    # arXiv 2608.21357, last active 2026-08-24 in data/snapshots/2026-08-25.json.
+    released: 2026-08-24
     caveat: >-
       Visual question answering over the artifacts of biotech and
       pharmaceutical R&D: each task gives one or more images and a question.
@@ -2449,6 +2460,8 @@ benchmarks:
     aliases: ["ATLAS-Finance", "ATLAS Finance"]
     domain: professional
     url: https://github.com/Handshake-AI-Research/atlas-finance/blob/2f6ece06eed81002e6d4712b20d172cc39a3a93b/README.md
+    # arXiv 2611.22085, last active 2026-11-17 in data/snapshots/2026-11-18.json.
+    released: 2026-11-17
     caveat: >-
       100 expert-level tasks inside 13 simulated financial-firm environments,
       where the agent must find requirements scattered across email, chat,
