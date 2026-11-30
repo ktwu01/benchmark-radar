@@ -388,20 +388,26 @@ snapshots:
       pass_rate_1). Aider ran every model itself, so each score is third
       party, measured by Aider, on a percent scale, and dated by its run. One
       row is one run, keyed by Aider's run directory as run_id, so a model
-      tried with two edit formats stays two rows; model_id stays empty
-      because a run directory is not a model. Of 181 published runs, 14 that covered fewer exercises
-      than their leaderboard's full set are left out and listed by the
-      reshape: 167 score rows. Reshaped by scripts/reshape_aider.py (#1317).
+      tried with two edit formats stays two rows. model_id is Aider's own
+      label for the checkpoint and configuration a run used; where another
+      source records that model, the reviewed aider_model_identity.yml gives
+      the run that model's display name and organization. Of 181 published
+      runs, 177 are kept: those that covered their leaderboard's full
+      exercise set, or fell at most two exercises short of it, with the
+      count in the row's protocol ("224 of 225 exercises"). The 4 that
+      covered a different set (33 and 36 Code Editing exercises, a
+      225-exercise Polyglot run filed in the edit file, 83 of 89 Refactoring
+      exercises) are left out and listed by the reshape. Reshaped by scripts/reshape_aider.py (#1317).
     benchmark_file: leaderboard_snapshots/aider_benchmarks_2026-11-27.csv
-    benchmark_sha256: 050c614fb245c3cc1015996679f34a384817f237de14501022c3cdcf12ca8c93
+    benchmark_sha256: d291412a284afea6e49ff198c2e6133c2220ce3cef5195e3a0712d887c7cce48
     benchmark_count: 3
     score_series_policy: preserve_empty
     benchmark_columns:
       benchmark_id: benchmark_id
       benchmark_name: name
     scores_file: leaderboard_snapshots/aider_benchmark_scores_2026-11-27.csv
-    scores_sha256: 86ca0a97e4c37e953ee0ac95de8166bbf77d2dba5ef5af606e1fa7ca5bda840b
-    score_row_count: 167
+    scores_sha256: c9956f33a34bb9a0ee59b7037e61ee96749c7a74cb4591498e3cc907d2415ce0
+    score_row_count: 177
     columns:
       benchmark_id: benchmark_id
       benchmark_name: benchmark_name

@@ -259,7 +259,7 @@ as a fourth source. The [Benchmark Saturation](https://github.com/evaleval/bench
 study (Akhtar et al., [arXiv:2602.16763](https://arxiv.org/abs/2602.16763), MIT)
 adds its hand-annotated top five model scores for 60 benchmarks. Thank you for
 releasing that table. [Aider](https://aider.chat/docs/leaderboards/) (Apache-2.0)
-adds 167 runs it measured itself on its Polyglot, Code Editing and Refactoring
+adds 177 runs it measured itself on its Polyglot, Code Editing and Refactoring
 leaderboards, each dated by the day it ran. Thank you for keeping every run public.
 
 A special thank you to [Xiaopai Liu](https://github.com/liuxiaopai-ai)

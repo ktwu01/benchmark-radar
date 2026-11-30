@@ -18,11 +18,11 @@ from benchmark_radar.catalog import _observation  # noqa: E402
 def test_committed_snapshot_is_the_reshape_of_the_committed_upstream_files():
     benchmarks, scores, dropped = reshape.reshape()
     assert [row["benchmark_id"] for row in benchmarks] == ["polyglot", "edit", "refactor"]
-    assert len(scores) == 167
+    assert len(scores) == 177
     counts = {b: sum(1 for row in scores if row["benchmark_id"] == b) for b in reshape.LEADERBOARDS}
-    assert counts == {"polyglot": 63, "edit": 93, "refactor": 11}
+    assert counts == {"polyglot": 69, "edit": 95, "refactor": 13}
     # Every drop is a run over a different exercise set than its leaderboard's.
-    assert len(dropped) == 14
+    assert len(dropped) == 4
     assert all("exercises, not" in line for line in dropped)
     for rows, path in ((benchmarks, reshape.BENCHMARKS), (scores, reshape.SCORES)):
         with path.open(encoding="utf-8", newline="") as handle:
@@ -46,7 +46,10 @@ def test_each_leaderboard_keeps_its_own_score_field_and_scale():
     assert all(row["measured_by"] == "Aider" and row["self_reported"] == "false" for row in scores)
 
 
-def test_a_run_over_a_partial_exercise_set_is_dropped_not_kept(tmp_path, monkeypatch):
+def test_only_a_run_over_a_different_exercise_set_is_dropped(tmp_path, monkeypatch):
+    """Review on #1366: a run at most two exercises short is the same
+    instrument and is kept, saying how many it covered; a run far short of
+    the set is a different denominator and is dropped."""
     runs = [
         {
             "dirname": "full",
@@ -60,6 +63,13 @@ def test_a_run_over_a_partial_exercise_set_is_dropped_not_kept(tmp_path, monkeyp
             "model": "m",
             "test_cases": 88,
             "pass_rate_1": 60.0,
+            "date": "2024-05-05",
+        },
+        {
+            "dirname": "far",
+            "model": "m",
+            "test_cases": 83,
+            "pass_rate_1": 70.0,
             "date": "2024-05-05",
         },
         {
@@ -79,10 +89,12 @@ def test_a_run_over_a_partial_exercise_set_is_dropped_not_kept(tmp_path, monkeyp
     identity.write_text("mapped: {}\nunmapped: {m: no other catalog source records this model}\n")
     monkeypatch.setattr(reshape, "IDENTITY", identity)
     _, scores, dropped = reshape.reshape()
-    assert [row["run_id"] for row in scores] == ["full"]
-    assert [row["model_id"] for row in scores] == ["m"]
+    assert [row["run_id"] for row in scores] == ["full", "part"]
+    assert [row["model_id"] for row in scores] == ["m", "m"]
+    assert not scores[0]["protocol"].endswith("exercises")
+    assert scores[1]["protocol"].endswith(" · 88 of 89 exercises")
     assert dropped == [
-        "refactor: part: 88 exercises, not 89",
+        "refactor: far: 83 exercises, not 89",
         "refactor: blank: no numeric pass_rate_1",
     ]
 
@@ -132,7 +144,7 @@ def test_the_site_shards_carry_the_three_leaderboards():
     assert keys == ["aider:edit", "aider:polyglot", "aider:refactor"]
     shard = json.loads(Path("site/data/benchmarks/aider-refactor.json").read_text(encoding="utf-8"))
     rows = shard["scores_by_source"]["aider"]["rows"]
-    assert len(rows) == 11
+    assert len(rows) == 13
     assert all(
         row["measured_by"] == "Aider" and row["date_precision"] == "measurement" for row in rows
     )
@@ -158,11 +170,11 @@ def test_runs_are_observations_not_models():
     }
     polyglot = series["aider:polyglot:default"]
     assert polyglot["unit"] == "percent"
-    # 63 runs of 62 models (#1366): the run is the observation, and model_id
+    # 69 runs of 68 models (#1366): the run is the observation, and model_id
     # Aider's own label for the checkpoint and configuration it ran, so the
     # one label run in two edit formats counts once.
-    assert polyglot["observation_count"] == 63
-    assert polyglot["score_summary"]["model_count"] == 62
+    assert polyglot["observation_count"] == 69
+    assert polyglot["score_summary"]["model_count"] == 68
     assert polyglot["score_summary"]["model_count_basis"] == "source_model_id"
 
 
@@ -289,7 +301,7 @@ def test_a_run_missing_from_the_reviewed_identity_file_stops_the_reshape(tmp_pat
 
 
 def test_mapped_runs_join_the_models_matrix():
-    """Review on #1366: before, 0 of 167 rows reached models.json."""
+    """Review on #1366: before, none of the Aider rows reached models.json."""
     models = json.loads(Path("site/data/models.json").read_text(encoding="utf-8"))
     records = models["models"] if isinstance(models, dict) else models
     values = records.values() if isinstance(records, dict) else records

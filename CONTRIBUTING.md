@@ -87,7 +87,7 @@ history.
   that does a small part of an issue says `Related to`, not `Closes`.
 - **Starts from the full corpus.** Every benchmark-facing chart, search, table,
   count and export covers all records across all sources (3,000+ catalog
-  benchmark records across 6 sources and 29,000+ discovery artifact records
+  benchmark records across 7 sources and 29,000+ discovery artifact records
   across 41 sources). Missing measurements never remove a record. If your
   surface shows a few dozen benchmarks, records are missing. One exception:
   Benchmark Frontier and its linked score ranking exclude records without a

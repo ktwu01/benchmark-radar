@@ -18,10 +18,13 @@ The score is the leaderboard's headline "percent correct", so each benchmark
 declares a maximum of 100 and stays on the percent scale. The refactoring runs
 allow one attempt, so they record only pass_rate_1.
 
-A run counts only when it covered its leaderboard's full exercise set. A run
-over fewer (or, once, a polyglot-sized run filed in the edit file) measured a
-different denominator, so it is dropped and listed when the script runs, never
-repaired.
+A run that covered its leaderboard's full exercise set, or fell at most
+NEAR_COMPLETE exercises short of it, is kept (review on #1366): Aider lists
+such runs on its own leaderboard, and the row's protocol says how many
+exercises it covered ("224 of 225 exercises"). A run over a different set, far
+fewer exercises or (once) a polyglot-sized run filed in the edit file, measured
+a different denominator, so it is dropped and listed when the script runs,
+never repaired.
 
 Aider ran every model itself, so each score is third_party and measured_by
 Aider. Each run keeps its own date as score_date, the day the run was made.
@@ -91,6 +94,11 @@ UPSTREAM_SHA256 = {
     "edit_leaderboard.yml": "4c437c9e22c7fff8b0d61cb8fd4bf9bdf44370783ac9b00a840a80c81319d36e",
     "refactor_leaderboard.yml": "e01b88adf869b88501d48f9b041dbbb37e77e464e1bed886bb62f6b335c60561",
 }
+
+# A run at most this many exercises short of the full set is the same
+# instrument with a few exercises unscored (they failed to run), not a
+# different set; it is kept and labelled with its count.
+NEAR_COMPLETE = 2
 
 # id: (file, display name, metric, score field, full exercise set)
 LEADERBOARDS = {
@@ -218,7 +226,7 @@ def reshape() -> tuple[list[dict[str, str]], list[dict[str, str]], list[str]]:
             cases = run.get("test_cases")
             score = run.get(field)
             run_date = run.get("date")
-            if cases != full:
+            if not isinstance(cases, int) or not full - NEAR_COMPLETE <= cases <= full:
                 dropped.append(f"{benchmark_id}: {run_id}: {cases} exercises, not {full}")
                 continue
             if not isinstance(score, (int, float)) or isinstance(score, bool):
@@ -261,7 +269,13 @@ def reshape() -> tuple[list[dict[str, str]], list[dict[str, str]], list[str]]:
                     # The conditions a run was made under, so two runs of one
                     # model (say diff and whole) stay distinguishable.
                     "protocol": " · ".join(
-                        part for part in (f"as Aider labels it: {label}", protocol(run)) if part
+                        part
+                        for part in (
+                            f"as Aider labels it: {label}",
+                            protocol(run),
+                            f"{cases} of {full} exercises" if cases != full else "",
+                        )
+                        if part
                     ),
                     "source_url": url,
                 }

@@ -722,7 +722,9 @@ def test_http_not_found_carries_the_same_missing_sources(monkeypatch, tmp_path: 
 def test_every_published_catalog_source_is_required() -> None:
     # Codex review on #1359: a stale index missing only claire_radar or
     # benchmark_saturation must warn too; claire_radar alone is most rows.
+    # Aider joined in #1366, so a rebuild that loses it warns as well.
     assert PUBLISHED_REQUIRED_SOURCES == {
+        "aider",
         "artificial_analysis",
         "benchmark_saturation",
         "claire_radar",
