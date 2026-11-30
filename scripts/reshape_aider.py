@@ -25,13 +25,34 @@ repaired.
 
 Aider ran every model itself, so each score is third_party and measured_by
 Aider. Each run keeps its own date as score_date, the day the run was made.
-The run's directory name is unique per run and becomes run_id, so one model
-tried with two edit formats stays two observations. It is not a model id, so
-model_id stays empty and two runs never count as two models. Each row's
-protocol names the run's edit format and, where the run recorded it, the
-aider version, so two runs of one model say which setting made each score. Aider names
-models but not their organizations, so organization_name stays empty rather
-than guessed.
+The run's directory name is unique per run and becomes run_id, the identity
+of the observation, so one model tried with two edit formats stays two
+observations. Each row's protocol names the model as Aider labels it, the
+run's edit format and, where the run recorded it, the aider version, so two
+runs of one model say which setting made each score.
+
+MODEL IDENTITY (review on #1366)
+
+Aider names models but not their organizations. For the scores to join the
+model x benchmark matrix, a run's model is matched to a model the catalog
+already records from another cited source, never to a name from memory:
+`--identity` writes data/leaderboard_snapshots/aider_model_identity.yml from
+the committed catalog, and the reshape reads that reviewed file.
+
+A name is mapped only when it, or failing that the name without its trailing
+"(setting)" such as "(whole)" or "(32k thinking)", is exactly (ignoring case)
+a model_id or model_name another source records, and every such record names
+one organization and one model. The entry cites one of those records. Left
+unmapped, each with its reason:
+
+    architect pairs ("DeepSeek R1 + claude-3-5-sonnet-20241022"): two models
+    moving aliases ("chatgpt-4o-latest (2025-03-29)"): the model changed
+    names the catalog spells two ways, or does not record at all
+
+A mapped run takes the catalog's organization and model name, so it joins
+that model's row. Every run has a model_id: the mapped model name, or else
+Aider's label without the run setting, so "o1-mini" and "o1-mini (whole)"
+count as one model. An architect pair keeps its full label.
 
 The upstream files are pinned by SHA-256 and checked before anything is read.
 edit_leaderboard.yml has CRLF line endings on some lines, and a patch or an
@@ -40,6 +61,7 @@ of reading a file that is no longer upstream's.
 
 Usage, from the repository root:
 
+    python scripts/reshape_aider.py --identity   # refresh the model mapping, then review it
     python scripts/reshape_aider.py
 """
 
@@ -48,6 +70,8 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -58,6 +82,8 @@ UPSTREAM_DIR = "aider/website/_data"
 IN_DIR = Path("data/leaderboard_snapshots/aider")
 OUT_DIR = Path("data/leaderboard_snapshots")
 BENCHMARKS = OUT_DIR / "aider_benchmarks_2026-11-27.csv"
+IDENTITY = OUT_DIR / "aider_model_identity.yml"
+CATALOG = Path("data/catalog")
 SCORES = OUT_DIR / "aider_benchmark_scores_2026-11-27.csv"
 
 UPSTREAM_SHA256 = {
@@ -103,11 +129,14 @@ def protocol(run: dict) -> str:
     return " · ".join(parts)
 
 
-def reshape() -> tuple[list[dict[str, str]], list[dict[str, str]], list[str]]:
-    benchmarks: list[dict[str, str]] = []
-    scores: list[dict[str, str]] = []
-    dropped: list[str] = []
-    for benchmark_id, (filename, name, metric, field, full) in LEADERBOARDS.items():
+def base_label(name: str) -> str:
+    """Aider's label without its trailing run setting: "o3 (high)" -> "o3"."""
+    return re.sub(r"\s*\([^()]*\)\s*$", "", name).strip() or name
+
+
+def _runs() -> dict[str, list[dict]]:
+    runs: dict[str, list[dict]] = {}
+    for benchmark_id, (filename, *_rest) in LEADERBOARDS.items():
         raw = (IN_DIR / filename).read_bytes()
         expected = UPSTREAM_SHA256.get(filename)
         if expected and hashlib.sha256(raw).hexdigest() != expected:
@@ -115,7 +144,73 @@ def reshape() -> tuple[list[dict[str, str]], list[dict[str, str]], list[str]]:
                 f"{IN_DIR / filename} is not upstream's file at {COMMIT}: its SHA-256 "
                 f"differs from {expected}. Restore it byte for byte from {upstream_url(filename)}."
             )
-        runs = yaml.safe_load(raw.decode("utf-8"))
+        runs[benchmark_id] = yaml.safe_load(raw.decode("utf-8"))
+    return runs
+
+
+def build_identity(catalog: Path = CATALOG) -> dict[str, dict]:
+    """Match each Aider model name to a model other cited sources record."""
+    records: dict[str, set[tuple[str, str, str, str]]] = {}
+    for path in sorted(catalog.glob("*_score_observations.jsonl")):
+        source = path.name.removesuffix("_score_observations.jsonl")
+        if source == "aider":
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            organization = str(row.get("organization") or "").strip()
+            model_name = str(row.get("model_name") or "").strip()
+            if not organization or not model_name:
+                continue
+            record = (organization, model_name, source, str(row.get("model_id") or ""))
+            for key in {row.get("model_id"), model_name}:
+                if key and str(key).strip():
+                    records.setdefault(str(key).strip().casefold(), set()).add(record)
+    names: dict[str, bool] = {}
+    for runs in _runs().values():
+        for run in runs:
+            name = str(run["model"])
+            names[name] = names.get(name, False) or bool(run.get("editor_model"))
+    mapped: dict[str, dict] = {}
+    unmapped: dict[str, str] = {}
+    for name, architect in sorted(names.items()):
+        if architect or "+" in name:
+            unmapped[name] = "architect pair: two models made each edit"
+            continue
+        if "latest" in name.casefold():
+            unmapped[name] = "moving alias: the model behind it changed over time"
+            continue
+        # The exact name first; only if nothing records it, the name without
+        # its run setting.
+        hits = records.get(name.casefold())
+        matched_on = "name"
+        if not hits:
+            hits = records.get(base_label(name).casefold())
+            matched_on = "name without setting"
+        if not hits:
+            unmapped[name] = "no other catalog source records this model"
+            continue
+        if len({(org.casefold(), model.casefold()) for org, model, _, _ in hits}) > 1:
+            spelled = sorted({f"{org} / {model}" for org, model, _, _ in hits})
+            unmapped[name] = "the catalog records it as more than one model: " + "; ".join(spelled)
+            continue
+        organization, model_name, source, model_id = min(hits)
+        mapped[name] = {
+            "organization": organization,
+            "model_name": model_name,
+            "matched_on": matched_on,
+            "evidence": {"source": source, "model_id": model_id, "model_name": model_name},
+        }
+    return {"mapped": mapped, "unmapped": unmapped}
+
+
+def reshape() -> tuple[list[dict[str, str]], list[dict[str, str]], list[str]]:
+    identity = yaml.safe_load(IDENTITY.read_text(encoding="utf-8"))
+    benchmarks: list[dict[str, str]] = []
+    scores: list[dict[str, str]] = []
+    dropped: list[str] = []
+    all_runs = _runs()
+    for benchmark_id, (filename, name, metric, field, full) in LEADERBOARDS.items():
+        runs = all_runs[benchmark_id]
         url = upstream_url(filename)
         kept = 0
         for run in runs:
@@ -132,24 +227,38 @@ def reshape() -> tuple[list[dict[str, str]], list[dict[str, str]], list[str]]:
             if not isinstance(run_date, (str, date)):
                 dropped.append(f"{benchmark_id}: {run_id}: no run date")
                 continue
+            label = str(run["model"])
+            match = identity["mapped"].get(label)
+            if match is None and label not in identity["unmapped"]:
+                raise SystemExit(
+                    f"{label!r} is not in {IDENTITY}; run with --identity and review the file."
+                )
+            if match:
+                model_id = model_name = match["model_name"]
+                organization = match["organization"]
+            else:
+                pair = "architect pair" in identity["unmapped"][label]
+                model_id = label if pair else base_label(label)
+                model_name, organization = label, ""
             scores.append(
                 {
                     "benchmark_id": benchmark_id,
                     "benchmark_name": name,
                     "rank": "",
-                    # The directory names a run, not a model: a model tried
-                    # with two edit formats is two runs of one model.
-                    "model_id": "",
+                    "model_id": model_id,
+                    # The directory names a run: the observation's identity.
                     "run_id": run_id,
-                    "model_name": str(run["model"]),
-                    "organization_name": "",
+                    "model_name": model_name,
+                    "organization_name": organization,
                     "benchmark_score": str(score),
                     "self_reported": "false",
                     "measured_by": "Aider",
                     "score_date": str(run_date),
                     # The conditions a run was made under, so two runs of one
                     # model (say diff and whole) stay distinguishable.
-                    "protocol": protocol(run),
+                    "protocol": " · ".join(
+                        part for part in (f"as Aider labels it: {label}", protocol(run)) if part
+                    ),
                     "source_url": url,
                 }
             )
@@ -186,6 +295,19 @@ def write(path: Path, rows: list[dict[str, str]]) -> None:
 
 
 def main() -> None:
+    if "--identity" in sys.argv[1:]:
+        identity = build_identity()
+        IDENTITY.write_text(
+            "# Generated by scripts/reshape_aider.py --identity from data/catalog; review\n"
+            "# before committing. Each mapped Aider model cites the catalog record it\n"
+            "# matched; each unmapped one says why (#1366).\n"
+            + yaml.safe_dump(identity, allow_unicode=True, sort_keys=True, width=100),
+            encoding="utf-8",
+        )
+        print(
+            f"{len(identity['mapped'])} mapped, {len(identity['unmapped'])} unmapped -> {IDENTITY}"
+        )
+        return
     benchmarks, scores, dropped = reshape()
     write(BENCHMARKS, benchmarks)
     write(SCORES, scores)

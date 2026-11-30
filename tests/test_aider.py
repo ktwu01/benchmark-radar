@@ -37,8 +37,12 @@ def test_each_leaderboard_keeps_its_own_score_field_and_scale():
     assert fields["refactor"]["score_field"] == "pass_rate_1"
     assert all(row["max_score"] == "100" and row["unit"] == "percent" for row in benchmarks)
     assert all(0 <= float(row["benchmark_score"]) <= 100 for row in scores)
-    # Aider names models, not who made them, so no organization is guessed.
-    assert all(row["organization_name"] == "" for row in scores)
+    # An organization comes only from the reviewed identity file (#1366).
+    identity = reshape.yaml.safe_load(reshape.IDENTITY.read_text(encoding="utf-8"))
+    for row in scores:
+        label = row["protocol"].split(" · ")[0].removeprefix("as Aider labels it: ")
+        expected = identity["mapped"].get(label, {}).get("organization", "")
+        assert row["organization_name"] == expected
     assert all(row["measured_by"] == "Aider" and row["self_reported"] == "false" for row in scores)
 
 
@@ -71,9 +75,12 @@ def test_a_run_over_a_partial_exercise_set_is_dropped_not_kept(tmp_path, monkeyp
     monkeypatch.setattr(
         reshape, "LEADERBOARDS", {"refactor": ("refactor.yml", "R", "metric", "pass_rate_1", 89)}
     )
+    identity = tmp_path / "identity.yml"
+    identity.write_text("mapped: {}\nunmapped: {m: no other catalog source records this model}\n")
+    monkeypatch.setattr(reshape, "IDENTITY", identity)
     _, scores, dropped = reshape.reshape()
     assert [row["run_id"] for row in scores] == ["full"]
-    assert [row["model_id"] for row in scores] == [""]
+    assert [row["model_id"] for row in scores] == ["m"]
     assert dropped == [
         "refactor: part: 88 exercises, not 89",
         "refactor: blank: no numeric pass_rate_1",
@@ -151,10 +158,11 @@ def test_runs_are_observations_not_models():
     }
     polyglot = series["aider:polyglot:default"]
     assert polyglot["unit"] == "percent"
-    # 63 runs, but a run directory is not a model and Aider names no
-    # organization, so no model count is claimed.
+    # 63 runs of 54 models (#1366): the run is the observation, model_id the
+    # model it ran, so a model tried in two edit formats counts once.
     assert polyglot["observation_count"] == 63
-    assert polyglot["score_summary"]["model_count"] is None
+    assert polyglot["score_summary"]["model_count"] == 54
+    assert polyglot["score_summary"]["model_count_basis"] == "source_model_id"
 
 
 def test_two_runs_of_one_model_say_which_setting_made_each_score():
@@ -165,10 +173,16 @@ def test_two_runs_of_one_model_say_which_setting_made_each_score():
         if row["benchmark_id"] == "polyglot" and row["model_name"] == "Qwen2.5-Coder-32B-Instruct"
     )
     assert qwen == [
-        ("16.4", "edit format whole · aider 0.69.2.dev"),
-        ("8.0", "edit format diff · aider 0.69.2.dev"),
+        (
+            "16.4",
+            "as Aider labels it: Qwen2.5-Coder-32B-Instruct · edit format whole · aider 0.69.2.dev",
+        ),
+        (
+            "8.0",
+            "as Aider labels it: Qwen2.5-Coder-32B-Instruct · edit format diff · aider 0.69.2.dev",
+        ),
     ]
-    assert all(row["protocol"].startswith("edit format ") for row in scores)
+    assert all(" · edit format " in row["protocol"] for row in scores)
 
 
 def test_aider_licence_ships_with_the_third_party_notices():
@@ -176,3 +190,107 @@ def test_aider_licence_ships_with_the_third_party_notices():
     licence = (reshape.IN_DIR / "LICENSE.txt").read_text(encoding="utf-8").strip("\n")
     assert reshape.COMMIT in notices
     assert licence in notices
+
+
+def _catalog_with(tmp_path, *rows):
+    catalog = tmp_path / "catalog"
+    catalog.mkdir()
+    (catalog / "llm_stats_score_observations.jsonl").write_text(
+        "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8"
+    )
+    return catalog
+
+
+def test_a_model_is_mapped_only_through_a_record_another_source_holds(tmp_path, monkeypatch):
+    """Review on #1366: an Aider model joins the matrix only when another
+    cited source records it, by id or name, as exactly one model."""
+    catalog = _catalog_with(
+        tmp_path,
+        {
+            "model_id": "claude-3-5-sonnet-20241022",
+            "model_name": "Claude 3.5 Sonnet",
+            "organization": "Anthropic",
+        },
+        {"model_id": "o3", "model_name": "o3", "organization": "OpenAI"},
+        {
+            "model_id": "llama-3.1-8b-instruct",
+            "model_name": "Llama 3.1 8B Instruct",
+            "organization": "Meta",
+        },
+        {"model_id": "x", "model_name": "llama-3.1-8b-instruct", "organization": "Meta"},
+    )
+    runs = {
+        "polyglot": [
+            {"model": "claude-3-5-sonnet-20241022"},
+            {"model": "o3 (high)"},
+            {"model": "llama-3.1-8b-instruct"},
+            {"model": "DeepSeek R1 + claude-3-5-sonnet-20241022"},
+            {"model": "o1", "editor_model": "gpt-4o"},
+            {"model": "chatgpt-4o-latest (2025-03-29)"},
+            {"model": "Quasar Alpha"},
+        ]
+    }
+    monkeypatch.setattr(reshape, "_runs", lambda: runs)
+
+    identity = reshape.build_identity(catalog)
+
+    assert identity["mapped"] == {
+        "claude-3-5-sonnet-20241022": {
+            "organization": "Anthropic",
+            "model_name": "Claude 3.5 Sonnet",
+            "matched_on": "name",
+            "evidence": {
+                "source": "llm_stats",
+                "model_id": "claude-3-5-sonnet-20241022",
+                "model_name": "Claude 3.5 Sonnet",
+            },
+        },
+        "o3 (high)": {
+            "organization": "OpenAI",
+            "model_name": "o3",
+            "matched_on": "name without setting",
+            "evidence": {"source": "llm_stats", "model_id": "o3", "model_name": "o3"},
+        },
+    }
+    reasons = identity["unmapped"]
+    assert reasons["llama-3.1-8b-instruct"].startswith("the catalog records it as more than one")
+    assert reasons["DeepSeek R1 + claude-3-5-sonnet-20241022"].startswith("architect pair")
+    assert reasons["o1"].startswith("architect pair")
+    assert reasons["chatgpt-4o-latest (2025-03-29)"].startswith("moving alias")
+    assert reasons["Quasar Alpha"] == "no other catalog source records this model"
+
+
+def test_a_run_missing_from_the_reviewed_identity_file_stops_the_reshape(tmp_path, monkeypatch):
+    # A new upstream model must be reviewed into the identity file first.
+    (tmp_path / "refactor.yml").write_text(
+        json.dumps(
+            [
+                {
+                    "dirname": "r",
+                    "model": "new",
+                    "test_cases": 89,
+                    "pass_rate_1": 1.0,
+                    "date": "2024-05-04",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    identity = tmp_path / "identity.yml"
+    identity.write_text("mapped: {}\nunmapped: {}\n", encoding="utf-8")
+    monkeypatch.setattr(reshape, "IN_DIR", tmp_path)
+    monkeypatch.setattr(reshape, "IDENTITY", identity)
+    monkeypatch.setattr(
+        reshape, "LEADERBOARDS", {"refactor": ("refactor.yml", "R", "metric", "pass_rate_1", 89)}
+    )
+    with pytest.raises(SystemExit, match="'new' is not in"):
+        reshape.reshape()
+
+
+def test_mapped_runs_join_the_models_matrix():
+    """Review on #1366: before, 0 of 167 rows reached models.json."""
+    models = json.loads(Path("site/data/models.json").read_text(encoding="utf-8"))
+    records = models["models"] if isinstance(models, dict) else models
+    values = records.values() if isinstance(records, dict) else records
+    with_aider = [m for m in values if "aider" in json.dumps(m.get("provenance_sources") or [])]
+    assert len(with_aider) >= 40

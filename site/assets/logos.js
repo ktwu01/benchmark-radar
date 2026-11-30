@@ -132,7 +132,7 @@ function card({ id, paths, color, name, sub, sources }) {
   for (const name of sources || []) {
     const chip = document.createElement("span");
     chip.className = `chip chip-source chip-source-${name}`;
-    chip.textContent = ({model_reports: "Model reports", llm_stats: "LLM Stats", artificial_analysis: "Artificial Analysis", opencompass_hub: "OpenCompass Hub"})[name] || name;
+    chip.textContent = ({model_reports: "Model reports", llm_stats: "LLM Stats", artificial_analysis: "Artificial Analysis", opencompass_hub: "OpenCompass Hub", aider: "Aider"})[name] || name;
     chips.append(chip);
   }
   head.append(chips);
@@ -228,7 +228,7 @@ async function main() {
             ? node.dataset.fallback !== "true"
             : mode === "suspect"
               ? node.dataset.suspect !== "true"
-              : ["model_reports", "llm_stats", "artificial_analysis"].includes(mode)
+              : ["model_reports", "llm_stats", "artificial_analysis", "aider"].includes(mode)
                 ? !node.dataset.sources.split(" ").includes(mode)
                 : false;
       }

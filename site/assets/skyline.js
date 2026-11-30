@@ -34,7 +34,9 @@ export function benchmarkDate(record, entry = {}) {
   // that earliest score-record date as an explicitly labelled proxy; never
   // relabel it as the benchmark's release or a score publication date.
   const firstRecord = record.first_score_record;
-  if (["day", "document_publication", "score_publication", "model_announcement"].includes(firstRecord?.date_precision)
+  // "measurement" is the day a third party ran the benchmark (Aider, #1317):
+  // an actual score date, so it dates the benchmark as a first score.
+  if (["day", "measurement", "document_publication", "score_publication", "model_announcement"].includes(firstRecord?.date_precision)
     && validDate(firstRecord?.reported_at)) return {
     date: firstRecord.reported_at,
     dateBasis: firstRecord.date_precision === "model_announcement" ? "score_record_proxy" : "first_score",

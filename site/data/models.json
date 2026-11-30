@@ -2,11 +2,12 @@
   "schema_version": 2,
   "model_count": 1060,
   "source_counts": {
+    "aider": 45,
     "artificial_analysis": 595,
     "llm_stats": 339,
     "model_reports": 262
   },
-  "multiple_sources": 126,
+  "multiple_sources": 149,
   "organizations": [
     "AI21 Labs",
     "AI9Stars",
@@ -717,10 +718,12 @@
       "model": "Nova Pro",
       "organization": "Amazon",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 13,
         "llm_stats": 27
       }
@@ -763,10 +766,12 @@
       "model": "Claude 3.5 Haiku",
       "organization": "Anthropic",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 2,
         "artificial_analysis": 15,
         "llm_stats": 9
       }
@@ -776,9 +781,11 @@
       "model": "Claude 3.5 Sonnet",
       "organization": "Anthropic",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 3,
         "llm_stats": 28
       }
     },
@@ -820,10 +827,12 @@
       "model": "Claude 3.7 Sonnet",
       "organization": "Anthropic",
       "provenance_sources": [
+        "aider",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 2,
         "llm_stats": 11,
         "model_reports": 3
       }
@@ -855,10 +864,12 @@
       "model": "Claude 3 Haiku",
       "organization": "Anthropic",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 12,
         "llm_stats": 10
       }
@@ -868,10 +879,12 @@
       "model": "Claude 3 Opus",
       "organization": "Anthropic",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 4,
         "llm_stats": 11
       }
@@ -881,10 +894,12 @@
       "model": "Claude 3 Sonnet",
       "organization": "Anthropic",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 4,
         "llm_stats": 11
       }
@@ -1118,10 +1133,12 @@
       "model": "Claude Opus 4",
       "organization": "Anthropic",
       "provenance_sources": [
+        "aider",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 2,
         "llm_stats": 9,
         "model_reports": 6
       }
@@ -1394,10 +1411,12 @@
       "model": "Claude Sonnet 4",
       "organization": "Anthropic",
       "provenance_sources": [
+        "aider",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 2,
         "llm_stats": 8,
         "model_reports": 5
       }
@@ -2379,9 +2398,11 @@
       "model": "DeepSeek-V3.2-Exp",
       "organization": "DeepSeek",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 2,
         "llm_stats": 14
       }
     },
@@ -3255,9 +3276,11 @@
       "model": "Gemini 2.5 Pro Preview 06-05",
       "organization": "Google",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 2,
         "llm_stats": 13
       }
     },
@@ -3735,9 +3758,11 @@
       "model": "Gemma 3 27B",
       "organization": "Google",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 27
       }
     },
@@ -4784,9 +4809,11 @@
       "model": "Llama 3.1 405B Instruct",
       "organization": "Meta",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 2,
         "llm_stats": 18
       }
     },
@@ -4795,9 +4822,11 @@
       "model": "Llama 3.1 70B Instruct",
       "organization": "Meta",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 18
       }
     },
@@ -5028,10 +5057,12 @@
       "model": "Llama 4 Maverick",
       "organization": "Meta",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 19,
         "llm_stats": 13
       }
@@ -5851,10 +5882,12 @@
       "model": "Mistral Large 2",
       "organization": "Mistral",
       "provenance_sources": [
+        "aider",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 5,
         "model_reports": 2
       }
@@ -6290,9 +6323,11 @@
       "model": "Kimi K2",
       "organization": "Moonshot AI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 12
       }
     },
@@ -7050,10 +7085,12 @@
       "model": "GPT-3.5 Turbo",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 1,
         "llm_stats": 8
       }
@@ -7063,11 +7100,13 @@
       "model": "GPT-4",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 6,
         "llm_stats": 12,
         "model_reports": 1
@@ -7078,11 +7117,13 @@
       "model": "GPT-4.1",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 13,
         "llm_stats": 29,
         "model_reports": 2
@@ -7106,9 +7147,11 @@
       "model": "gpt-4.1-mini",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 1,
         "model_reports": 1
       }
     },
@@ -7117,9 +7160,11 @@
       "model": "gpt-4.1-nano",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 1,
         "model_reports": 1
       }
     },
@@ -7163,10 +7208,12 @@
       "model": "GPT-4 Turbo",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 3,
         "llm_stats": 6
       }
@@ -7176,10 +7223,12 @@
       "model": "GPT-4o",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 5,
         "llm_stats": 46,
         "model_reports": 2
       }
@@ -7233,10 +7282,12 @@
       "model": "GPT-4o mini",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 12,
         "llm_stats": 9
       }
@@ -7246,9 +7297,11 @@
       "model": "gpt-4o-mini",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 1,
         "model_reports": 1
       }
     },
@@ -8227,9 +8280,11 @@
       "model": "GPT-5 (high)",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 17
       }
     },
@@ -8238,9 +8293,11 @@
       "model": "GPT-5 (low)",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 13
       }
     },
@@ -8249,9 +8306,11 @@
       "model": "GPT-5 (medium)",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 13
       }
     },
@@ -8480,9 +8539,11 @@
       "model": "gpt-oss-120b (high)",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 22
       }
     },
@@ -8557,10 +8618,12 @@
       "model": "o1",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 11,
         "llm_stats": 19
       }
@@ -8570,11 +8633,13 @@
       "model": "o1-mini",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 2,
         "artificial_analysis": 4,
         "llm_stats": 6,
         "model_reports": 3
@@ -8585,10 +8650,12 @@
       "model": "o1-preview",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 2,
         "artificial_analysis": 2,
         "llm_stats": 8
       }
@@ -8609,11 +8676,13 @@
       "model": "o3",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 2,
         "artificial_analysis": 13,
         "llm_stats": 22,
         "model_reports": 1
@@ -8646,11 +8715,13 @@
       "model": "o3-mini",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 6,
         "llm_stats": 25,
         "model_reports": 1
@@ -8672,9 +8743,11 @@
       "model": "o3-pro",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 1
       }
     },
@@ -8696,9 +8769,11 @@
       "model": "o4-mini (high)",
       "organization": "OpenAI",
       "provenance_sources": [
+        "aider",
         "artificial_analysis"
       ],
       "source_counts": {
+        "aider": 1,
         "artificial_analysis": 13
       }
     },
@@ -8938,9 +9013,11 @@
       "model": "Qwen2.5 72B Instruct",
       "organization": "Qwen",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 14
       }
     },
@@ -8971,9 +9048,11 @@
       "model": "Qwen2.5-Coder-32B-Instruct",
       "organization": "Qwen",
       "provenance_sources": [
+        "aider",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 3,
         "model_reports": 4
       }
     },
@@ -9114,9 +9193,11 @@
       "model": "Qwen2 72B Instruct",
       "organization": "Qwen",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 17
       }
     },
@@ -9422,9 +9503,11 @@
       "model": "Qwen3 32B",
       "organization": "Qwen",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 9
       }
     },
@@ -10390,9 +10473,11 @@
       "model": "QwQ-32B",
       "organization": "Qwen",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 7
       }
     },
@@ -11010,9 +11095,11 @@
       "model": "Grok-2",
       "organization": "xAI",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 8
       }
     },
@@ -11032,9 +11119,11 @@
       "model": "Grok-2 mini",
       "organization": "xAI",
       "provenance_sources": [
+        "aider",
         "llm_stats"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 8
       }
     },
@@ -11372,10 +11461,12 @@
       "model": "Grok-4",
       "organization": "xAI",
       "provenance_sources": [
+        "aider",
         "llm_stats",
         "model_reports"
       ],
       "source_counts": {
+        "aider": 1,
         "llm_stats": 7,
         "model_reports": 1
       }

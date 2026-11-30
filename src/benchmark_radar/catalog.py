@@ -371,12 +371,12 @@ def _observation(
     # display name, so the name is vocabulary and the id is what a row is.
     model_id = (row.get("model_id") or "").strip() or None
     # A source that publishes one row per run (Aider, #1317) names the run in
-    # run_id and leaves model_id empty, so a model run twice is two
-    # observations but still not two models.
+    # run_id: the run is the observation, and model_id the model it ran, so a
+    # model run twice is two observations but one model.
     run_id = (row.get("run_id") or "").strip() or None
     observation_identity = (
-        model_id
-        or run_id
+        run_id
+        or model_id
         or "unidentified-"
         + hashlib.sha256(
             json.dumps(row, sort_keys=True, ensure_ascii=False).encode("utf-8")
