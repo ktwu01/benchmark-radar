@@ -69,7 +69,9 @@ def _exact_candidates(item: dict[str, Any]) -> list[tuple[int, str]]:
         segments = [segment for segment in parsed.path.split("/") if segment]
         if host in {"doi.org", "dx.doi.org"} and segments:
             candidates.add((1, f"artifact:doi:{'/'.join(segments).casefold()}"))
-        arxiv = _arxiv_id(parsed.path) if host.endswith("arxiv.org") else None
+        arxiv = (
+            _arxiv_id(parsed.path) if host == "arxiv.org" or host.endswith(".arxiv.org") else None
+        )
         if arxiv:
             candidates.add((2, f"artifact:arxiv:{arxiv}"))
         if host == "openreview.net":
