@@ -72,8 +72,10 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-latest
-    # About two and a half minutes of it draw the benchmark cards.
-    timeout-minutes: 20
+    # The build step alone took 19 minutes on 2026-12-01 after #1361, so 20
+    # cancelled the deploy (run 46690142491). About two and a half minutes of
+    # it draw the benchmark cards.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
