@@ -181,7 +181,7 @@ Contains {scores_count:,} reported evaluation score observations across 870+ fro
 - `value_kind`: Value data type (`number`, `percentage`, etc.)
 - `reported_date`: The date `date_precision` names; read it with that field
 - `date_precision`: What `reported_date` is:
-  - `model_announcement`: the model's release date
+  - `model_announcement`: the model's announcement date (not always its release date)
   - `document_publication` or `score_publication`: when the score was published
   - `measurement`: the day a third party such as Aider ran the benchmark,
     not a publication date

@@ -127,6 +127,9 @@ def test_generate_dataset_card():
     assert "2609.11115" in card
     # #1412: Aider rows are dated by the day the benchmark was run.
     assert "`measurement`: the day a third party such as Aider ran the benchmark" in card
+    # Codex on #1418: the value is the announcement date, which can differ
+    # from the release date.
+    assert "`model_announcement`: the model's announcement date" in card
     assert "1,284" in card
     assert "12,929" in card
     assert "license: mit" in card
