@@ -455,13 +455,16 @@ def test_trends_table_stays_inside_the_320px_viewport():
     assert 'class="direction-trends-frame"' in html
 
 
-def test_every_homepage_image_carries_an_alt_attribute():
+def test_every_index_html_image_carries_an_alt_attribute():
     """Issue #946: Bing reported a missing image alt on the homepage.
 
-    The homepage's only image is the Hugging Face award badge, and it is
-    decorative inside a link whose aria-label already names the award, so
+    The only img tag in index.html is the Hugging Face award badge, and it
+    is decorative inside a link whose aria-label already names the award, so
     its empty alt is the correct value, not a missing one. This guards the
-    failure Bing reported: any image added without an alt fails here.
+    failure Bing reported: an img tag added to index.html without an alt
+    fails here. Images built in script (the share card and share queue) are
+    not checked here: a text match on their JavaScript would fail on valid
+    refactors (#1169, #1363 review).
     """
 
     class Images(HTMLParser):
@@ -478,8 +481,11 @@ def test_every_homepage_image_carries_an_alt_attribute():
     assert parser.images, "the homepage declares no image to check"
     for image in parser.images:
         assert "alt" in image, f"image without alt: {image.get('src')}"
-    badge = parser.images[0]
-    assert badge["src"] == "/assets/hf-paper-of-the-day.svg"
+    # Found by its source, not its position (#1169): a correctly labelled
+    # image added ahead of the badge must not fail this test.
+    badges = [i for i in parser.images if i.get("src") == "/assets/hf-paper-of-the-day.svg"]
+    assert len(badges) == 1, "the homepage should carry the award badge exactly once"
+    badge = badges[0]
     assert badge["alt"] == ""
     # The badge sits in a link that already names the award, so the empty
     # alt is deliberate: a repeated alt would read the award twice.
