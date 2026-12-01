@@ -34,28 +34,6 @@ papers:
     institutions:
     - King Abdullah University of Science and Technology
     - Miami University
-  '2609.00646':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7206161216
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Tencent (China)
-    - Beijing Film Academy
-    - Peking University
-    - Shenzhen University
-  '2609.01437':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-11-29'
-    institutions: []
-  '2609.01515':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7206171562
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of Hong Kong
-    - National University of Singapore
-    - Peking University
   '2609.02783':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7207687438
@@ -1514,6 +1492,14 @@ papers:
     institutions:
     - Carnegie Mellon University
     - Mohamed bin Zayed University of Artificial Intelligence
+  '2611.03617':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7225184581
+    retrieved_at: '2026-12-01'
+    institutions:
+    - Johns Hopkins University
+    - Microsoft (United States)
+    - Hugging Face
   '2611.03998':
     basis: null
     source_url: null
@@ -1628,7 +1614,7 @@ papers:
   '2611.13843':
     basis: null
     source_url: null
-    retrieved_at: '2026-11-28'
+    retrieved_at: '2026-12-01'
     institutions: []
   '2611.15348':
     basis: openalex_linked_institutions
@@ -1705,7 +1691,7 @@ papers:
   '2611.18553':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.18553
-    retrieved_at: '2026-11-28'
+    retrieved_at: '2026-12-01'
     institutions:
     - The University of Southern Mississippi, Hattiesburg, MS 39401, USA
   '2611.18639':
@@ -1795,7 +1781,7 @@ papers:
   '2611.26358':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.26358
-    retrieved_at: '2026-11-28'
+    retrieved_at: '2026-12-01'
     institutions:
     - Reflection Team
   '2611.26408':
@@ -1896,7 +1882,7 @@ papers:
   '2611.32649':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.32649
-    retrieved_at: '2026-11-28'
+    retrieved_at: '2026-12-01'
     institutions:
     - Tsinghua University
     - 'Dataset: huggingface.co/datasets/Aoraku/ICLWorld'
@@ -1950,6 +1936,20 @@ papers:
     - University of Chinese Academy of Sciences
     - Fudan University
     - Tsinghua University
+  '2611.36487':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7241576797
+    retrieved_at: '2026-12-01'
+    institutions:
+    - Tsinghua University
+  '2611.36517':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7241583429
+    retrieved_at: '2026-12-01'
+    institutions:
+    - Fudan University
+    - Shanghai Innovation Institute
+    - Suzhou University
   '2611.36565':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.36565
@@ -1962,3 +1962,21 @@ papers:
     retrieved_at: '2026-11-30'
     institutions:
     - The Hong Kong Polytechnic University
+  '2611.37957':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7241612053
+    retrieved_at: '2026-12-01'
+    institutions:
+    - University College London
+    - Tel Aviv University
+  '2611.38972':
+    basis: null
+    source_url: null
+    retrieved_at: '2026-12-01'
+    institutions: []
+  '2611.39842':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2611.39842
+    retrieved_at: '2026-12-01'
+    institutions:
+    - Georgia Institute of Technology
