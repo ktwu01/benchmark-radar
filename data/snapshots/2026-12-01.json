@@ -125476,5 +125476,238 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "University of Pennsylvania",
+          "Oracle AI"
+        ],
+        "authors": [
+          "Lyuxin David Zhang",
+          "Dan Roth",
+          "Tomer Wolfson",
+          "Lyuxin David Zhang, Dan Roth, Tomer Wolfson"
+        ],
+        "blurb": "The new MExAS benchmark evaluates exhaustive agentic search: finding every relevant answer rather than a few highly ranked results.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-01T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "MExAS: Measuring Exhaustive Agentic Search",
+        "url": "https://arxiv.org/abs/2611.41869"
+      },
+      {
+        "affiliations": [
+          "Tsinghua University",
+          "Tongyi Lab, Alibaba Group",
+          "Nanjing University",
+          "School of Future Technology, University of Chinese Academy of Sciences",
+          "Peng Cheng Laboratory"
+        ],
+        "authors": [
+          "Junhan Shi",
+          "Qiyi Wang",
+          "Zhenning Shi",
+          "Xiongwei Wu",
+          "Ming Ma",
+          "Baoqi Pei",
+          "Yong Jiang",
+          "Qing Li",
+          "Weigao Sun",
+          "Yiran Zhong",
+          "Steven Hoi",
+          "Junhan Shi, Qiyi Wang, Zhenning Shi, Xiongwei Wu, Ming Ma, Baoqi Pei, Yong Jiang, Qing Li, Weigao Sun, Yiran Zhong, Steven Hoi"
+        ],
+        "blurb": "The new OmniMemBench separates long-term multimodal memory retrieval from answer generation.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-01T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory",
+        "url": "https://arxiv.org/abs/2611.41580"
+      },
+      {
+        "affiliations": [
+          "Polytechnique Montreal, Montreal, Canada"
+        ],
+        "authors": [
+          "Mina Taraghi",
+          "Mohammad Mehdi Morovati",
+          "Foutse Khomh",
+          "Mina Taraghi, Mohammad Mehdi Morovati, Foutse Khomh"
+        ],
+        "blurb": "The new MCP-RepairBench evaluates repairs to Model Context Protocol servers, which connect language models to external tools and services.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-01T09:50:52+00:00",
+        "source": "DataCite",
+        "title": "Repairing Model Context Protocol Software: Fix Patterns, Benchmark, and Agent Evaluation",
+        "url": "https://doi.org/10.48550/arxiv.2611.39113"
+      },
+      {
+        "affiliations": [
+          "Alibaba Group",
+          "Southern University of Science and Technology",
+          "Nanjing University of Aeronautics and Astronautics"
+        ],
+        "authors": [
+          "Wei Yuan",
+          "Qianghuai Jia",
+          "Guanhua Chen",
+          "Piji Li",
+          "Longyue Wang",
+          "Zhao Xu",
+          "Weihua Luo"
+        ],
+        "blurb": "The new LifecycleSkillBench evaluates agent skills across environmental changes rather than at one fixed point.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-01T10:04:50+00:00",
+        "source": "DataCite",
+        "title": "Agent Skills Under Change: A Lifecycle Benchmark and Coordinate-Guided Updates",
+        "url": "https://doi.org/10.48550/arxiv.2611.39662"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Yunsu Kim",
+          "Harim Lee",
+          "Sehoon Park",
+          "Doyoung Kim",
+          "Alexander W. Olson",
+          "Tanmana Sadhu",
+          "Ali Pesaranghader"
+        ],
+        "blurb": "The new SafeCasa benchmark separates household-robot task completion from physical safety using four outcome classes: safe success, safe failure, unsafe success, and unsafe failure.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-01T09:33:30+00:00",
+        "source": "DataCite",
+        "title": "SafeCasa: A Benchmark Dataset for Physical Safety in Household Robotic Manipulation",
+        "url": "https://doi.org/10.48550/arxiv.2611.38430"
+      },
+      {
+        "affiliations": [
+          "Department of Cardiology, Faculty of Medicine, Bandırma Onyedi Eylül University, Bandırma 10200, Balikesir, Türkiye",
+          "Institute of Research and Development, Duy Tan University, Da Nang 550000, Vietnam",
+          "School of Engineering and Technology, Duy Tan University, Da Nang 550000, Vietnam",
+          "Department of Computer Engineering, Faculty of Engineering and Natural Sciences, Bandırma Onyedi Eylül University, Bandırma 10200, Balikesir, Türkiye"
+        ],
+        "authors": [
+          "Fahri Er",
+          "Mehmet Akif Cifci"
+        ],
+        "blurb": "A newly released audit of a historical coronary-heart-disease benchmark traced records back to original public files and found 272 exact repeats in a 1,190-row compilation.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "data_quality"
+        ],
+        "published_at": "2026-12-01T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "Auditing the Construction and Evaluation of a Historical Coronary Heart Disease Benchmark",
+        "url": "https://doi.org/10.3390/diagnostics16234058"
+      },
+      {
+        "affiliations": [
+          "Turing Enterprises Inc"
+        ],
+        "authors": [
+          "Pouya Shiri",
+          "Seyed Abbas Hosseini",
+          "Seyed Abbas Hosseini Pouya Shiri"
+        ],
+        "blurb": "The new KernelQuest benchmark pairs 100 graphics-processing-unit kernel-optimization tasks with a verifier designed to catch invalid shortcuts, including reduced numerical precision and execution replay that can appear as speed improvements without preserving the requested computation.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-01T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Red-Teaming the Reward: A Verifier and Benchmark for Triton Kernel Optimization Agents",
+        "url": "https://arxiv.org/abs/2611.38125"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Yu Liu",
+          "Yuedong Tan",
+          "Zhilin Liu",
+          "Zhiwei Yang",
+          "Zheyuan Deng",
+          "Hanqi Feng",
+          "Wenxiao Zhang",
+          "Kunyu Peng",
+          "Radu Timofte",
+          "Youxing LI",
+          "Zixiang Peng",
+          "Di Wen",
+          "Junwei Zheng",
+          "Ruiping Liu",
+          "Yufan Chen",
+          "Guobin Zhao",
+          "Minheng Wu",
+          "Wenhao Guo",
+          "Zhiyuan Ma",
+          "Weitong Kong",
+          "Ruodi Zhang",
+          "Haiwen Sun",
+          "Jiazhen Meng",
+          "Qingshuo Lyu",
+          "Yanjing Li",
+          "Tingli Qian",
+          "Xuan Qi",
+          "Chenhao Zhang",
+          "Xiuwen Xi",
+          "Shaojie Zhang",
+          "Pei Fu",
+          "Jin B. Hong",
+          "Yanbing Liu",
+          "Jian Luan",
+          "Barnabas Poczos",
+          "Li Erran Li"
+        ],
+        "blurb": "The new TAE-Bench evaluates tool-using agents on both final correctness and how they acquire evidence during 191 long-horizon multimodal tasks.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-01T09:47:16+00:00",
+        "source": "DataCite",
+        "title": "Beyond Task Success: A Tool-Use Agent Efficiency Benchmark",
+        "url": "https://doi.org/10.48550/arxiv.2611.38972"
+      }
+    ],
+    "date": "2026-12-01",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2611.41869",
+      "https://arxiv.org/abs/2611.41580",
+      "https://doi.org/10.48550/arxiv.2611.39113"
+    ]
+  },
   "since": "2026-11-29T22:11:27.452912+00:00"
 }
