@@ -311,6 +311,9 @@ def test_a_checkpoint_matches_however_the_month_and_year_are_spelled():
     # Codex on #1430: a full date's day is not read as a year.
     assert reshape.year_months("command-r-plus-2025-08-24") == {(2025, 8)}
     assert reshape.year_months("model-20250824") == {(2025, 8)}
+    # Codex on #1430: digits inside an opaque ID are not a date.
+    assert reshape.year_months("025ec6b6-df4a-449f-9a03-24e4388d6863") == set()
+    assert reshape.year_months("025ec6b6-df4a-2403-9a03-24e4388d6863") == set()
 
 
 def test_a_run_missing_from_the_reviewed_identity_file_stops_the_reshape(tmp_path, monkeypatch):

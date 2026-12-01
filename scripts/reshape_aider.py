@@ -156,13 +156,23 @@ _DATE = re.compile(
 )
 
 
+_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
+
+
 def year_months(text: str) -> set[tuple[int, int]]:
     """Every (year, month) a checkpoint spelling names, across MM-YY,
     MM-YYYY, YYYY-MM, YYYY-MM-DD, YYMM, YYYYMM and YYYYMMDD (Codex on
     #1430): "08-24", "08-2024" and "2024-08" all give (2024, 8); "2407"
     gives (2024, 7); "2025-08-24" gives only (2025, 8)."""
     found: set[tuple[int, int]] = set()
-    for match in _DATE.finditer(text):
+    if _UUID.search(text):
+        # An opaque ID carries no checkpoint, even where a group is all digits.
+        return found
+    # Only whole tokens made of digits can be a date: in a UUID such as
+    # 025ec6b6-...-24e4388d6863 the digits touch letters, so they are not one
+    # (Codex on #1430). Adjacent digit tokens are read together.
+    runs = "-".join(token if token.isdigit() else " " for token in re.split(r"[-_./\s()]+", text))
+    for match in _DATE.finditer(runs):
         for n in range(1, 7):
             year, month = match.group(f"y{n}"), match.group(f"m{n}")
             if year:
