@@ -1,0 +1,5 @@
+# Files under data/leaderboard_snapshots/ are pinned by SHA-256
+# (data/leaderboard_snapshots.yml and scripts/reshape_aider.py check the
+# digests before reading). No line-ending conversion on checkin or checkout,
+# so a core.autocrlf=true clone keeps the bytes the digests name (#1411).
+data/leaderboard_snapshots/** -text
