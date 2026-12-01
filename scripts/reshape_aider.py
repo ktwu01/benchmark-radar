@@ -137,6 +137,52 @@ def protocol(run: dict) -> str:
     return " · ".join(parts)
 
 
+# A dated checkpoint in parentheses, as in "Command R+ (08-24)" or
+# "Mistral Large 2 (2407)", names a model version, not a run setting.
+CHECKPOINT = re.compile(r"\((?:\d{2}-\d{2}|\d{4})\)\s*$")
+
+
+# One date per match, most specific spelling first, so an ID's YYYY-MM-DD
+# is read once and its MM-DD tail is never re-read as MM-YY (#1430).
+_DATE = re.compile(
+    r"(?<!\d)(?:"
+    r"(?P<y1>\d{4})[-_.]?(?P<m1>\d{2})[-_.]?\d{2}"  # YYYY-MM-DD, YYYYMMDD
+    r"|(?P<y2>\d{4})[-_.](?P<m2>\d{2})"  # YYYY-MM
+    r"|(?P<m3>\d{2})[-_.](?P<y3>\d{4})"  # MM-YYYY
+    r"|(?P<m4>\d{2})[-_.](?P<y4>\d{2})"  # MM-YY
+    r"|(?P<y5>\d{2})(?P<m5>\d{2})"  # YYMM
+    r"|(?P<y6>\d{4})(?P<m6>\d{2})"  # YYYYMM
+    r")(?!\d)"
+)
+
+
+_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
+
+
+def year_months(text: str) -> set[tuple[int, int]]:
+    """Every (year, month) a checkpoint spelling names, across MM-YY,
+    MM-YYYY, YYYY-MM, YYYY-MM-DD, YYMM, YYYYMM and YYYYMMDD (Codex on
+    #1430): "08-24", "08-2024" and "2024-08" all give (2024, 8); "2407"
+    gives (2024, 7); "2025-08-24" gives only (2025, 8)."""
+    found: set[tuple[int, int]] = set()
+    if _UUID.search(text):
+        # An opaque ID carries no checkpoint, even where a group is all digits.
+        return found
+    # Only whole tokens made of digits can be a date: in a UUID such as
+    # 025ec6b6-...-24e4388d6863 the digits touch letters, so they are not one
+    # (Codex on #1430). Adjacent digit tokens are read together.
+    runs = "-".join(token if token.isdigit() else " " for token in re.split(r"[-_./\s()]+", text))
+    for match in _DATE.finditer(runs):
+        for n in range(1, 7):
+            year, month = match.group(f"y{n}"), match.group(f"m{n}")
+            if year:
+                y = int(year) + (2000 if len(year) == 2 else 0)
+                if 2020 <= y <= 2039 and 1 <= int(month) <= 12:
+                    found.add((y, int(month)))
+                break
+    return found
+
+
 def base_label(name: str) -> str:
     """Aider's label without its trailing run setting: "o3 (high)" -> "o3"."""
     return re.sub(r"\s*\([^()]*\)\s*$", "", name).strip() or name
@@ -177,11 +223,14 @@ def build_identity(catalog: Path = CATALOG) -> dict[str, dict]:
     for runs in _runs().values():
         for run in runs:
             name = str(run["model"])
+            # An architect pair names its editor model (#1409).
             names[name] = names.get(name, False) or bool(run.get("editor_model"))
     mapped: dict[str, dict] = {}
     unmapped: dict[str, str] = {}
     for name, architect in sorted(names.items()):
-        if architect or "+" in name:
+        # A pair names an editor model or joins two models with " + ". A bare
+        # "+" is part of one name: "Command R+ (08-24)" is one model (#1409).
+        if architect or " + " in name:
             unmapped[name] = "architect pair: two models made each edit"
             continue
         if "latest" in name.casefold():
@@ -194,6 +243,25 @@ def build_identity(catalog: Path = CATALOG) -> dict[str, dict]:
         if not hits:
             hits = records.get(base_label(name).casefold())
             matched_on = "name without setting"
+            checkpoint = CHECKPOINT.search(name)
+            if hits and checkpoint:
+                # The undated name can cover several checkpoints. Keep only the
+                # records whose model ID names this one (#1409):
+                # "Mistral Large 2 (2407)" matches mistral-large-2-2407, but
+                # "Command R+ (08-24)" does not match command-r-plus-04-2024.
+                # A checkpoint with no readable month and year, such as
+                # "(0528)", is never matched (Codex on #1430).
+                wanted = year_months(checkpoint.group(0))
+                same = {hit for hit in hits if wanted & year_months(hit[3])}
+                if not same:
+                    ids = ", ".join(sorted({hit[3] for hit in hits if hit[3]}))
+                    unmapped[name] = (
+                        f'dated checkpoint: other sources record "{base_label(name)}" only '
+                        f"as another checkpoint or undated ({ids})"
+                    )
+                    continue
+                hits = same
+                matched_on = "name without setting; model ID names the same checkpoint"
         if not hits:
             unmapped[name] = "no other catalog source records this model"
             continue

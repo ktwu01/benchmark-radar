@@ -273,6 +273,63 @@ def test_a_model_is_mapped_only_through_a_record_another_source_holds(tmp_path, 
     assert reasons["Quasar Alpha"] == "no other catalog source records this model"
 
 
+def test_a_dated_checkpoint_maps_only_to_a_record_of_the_same_checkpoint(tmp_path, monkeypatch):
+    """#1409: the "+" in "Command R+" is part of one name, not an architect
+    pair. Its "(08-24)" names a checkpoint, and LLM Stats records only the
+    04-24 one, so it stays unmapped; "Mistral Large 2 (2407)" maps because
+    the record's model ID names 2407."""
+    catalog = _catalog_with(
+        tmp_path,
+        {
+            "model_id": "command-r-plus-04-2024",
+            "model_name": "Command R+",
+            "organization": "Cohere",
+        },
+        {
+            "model_id": "mistral-large-2-2407",
+            "model_name": "Mistral Large 2",
+            "organization": "Mistral",
+        },
+        {
+            "model_id": "00000000-0000-0000-0000-000000000528",
+            "model_name": "DeepSeek R1",
+            "organization": "DeepSeek",
+        },
+    )
+    runs = {
+        "edit": [
+            {"model": "Command R+ (08-24)"},
+            {"model": "Mistral Large 2 (2407)"},
+            {"model": "DeepSeek R1 (0528)"},
+        ]
+    }
+    monkeypatch.setattr(reshape, "_runs", lambda: runs)
+
+    identity = reshape.build_identity(catalog)
+
+    assert identity["unmapped"]["Command R+ (08-24)"].startswith("dated checkpoint")
+    assert identity["mapped"]["Mistral Large 2 (2407)"]["organization"] == "Mistral"
+    # Codex on #1430: "(0528)" has no readable month and year, so even an ID
+    # whose digits contain 0528 does not match it.
+    assert identity["unmapped"]["DeepSeek R1 (0528)"].startswith("dated checkpoint")
+
+
+def test_a_checkpoint_matches_however_the_month_and_year_are_spelled():
+    """Codex on #1430: "08-24" is the same month as an ID's "08-2024"."""
+    assert reshape.year_months("(08-24)") == {(2024, 8)}
+    assert reshape.year_months("command-r-plus-08-2024") == {(2024, 8)}
+    assert (2024, 8) in reshape.year_months("model-2024-08")
+    assert reshape.year_months("(2407)") == {(2024, 7)}
+    assert (2024, 7) in reshape.year_months("mistral-large-2-2407")
+    assert (2024, 8) not in reshape.year_months("command-r-plus-04-2024")
+    # Codex on #1430: a full date's day is not read as a year.
+    assert reshape.year_months("command-r-plus-2025-08-24") == {(2025, 8)}
+    assert reshape.year_months("model-20250824") == {(2025, 8)}
+    # Codex on #1430: digits inside an opaque ID are not a date.
+    assert reshape.year_months("025ec6b6-df4a-449f-9a03-24e4388d6863") == set()
+    assert reshape.year_months("025ec6b6-df4a-2403-9a03-24e4388d6863") == set()
+
+
 def test_a_run_missing_from_the_reviewed_identity_file_stops_the_reshape(tmp_path, monkeypatch):
     # A new upstream model must be reviewed into the identity file first.
     (tmp_path / "refactor.yml").write_text(
