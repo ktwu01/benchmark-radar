@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, datetime, timedelta
+from urllib.parse import urlsplit
 
 from benchmark_radar.benchmark_attention import (
     collect_benchmark_attention,
@@ -428,7 +429,7 @@ def test_a_source_is_paused_after_consecutive_failures():
         config, items, observed_at=NOW, previous_block=previous, get_json=api
     )
 
-    assert len([call for call in api.calls if "api.github.com" in call]) == 3
+    assert len([call for call in api.calls if urlsplit(call).hostname == "api.github.com"]) == 3
     assert DATASET_API in api.calls
     by_url = {observation["source_url"]: observation for observation in block["observations"]}
     assert set(by_url) == {repos[7], DATASET}
