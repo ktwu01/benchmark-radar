@@ -42,9 +42,13 @@ permissions:
 jobs:
   send:
     # Live sends only from the default branch's own code.
+    # A failed Deploy Dashboard run can still have published the site: its
+    # CLI-data, Hugging Face and card jobs fail on their own. The live check
+    # decides, so only a cancelled or skipped deploy is ignored.
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+      (github.event_name != 'workflow_run' ||
+       contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
