@@ -192,6 +192,8 @@ def test_the_workflow_records_the_day_before_it_calls_kit():
     # A finished deploy starts the send; the 22:00 cron is the catch-up.
     assert re.search(r"workflow_run:\n\s+workflows: \[Deploy Dashboard\]", workflow)
     assert 'fromJSON(\'["success", "failure"]\')' in workflow
+    # A failed deploy may send only if its Pages step published.
+    assert 'select(.name == "deploy-complete")' in workflow
     assert re.search(r'^\s+- cron: "0 22 \* \* \*"$', workflow, re.M)
     assert "cancel-in-progress: false" in workflow
     assert "github.ref == 'refs/heads/main'" in workflow

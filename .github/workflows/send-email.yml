@@ -54,6 +54,8 @@ jobs:
     permissions:
       # Pushing the email/<date> tag is the record that a day was sent.
       contents: write
+      # Reads the triggering deploy's job results.
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,6 +76,9 @@ jobs:
         env:
           INPUT_DATE: ${{ inputs.date }}
           INPUT_MODE: ${{ inputs.mode }}
+          DEPLOY_RUN_ID: ${{ github.event.workflow_run.id }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           # A scheduled or deploy-started run sends unless the KIT_EMAIL_MODE
           # variable says otherwise; set it to "off" to stop every automatic send.
           SCHEDULED_MODE: ${{ vars.KIT_EMAIL_MODE || 'send' }}
@@ -83,8 +88,17 @@ jobs:
           # hours back keeps a delayed 22:00 catch-up on its own day after
           # midnight. A deploy before 08:00 UTC maps to the previous day, whose
           # brief is the one a late radar run can still be publishing.
-          if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             today="$(date -u -d '8 hours ago' +%F)"
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
+            # The radar commits a snapshot for its own UTC date, and can start
+            # before 08:00. Before 08:00 a deploy without that snapshot may
+            # still carry yesterday's late brief.
+            today="$(date -u +%F)"
+            yesterday="$(date -u -d yesterday +%F)"
+            if [ ! -f "data/snapshots/${today}.json" ] && [ "$(date -u +%H)" -lt 8 ]; then
+              today="$yesterday"
+            fi
           else
             today="$(date -u +%F)"
           fi
@@ -100,9 +114,21 @@ jobs:
           # Most deploys are site edits on a day whose radar run has not
           # committed its snapshot yet. Such a deploy cannot carry the brief,
           # so it stops here instead of waiting out the live check.
-          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ] && [ ! -f "data/snapshots/${day}.json" ]; then
-            echo "No snapshot for $day in this deploy; the radar deploy will send it."
-            mode=off
+          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ] && [ "$mode" != off ]; then
+            if [ ! -f "data/snapshots/${day}.json" ]; then
+              echo "No snapshot for $day in this deploy; the radar deploy will send it."
+              mode=off
+            else
+              # A failed build or CLI-data job leaves an earlier deploy live, and
+              # its page would pass the live check for content never published.
+              # Only a deploy whose Pages step finished may send.
+              deployed="$(gh api --paginate "repos/${REPO}/actions/runs/${DEPLOY_RUN_ID}/jobs" \
+                -q '.jobs[] | select(.name == "deploy-complete") | .conclusion')"
+              if [ "$deployed" != "success" ]; then
+                echo "Deploy run $DEPLOY_RUN_ID did not publish Pages (deploy-complete: ${deployed:-absent}); nothing to send."
+                mode=off
+              fi
+            fi
           fi
           echo "day=$day" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
