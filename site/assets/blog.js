@@ -50,6 +50,42 @@ function t(key, params) {
   return value;
 }
 
+// The #chrome-i18n payload is page text, so its strings are never handed to an
+// HTML parser and never supply a URL. Only <strong>, <em> and <code> become
+// elements; the nth <a> relabels a copy of the nth link already in the English
+// markup, keeping its href. Every other "<...>" stays literal text.
+const TRANSLATION_TAG = /<(\/?)(a|strong|em|code)\b[^>]*>/gi;
+function inlineElement(tag, englishLinks, linkIndex) {
+  if (tag === "strong") return document.createElement("strong");
+  if (tag === "em") return document.createElement("em");
+  if (tag === "code") return document.createElement("code");
+  return englishLinks[linkIndex]?.cloneNode(false) ?? document.createElement("span");
+}
+function appendTranslation(node, text, englishLinks) {
+  const open = [node];
+  const names = [""];
+  let links = 0;
+  let last = 0;
+  for (const match of text.matchAll(TRANSLATION_TAG)) {
+    if (match.index > last) open.at(-1).append(text.slice(last, match.index));
+    last = match.index + match[0].length;
+    const tag = match[2].toLowerCase();
+    if (match[1]) {
+      if (open.length > 1 && names.at(-1) === tag) {
+        open.pop();
+        names.pop();
+      }
+      continue;
+    }
+    const element = inlineElement(tag, englishLinks, links);
+    if (tag === "a") links += 1;
+    open.at(-1).append(element);
+    open.push(element);
+    names.push(tag);
+  }
+  if (last < text.length) open.at(-1).append(text.slice(last));
+}
+
 // The same three passes app.js applies, including the repo-badge tooltip
 // contract: a data-i18n-title on a badge becomes the CSS-rendered
 // data-tooltip instead of the browser's delayed native title.
@@ -67,8 +103,9 @@ function applyChromeI18n() {
     const text = zh ? chromeI18N[node.dataset.i18n] : undefined;
     if (text !== undefined) {
       if (text.includes("<")) {
+        const englishLinks = [...(chromeI18nMarkup.get(node)?.querySelectorAll("a") ?? [])];
         node.replaceChildren();
-        node.insertAdjacentHTML("afterbegin", text);
+        appendTranslation(node, text, englishLinks);
       } else {
         node.textContent = text;
       }

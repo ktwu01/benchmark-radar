@@ -712,6 +712,18 @@ def test_deferred_consent_translates_and_preserves_privacy_link(mode):
     assert ">Privacy</a>" in result["englishMarkup"]
 
 
+def test_translated_markup_cannot_add_elements_or_link_targets():
+    """CodeQL #2: a translation string must not become arbitrary page markup."""
+    markup = _run_blog_language_harness("consent-hostile", "zh")["consentResult"]["markup"]
+    # The <img> and <script> stay literal text. The translated link relabels the
+    # English page's privacy link; its javascript: href and onclick are ignored.
+    assert markup == (
+        '允许分析？&lt;img src=x onerror="alert(1)"&gt;'
+        '<a href="https://privacy.microsoft.com/privacystatement">隐私声明</a>'
+        "&lt;script&gt;alert(1)&lt;/script&gt;"
+    )
+
+
 def test_a_bilingual_brief_serves_one_h1(tmp_path):
     """#1066: both languages ship in one page; only the shown title is the h1."""
     write_blog_with_chrome([_briefed()], tmp_path)
