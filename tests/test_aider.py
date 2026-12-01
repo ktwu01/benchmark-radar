@@ -290,14 +290,28 @@ def test_a_dated_checkpoint_maps_only_to_a_record_of_the_same_checkpoint(tmp_pat
             "model_name": "Mistral Large 2",
             "organization": "Mistral",
         },
+        {
+            "model_id": "00000000-0000-0000-0000-000000000528",
+            "model_name": "DeepSeek R1",
+            "organization": "DeepSeek",
+        },
     )
-    runs = {"edit": [{"model": "Command R+ (08-24)"}, {"model": "Mistral Large 2 (2407)"}]}
+    runs = {
+        "edit": [
+            {"model": "Command R+ (08-24)"},
+            {"model": "Mistral Large 2 (2407)"},
+            {"model": "DeepSeek R1 (0528)"},
+        ]
+    }
     monkeypatch.setattr(reshape, "_runs", lambda: runs)
 
     identity = reshape.build_identity(catalog)
 
     assert identity["unmapped"]["Command R+ (08-24)"].startswith("dated checkpoint")
     assert identity["mapped"]["Mistral Large 2 (2407)"]["organization"] == "Mistral"
+    # Codex on #1430: "(0528)" has no readable month and year, so even an ID
+    # whose digits contain 0528 does not match it.
+    assert identity["unmapped"]["DeepSeek R1 (0528)"].startswith("dated checkpoint")
 
 
 def test_a_checkpoint_matches_however_the_month_and_year_are_spelled():

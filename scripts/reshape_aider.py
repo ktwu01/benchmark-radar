@@ -249,12 +249,10 @@ def build_identity(catalog: Path = CATALOG) -> dict[str, dict]:
                 # records whose model ID names this one (#1409):
                 # "Mistral Large 2 (2407)" matches mistral-large-2-2407, but
                 # "Command R+ (08-24)" does not match command-r-plus-04-2024.
+                # A checkpoint with no readable month and year, such as
+                # "(0528)", is never matched (Codex on #1430).
                 wanted = year_months(checkpoint.group(0))
-                if wanted:
-                    same = {hit for hit in hits if wanted & year_months(hit[3])}
-                else:
-                    digits = re.sub(r"\D", "", checkpoint.group(0))
-                    same = {hit for hit in hits if digits in re.sub(r"\D", "", hit[3])}
+                same = {hit for hit in hits if wanted & year_months(hit[3])}
                 if not same:
                     ids = ", ".join(sorted({hit[3] for hit in hits if hit[3]}))
                     unmapped[name] = (
