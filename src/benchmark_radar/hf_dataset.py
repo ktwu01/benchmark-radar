@@ -179,8 +179,12 @@ Contains {scores_count:,} reported evaluation score observations across 870+ fro
 - `value`: Numeric reported score
 - `raw_value`: Original score string from source
 - `value_kind`: Value data type (`number`, `percentage`, etc.)
-- `reported_date`: Model announcement or report publication date
-- `date_precision`: Precision level of reported date
+- `reported_date`: The date `date_precision` names; read it with that field
+- `date_precision`: What `reported_date` is:
+  - `model_announcement`: the model's release date
+  - `document_publication` or `score_publication`: when the score was published
+  - `measurement`: the day a third party such as Aider ran the benchmark,
+    not a publication date
 - `reported_by`: Source reporting modality (`self_reported`, `third_party`)
 - `source`: Score ingestion source
 - `source_url`: URL of source leaderboard or technical report
