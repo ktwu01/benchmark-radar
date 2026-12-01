@@ -131524,6 +131524,21 @@
         "source": "DataCite",
         "title": "Beyond Task Success: A Tool-Use Agent Efficiency Benchmark",
         "url": "https://doi.org/10.48550/arxiv.2611.38972"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Saksonita Khoeurn, Ha Jeong Kim, Yeji Yoon, Sereiwathna Ros"
+        ],
+        "blurb": "A study discovered in today’s feed questions standard tool-ablation tests, which remove a tool and attribute the resulting score drop to the tool’s operational value.",
+        "categories": [
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-01T05:00:00+00:00",
+        "source": "XBsleepy",
+        "title": "What Does Tool Ablation Measure? A Text-to-SQL Agent Study",
+        "url": "https://arxiv.org/abs/2611.41327"
       }
     ],
     "date": "2026-12-01",
