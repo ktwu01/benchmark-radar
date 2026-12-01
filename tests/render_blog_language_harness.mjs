@@ -12,6 +12,9 @@ const mode = process.argv[2] || "untranslated"; // "untranslated" | "translated"
 const targetLang = process.argv[3] || "zh"; // "zh" | "en"
 const remember = process.argv[4] === "remember";
 
+const escapeText = (text) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
 class MockNode {
   constructor(tag, id = "") {
     this.tagName = tag.toUpperCase();
@@ -25,23 +28,54 @@ class MockNode {
     };
     this.dataset = {};
     this._text = "";
+    this._markup = "";
+    // Set once blog.js builds content with append(); serialized on read.
+    this.childNodes = null;
     this.hidden = false;
     this.children = [];
     this.listeners = {};
   }
-  querySelector() { return this.markup?.includes("<a") ? {} : null; }
+  querySelector() { return this.markup.includes("<a") ? {} : null; }
   cloneNode() {
     const copy = new MockNode(this.tagName);
-    copy._text = this._text;
+    copy._text = this.textContent;
     copy.markup = this.markup;
     return copy;
   }
-  replaceChildren(node) { this.markup = node?.markup || ""; this._text = node?._text || ""; }
-  insertAdjacentHTML(_, html) { this.markup = html; this._text = html.replace(/<[^>]*>/g, ""); }
+  replaceChildren(node) {
+    this.childNodes = null;
+    this._markup = node?.markup || "";
+    this._text = node ? node.textContent : "";
+  }
+  append(...items) {
+    this.childNodes ??= [];
+    this.childNodes.push(...items);
+  }
+  get markup() {
+    if (!this.childNodes) return this._markup;
+    return this.childNodes
+      .map((child) => (typeof child === "string" ? escapeText(child) : child.outerHTML))
+      .join("");
+  }
+  set markup(val) {
+    this.childNodes = null;
+    this._markup = val;
+  }
+  get outerHTML() {
+    const tag = this.tagName.toLowerCase();
+    const attrs = Object.entries(this.attributes)
+      .map(([name, val]) => ` ${name}="${val.replaceAll("&", "&amp;").replaceAll('"', "&quot;")}"`)
+      .join("");
+    return `<${tag}${attrs}>${this.markup}</${tag}>`;
+  }
   get textContent() {
-    return this._text;
+    if (!this.childNodes) return this._text;
+    return this.childNodes
+      .map((child) => (typeof child === "string" ? child : child.textContent))
+      .join("");
   }
   set textContent(val) {
+    this.childNodes = null;
     this._text = String(val);
   }
   getAttribute(name) {
@@ -98,7 +132,10 @@ if (mode === "malformed-json") {
     Blog: "博客",
     Accept: "接受",
     Decline: "拒绝",
-    "analytics-consent-text": '允许分析？ <a href="https://privacy.microsoft.com/privacystatement">隐私声明</a>',
+    "analytics-consent-text":
+      mode === "consent-hostile"
+        ? '允许分析？<img src=x onerror="alert(1)"><a href="javascript:alert(1)" onclick="alert(1)">隐私声明</a><script>alert(1)</script>'
+        : '允许分析？ <a href="https://privacy.microsoft.com/privacystatement">隐私声明</a>',
   });
 }
 
@@ -132,6 +169,7 @@ const documentListeners = {};
 const consentNodes = [];
 globalThis.document = {
   documentElement: docElement,
+  createElement: (tag) => new MockNode(tag),
   addEventListener: (name, handler) => { documentListeners[name] = handler; },
   getElementById: (id) => {
     if (id === "chrome-i18n") return bakedI18n;
@@ -166,7 +204,7 @@ globalThis.window = {
 // are not coupled to badge rendering.
 globalThis.fetch = async () => ({ ok: false, json: async () => ({}) });
 
-if (mode === "consent-query") window.location.search = "?lang=zh";
+if (mode === "consent-query" || mode === "consent-hostile") window.location.search = "?lang=zh";
 if (mode === "consent-saved") storage.set("benchmark-radar:lang", "zh");
 
 // Evaluate blog.js in this sandbox

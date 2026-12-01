@@ -50,6 +50,41 @@ function t(key, params) {
   return value;
 }
 
+// The #chrome-i18n payload is page text, so its strings are never handed to an
+// HTML parser: only these inline tags become elements, links keep an http(s)
+// href and nothing else, and every other "<...>" stays literal text.
+const TRANSLATION_TAG = /<(\/?)(a|strong|em|code)\b([^>]*)>/gi;
+function safeHref(attributes) {
+  const href = /\bhref\s*=\s*"([^"]*)"/i.exec(attributes)?.[1];
+  if (!href) return null;
+  try {
+    const { protocol } = new URL(href, window.location.href);
+    return protocol === "https:" || protocol === "http:" ? href : null;
+  } catch {
+    return null;
+  }
+}
+function appendTranslation(node, text) {
+  const open = [node];
+  let last = 0;
+  for (const match of text.matchAll(TRANSLATION_TAG)) {
+    if (match.index > last) open.at(-1).append(text.slice(last, match.index));
+    last = match.index + match[0].length;
+    const [, closing, rawTag, attributes] = match;
+    const tag = rawTag.toLowerCase();
+    if (closing) {
+      if (open.length > 1 && open.at(-1).tagName.toLowerCase() === tag) open.pop();
+      continue;
+    }
+    const element = document.createElement(tag);
+    const href = tag === "a" ? safeHref(attributes) : null;
+    if (href) element.setAttribute("href", href);
+    open.at(-1).append(element);
+    open.push(element);
+  }
+  if (last < text.length) open.at(-1).append(text.slice(last));
+}
+
 // The same three passes app.js applies, including the repo-badge tooltip
 // contract: a data-i18n-title on a badge becomes the CSS-rendered
 // data-tooltip instead of the browser's delayed native title.
@@ -68,7 +103,7 @@ function applyChromeI18n() {
     if (text !== undefined) {
       if (text.includes("<")) {
         node.replaceChildren();
-        node.insertAdjacentHTML("afterbegin", text);
+        appendTranslation(node, text);
       } else {
         node.textContent = text;
       }
