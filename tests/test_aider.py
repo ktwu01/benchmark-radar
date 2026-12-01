@@ -308,6 +308,9 @@ def test_a_checkpoint_matches_however_the_month_and_year_are_spelled():
     assert reshape.year_months("(2407)") == {(2024, 7)}
     assert (2024, 7) in reshape.year_months("mistral-large-2-2407")
     assert (2024, 8) not in reshape.year_months("command-r-plus-04-2024")
+    # Codex on #1430: a full date's day is not read as a year.
+    assert reshape.year_months("command-r-plus-2025-08-24") == {(2025, 8)}
+    assert reshape.year_months("model-20250824") == {(2025, 8)}
 
 
 def test_a_run_missing_from_the_reviewed_identity_file_stops_the_reshape(tmp_path, monkeypatch):

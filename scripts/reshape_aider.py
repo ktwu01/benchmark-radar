@@ -142,28 +142,34 @@ def protocol(run: dict) -> str:
 CHECKPOINT = re.compile(r"\((?:\d{2}-\d{2}|\d{4})\)\s*$")
 
 
+# One date per match, most specific spelling first, so an ID's YYYY-MM-DD
+# is read once and its MM-DD tail is never re-read as MM-YY (#1430).
+_DATE = re.compile(
+    r"(?<!\d)(?:"
+    r"(?P<y1>\d{4})[-_.]?(?P<m1>\d{2})[-_.]?\d{2}"  # YYYY-MM-DD, YYYYMMDD
+    r"|(?P<y2>\d{4})[-_.](?P<m2>\d{2})"  # YYYY-MM
+    r"|(?P<m3>\d{2})[-_.](?P<y3>\d{4})"  # MM-YYYY
+    r"|(?P<m4>\d{2})[-_.](?P<y4>\d{2})"  # MM-YY
+    r"|(?P<y5>\d{2})(?P<m5>\d{2})"  # YYMM
+    r"|(?P<y6>\d{4})(?P<m6>\d{2})"  # YYYYMM
+    r")(?!\d)"
+)
+
+
 def year_months(text: str) -> set[tuple[int, int]]:
-    """Every (year, month) a checkpoint spelling can mean, across MM-YY,
-    MM-YYYY, YYYY-MM, YYMM, YYYYMM and YYYYMMDD (Codex on #1430): "08-24",
-    "08-2024" and "2024-08" all give (2024, 8); "2407" gives (2024, 7)."""
+    """Every (year, month) a checkpoint spelling names, across MM-YY,
+    MM-YYYY, YYYY-MM, YYYY-MM-DD, YYMM, YYYYMM and YYYYMMDD (Codex on
+    #1430): "08-24", "08-2024" and "2024-08" all give (2024, 8); "2407"
+    gives (2024, 7); "2025-08-24" gives only (2025, 8)."""
     found: set[tuple[int, int]] = set()
-
-    def add(year: str, month: str) -> None:
-        y = int(year) + (2000 if len(year) == 2 else 0)
-        if 2020 <= y <= 2039 and 1 <= int(month) <= 12:
-            found.add((y, int(month)))
-
-    groups = re.findall(r"\d+", text)
-    for group in groups:
-        if len(group) == 4:
-            add(group[:2], group[2:])
-        elif len(group) in (6, 8):
-            add(group[:4], group[4:6])
-    for first, second in zip(groups, groups[1:], strict=False):
-        if len(first) == 2 and len(second) in (2, 4):
-            add(second, first)
-        if len(first) == 4 and len(second) == 2:
-            add(first, second)
+    for match in _DATE.finditer(text):
+        for n in range(1, 7):
+            year, month = match.group(f"y{n}"), match.group(f"m{n}")
+            if year:
+                y = int(year) + (2000 if len(year) == 2 else 0)
+                if 2020 <= y <= 2039 and 1 <= int(month) <= 12:
+                    found.add((y, int(month)))
+                break
     return found
 
 
