@@ -12,7 +12,7 @@ Readers subscribe on benchmark-radar.org. Each day, a GitHub workflow sends that
 | Audiences | Kit segments named exactly `Daily` (ID `601632`, `frequency` is `daily`) and `Weekly` (ID `601633`, `frequency` is `weekly`). |
 | API key | Kit V4 key "benchmark-radar send-email.yml (2026-10-26)", stored only as the GitHub secret `KIT_API_KEY`. |
 | GitHub settings | Variables `KIT_DAILY_SEGMENT_ID=601632` and `KIT_WEEKLY_SEGMENT_ID=601633`. Optional variable `KIT_EMAIL_MODE`. |
-| Workflow | `.github/workflows/send-email.yml`. It is scheduled for 08:00 UTC each day, with a catch-up run at 22:00 UTC for a day whose brief went live late. GitHub can start a scheduled run hours late, so the email can arrive late. The `email/<date>` tag keeps a day from being sent twice. It is never sent before the brief is live. |
+| Workflow | `.github/workflows/send-email.yml`. It starts each time Deploy Dashboard finishes on `main`, and sends once the deploy has published the day's brief. A catch-up run at 22:00 UTC covers a day whose deploy failed or never ran. GitHub starts the 05:00 UTC radar run hours late, so the email arrives after that late run deploys. The `email/<date>` tag keeps a day from being sent twice. It is never sent before the brief is live. |
 | Code | `src/benchmark_radar/email_brief.py`. It renders the email from `data/snapshots/<date>.json`. |
 | Send record | A git tag `email/<date>` for each day that was sent. |
 
@@ -59,7 +59,7 @@ To start sending again, delete the variable or set it to `send`.
 
 A failed run sends a notification email to the maintainer. Read the error in the run, then do the step for that error.
 
-- **"Brief not live":** the day's page was not published by 08:00 UTC. Check the Deploy Dashboard run. When the page is live, run the workflow by hand in `send` mode for that date.
+- **"Brief not live":** the day's page was not published when a run checked for it (after a deploy of that day's snapshot, or at the 22:00 UTC catch-up). Check the Deploy Dashboard run. When the page is live, run the workflow by hand in `send` mode for that date.
 - **"Email not sent" with a Kit error:** do these steps in this order.
   1. Open Kit → Broadcasts and look for that day's subject.
   2. If Kit has the broadcast, do nothing more. The day was sent.

@@ -1,17 +1,22 @@
 name: Send email brief
 
-# Issue #977. Once a day, after the 05:00 UTC radar run has recorded the day's
-# snapshot and Deploy Dashboard has published its brief, send that brief to
-# the Kit subscribers. Setup and recovery: docs/kit-email.md.
+# Issue #977. Once a day, after the radar run has recorded the day's snapshot
+# and Deploy Dashboard has published its brief, send that brief to the Kit
+# subscribers. Setup and recovery: docs/kit-email.md.
 
 on:
+  # GitHub starts the 05:00 UTC radar cron 8 to 11 hours late, so a fixed
+  # morning cron raced it and failed when it won (2026-12-01). Each finished
+  # deploy starts this run instead. A deploy whose commit has no snapshot for
+  # the day stops before the live check, and the email/<date> tag turns every
+  # deploy after the send into a no-op.
+  workflow_run:
+    workflows: [Deploy Dashboard]
+    types: [completed]
+    branches: [main]
   schedule:
-    # Three hours after the radar cron, which leaves room for a late scheduled
-    # start and the deploy. A brief that is still not live fails the run.
-    - cron: "0 8 * * *"
-    # Catch-up for a day whose morning deploy failed and was fixed later
-    # (2026-11-07, #1187). The email/<date> tag makes it a no-op on a day
-    # that was already sent.
+    # Catch-up and alarm for a day whose deploy failed or never ran
+    # (2026-11-07, #1187). A brief that is still not live fails the run.
     - cron: "0 22 * * *"
   workflow_dispatch:
     inputs:
@@ -37,15 +42,26 @@ permissions:
 jobs:
   send:
     # Live sends only from the default branch's own code.
-    if: github.ref == 'refs/heads/main'
+    # A failed Deploy Dashboard run can still have published the site: its
+    # CLI-data, Hugging Face and card jobs fail on their own. The live check
+    # decides, so only a cancelled or skipped deploy is ignored.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       # Pushing the email/<date> tag is the record that a day was sent.
       contents: write
+      # Reads the triggering deploy's job results.
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The deploy's own commit, so the snapshot check below sees what that
+          # deploy published and not a newer main that is still deploying.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           # The write token stays out of .git/config, so `pip install` never
           # runs next to it; only the tag step receives it.
           persist-credentials: false
@@ -60,17 +76,29 @@ jobs:
         env:
           INPUT_DATE: ${{ inputs.date }}
           INPUT_MODE: ${{ inputs.mode }}
-          # A scheduled run sends unless the KIT_EMAIL_MODE variable says
-          # otherwise; set it to "off" to stop every scheduled send.
+          DEPLOY_RUN_ID: ${{ github.event.workflow_run.id }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          # A scheduled or deploy-started run sends unless the KIT_EMAIL_MODE
+          # variable says otherwise; set it to "off" to stop every automatic send.
           SCHEDULED_MODE: ${{ vars.KIT_EMAIL_MODE || 'send' }}
         run: |
           set -euo pipefail
           # GitHub can start a scheduled run hours late. Reading the date 8
           # hours back keeps a delayed 22:00 catch-up on its own day after
-          # midnight; both crons start at or after 08:00 UTC, so it never
-          # lands on the previous day.
+          # midnight. A deploy before 08:00 UTC maps to the previous day, whose
+          # brief is the one a late radar run can still be publishing.
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             today="$(date -u -d '8 hours ago' +%F)"
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
+            # The radar commits a snapshot for its own UTC date, and can start
+            # before 08:00. Before 08:00 a deploy without that snapshot may
+            # still carry yesterday's late brief.
+            today="$(date -u +%F)"
+            yesterday="$(date -u -d yesterday +%F)"
+            if [ ! -f "data/snapshots/${today}.json" ] && [ "$(date -u +%H)" -lt 8 ]; then
+              today="$yesterday"
+            fi
           else
             today="$(date -u +%F)"
           fi
@@ -83,6 +111,25 @@ jobs:
           case "$mode" in off|preview|draft|send) ;; *)
             echo "::error::unknown mode: $mode"; exit 1 ;;
           esac
+          # Most deploys are site edits on a day whose radar run has not
+          # committed its snapshot yet. Such a deploy cannot carry the brief,
+          # so it stops here instead of waiting out the live check.
+          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ] && [ "$mode" != off ]; then
+            if [ ! -f "data/snapshots/${day}.json" ]; then
+              echo "No snapshot for $day in this deploy; the radar deploy will send it."
+              mode=off
+            else
+              # A failed build or CLI-data job leaves an earlier deploy live, and
+              # its page would pass the live check for content never published.
+              # Only a deploy whose Pages step finished may send.
+              deployed="$(gh api --paginate "repos/${REPO}/actions/runs/${DEPLOY_RUN_ID}/jobs" \
+                -q '.jobs[] | select(.name == "deploy-complete") | .conclusion')"
+              if [ "$deployed" != "success" ]; then
+                echo "Deploy run $DEPLOY_RUN_ID did not publish Pages (deploy-complete: ${deployed:-absent}); nothing to send."
+                mode=off
+              fi
+            fi
+          fi
           echo "day=$day" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "Brief $day, mode $mode"
