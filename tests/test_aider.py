@@ -300,6 +300,16 @@ def test_a_dated_checkpoint_maps_only_to_a_record_of_the_same_checkpoint(tmp_pat
     assert identity["mapped"]["Mistral Large 2 (2407)"]["organization"] == "Mistral"
 
 
+def test_a_checkpoint_matches_however_the_month_and_year_are_spelled():
+    """Codex on #1430: "08-24" is the same month as an ID's "08-2024"."""
+    assert reshape.year_months("(08-24)") == {(2024, 8)}
+    assert reshape.year_months("command-r-plus-08-2024") == {(2024, 8)}
+    assert (2024, 8) in reshape.year_months("model-2024-08")
+    assert reshape.year_months("(2407)") == {(2024, 7)}
+    assert (2024, 7) in reshape.year_months("mistral-large-2-2407")
+    assert (2024, 8) not in reshape.year_months("command-r-plus-04-2024")
+
+
 def test_a_run_missing_from_the_reviewed_identity_file_stops_the_reshape(tmp_path, monkeypatch):
     # A new upstream model must be reviewed into the identity file first.
     (tmp_path / "refactor.yml").write_text(

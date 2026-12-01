@@ -142,6 +142,31 @@ def protocol(run: dict) -> str:
 CHECKPOINT = re.compile(r"\((?:\d{2}-\d{2}|\d{4})\)\s*$")
 
 
+def year_months(text: str) -> set[tuple[int, int]]:
+    """Every (year, month) a checkpoint spelling can mean, across MM-YY,
+    MM-YYYY, YYYY-MM, YYMM, YYYYMM and YYYYMMDD (Codex on #1430): "08-24",
+    "08-2024" and "2024-08" all give (2024, 8); "2407" gives (2024, 7)."""
+    found: set[tuple[int, int]] = set()
+
+    def add(year: str, month: str) -> None:
+        y = int(year) + (2000 if len(year) == 2 else 0)
+        if 2020 <= y <= 2039 and 1 <= int(month) <= 12:
+            found.add((y, int(month)))
+
+    groups = re.findall(r"\d+", text)
+    for group in groups:
+        if len(group) == 4:
+            add(group[:2], group[2:])
+        elif len(group) in (6, 8):
+            add(group[:4], group[4:6])
+    for first, second in zip(groups, groups[1:], strict=False):
+        if len(first) == 2 and len(second) in (2, 4):
+            add(second, first)
+        if len(first) == 4 and len(second) == 2:
+            add(first, second)
+    return found
+
+
 def base_label(name: str) -> str:
     """Aider's label without its trailing run setting: "o3 (high)" -> "o3"."""
     return re.sub(r"\s*\([^()]*\)\s*$", "", name).strip() or name
@@ -208,8 +233,12 @@ def build_identity(catalog: Path = CATALOG) -> dict[str, dict]:
                 # records whose model ID names this one (#1409):
                 # "Mistral Large 2 (2407)" matches mistral-large-2-2407, but
                 # "Command R+ (08-24)" does not match command-r-plus-04-2024.
-                digits = re.sub(r"\D", "", checkpoint.group(0))
-                same = {hit for hit in hits if digits in re.sub(r"\D", "", hit[3])}
+                wanted = year_months(checkpoint.group(0))
+                if wanted:
+                    same = {hit for hit in hits if wanted & year_months(hit[3])}
+                else:
+                    digits = re.sub(r"\D", "", checkpoint.group(0))
+                    same = {hit for hit in hits if digits in re.sub(r"\D", "", hit[3])}
                 if not same:
                     ids = ", ".join(sorted({hit[3] for hit in hits if hit[3]}))
                     unmapped[name] = (
