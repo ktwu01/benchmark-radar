@@ -36,10 +36,22 @@ class MockNode {
     this.listeners = {};
   }
   querySelector() { return this.markup.includes("<a") ? {} : null; }
-  cloneNode() {
+  // Links in the harness's own fixed English markup, as attribute-only nodes.
+  querySelectorAll(selector) {
+    if (selector !== "a") return [];
+    return [...this.markup.matchAll(/<a\b([^>]*)>/g)].map(([, attrs]) => {
+      const link = new MockNode("a");
+      for (const [, name, val] of attrs.matchAll(/([\w-]+)="([^"]*)"/g)) link.setAttribute(name, val);
+      return link;
+    });
+  }
+  cloneNode(deep = false) {
     const copy = new MockNode(this.tagName);
-    copy._text = this.textContent;
-    copy.markup = this.markup;
+    Object.assign(copy.attributes, this.attributes);
+    if (deep) {
+      copy._text = this.textContent;
+      copy.markup = this.markup;
+    }
     return copy;
   }
   replaceChildren(node) {
