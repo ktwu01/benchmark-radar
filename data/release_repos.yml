@@ -66,6 +66,17 @@ repos:
     - schemas
     - scripts
     - tests
+  0xydendrum/evalkit:
+    full_name: 0xydendrum/evalkit
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-01'
+    pushed_at: '2026-12-01'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-01'
+    root: []
   114514yangyi/faultline:
     full_name: 114514yangyi/Faultline
     size_kb: 47
@@ -3445,6 +3456,17 @@ repos:
     root:
     - .gitkeep
     - README.md
+  charanmegavth01-byte/robotics-vision-portfolio:
+    full_name: charanmegavth01-byte/robotics-vision-portfolio
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-01'
+    pushed_at: '2026-12-01'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-01'
+    root: []
   charlesmatrix350/near-agent-trust:
     full_name: CharlesMatrix350/near-agent-trust
     size_kb: 36
@@ -6246,6 +6268,25 @@ repos:
     - part02-mcp-orchestration
     - part03-cloud-migration
     - part04-observability-evals
+  fujitsupolycom/tokbench:
+    full_name: FujitsuPolycom/tokbench
+    size_kb: 569
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-01'
+    pushed_at: '2026-12-01'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-01'
+    root:
+    - .gitignore
+    - LICENSE
+    - README.md
+    - build_pyz.py
+    - pyproject.toml
+    - tests
+    - tokbench
+    - tokbench.py
   functy/decepeval:
     full_name: functy/DECEPEVAL
     size_kb: 4281
@@ -19022,6 +19063,17 @@ repos:
     - SCHEMA.md
     - THIRD_PARTY_NOTICES.md
     - audit
+  ziiu9/llm-agent-evaluation:
+    full_name: Ziiu9/llm-agent-evaluation
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-01'
+    pushed_at: '2026-12-01'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-01'
+    root: []
   zju-aces-ise/wideswe:
     full_name: ZJU-ACES-ISE/WideSWE
     size_kb: 23869
