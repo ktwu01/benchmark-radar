@@ -3,6 +3,7 @@
 import copy
 import json
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -52,6 +53,35 @@ def _snapshot_days() -> list[str]:
 
 def _text(html: str) -> str:
     return " ".join(re.sub(r"<[^>]+>", " ", html).split())
+
+
+class _ReadableText(HTMLParser):
+    # An HTML parser, not a regex, decides where a script ends: a regex such
+    # as <script.*?</script> misses "</script >" and uppercase tags.
+    def __init__(self) -> None:
+        super().__init__()
+        self.chunks: list[str] = []
+        self._skip = 0
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        if tag in {"script", "style"}:
+            self._skip += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in {"script", "style"} and self._skip:
+            self._skip -= 1
+
+    def handle_data(self, data: str) -> None:
+        if not self._skip:
+            self.chunks.append(data)
+
+
+def _readable_text(html: str) -> str:
+    """Page text a reader sees, without script or style contents."""
+    parser = _ReadableText()
+    parser.feed(html)
+    parser.close()
+    return " ".join(" ".join(parser.chunks).split())
 
 
 def _briefed(status: str | None = None) -> dict:
@@ -535,7 +565,7 @@ def test_a_brief_states_the_day_once_and_opens_on_its_own_text(tmp_path):
     assert f'<meta name="description" content="{esc(post.description)}"' in page
     opening = post.description.split("…")[0].strip()
     assert len(opening) > 40
-    read = _text(re.sub(r"<script.*?</script>", " ", page, flags=re.S))
+    read = _readable_text(page)
     assert read.count(opening) == 1
     # The date survives for machines, which is the reader the date line served.
     posting = next(payload for payload in _schemas(page) if payload.get("@type") == "BlogPosting")

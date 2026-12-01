@@ -657,7 +657,13 @@ shards.set("llm-stats-b4", { scores_by_source: { llm_stats: {
 byId("models-list").querySelector('button.models-cell[data-model="acme-4"]').click();
 await tick();
 const panelLinks = byId("models-panel").querySelectorAll("a").map((link) => link.getAttribute("href"));
-assert(!panelLinks.some((href) => String(href).startsWith("javascript:")));
+// Check the scheme each link resolves to, so data:, vbscript: and
+// mixed-case javascript: links fail too.
+assert(
+  panelLinks.every(
+    (href) => href === null || ["http:", "https:"].includes(new URL(href, "https://benchmark-radar.org/").protocol),
+  ),
+);
 const bars = byId("models-panel").querySelector("ol.models-panel-chart").querySelectorAll("li");
 const shareOf = (label) => Number(bars.find((bar) => bar.textContent.startsWith(label)).querySelector("span.models-panel-bar").getAttribute("style").split(":")[1]);
 assert.equal(shareOf("Best"), 1);
