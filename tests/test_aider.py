@@ -273,6 +273,33 @@ def test_a_model_is_mapped_only_through_a_record_another_source_holds(tmp_path, 
     assert reasons["Quasar Alpha"] == "no other catalog source records this model"
 
 
+def test_a_dated_checkpoint_maps_only_to_a_record_of_the_same_checkpoint(tmp_path, monkeypatch):
+    """#1409: the "+" in "Command R+" is part of one name, not an architect
+    pair. Its "(08-24)" names a checkpoint, and LLM Stats records only the
+    04-24 one, so it stays unmapped; "Mistral Large 2 (2407)" maps because
+    the record's model ID names 2407."""
+    catalog = _catalog_with(
+        tmp_path,
+        {
+            "model_id": "command-r-plus-04-2024",
+            "model_name": "Command R+",
+            "organization": "Cohere",
+        },
+        {
+            "model_id": "mistral-large-2-2407",
+            "model_name": "Mistral Large 2",
+            "organization": "Mistral",
+        },
+    )
+    runs = {"edit": [{"model": "Command R+ (08-24)"}, {"model": "Mistral Large 2 (2407)"}]}
+    monkeypatch.setattr(reshape, "_runs", lambda: runs)
+
+    identity = reshape.build_identity(catalog)
+
+    assert identity["unmapped"]["Command R+ (08-24)"].startswith("dated checkpoint")
+    assert identity["mapped"]["Mistral Large 2 (2407)"]["organization"] == "Mistral"
+
+
 def test_a_run_missing_from_the_reviewed_identity_file_stops_the_reshape(tmp_path, monkeypatch):
     # A new upstream model must be reviewed into the identity file first.
     (tmp_path / "refactor.yml").write_text(

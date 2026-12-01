@@ -55,7 +55,7 @@ mapped:
       model_id: mistral-large-2-2407
       model_name: Mistral Large 2
       source: llm_stats
-    matched_on: name without setting
+    matched_on: name without setting; model ID names the same checkpoint
     model_name: Mistral Large 2
     organization: Mistral
   Nova Pro:
@@ -470,7 +470,8 @@ unmapped:
   Codestral 25.01: no other catalog source records this model
   Codestral-22B-v0.1-Q4_K_M: no other catalog source records this model
   Command R (08-24): no other catalog source records this model
-  Command R+ (08-24): 'architect pair: two models made each edit'
+  Command R+ (08-24): 'dated checkpoint: other sources record "Command R+" only as another checkpoint
+    or undated (command-r-plus-04-2024)'
   DeepSeek Chat V2 0628: no other catalog source records this model
   DeepSeek Chat V2.5: no other catalog source records this model
   DeepSeek Chat V3 (prev): no other catalog source records this model

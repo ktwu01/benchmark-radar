@@ -137,6 +137,11 @@ def protocol(run: dict) -> str:
     return " · ".join(parts)
 
 
+# A dated checkpoint in parentheses, as in "Command R+ (08-24)" or
+# "Mistral Large 2 (2407)", names a model version, not a run setting.
+CHECKPOINT = re.compile(r"\((?:\d{2}-\d{2}|\d{4})\)\s*$")
+
+
 def base_label(name: str) -> str:
     """Aider's label without its trailing run setting: "o3 (high)" -> "o3"."""
     return re.sub(r"\s*\([^()]*\)\s*$", "", name).strip() or name
@@ -177,11 +182,14 @@ def build_identity(catalog: Path = CATALOG) -> dict[str, dict]:
     for runs in _runs().values():
         for run in runs:
             name = str(run["model"])
+            # An architect pair names its editor model (#1409).
             names[name] = names.get(name, False) or bool(run.get("editor_model"))
     mapped: dict[str, dict] = {}
     unmapped: dict[str, str] = {}
     for name, architect in sorted(names.items()):
-        if architect or "+" in name:
+        # A pair names an editor model or joins two models with " + ". A bare
+        # "+" is part of one name: "Command R+ (08-24)" is one model (#1409).
+        if architect or " + " in name:
             unmapped[name] = "architect pair: two models made each edit"
             continue
         if "latest" in name.casefold():
@@ -194,6 +202,23 @@ def build_identity(catalog: Path = CATALOG) -> dict[str, dict]:
         if not hits:
             hits = records.get(base_label(name).casefold())
             matched_on = "name without setting"
+            checkpoint = CHECKPOINT.search(name)
+            if hits and checkpoint:
+                # The undated name can cover several checkpoints. Keep only the
+                # records whose model ID names this one (#1409):
+                # "Mistral Large 2 (2407)" matches mistral-large-2-2407, but
+                # "Command R+ (08-24)" does not match command-r-plus-04-2024.
+                digits = re.sub(r"\D", "", checkpoint.group(0))
+                same = {hit for hit in hits if digits in re.sub(r"\D", "", hit[3])}
+                if not same:
+                    ids = ", ".join(sorted({hit[3] for hit in hits if hit[3]}))
+                    unmapped[name] = (
+                        f'dated checkpoint: other sources record "{base_label(name)}" only '
+                        f"as another checkpoint or undated ({ids})"
+                    )
+                    continue
+                hits = same
+                matched_on = "name without setting; model ID names the same checkpoint"
         if not hits:
             unmapped[name] = "no other catalog source records this model"
             continue
