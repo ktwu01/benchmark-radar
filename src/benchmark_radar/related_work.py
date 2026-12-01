@@ -23,6 +23,7 @@ from urllib.parse import urlsplit
 
 from .citation import BIBTEX_KEY, bibtex_citation, required_citations
 from .related_work_render import latex_escape, render_latex, render_markdown
+from .url_hosts import url_on_host
 
 if TYPE_CHECKING:
     from .query import QueryService
@@ -89,7 +90,7 @@ def _arxiv_id(record: dict[str, Any], extra_urls: list[str]) -> str | None:
         if match:
             return match.group(1)
     for url in [str(record.get("url") or ""), *extra_urls]:
-        if "arxiv.org/" in url or "huggingface.co/papers/" in url:
+        if url_on_host(url, "arxiv.org") or url_on_host(url, "huggingface.co", "/papers/"):
             match = _ARXIV_ID.search(url)
             if match:
                 return match.group(1)

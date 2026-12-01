@@ -20,6 +20,7 @@ from .corpus import exact_artifact_key
 from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
 from .snapshots import REQUIRED_SOURCES, load_snapshots
+from .url_hosts import url_on_host
 
 if TYPE_CHECKING:
     from .related_work import ManuscriptContext
@@ -1551,10 +1552,11 @@ class QueryService:
                     "score": item.get("total_score"),
                     "recommended": item.get("recommended", False),
                     "openness": None,
-                    "has_paper": any("arxiv.org" in value for value in urls),
-                    "has_repo": any("github.com" in value for value in urls),
+                    "has_paper": any(url_on_host(value, "arxiv.org") for value in urls),
+                    "has_repo": any(url_on_host(value, "github.com") for value in urls),
                     "has_dataset": any(
-                        "huggingface.co/datasets/" in value or "kaggle.com/datasets/" in value
+                        url_on_host(value, "huggingface.co", "/datasets/")
+                        or url_on_host(value, "kaggle.com", "/datasets/")
                         for value in urls
                     ),
                     "has_size": False,

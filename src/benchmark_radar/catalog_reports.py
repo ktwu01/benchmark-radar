@@ -9,6 +9,7 @@ from .benchmark_scores import score_progression
 from .catalog import CATALOG_SCHEMA_VERSION, first_score_record
 from .model_cards import adoption_rank
 from .score_summary import score_summary
+from .url_hosts import url_on_host
 
 SOURCE = "model_reports"
 
@@ -69,9 +70,9 @@ def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[
         url = entry["url"]
         artifact_kind = (
             "paper"
-            if url and "arxiv.org/" in url
+            if url and url_on_host(url, "arxiv.org")
             else "repo"
-            if url and "github.com/" in url
+            if url and url_on_host(url, "github.com")
             else "website"
         )
         records.append(
