@@ -19,11 +19,14 @@ on:
 permissions:
   contents: read
 
-# A newer commit on the same pull request makes the older run useless, so it is
-# cancelled. Pushes to main group by commit, so every merge keeps its own run
-# and a failure still points at one merge.
+# A burst of merges started one full run per commit (8 in 4 minutes on
+# 2026-12-01), and those runs held the runners that pull requests wait for.
+# Each merge already passed CI as a pull request, so main keeps the running run
+# and GitHub collapses the queued ones into the newest commit. A failure in a
+# collapsed run can span several merges. A newer commit on the same pull
+# request makes the older run useless, so it is cancelled.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.sha }}
+  group: ci-${{ github.event.pull_request.number || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
