@@ -23,8 +23,11 @@ import re
 import sys
 from pathlib import Path
 
-# "frontier" and "protocol" are deliberately absent: readers can take both in
-# context, so flagging them only buried the real hits. "corpus" stays.
+# "frontier", "protocol", "connector" and "saturation" are deliberately absent:
+# readers can take each in context, so flagging them only buried the real hits.
+# The site prints "connector" only for chart lines, its dictionary sense, and
+# "saturation" names the Benchmark Saturation study and its own page. "corpus"
+# stays.
 # term -> why a reader outside this project cannot be expected to know it.
 JARGON = {
     "comparable run": "internal name for scores sharing an instrument and protocol",
@@ -33,12 +36,10 @@ JARGON = {
     "shard": "storage detail; a reader does not load files",
     "corpus": "means 'everything collected'; say that instead",
     "donor": "internal term for a record lending its identity",
-    "connector": "internal name for a data source adapter",
     "provenance": "means 'where this came from'; say that instead",
     "normalization": "pipeline step; invisible to a reader",
     "schema": "developer word for the shape of a file",
     "observation count": "means 'how many scores'; say that instead",
-    "saturation": "jargon unless the page explains it on the spot",
     "readable score": "project term of art; explained on some pages, not all",
 }
 
