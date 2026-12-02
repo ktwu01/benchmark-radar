@@ -61,5 +61,4 @@ python scripts/audit_benchmark_date_coverage.py site/data/benchmark-index.json \
   --output assets/use-case-588/date-coverage.json
 ```
 
-The frozen v0.11.0 paper inputs and figures are unchanged. Any later paper data
-refresh needs a separately agreed cutoff; this software PR does not change Figure 6.
+This software PR does not change the paper's figures.

@@ -188,7 +188,7 @@ paper repository only.
   `make` builds them from the dated `figure-data.tex` export. Refresh that
   export only after auditing a clean corpus rebuild; review and commit the
   figure PDFs and manuscript PDF together. The exporter writes no report prose.
-- Build instructions and audited inputs: `docs/technical-report/README.md`
+- Build instructions, data version, and audited inputs: `README.md` in the paper repository
 - Canonical citation: <https://arxiv.org/abs/2609.11115>. see repo main/CITATION.cff.
   Cite only this. The repository keeps no copy of published PDFs.
 
