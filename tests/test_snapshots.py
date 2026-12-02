@@ -2470,13 +2470,12 @@ def test_feed_and_blog_publish_the_same_history_as_the_dashboard(tmp_path, site_
         assert "HYUKI5" not in published
 
 
-def test_bootstrap_carries_only_the_first_held_back_releases():
-    """#1121 / Codex on #1435: the full payload keeps every held-back release
-    so search can find it; the bootstrap keeps the first few and the count."""
-    from benchmark_radar.release_leaderboard import HELD_BACK_LIMIT
+def test_bootstrap_carries_every_held_back_release():
+    """#1121 / Codex on #1435: search finds any held-back release from the
+    bootstrap alone, so it never has to load the full archive."""
     from benchmark_radar.snapshots import dashboard_bootstrap
 
-    held = [{"name": f"r{i}"} for i in range(HELD_BACK_LIMIT + 5)]
+    held = [{"name": f"r{i}"} for i in range(25)]
     window = {"entries": [], "held_back_count": len(held), "held_back": held}
     dashboard = {
         "days": [],
@@ -2484,6 +2483,5 @@ def test_bootstrap_carries_only_the_first_held_back_releases():
         "latest_releases_leaderboard": {"default_window": "30d", "windows": {"30d": window}},
     }
     boot = dashboard_bootstrap(dashboard)["latest_releases_leaderboard"]["windows"]["30d"]
-    assert boot["held_back"] == held[:HELD_BACK_LIMIT]
-    assert boot["held_back_count"] == HELD_BACK_LIMIT + 5
-    assert len(window["held_back"]) == HELD_BACK_LIMIT + 5
+    assert boot["held_back"] == held
+    assert boot["held_back_count"] == 25

@@ -53,10 +53,6 @@ COMBINED_METHOD_VERSION = "attention-affiliation-v2"
 AFFILIATION_WEIGHT = 0.20
 MIN_OBSERVED_WEIGHT_RANK = 0.45
 DEFAULT_TOP_LIMIT = 10
-# Releases held back because their repository has no code or data yet are
-# listed apart under Latest releases (#1121): the most-starred few, so the
-# bootstrap payload stays small, with the full count beside them.
-HELD_BACK_LIMIT = 20
 
 # One-line release summary (issue #348). A release row answers one question —
 # what does this benchmark measure, and for whom — in a single scannable
@@ -854,8 +850,10 @@ def compute_window_ranking(
         # code or data yet (#1121): a reader who searches for one sees it is
         # held back, not missed. A placeholder that ships is rechecked daily
         # (release_signals.py) and ranked on the next refresh.
-        # Every one is kept here, so all stay searchable in the full payload;
-        # only the bootstrap trims the list to HELD_BACK_LIMIT (snapshots.py).
+        # Every one is kept, in the bootstrap too, so a search finds any of
+        # them without loading the full archive (Codex on #1435). Rows are
+        # small: 25 in 30 days and 52 in 90 on 2026-12-01; the page shows the
+        # 20 most-starred until a reader searches.
         "held_back_count": len(placeholders),
         "held_back": placeholders,
     }

@@ -10886,9 +10886,9 @@ function latestNormalizedText(component) {
 // Releases held back because the repository has no code or data yet (#1121).
 // radar.json lists only the top entries, so without this a reader who searches
 // for a release they saw announced cannot tell whether it was missed or held
-// back. The full payload carries every held-back release, most-starred first;
-// the bootstrap carries the first HELD_BACK_SHOWN and the count, so a search
-// loads the full payload before it can say nothing matches (Codex on #1435).
+// back. Every payload, the bootstrap included, carries every held-back release,
+// most-starred first, so a search never loads the full archive (Codex on
+// #1435); without a search the first HELD_BACK_SHOWN are shown.
 const HELD_BACK_SHOWN = 20;
 
 function renderLatestHeldBack(windowData) {
@@ -10897,13 +10897,6 @@ function renderLatestHeldBack(windowData) {
   const rows = windowData?.held_back || [];
   const count = Number(windowData?.held_back_count || rows.length);
   const query = state.lrq.trim();
-  if (query && count > rows.length && !state.fullDataLoaded) {
-    ensureFullData()
-      .then(() => {
-        if (state.view === "leaderboard") renderLatestReleases();
-      })
-      .catch((error) => console.error(error));
-  }
   const matches = query ? latestReleasesMatches(rows, query) : rows.slice(0, HELD_BACK_SHOWN);
   box.hidden = !count || Boolean(query && !matches.length);
   if (box.hidden) return 0;
