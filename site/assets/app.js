@@ -1417,8 +1417,8 @@ const I18N = {
       "数据截至 {through} · 平均信号覆盖率 {coverage}。",
     "Find in this window": "在该时间窗口内查找",
     "Not yet shipped: {count} releases held back": "尚未发布代码：{count} 个发布暂不排名",
-    "Listed but not ranked: the repository has no code or data yet. Each is checked again daily and ranked once it ships.":
-      "已列出但不参与排名：其仓库尚无代码或数据。每天重新检查一次，发布代码或数据后即参与排名。",
+    "Listed but not ranked: the repository has no code or data yet. Each is checked again daily; once it ships, it is ranked like any other release when its signals allow.":
+      "已列出但不参与排名：其仓库尚无代码或数据。每天重新检查一次；发布代码或数据后，与其他发布一样，在信号充足时参与排名。",
     "{stars} stars": "{stars} 个 star",
     "1 star": "1 个 star",
     "released {date}": "发布于 {date}",
@@ -10902,7 +10902,7 @@ function renderLatestHeldBack(windowData) {
     ? t("Not yet shipped: 1 release held back")
     : t("Not yet shipped: {count} releases held back", { count: count.toLocaleString() });
   byId("latest-releases-held-back-note").textContent = t(
-    "Listed but not ranked: the repository has no code or data yet. Each is checked again daily and ranked once it ships.",
+    "Listed but not ranked: the repository has no code or data yet. Each is checked again daily; once it ships, it is ranked like any other release when its signals allow.",
   );
   replaceChildren(
     byId("latest-releases-held-back-list"),

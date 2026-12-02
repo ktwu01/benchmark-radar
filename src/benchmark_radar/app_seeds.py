@@ -442,7 +442,8 @@ _LATEST_HELD_BACK_ANCHOR = (
 )
 _HELD_BACK_NOTE = (
     "Listed but not ranked: the repository has no code or data yet. "
-    "Each is checked again daily and ranked once it ships."
+    "Each is checked again daily; once it ships, it is ranked like any other release "
+    "when its signals allow."
 )
 
 

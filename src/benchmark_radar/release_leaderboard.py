@@ -849,7 +849,9 @@ def compute_window_ranking(
         # Releases that are listed but unranked because the repository has no
         # code or data yet (#1121): a reader who searches for one sees it is
         # held back, not missed. A placeholder that ships is rechecked daily
-        # (release_signals.py) and ranked on the next refresh.
+        # (release_signals.py); once it ships it is an ordinary release, ranked
+        # when its signals qualify and otherwise listed with limited signals
+        # like any other (review on #1435).
         # Every one is kept, in the bootstrap too, so a search finds any of
         # them without loading the full archive (Codex on #1435). Rows are
         # small: 25 in 30 days and 52 in 90 on 2026-12-01; the page lists them
