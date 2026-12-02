@@ -240,6 +240,11 @@ The technical report and Benchmark Radar's original editorial content are under
 CC BY-NC-SA 4.0, as stated in the
 [repository licensing notice](https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE-CONTENT.md).
 
+## Uses
+
+- [Benchmarks' First Exam: 13 Levels of AI Benchmarks](https://benchmarkfirstexam.com)
+  places the Benchmark Radar v0.16.0 corpus on a thirteen-level scale (L0–L12).
+
 ## Citation
 
 ```bibtex
