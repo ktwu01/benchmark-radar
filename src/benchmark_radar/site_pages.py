@@ -249,6 +249,20 @@ def _join_words(items: list[str]) -> str:
     return f"{', '.join(items[:-1])} & {items[-1]}"
 
 
+def _heading_phrase(name: str) -> str:
+    """The page's visible heading: the catalog name, with "Benchmark" added only
+    when the name holds neither "bench" nor "eval".
+
+    The title rule (#1101) is for search; applied to the heading it renamed
+    benchmarks on the first screen, such as "LegalBench: A Collaboratively
+    Built Benchmark for ... Language Models Benchmark" (Codex on #1436).
+    """
+    lowered = name.lower()
+    if "bench" in lowered or "eval" in lowered:
+        return name
+    return f"{name} Benchmark"
+
+
 def _benchmark_phrase(name: str) -> str:
     """`GPQA` becomes `GPQA Benchmark`; `MVBench` is left alone (#1101).
 
@@ -821,7 +835,7 @@ def _page_html(
 {header}
 <main id="main-content" tabindex="-1">
   <div class="record-heading">
-    <h1>{_esc(_benchmark_phrase(name))}</h1>
+    <h1>{_esc(_heading_phrase(name))}</h1>
     <a class="record-history-link" href="{interactive}">Explore score history ↗</a>
     <button type="button" class="secondary-link benchmark-share" data-share-benchmark="{slug}"
       data-name="{_esc(name)}" hidden>Share card</button>

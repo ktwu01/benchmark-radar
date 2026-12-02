@@ -686,9 +686,25 @@ def test_title_lists_only_the_search_intents_the_page_can_answer(tmp_path):
     )
     alpha = _page_text(output, "alpha-bench")
     gpqa = _page_text(output, "gpqa")
-    assert "<title>Alpha Bench: Paper &amp; Code | Benchmark Radar</title>" in alpha
+    # The facets follow the links and scores the page holds; the wording of
+    # each is not the subject here (review on #1436).
+    alpha_title = alpha.split("<title>", 1)[1].split("</title>", 1)[0]
+    gpqa_title = gpqa.split("<title>", 1)[1].split("</title>", 1)[0]
+    assert "Paper" in alpha_title and "Code" in alpha_title
+    assert "Dataset" not in alpha_title
+    assert "Dataset" in gpqa_title
+    assert "Paper" not in gpqa_title and "Code" not in gpqa_title
     # "GPQA" carries no "bench", so the word a reader types is added to it.
-    assert "<title>GPQA Benchmark: Dataset &amp; Model Scores | Benchmark Radar</title>" in gpqa
+    assert gpqa_title.startswith("GPQA Benchmark: ")
+
+
+def test_the_heading_keeps_the_catalog_name(tmp_path):
+    """Codex on #1436: the title rule is for search; the visible heading keeps
+    the catalog name and does not add a second "Benchmark" to one that has it."""
+    name = "LegalBench: A Collaboratively Built Benchmark for Legal Reasoning"
+    page = _page_text(_generated_pages(tmp_path, _shard("legal", name)), "legal")
+    heading = page.split("<h1>", 1)[1].split("</h1>", 1)[0]
+    assert heading == name
 
 
 def test_the_source_label_is_on_the_page_not_in_the_title(tmp_path):
