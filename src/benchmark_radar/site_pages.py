@@ -189,14 +189,13 @@ def _publisher_fact(record: dict[str, Any]) -> str | None:
 class CatalogContext:
     """What one page can only know by looking at the whole catalog.
 
-    Two things need it. A name shared by several sources needs the source in its
-    title, or 121 names in this catalog publish pages that claim to be each
-    other. And a page cannot link to its neighbours without knowing who they
-    are, which is the internal linking that lets a crawler reach a benchmark
-    nobody links to from outside.
+    A page cannot link to its neighbours without knowing who they are, which
+    is the internal linking that lets a crawler reach a benchmark nobody links
+    to from outside. (Titles no longer carry the source for a shared name:
+    #1101 keeps the importer on the page instead; #1105 tracks consolidating
+    same-benchmark pages.)
     """
 
-    shared_names: frozenset[str] = frozenset()
     by_category: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
     by_artifact: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
 
@@ -251,14 +250,14 @@ def _join_words(items: list[str]) -> str:
 
 
 def _benchmark_phrase(name: str) -> str:
-    """`GPQA` becomes `GPQA Benchmark`; `SWE-bench Verified` is left alone.
+    """`GPQA` becomes `GPQA Benchmark`; `MVBench` is left alone (#1101).
 
-    The word people type is almost always the name plus "benchmark". Adding it
-    to a name that already contains it produces "SWE-bench Benchmark", which
-    reads as a mistake and matches nothing extra.
+    The word people type is almost always the name plus "benchmark" ("GPQA
+    benchmark", "AGIEval benchmark"), so every title starts with exactly that.
+    Only a name that already ends in "bench" or "benchmark" keeps its own
+    form: "MVBench Benchmark" reads as a mistake and matches nothing extra.
     """
-    lowered = name.lower()
-    if "bench" in lowered or "eval" in lowered:
+    if name.lower().rstrip().endswith(("bench", "benchmark")):
         return name
     return f"{name} Benchmark"
 
@@ -268,7 +267,6 @@ def _title(
     record: dict[str, Any],
     artifacts: list[tuple[str, str, str]],
     scores_by_source: dict[str, Any],
-    context: CatalogContext,
 ) -> str:
     """One title covering every search intent the page can actually answer.
 
@@ -276,14 +274,13 @@ def _title(
     promising a dataset link on a page that has none is the kind of title a
     search engine rewrites and a reader resents.
     """
+    # The source label, such as "(Model reports)", is provenance a searcher
+    # never types, and it pushed the useful words past the ~60-character cut;
+    # it stays on the page (#1101).
     base = _benchmark_phrase(name)
-    if name in context.shared_names:
-        label = _source_label(record)
-        if label:
-            base = f"{base} ({label})"
     facets = [_ARTIFACT_LABELS[kind] for kind in _facet_kinds(artifacts)]
     if _score_count(scores_by_source):
-        facets.append("Results")
+        facets.append("Model Scores")
     detail = _join_words(facets) if facets else "What It Tests"
     return f"{base}: {detail} | Benchmark Radar"
 
@@ -758,7 +755,7 @@ def _page_html(
     overview = _own_description(record) or _summary_sentence(name, record)
     canonical = _canonical(slug)
     artifacts = _artifacts(record)
-    title = _title(name, record, artifacts, scores_by_source, context)
+    title = _title(name, record, artifacts, scores_by_source)
     facts = "".join(
         f"<dt>{_esc(label)}</dt><dd>{_esc(value)}</dd>" for label, value in _facts(record)
     )
@@ -949,7 +946,6 @@ def benchmark_page_urls(shard_dir: Path) -> list[str]:
 
 def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext:
     """Collect the two cross-page facts, in one pass over the already-read shards."""
-    counts: dict[str, int] = defaultdict(int)
     by_category: dict[str, list[tuple[str, str]]] = defaultdict(list)
     by_artifact: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for slug, shard in loaded:
@@ -957,7 +953,6 @@ def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext
         name = _text(record, "name")
         if not name:
             continue
-        counts[name] += 1
         for category in dict.fromkeys(str(item) for item in record.get("categories") or []):
             by_category[category].append((name, slug))
         for _, _, url in _artifacts(record):
@@ -965,7 +960,6 @@ def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext
                 continue
             by_artifact[url].append((name, slug))
     return CatalogContext(
-        shared_names=frozenset(name for name, count in counts.items() if count > 1),
         by_category={category: tuple(members) for category, members in by_category.items()},
         by_artifact={
             url: tuple(members) for url, members in by_artifact.items() if len(members) > 1

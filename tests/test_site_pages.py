@@ -688,10 +688,12 @@ def test_title_lists_only_the_search_intents_the_page_can_answer(tmp_path):
     gpqa = _page_text(output, "gpqa")
     assert "<title>Alpha Bench: Paper &amp; Code | Benchmark Radar</title>" in alpha
     # "GPQA" carries no "bench", so the word a reader types is added to it.
-    assert "<title>GPQA Benchmark: Dataset &amp; Results | Benchmark Radar</title>" in gpqa
+    assert "<title>GPQA Benchmark: Dataset &amp; Model Scores | Benchmark Radar</title>" in gpqa
 
 
-def test_a_name_used_by_two_sources_gets_two_distinct_titles(tmp_path):
+def test_the_source_label_is_on_the_page_not_in_the_title(tmp_path):
+    """#1101: "(LLM Stats)" is provenance a searcher never types, and it pushed
+    the useful words past the cut-off. It stays on the page as the importer."""
     output = _generated_pages(
         tmp_path,
         _shard("mvbench-llm-stats", "MVBench", source="llm_stats"),
@@ -699,9 +701,48 @@ def test_a_name_used_by_two_sources_gets_two_distinct_titles(tmp_path):
     )
     first = _page_text(output, "mvbench-llm-stats")
     second = _page_text(output, "mvbench-opencompass")
-    assert "MVBench (LLM Stats)" in first
-    assert "MVBench (OpenCompass Hub)" in second
-    assert first.split("<title>")[1] != second.split("<title>")[1]
+    assert "<title>MVBench: What It Tests | Benchmark Radar</title>" in first
+    assert "<dt>Importer</dt><dd>LLM Stats</dd>" in first
+    assert "<dt>Importer</dt><dd>OpenCompass Hub</dd>" in second
+
+
+_TITLE = re.compile(
+    r"<title>(?P<base>[^<|]+?): (?P<detail>(?:Paper|Code|Dataset|Model Scores)"
+    r"(?:(?:, | &amp; )(?:Paper|Code|Dataset|Model Scores))*|What It Tests)"
+    r" \| Benchmark Radar</title>"
+)
+
+
+def test_every_benchmark_title_follows_the_search_pattern(tmp_path):
+    """#1101: every page title is the name, then "Benchmark" unless the name
+    already ends in "bench" or "benchmark", then what the page holds; never a
+    source label. Checked across every generated page so it cannot drift."""
+    shards = [
+        _artifact_shard("agieval", "AGIEval", ["paper", "repo"]),
+        _artifact_shard("mvbench", "MVBench", ["dataset"], source="llm_stats"),
+        _artifact_shard(
+            "swe", "SWE-bench Verified", [], scores=[{"model_name": "A", "value": 0.5}]
+        ),
+        _artifact_shard("plain", "Plain Benchmark", ["paper", "repo", "dataset"]),
+        _shard("mvbench-two", "MVBench", source="opencompass_hub"),
+    ]
+    output = _generated_pages(tmp_path, *shards)
+    checked = 0
+    for page in output.glob("*/index.html"):
+        text = page.read_text(encoding="utf-8")
+        if "<title>Benchmark directory" in text:
+            continue
+        match = _TITLE.search(text)
+        assert match, text.split("<title>")[1].split("</title>")[0]
+        base = match["base"]
+        assert "(" not in base, base
+        assert base.lower().endswith(("bench", "benchmark")), base
+        checked += 1
+    assert checked == len(shards)
+    agieval = _page_text(output, "agieval")
+    assert "<title>AGIEval Benchmark: Paper &amp; Code | Benchmark Radar</title>" in agieval
+    swe = _page_text(output, "swe")
+    assert "<title>SWE-bench Verified Benchmark: Model Scores | Benchmark Radar</title>" in swe
 
 
 def test_artifact_links_are_published_instead_of_staying_in_the_shard(tmp_path):
