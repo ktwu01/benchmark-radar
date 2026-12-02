@@ -640,3 +640,17 @@ def test_seed_bar_widths_scale_against_the_top_score(status):
     ]
     assert 'style="width:100.0%"' in rows
     assert 'style="width:50.0%"' in rows
+
+
+def test_the_static_seed_lists_every_held_back_release():
+    # Codex on #1435: the seed dropped rows past the first 20, so readers
+    # without scripts and HTML-only crawlers never saw them.
+    payload = _payload()
+    window = payload["windows"]["30d"]
+    window["held_back"] = [
+        {"name": f"held-{i}", "release_date": "2026-09-01", "stars": 0} for i in range(25)
+    ]
+    window["held_back_count"] = 25
+    seed = _latest_releases_seed({"latest_releases_leaderboard": payload})[HELD_BACK_ANCHOR]
+    assert seed.count("<li>") == 25
+    assert "held-24" in seed

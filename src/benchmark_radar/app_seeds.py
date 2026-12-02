@@ -440,7 +440,6 @@ _LATEST_HELD_BACK_ANCHOR = (
     'id="latest-releases-held-back-list"></ul>\n'
     "          </details>"
 )
-_HELD_BACK_SHOWN = 20
 _HELD_BACK_NOTE = (
     "Listed but not ranked: the repository has no code or data yet. "
     "Each is checked again daily and ranked once it ships."
@@ -469,21 +468,18 @@ def _latest_held_back_seed(window: dict[str, Any]) -> str:
     count = int(window.get("held_back_count") or len(rows))
     if not count:
         return ""
-    shown = rows[:_HELD_BACK_SHOWN]
     summary = (
         "Not yet shipped: 1 release held back"
         if count == 1
         else f"Not yet shipped: {_num(count)} releases held back"
     )
     note = _HELD_BACK_NOTE
-    if count > len(shown):
-        note += f" Showing the {_num(len(shown))} most-starred; the search above finds any of them."
     return (
         '<details class="latest-releases-held-back" id="latest-releases-held-back" data-seed>'
         f'<summary id="latest-releases-held-back-summary">{esc(summary)}</summary>'
         f'<p class="section-note" id="latest-releases-held-back-note">{esc(note)}</p>'
         '<ul class="latest-releases-held-back-list" id="latest-releases-held-back-list">'
-        f"{''.join(_latest_held_back_row(row) for row in shown)}</ul></details>"
+        f"{''.join(_latest_held_back_row(row) for row in rows)}</ul></details>"
     )
 
 

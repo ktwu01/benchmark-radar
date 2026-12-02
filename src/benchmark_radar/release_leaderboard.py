@@ -852,8 +852,8 @@ def compute_window_ranking(
         # (release_signals.py) and ranked on the next refresh.
         # Every one is kept, in the bootstrap too, so a search finds any of
         # them without loading the full archive (Codex on #1435). Rows are
-        # small: 25 in 30 days and 52 in 90 on 2026-12-01; the page shows the
-        # 20 most-starred until a reader searches.
+        # small: 25 in 30 days and 52 in 90 on 2026-12-01; the page lists them
+        # all, collapsed, in the static HTML too.
         "held_back_count": len(placeholders),
         "held_back": placeholders,
     }
