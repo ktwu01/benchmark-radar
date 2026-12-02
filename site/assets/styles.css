@@ -6259,6 +6259,30 @@ dialog {
   cursor: pointer;
 }
 
+/* Releases held back because the repository has no code or data yet (#1121). */
+.latest-releases-held-back {
+  margin-top: 0.75rem;
+}
+
+.latest-releases-held-back > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.latest-releases-held-back-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.latest-releases-held-back-list li {
+  margin: 0.2rem 0;
+}
+
+.latest-releases-held-back-list small {
+  margin-left: 0.4rem;
+  color: var(--muted);
+}
+
 @media (max-width: 640px) {
   .latest-release-body {
     padding-left: 0.85rem;

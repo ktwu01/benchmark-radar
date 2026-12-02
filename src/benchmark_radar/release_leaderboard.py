@@ -53,6 +53,10 @@ COMBINED_METHOD_VERSION = "attention-affiliation-v2"
 AFFILIATION_WEIGHT = 0.20
 MIN_OBSERVED_WEIGHT_RANK = 0.45
 DEFAULT_TOP_LIMIT = 10
+# Releases held back because their repository has no code or data yet are
+# listed apart under Latest releases (#1121): the most-starred few, so the
+# bootstrap payload stays small, with the full count beside them.
+HELD_BACK_LIMIT = 20
 
 # One-line release summary (issue #348). A release row answers one question —
 # what does this benchmark measure, and for whom — in a single scannable
@@ -773,6 +777,8 @@ def compute_window_ranking(
             extra["institutions_source_url"] = c.get("institutions_source_url")
         if held_back:
             extra["limited_reason"] = held_back
+            if c.get("held_back_checked_at"):
+                extra["checked_at"] = c["held_back_checked_at"]
 
         # Forks are a displayed counter only (#659): carried through to the
         # release row next to stars, never a score component, so no weight,
@@ -831,12 +837,39 @@ def compute_window_ranking(
         round(sum(e["coverage"] for e in all_entries) / len(all_entries), 2) if all_entries else 0.0
     )
 
+    placeholders = [e for e in all_entries if e.get("limited_reason") == "placeholder_repository"]
+    placeholders.sort(
+        key=lambda e: (
+            -(e["components"].get("github_stars", {}).get("value") or 0),
+            -_ts(e),
+            e["name"],
+        )
+    )
+
     return {
         "window_days": window_days,
         "ranked_count": len(ranked),
         "total_cohort_count": len(all_entries),
         "signal_coverage": avg_cov,
         "entries": visible,
+        # Releases that are listed but unranked because the repository has no
+        # code or data yet (#1121): a reader who searches for one sees it is
+        # held back, not missed. A placeholder that ships is rechecked daily
+        # (release_signals.py) and ranked on the next refresh.
+        "held_back_count": len(placeholders),
+        "held_back": [_held_back_row(e) for e in placeholders[:HELD_BACK_LIMIT]],
+    }
+
+
+def _held_back_row(entry: dict[str, Any]) -> dict[str, Any]:
+    stars = entry["components"].get("github_stars") or {}
+    return {
+        "canonical_artifact_id": entry["canonical_artifact_id"],
+        "name": entry["name"],
+        "release_date": entry["release_date"],
+        "stars": stars.get("value"),
+        "repository_url": stars.get("source_url"),
+        "checked_at": entry.get("checked_at"),
     }
 
 
@@ -1001,3 +1034,6 @@ def _attach_release_signals(
     reason = signals.held_back(stars_url)
     if reason:
         candidate["held_back"] = reason
+        checked = signals.checked_at(stars_url)
+        if checked:
+            candidate["held_back_checked_at"] = checked

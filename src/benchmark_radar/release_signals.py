@@ -157,6 +157,12 @@ class ReleaseSignals:
     def is_placeholder(self, url: str | None) -> bool:
         return self.held_back(url) == HELD_BACK_PLACEHOLDER
 
+    def checked_at(self, url: str | None) -> str | None:
+        """The day the repository was last checked, as fetch_release_signals wrote it."""
+        repo = github_repo(url)
+        row = (self.repos.get(repo) or {}) if repo else {}
+        return str(row["retrieved_at"]) if row.get("retrieved_at") else None
+
     def held_back(self, url: str | None) -> str | None:
         """Why a release ranked on this repository is held back, or None."""
         repo = github_repo(url)

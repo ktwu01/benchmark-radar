@@ -1416,6 +1416,17 @@ const I18N = {
     "Data through {through} · average signal coverage {coverage}.":
       "数据截至 {through} · 平均信号覆盖率 {coverage}。",
     "Find in this window": "在该时间窗口内查找",
+    "Not yet shipped: {count} releases held back": "尚未发布代码：{count} 个发布暂不排名",
+    "Listed but not ranked: the repository has no code or data yet. Each is checked again daily and ranked once it ships.":
+      "已列出但不参与排名：其仓库尚无代码或数据。每天重新检查一次，发布代码或数据后即参与排名。",
+    "Showing the {shown} most-starred.": "显示 star 最多的 {shown} 个。",
+    "{stars} stars": "{stars} 个 star",
+    "1 star": "1 个 star",
+    "released {date}": "发布于 {date}",
+    "checked {date}": "检查于 {date}",
+    "{count} held-back releases below match.": "下方有 {count} 个暂不排名的发布与之匹配。",
+    "A held-back release below matches.": "下方有 1 个暂不排名的发布与之匹配。",
+    "Not yet shipped: 1 release held back": "尚未发布代码：1 个发布暂不排名",
     "Benchmark name": "benchmark 名称",
     "No release in this window matches “{query}”.": "该时间窗口内没有与“{query}”匹配的发布。",
     "Clear the search": "清除搜索",
@@ -10871,6 +10882,58 @@ function latestNormalizedText(component) {
 // It narrows what is already loaded and never refetches: the window decides
 // which releases exist, the query only decides which of them are listed, so an
 // empty result is "nothing here matches", not "nothing was released".
+// Releases held back because the repository has no code or data yet (#1121).
+// radar.json lists only the top entries, so without this a reader who searches
+// for a release they saw announced cannot tell whether it was missed or held
+// back. The payload carries the most-starred few and the full count.
+function renderLatestHeldBack(windowData) {
+  const box = byId("latest-releases-held-back");
+  if (!box) return 0;
+  const rows = windowData?.held_back || [];
+  const count = Number(windowData?.held_back_count || rows.length);
+  const query = state.lrq.trim();
+  const matches = latestReleasesMatches(rows, query);
+  box.hidden = !count || Boolean(query && !matches.length);
+  if (box.hidden) return 0;
+  // A search that finds a held-back release opens the list on it.
+  if (query) box.open = true;
+  byId("latest-releases-held-back-summary").textContent = count === 1
+    ? t("Not yet shipped: 1 release held back")
+    : t("Not yet shipped: {count} releases held back", { count: count.toLocaleString() });
+  const shown = !query && count > rows.length
+    ? ` ${t("Showing the {shown} most-starred.", { shown: rows.length.toLocaleString() })}`
+    : "";
+  byId("latest-releases-held-back-note").textContent = `${t(
+    "Listed but not ranked: the repository has no code or data yet. Each is checked again daily and ranked once it ships.",
+  )}${shown}`;
+  replaceChildren(
+    byId("latest-releases-held-back-list"),
+    matches.map((row) => {
+      const href = safeHttpUrl(row.repository_url);
+      const facts = [
+        row.stars == null
+          ? null
+          : Number(row.stars) === 1
+            ? t("1 star")
+            : t("{stars} stars", { stars: Number(row.stars).toLocaleString() }),
+        row.release_date
+          ? t("released {date}", { date: formatDate(row.release_date, { dateStyle: "medium" }) })
+          : null,
+        row.checked_at
+          ? t("checked {date}", { date: formatDate(row.checked_at, { dateStyle: "medium" }) })
+          : null,
+      ].filter(Boolean);
+      return element("li", {}, [
+        href
+          ? element("a", { text: row.name, attrs: { href, target: "_blank", rel: "noopener noreferrer" } })
+          : element("span", { text: row.name }),
+        element("small", { text: facts.join(" · ") }),
+      ]);
+    }),
+  );
+  return matches.length;
+}
+
 function latestReleasesMatches(entries, query) {
   const needle = String(query || "").trim().toLowerCase();
   if (!needle) return entries;
@@ -11178,6 +11241,7 @@ function renderLatestReleases() {
   const info = byId("latest-releases-info");
   const windowData = payload?.windows?.[windowKey];
   if (!windowData) {
+    renderLatestHeldBack(null);
     // The bootstrap payload carries the default window only (snapshots.py);
     // a wider one arrives with the full corpus. Once that has loaded, a window
     // still missing is not coming, and the reader is told so rather than left
@@ -11233,6 +11297,7 @@ function renderLatestReleases() {
   }
   const cohort = windowData.entries || [];
   const entries = latestReleasesMatches(cohort, state.lrq);
+  const heldBackMatches = renderLatestHeldBack(windowData);
   if (cohort.length && !entries.length) {
     // The window has releases; the query is what hid them. Offering a wider
     // window here would be wrong, so the way out is clearing the search.
@@ -11242,7 +11307,13 @@ function renderLatestReleases() {
       empty.hidden = false;
       replaceChildren(empty, [
         document.createTextNode(
-          `${t("No release in this window matches “{query}”.", { query: state.lrq.trim() })} `,
+          `${t("No release in this window matches “{query}”.", { query: state.lrq.trim() })} ${
+            heldBackMatches
+              ? `${heldBackMatches === 1
+                ? t("A held-back release below matches.")
+                : t("{count} held-back releases below match.", { count: heldBackMatches })} `
+              : ""
+          }`,
         ),
         element("button", {
           className: "latest-releases-empty-action",
