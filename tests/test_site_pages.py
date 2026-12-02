@@ -701,7 +701,9 @@ def test_the_source_label_is_on_the_page_not_in_the_title(tmp_path):
     )
     first = _page_text(output, "mvbench-llm-stats")
     second = _page_text(output, "mvbench-opencompass")
-    assert "<title>MVBench: What It Tests | Benchmark Radar</title>" in first
+    for page in (first, second):
+        title = page.split("<title>", 1)[1].split("</title>", 1)[0]
+        assert "LLM Stats" not in title and "OpenCompass Hub" not in title, title
     assert "<dt>Importer</dt><dd>LLM Stats</dd>" in first
     assert "<dt>Importer</dt><dd>OpenCompass Hub</dd>" in second
 
@@ -718,6 +720,7 @@ def test_every_benchmark_title_follows_the_search_pattern(tmp_path):
             "swe", "SWE-bench Verified", [], scores=[{"model_name": "A", "value": 0.5}]
         ),
         _artifact_shard("plural", "ChemE ML Benchmarks", ["paper"]),
+        _artifact_shard("closing", "MGSM (Multilingual Grade School Math (MGSM) benchmark)", []),
         _shard("mvbench-two", "MVBench", source="opencompass_hub"),
     ]
     output = _generated_pages(tmp_path, *shards)
@@ -728,10 +731,11 @@ def test_every_benchmark_title_follows_the_search_pattern(tmp_path):
         name = record["name"]
         assert title.startswith(name), title
         rest = title[len(name) :]
-        ends = name.lower().endswith(("bench", "benchmark", "benchmarks"))
+        ends = name.lower().rstrip(" )].").endswith(("bench", "benchmark", "benchmarks"))
         assert rest.startswith(": " if ends else " Benchmark: "), title
         assert title.endswith(" | Benchmark Radar"), title
         assert "(" not in rest.split(" | ")[0], title
+        assert record["source"] not in title
 
 
 def test_artifact_links_are_published_instead_of_staying_in_the_shard(tmp_path):

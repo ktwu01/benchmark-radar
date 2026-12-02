@@ -258,7 +258,9 @@ def _benchmark_phrase(name: str) -> str:
     keeps its own form: "MVBench Benchmark" or "ChemE ML Benchmarks
     Benchmark" reads as a mistake and matches nothing extra.
     """
-    if name.lower().rstrip().endswith(("bench", "benchmark", "benchmarks")):
+    # Closing punctuation is outside the suffix: "MGSM (Multilingual Grade
+    # School Math (MGSM) benchmark)" already ends in the word (Codex on #1436).
+    if name.lower().rstrip(" \t)]}\"'.,;:!?").endswith(("bench", "benchmark", "benchmarks")):
         return name
     return f"{name} Benchmark"
 
