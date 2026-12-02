@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 from benchmark_radar.app_pages import load_view_seo
-from benchmark_radar.app_seeds import _latest_releases_seed
+from benchmark_radar.app_seeds import _LATEST_HELD_BACK_ANCHOR, _latest_releases_seed
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -31,6 +31,7 @@ EMPTY_ANCHOR = (
     'aria-live="polite" hidden></p>'
 )
 NOTE_ANCHOR = '<p class="section-note" id="latest-releases-note" aria-live="polite"></p>'
+HELD_BACK_ANCHOR = _LATEST_HELD_BACK_ANCHOR
 
 
 def _inner(markup: str) -> str:
@@ -422,6 +423,18 @@ def test_seeds_are_what_the_renderer_draws():
         "1 of 2 releases in this window are ranked; the rest are listed with limited signals. "
         "Data through Sep 11, 2026 · average signal coverage 50%."
     )
+    # Held-back releases are seeded too, so a reader without scripts sees
+    # them (#1121, Codex on #1435); the unsafe link is not linked.
+    held = seed[HELD_BACK_ANCHOR]
+    assert held.startswith(
+        '<details class="latest-releases-held-back" id="latest-releases-held-back" data-seed>'
+    )
+    drawn_held = drawn["default"]["heldBack"]
+    assert drawn_held["hidden"] is False
+    assert f'-summary">{drawn_held["summary"]}</summary>' in held
+    assert f'id="latest-releases-held-back-note">{drawn_held["note"]}</p>' in held
+    assert f'id="latest-releases-held-back-list">{drawn_held["list"]}</ul>' in held
+    assert 'href="javascript:' not in held
     assert drawn["default"]["pressedWindows"] == ["30d"]
     assert drawn["default"]["pressedModes"] == ["latest"]
     assert drawn["default"]["latestHidden"] is False and drawn["default"]["adoptionHidden"] is True

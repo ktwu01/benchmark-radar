@@ -210,6 +210,12 @@ function snapshot() {
     latestHidden: byId("latest-releases").hidden,
     adoptionHidden: byId("leaderboard-adoption").hidden,
     fetchCalls: fetchCalls.splice(0),
+    heldBack: {
+      hidden: byId("latest-releases-held-back").hidden,
+      summary: byId("latest-releases-held-back-summary").textContent,
+      note: byId("latest-releases-held-back-note").textContent,
+      list: inner(byId("latest-releases-held-back-list")),
+    },
   };
 }
 const openRows = () =>

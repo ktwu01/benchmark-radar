@@ -1425,8 +1425,8 @@ const I18N = {
     "1 star": "1 个 star",
     "released {date}": "发布于 {date}",
     "checked {date}": "检查于 {date}",
-    "{count} held-back releases below match.": "下方有 {count} 个暂不排名的发布与之匹配。",
-    "A held-back release below matches.": "下方有 1 个暂不排名的发布与之匹配。",
+    "“{query}” is not ranked: it is held back, listed below.": "“{query}”未参与排名：它暂不排名，列于下方。",
+    "“{query}” matches {count} releases held back, listed below.": "“{query}”匹配 {count} 个暂不排名的发布，列于下方。",
     "Not yet shipped: 1 release held back": "尚未发布代码：1 个发布暂不排名",
     "Benchmark name": "benchmark 名称",
     "No release in this window matches “{query}”.": "该时间窗口内没有与“{query}”匹配的发布。",
@@ -11313,14 +11313,20 @@ function renderLatestReleases() {
     if (empty) {
       empty.hidden = false;
       replaceChildren(empty, [
+        // A release found only among the held-back ones is not missing, so
+        // the message says where it is rather than that nothing matched
+        // (Codex on #1435).
         document.createTextNode(
-          `${t("No release in this window matches “{query}”.", { query: state.lrq.trim() })} ${
+          `${
             heldBackMatches
-              ? `${heldBackMatches === 1
-                ? t("A held-back release below matches.")
-                : t("{count} held-back releases below match.", { count: heldBackMatches })} `
-              : ""
-          }`,
+              ? heldBackMatches === 1
+                ? t("“{query}” is not ranked: it is held back, listed below.", { query: state.lrq.trim() })
+                : t("“{query}” matches {count} releases held back, listed below.", {
+                    query: state.lrq.trim(),
+                    count: heldBackMatches,
+                  })
+              : t("No release in this window matches “{query}”.", { query: state.lrq.trim() })
+          } `,
         ),
         element("button", {
           className: "latest-releases-empty-action",
