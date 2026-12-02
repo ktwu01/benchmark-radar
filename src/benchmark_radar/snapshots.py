@@ -33,6 +33,7 @@ from .model_cards import DEFAULT_REGISTRY_PATH, adoption_rank, load_registry
 from .models import RadarItem, RadarRun
 from .pipeline import match_phrase, match_proximity_rule, score_evidence_and_adoption
 from .release_leaderboard import (
+    HELD_BACK_LIMIT,
     SIGNAL_SOURCES,
     SIGNAL_VALUE_KINDS,
     build_latest_releases_leaderboard,
@@ -1540,6 +1541,17 @@ def _share_images(share: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def _bootstrap_window(window: dict[str, Any]) -> dict[str, Any]:
+    """The default release window, with only the most-starred held-back rows.
+
+    The full payload keeps every held-back release so a search can find any
+    of them; the first paint needs only the top few and the count (#1121).
+    """
+    if len(window.get("held_back") or []) <= HELD_BACK_LIMIT:
+        return window
+    return {**window, "held_back": window["held_back"][:HELD_BACK_LIMIT]}
+
+
 def dashboard_bootstrap(dashboard: dict[str, Any]) -> dict[str, Any]:
     """Return the small payload needed for the first useful dashboard paint.
 
@@ -1570,7 +1582,7 @@ def dashboard_bootstrap(dashboard: dict[str, Any]) -> dict[str, Any]:
             "generated_at": lrl.get("generated_at"),
             "default_window": def_win,
             "windows": {
-                def_win: lrl.get("windows", {}).get(def_win, {}),
+                def_win: _bootstrap_window(lrl.get("windows", {}).get(def_win, {})),
             },
         }
     if dashboard.get("institution_ranking"):

@@ -24,7 +24,6 @@ from benchmark_radar.affiliation_rank import (
 )
 from benchmark_radar.release_leaderboard import (
     AFFILIATION_WEIGHT,
-    HELD_BACK_LIMIT,
     compute_window_ranking,
 )
 from benchmark_radar.release_signals import (
@@ -177,11 +176,14 @@ def test_placeholder_repository_is_listed_but_not_ranked():
 
 def test_placeholder_releases_are_listed_apart_beyond_the_top_list():
     """#1121: radar.json keeps the top entries only, so a placeholder never
-    reached Latest releases. Every window now carries the held-back
-    placeholders, most-starred first and capped, with their full count."""
+    reached Latest releases. Every window now carries all held-back
+    placeholders, most-starred first, so any of them can be searched
+    (Codex on #1435); the bootstrap trims them (test_snapshots)."""
     candidates = [_candidate(f"ships{i}", 1000 + i) for i in range(12)]
     candidates += [_candidate(f"empty{i}", i, placeholder=True) for i in range(25)]
-    candidates[-1]["held_back_checked_at"] = "2026-12-01"
+    # The repository check's stars and date travel together (Codex on #1435).
+    # empty0 has 0 stars in the stale attention signal but 805 at the check.
+    candidates[12]["held_back_check"] = {"stars": 805, "checked_at": "2026-12-01"}
     archived = _candidate("archived", 999)
     archived["held_back"] = "repository_archived"
     ranking = compute_window_ranking(
@@ -189,15 +191,14 @@ def test_placeholder_releases_are_listed_apart_beyond_the_top_list():
     )
     names = {entry["name"] for entry in ranking["entries"]}
     assert not any(name.startswith("empty") for name in names)
-    assert ranking["held_back_count"] == 25
     held = ranking["held_back"]
-    assert len(held) == HELD_BACK_LIMIT
+    assert ranking["held_back_count"] == len(held) == 25
     assert [row["stars"] for row in held] == sorted((row["stars"] for row in held), reverse=True)
     assert held[0] == {
-        "canonical_artifact_id": "artifact:arxiv:empty24",
-        "name": "empty24",
+        "canonical_artifact_id": "artifact:arxiv:empty0",
+        "name": "empty0",
         "release_date": "2026-11-01T00:00:00+00:00",
-        "stars": 24,
+        "stars": 805,
         "repository_url": "https://github.com/a/b",
         "checked_at": "2026-12-01",
     }
@@ -404,9 +405,16 @@ def test_held_back_reasons_and_unknowns(tmp_path):
     # Unknown is never a hold-back, and is checked again on the next run.
     assert reason("https://github.com/a/unknown") is None
     # The day a held-back repository was last checked is shown beside it (#1121).
-    dated = ReleaseSignals(repos={"a/readme": {"placeholder": True, "retrieved_at": "2026-12-01"}})
-    assert dated.checked_at("https://github.com/a/readme") == "2026-12-01"
-    assert dated.checked_at("https://github.com/a/other") is None
+    dated = ReleaseSignals(
+        repos={
+            "a/readme": {"placeholder": True, "stars_at_check": 805, "retrieved_at": "2026-12-01"}
+        }
+    )
+    assert dated.repo_check("https://github.com/a/readme") == {
+        "stars": 805,
+        "checked_at": "2026-12-01",
+    }
+    assert dated.repo_check("https://github.com/a/other") == {}
     from datetime import date
 
     today = date(2026, 11, 6)

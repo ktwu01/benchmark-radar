@@ -777,8 +777,8 @@ def compute_window_ranking(
             extra["institutions_source_url"] = c.get("institutions_source_url")
         if held_back:
             extra["limited_reason"] = held_back
-            if c.get("held_back_checked_at"):
-                extra["checked_at"] = c["held_back_checked_at"]
+            if c.get("held_back_check"):
+                extra["repository_check"] = c["held_back_check"]
 
         # Forks are a displayed counter only (#659): carried through to the
         # release row next to stars, never a score component, so no weight,
@@ -837,14 +837,12 @@ def compute_window_ranking(
         round(sum(e["coverage"] for e in all_entries) / len(all_entries), 2) if all_entries else 0.0
     )
 
-    placeholders = [e for e in all_entries if e.get("limited_reason") == "placeholder_repository"]
-    placeholders.sort(
-        key=lambda e: (
-            -(e["components"].get("github_stars", {}).get("value") or 0),
-            -_ts(e),
-            e["name"],
-        )
-    )
+    placeholders = [
+        _held_back_row(e)
+        for e in all_entries
+        if e.get("limited_reason") == "placeholder_repository"
+    ]
+    placeholders.sort(key=lambda row: (-(row["stars"] or 0), row["release_date"], row["name"]))
 
     return {
         "window_days": window_days,
@@ -856,20 +854,29 @@ def compute_window_ranking(
         # code or data yet (#1121): a reader who searches for one sees it is
         # held back, not missed. A placeholder that ships is rechecked daily
         # (release_signals.py) and ranked on the next refresh.
+        # Every one is kept here, so all stay searchable in the full payload;
+        # only the bootstrap trims the list to HELD_BACK_LIMIT (snapshots.py).
         "held_back_count": len(placeholders),
-        "held_back": [_held_back_row(e) for e in placeholders[:HELD_BACK_LIMIT]],
+        "held_back": placeholders,
     }
 
 
 def _held_back_row(entry: dict[str, Any]) -> dict[str, Any]:
-    stars = entry["components"].get("github_stars") or {}
+    signal = entry["components"].get("github_stars") or {}
+    # Stars and date from the same repository check when there is one;
+    # otherwise the attention signal's value with its own date (Codex on #1435).
+    check = entry.get("repository_check") or {}
+    if check:
+        stars, checked = check.get("stars"), check.get("checked_at")
+    else:
+        stars, checked = signal.get("value"), signal.get("last_successful_date")
     return {
         "canonical_artifact_id": entry["canonical_artifact_id"],
         "name": entry["name"],
         "release_date": entry["release_date"],
-        "stars": stars.get("value"),
-        "repository_url": stars.get("source_url"),
-        "checked_at": entry.get("checked_at"),
+        "stars": stars,
+        "repository_url": signal.get("source_url"),
+        "checked_at": checked,
     }
 
 
@@ -1034,6 +1041,6 @@ def _attach_release_signals(
     reason = signals.held_back(stars_url)
     if reason:
         candidate["held_back"] = reason
-        checked = signals.checked_at(stars_url)
-        if checked:
-            candidate["held_back_checked_at"] = checked
+        check = signals.repo_check(stars_url)
+        if check:
+            candidate["held_back_check"] = check

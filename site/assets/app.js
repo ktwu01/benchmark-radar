@@ -1419,7 +1419,8 @@ const I18N = {
     "Not yet shipped: {count} releases held back": "尚未发布代码：{count} 个发布暂不排名",
     "Listed but not ranked: the repository has no code or data yet. Each is checked again daily and ranked once it ships.":
       "已列出但不参与排名：其仓库尚无代码或数据。每天重新检查一次，发布代码或数据后即参与排名。",
-    "Showing the {shown} most-starred.": "显示 star 最多的 {shown} 个。",
+    "Showing the {shown} most-starred; the search above finds any of them.":
+      "显示 star 最多的 {shown} 个；上方搜索可找到其中任意一个。",
     "{stars} stars": "{stars} 个 star",
     "1 star": "1 个 star",
     "released {date}": "发布于 {date}",
@@ -10885,14 +10886,25 @@ function latestNormalizedText(component) {
 // Releases held back because the repository has no code or data yet (#1121).
 // radar.json lists only the top entries, so without this a reader who searches
 // for a release they saw announced cannot tell whether it was missed or held
-// back. The payload carries the most-starred few and the full count.
+// back. The full payload carries every held-back release, most-starred first;
+// the bootstrap carries the first HELD_BACK_SHOWN and the count, so a search
+// loads the full payload before it can say nothing matches (Codex on #1435).
+const HELD_BACK_SHOWN = 20;
+
 function renderLatestHeldBack(windowData) {
   const box = byId("latest-releases-held-back");
   if (!box) return 0;
   const rows = windowData?.held_back || [];
   const count = Number(windowData?.held_back_count || rows.length);
   const query = state.lrq.trim();
-  const matches = latestReleasesMatches(rows, query);
+  if (query && count > rows.length && !state.fullDataLoaded) {
+    ensureFullData()
+      .then(() => {
+        if (state.view === "leaderboard") renderLatestReleases();
+      })
+      .catch((error) => console.error(error));
+  }
+  const matches = query ? latestReleasesMatches(rows, query) : rows.slice(0, HELD_BACK_SHOWN);
   box.hidden = !count || Boolean(query && !matches.length);
   if (box.hidden) return 0;
   // A search that finds a held-back release opens the list on it.
@@ -10900,8 +10912,10 @@ function renderLatestHeldBack(windowData) {
   byId("latest-releases-held-back-summary").textContent = count === 1
     ? t("Not yet shipped: 1 release held back")
     : t("Not yet shipped: {count} releases held back", { count: count.toLocaleString() });
-  const shown = !query && count > rows.length
-    ? ` ${t("Showing the {shown} most-starred.", { shown: rows.length.toLocaleString() })}`
+  const shown = !query && count > matches.length
+    ? ` ${t("Showing the {shown} most-starred; the search above finds any of them.", {
+        shown: matches.length.toLocaleString(),
+      })}`
     : "";
   byId("latest-releases-held-back-note").textContent = `${t(
     "Listed but not ranked: the repository has no code or data yet. Each is checked again daily and ranked once it ships.",
