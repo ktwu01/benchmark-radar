@@ -706,43 +706,32 @@ def test_the_source_label_is_on_the_page_not_in_the_title(tmp_path):
     assert "<dt>Importer</dt><dd>OpenCompass Hub</dd>" in second
 
 
-_TITLE = re.compile(
-    r"<title>(?P<base>[^<|]+?): (?P<detail>(?:Paper|Code|Dataset|Model Scores)"
-    r"(?:(?:, | &amp; )(?:Paper|Code|Dataset|Model Scores))*|What It Tests)"
-    r" \| Benchmark Radar</title>"
-)
-
-
 def test_every_benchmark_title_follows_the_search_pattern(tmp_path):
-    """#1101: every page title is the name, then "Benchmark" unless the name
-    already ends in "bench" or "benchmark", then what the page holds; never a
-    source label. Checked across every generated page so it cannot drift."""
+    """#1101: every page title starts with the name, then "Benchmark" unless the
+    name already ends in "bench", "benchmark" or "benchmarks", and never carries
+    the importer's label. Checked structurally on every generated page, not
+    against fixed wording, so the facet words can change (review on #1436)."""
     shards = [
         _artifact_shard("agieval", "AGIEval", ["paper", "repo"]),
         _artifact_shard("mvbench", "MVBench", ["dataset"], source="llm_stats"),
         _artifact_shard(
             "swe", "SWE-bench Verified", [], scores=[{"model_name": "A", "value": 0.5}]
         ),
-        _artifact_shard("plain", "Plain Benchmark", ["paper", "repo", "dataset"]),
+        _artifact_shard("plural", "ChemE ML Benchmarks", ["paper"]),
         _shard("mvbench-two", "MVBench", source="opencompass_hub"),
     ]
     output = _generated_pages(tmp_path, *shards)
-    checked = 0
-    for page in output.glob("*/index.html"):
-        text = page.read_text(encoding="utf-8")
-        if "<title>Benchmark directory" in text:
-            continue
-        match = _TITLE.search(text)
-        assert match, text.split("<title>")[1].split("</title>")[0]
-        base = match["base"]
-        assert "(" not in base, base
-        assert base.lower().endswith(("bench", "benchmark")), base
-        checked += 1
-    assert checked == len(shards)
-    agieval = _page_text(output, "agieval")
-    assert "<title>AGIEval Benchmark: Paper &amp; Code | Benchmark Radar</title>" in agieval
-    swe = _page_text(output, "swe")
-    assert "<title>SWE-bench Verified Benchmark: Model Scores | Benchmark Radar</title>" in swe
+    for shard in shards:
+        record = shard["record"]
+        page = _page_text(output, record["slug"])
+        title = page.split("<title>", 1)[1].split("</title>", 1)[0]
+        name = record["name"]
+        assert title.startswith(name), title
+        rest = title[len(name) :]
+        ends = name.lower().endswith(("bench", "benchmark", "benchmarks"))
+        assert rest.startswith(": " if ends else " Benchmark: "), title
+        assert title.endswith(" | Benchmark Radar"), title
+        assert "(" not in rest.split(" | ")[0], title
 
 
 def test_artifact_links_are_published_instead_of_staying_in_the_shard(tmp_path):

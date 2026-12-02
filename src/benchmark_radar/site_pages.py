@@ -254,10 +254,11 @@ def _benchmark_phrase(name: str) -> str:
 
     The word people type is almost always the name plus "benchmark" ("GPQA
     benchmark", "AGIEval benchmark"), so every title starts with exactly that.
-    Only a name that already ends in "bench" or "benchmark" keeps its own
-    form: "MVBench Benchmark" reads as a mistake and matches nothing extra.
+    Only a name that already ends in "bench", "benchmark" or "benchmarks"
+    keeps its own form: "MVBench Benchmark" or "ChemE ML Benchmarks
+    Benchmark" reads as a mistake and matches nothing extra.
     """
-    if name.lower().rstrip().endswith(("bench", "benchmark")):
+    if name.lower().rstrip().endswith(("bench", "benchmark", "benchmarks")):
         return name
     return f"{name} Benchmark"
 
