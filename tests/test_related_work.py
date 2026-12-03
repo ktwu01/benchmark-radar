@@ -267,17 +267,20 @@ def test_dollar_signs_that_are_not_math_stay_escaped(text: str) -> None:
         r"$\def\x{1}$ Bench",
         r"$\write18{rm}$ Bench",
         r"$\mathbb{R}$ Bench",
+        r"$^^5cinput{secrets}$ Bench",
     ],
-    ids=["input", "csname", "def", "write18", "needs-a-package"],
+    ids=["input", "csname", "def", "write18", "needs-a-package", "caret-caret-escape"],
 )
 def test_a_math_span_with_a_command_off_the_list_is_escaped_as_text(title: str) -> None:
     # Titles come from outside metadata and researchers compile the output, so
     # only listed commands survive; anything else must print, not run.
     escaped = latex_escape(title)
+    # The span stays text: its dollar signs print, and no backslash or `^^`
+    # reaches TeX as syntax.
     assert "ensuremath" not in escaped
-    command = title.split("$")[1].split("{")[0]
-    assert command not in escaped
-    assert r"\textbackslash{}" in escaped
+    assert escaped.count(r"\$") == 2
+    assert "^^" not in escaped
+    assert "\\textbackslash{}" in escaped or "\\textasciicircum{}" in escaped
 
 
 @pytest.mark.parametrize(
@@ -294,6 +297,50 @@ def test_whole_words_set_in_math_are_kept_as_math() -> None:
     escaped = latex_escape(title)
     assert r"\$" not in escaped
     assert escaped.count(r"\ensuremath{") == title.count("$") // 2
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        r"$x^$ Bench",
+        r"$\frac{a}$ Bench",
+        r"$\sqrt$ Bench",
+        r"$x^2^3$ Bench",
+        r"$x^2'$ Bench",
+        r"$x'_i'$ Bench",
+        r"$\textit{a^b}$ Bench",
+        r"${x$ Bench",
+    ],
+    ids=[
+        "dangling-superscript",
+        "fraction-missing-argument",
+        "root-missing-argument",
+        "double-superscript",
+        "prime-after-superscript",
+        "second-prime-run",
+        "script-inside-text",
+        "unclosed-group",
+    ],
+)
+def test_incomplete_math_is_escaped_rather_than_breaking_the_compile(title: str) -> None:
+    # Escaped text was harmless before; math TeX cannot finish would abort the
+    # researcher's compile, so it must stay text.
+    assert "ensuremath" not in latex_escape(title)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [r"$\frac12$", r"$x'^2$", r"$x ^2 _i$", r"$\bar x$", r"$O(n \log n)$"],
+    ids=[
+        "unbraced-fraction",
+        "prime-then-superscript",
+        "spaced-scripts",
+        "unbraced-accent",
+        "spaced-command",
+    ],
+)
+def test_complete_math_in_any_valid_spelling_is_kept(title: str) -> None:
+    assert latex_escape(title).startswith(r"\ensuremath{")
 
 
 def test_bibtex_title_carries_tex_math_as_math() -> None:

@@ -75,26 +75,40 @@ def _latex_char(char: str) -> str:
 # Escaping it would print the dollar signs and the command literally (#1445).
 _INLINE_MATH = re.compile(r"(?<!\\)\$([^$\n]+?)(?<!\\)\$")
 # Titles come from outside scholarly metadata and the output is compiled by the
-# researcher, so a math span keeps only commands from this list. Each works in
-# plain LaTeX math mode without extra packages; anything else, such as
-# `\input`, or `\mathbb` which needs amssymb, makes the whole span escaped as
-# text instead.
-_MATH_COMMANDS = frozenset(
+# researcher, so a math span is parsed against a small grammar and rebuilt from
+# what was parsed, never copied through. Every command below works in plain
+# LaTeX math mode without extra packages and is listed with the number of
+# braced or single-token arguments it takes. Anything outside the grammar, such
+# as `\input`, TeX's `^^5c` spelling of a backslash, `\mathbb` (which needs
+# amssymb), or an incomplete `$x^$` or `$\frac{a}$`, makes the whole span
+# escaped as text instead (#1445).
+_MATH_SYMBOLS = frozenset(
     [
         *_LOWER_GREEK.values(),
         *_UPPER_GREEK,
         *"varepsilon vartheta varpi varrho varphi".split(),
-        *"mathcal mathrm mathbf mathit mathsf mathtt".split(),
-        *"textrm textit textbf texttt underline overline bar hat tilde vec dot".split(),
         *"times cdot circ infty neq leq geq le ge ll gg pm mp sim approx equiv".split(),
         *"propto to rightarrow leftarrow Rightarrow ldots cdots dots prime star".split(),
-        *"ast partial nabla in notin cup cap log exp sqrt frac sum prod lim max min".split(),
+        *"ast partial nabla in notin cup cap log exp sum prod lim max min".split(),
     ]
 )
+# One argument, itself math.
+_MATH_UNARY = frozenset(
+    [
+        *"mathcal mathrm mathbf mathit mathsf mathtt".split(),
+        *"underline overline bar hat tilde vec dot sqrt".split(),
+    ]
+)
+# One argument, set as text: only plain text characters may appear in it.
+_MATH_TEXT = frozenset("textrm textit textbf texttt".split())
+_MATH_BINARY = frozenset({"frac"})
 # amsmath's `\text` is the same as the kernel's `\textrm` here.
 _MATH_RENAMES = {"text": "textrm"}
-_MATH_PLAIN = frozenset(
-    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 +-=()[],./'|<>!:;^_{}"
+_MATH_ORDINARY = frozenset(
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-=()[],./|<>!:;"
+)
+_MATH_TEXT_CHARS = frozenset(
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -.,:;!?()/"
 )
 _MATH_MAX_LENGTH = 80
 
@@ -112,6 +126,170 @@ def _math_greek(char: str) -> str | None:
     return None
 
 
+class _NotMath(Exception):
+    """The span falls outside the math grammar."""
+
+
+class _MathParser:
+    """A recursive-descent parser for the math a title may keep.
+
+        expr     := (nucleus scripts | scripts)*
+        scripts  := ("^" operand | "_" operand | "'")*, each of ^ and _ once
+        nucleus  := ordinary | greek | symbol | unary arg | text-command text-arg
+                    | "\frac" arg arg | "{" expr "}"
+        operand  := ordinary | greek | symbol | "{" expr "}"
+        arg      := operand
+
+    Spaces between tokens are allowed, as TeX skips them in math.
+    """
+
+    def __init__(self, body: str) -> None:
+        self.body = body
+        self.index = 0
+
+    def parse(self) -> str:
+        out = self._expr()
+        if self.index != len(self.body):
+            raise _NotMath
+        return out
+
+    def _peek(self) -> str:
+        return self.body[self.index] if self.index < len(self.body) else ""
+
+    def _skip_spaces(self) -> str:
+        start = self.index
+        while self._peek() == " ":
+            self.index += 1
+        return " " if self.index > start else ""
+
+    def _expr(self) -> str:
+        out: list[str] = []
+        while True:
+            space = self._skip_spaces()
+            char = self._peek()
+            if not char or char == "}":
+                return "".join(out)
+            out.append(space)
+            if char not in "^_'":
+                out.append(self._nucleus())
+            out.append(self._scripts())
+
+    def _scripts(self) -> str:
+        out: list[str] = []
+        used: set[str] = set()
+        while True:
+            # TeX ignores spaces in math, so a script after a space still
+            # belongs to this nucleus. Spaces are consumed only when a script
+            # follows, so `\log n` keeps the space ending the command.
+            ahead = self.index
+            while ahead < len(self.body) and self.body[ahead] == " ":
+                ahead += 1
+            if ahead >= len(self.body) or self.body[ahead] not in "^_'":
+                break
+            self.index = ahead
+            char = self._peek()
+            if char == "'":
+                # Primes are a superscript. One run of them is allowed, and a
+                # `^` straight after it joins it (`x'^2`); any other prime is a
+                # double superscript in TeX (`x^2'`, `x'_i'`).
+                if "^" in used:
+                    raise _NotMath
+                while self._peek() == "'":
+                    out.append("'")
+                    self.index += 1
+                    self._skip_spaces()
+                if self._peek() != "^":
+                    used.add("^")
+                    continue
+                self.index += 1
+                used.add("^")
+                self._skip_spaces()
+                out.append("^" + self._braced(self._operand()))
+                continue
+            if char in used:
+                raise _NotMath
+            used.add(char)
+            self.index += 1
+            self._skip_spaces()
+            # Always braced: an unbraced command operand such as `x^\log` is
+            # a TeX error, while `x^{\log}` is fine.
+            out.append(char + self._braced(self._operand()))
+        return "".join(out)
+
+    def _command(self) -> str:
+        match = re.match(r"\\([A-Za-z]+)", self.body[self.index :])
+        if match is None:
+            raise _NotMath
+        self.index += match.end()
+        return _MATH_RENAMES.get(match.group(1), match.group(1))
+
+    def _single(self) -> str:
+        """An ordinary character, a Greek letter, or an argument-free command."""
+        char = self._peek()
+        if char == "\\":
+            name = self._command()
+            if name not in _MATH_SYMBOLS:
+                raise _NotMath
+            # A following letter would otherwise run into the command name.
+            return f"\\{name}" + (" " if self._peek().isalpha() else "")
+        if char in _MATH_ORDINARY:
+            self.index += 1
+            return char
+        greek = _math_greek(char) if char else None
+        if greek is None:
+            raise _NotMath
+        self.index += 1
+        return greek + (" " if greek.startswith("\\") and self._peek().isalpha() else "")
+
+    def _group(self) -> str:
+        self.index += 1
+        inner = self._expr()
+        if self._peek() != "}":
+            raise _NotMath
+        self.index += 1
+        return "{" + inner + "}"
+
+    def _operand(self) -> str:
+        if self._peek() == "{":
+            return self._group()
+        return self._single()
+
+    def _text_argument(self) -> str:
+        self._skip_spaces()
+        if self._peek() != "{":
+            raise _NotMath
+        end = self.body.find("}", self.index)
+        text = self.body[self.index + 1 : end] if end != -1 else None
+        if text is None or not set(text) <= _MATH_TEXT_CHARS:
+            raise _NotMath
+        self.index = end + 1
+        return "{" + text + "}"
+
+    def _nucleus(self) -> str:
+        char = self._peek()
+        if char == "{":
+            return self._group()
+        if char == "\\":
+            start = self.index
+            name = self._command()
+            if name in _MATH_UNARY:
+                self._skip_spaces()
+                return f"\\{name}" + self._braced(self._operand())
+            if name in _MATH_TEXT:
+                return f"\\{name}" + self._text_argument()
+            if name in _MATH_BINARY:
+                self._skip_spaces()
+                first = self._braced(self._operand())
+                self._skip_spaces()
+                return f"\\{name}" + first + self._braced(self._operand())
+            self.index = start
+        return self._single()
+
+    @staticmethod
+    def _braced(operand: str) -> str:
+        return operand if operand.startswith("{") else "{" + operand.rstrip() + "}"
+
+
 def _math_body(body: str) -> str | None:
     """The TeX for a `$...$` span if it is unmistakably safe math, else None.
 
@@ -119,45 +297,17 @@ def _math_body(body: str) -> str | None:
     escaped, so a span counts only when it is letters alone (a variable such as
     the `k` in `$k$-NN`, or a word set in math), holds a Greek letter, or uses
     TeX syntax (a command, a sub- or superscript, or a group). It must not start
-    or end with a space as a price range would, must be short, must use only
-    allowed commands and characters, and must balance its braces, since an
-    unbalanced `{` would break the BibTeX field around it.
+    or end with a space as a price range would, must be short, and must parse
+    in full against `_MathParser`'s grammar.
     """
     if body != body.strip() or len(body) > _MATH_MAX_LENGTH:
         return None
     if not (body.isalpha() or re.search(r"[\\^_{]", body)):
         return None
-    out: list[str] = []
-    depth = 0
-    index = 0
-    while index < len(body):
-        char = body[index]
-        if char == "\\":
-            command = re.match(r"[A-Za-z]+", body[index + 1 :])
-            if command is None:
-                return None
-            name = _MATH_RENAMES.get(command.group(), command.group())
-            if name not in _MATH_COMMANDS:
-                return None
-            out.append(f"\\{name}")
-            index += 1 + len(command.group())
-            continue
-        if char in _MATH_PLAIN:
-            depth += {"{": 1, "}": -1}.get(char, 0)
-            if depth < 0:
-                return None
-            out.append(char)
-        else:
-            greek = _math_greek(char)
-            if greek is None:
-                return None
-            # A space ends the command name before a following letter
-            # (`\Pi x`, not `\Pix`); TeX ignores it in math.
-            following = body[index + 1 : index + 2]
-            separator = " " if greek.startswith("\\") and following.isalpha() else ""
-            out.append(greek + separator)
-        index += 1
-    return "".join(out) if depth == 0 else None
+    try:
+        return _MathParser(body).parse()
+    except _NotMath:
+        return None
 
 
 def _escape_text(value: str) -> str:
