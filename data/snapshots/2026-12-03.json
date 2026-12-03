@@ -117265,5 +117265,128 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Dolly Sah",
+          "Tanmay Sah",
+          "Harshul Jain",
+          "Tanya Sah",
+          "Saroj Pradhan",
+          "Dolly Sah, Tanmay Sah, Harshul Jain, Tanya Sah, Saroj Pradhan"
+        ],
+        "blurb": "EnterpriseSim is a new benchmark for large language model (LLM) agents operating on shared enterprise records.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-02T07:10:53+00:00",
+        "source": "DataCite",
+        "title": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
+        "url": "https://doi.org/10.48550/arxiv.2612.01881"
+      },
+      {
+        "affiliations": [
+          "Clemson University"
+        ],
+        "authors": [
+          "Carlos Toxtli"
+        ],
+        "blurb": "MAUI-Bench is a new closed-loop benchmark connecting interface design to execution.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-02T05:22:32+00:00",
+        "source": "DataCite",
+        "title": "MAUI-Bench: dataset for \"Can Your Agent Click What It Designed? Closed-Loop Evaluation of Multi-Agent LLM Interface Adaptation and Grounded Execution\"",
+        "url": "https://doi.org/10.5281/zenodo.24738809"
+      },
+      {
+        "affiliations": [
+          "Université Laval"
+        ],
+        "authors": [
+          "Rim Ben Salem"
+        ],
+        "blurb": "PurposeShift version 2 updates an existing benchmark for whether agents respect the stated purpose of data use, not just access permission.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-02T16:46:18+00:00",
+        "source": "DataCite",
+        "title": "PurposeShift: Benchmark, Run Logs and Analysis Outputs for \"Permission Is Not Purpose: Evaluating Purpose Limitation in LLM Agents\"",
+        "url": "https://doi.org/10.5281/zenodo.24756117"
+      },
+      {
+        "affiliations": [
+          "HKUST",
+          "CUHK",
+          "HKU",
+          "Ant Group"
+        ],
+        "authors": [
+          "John Lau",
+          "Ziheng Tan",
+          "Chenyu Lu",
+          "Sing Wing Shu",
+          "Ben Fei",
+          "Qiushi Sun",
+          "Hao Zhu",
+          "Qifeng Chen"
+        ],
+        "blurb": "InSite-Bench is a new benchmark that isolates evidence acquisition after an agent reaches the correct website.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-02T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+        "url": "https://arxiv.org/abs/2612.02456"
+      },
+      {
+        "affiliations": [
+          "Harvard University",
+          "Zendesk",
+          "Google LLC"
+        ],
+        "authors": [
+          "Adnan El Assadi",
+          "Isaac Chung",
+          "Deep Shah"
+        ],
+        "blurb": "AutoEmbed is a new benchmark for coding agents that train text-embedding models under a fixed allowance of one H100 graphics processor and ten hours.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-02T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "AUTOEMBED: Can Coding Agents Train Text Embedding Models?",
+        "url": "https://arxiv.org/abs/2612.01133"
+      }
+    ],
+    "date": "2026-12-03",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.48550/arxiv.2612.01881",
+      "https://doi.org/10.5281/zenodo.24738809",
+      "https://doi.org/10.5281/zenodo.24756117"
+    ]
+  },
   "since": "2026-12-01T04:27:30.623601+00:00"
 }
