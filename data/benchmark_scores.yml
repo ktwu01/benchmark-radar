@@ -616,6 +616,11 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: vibench_2
+    metric: pass_at_1
+    direction: higher_is_better
+    unit: percent
+
   - benchmark_id: latchbio_spatialbench_long
     metric: pass_rate
     direction: higher_is_better
@@ -9094,6 +9099,103 @@ results:
     reported_at: 2026-11-16
     value: 23.59
     read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  # vibench_2: Table 1 of arXiv 2611.05620v1, the independent runs by Fireworks
+  # (Section 3.2): every model built each of the 17 products four times on
+  # release 2.0.1.beta, and pass@1 counts a build only if every test plan
+  # passes. Values are the table's point estimates; its 95% intervals are about
+  # +/-10 points, so close rows such as Sol and Astra overlap. The table writes
+  # "Opus 5.5" and "Sonnet 5.5"; the rows use the registry's "Claude" names, and
+  # DeepSeek and GLM keep the registry's hyphenated spelling.
+  - benchmark_id: vibench_2
+    instrument: vibench_2_0_17_products
+    protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: vibench_2_paper_2611_05620v1
+    reported_at: 2026-11-03
+    value: 64.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: vibench_2
+    instrument: vibench_2_0_17_products
+    protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: vibench_2_paper_2611_05620v1
+    reported_at: 2026-11-03
+    value: 60.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: vibench_2
+    instrument: vibench_2_0_17_products
+    protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: vibench_2_paper_2611_05620v1
+    reported_at: 2026-11-03
+    value: 48.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: vibench_2
+    instrument: vibench_2_0_17_products
+    protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    source_id: vibench_2_paper_2611_05620v1
+    reported_at: 2026-11-03
+    value: 19.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: vibench_2
+    instrument: vibench_2_0_17_products
+    protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
+    model: Grok 4.7
+    organization: xAI
+    source_id: vibench_2_paper_2611_05620v1
+    reported_at: 2026-11-03
+    value: 1.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: vibench_2
+    instrument: vibench_2_0_17_products
+    protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
+    model: DeepSeek-V4.1-Flash
+    organization: DeepSeek
+    source_id: vibench_2_paper_2611_05620v1
+    reported_at: 2026-11-03
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: vibench_2
+    instrument: vibench_2_0_17_products
+    protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
+    model: GLM-5.3
+    organization: Z.ai
+    source_id: vibench_2_paper_2611_05620v1
+    reported_at: 2026-11-03
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: vibench_2
+    instrument: vibench_2_0_17_products
+    protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
+    model: Kimi K3
+    organization: Moonshot AI
+    source_id: vibench_2_paper_2611_05620v1
+    reported_at: 2026-11-03
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: vibench_2
+    instrument: vibench_2_0_17_products
+    protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
+    model: Gemini 3.8 Flash
+    organization: Google
+    source_id: vibench_2_paper_2611_05620v1
+    reported_at: 2026-11-03
+    value: 0.0
+    read_from: pdf_text
     measurement_kind: benchmark_publisher_run
   # accelerate_bench: the README leaderboard at d53a88a (paper Table 1, v1.1).
   # Names keep the table's spelling except Hy4-Preview, which the registry

@@ -1057,6 +1057,12 @@ benchmarks:
     basis: "paper_first_version"
     source_url: "https://arxiv.org/abs/2503.21755"
     note: "First version of the paper introducing VBench-2.0. It measures intrinsic faithfulness where VBench 1.x measures surface quality, so it is its own release and not a revision of the earlier suite."
+  "model-reports:vibench_2":
+    name: "ViBench 2.0"
+    released: "2026-10-28"
+    basis: "release_announcement"
+    source_url: "https://replit.com/blog/vibench-2-long-horizon-software-benchmark"
+    note: "Replit's announcement releases ViBench 2.0. The repository's CHANGELOG dates 2.0.5, the first stable release, to 2026-10-26, and the paper's first version (arXiv 2611.05620v1) is stamped 2026-11-03; the public announcement is the release."
   "model-reports:evaluation_agent":
     name: "Evaluation Agent"
     released: "2024-12-10"
