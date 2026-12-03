@@ -164,9 +164,16 @@ formality.
 Optional:
 
 - `measurement_kind` defaults to `reported_self_score`. Use
-  `benchmark_publisher_run` only when the benchmark's own publisher ran the
-  measurement, which additionally requires the cited document to be a
-  `benchmark_leaderboard` with a named `publisher`.
+  `benchmark_publisher_run` when the benchmark's own publisher ran the
+  measurement, or had it run for them and reports it in its own document. It
+  additionally requires the cited document to be a `benchmark_leaderboard`
+  with a named `publisher`.
+- `measured_by` names who ran the models when that is not the document's
+  publisher, such as an evaluation partner whose runs the publisher's paper
+  reports (ViBench 2.0's Table 1 rows name Fireworks). Allowed only on
+  `benchmark_publisher_run` rows. Without it the page credits the document's
+  publisher as the measurer, so set it whenever the source says someone else
+  ran the evaluation.
 - `reported_by` marks a third-party citation, where the publisher repeated a
   competitor's self-reported figure. That is weaker evidence, and weaker still
   when the publisher had a stake in the comparison. The interface marks these
@@ -226,6 +233,7 @@ shift the ranking.
   points at one position with no way to say which is the reading.
 - A `benchmark_publisher_run` row whose document is not a registered leaderboard
   with a named publisher.
+- A `measured_by` on a row that is not a `benchmark_publisher_run`.
 
 ## What the loader cannot catch
 

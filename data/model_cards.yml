@@ -1367,7 +1367,9 @@ benchmarks:
       in a browser. Eight products are public and nine are held out. The
       headline score, pass@1, counts a build only if every test plan passes,
       averaged over four build rounds; the plan pass rate is reported beside
-      it. Distinct from ViBench 1.0 (a separate entry) and from VBench, an
+      it. The paper's 95% intervals on pass@1 are about 10 points either way,
+      so close scores such as GPT-6.1 Sol's and GPT-6 Astra's overlap.
+      Distinct from ViBench 1.0 (a separate entry) and from VBench, an
       unrelated video-generation benchmark.
 
   - id: healthbench_professional
