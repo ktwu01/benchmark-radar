@@ -1,10 +1,13 @@
 # Records removed from Benchmark Radar at the request of their authors.
 #
-# Each entry names the record's page. A fetched record whose URL or source id
-# names the same page is suppressed before selection, like this project's own
-# repository, so a later crawl cannot bring it back; the selection funnel
-# counts it as `suppressed_on_request`. The record is also deleted from every
-# committed snapshot, and a test keeps it out of them.
+# Each entry names the record's page. The pipeline drops a fetched record whose
+# own page is listed before deduplication, so a later crawl cannot bring it back
+# and a merge cannot hide it inside another record, and it strips listed pages
+# from the links of the records it keeps. The selection funnel counts the drops
+# as `suppressed_on_request`. Pages are compared by exact artifact identity, so
+# a Hugging Face dataset and a Space with the same owner/name stay distinct.
+# The record is also deleted from every committed snapshot, and a test keeps it
+# out of them.
 #
 # Fields: `url` is the record's page; `requested_by` is who asked; `issue` is
 # where the request is recorded; `removed_on` is the date of the change.

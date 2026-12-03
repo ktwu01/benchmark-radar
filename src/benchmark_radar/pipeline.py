@@ -18,7 +18,7 @@ from .benchmark_attention import collect_benchmark_attention
 from .corpus import exact_artifact_keys
 from .describe import clean_card_text, strip_title_echo
 from .models import RadarItem, RadarRun, SourceHealth, digest_evidence_version
-from .removed_records import REMOVED_ON_REQUEST_LABEL, is_removed_on_request
+from .removed_records import is_removed_on_request
 from .sources import FUTURE_QUARANTINE_TOLERANCE, SOURCE_FETCHERS, collection_method
 
 TRACKING_PARAMETERS = {"ref", "source", "utm_campaign", "utm_content", "utm_medium", "utm_source"}
@@ -389,8 +389,6 @@ def score_item(
     ]
     if is_self_reference(item):
         item.suppression_reasons.append(rubric.SELF_REFERENCE_LABEL)
-    if is_removed_on_request(item.url, item.source_id):
-        item.suppression_reasons.append(REMOVED_ON_REQUEST_LABEL)
 
     activity_at = item.updated_at or item.published_at
     age_hours = max(0.0, (now - activity_at).total_seconds() / 3600)
@@ -590,6 +588,22 @@ def _drop_future_dated_items(
     return accepted, len(items) - len(accepted)
 
 
+def _drop_removed_on_request(items: list[RadarItem]) -> tuple[list[RadarItem], int]:
+    """Drop records removed at their authors' request, and their links (#1438).
+
+    A record whose own page is listed is dropped. A kept record that links a
+    listed page loses that link, so nothing published points at it and the
+    record cannot reach the removed page's attention counters.
+    """
+    kept: list[RadarItem] = []
+    for item in items:
+        if is_removed_on_request(item.url, item.source, item.source_id):
+            continue
+        item.artifact_urls = [url for url in item.artifact_urls if not is_removed_on_request(url)]
+        kept.append(item)
+    return kept, len(items) - len(kept)
+
+
 def _failure_streak_key(layer: str, health: Any) -> str:
     if layer == "producer":
         identity = [layer, health.producer, health.source]
@@ -691,6 +705,9 @@ def _score_and_select(
     # dedupe, which would hide the connector bug this is compensating for.
     titled = [item for item in items if (item.title or "").strip()]
     untitled_count = len(items) - len(titled)
+    # Removed before deduplication: merged into another record, a removed
+    # page would survive as that record's link instead (#1438).
+    titled, suppressed_on_request = _drop_removed_on_request(titled)
     unique = deduplicate(titled)
     scored = apply_watchlist(
         [
@@ -738,23 +755,13 @@ def _score_and_select(
     # a record at the same gate, but billing "this project's own repository" to
     # `suppressed_low_value` would report a credibility rule as a taxonomy
     # judgement and make the low-value count untrue.
-    # A record removed at its author's request is counted apart too, and before
-    # self-reference, so each suppressed record keeps exactly one reason.
-    suppressed_on_request = sum(
-        1 for item in scored if REMOVED_ON_REQUEST_LABEL in item.suppression_reasons
-    )
     suppressed_self_reference = sum(
-        1
-        for item in scored
-        if REMOVED_ON_REQUEST_LABEL not in item.suppression_reasons
-        and rubric.SELF_REFERENCE_LABEL in item.suppression_reasons
+        1 for item in scored if rubric.SELF_REFERENCE_LABEL in item.suppression_reasons
     )
     suppressed_low_value = sum(
         1
         for item in scored
-        if item.suppression_reasons
-        and REMOVED_ON_REQUEST_LABEL not in item.suppression_reasons
-        and rubric.SELF_REFERENCE_LABEL not in item.suppression_reasons
+        if rubric.SELF_REFERENCE_LABEL not in item.suppression_reasons and item.suppression_reasons
     )
     uncategorized = sum(
         1
@@ -774,6 +781,9 @@ def _score_and_select(
         # connector regresses, so a non-zero value here is the signal that one
         # has, rather than an unexplained gap between fetched and deduplicated.
         "suppressed_untitled": untitled_count,
+        # Listed in data/removed_records.yml at the author's request (#1438),
+        # dropped before dedupe like untitled records.
+        "suppressed_on_request": suppressed_on_request,
         # Multiple source observations absorbed into one surviving artifact.
         "merged_as_duplicate": merged_as_duplicate,
         "deduplicated": len(unique),
@@ -792,8 +802,6 @@ def _score_and_select(
         "suppressed_low_value": suppressed_low_value,
         # This project's own repository, removed from its own ranking (#278).
         "suppressed_self_reference": suppressed_self_reference,
-        # Listed in data/removed_records.yml at the author's request (#1438).
-        "suppressed_on_request": suppressed_on_request,
         # Deprecated compatibility field. Scores no longer suppress records.
         "suppressed_below_minimum": 0,
         # Matched no taxonomy category and was not explicitly watchlisted.

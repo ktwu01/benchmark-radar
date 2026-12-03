@@ -1,10 +1,17 @@
 """Records removed from the radar at their authors' request.
 
 `data/removed_records.yml` lists each one by the URL of its page. The pipeline
-suppresses a fetched record that names one of those pages before selection, so
-a later crawl cannot publish it again (issue #1438). Matching is on the exact
-page, compared without scheme, `www.`, case or a trailing slash: a record
-that only mentions the removed page in its text is not affected.
+drops a fetched record whose own page is listed before deduplication, so a
+later crawl cannot publish it again and a merge cannot hide it inside another
+record (issue #1438). It also strips listed pages from the links of records it
+keeps, so no published record points at a removed page.
+
+Pages are compared by the same exact artifact identity deduplication uses
+(`corpus.exact_artifact_keys`): a Hugging Face dataset and a Space that share
+an `owner/name` stay distinct, an OpenReview forum keeps its `?id=`, and a page
+with no recognised identifier is compared by its canonical URL, which drops
+tracking parameters, the fragment and a trailing slash. A record that only
+mentions a removed page in its text is not affected.
 """
 
 from __future__ import annotations
@@ -16,39 +23,34 @@ from urllib.parse import urlsplit
 
 import yaml
 
-DEFAULT_REMOVED_RECORDS_PATH = Path("data/removed_records.yml")
+from .corpus import exact_artifact_keys
 
-# The suppression reason recorded on a removed record. Counted apart from the
-# low-value rules, because a removal is the author's decision, not a taxonomy
-# judgement.
-REMOVED_ON_REQUEST_LABEL = "removed at the author's request"
+DEFAULT_REMOVED_RECORDS_PATH = Path("data/removed_records.yml")
 
 
 class RemovedRecordsError(ValueError):
     """The removal list is malformed."""
 
 
-def page_key(url: str) -> str:
-    """The comparable form of a page URL: host and path, lowercased."""
-    parts = urlsplit(url.strip())
-    host = parts.netloc.lower().removeprefix("www.")
-    path = parts.path.rstrip("/").lower()
-    return f"{host}{path}"
+def _canonical(url: str) -> str:
+    # Imported here because the pipeline imports this module.
+    from .pipeline import canonical_url
+
+    return canonical_url(url)
 
 
-def _host(url: str) -> str:
-    return urlsplit(url.strip()).netloc.lower().removeprefix("www.")
-
-
-def _source_key(url: str) -> tuple[str, str] | None:
-    """The host and `owner/name` id a Hugging Face or GitHub record carries."""
-    host = _host(url)
-    segments = [segment for segment in urlsplit(url.strip()).path.split("/") if segment]
-    if host == "huggingface.co" and segments[:1] in (["datasets"], ["spaces"]):
-        segments = segments[1:]
-    if host in {"huggingface.co", "github.com"} and len(segments) >= 2:
-        return host, "/".join(segments[:2]).lower()
-    return None
+def page_identity(
+    url: str | None, source: str | None = None, source_id: str | None = None
+) -> frozenset[str]:
+    """The exact identities of a record's own page, never of the pages it links."""
+    if not url and not source_id:
+        return frozenset()
+    record = {
+        "url": _canonical(url).casefold() if url else "",
+        "source": source or "",
+        "source_id": source_id or "",
+    }
+    return frozenset(exact_artifact_keys(record))
 
 
 def load_removed_records(path: Path = DEFAULT_REMOVED_RECORDS_PATH) -> list[dict[str, Any]]:
@@ -70,36 +72,25 @@ def load_removed_records(path: Path = DEFAULT_REMOVED_RECORDS_PATH) -> list[dict
     return records
 
 
+def removal_keys(records: list[dict[str, Any]]) -> frozenset[str]:
+    keys: set[str] = set()
+    for record in records:
+        keys |= page_identity(str(record["url"]))
+    return frozenset(keys)
+
+
 @lru_cache(maxsize=1)
-def _default_keys() -> tuple[frozenset[str], frozenset[tuple[str, str]]]:
+def _default_keys() -> frozenset[str]:
     return removal_keys(load_removed_records())
-
-
-def removal_keys(
-    records: list[dict[str, Any]],
-) -> tuple[frozenset[str], frozenset[tuple[str, str]]]:
-    pages = frozenset(page_key(str(record["url"])) for record in records)
-    sources = frozenset(
-        key for key in (_source_key(str(record["url"])) for record in records) if key
-    )
-    return pages, sources
 
 
 def is_removed_on_request(
     url: str | None,
+    source: str | None = None,
     source_id: str | None = None,
     *,
-    keys: tuple[frozenset[str], frozenset[tuple[str, str]]] | None = None,
+    keys: frozenset[str] | None = None,
 ) -> bool:
-    """Whether a record names a removed page, by its URL or by its source id.
-
-    The id is compared together with the host of the record's own URL, so a
-    GitHub repository that shares an `owner/name` with a removed Hugging Face
-    dataset is not affected.
-    """
-    pages, sources = keys if keys is not None else _default_keys()
-    if not url:
-        return False
-    if page_key(url) in pages:
-        return True
-    return bool(source_id) and (_host(url), str(source_id).strip().lower()) in sources
+    """Whether a record's own page is one removed at its author's request."""
+    removed = keys if keys is not None else _default_keys()
+    return bool(page_identity(url, source, source_id) & removed)

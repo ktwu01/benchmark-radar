@@ -322,6 +322,11 @@ def render_markdown(
                     else ""
                 )
                 + (
+                    f"**{suppressed_on_request}** removed at their authors' request → "
+                    if suppressed_on_request
+                    else ""
+                )
+                + (
                     f"**{merged_as_duplicate}** duplicate observations merged → "
                     if merged_as_duplicate
                     else ""
@@ -335,11 +340,6 @@ def render_markdown(
                 + (
                     f"**{suppressed_self}** self-referential records excluded → "
                     if suppressed_self
-                    else ""
-                )
-                + (
-                    f"**{suppressed_on_request}** removed at their authors' request → "
-                    if suppressed_on_request
                     else ""
                 )
                 + (f"**{uncategorized}** uncategorized → " if uncategorized else "")
