@@ -1,0 +1,14 @@
+/* Discovery record pages (record_pages.py). One shared file keeps each of the
+   tens of thousands of pages small. */
+body { margin: 0; font-family: Avenir Next, Avenir, Segoe UI, sans-serif;
+  color: #15242a; line-height: 1.55; }
+header, main { max-width: 820px; margin: 0 auto; padding: 1rem; }
+header { border-bottom: 1px solid #bdc9ce; }
+header a { font-weight: 600; text-decoration: none; }
+h1 { font-size: 1.7rem; margin: 0.5rem 0; word-break: break-word; }
+.lede { color: #5f7078; font-size: 1.05rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1rem; }
+dt { font-weight: 600; }
+dd { margin: 0; word-break: break-word; }
+.correct { border: 1px solid #bdc9ce; border-radius: 8px; padding: 0.75rem 1rem;
+  margin: 1.5rem 0; }

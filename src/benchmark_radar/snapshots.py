@@ -32,6 +32,7 @@ from .kw_bench_tracks import classification_layer, derive_tracks
 from .model_cards import DEFAULT_REGISTRY_PATH, adoption_rank, load_registry
 from .models import RadarItem, RadarRun
 from .pipeline import match_phrase, match_proximity_rule, score_evidence_and_adoption
+from .record_pages import write_record_pages
 from .release_leaderboard import (
     SIGNAL_SOURCES,
     SIGNAL_VALUE_KINDS,
@@ -1792,6 +1793,9 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         "organizations",
         "event_kind",
         "published_at",
+        # A Zenodo deposit is dated by when it was created; these say so.
+        "published_basis",
+        "published_source_value",
         "updated_at",
         "discovered_at",
         "observed_at",
@@ -1933,7 +1937,8 @@ def rebuild_dashboard(
         window_path = output.with_name(f"{output.stem}-window-{window_days}d{output.suffix}")
         _write_json(window_path, dashboard_window(value, window_days), indent=None)
     search_path = output.with_name(f"{output.stem}-search{output.suffix}")
-    write_search_index(search_path, value, dashboard_search_index(value)["observations"])
+    search_rows = dashboard_search_index(value)["observations"]
+    write_search_index(search_path, value, search_rows)
     # The record-count badge lives beside radar.json so it deploys with the same
     # dashboard build and can never report a corpus newer than the page it sits
     # on. It is the single self-describing "how much have we collected" signal
@@ -1988,6 +1993,9 @@ def rebuild_dashboard(
             articles_dir=sitemap_output.parent.parent / "data" / "blog_posts",
         )
         blog_entries = blog["sitemap_entries"]
+        # One page per record search can find, with its own sitemap index that
+        # robots.txt names, so the main sitemap stays under its URL limit.
+        write_record_pages(search_rows, sitemap_output.parent)
     write_sitemap(
         snapshots,
         sitemap_output,
