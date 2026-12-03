@@ -259,6 +259,43 @@ def test_dollar_signs_that_are_not_math_stay_escaped(text: str) -> None:
     assert escaped.count(r"\$") == text.count("$")
 
 
+@pytest.mark.parametrize(
+    "title",
+    [
+        r"$\input{secrets}$ Bench",
+        r"$\csname x\endcsname$ Bench",
+        r"$\def\x{1}$ Bench",
+        r"$\write18{rm}$ Bench",
+        r"$\mathbb{R}$ Bench",
+    ],
+    ids=["input", "csname", "def", "write18", "needs-a-package"],
+)
+def test_a_math_span_with_a_command_off_the_list_is_escaped_as_text(title: str) -> None:
+    # Titles come from outside metadata and researchers compile the output, so
+    # only listed commands survive; anything else must print, not run.
+    escaped = latex_escape(title)
+    assert "ensuremath" not in escaped
+    command = title.split("$")[1].split("{")[0]
+    assert command not in escaped
+    assert r"\textbackslash{}" in escaped
+
+
+@pytest.mark.parametrize(
+    ("tex_title", "unicode_title"),
+    [(r"Sci$Π$vot", "SciΠvot"), (r"$\Pi$vot", "Πvot")],
+    ids=["unicode-greek-in-math", "command"],
+)
+def test_greek_inside_math_matches_greek_outside_it(tex_title: str, unicode_title: str) -> None:
+    assert latex_escape(tex_title) == latex_escape(unicode_title)
+
+
+def test_whole_words_set_in_math_are_kept_as_math() -> None:
+    title = r"EXAM$^2$: $\underline{Ex}tending$ $Understanding$ $in$ $Analysis$"
+    escaped = latex_escape(title)
+    assert r"\$" not in escaped
+    assert escaped.count(r"\ensuremath{") == title.count("$") // 2
+
+
 def test_bibtex_title_carries_tex_math_as_math() -> None:
     entry = {
         "cite_key": "taurec",

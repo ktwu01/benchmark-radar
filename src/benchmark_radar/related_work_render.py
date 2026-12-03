@@ -74,28 +74,90 @@ def _latex_char(char: str) -> str:
 # Inline math an arXiv title already writes in TeX, such as `$\tau$-Bench`.
 # Escaping it would print the dollar signs and the command literally (#1445).
 _INLINE_MATH = re.compile(r"(?<!\\)\$([^$\n]+?)(?<!\\)\$")
+# Titles come from outside scholarly metadata and the output is compiled by the
+# researcher, so a math span keeps only commands from this list. Each works in
+# plain LaTeX math mode without extra packages; anything else, such as
+# `\input`, or `\mathbb` which needs amssymb, makes the whole span escaped as
+# text instead.
+_MATH_COMMANDS = frozenset(
+    [
+        *_LOWER_GREEK.values(),
+        *_UPPER_GREEK,
+        *"varepsilon vartheta varpi varrho varphi".split(),
+        *"mathcal mathrm mathbf mathit mathsf mathtt".split(),
+        *"textrm textit textbf texttt underline overline bar hat tilde vec dot".split(),
+        *"times cdot circ infty neq leq geq le ge ll gg pm mp sim approx equiv".split(),
+        *"propto to rightarrow leftarrow Rightarrow ldots cdots dots prime star".split(),
+        *"ast partial nabla in notin cup cap log exp sqrt frac sum prod lim max min".split(),
+    ]
+)
+# amsmath's `\text` is the same as the kernel's `\textrm` here.
+_MATH_RENAMES = {"text": "textrm"}
+_MATH_PLAIN = frozenset(
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 +-=()[],./'|<>!:;^_{}"
+)
+_MATH_MAX_LENGTH = 80
+
+
+def _math_greek(char: str) -> str | None:
+    """A Unicode Greek letter inside math as its command, or a Latin lookalike."""
+    if char in _LOWER_GREEK:
+        return f"\\{_LOWER_GREEK[char]}"
+    name = unicodedata.name(char, "")
+    if name.startswith("GREEK CAPITAL LETTER ") and name.count(" ") == 3:
+        letter = name.rsplit(" ", 1)[-1].capitalize()
+        if letter in _UPPER_GREEK:
+            return f"\\{letter}"
+        return _LATIN_LOOKALIKE.get(letter)
+    return None
 
 
 def _math_body(body: str) -> str | None:
-    """The body of a `$...$` span if it is unmistakably math, else None.
+    """The TeX for a `$...$` span if it is unmistakably safe math, else None.
 
     Prose that happens to hold two dollar signs ("$5 and $10") must stay
-    escaped, so a span counts only when it is a short variable such as the `k`
-    in `$k$-NN` or uses TeX syntax (a command, a sub- or superscript, or a
-    group); when it does not start or end with a space as a price range
-    would; when it is plain ASCII; and when its braces balance, since an
+    escaped, so a span counts only when it is letters alone (a variable such as
+    the `k` in `$k$-NN`, or a word set in math), holds a Greek letter, or uses
+    TeX syntax (a command, a sub- or superscript, or a group). It must not start
+    or end with a space as a price range would, must be short, must use only
+    allowed commands and characters, and must balance its braces, since an
     unbalanced `{` would break the BibTeX field around it.
     """
-    if body != body.strip() or not body.isascii():
+    if body != body.strip() or len(body) > _MATH_MAX_LENGTH:
         return None
-    if not re.fullmatch(r"[A-Za-z]{1,3}", body) and not re.search(r"[\\^_{]", body):
+    if not (body.isalpha() or re.search(r"[\\^_{]", body)):
         return None
+    out: list[str] = []
     depth = 0
-    for char in body:
-        depth += {"{": 1, "}": -1}.get(char, 0)
-        if depth < 0:
-            return None
-    return body if depth == 0 else None
+    index = 0
+    while index < len(body):
+        char = body[index]
+        if char == "\\":
+            command = re.match(r"[A-Za-z]+", body[index + 1 :])
+            if command is None:
+                return None
+            name = _MATH_RENAMES.get(command.group(), command.group())
+            if name not in _MATH_COMMANDS:
+                return None
+            out.append(f"\\{name}")
+            index += 1 + len(command.group())
+            continue
+        if char in _MATH_PLAIN:
+            depth += {"{": 1, "}": -1}.get(char, 0)
+            if depth < 0:
+                return None
+            out.append(char)
+        else:
+            greek = _math_greek(char)
+            if greek is None:
+                return None
+            # A space ends the command name before a following letter
+            # (`\Pi x`, not `\Pix`); TeX ignores it in math.
+            following = body[index + 1 : index + 2]
+            separator = " " if greek.startswith("\\") and following.isalpha() else ""
+            out.append(greek + separator)
+        index += 1
+    return "".join(out) if depth == 0 else None
 
 
 def _escape_text(value: str) -> str:
