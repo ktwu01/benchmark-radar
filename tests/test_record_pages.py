@@ -95,3 +95,9 @@ def test_empty_population_never_wipes_published_pages(tmp_path):
     write_record_pages([_github("o/r")], tmp_path)
     assert write_record_pages([], tmp_path)["page_count"] == 0
     assert (tmp_path / "records/github/o/r/index.html").is_file()
+
+
+def test_a_deposit_date_is_not_shown_as_a_plain_publication_date():
+    item = _github("o/r", published_at="2026-11-07T00:00:00+00:00")
+    item.update(published_basis="created", published_source_value="2020-12")
+    assert "source publication_date was 2020-12" in page_html("github/o/r", item)

@@ -155,7 +155,16 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
         facts.append(("Categories", _esc(", ".join(categories))))
     published = _day(item.get("published_at"))
     if published:
-        facts.append(("Published", published))
+        # Same wording as publishedDateNote in app.js: a deposit's creation
+        # date is not the date the work was published.
+        if item.get("published_basis") == "created":
+            source_value = item.get("published_source_value")
+            published += (
+                f" (dated by deposition created; source publication_date was {source_value})"
+                if source_value
+                else " (dated by deposition created; no publication_date supplied)"
+            )
+        facts.append(("Published", _esc(published)))
     seen = _day(item.get("snapshot_date"))
     if seen:
         facts.append(("Last seen by the radar", seen))

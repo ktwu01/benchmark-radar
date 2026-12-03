@@ -1793,6 +1793,9 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         "organizations",
         "event_kind",
         "published_at",
+        # A Zenodo deposit is dated by when it was created; these say so.
+        "published_basis",
+        "published_source_value",
         "updated_at",
         "discovered_at",
         "observed_at",
