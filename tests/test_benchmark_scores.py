@@ -609,6 +609,45 @@ def test_publisher_scores_preserve_evaluator_and_documents_through_normalization
     assert vendor["measured_by"] == vendor["organization"]
 
 
+def test_a_named_evaluator_is_credited_instead_of_the_document_publisher():
+    # A publisher's paper can report runs another team carried out. Where a row
+    # names that team, the page credits it as the measurer, while the document
+    # stays the publisher's.
+    from benchmark_radar.catalog_reports import normalize_reports
+
+    registry = load_registry()
+    scores = load_scores()
+    named = [
+        row
+        for row in scores["results"]
+        if row["measurement_kind"] == "benchmark_publisher_run" and row.get("measured_by")
+    ]
+    assert named, "no shipped publisher-run row names its evaluator"
+    publishers = {
+        str(document["id"]): document["publisher"]
+        for document in registry.get("source_documents", [])
+        if document.get("publisher")
+    }
+    normalized = normalize_reports(registry, scores)
+    for row in named:
+        observation = next(
+            obs
+            for obs in normalized["score_observations"]
+            if obs["source_id"] == row["source_id"] and obs["model_name"] == row["model"]
+        )
+        assert observation["measured_by"] == row["measured_by"]
+        assert observation["measured_by"] != publishers[row["source_id"]]
+        assert observation["reported_by"] == "third_party"
+
+
+def test_measured_by_is_rejected_on_a_self_reported_score(tmp_path):
+    # A vendor's own score was measured by the vendor; naming someone else
+    # would contradict the row's kind.
+    path = write_scores(tmp_path, minimal_scores(results=[result(measured_by="Someone Else")]))
+    with pytest.raises(BenchmarkScoreError, match="measured_by"):
+        load_scores(path)
+
+
 @pytest.mark.parametrize("overrides", [{"publisher": None}, {"document_type": "model_card"}])
 def test_publisher_runs_require_a_named_benchmark_publisher(tmp_path, overrides):
     path = write_scores(

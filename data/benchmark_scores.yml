@@ -63,6 +63,11 @@
 # in the comparison. Those rows are recorded with reported_by set and are marked
 # in the UI rather than silently mixed in.
 #
+# `measured_by` is optional and only allowed on `benchmark_publisher_run` rows.
+# It names the team that ran the models when that is not the publisher of the
+# document, such as an evaluation partner whose runs the publisher's paper
+# reports. Without it, the document's publisher is credited as the measurer.
+#
 # A NOTE ON PRECISION
 #
 # GPQA Diamond has 198 items, so single-run accuracy can only land on multiples
@@ -617,7 +622,7 @@ benchmarks:
     unit: percent
 
   - benchmark_id: vibench_2
-    metric: pass_at_1
+    metric: pass@1
     direction: higher_is_better
     unit: percent
 
@@ -9107,6 +9112,8 @@ results:
   # +/-10 points, so close rows such as Sol and Astra overlap. The table writes
   # "Opus 5.5" and "Sonnet 5.5"; the rows use the registry's "Claude" names, and
   # DeepSeek and GLM keep the registry's hyphenated spelling.
+  # The paper is Replit's, but Fireworks ran the models, so each row names
+  # Fireworks in `measured_by` and the page credits it as the measurer.
   - benchmark_id: vibench_2
     instrument: vibench_2_0_17_products
     protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
@@ -9117,6 +9124,7 @@ results:
     value: 64.7
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+    measured_by: Fireworks
   - benchmark_id: vibench_2
     instrument: vibench_2_0_17_products
     protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
@@ -9127,6 +9135,7 @@ results:
     value: 60.3
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+    measured_by: Fireworks
   - benchmark_id: vibench_2
     instrument: vibench_2_0_17_products
     protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
@@ -9137,6 +9146,7 @@ results:
     value: 48.5
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+    measured_by: Fireworks
   - benchmark_id: vibench_2
     instrument: vibench_2_0_17_products
     protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
@@ -9147,6 +9157,7 @@ results:
     value: 19.1
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+    measured_by: Fireworks
   - benchmark_id: vibench_2
     instrument: vibench_2_0_17_products
     protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
@@ -9157,6 +9168,7 @@ results:
     value: 1.5
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+    measured_by: Fireworks
   - benchmark_id: vibench_2
     instrument: vibench_2_0_17_products
     protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
@@ -9167,6 +9179,7 @@ results:
     value: 0.0
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+    measured_by: Fireworks
   - benchmark_id: vibench_2
     instrument: vibench_2_0_17_products
     protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
@@ -9177,6 +9190,7 @@ results:
     value: 0.0
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+    measured_by: Fireworks
   - benchmark_id: vibench_2
     instrument: vibench_2_0_17_products
     protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
@@ -9187,6 +9201,7 @@ results:
     value: 0.0
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+    measured_by: Fireworks
   - benchmark_id: vibench_2
     instrument: vibench_2_0_17_products
     protocol: "Fireworks independent runs on release 2.0.1.beta; OpenHands-based harness, medium reasoning effort; 4 builds per product; Opus 5.5 grader; pass@1"
@@ -9197,6 +9212,7 @@ results:
     value: 0.0
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+    measured_by: Fireworks
   # accelerate_bench: the README leaderboard at d53a88a (paper Table 1, v1.1).
   # Names keep the table's spelling except Hy4-Preview, which the registry
   # spells "Hy4 preview". Hy4 is a separate release with its own row. GLM
