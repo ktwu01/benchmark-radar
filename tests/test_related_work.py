@@ -220,6 +220,59 @@ def test_latex_escape(text: str, expected: str) -> None:
     assert latex_escape(text) == expected
 
 
+@pytest.mark.parametrize(
+    ("tex_title", "unicode_title"),
+    [
+        (r"$\tau$-Rec-Books", "τ-Rec-Books"),
+        (r"$\alpha$-Bench and $\Delta$-Eval", "α-Bench and Δ-Eval"),
+    ],
+    ids=["tau", "two-spans"],
+)
+def test_a_title_written_in_tex_math_escapes_like_its_unicode_form(
+    tex_title: str, unicode_title: str
+) -> None:
+    # #1445: arXiv writes `$\tau$`, the catalog writes `τ`. Both must typeset
+    # the same symbol, not print the dollar signs and command literally.
+    assert latex_escape(tex_title) == latex_escape(unicode_title)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [r"$k$-NN Retrieval", r"$\mathcal{O}(n^2)$ Scaling", r"$x_i$ and $y^2$"],
+    ids=["single-letter", "command-and-group", "sub-and-superscript"],
+)
+def test_tex_math_in_a_title_is_kept_as_math(title: str) -> None:
+    escaped = latex_escape(title)
+    assert r"\$" not in escaped
+    assert r"\textbackslash" not in escaped
+    assert escaped.count(r"\ensuremath{") == title.count("$") // 2
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["Costs $5 and $10 a run", "Pay $5-$10", r"A $\frac{a$ bad span", "$ x $ spaced"],
+    ids=["price-range", "price-dash", "unbalanced-brace", "padded-span"],
+)
+def test_dollar_signs_that_are_not_math_stay_escaped(text: str) -> None:
+    escaped = latex_escape(text)
+    assert "ensuremath" not in escaped
+    assert escaped.count(r"\$") == text.count("$")
+
+
+def test_bibtex_title_carries_tex_math_as_math() -> None:
+    entry = {
+        "cite_key": "taurec",
+        "name": r"$\tau$-Rec-Books: A Benchmark",
+        "authors": ["A. Author"],
+        "year": 2026,
+        "arxiv_id": "2611.04459",
+        "url": None,
+    }
+    title = next(line for line in related_work._bibtex(entry).splitlines() if "title" in line)
+    assert latex_escape("τ") in title
+    assert r"\$" not in title
+
+
 def test_cli_bibtex_output_is_parseable_and_keeps_choice_prompt_on_stderr(
     tmp_path: Path, capsys
 ) -> None:

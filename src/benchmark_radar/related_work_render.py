@@ -71,9 +71,52 @@ def _latex_char(char: str) -> str:
     return ""
 
 
+# Inline math an arXiv title already writes in TeX, such as `$\tau$-Bench`.
+# Escaping it would print the dollar signs and the command literally (#1445).
+_INLINE_MATH = re.compile(r"(?<!\\)\$([^$\n]+?)(?<!\\)\$")
+
+
+def _math_body(body: str) -> str | None:
+    """The body of a `$...$` span if it is unmistakably math, else None.
+
+    Prose that happens to hold two dollar signs ("$5 and $10") must stay
+    escaped, so a span counts only when it is a short variable such as the `k`
+    in `$k$-NN` or uses TeX syntax (a command, a sub- or superscript, or a
+    group); when it does not start or end with a space as a price range
+    would; when it is plain ASCII; and when its braces balance, since an
+    unbalanced `{` would break the BibTeX field around it.
+    """
+    if body != body.strip() or not body.isascii():
+        return None
+    if not re.fullmatch(r"[A-Za-z]{1,3}", body) and not re.search(r"[\\^_{]", body):
+        return None
+    depth = 0
+    for char in body:
+        depth += {"{": 1, "}": -1}.get(char, 0)
+        if depth < 0:
+            return None
+    return body if depth == 0 else None
+
+
+def _escape_text(value: str) -> str:
+    return "".join(_latex_char(char) for char in value)
+
+
 def latex_escape(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).replace("\u2026", "...")
-    return re.sub(r" {2,}", " ", "".join(_latex_char(char) for char in value)).strip()
+    parts: list[str] = []
+    cursor = 0
+    for match in _INLINE_MATH.finditer(value):
+        body = _math_body(match.group(1))
+        if body is None:
+            continue
+        parts.append(_escape_text(value[cursor : match.start()]))
+        # The same form a Unicode Greek letter gets, so `$\tau$` and `τ`
+        # typeset alike in every engine.
+        parts.append(f"\\ensuremath{{{body}}}")
+        cursor = match.end()
+    parts.append(_escape_text(value[cursor:]))
+    return re.sub(r" {2,}", " ", "".join(parts)).strip()
 
 
 def _sentence(entry: dict[str, Any], *, natbib: bool) -> str:
