@@ -4,3 +4,5 @@ Allow: /
 # The sitemap is regenerated on every dashboard build, so it can never list a
 # view the deployed site does not serve.
 Sitemap: https://benchmark-radar.org/sitemap.xml
+# One page per discovery record, listed apart so each sitemap stays under its URL limit.
+Sitemap: https://benchmark-radar.org/sitemap-records.xml

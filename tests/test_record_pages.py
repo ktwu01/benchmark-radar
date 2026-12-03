@@ -1,0 +1,97 @@
+from urllib.parse import parse_qs, urlsplit
+from xml.etree import ElementTree as ET
+
+from benchmark_radar.feed import SITE_URL
+from benchmark_radar.record_pages import (
+    assign_slugs,
+    base_slug,
+    page_html,
+    write_record_pages,
+)
+
+NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+
+def _github(source_id, date="2026-11-10", **extra):
+    return {
+        "observation_kind": "evidence",
+        "source": "GitHub",
+        "source_id": source_id,
+        "title": source_id,
+        "url": f"https://github.com/{source_id}",
+        "snapshot_date": date,
+        "discovered_at": f"{date}T13:00:00+00:00",
+        **extra,
+    }
+
+
+def test_github_record_slug_matches_the_repository_path():
+    assert base_slug(_github("STU-4202626/EdgeAI-Performance-Analysis")) == (
+        "github/stu-4202626/edgeai-performance-analysis"
+    )
+
+
+def test_unsafe_id_characters_never_reach_the_path():
+    slug = base_slug({"source": "First-party feed", "source_id": "../a b:<x>/?p=1"})
+    assert ".." not in slug
+    assert all(char.isalnum() or char in "-._/" for char in slug)
+
+
+def test_a_record_seen_once_more_keeps_one_page():
+    rows = [
+        _github("o/r", "2026-11-01", summary="old"),
+        _github("o/r", "2026-11-10", summary="new"),
+    ]
+    assigned = assign_slugs(rows)
+    assert len(assigned) == 1
+    assert assigned[0][1]["summary"] == "new"
+
+
+def test_a_later_case_variant_cannot_take_an_earlier_address():
+    earlier = _github("Owner/Repo", "2026-08-01")
+    later = _github("owner/repo", "2026-09-01")
+    slugs = dict((item["source_id"], slug) for slug, item in assign_slugs([later, earlier]))
+    assert slugs["Owner/Repo"] == "github/owner/repo"
+    assert slugs["owner/repo"] != "github/owner/repo"
+
+
+def test_page_links_the_record_and_a_prefilled_correction():
+    slug = "github/o/r"
+    html = page_html(slug, _github("o/r", summary="A <b>bench</b>", total_score=26.66))
+    assert f'<link rel="canonical" href="{SITE_URL}/records/{slug}/">' in html
+    assert "&lt;b&gt;bench&lt;/b&gt;" in html
+    correction = next(part.split('"')[0] for part in html.split('href="') if "issues/new" in part)
+    query = parse_qs(urlsplit(correction.replace("&amp;", "&")).query)
+    assert query["template"] == ["report.yml"]
+    assert query["where"] == [f"{SITE_URL}/records/{slug}/"]
+
+
+def test_missing_values_are_left_out():
+    html = page_html("github/o/r", _github("o/r"))
+    assert "Radar score" not in html
+    assert "Authors" not in html
+
+
+def test_written_pages_and_sitemap_cover_every_record(tmp_path):
+    rows = [_github(f"o/r{n}") for n in range(3)]
+    report = write_record_pages(rows, tmp_path)
+    assert report["page_count"] == 3
+    index = ET.parse(tmp_path / "sitemap-records.xml").getroot()
+    parts = [node.text for node in index.findall("sm:sitemap/sm:loc", NS)]
+    assert parts == [f"{SITE_URL}/sitemap-records-1.xml"]
+    urls = [
+        node.text
+        for node in ET.parse(tmp_path / "sitemap-records-1.xml")
+        .getroot()
+        .findall("sm:url/sm:loc", NS)
+    ]
+    assert len(urls) == 3
+    for url in urls:
+        path = url.removeprefix(SITE_URL).strip("/")
+        assert (tmp_path / path / "index.html").is_file()
+
+
+def test_empty_population_never_wipes_published_pages(tmp_path):
+    write_record_pages([_github("o/r")], tmp_path)
+    assert write_record_pages([], tmp_path)["page_count"] == 0
+    assert (tmp_path / "records/github/o/r/index.html").is_file()
