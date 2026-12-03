@@ -18,6 +18,7 @@ from .benchmark_attention import collect_benchmark_attention
 from .corpus import exact_artifact_keys
 from .describe import clean_card_text, strip_title_echo
 from .models import RadarItem, RadarRun, SourceHealth, digest_evidence_version
+from .removed_records import REMOVED_ON_REQUEST_LABEL, is_removed_on_request
 from .sources import FUTURE_QUARANTINE_TOLERANCE, SOURCE_FETCHERS, collection_method
 
 TRACKING_PARAMETERS = {"ref", "source", "utm_campaign", "utm_content", "utm_medium", "utm_source"}
@@ -388,6 +389,8 @@ def score_item(
     ]
     if is_self_reference(item):
         item.suppression_reasons.append(rubric.SELF_REFERENCE_LABEL)
+    if is_removed_on_request(item.url, item.source_id):
+        item.suppression_reasons.append(REMOVED_ON_REQUEST_LABEL)
 
     activity_at = item.updated_at or item.published_at
     age_hours = max(0.0, (now - activity_at).total_seconds() / 3600)
@@ -735,13 +738,23 @@ def _score_and_select(
     # a record at the same gate, but billing "this project's own repository" to
     # `suppressed_low_value` would report a credibility rule as a taxonomy
     # judgement and make the low-value count untrue.
+    # A record removed at its author's request is counted apart too, and before
+    # self-reference, so each suppressed record keeps exactly one reason.
+    suppressed_on_request = sum(
+        1 for item in scored if REMOVED_ON_REQUEST_LABEL in item.suppression_reasons
+    )
     suppressed_self_reference = sum(
-        1 for item in scored if rubric.SELF_REFERENCE_LABEL in item.suppression_reasons
+        1
+        for item in scored
+        if REMOVED_ON_REQUEST_LABEL not in item.suppression_reasons
+        and rubric.SELF_REFERENCE_LABEL in item.suppression_reasons
     )
     suppressed_low_value = sum(
         1
         for item in scored
-        if rubric.SELF_REFERENCE_LABEL not in item.suppression_reasons and item.suppression_reasons
+        if item.suppression_reasons
+        and REMOVED_ON_REQUEST_LABEL not in item.suppression_reasons
+        and rubric.SELF_REFERENCE_LABEL not in item.suppression_reasons
     )
     uncategorized = sum(
         1
@@ -779,6 +792,8 @@ def _score_and_select(
         "suppressed_low_value": suppressed_low_value,
         # This project's own repository, removed from its own ranking (#278).
         "suppressed_self_reference": suppressed_self_reference,
+        # Listed in data/removed_records.yml at the author's request (#1438).
+        "suppressed_on_request": suppressed_on_request,
         # Deprecated compatibility field. Scores no longer suppress records.
         "suppressed_below_minimum": 0,
         # Matched no taxonomy category and was not explicitly watchlisted.

@@ -1761,6 +1761,7 @@ def test_the_eligibility_counters_sum_to_the_drop():
     parts = (
         selection["suppressed_low_value"]
         + selection["suppressed_self_reference"]
+        + selection["suppressed_on_request"]
         + selection["suppressed_uncategorized"]
     )
     assert gap == parts
@@ -1826,6 +1827,7 @@ def test_the_funnel_reconciles_when_nothing_is_eligible():
     assert (
         selection["suppressed_low_value"]
         + selection["suppressed_self_reference"]
+        + selection["suppressed_on_request"]
         + selection["suppressed_uncategorized"]
         == selection["scored"]
     )
@@ -1945,6 +1947,44 @@ def test_self_exclusion_takes_precedence_over_other_suppression_reasons():
     assert selection["suppressed_self_reference"] == 1
     assert selection["suppressed_low_value"] == 0
     assert selection["scored"] - selection["eligible"] == 1
+
+
+def test_a_record_removed_at_its_authors_request_is_not_published_again():
+    """Issue #1438: a removed record must not return with a later crawl.
+
+    The removed page comes from the shipped removal list, so the test follows
+    whatever is listed there rather than a copy of it.
+    """
+    from benchmark_radar.removed_records import load_removed_records
+
+    removed_url = str(load_removed_records()[0]["url"])
+    removed = _fresh(
+        source="Hugging Face",
+        source_id=removed_url.split("/datasets/", 1)[-1],
+        url=removed_url,
+        title="Benchmark evaluation dataset",
+    )
+    kept = _fresh(source_id="keep", title="Benchmark evaluation dataset")
+
+    retained, selection = _score_and_select(
+        [removed, kept],
+        _funnel_config(),
+        now=FUNNEL_NOW,
+        fetched_count=2,
+        suppressed_count=0,
+    )
+
+    assert [item.source_id for item in retained] == ["keep"]
+    assert selection["suppressed_on_request"] == 1
+    # Billed to its own counter, so the funnel still reconciles.
+    assert selection["suppressed_low_value"] == 0
+    assert selection["suppressed_self_reference"] == 0
+    assert selection["scored"] - selection["eligible"] == (
+        selection["suppressed_low_value"]
+        + selection["suppressed_self_reference"]
+        + selection["suppressed_on_request"]
+        + selection["suppressed_uncategorized"]
+    )
 
 
 def test_self_exclusion_matches_the_repository_not_the_name():

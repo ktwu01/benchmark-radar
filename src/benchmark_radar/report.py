@@ -291,6 +291,8 @@ def render_markdown(
         # Absent from snapshots written before scoring v4, where self-records
         # were simply ranked; `or 0` keeps those funnels rendering unchanged.
         suppressed_self = int(selection.get("suppressed_self_reference") or 0)
+        # Absent before #1438; `or 0` keeps older funnels unchanged.
+        suppressed_on_request = int(selection.get("suppressed_on_request") or 0)
         uncategorized = int(selection.get("suppressed_uncategorized") or 0)
         if "eligible" in selection:
             eligible = int(selection.get("eligible") or 0)
@@ -333,6 +335,11 @@ def render_markdown(
                 + (
                     f"**{suppressed_self}** self-referential records excluded → "
                     if suppressed_self
+                    else ""
+                )
+                + (
+                    f"**{suppressed_on_request}** removed at their authors' request → "
+                    if suppressed_on_request
                     else ""
                 )
                 + (f"**{uncategorized}** uncategorized → " if uncategorized else "")

@@ -5589,17 +5589,6 @@
         "value_kind": "rolling_30d"
       },
       {
-        "canonical_artifact_id": "artifact:huggingface:datasets:lanhe6613/d4rt-evaluation-table5-table6-48frames",
-        "last_successful_date": "2026-11-19",
-        "metric": "downloads_30d",
-        "observed_at": "2026-11-24T15:24:28.804124+00:00",
-        "source": "huggingface",
-        "source_url": "https://huggingface.co/datasets/lanhe6613/D4RT-Evaluation-Table5-Table6-48Frames",
-        "status": "stale",
-        "value": 134,
-        "value_kind": "rolling_30d"
-      },
-      {
         "canonical_artifact_id": "artifact:huggingface:datasets:sidg767/when-to-steer-evaluation",
         "metric": "downloads_30d",
         "observed_at": "2026-11-24T15:24:28.804124+00:00",
