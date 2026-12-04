@@ -118367,5 +118367,154 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Josip Vrdoljak",
+          "Manuj Garg",
+          "Akash Singh",
+          "Jalaj Garg",
+          "Alex Yarotsky",
+          "Sam Pigott",
+          "Bas Steunebrink"
+        ],
+        "blurb": "The new “How to Create a Benchmark” paper provides a lifecycle method for agent benchmarks and identifies specific validity failures to audit: incomplete verifiers, exploitable execution harnesses, data contamination, and missing statistical tests.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "data_quality",
+          "agentic"
+        ],
+        "published_at": "2026-12-04T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "How to Create a Benchmark: Benchmark Best Practices in the Agentic Era",
+        "url": "https://arxiv.org/abs/2612.05127"
+      },
+      {
+        "affiliations": [
+          "MaiNLP, LMU Munich, Germany",
+          "Tencent Hunyuan AI Data, China"
+        ],
+        "authors": [
+          "Beiduo Chen",
+          "Muxi Chen",
+          "Wenyu Jiang",
+          "Jianhuan Zhuo",
+          "Tianwen Jiang",
+          "Qiuyong Xiao",
+          "Jihong Zhang",
+          "Barbara Plank"
+        ],
+        "blurb": "MuddleBench is a new 5,383-item benchmark that gives each request four matched versions, independently varying ambiguous wording and whether enough information exists to act.",
+        "categories": [
+          "benchmark",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-04T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness",
+        "url": "https://arxiv.org/abs/2612.05041"
+      },
+      {
+        "affiliations": [
+          "Shanghai Jiao Tong University",
+          "Shanghai Artificial Intelligence Laboratory",
+          "Ant Group"
+        ],
+        "authors": [
+          "Xinhao Song",
+          "Xiaofei Yin",
+          "Yuxuan Xiao",
+          "Ji He",
+          "Lijun Li",
+          "Yan Teng",
+          "Gongshen Liu",
+          "Huijia Zhu",
+          "Jie Li"
+        ],
+        "blurb": "VeilPRBench is a new code-review benchmark containing 192 attack pull requests that resolve their stated issue while introducing logic vulnerabilities, paired with 135 benign repairs across Python, C, and JavaScript projects.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-04T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "VeilPRBench: Can Code Review Agents Catch Vulnerabilities in Pull Requests That Resolve Real Issues?",
+        "url": "https://arxiv.org/abs/2612.05271"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Abdalla Mohamed",
+          "Ahmed Abdelmoneim",
+          "Shahir Daya",
+          "Alexandre Boulenger"
+        ],
+        "blurb": "BankGateBench is a new benchmark for deciding when an individual banking-agent action requires human review.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-04T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "BankGateBench: A Regulation-Grounded Benchmark for Human Escalation in Banking Agents",
+        "url": "https://arxiv.org/abs/2612.04538"
+      },
+      {
+        "affiliations": [
+          "Independent Researcher"
+        ],
+        "authors": [
+          "Prashant Kumar Pathak"
+        ],
+        "blurb": "A new preregistered serving study evaluates cheap benchmark replay by whether it selects the same deployment as live calibration, not merely whether aggregate scores correlate.",
+        "categories": [
+          "benchmark",
+          "evaluation"
+        ],
+        "published_at": "2026-12-04T05:27:42+00:00",
+        "source": "DataCite",
+        "title": "When Does a Cheaper LLM Serving Benchmark Pick the Wrong Deployment? A Preregistered Test Across Models and Engines",
+        "url": "https://doi.org/10.48550/arxiv.2612.04608"
+      },
+      {
+        "affiliations": [
+          "Pennsylvania State University",
+          "Tsinghua University",
+          "Oregon State University"
+        ],
+        "authors": [
+          "Jiale Liu",
+          "Guanguan Ke",
+          "Shaokun Zhang",
+          "Xinchen Zhang",
+          "Huazheng Wang",
+          "Qingyun Wu"
+        ],
+        "blurb": "CADAgentBench is a new mechanical-engineering agent benchmark with interactive three-dimensional rendering and a physics solver.",
+        "categories": [
+          "benchmark",
+          "agentic"
+        ],
+        "published_at": "2026-12-04T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+        "url": "https://arxiv.org/abs/2612.06015"
+      }
+    ],
+    "date": "2026-12-04",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.05127",
+      "https://arxiv.org/abs/2612.05041",
+      "https://arxiv.org/abs/2612.05271"
+    ]
+  },
   "since": "2026-12-02T05:39:07.338789+00:00"
 }
