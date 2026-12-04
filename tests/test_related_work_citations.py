@@ -238,11 +238,14 @@ def test_cli_reuses_legacy_title_from_its_source_text(tmp_path: Path, capsys) ->
 
 def test_bibliography_identity_preserves_math_grouping() -> None:
     existing = rb"@misc{same, title={{\ensuremath{A_{i}B} Bench}}, year={2026}}"
-    same = r"@misc{same, title={\ensuremath{A_{i}B} Bench}, year={2026}}"
+    same = r"@misc{same, title={\ensuremath{A_{i}B} {BENCH}}, year={2026}}"
     other = r"@misc{same, title={\ensuremath{A_{iB}} Bench}, year={2026}}"
+    other_case = r"@misc{same, title={\ensuremath{a_{i}B} Bench}, year={2026}}"
     assert append_missing_bibtex(existing, same) == existing
     with pytest.raises(ValueError, match="BibTeX key collision"):
         append_missing_bibtex(existing, other, source_titles={"same": "$A_{iB}$ Bench"})
+    with pytest.raises(ValueError, match="BibTeX key collision"):
+        append_missing_bibtex(existing, other_case)
 
 
 @pytest.mark.parametrize(

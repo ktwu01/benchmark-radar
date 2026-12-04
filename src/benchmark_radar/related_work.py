@@ -502,21 +502,31 @@ def _bibtex_entries(bibtex: str) -> list[_BibtexEntry]:
 
 
 def _bibtex_title(value: str) -> str:
-    normalized = unicodedata.normalize("NFKC", value).strip()
-    if r"\ensuremath{" in normalized:
-        # The exported title has one outer group for capitalization. Keep
-        # the TeX inside it intact: A_{i}B and A_{iB} name different works.
-        if normalized.startswith("{") and normalized.endswith("}"):
-            depth = 0
-            for match in re.finditer(r"(?<!\\)[{}]", normalized):
-                depth += 1 if match[0] == "{" else -1
-                if depth == 0:
-                    if match.end() == len(normalized):
-                        normalized = normalized[1:-1]
-                    break
-        return " ".join(normalized.split())
-    normalized = normalized.replace("{", "").replace("}", "")
-    return " ".join(normalized.casefold().split())
+    def prose(text: str) -> str:
+        return text.replace("{", "").replace("}", "").casefold()
+
+    normalized = unicodedata.normalize("NFKC", value)
+    parts = []
+    cursor = 0
+    depth = 0
+    # Prose braces protect capitalization; inside math they can change the
+    # formula. Recognize escaped braces without changing the math they enclose.
+    for match in re.finditer(r"\\ensuremath\{|\\.|[{}]", normalized):
+        token = match[0]
+        if token == r"\ensuremath{":
+            if not depth:
+                parts.append(prose(normalized[cursor : match.start()]))
+                cursor = match.start()
+            depth += 1
+        elif depth and token == "{":
+            depth += 1
+        elif depth and token == "}":
+            depth -= 1
+            if not depth:
+                parts.append(normalized[cursor : match.end()])
+                cursor = match.end()
+    parts.append(normalized[cursor:] if depth else prose(normalized[cursor:]))
+    return " ".join("".join(parts).split())
 
 
 def _bibtex_identity(entry: _BibtexEntry) -> dict[str, str]:
