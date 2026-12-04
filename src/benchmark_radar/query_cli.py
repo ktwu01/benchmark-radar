@@ -268,7 +268,7 @@ def _stage_related_work_file(path: Path, content: bytes, mode: int | None) -> Pa
 
 
 def _write_related_work_files(
-    outputs: list[tuple[Path, str, str]],
+    outputs: list[tuple[Path, str, str]], *, source_titles: dict[str, str]
 ) -> set[Path]:
     staged: list[tuple[Path, Path]] = []
     changed: set[Path] = set()
@@ -291,7 +291,7 @@ def _write_related_work_files(
         for path, field, content in outputs:
             existing = path.read_bytes() if path.exists() else b""
             merged = (
-                append_missing_bibtex(existing, content)
+                append_missing_bibtex(existing, content, source_titles=source_titles)
                 if field == "bibtex"
                 else content.encode("utf-8")
             )
@@ -385,7 +385,8 @@ def _related_work_printer(
             for path, field in ((args.tex, "latex"), (args.bib, "bibtex"))
             if path is not None
         ]
-        changed = _write_related_work_files(outputs)
+        source_titles = {entry["cite_key"]: entry["name"] for entry in payload["entries"]}
+        changed = _write_related_work_files(outputs, source_titles=source_titles)
         for path, field, _ in outputs:
             if field != "bibtex":
                 print(f"wrote {field} to {path}", file=sys.stderr)

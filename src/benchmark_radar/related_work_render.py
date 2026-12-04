@@ -341,6 +341,12 @@ def _escape_text(value: str) -> str:
     return "".join(_latex_char(char) for char in value)
 
 
+def latex_escape_plain(value: str) -> str:
+    """Render a title as in exports written before TeX math was recognized."""
+    value = unicodedata.normalize("NFKC", value).replace("\u2026", "...")
+    return re.sub(r" {2,}", " ", _escape_text(value)).strip()
+
+
 def latex_escape(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).replace("\u2026", "...")
     parts: list[str] = []
