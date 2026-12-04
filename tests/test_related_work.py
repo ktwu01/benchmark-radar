@@ -308,7 +308,6 @@ def test_whole_words_set_in_math_are_kept_as_math() -> None:
         r"$x^2^3$ Bench",
         r"$x^2'$ Bench",
         r"$x'_i'$ Bench",
-        r"$\textit{a^b}$ Bench",
         r"${x$ Bench",
     ],
     ids=[
@@ -318,7 +317,6 @@ def test_whole_words_set_in_math_are_kept_as_math() -> None:
         "double-superscript",
         "prime-after-superscript",
         "second-prime-run",
-        "script-inside-text",
         "unclosed-group",
     ],
 )
@@ -341,6 +339,24 @@ def test_incomplete_math_is_escaped_rather_than_breaking_the_compile(title: str)
 )
 def test_complete_math_in_any_valid_spelling_is_kept(title: str) -> None:
     assert latex_escape(title).startswith(r"\ensuremath{")
+
+
+def test_a_text_command_keeps_ordinary_punctuation_as_text() -> None:
+    # A tracked title writes `$\texttt{AMEND++}$`: plain text inside the
+    # command, which must be kept, with text-mode specials escaped.
+    assert latex_escape(r"$\texttt{AMEND++}$: X") == r"\ensuremath{\texttt{AMEND++}}: X"
+    escaped = latex_escape(r"$\textit{a & b_c}$")
+    assert escaped.startswith(r"\ensuremath{\textit{")
+    assert r"\&" in escaped and r"\_" in escaped
+    # A caret inside text is a character to print, not a superscript.
+    assert r"\textasciicircum{}" in latex_escape(r"$\textit{a^b}$")
+
+
+def test_a_root_keeps_its_index() -> None:
+    # `\sqrt[3]{x}` is a cube root; reading `[` as the radicand would typeset
+    # a square root of `[`.
+    assert latex_escape(r"$\sqrt[3]{x}$") == r"\ensuremath{\sqrt[3]{x}}"
+    assert "ensuremath" not in latex_escape(r"$\sqrt[3{x}$")
 
 
 def test_bibtex_title_carries_tex_math_as_math() -> None:

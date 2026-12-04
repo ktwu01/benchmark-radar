@@ -99,16 +99,13 @@ _MATH_UNARY = frozenset(
         *"underline overline bar hat tilde vec dot sqrt".split(),
     ]
 )
-# One argument, set as text: only plain text characters may appear in it.
+# One argument, set as text and escaped like text outside math.
 _MATH_TEXT = frozenset("textrm textit textbf texttt".split())
 _MATH_BINARY = frozenset({"frac"})
 # amsmath's `\text` is the same as the kernel's `\textrm` here.
 _MATH_RENAMES = {"text": "textrm"}
 _MATH_ORDINARY = frozenset(
     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-=()[],./|<>!:;"
-)
-_MATH_TEXT_CHARS = frozenset(
-    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -.,:;!?()/"
 )
 _MATH_MAX_LENGTH = 80
 
@@ -162,12 +159,12 @@ class _MathParser:
             self.index += 1
         return " " if self.index > start else ""
 
-    def _expr(self) -> str:
+    def _expr(self, stops: str = "}") -> str:
         out: list[str] = []
         while True:
             space = self._skip_spaces()
             char = self._peek()
-            if not char or char == "}":
+            if not char or char in stops:
                 return "".join(out)
             out.append(space)
             if char not in "^_'":
@@ -255,15 +252,22 @@ class _MathParser:
         return self._single()
 
     def _text_argument(self) -> str:
+        """A text command's braced argument, escaped like the rest of the title.
+
+        It is set in text mode, so each character goes through the same
+        escaping as text outside math (`AMEND++` stays `AMEND++`, `&` becomes
+        `\\&`). A backslash, brace or dollar sign inside it is not plain text,
+        so the span is rejected instead.
+        """
         self._skip_spaces()
         if self._peek() != "{":
             raise _NotMath
         end = self.body.find("}", self.index)
         text = self.body[self.index + 1 : end] if end != -1 else None
-        if text is None or not set(text) <= _MATH_TEXT_CHARS:
+        if text is None or set(text) & set("\\{}$"):
             raise _NotMath
         self.index = end + 1
-        return "{" + text + "}"
+        return "{" + _escape_text(text) + "}"
 
     def _nucleus(self) -> str:
         char = self._peek()
@@ -274,7 +278,17 @@ class _MathParser:
             name = self._command()
             if name in _MATH_UNARY:
                 self._skip_spaces()
-                return f"\\{name}" + self._braced(self._operand())
+                index = ""
+                if name == "sqrt" and self._peek() == "[":
+                    # `\sqrt[3]{x}`: the optional index, up to the first `]`
+                    # outside a group, as LaTeX reads it.
+                    self.index += 1
+                    index = "[" + self._expr(stops="]") + "]"
+                    if self._peek() != "]":
+                        raise _NotMath
+                    self.index += 1
+                    self._skip_spaces()
+                return f"\\{name}" + index + self._braced(self._operand())
             if name in _MATH_TEXT:
                 return f"\\{name}" + self._text_argument()
             if name in _MATH_BINARY:
