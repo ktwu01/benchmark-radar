@@ -1947,6 +1947,77 @@ def test_self_exclusion_takes_precedence_over_other_suppression_reasons():
     assert selection["scored"] - selection["eligible"] == 1
 
 
+def _removed_dataset_url():
+    from benchmark_radar.removed_records import load_removed_records
+
+    return str(load_removed_records()[0]["url"])
+
+
+def test_a_record_removed_at_its_authors_request_is_not_published_again():
+    """Issue #1438: a removed record must not return with a later crawl.
+
+    The removed page comes from the shipped removal list, so the test follows
+    whatever is listed there rather than a copy of it.
+    """
+    removed_url = _removed_dataset_url()
+    removed = _fresh(
+        source="Hugging Face",
+        source_id=removed_url.split("/datasets/", 1)[-1],
+        url=removed_url,
+        title="Benchmark evaluation dataset",
+    )
+    kept = _fresh(source_id="keep", title="Benchmark evaluation dataset")
+
+    retained, selection = _score_and_select(
+        [removed, kept],
+        _funnel_config(),
+        now=FUNNEL_NOW,
+        fetched_count=2,
+        suppressed_count=0,
+    )
+
+    assert [item.source_id for item in retained] == ["keep"]
+    assert selection["suppressed_on_request"] == 1
+    # Dropped before dedupe, so it is neither merged nor scored.
+    assert selection["merged_as_duplicate"] == 0
+    assert selection["scored"] == 1
+
+
+def test_a_removed_record_cannot_survive_inside_a_merged_record():
+    # A paper that links the removed dataset shares its exact identity, so
+    # deduplication would merge the two. The removed record must be dropped
+    # first, and the paper kept without the link to the removed page.
+    removed_url = _removed_dataset_url()
+    removed = _fresh(
+        source="Hugging Face",
+        source_id=removed_url.split("/datasets/", 1)[-1],
+        url=removed_url,
+        title="Benchmark evaluation dataset",
+        published_at=FUNNEL_NOW - timedelta(hours=1),
+    )
+    paper = _fresh(
+        source="OpenReview",
+        source_id="paper-note",
+        url="https://openreview.net/forum?id=paper-note",
+        title="A benchmark paper with an evaluation dataset",
+        artifact_urls=[removed_url, "https://github.com/example/paper-code"],
+        published_at=FUNNEL_NOW - timedelta(hours=8),
+    )
+
+    retained, selection = _score_and_select(
+        [removed, paper],
+        _funnel_config(),
+        now=FUNNEL_NOW,
+        fetched_count=2,
+        suppressed_count=0,
+    )
+
+    assert [item.source_id for item in retained] == ["paper-note"]
+    assert retained[0].url == "https://openreview.net/forum?id=paper-note"
+    assert retained[0].artifact_urls == ["https://github.com/example/paper-code"]
+    assert selection["suppressed_on_request"] == 1
+
+
 def test_self_exclusion_matches_the_repository_not_the_name():
     """`H20Zhang/Agent-Benchmark-Radar` is a real record in the corpus.
 
