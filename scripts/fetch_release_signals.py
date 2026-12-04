@@ -179,19 +179,25 @@ def refresh_repos(
         return 0, len(pending)
     looked_up = 0
     for repo in pending:
+        previous = rows.get(repo) or {}
         try:
             meta = found.get(repo) or confirm(repo)
             if meta is None:
-                rows[repo] = {
+                row = {
                     "unavailable": True,
                     "placeholder": None,
                     "retrieved_at": today.isoformat(),
                 }
             else:
-                rows[repo] = repo_row(meta, today, list_root=list_root, read_readme=read_readme)
+                row = repo_row(meta, today, list_root=list_root, read_readme=read_readme)
         except (RequestError, OSError) as error:
             print(f"warning: {repo}: {error}", file=sys.stderr)
             continue
+        if previous.get("shipped_from_placeholder") or (
+            row["placeholder"] is False and previous.get("placeholder") is True
+        ):
+            row["shipped_from_placeholder"] = True
+        rows[repo] = row
         looked_up += 1
     return looked_up, len(pending)
 

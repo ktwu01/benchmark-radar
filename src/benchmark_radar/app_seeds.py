@@ -423,7 +423,63 @@ def _latest_releases_seed(dashboard: dict[str, Any]) -> dict[str, str]:
         '<p class="section-note" id="latest-releases-note" aria-live="polite" data-seed>'
         f"{esc(_LATEST_RANKED_NOTE.format(ranked=ranked, total=total))} {esc(scope)}</p>"
     )
+    held_back = _latest_held_back_seed(window)
+    if held_back:
+        seeds[_LATEST_HELD_BACK_ANCHOR] = held_back
     return seeds
+
+
+# renderLatestHeldBack in site/assets/app.js, without a search (#1121): the
+# held-back releases a reader or crawler without scripts would otherwise never
+# see (Codex on #1435). Collapsed, as the script draws it.
+_LATEST_HELD_BACK_ANCHOR = (
+    '<details class="latest-releases-held-back" id="latest-releases-held-back" hidden>\n'
+    '            <summary id="latest-releases-held-back-summary"></summary>\n'
+    '            <p class="section-note" id="latest-releases-held-back-note"></p>\n'
+    '            <ul class="latest-releases-held-back-list" '
+    'id="latest-releases-held-back-list"></ul>\n'
+    "          </details>"
+)
+_HELD_BACK_NOTE = (
+    "Repositories without code or data are checked daily. "
+    "They stay listed after shipping until they qualify for ranking."
+)
+
+
+def _latest_held_back_row(row: dict[str, Any]) -> str:
+    stars = row.get("stars")
+    facts = [
+        "Shipped, limited ranking signals" if row.get("shipped") else "No code or data yet",
+        None if stars is None else ("1 star" if stars == 1 else f"{_num(stars)} stars"),
+        f"released {_utc_medium_date(row['release_date'])}" if row.get("release_date") else None,
+        f"checked {_utc_medium_date(row['checked_at'])}" if row.get("checked_at") else None,
+    ]
+    href = _safe_http_url(row.get("repository_url"))
+    name = esc(str(row.get("name") or ""))
+    label = (
+        f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{name}</a>'
+        if href
+        else f"<span>{name}</span>"
+    )
+    return f"<li>{label}<small>{esc(' · '.join(f for f in facts if f))}</small></li>"
+
+
+def _latest_held_back_seed(window: dict[str, Any]) -> str:
+    rows = window.get("held_back") or []
+    count = int(window.get("held_back_count") or len(rows))
+    if not count:
+        return ""
+    summary = (
+        "1 release awaiting ranking" if count == 1 else f"{_num(count)} releases awaiting ranking"
+    )
+    note = _HELD_BACK_NOTE
+    return (
+        '<details class="latest-releases-held-back" id="latest-releases-held-back" data-seed>'
+        f'<summary id="latest-releases-held-back-summary">{esc(summary)}</summary>'
+        f'<p class="section-note" id="latest-releases-held-back-note">{esc(note)}</p>'
+        '<ul class="latest-releases-held-back-list" id="latest-releases-held-back-list">'
+        f"{''.join(_latest_held_back_row(row) for row in rows)}</ul></details>"
+    )
 
 
 def _leaderboard_seed(

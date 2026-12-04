@@ -2468,3 +2468,20 @@ def test_feed_and_blog_publish_the_same_history_as_the_dashboard(tmp_path, site_
     assert "nvidia/cvdp-benchmark-dataset" in blog_day
     for published in (feed, blog_day):
         assert "HYUKI5" not in published
+
+
+def test_bootstrap_carries_every_held_back_release():
+    """#1121 / Codex on #1435: search finds any held-back release from the
+    bootstrap alone, so it never has to load the full archive."""
+    from benchmark_radar.snapshots import dashboard_bootstrap
+
+    held = [{"name": f"r{i}"} for i in range(25)]
+    window = {"entries": [], "held_back_count": len(held), "held_back": held}
+    dashboard = {
+        "days": [],
+        "corpus": {},
+        "latest_releases_leaderboard": {"default_window": "30d", "windows": {"30d": window}},
+    }
+    boot = dashboard_bootstrap(dashboard)["latest_releases_leaderboard"]["windows"]["30d"]
+    assert boot["held_back"] == held
+    assert boot["held_back_count"] == 25

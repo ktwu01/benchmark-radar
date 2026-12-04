@@ -91,6 +91,25 @@
             }
           }
         }
+      ],
+      "held_back_count": 2,
+      "held_back": [
+        {
+          "canonical_artifact_id": "artifact:github:org/soon",
+          "name": "Soon <Bench>",
+          "release_date": "2026-09-02T08:00:00+00:00",
+          "stars": 1,
+          "repository_url": "https://github.com/org/soon",
+          "checked_at": "2026-09-10"
+        },
+        {
+          "canonical_artifact_id": "artifact:github:org/unsafe",
+          "name": "Unsafe",
+          "release_date": "2026-08-25T00:00:00+00:00",
+          "stars": 1200,
+          "repository_url": "javascript:alert(1)",
+          "checked_at": null
+        }
       ]
     }
   }

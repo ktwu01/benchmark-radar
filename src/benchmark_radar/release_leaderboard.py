@@ -773,6 +773,9 @@ def compute_window_ranking(
             extra["institutions_source_url"] = c.get("institutions_source_url")
         if held_back:
             extra["limited_reason"] = held_back
+        if held_back or not qualifies:
+            if c.get("held_back_check"):
+                extra["repository_check"] = c["held_back_check"]
 
         # Forks are a displayed counter only (#659): carried through to the
         # release row next to stars, never a score component, so no weight,
@@ -831,13 +834,52 @@ def compute_window_ranking(
         round(sum(e["coverage"] for e in all_entries) / len(all_entries), 2) if all_entries else 0.0
     )
 
+    unranked_repositories = [
+        _held_back_row(e)
+        for e in unranked
+        if e.get("limited_reason") == "placeholder_repository"
+        or (
+            not e.get("limited_reason")
+            and (e.get("repository_check") or {}).get("shipped_from_placeholder")
+        )
+    ]
+    unranked_repositories.sort(
+        key=lambda row: (-(row["stars"] or 0), row["release_date"], row["name"])
+    )
+
     return {
         "window_days": window_days,
         "ranked_count": len(ranked),
         "total_cohort_count": len(all_entries),
         "signal_coverage": avg_cov,
         "entries": visible,
+        # Keep repositories searchable through the transition from placeholder
+        # to shipped, including while the ranking signals are still stale.
+        "held_back_count": len(unranked_repositories),
+        "held_back": unranked_repositories,
     }
+
+
+def _held_back_row(entry: dict[str, Any]) -> dict[str, Any]:
+    signal = entry["components"].get("github_stars") or {}
+    # Stars and date from the same repository check when there is one;
+    # otherwise the attention signal's value with its own date (Codex on #1435).
+    check = entry.get("repository_check") or {}
+    if check:
+        stars, checked = check.get("stars"), check.get("checked_at")
+    else:
+        stars, checked = signal.get("value"), signal.get("last_successful_date")
+    row = {
+        "canonical_artifact_id": entry["canonical_artifact_id"],
+        "name": entry["name"],
+        "release_date": entry["release_date"],
+        "stars": stars,
+        "repository_url": signal.get("source_url"),
+        "checked_at": checked,
+    }
+    if check.get("shipped_from_placeholder"):
+        row["shipped"] = True
+    return row
 
 
 def build_latest_releases_leaderboard(
@@ -1001,3 +1043,6 @@ def _attach_release_signals(
     reason = signals.held_back(stars_url)
     if reason:
         candidate["held_back"] = reason
+    check = signals.repo_check(stars_url)
+    if check and (reason or check.get("shipped_from_placeholder")):
+        candidate["held_back_check"] = check

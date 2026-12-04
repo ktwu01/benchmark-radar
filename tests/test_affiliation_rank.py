@@ -22,7 +22,10 @@ from benchmark_radar.affiliation_rank import (
     institution_weights,
     paper_institutions,
 )
-from benchmark_radar.release_leaderboard import AFFILIATION_WEIGHT, compute_window_ranking
+from benchmark_radar.release_leaderboard import (
+    AFFILIATION_WEIGHT,
+    compute_window_ranking,
+)
 from benchmark_radar.release_signals import (
     ReleaseSignals,
     is_placeholder_root,
@@ -171,10 +174,60 @@ def test_placeholder_repository_is_listed_but_not_ranked():
     assert ranking["total_cohort_count"] == 2
 
 
+def test_placeholder_releases_are_listed_apart_beyond_the_top_list():
+    """#1121: radar.json keeps the top entries only, so a placeholder never
+    reached Latest releases. Every window now carries all held-back
+    placeholders, most-starred first, so any of them can be searched
+    (Codex on #1435); the bootstrap trims them (test_snapshots)."""
+    candidates = [_candidate(f"ships{i}", 1000 + i) for i in range(12)]
+    candidates += [_candidate(f"empty{i}", i, placeholder=True) for i in range(25)]
+    # The repository check's stars and date travel together (Codex on #1435).
+    # empty0 has 0 stars in the stale attention signal but 805 at the check.
+    candidates[12]["held_back_check"] = {"stars": 805, "checked_at": "2026-12-01"}
+    archived = _candidate("archived", 999)
+    archived["held_back"] = "repository_archived"
+    ranking = compute_window_ranking(
+        [*candidates, archived], window_days=30, affiliation_weight=AFFILIATION_WEIGHT
+    )
+    names = {entry["name"] for entry in ranking["entries"]}
+    assert not any(name.startswith("empty") for name in names)
+    held = ranking["held_back"]
+    assert ranking["held_back_count"] == len(held) == 25
+    assert [row["stars"] for row in held] == sorted((row["stars"] for row in held), reverse=True)
+    assert held[0] == {
+        "canonical_artifact_id": "artifact:arxiv:empty0",
+        "name": "empty0",
+        "release_date": "2026-11-01T00:00:00+00:00",
+        "stars": 805,
+        "repository_url": "https://github.com/a/b",
+        "checked_at": "2026-12-01",
+    }
+    # Archived and gone repositories are not placeholders: they will not ship.
+    assert "archived" not in {row["name"] for row in held}
+
+
 def test_placeholder_root_detection():
     assert is_placeholder_root(["README.md", "LICENSE", ".gitignore", "assets", "teaser.png"])
     assert is_placeholder_root(["readme.md", "CITATION.cff", ".github", "figures"])
     assert not is_placeholder_root(["README.md", "data"])
+
+
+def test_shipped_repository_remains_searchable_until_its_signals_qualify():
+    shipped = _candidate("shipped", 805)
+    shipped["signals"]["github_stars"]["status"] = "stale"
+    shipped["held_back_check"] = {
+        "shipped_from_placeholder": True,
+        "stars": 805,
+        "checked_at": "2026-12-01",
+    }
+    other = _candidate("ranked", 900)
+    window = compute_window_ranking([other, shipped], window_days=30, top_limit=1)
+    assert [entry["name"] for entry in window["entries"]] == ["ranked"]
+    assert [(row["name"], row["shipped"]) for row in window["held_back"]] == [("shipped", True)]
+    shipped["signals"]["github_stars"]["status"] = "fresh"
+    window = compute_window_ranking([other, shipped], window_days=30, top_limit=2)
+    assert {entry["name"] for entry in window["entries"] if entry["rank"]} == {"shipped", "ranked"}
+    assert window["held_back"] == []
     assert not is_placeholder_root(["README.md", "eval.py"])
     assert not is_placeholder_root(["README.md", "docs"])
     # An empty listing is a placeholder too: nothing shipped.
@@ -319,7 +372,7 @@ def test_repository_checks_classify_every_case():
         # a/renamed moved; the repository endpoint follows the rename.
         return _meta("b/new-name", 40) if repo == "a/renamed" else None
 
-    rows = {}
+    rows = {"a/ships": {"placeholder": True, "retrieved_at": "2026-11-05"}}
     urls = [f"https://github.com/{r}" for r in [*found, "a/renamed", "a/gone"]]
     fetch.refresh_repos(
         urls,
@@ -337,6 +390,7 @@ def test_repository_checks_classify_every_case():
     assert rows["a/drive"]["placeholder"] is False
     assert rows["a/drive"]["data_link"] == "drive.google.com"
     assert rows["a/ships"]["placeholder"] is False
+    assert rows["a/ships"]["shipped_from_placeholder"] is True
     # Above LISTING_MAX_KB a repository is not README-only; no listing call.
     assert rows["a/large"]["placeholder"] is False and "a/large" not in listed
     assert rows["a/old"]["archived"] is True and "a/old" not in listed
@@ -369,6 +423,17 @@ def test_held_back_reasons_and_unknowns(tmp_path):
     assert reason("https://github.com/a/ships") is None
     # Unknown is never a hold-back, and is checked again on the next run.
     assert reason("https://github.com/a/unknown") is None
+    # The day a held-back repository was last checked is shown beside it (#1121).
+    dated = ReleaseSignals(
+        repos={
+            "a/readme": {"placeholder": True, "stars_at_check": 805, "retrieved_at": "2026-12-01"}
+        }
+    )
+    assert dated.repo_check("https://github.com/a/readme") == {
+        "stars": 805,
+        "checked_at": "2026-12-01",
+    }
+    assert dated.repo_check("https://github.com/a/other") == {}
     from datetime import date
 
     today = date(2026, 11, 6)

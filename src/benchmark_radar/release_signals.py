@@ -157,6 +157,22 @@ class ReleaseSignals:
     def is_placeholder(self, url: str | None) -> bool:
         return self.held_back(url) == HELD_BACK_PLACEHOLDER
 
+    def repo_check(self, url: str | None) -> dict[str, Any]:
+        """The star count and day of the last repository check (fetch_release_signals).
+
+        Both come from the same row, so a held-back release shows a star count
+        and the date it was read together (Codex on #1435), never a stale
+        attention value beside a fresh check date.
+        """
+        repo = github_repo(url)
+        row = (self.repos.get(repo) or {}) if repo else {}
+        if not row.get("retrieved_at"):
+            return {}
+        check = {"stars": row.get("stars_at_check"), "checked_at": str(row["retrieved_at"])}
+        if row.get("placeholder") is False and row.get("shipped_from_placeholder"):
+            check["shipped_from_placeholder"] = True
+        return check
+
     def held_back(self, url: str | None) -> str | None:
         """Why a release ranked on this repository is held back, or None."""
         repo = github_repo(url)
