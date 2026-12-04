@@ -356,6 +356,7 @@ def test_a_root_keeps_its_index() -> None:
     # `\sqrt[3]{x}` is a cube root; reading `[` as the radicand would typeset
     # a square root of `[`.
     assert latex_escape(r"$\sqrt[3]{x}$") == r"\ensuremath{\sqrt[3]{x}}"
+    assert latex_escape(r"$\sqrt[\sqrt[3]{x}]{y}$") == r"\ensuremath{\sqrt[{\sqrt[3]{x}}]{y}}"
     assert "ensuremath" not in latex_escape(r"$\sqrt[3{x}$")
 
 

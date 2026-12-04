@@ -289,10 +289,11 @@ class _MathParser:
                 self._skip_spaces()
                 index = ""
                 if name == "sqrt" and self._peek() == "[":
-                    # `\sqrt[3]{x}`: the optional index, up to the first `]`
-                    # outside a group, as LaTeX reads it.
+                    # LaTeX stops at the first ungrouped closing bracket.
+                    # Group the rebuilt index if it contains a nested one.
                     self.index += 1
-                    index = "[" + self._expr(stops="]") + "]"
+                    body = self._expr(stops="]")
+                    index = "[{" + body + "}]" if "]" in body else "[" + body + "]"
                     if self._peek() != "]":
                         raise _NotMath
                     self.index += 1
