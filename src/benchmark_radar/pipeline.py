@@ -18,6 +18,7 @@ from .benchmark_attention import collect_benchmark_attention
 from .corpus import exact_artifact_keys
 from .describe import clean_card_text, strip_title_echo
 from .models import RadarItem, RadarRun, SourceHealth, digest_evidence_version
+from .removed_records import is_removed_on_request
 from .sources import FUTURE_QUARANTINE_TOLERANCE, SOURCE_FETCHERS, collection_method
 
 TRACKING_PARAMETERS = {"ref", "source", "utm_campaign", "utm_content", "utm_medium", "utm_source"}
@@ -587,6 +588,22 @@ def _drop_future_dated_items(
     return accepted, len(items) - len(accepted)
 
 
+def _drop_removed_on_request(items: list[RadarItem]) -> tuple[list[RadarItem], int]:
+    """Drop records removed at their authors' request, and their links (#1438).
+
+    A record whose own page is listed is dropped. A kept record that links a
+    listed page loses that link, so nothing published points at it and the
+    record cannot reach the removed page's attention counters.
+    """
+    kept: list[RadarItem] = []
+    for item in items:
+        if is_removed_on_request(item.url, item.source, item.source_id):
+            continue
+        item.artifact_urls = [url for url in item.artifact_urls if not is_removed_on_request(url)]
+        kept.append(item)
+    return kept, len(items) - len(kept)
+
+
 def _failure_streak_key(layer: str, health: Any) -> str:
     if layer == "producer":
         identity = [layer, health.producer, health.source]
@@ -688,6 +705,9 @@ def _score_and_select(
     # dedupe, which would hide the connector bug this is compensating for.
     titled = [item for item in items if (item.title or "").strip()]
     untitled_count = len(items) - len(titled)
+    # Removed before deduplication: merged into another record, a removed
+    # page would survive as that record's link instead (#1438).
+    titled, suppressed_on_request = _drop_removed_on_request(titled)
     unique = deduplicate(titled)
     scored = apply_watchlist(
         [
@@ -761,6 +781,9 @@ def _score_and_select(
         # connector regresses, so a non-zero value here is the signal that one
         # has, rather than an unexplained gap between fetched and deduplicated.
         "suppressed_untitled": untitled_count,
+        # Listed in data/removed_records.yml at the author's request (#1438),
+        # dropped before dedupe like untitled records.
+        "suppressed_on_request": suppressed_on_request,
         # Multiple source observations absorbed into one surviving artifact.
         "merged_as_duplicate": merged_as_duplicate,
         "deduplicated": len(unique),

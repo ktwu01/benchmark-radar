@@ -1,0 +1,18 @@
+# Records removed from Benchmark Radar at the request of their authors.
+#
+# Each entry names the record's page. The pipeline drops a fetched record whose
+# own page is listed before deduplication, so a later crawl cannot bring it back
+# and a merge cannot hide it inside another record, and it strips listed pages
+# from the links of the records it keeps. The selection funnel counts the drops
+# as `suppressed_on_request`. Pages are compared by exact artifact identity, so
+# a Hugging Face dataset and a Space with the same owner/name stay distinct.
+# The record is also deleted from every committed snapshot, and a test keeps it
+# out of them.
+#
+# Fields: `url` is the record's page; `requested_by` is who asked; `issue` is
+# where the request is recorded; `removed_on` is the date of the change.
+records:
+  - url: https://huggingface.co/datasets/lanhe6613/D4RT-Evaluation-Table5-Table6-48Frames
+    requested_by: the dataset's author (Hugging Face user lanhe6613)
+    issue: 1438
+    removed_on: 2026-12-02

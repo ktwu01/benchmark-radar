@@ -593,16 +593,6 @@
         "value_kind": "rolling_30d"
       },
       {
-        "canonical_artifact_id": "artifact:huggingface:datasets:lanhe6613/d4rt-evaluation-table5-table6-48frames",
-        "metric": "downloads_30d",
-        "observed_at": "2026-11-16T13:13:48.315613+00:00",
-        "source": "huggingface",
-        "source_url": "https://huggingface.co/datasets/lanhe6613/D4RT-Evaluation-Table5-Table6-48Frames",
-        "status": "fresh",
-        "value": 0,
-        "value_kind": "rolling_30d"
-      },
-      {
         "canonical_artifact_id": "artifact:huggingface:datasets:sidg767/when-to-steer-evaluation",
         "metric": "downloads_30d",
         "observed_at": "2026-11-16T13:13:48.315613+00:00",
@@ -75305,51 +75295,6 @@
       "total_score": 45.4,
       "updated_at": "2026-11-14T15:58:56+00:00",
       "url": "https://doi.org/10.5281/zenodo.24223754",
-      "watchlist": null,
-      "watchlist_note": ""
-    },
-    {
-      "adoption_score": 0.0,
-      "artifact_urls": [],
-      "authors": [],
-      "categories": [
-        "evaluation",
-        "dataset"
-      ],
-      "contributing_sources": [],
-      "digest_activity_at": null,
-      "discovered_at": "2026-11-16T13:13:48.315613+00:00",
-      "event_kind": "released",
-      "evidence_score": 40.0,
-      "metrics": {
-        "downloads": 0.0,
-        "likes": 0.0
-      },
-      "organizations": [],
-      "parser_version": "huggingface-hub/2",
-      "published_at": "2026-11-16T12:02:39+00:00",
-      "published_basis": null,
-      "published_source_value": null,
-      "rationale": [
-        "Matched: dataset, evaluat",
-        "Primary record: Hugging Face"
-      ],
-      "raw_payload_hash": "sha256:80c1fb15c704d422169c87e2db153368d0d857f4800f8ea999176fab885efdb3",
-      "recency_score": 99.35861364988426,
-      "recommended": true,
-      "relevance_score": 50.0,
-      "retrieved_at": "2026-11-16T13:13:48.315613+00:00",
-      "score_max": 100.0,
-      "score_version": 6,
-      "source": "Hugging Face",
-      "source_id": "lanhe6613/D4RT-Evaluation-Table5-Table6-48Frames",
-      "source_tags": [],
-      "summary": "D4RT 表 5、表 6 评测数据 用于本项目 D4RT 表 5、表 6 的固定评测子集，依据已完成运行 48CLIP 9Mix NoCropAUG gpu 20261113 的逐序列 manifest 打包。 不包含 TAP-Vid、模型权重或预测结果。 数据集 视频数 输入帧槽位 真实 RGB 帧 有深度 GT 的真实帧 Sintel final 14 672 621 621 KITTI 13 624 624 559 Bonn 5 240 240 237 ScanNet v2 100 4,800 4,800 4,800 Re10K 1,719 82,512 82,512 不适用 合计 1,851 88,848 88,797 6,217 Sintel、ScanNet 在深度、点云和位姿任务中复用，文件仅保存一份。 这是一套项目评测子集及执行约定，不代表原作者发布的官方评测包。 下载和解压 仓库公开可见；数据文件需要仓库所有者手动批准访问申请。批准后使用自己的 HF… See the full description on the dataset page: https://huggingface.co/datasets/lanhe6613/D4RT-Evaluation-Table5-Table6-48Frames.",
-      "suppression_reasons": [],
-      "title": "lanhe6613/D4RT-Evaluation-Table5-Table6-48Frames",
-      "total_score": 45.37,
-      "updated_at": "2026-11-16T12:55:20+00:00",
-      "url": "https://huggingface.co/datasets/lanhe6613/D4RT-Evaluation-Table5-Table6-48Frames",
       "watchlist": null,
       "watchlist_note": ""
     },
