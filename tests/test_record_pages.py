@@ -125,3 +125,17 @@ def test_trimming_a_record_url_reaches_its_owner_listing(tmp_path):
     owner = (tmp_path / "records/github/o/index.html").read_text(encoding="utf-8")
     assert 'href="/records/github/o/r/"' in owner
     assert 'href="/records/github/o/s/"' in owner
+
+
+def test_feed_listing_uses_the_display_name_from_a_url_based_id(tmp_path):
+    name = "Ai2"
+    url = "https://allenai.org/blog/xybench"
+    row = {"source": "First-party feed", "source_id": f"{name}:{url}", "url": url}
+    write_record_pages([row], tmp_path)
+    slug = base_slug(row)
+    for depth in range(2, len(slug.split("/"))):
+        prefix = "/".join(slug.split("/")[:depth])
+        listing = (tmp_path / "records" / prefix / "index.html").read_text(encoding="utf-8")
+        heading = listing.split("<h1>", 1)[1].split("</h1>", 1)[0]
+        assert heading.split()[0] == name
+        assert f'href="/records/{slug}/"' in listing

@@ -428,7 +428,9 @@ def _prefix_pages(
     for slug, item in assigned:
         parts = slug.split("/")
         title = str(item.get("title") or item.get("source_id") or slug)
-        id_parts = [part for part in str(item.get("source_id") or "").split("/") if part]
+        source_id = str(item.get("source_id") or "")
+        id_parts = [part for part in source_id.split("/") if part]
+        feed_name, separator, _ = source_id.partition(":")
         for depth in range(2, len(parts)):
             prefix = "/".join(parts[:depth])
             if prefix in record_slugs:
@@ -436,7 +438,9 @@ def _prefix_pages(
             under.setdefault(prefix, []).append((title, f"{RECORDS_PATH}{slug}/"))
             # The owner as the source writes it ("STU-4202626"), not the
             # lowercased path segment.
-            if len(id_parts) == len(parts) - 1:
+            if parts[0] == "first-party-feed" and separator and feed_name:
+                shown.setdefault(prefix, feed_name)
+            elif len(id_parts) == len(parts) - 1:
                 shown.setdefault(prefix, "/".join(id_parts[: depth - 1]))
     pages: list[tuple[str, str]] = []
     for prefix in sorted(under):
@@ -446,13 +450,13 @@ def _prefix_pages(
         links = sorted(under[prefix], key=lambda link: (link[0].lower(), link[1]))
         count = _count(len(links), source_slug)
         which = "it" if len(links) == 1 else "one"
-        if owner.startswith("10."):
-            # A DOI prefix such as 10.1007 names one publisher; the number
-            # alone means nothing to most readers.
-            title = f"{source} items from DOI publisher {owner}"
+        doi_prefix, slash, _ = owner.partition("/")
+        if source_slug in {"crossref", "datacite"} and re.fullmatch(r"10\.\d+", doi_prefix):
+            doi_start = "DOIs starting with" if slash else "DOI prefix"
+            title = f"{source} items with {doi_start} {owner}"
             found = (
                 f"Benchmark Radar found {count} on {_esc(source)} whose DOI starts with "
-                f"{_esc(owner)}. Every DOI that starts this way comes from the same publisher."
+                f"{_esc(owner)}."
             )
         else:
             title = f"{owner} on {source}"
