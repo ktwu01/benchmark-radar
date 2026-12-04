@@ -1598,7 +1598,7 @@ papers:
   '2611.13843':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-01'
+    retrieved_at: '2026-12-04'
     institutions: []
   '2611.15348':
     basis: openalex_linked_institutions
@@ -1675,7 +1675,7 @@ papers:
   '2611.18553':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.18553
-    retrieved_at: '2026-12-01'
+    retrieved_at: '2026-12-04'
     institutions:
     - The University of Southern Mississippi, Hattiesburg, MS 39401, USA
   '2611.18639':
@@ -1765,7 +1765,7 @@ papers:
   '2611.26358':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.26358
-    retrieved_at: '2026-12-01'
+    retrieved_at: '2026-12-04'
     institutions:
     - Reflection Team
   '2611.26408':
@@ -1879,7 +1879,7 @@ papers:
   '2611.32649':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.32649
-    retrieved_at: '2026-12-01'
+    retrieved_at: '2026-12-04'
     institutions:
     - Tsinghua University
     - 'Dataset: huggingface.co/datasets/Aoraku/ICLWorld'
@@ -1986,7 +1986,7 @@ papers:
   '2611.38972':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-01'
+    retrieved_at: '2026-12-04'
     institutions: []
   '2611.39488':
     basis: null
@@ -1994,9 +1994,9 @@ papers:
     retrieved_at: '2026-12-03'
     institutions: []
   '2611.39842':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2611.39842
-    retrieved_at: '2026-12-01'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7241992893
+    retrieved_at: '2026-12-04'
     institutions:
     - Georgia Institute of Technology
   '2611.40397':
@@ -2013,6 +2013,12 @@ papers:
     institutions:
     - Zhejiang University
     - Alibaba Group (China)
+  '2611.41874':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2611.41874
+    retrieved_at: '2026-12-04'
+    institutions:
+    - LLMs For All
   '2612.00485':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.00485
@@ -2025,6 +2031,12 @@ papers:
     retrieved_at: '2026-12-03'
     institutions:
     - The University of Tokyo OMRON SINIC X Corporation Institute of Science Tokyo The University of Osaka
+  '2612.01173':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242235927
+    retrieved_at: '2026-12-04'
+    institutions:
+    - University of Illinois Urbana-Champaign
   '2612.01356':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.01356
@@ -2054,3 +2066,11 @@ papers:
     retrieved_at: '2026-12-03'
     institutions:
     - EmPACT Lab, Nanyang Technological University, Singapore
+  '2612.05164':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.05164
+    retrieved_at: '2026-12-04'
+    institutions:
+    - University of Science and Technology of China
+    - Shanghai Jiao Tong University Ant Group
+    - Wuhan University Shanghai Artificial Intelligence Laboratory
