@@ -85,8 +85,8 @@ def test_written_pages_and_sitemap_cover_every_record(tmp_path):
         .getroot()
         .findall("sm:url/sm:loc", NS)
     ]
-    # Three records, the /records/ directory and the GitHub listing.
-    assert len(urls) == 5
+    # Three records, the /records/ directory, the GitHub listing and owner "o".
+    assert len(urls) == 6
     assert f"{SITE_URL}/records/" in urls
     assert f"{SITE_URL}/records/github/" in urls
     for url in urls:
@@ -118,3 +118,10 @@ def test_every_page_loads_the_shared_site_chrome(tmp_path):
         assert '<script src="/records/chrome.js"></script>' in (tmp_path / page).read_text(
             encoding="utf-8"
         )
+
+
+def test_trimming_a_record_url_reaches_its_owner_listing(tmp_path):
+    write_record_pages([_github("o/r"), _github("o/s")], tmp_path)
+    owner = (tmp_path / "records/github/o/index.html").read_text(encoding="utf-8")
+    assert 'href="/records/github/o/r/"' in owner
+    assert 'href="/records/github/o/s/"' in owner

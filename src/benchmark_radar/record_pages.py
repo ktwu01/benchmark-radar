@@ -394,6 +394,47 @@ def _directory_pages(assigned: list[tuple[str, dict[str, Any]]]) -> list[tuple[s
                 ),
             )
         )
+    pages.extend(_prefix_pages(assigned, names))
+    return pages
+
+
+def _prefix_pages(
+    assigned: list[tuple[str, dict[str, Any]]], names: dict[str, str]
+) -> list[tuple[str, str]]:
+    """(slug, html) for each level between a source and its records.
+
+    A reader who trims ``/records/github/owner/repo/`` to ``/records/github/owner/``
+    gets every record under that owner instead of a 404. A level that is
+    itself a record keeps its record page.
+    """
+    record_slugs = {slug for slug, _ in assigned}
+    under: dict[str, list[tuple[str, str]]] = {}
+    for slug, item in assigned:
+        parts = slug.split("/")
+        title = str(item.get("title") or item.get("source_id") or slug)
+        for depth in range(2, len(parts)):
+            prefix = "/".join(parts[:depth])
+            if prefix not in record_slugs:
+                under.setdefault(prefix, []).append((title, f"{RECORDS_PATH}{slug}/"))
+    pages: list[tuple[str, str]] = []
+    for prefix in sorted(under):
+        source_slug, _, rest = prefix.partition("/")
+        source = names.get(source_slug, source_slug)
+        links = sorted(under[prefix], key=lambda link: (link[0].lower(), link[1]))
+        noun = "record" if len(links) == 1 else "records"
+        pages.append(
+            (
+                prefix,
+                _listing_html(
+                    prefix,
+                    f"{rest} on {source}",
+                    f"{len(links):,} {noun} under {rest} found by {source} on Benchmark Radar.",
+                    f"{len(links):,} {noun} under {_esc(rest)}, found by "
+                    f'<a href="{RECORDS_PATH}{source_slug}/">{_esc(source)}</a>.',
+                    links,
+                ),
+            )
+        )
     return pages
 
 
