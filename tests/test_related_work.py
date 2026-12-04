@@ -391,6 +391,18 @@ def test_display_math_is_matched_as_one_span() -> None:
     assert latex_escape("x $$5 and $$").count(r"\$") == 4
 
 
+def test_adjacent_inline_spans_are_independent() -> None:
+    assert latex_escape(r"$\underline{N}$$ormality$") == (
+        r"\ensuremath{\underline{N}}\ensuremath{ormality}"
+    )
+    assert latex_escape(r"$x$$\mathbb{R}$") == (r"\ensuremath{x}\$\textbackslash{}mathbb\{R\}\$")
+
+
+def test_standalone_numbers_in_math_are_kept() -> None:
+    assert latex_escape("$30$ Hz at $0.5$ m") == r"\ensuremath{30} Hz at \ensuremath{0.5} m"
+    assert latex_escape("$5$10") == r"\$5\$10"
+
+
 def test_omicron_inside_math_is_the_latin_letter() -> None:
     # Omicron has no TeX command; outside math it is set as `o`, so inside
     # math it must be too rather than leaving the span escaped.

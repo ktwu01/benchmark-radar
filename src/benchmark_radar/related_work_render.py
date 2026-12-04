@@ -75,10 +75,11 @@ def _latex_char(char: str) -> str:
 # Escaping it would print the dollar signs and the command literally (#1445).
 # `$$...$$` (display math) is matched as one unit before `$...$`, so its inner
 # pair cannot be taken for inline math and leave the outer dollars printed.
-# A single `$` next to another `$` is never an inline delimiter.
-_INLINE_MATH = re.compile(
-    r"(?<!\\)\$\$([^$\n]+?)(?<!\\)\$\$|(?<![\\$])\$(?!\$)([^$\n]+?)(?<![\\$])\$(?!\$)"
-)
+_INLINE_SPAN = r"\$(?!\$)([^$\n]+?)(?<!\\)\$"
+_INLINE_MATH = re.compile(_INLINE_SPAN)
+# In `$x$$y$`, the middle dollars close one span and open the next.
+_MATH_RUN = re.compile(rf"(?<![\\$])(?:\$\$([^$\n]+?)(?<!\\)\$\$|((?:{_INLINE_SPAN})+))(?!\$)")
+_NUMBER = re.compile(r"[0-9]+(?:\.[0-9]+)?")
 # Titles come from outside scholarly metadata and the output is compiled by the
 # researcher, so a math span is parsed against a small grammar and rebuilt from
 # what was parsed, never copied through. Every command below works in plain
@@ -317,8 +318,8 @@ def _math_body(body: str) -> str | None:
 
     Prose that happens to hold two dollar signs ("$5 and $10", "$5M-$10M")
     must stay escaped. So a span counts only when it uses TeX syntax (a
-    command, a sub- or superscript, a prime, or a group), or when it holds a
-    letter and does not start with a digit as an amount does: `$k$`, `$GF(2)$`
+    command, a sub- or superscript, a prime, or a group), a standalone
+    number, or a letter without a leading digit: `$k$`, `$30$`, `$GF(2)$`
     and `$x'$` count, `$5M-$` does not. It must also not start or end with a
     space as a price range would, must be short, and must parse in full against
     `_MathParser`'s grammar.
@@ -327,7 +328,7 @@ def _math_body(body: str) -> str | None:
         return None
     has_syntax = re.search(r"[\\^_{']", body) is not None
     has_letter = any(char.isalpha() for char in body)
-    if not (has_syntax or (has_letter and not body[0].isdigit())):
+    if not (has_syntax or (has_letter and not body[0].isdigit()) or _NUMBER.fullmatch(body)):
         return None
     try:
         return _MathParser(body).parse()
@@ -343,14 +344,17 @@ def latex_escape(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).replace("\u2026", "...")
     parts: list[str] = []
     cursor = 0
-    for match in _INLINE_MATH.finditer(value):
-        body = _math_body(match.group(1) or match.group(2))
-        if body is None:
-            continue
+    for match in _MATH_RUN.finditer(value):
         parts.append(_escape_text(value[cursor : match.start()]))
-        # The same form a Unicode Greek letter gets, so `$\tau$` and `τ`
-        # typeset alike in every engine.
-        parts.append(f"\\ensuremath{{{body}}}")
+        spans = _INLINE_MATH.finditer(value, match.start(), match.end()) if match[2] else [match]
+        for span in spans:
+            raw_body = span[1]
+            if _NUMBER.fullmatch(raw_body) and value[span.end() : span.end() + 1].isdigit():
+                body = None
+            else:
+                body = _math_body(raw_body)
+            # Use the same form as Unicode Greek, so TeX and Unicode agree.
+            parts.append(f"\\ensuremath{{{body}}}" if body is not None else _escape_text(span[0]))
         cursor = match.end()
     parts.append(_escape_text(value[cursor:]))
     return re.sub(r" {2,}", " ", "".join(parts)).strip()
