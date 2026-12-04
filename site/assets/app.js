@@ -1416,16 +1416,18 @@ const I18N = {
     "Data through {through} · average signal coverage {coverage}.":
       "数据截至 {through} · 平均信号覆盖率 {coverage}。",
     "Find in this window": "在该时间窗口内查找",
-    "Not yet shipped: {count} releases held back": "尚未发布代码：{count} 个发布暂不排名",
-    "Listed but not ranked: the repository has no code or data yet. Each is checked again daily; once it ships, it is ranked like any other release when its signals allow.":
-      "已列出但不参与排名：其仓库尚无代码或数据。每天重新检查一次；发布代码或数据后，与其他发布一样，在信号充足时参与排名。",
+    "{count} releases awaiting ranking": "{count} 个发布暂未排名",
+    "Repositories without code or data are checked daily. They stay listed after shipping until they qualify for ranking.":
+      "每天检查尚无代码或数据的仓库。发布代码或数据后，仓库会留在列表中，直到符合排名条件。",
+    "Shipped, limited ranking signals": "已发布，排名信号不足",
+    "No code or data yet": "尚无代码或数据",
     "{stars} stars": "{stars} 个 star",
     "1 star": "1 个 star",
     "released {date}": "发布于 {date}",
     "checked {date}": "检查于 {date}",
-    "“{query}” is not ranked: it is held back, listed below.": "“{query}”未参与排名：它暂不排名，列于下方。",
-    "“{query}” matches {count} releases held back, listed below.": "“{query}”匹配 {count} 个暂不排名的发布，列于下方。",
-    "Not yet shipped: 1 release held back": "尚未发布代码：1 个发布暂不排名",
+    "“{query}” matches 1 unranked release below.": "下方有 1 个暂未排名的发布与“{query}”匹配。",
+    "“{query}” matches {count} unranked releases below.": "下方有 {count} 个暂未排名的发布与“{query}”匹配。",
+    "1 release awaiting ranking": "1 个发布暂未排名",
     "Benchmark name": "benchmark 名称",
     "No release in this window matches “{query}”.": "该时间窗口内没有与“{query}”匹配的发布。",
     "Clear the search": "清除搜索",
@@ -10899,16 +10901,17 @@ function renderLatestHeldBack(windowData) {
   // A search that finds a held-back release opens the list on it.
   if (query) box.open = true;
   byId("latest-releases-held-back-summary").textContent = count === 1
-    ? t("Not yet shipped: 1 release held back")
-    : t("Not yet shipped: {count} releases held back", { count: count.toLocaleString() });
+    ? t("1 release awaiting ranking")
+    : t("{count} releases awaiting ranking", { count: count.toLocaleString() });
   byId("latest-releases-held-back-note").textContent = t(
-    "Listed but not ranked: the repository has no code or data yet. Each is checked again daily; once it ships, it is ranked like any other release when its signals allow.",
+    "Repositories without code or data are checked daily. They stay listed after shipping until they qualify for ranking.",
   );
   replaceChildren(
     byId("latest-releases-held-back-list"),
     matches.map((row) => {
       const href = safeHttpUrl(row.repository_url);
       const facts = [
+        row.shipped ? t("Shipped, limited ranking signals") : t("No code or data yet"),
         row.stars == null
           ? null
           : Number(row.stars) === 1
@@ -11311,8 +11314,8 @@ function renderLatestReleases() {
           `${
             heldBackMatches
               ? heldBackMatches === 1
-                ? t("“{query}” is not ranked: it is held back, listed below.", { query: state.lrq.trim() })
-                : t("“{query}” matches {count} releases held back, listed below.", {
+                ? t("“{query}” matches 1 unranked release below.", { query: state.lrq.trim() })
+                : t("“{query}” matches {count} unranked releases below.", {
                     query: state.lrq.trim(),
                     count: heldBackMatches,
                   })

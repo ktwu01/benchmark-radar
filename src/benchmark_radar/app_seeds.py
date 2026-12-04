@@ -441,15 +441,15 @@ _LATEST_HELD_BACK_ANCHOR = (
     "          </details>"
 )
 _HELD_BACK_NOTE = (
-    "Listed but not ranked: the repository has no code or data yet. "
-    "Each is checked again daily; once it ships, it is ranked like any other release "
-    "when its signals allow."
+    "Repositories without code or data are checked daily. "
+    "They stay listed after shipping until they qualify for ranking."
 )
 
 
 def _latest_held_back_row(row: dict[str, Any]) -> str:
     stars = row.get("stars")
     facts = [
+        "Shipped, limited ranking signals" if row.get("shipped") else "No code or data yet",
         None if stars is None else ("1 star" if stars == 1 else f"{_num(stars)} stars"),
         f"released {_utc_medium_date(row['release_date'])}" if row.get("release_date") else None,
         f"checked {_utc_medium_date(row['checked_at'])}" if row.get("checked_at") else None,
@@ -470,9 +470,7 @@ def _latest_held_back_seed(window: dict[str, Any]) -> str:
     if not count:
         return ""
     summary = (
-        "Not yet shipped: 1 release held back"
-        if count == 1
-        else f"Not yet shipped: {_num(count)} releases held back"
+        "1 release awaiting ranking" if count == 1 else f"{_num(count)} releases awaiting ranking"
     )
     note = _HELD_BACK_NOTE
     return (

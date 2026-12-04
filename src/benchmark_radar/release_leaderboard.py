@@ -773,6 +773,7 @@ def compute_window_ranking(
             extra["institutions_source_url"] = c.get("institutions_source_url")
         if held_back:
             extra["limited_reason"] = held_back
+        if held_back or not qualifies:
             if c.get("held_back_check"):
                 extra["repository_check"] = c["held_back_check"]
 
@@ -833,12 +834,18 @@ def compute_window_ranking(
         round(sum(e["coverage"] for e in all_entries) / len(all_entries), 2) if all_entries else 0.0
     )
 
-    placeholders = [
+    unranked_repositories = [
         _held_back_row(e)
-        for e in all_entries
+        for e in unranked
         if e.get("limited_reason") == "placeholder_repository"
+        or (
+            not e.get("limited_reason")
+            and (e.get("repository_check") or {}).get("shipped_from_placeholder")
+        )
     ]
-    placeholders.sort(key=lambda row: (-(row["stars"] or 0), row["release_date"], row["name"]))
+    unranked_repositories.sort(
+        key=lambda row: (-(row["stars"] or 0), row["release_date"], row["name"])
+    )
 
     return {
         "window_days": window_days,
@@ -846,18 +853,10 @@ def compute_window_ranking(
         "total_cohort_count": len(all_entries),
         "signal_coverage": avg_cov,
         "entries": visible,
-        # Releases that are listed but unranked because the repository has no
-        # code or data yet (#1121): a reader who searches for one sees it is
-        # held back, not missed. A placeholder that ships is rechecked daily
-        # (release_signals.py); once it ships it is an ordinary release, ranked
-        # when its signals qualify and otherwise listed with limited signals
-        # like any other (review on #1435).
-        # Every one is kept, in the bootstrap too, so a search finds any of
-        # them without loading the full archive (Codex on #1435). Rows are
-        # small: 25 in 30 days and 52 in 90 on 2026-12-01; the page lists them
-        # all, collapsed, in the static HTML too.
-        "held_back_count": len(placeholders),
-        "held_back": placeholders,
+        # Keep repositories searchable through the transition from placeholder
+        # to shipped, including while the ranking signals are still stale.
+        "held_back_count": len(unranked_repositories),
+        "held_back": unranked_repositories,
     }
 
 
@@ -870,7 +869,7 @@ def _held_back_row(entry: dict[str, Any]) -> dict[str, Any]:
         stars, checked = check.get("stars"), check.get("checked_at")
     else:
         stars, checked = signal.get("value"), signal.get("last_successful_date")
-    return {
+    row = {
         "canonical_artifact_id": entry["canonical_artifact_id"],
         "name": entry["name"],
         "release_date": entry["release_date"],
@@ -878,6 +877,9 @@ def _held_back_row(entry: dict[str, Any]) -> dict[str, Any]:
         "repository_url": signal.get("source_url"),
         "checked_at": checked,
     }
+    if check.get("shipped_from_placeholder"):
+        row["shipped"] = True
+    return row
 
 
 def build_latest_releases_leaderboard(
@@ -1041,6 +1043,6 @@ def _attach_release_signals(
     reason = signals.held_back(stars_url)
     if reason:
         candidate["held_back"] = reason
-        check = signals.repo_check(stars_url)
-        if check:
-            candidate["held_back_check"] = check
+    check = signals.repo_check(stars_url)
+    if check and (reason or check.get("shipped_from_placeholder")):
+        candidate["held_back_check"] = check

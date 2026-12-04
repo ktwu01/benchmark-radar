@@ -210,6 +210,24 @@ def test_placeholder_root_detection():
     assert is_placeholder_root(["README.md", "LICENSE", ".gitignore", "assets", "teaser.png"])
     assert is_placeholder_root(["readme.md", "CITATION.cff", ".github", "figures"])
     assert not is_placeholder_root(["README.md", "data"])
+
+
+def test_shipped_repository_remains_searchable_until_its_signals_qualify():
+    shipped = _candidate("shipped", 805)
+    shipped["signals"]["github_stars"]["status"] = "stale"
+    shipped["held_back_check"] = {
+        "shipped_from_placeholder": True,
+        "stars": 805,
+        "checked_at": "2026-12-01",
+    }
+    other = _candidate("ranked", 900)
+    window = compute_window_ranking([other, shipped], window_days=30, top_limit=1)
+    assert [entry["name"] for entry in window["entries"]] == ["ranked"]
+    assert [(row["name"], row["shipped"]) for row in window["held_back"]] == [("shipped", True)]
+    shipped["signals"]["github_stars"]["status"] = "fresh"
+    window = compute_window_ranking([other, shipped], window_days=30, top_limit=2)
+    assert {entry["name"] for entry in window["entries"] if entry["rank"]} == {"shipped", "ranked"}
+    assert window["held_back"] == []
     assert not is_placeholder_root(["README.md", "eval.py"])
     assert not is_placeholder_root(["README.md", "docs"])
     # An empty listing is a placeholder too: nothing shipped.
@@ -354,7 +372,7 @@ def test_repository_checks_classify_every_case():
         # a/renamed moved; the repository endpoint follows the rename.
         return _meta("b/new-name", 40) if repo == "a/renamed" else None
 
-    rows = {}
+    rows = {"a/ships": {"placeholder": True, "retrieved_at": "2026-11-05"}}
     urls = [f"https://github.com/{r}" for r in [*found, "a/renamed", "a/gone"]]
     fetch.refresh_repos(
         urls,
@@ -372,6 +390,7 @@ def test_repository_checks_classify_every_case():
     assert rows["a/drive"]["placeholder"] is False
     assert rows["a/drive"]["data_link"] == "drive.google.com"
     assert rows["a/ships"]["placeholder"] is False
+    assert rows["a/ships"]["shipped_from_placeholder"] is True
     # Above LISTING_MAX_KB a repository is not README-only; no listing call.
     assert rows["a/large"]["placeholder"] is False and "a/large" not in listed
     assert rows["a/old"]["archived"] is True and "a/old" not in listed

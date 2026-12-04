@@ -168,7 +168,10 @@ class ReleaseSignals:
         row = (self.repos.get(repo) or {}) if repo else {}
         if not row.get("retrieved_at"):
             return {}
-        return {"stars": row.get("stars_at_check"), "checked_at": str(row["retrieved_at"])}
+        check = {"stars": row.get("stars_at_check"), "checked_at": str(row["retrieved_at"])}
+        if row.get("placeholder") is False and row.get("shipped_from_placeholder"):
+            check["shipped_from_placeholder"] = True
+        return check
 
     def held_back(self, url: str | None) -> str | None:
         """Why a release ranked on this repository is held back, or None."""
