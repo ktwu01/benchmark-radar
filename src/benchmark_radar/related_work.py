@@ -502,7 +502,20 @@ def _bibtex_entries(bibtex: str) -> list[_BibtexEntry]:
 
 
 def _bibtex_title(value: str) -> str:
-    normalized = unicodedata.normalize("NFKC", value).replace("{", "").replace("}", "")
+    normalized = unicodedata.normalize("NFKC", value).strip()
+    if r"\ensuremath{" in normalized:
+        # The exported title has one outer group for capitalization. Keep
+        # the TeX inside it intact: A_{i}B and A_{iB} name different works.
+        if normalized.startswith("{") and normalized.endswith("}"):
+            depth = 0
+            for match in re.finditer(r"(?<!\\)[{}]", normalized):
+                depth += 1 if match[0] == "{" else -1
+                if depth == 0:
+                    if match.end() == len(normalized):
+                        normalized = normalized[1:-1]
+                    break
+        return " ".join(normalized.split())
+    normalized = normalized.replace("{", "").replace("}", "")
     return " ".join(normalized.casefold().split())
 
 
