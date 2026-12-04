@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1062,
+  "model_count": 1063,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 266
+    "model_reports": 267
   },
   "multiple_sources": 151,
   "organizations": [
@@ -1337,7 +1337,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 7
+        "model_reports": 10
       }
     },
     {
@@ -1523,7 +1523,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 5
       }
     },
     {
@@ -2524,7 +2524,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 22
+        "model_reports": 25
       }
     },
     {
@@ -3517,7 +3517,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 4
       }
     },
     {
@@ -6505,7 +6505,7 @@
       ],
       "source_counts": {
         "llm_stats": 31,
-        "model_reports": 32
+        "model_reports": 35
       }
     },
     {
@@ -7662,7 +7662,7 @@
       ],
       "source_counts": {
         "llm_stats": 23,
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -7831,7 +7831,7 @@
       ],
       "source_counts": {
         "llm_stats": 28,
-        "model_reports": 12
+        "model_reports": 13
       }
     },
     {
@@ -7967,7 +7967,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -8046,7 +8046,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 16
+        "model_reports": 17
       }
     },
     {
@@ -8160,7 +8160,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -8454,7 +8454,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 5
+        "model_reports": 8
       }
     },
     {
@@ -8465,7 +8465,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -8476,7 +8476,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 15
+        "model_reports": 18
       }
     },
     {
@@ -8487,7 +8487,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -8498,7 +8498,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -11470,6 +11470,17 @@
       }
     },
     {
+      "key": "xai-grok-4-7",
+      "model": "Grok 4.7",
+      "organization": "xAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 3
+      }
+    },
+    {
       "key": "xai-grok-4-bdb07f5231d1f570e8826e1c85ebd77c13e1eaea9f12b25e31e76eda61a053e5",
       "model": "Grok 4",
       "organization": "xAI",
@@ -12026,7 +12037,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 1
+        "model_reports": 4
       }
     },
     {

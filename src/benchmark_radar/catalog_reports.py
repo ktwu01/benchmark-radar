@@ -146,7 +146,7 @@ def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[
                     "reported_by": "third_party"
                     if publisher_run or result.get("reported_by")
                     else "self_reported",
-                    "measured_by": card["publisher"]
+                    "measured_by": (result.get("measured_by") or card["publisher"])
                     if publisher_run
                     else result.get("reported_by") or result["organization"],
                     "document_id": f"{SOURCE}:{result['source_id']}",

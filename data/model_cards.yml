@@ -107,6 +107,17 @@ source_documents:
     benchmarks: [omnivideobench]
     retrieved_at: 2026-09-18
 
+  # ViBench 2.0's paper, version 1, which cannot change: Table 1 gives the
+  # independent runs on all 17 products (#1437).
+  - id: vibench_2_paper_2611_05620v1
+    name: "ViBench 2.0: A Benchmark for Long-Horizon Software Building (arXiv 2611.05620v1)"
+    publisher: Replit
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2611.05620v1
+    benchmarks: [vibench_2]
+    published: 2026-11-03
+    retrieved_at: 2026-12-02
+
   - id: asi_bench_results_table
     name: ASI-Bench results table
     publisher: Apexin AI
@@ -1336,6 +1347,35 @@ benchmarks:
       launch post, where it is described qualitatively and never scored in the
       comparison table. Distinct from VBench, an unrelated video-generation
       benchmark.
+
+  # Indexed with Replit's permission (#1437). Facts from the README of
+  # ViBench/vibench-public at tag v2.0.7 (the URL pins that commit). Scores
+  # come from Table 1 of the paper's first version (arXiv 2611.05620v1), the
+  # independent runs by Fireworks.
+  - id: vibench_2
+    name: ViBench 2.0
+    aliases: ["ViBench 2.0", "ViBench 2", "ViBench2"]
+    domain: coding_agent
+    url: https://github.com/ViBench/vibench-public/blob/534dbc446a2319e82683a892929d357abd9adfcd/README.md
+    # The release date comes from Replit's announcement and is recorded in
+    # data/catalog/benchmark_dates.yml, so the page cites that post rather than
+    # this README.
+    caveat: >-
+      Replit's long-horizon successor to ViBench: starting from an empty
+      project, an agent builds each of 17 products one feature at a time
+      (241 feature stages, 544 test plans), and a grading agent tests the app
+      in a browser. Eight products are public and nine are held out. The
+      headline score, pass@1, counts a build only if every test plan passes,
+      averaged over four build rounds; the plan pass rate is reported beside
+      it. The paper's 95% intervals on pass@1 are about 10 points either way,
+      so close scores such as GPT-6.1 Sol's and GPT-6 Astra's overlap.
+      The score archive keeps all-product, public-only and held-out-only
+      results as distinct test sets. Replit's additional public runs are
+      kept separate from the independent Fireworks runs. The highest
+      all-product result is 64.7%; the 75.0% result covers only the
+      nine held-out products.
+      Distinct from ViBench 1.0 (a separate entry) and from VBench, an
+      unrelated video-generation benchmark.
 
   - id: healthbench_professional
     name: HealthBench Professional

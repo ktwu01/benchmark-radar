@@ -255,6 +255,19 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
             raise BenchmarkScoreError(
                 f"{label} measurement_kind must be one of {', '.join(_MEASUREMENT_KINDS)}"
             )
+        # A publisher's document can report runs that someone else carried out
+        # for it. `measured_by` names that evaluator; without it the publisher
+        # is taken to have run them. A vendor's self-score was measured by the
+        # vendor, so naming another evaluator there would contradict the kind.
+        measured_by = result.get("measured_by")
+        if measured_by is not None:
+            if row["measurement_kind"] != "benchmark_publisher_run":
+                raise BenchmarkScoreError(
+                    f"{label} measured_by applies only to benchmark_publisher_run rows"
+                )
+            if not isinstance(measured_by, str) or not measured_by.strip():
+                raise BenchmarkScoreError(f"{label} measured_by must be a non-empty string")
+            row["measured_by"] = measured_by.strip()
         # The same model measured twice on one instrument under one protocol in
         # one document is a contradiction: the chart would draw two points at
         # one x with no way to say which is the reading.
