@@ -359,6 +359,28 @@ def test_a_root_keeps_its_index() -> None:
     assert "ensuremath" not in latex_escape(r"$\sqrt[3{x}$")
 
 
+@pytest.mark.parametrize(
+    "title",
+    [r"$GF(2)$ Arithmetic", r"$x'$ Bench", r"$O(n)$ Time", r"$p<0.001$ Effects"],
+    ids=["function-call", "prime-only", "big-o", "relation"],
+)
+def test_math_without_a_command_or_script_is_kept(title: str) -> None:
+    # A tracked record writes `$GF(2)$`: math that needs no command, but holds
+    # a letter and does not start with a digit as an amount would.
+    escaped = latex_escape(title)
+    assert escaped.startswith(r"\ensuremath{")
+    assert r"\$" not in escaped
+
+
+@pytest.mark.parametrize(
+    "text", ["Raised $5M-$10M", "Raised $3B and $4B"], ids=["amount-range", "amounts"]
+)
+def test_amounts_with_letters_stay_text(text: str) -> None:
+    escaped = latex_escape(text)
+    assert "ensuremath" not in escaped
+    assert escaped.count(r"\$") == text.count("$")
+
+
 def test_bibtex_title_carries_tex_math_as_math() -> None:
     entry = {
         "cite_key": "taurec",

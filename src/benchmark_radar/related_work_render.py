@@ -307,16 +307,19 @@ class _MathParser:
 def _math_body(body: str) -> str | None:
     """The TeX for a `$...$` span if it is unmistakably safe math, else None.
 
-    Prose that happens to hold two dollar signs ("$5 and $10") must stay
-    escaped, so a span counts only when it is letters alone (a variable such as
-    the `k` in `$k$-NN`, or a word set in math), holds a Greek letter, or uses
-    TeX syntax (a command, a sub- or superscript, or a group). It must not start
-    or end with a space as a price range would, must be short, and must parse
-    in full against `_MathParser`'s grammar.
+    Prose that happens to hold two dollar signs ("$5 and $10", "$5M-$10M")
+    must stay escaped. So a span counts only when it uses TeX syntax (a
+    command, a sub- or superscript, a prime, or a group), or when it holds a
+    letter and does not start with a digit as an amount does: `$k$`, `$GF(2)$`
+    and `$x'$` count, `$5M-$` does not. It must also not start or end with a
+    space as a price range would, must be short, and must parse in full against
+    `_MathParser`'s grammar.
     """
     if body != body.strip() or len(body) > _MATH_MAX_LENGTH:
         return None
-    if not (body.isalpha() or re.search(r"[\\^_{]", body)):
+    has_syntax = re.search(r"[\\^_{']", body) is not None
+    has_letter = any(char.isalpha() for char in body)
+    if not (has_syntax or (has_letter and not body[0].isdigit())):
         return None
     try:
         return _MathParser(body).parse()
