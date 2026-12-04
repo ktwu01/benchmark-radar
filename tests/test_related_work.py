@@ -220,6 +220,212 @@ def test_latex_escape(text: str, expected: str) -> None:
     assert latex_escape(text) == expected
 
 
+@pytest.mark.parametrize(
+    ("tex_title", "unicode_title"),
+    [
+        (r"$\tau$-Rec-Books", "τ-Rec-Books"),
+        (r"$\alpha$-Bench and $\Delta$-Eval", "α-Bench and Δ-Eval"),
+    ],
+    ids=["tau", "two-spans"],
+)
+def test_a_title_written_in_tex_math_escapes_like_its_unicode_form(
+    tex_title: str, unicode_title: str
+) -> None:
+    # #1445: arXiv writes `$\tau$`, the catalog writes `τ`. Both must typeset
+    # the same symbol, not print the dollar signs and command literally.
+    assert latex_escape(tex_title) == latex_escape(unicode_title)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [r"$k$-NN Retrieval", r"$\mathcal{O}(n^2)$ Scaling", r"$x_i$ and $y^2$"],
+    ids=["single-letter", "command-and-group", "sub-and-superscript"],
+)
+def test_tex_math_in_a_title_is_kept_as_math(title: str) -> None:
+    escaped = latex_escape(title)
+    assert r"\$" not in escaped
+    assert r"\textbackslash" not in escaped
+    assert escaped.count(r"\ensuremath{") == title.count("$") // 2
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["Costs $5 and $10 a run", "Pay $5-$10", r"A $\frac{a$ bad span", "$ x $ spaced"],
+    ids=["price-range", "price-dash", "unbalanced-brace", "padded-span"],
+)
+def test_dollar_signs_that_are_not_math_stay_escaped(text: str) -> None:
+    escaped = latex_escape(text)
+    assert "ensuremath" not in escaped
+    assert escaped.count(r"\$") == text.count("$")
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        r"$\input{secrets}$ Bench",
+        r"$\csname x\endcsname$ Bench",
+        r"$\def\x{1}$ Bench",
+        r"$\write18{rm}$ Bench",
+        r"$\mathbb{R}$ Bench",
+        r"$^^5cinput{secrets}$ Bench",
+    ],
+    ids=["input", "csname", "def", "write18", "needs-a-package", "caret-caret-escape"],
+)
+def test_a_math_span_with_a_command_off_the_list_is_escaped_as_text(title: str) -> None:
+    # Titles come from outside metadata and researchers compile the output, so
+    # only listed commands survive; anything else must print, not run.
+    escaped = latex_escape(title)
+    # The span stays text: its dollar signs print, and no backslash or `^^`
+    # reaches TeX as syntax.
+    assert "ensuremath" not in escaped
+    assert escaped.count(r"\$") == 2
+    assert "^^" not in escaped
+    assert "\\textbackslash{}" in escaped or "\\textasciicircum{}" in escaped
+
+
+@pytest.mark.parametrize(
+    ("tex_title", "unicode_title"),
+    [(r"Sci$Π$vot", "SciΠvot"), (r"$\Pi$vot", "Πvot")],
+    ids=["unicode-greek-in-math", "command"],
+)
+def test_greek_inside_math_matches_greek_outside_it(tex_title: str, unicode_title: str) -> None:
+    assert latex_escape(tex_title) == latex_escape(unicode_title)
+
+
+def test_whole_words_set_in_math_are_kept_as_math() -> None:
+    title = r"EXAM$^2$: $\underline{Ex}tending$ $Understanding$ $in$ $Analysis$"
+    escaped = latex_escape(title)
+    assert r"\$" not in escaped
+    assert escaped.count(r"\ensuremath{") == title.count("$") // 2
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        r"$x^$ Bench",
+        r"$\frac{a}$ Bench",
+        r"$\sqrt$ Bench",
+        r"$x^2^3$ Bench",
+        r"$x^2'$ Bench",
+        r"$x'_i'$ Bench",
+        r"${x$ Bench",
+    ],
+    ids=[
+        "dangling-superscript",
+        "fraction-missing-argument",
+        "root-missing-argument",
+        "double-superscript",
+        "prime-after-superscript",
+        "second-prime-run",
+        "unclosed-group",
+    ],
+)
+def test_incomplete_math_is_escaped_rather_than_breaking_the_compile(title: str) -> None:
+    # Escaped text was harmless before; math TeX cannot finish would abort the
+    # researcher's compile, so it must stay text.
+    assert "ensuremath" not in latex_escape(title)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [r"$\frac12$", r"$x'^2$", r"$x ^2 _i$", r"$\bar x$", r"$O(n \log n)$"],
+    ids=[
+        "unbraced-fraction",
+        "prime-then-superscript",
+        "spaced-scripts",
+        "unbraced-accent",
+        "spaced-command",
+    ],
+)
+def test_complete_math_in_any_valid_spelling_is_kept(title: str) -> None:
+    assert latex_escape(title).startswith(r"\ensuremath{")
+
+
+def test_a_text_command_keeps_ordinary_punctuation_as_text() -> None:
+    # A tracked title writes `$\texttt{AMEND++}$`: plain text inside the
+    # command, which must be kept, with text-mode specials escaped.
+    assert latex_escape(r"$\texttt{AMEND++}$: X") == r"\ensuremath{\texttt{AMEND++}}: X"
+    escaped = latex_escape(r"$\textit{a & b_c}$")
+    assert escaped.startswith(r"\ensuremath{\textit{")
+    assert r"\&" in escaped and r"\_" in escaped
+    # A caret inside text is a character to print, not a superscript.
+    assert r"\textasciicircum{}" in latex_escape(r"$\textit{a^b}$")
+
+
+def test_a_root_keeps_its_index() -> None:
+    # `\sqrt[3]{x}` is a cube root; reading `[` as the radicand would typeset
+    # a square root of `[`.
+    assert latex_escape(r"$\sqrt[3]{x}$") == r"\ensuremath{\sqrt[3]{x}}"
+    assert latex_escape(r"$\sqrt[\sqrt[3]{x}]{y}$") == r"\ensuremath{\sqrt[{\sqrt[3]{x}}]{y}}"
+    assert "ensuremath" not in latex_escape(r"$\sqrt[3{x}$")
+
+
+@pytest.mark.parametrize(
+    "title",
+    [r"$GF(2)$ Arithmetic", r"$x'$ Bench", r"$O(n)$ Time", r"$p<0.001$ Effects"],
+    ids=["function-call", "prime-only", "big-o", "relation"],
+)
+def test_math_without_a_command_or_script_is_kept(title: str) -> None:
+    # A tracked record writes `$GF(2)$`: math that needs no command, but holds
+    # a letter and does not start with a digit as an amount would.
+    escaped = latex_escape(title)
+    assert escaped.startswith(r"\ensuremath{")
+    assert r"\$" not in escaped
+
+
+@pytest.mark.parametrize(
+    "text", ["Raised $5M-$10M", "Raised $3B and $4B"], ids=["amount-range", "amounts"]
+)
+def test_amounts_with_letters_stay_text(text: str) -> None:
+    escaped = latex_escape(text)
+    assert "ensuremath" not in escaped
+    assert escaped.count(r"\$") == text.count("$")
+
+
+def test_display_math_is_matched_as_one_span() -> None:
+    # A tracked summary writes `SAT$$^{3}$$`. Taking only the inner pair would
+    # print the outer dollar signs around the superscript.
+    escaped = latex_escape(r"SAT$$^{3}$$ solving")
+    assert escaped.startswith(r"SAT\ensuremath{")
+    assert r"\$" not in escaped
+    # Unclosed display math stays text, all four dollar signs included.
+    assert latex_escape("x $$5 and $$").count(r"\$") == 4
+
+
+def test_adjacent_inline_spans_are_independent() -> None:
+    assert latex_escape(r"$\underline{N}$$ormality$") == (
+        r"\ensuremath{\underline{N}}\ensuremath{ormality}"
+    )
+    assert latex_escape(r"$x$$\mathbb{R}$") == (r"\ensuremath{x}\$\textbackslash{}mathbb\{R\}\$")
+
+
+def test_standalone_numbers_in_math_are_kept() -> None:
+    assert latex_escape("$30$ Hz at $0.5$ m") == r"\ensuremath{30} Hz at \ensuremath{0.5} m"
+    assert latex_escape("$5$10") == r"\$5\$10"
+
+
+def test_omicron_inside_math_is_the_latin_letter() -> None:
+    # Omicron has no TeX command; outside math it is set as `o`, so inside
+    # math it must be too rather than leaving the span escaped.
+    escaped = latex_escape("$ο$-Bench")
+    assert escaped.startswith(r"\ensuremath{o}")
+    assert r"\$" not in escaped
+
+
+def test_bibtex_title_carries_tex_math_as_math() -> None:
+    entry = {
+        "cite_key": "taurec",
+        "name": r"$\tau$-Rec-Books: A Benchmark",
+        "authors": ["A. Author"],
+        "year": 2026,
+        "arxiv_id": "2611.04459",
+        "url": None,
+    }
+    title = next(line for line in related_work._bibtex(entry).splitlines() if "title" in line)
+    assert latex_escape("τ") in title
+    assert r"\$" not in title
+
+
 def test_cli_bibtex_output_is_parseable_and_keeps_choice_prompt_on_stderr(
     tmp_path: Path, capsys
 ) -> None:

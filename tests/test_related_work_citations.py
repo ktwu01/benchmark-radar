@@ -199,6 +199,55 @@ def test_matching_bibliography_identity_is_reused(
     assert append_missing_bibtex(existing, generated) == existing
 
 
+def test_cli_reuses_legacy_title_from_its_source_text(tmp_path: Path, capsys) -> None:
+    paths = _paths(tmp_path)
+    generated = datetime(2026, 8, 31, 8, 0, tzinfo=UTC)
+    write_snapshot(
+        RadarRun(
+            generated_at=generated,
+            since=generated - timedelta(days=1),
+            items=[
+                RadarItem(
+                    source="Semantic Scholar",
+                    source_id="legacy-math",
+                    title="Agent Workbench $k$",
+                    url="https://www.semanticscholar.org/paper/legacy-math",
+                    authors=["Ada Lovelace"],
+                    published_at=generated,
+                    summary="An agent workbench benchmark.",
+                    categories=["benchmark"],
+                ),
+            ],
+            health=[SourceHealth(source="semantic_scholar", ok=True, item_count=1, method="API")],
+        ),
+        paths.snapshots,
+    )
+    assert _run_related_work_cli(paths, "--json") == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert any(
+        row["name"] == "Agent Workbench $k$" and not row["arxiv_id"] for row in payload["entries"]
+    )
+    assert r"\ensuremath{k}" in payload["bibtex"]
+    legacy = payload["bibtex"].replace(r"\ensuremath{k}", r"\$k\$").encode()
+    path = tmp_path / "related.bib"
+    path.write_bytes(legacy)
+
+    assert _run_related_work_cli(paths, "--json", "--bib", str(path)) == 0
+    assert path.read_bytes() == legacy
+
+
+def test_bibliography_identity_preserves_math_grouping() -> None:
+    existing = rb"@misc{same, title={{\ensuremath{A_{i}B} Bench}}, year={2026}}"
+    same = r"@misc{same, title={\ensuremath{A_{i}B} {BENCH}}, year={2026}}"
+    other = r"@misc{same, title={\ensuremath{A_{iB}} Bench}, year={2026}}"
+    other_case = r"@misc{same, title={\ensuremath{a_{i}B} Bench}, year={2026}}"
+    assert append_missing_bibtex(existing, same) == existing
+    with pytest.raises(ValueError, match="BibTeX key collision"):
+        append_missing_bibtex(existing, other, source_titles={"same": "$A_{iB}$ Bench"})
+    with pytest.raises(ValueError, match="BibTeX key collision"):
+        append_missing_bibtex(existing, other_case)
+
+
 @pytest.mark.parametrize(
     ("existing_fields", "generated_fields"),
     [

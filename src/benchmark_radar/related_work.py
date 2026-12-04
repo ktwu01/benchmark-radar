@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
 from .citation import BIBTEX_KEY, bibtex_citation, required_citations
-from .related_work_render import latex_escape, render_latex, render_markdown
+from .related_work_render import latex_escape, latex_escape_plain, render_latex, render_markdown
 from .url_hosts import url_on_host
 
 if TYPE_CHECKING:
@@ -501,6 +501,34 @@ def _bibtex_entries(bibtex: str) -> list[_BibtexEntry]:
     return entries
 
 
+def _bibtex_title(value: str) -> str:
+    def prose(text: str) -> str:
+        return text.replace("{", "").replace("}", "").casefold()
+
+    normalized = unicodedata.normalize("NFKC", value)
+    parts = []
+    cursor = 0
+    depth = 0
+    # Prose braces protect capitalization; inside math they can change the
+    # formula. Recognize escaped braces without changing the math they enclose.
+    for match in re.finditer(r"\\ensuremath\{|\\.|[{}]", normalized):
+        token = match[0]
+        if token == r"\ensuremath{":
+            if not depth:
+                parts.append(prose(normalized[cursor : match.start()]))
+                cursor = match.start()
+            depth += 1
+        elif depth and token == "{":
+            depth += 1
+        elif depth and token == "}":
+            depth -= 1
+            if not depth:
+                parts.append(normalized[cursor : match.end()])
+                cursor = match.end()
+    parts.append(normalized[cursor:] if depth else prose(normalized[cursor:]))
+    return " ".join("".join(parts).split())
+
+
 def _bibtex_identity(entry: _BibtexEntry) -> dict[str, str]:
     fields = entry.fields
     url_value = fields.get("url", "")
@@ -529,18 +557,14 @@ def _bibtex_identity(entry: _BibtexEntry) -> dict[str, str]:
         "url": url._replace(scheme=url.scheme.casefold(), netloc=url.netloc.casefold())
         .geturl()
         .rstrip("/"),
-        "title": " ".join(
-            unicodedata.normalize("NFKC", fields.get("title", ""))
-            .replace("{", "")
-            .replace("}", "")
-            .casefold()
-            .split()
-        ),
+        "title": _bibtex_title(fields.get("title", "")),
         "year": fields.get("year", ""),
     }
 
 
-def _same_bibtex_work(existing: _BibtexEntry, generated: _BibtexEntry) -> bool:
+def _same_bibtex_work(
+    existing: _BibtexEntry, generated: _BibtexEntry, source_title: str | None = None
+) -> bool:
     left, right = _bibtex_identity(existing), _bibtex_identity(generated)
     if any(
         left[field] and right[field] and left[field] != right[field] for field in ("doi", "eprint")
@@ -548,12 +572,23 @@ def _same_bibtex_work(existing: _BibtexEntry, generated: _BibtexEntry) -> bool:
         return False
     if any(left[field] and left[field] == right[field] for field in ("doi", "eprint")):
         return True
-    return bool(left["title"] and left["title"] == right["title"]) and not (
-        left["year"] and right["year"] and left["year"] != right["year"]
+    if left["year"] and right["year"] and left["year"] != right["year"]:
+        return False
+    if left["title"] and left["title"] == right["title"]:
+        return True
+    # Compare the original source title in both renderings so older exports
+    # can reuse the key without weakening checks for unrelated works.
+    return bool(
+        source_title
+        and left["title"]
+        and left["title"] == _bibtex_title(latex_escape_plain(source_title))
+        and right["title"] == _bibtex_title(latex_escape(source_title))
     )
 
 
-def append_missing_bibtex(existing: bytes, generated: str) -> bytes:
+def append_missing_bibtex(
+    existing: bytes, generated: str, *, source_titles: dict[str, str] | None = None
+) -> bytes:
     text = existing.decode("utf-8")
     entries: dict[str, list[_BibtexEntry]] = {}
     for entry in _bibtex_entries(text):
@@ -561,7 +596,10 @@ def append_missing_bibtex(existing: bytes, generated: str) -> bytes:
     missing = []
     for entry in _bibtex_entries(generated):
         if entry.key in entries:
-            if not all(_same_bibtex_work(prior, entry) for prior in entries[entry.key]):
+            source_title = (source_titles or {}).get(entry.key)
+            if not all(
+                _same_bibtex_work(prior, entry, source_title) for prior in entries[entry.key]
+            ):
                 raise ValueError(
                     f"BibTeX key collision: {entry.key!r} already refers to a different or "
                     "unverified work; rename that key before exporting"
