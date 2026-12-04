@@ -85,7 +85,10 @@ def test_written_pages_and_sitemap_cover_every_record(tmp_path):
         .getroot()
         .findall("sm:url/sm:loc", NS)
     ]
-    assert len(urls) == 3
+    # Three records, the /records/ directory and the GitHub listing.
+    assert len(urls) == 5
+    assert f"{SITE_URL}/records/" in urls
+    assert f"{SITE_URL}/records/github/" in urls
     for url in urls:
         path = url.removeprefix(SITE_URL).strip("/")
         assert (tmp_path / path / "index.html").is_file()
@@ -101,3 +104,17 @@ def test_a_deposit_date_is_not_shown_as_a_plain_publication_date():
     item = _github("o/r", published_at="2026-11-07T00:00:00+00:00")
     item.update(published_basis="created", published_source_value="2020-12")
     assert "source publication_date was 2020-12" in page_html("github/o/r", item)
+
+
+def test_every_page_loads_the_shared_site_chrome(tmp_path):
+    write_record_pages([_github("o/r")], tmp_path)
+    script = (tmp_path / "records/chrome.js").read_text(encoding="utf-8")
+    assert 'class=\\"masthead\\"' in script
+    for page in (
+        "records/index.html",
+        "records/github/index.html",
+        "records/github/o/r/index.html",
+    ):
+        assert '<script src="/records/chrome.js"></script>' in (tmp_path / page).read_text(
+            encoding="utf-8"
+        )
