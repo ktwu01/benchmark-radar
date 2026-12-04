@@ -381,6 +381,24 @@ def test_amounts_with_letters_stay_text(text: str) -> None:
     assert escaped.count(r"\$") == text.count("$")
 
 
+def test_display_math_is_matched_as_one_span() -> None:
+    # A tracked summary writes `SAT$$^{3}$$`. Taking only the inner pair would
+    # print the outer dollar signs around the superscript.
+    escaped = latex_escape(r"SAT$$^{3}$$ solving")
+    assert escaped.startswith(r"SAT\ensuremath{")
+    assert r"\$" not in escaped
+    # Unclosed display math stays text, all four dollar signs included.
+    assert latex_escape("x $$5 and $$").count(r"\$") == 4
+
+
+def test_omicron_inside_math_is_the_latin_letter() -> None:
+    # Omicron has no TeX command; outside math it is set as `o`, so inside
+    # math it must be too rather than leaving the span escaped.
+    escaped = latex_escape("$ο$-Bench")
+    assert escaped.startswith(r"\ensuremath{o}")
+    assert r"\$" not in escaped
+
+
 def test_bibtex_title_carries_tex_math_as_math() -> None:
     entry = {
         "cite_key": "taurec",

@@ -73,7 +73,12 @@ def _latex_char(char: str) -> str:
 
 # Inline math an arXiv title already writes in TeX, such as `$\tau$-Bench`.
 # Escaping it would print the dollar signs and the command literally (#1445).
-_INLINE_MATH = re.compile(r"(?<!\\)\$([^$\n]+?)(?<!\\)\$")
+# `$$...$$` (display math) is matched as one unit before `$...$`, so its inner
+# pair cannot be taken for inline math and leave the outer dollars printed.
+# A single `$` next to another `$` is never an inline delimiter.
+_INLINE_MATH = re.compile(
+    r"(?<!\\)\$\$([^$\n]+?)(?<!\\)\$\$|(?<![\\$])\$(?!\$)([^$\n]+?)(?<![\\$])\$(?!\$)"
+)
 # Titles come from outside scholarly metadata and the output is compiled by the
 # researcher, so a math span is parsed against a small grammar and rebuilt from
 # what was parsed, never copied through. Every command below works in plain
@@ -114,6 +119,9 @@ def _math_greek(char: str) -> str | None:
     """A Unicode Greek letter inside math as its command, or a Latin lookalike."""
     if char in _LOWER_GREEK:
         return f"\\{_LOWER_GREEK[char]}"
+    if char == "ο":
+        # Omicron has no command; it is set as `o`, as outside math.
+        return "o"
     name = unicodedata.name(char, "")
     if name.startswith("GREEK CAPITAL LETTER ") and name.count(" ") == 3:
         letter = name.rsplit(" ", 1)[-1].capitalize()
@@ -336,7 +344,7 @@ def latex_escape(value: str) -> str:
     parts: list[str] = []
     cursor = 0
     for match in _INLINE_MATH.finditer(value):
-        body = _math_body(match.group(1))
+        body = _math_body(match.group(1) or match.group(2))
         if body is None:
             continue
         parts.append(_escape_text(value[cursor : match.start()]))
