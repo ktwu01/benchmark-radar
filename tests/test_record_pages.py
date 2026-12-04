@@ -85,8 +85,8 @@ def test_written_pages_and_sitemap_cover_every_record(tmp_path):
         .getroot()
         .findall("sm:url/sm:loc", NS)
     ]
-    # Three records, the /records/ directory and the GitHub listing.
-    assert len(urls) == 5
+    # Three records, the /records/ directory, the GitHub listing and owner "o".
+    assert len(urls) == 6
     assert f"{SITE_URL}/records/" in urls
     assert f"{SITE_URL}/records/github/" in urls
     for url in urls:
@@ -118,3 +118,24 @@ def test_every_page_loads_the_shared_site_chrome(tmp_path):
         assert '<script src="/records/chrome.js"></script>' in (tmp_path / page).read_text(
             encoding="utf-8"
         )
+
+
+def test_trimming_a_record_url_reaches_its_owner_listing(tmp_path):
+    write_record_pages([_github("o/r"), _github("o/s")], tmp_path)
+    owner = (tmp_path / "records/github/o/index.html").read_text(encoding="utf-8")
+    assert 'href="/records/github/o/r/"' in owner
+    assert 'href="/records/github/o/s/"' in owner
+
+
+def test_feed_listing_uses_the_display_name_from_a_url_based_id(tmp_path):
+    name = "Ai2"
+    url = "https://allenai.org/blog/xybench"
+    row = {"source": "First-party feed", "source_id": f"{name}:{url}", "url": url}
+    write_record_pages([row], tmp_path)
+    slug = base_slug(row)
+    for depth in range(2, len(slug.split("/"))):
+        prefix = "/".join(slug.split("/")[:depth])
+        listing = (tmp_path / "records" / prefix / "index.html").read_text(encoding="utf-8")
+        heading = listing.split("<h1>", 1)[1].split("</h1>", 1)[0]
+        assert heading.split()[0] == name
+        assert f'href="/records/{slug}/"' in listing

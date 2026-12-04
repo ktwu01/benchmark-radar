@@ -361,16 +361,18 @@ def _directory_pages(assigned: list[tuple[str, dict[str, Any]]]) -> list[tuple[s
         by_source.setdefault(source_slug, []).append((title, f"{RECORDS_PATH}{slug}/"))
     pages: list[tuple[str, str]] = []
     sources = sorted(by_source, key=lambda key: (-len(by_source[key]), key))
-    total = len(assigned)
+    total = f"{len(assigned):,}"
     pages.append(
         (
             "",
             _listing_html(
                 "",
-                "Discovery records",
-                f"All {total:,} papers, repositories and datasets the daily radar has found.",
-                f"All {total:,} papers, repositories and datasets the daily radar has found, "
-                "grouped by the source that found them. Each record has its own page.",
+                "Everything Benchmark Radar has found",
+                f"{total} AI benchmark papers, code repositories and datasets, "
+                "grouped by the website they were found on.",
+                f"Every day Benchmark Radar looks for new AI benchmarks: papers, code and "
+                f"datasets. So far it has found {total}. Pick a website to see what was "
+                "found there. Each item has its own page.",
                 [
                     (f"{names[key]} ({len(by_source[key]):,})", f"{RECORDS_PATH}{key}/")
                     for key in sources
@@ -380,16 +382,95 @@ def _directory_pages(assigned: list[tuple[str, dict[str, Any]]]) -> list[tuple[s
     )
     for key in sources:
         links = sorted(by_source[key], key=lambda link: (link[0].lower(), link[1]))
-        count = f"{len(links):,}"
+        count = _count(len(links), key)
         pages.append(
             (
                 key,
                 _listing_html(
                     key,
-                    f"Records found by {names[key]}",
-                    f"{count} records found by {names[key]} on Benchmark Radar.",
-                    f"{count} records found by {_esc(names[key])}. "
-                    f'<a href="{RECORDS_PATH}">All sources</a>',
+                    f"Found on {names[key]}",
+                    f"{count} Benchmark Radar found on {names[key]}.",
+                    f"Benchmark Radar found these {count} on {_esc(names[key])}. Click one "
+                    "to see what we recorded about it. "
+                    f'<a href="{RECORDS_PATH}">See the other websites we check</a>',
+                    links,
+                ),
+            )
+        )
+    pages.extend(_prefix_pages(assigned, names))
+    return pages
+
+
+# Sources whose items are projects someone published, so "project" reads
+# better than the generic "item".
+_PROJECT_SOURCES = frozenset(
+    {"github", "github-release", "github-organization", "hugging-face", "kaggle-dataset"}
+)
+
+
+def _count(number: int, source_slug: str) -> str:
+    noun = "project" if source_slug in _PROJECT_SOURCES else "item"
+    return f"{number:,} {noun}" + ("" if number == 1 else "s")
+
+
+def _prefix_pages(
+    assigned: list[tuple[str, dict[str, Any]]], names: dict[str, str]
+) -> list[tuple[str, str]]:
+    """(slug, html) for each level between a source and its items.
+
+    A reader who trims ``/records/github/owner/repo/`` to ``/records/github/owner/``
+    gets everything found under that owner instead of a 404. A level that is
+    itself a record keeps its record page.
+    """
+    record_slugs = {slug for slug, _ in assigned}
+    under: dict[str, list[tuple[str, str]]] = {}
+    shown: dict[str, str] = {}
+    for slug, item in assigned:
+        parts = slug.split("/")
+        title = str(item.get("title") or item.get("source_id") or slug)
+        source_id = str(item.get("source_id") or "")
+        id_parts = [part for part in source_id.split("/") if part]
+        feed_name, separator, _ = source_id.partition(":")
+        for depth in range(2, len(parts)):
+            prefix = "/".join(parts[:depth])
+            if prefix in record_slugs:
+                continue
+            under.setdefault(prefix, []).append((title, f"{RECORDS_PATH}{slug}/"))
+            # The owner as the source writes it ("STU-4202626"), not the
+            # lowercased path segment.
+            if parts[0] == "first-party-feed" and separator and feed_name:
+                shown.setdefault(prefix, feed_name)
+            elif len(id_parts) == len(parts) - 1:
+                shown.setdefault(prefix, "/".join(id_parts[: depth - 1]))
+    pages: list[tuple[str, str]] = []
+    for prefix in sorted(under):
+        source_slug, _, rest = prefix.partition("/")
+        source = names.get(source_slug, source_slug)
+        owner = shown.get(prefix, rest)
+        links = sorted(under[prefix], key=lambda link: (link[0].lower(), link[1]))
+        count = _count(len(links), source_slug)
+        which = "it" if len(links) == 1 else "one"
+        doi_prefix, slash, _ = owner.partition("/")
+        if source_slug in {"crossref", "datacite"} and re.fullmatch(r"10\.\d+", doi_prefix):
+            doi_start = "DOIs starting with" if slash else "DOI prefix"
+            title = f"{source} items with {doi_start} {owner}"
+            found = (
+                f"Benchmark Radar found {count} on {_esc(source)} whose DOI starts with "
+                f"{_esc(owner)}."
+            )
+        else:
+            title = f"{owner} on {source}"
+            found = f"Benchmark Radar found {count} from {_esc(owner)} on {_esc(source)}."
+        pages.append(
+            (
+                prefix,
+                _listing_html(
+                    prefix,
+                    title,
+                    html.unescape(found),
+                    f"{found} Click {which} to see what we recorded and to fix anything "
+                    f'that is wrong. <a href="{RECORDS_PATH}{source_slug}/">See everything '
+                    f"found on {_esc(source)}</a>",
                     links,
                 ),
             )
