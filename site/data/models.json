@@ -1337,7 +1337,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 8
+        "model_reports": 10
       }
     },
     {
@@ -1523,7 +1523,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 3
+        "model_reports": 5
       }
     },
     {
@@ -2524,7 +2524,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 23
+        "model_reports": 25
       }
     },
     {
@@ -3517,7 +3517,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 4
       }
     },
     {
@@ -6505,7 +6505,7 @@
       ],
       "source_counts": {
         "llm_stats": 31,
-        "model_reports": 33
+        "model_reports": 35
       }
     },
     {
@@ -7662,7 +7662,7 @@
       ],
       "source_counts": {
         "llm_stats": 23,
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -7831,7 +7831,7 @@
       ],
       "source_counts": {
         "llm_stats": 28,
-        "model_reports": 12
+        "model_reports": 13
       }
     },
     {
@@ -7967,7 +7967,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -8046,7 +8046,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 16
+        "model_reports": 17
       }
     },
     {
@@ -8160,7 +8160,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -8454,7 +8454,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 6
+        "model_reports": 8
       }
     },
     {
@@ -8465,7 +8465,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -8476,7 +8476,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 16
+        "model_reports": 18
       }
     },
     {
@@ -8487,7 +8487,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -8498,7 +8498,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -11477,7 +11477,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 3
       }
     },
     {
@@ -12037,7 +12037,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 2
+        "model_reports": 4
       }
     },
     {

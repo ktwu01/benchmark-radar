@@ -110,7 +110,7 @@ source_documents:
   # ViBench 2.0's paper, version 1, which cannot change: Table 1 gives the
   # independent runs on all 17 products (#1437).
   - id: vibench_2_paper_2611_05620v1
-    name: "ViBench 2.0: A Benchmark for Long-Horizon Software Building, Table 1 (arXiv 2611.05620v1)"
+    name: "ViBench 2.0: A Benchmark for Long-Horizon Software Building (arXiv 2611.05620v1)"
     publisher: Replit
     document_type: benchmark_leaderboard
     url: https://arxiv.org/pdf/2611.05620v1
@@ -1369,6 +1369,11 @@ benchmarks:
       averaged over four build rounds; the plan pass rate is reported beside
       it. The paper's 95% intervals on pass@1 are about 10 points either way,
       so close scores such as GPT-6.1 Sol's and GPT-6 Astra's overlap.
+      The score archive keeps all-product, public-only and held-out-only
+      results as distinct test sets. Replit's additional public runs are
+      kept separate from the independent Fireworks runs. The highest
+      all-product result is 64.7%; the 75.0% result covers only the
+      nine held-out products.
       Distinct from ViBench 1.0 (a separate entry) and from VBench, an
       unrelated video-generation benchmark.
 
