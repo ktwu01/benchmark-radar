@@ -2514,6 +2514,29 @@ benchmarks:
       and on the agent harness. Part of Handshake's ATLAS suite (arXiv
       2611.22085).
 
+  # Requested in #1467. Facts from arXiv 2509.19659v2 and the README of
+  # VectorInstitute/bias-in-the-picture-benchmark at 96972af6 (the URL pins
+  # that commit). No score rows: Table 1 names models without a size or
+  # version (for example "Qwen2.5-VL", "PaliGemma"), so the rows cannot be
+  # matched to one model with certainty.
+  - id: bias_in_the_picture
+    name: Bias in the Picture
+    aliases: ["Bias in the Picture", "Bias in the Picture Benchmark"]
+    domain: multimodal
+    url: https://github.com/VectorInstitute/bias-in-the-picture-benchmark/blob/96972af614570021b9374fbd5b3277a3e9b28a26/README.md
+    # arXiv 2509.19659v1 submitted 2025-09-24; v2 (2025-11-21) adds the
+    # NeurIPS 2025 Workshop on Evaluating the Evolving LLM Lifecycle venue.
+    released: 2025-09-24
+    caveat: >-
+      1,343 image-question pairs built from real news photos, annotated with
+      age, gender, race, occupation and sports attributes, to test whether
+      vision-language models make ungrounded demographic assumptions in
+      open-ended answers. Accuracy, bias and faithfulness are all scored by an
+      LLM judge with a released rubric and human verification, so scores
+      depend on that judge. Bias is lower-is-better, and the paper reports
+      that higher faithfulness does not imply lower bias, so no single column
+      ranks the models.
+
 # Model cards, technical reports and release posts.
 #
 # `organization` is the publisher of the document. `benchmarks` is the set of
