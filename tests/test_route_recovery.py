@@ -1,4 +1,4 @@
-"""Only the known Models route recovers through the working root document."""
+"""The 404 page recovers only the Models route and mixed-case record paths."""
 
 import shutil
 import subprocess

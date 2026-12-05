@@ -31,3 +31,10 @@ assert.equal(recovered.hash, "#contact");
 for (const path of ["/", "/404.html", "/models/missing/", "/missing/", "/benchmarks/missing/"]) {
   assert.deepEqual(recover(path), [], `${path} must not redirect or loop`);
 }
+assert.deepEqual(
+  recover("/records/github/franciscoliu/SAFI/?ref=x#top"),
+  ["https://benchmark-radar.org/records/github/franciscoliu/safi/?ref=x#top"],
+);
+for (const path of ["/records/github/franciscoliu/safi/", "/records/missing/", "/Records/x/"]) {
+  assert.deepEqual(recover(path), [], `${path} must not redirect or loop`);
+}
