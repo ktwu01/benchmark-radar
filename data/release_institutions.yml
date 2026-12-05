@@ -1889,6 +1889,14 @@ papers:
     retrieved_at: '2026-12-03'
     institutions:
     - Imperial College London
+  '2611.33145':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7239854075
+    retrieved_at: '2026-12-05'
+    institutions:
+    - Johns Hopkins University
+    - University of Virginia
+    - Stanford University
   '2611.33307':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7240042125
@@ -2074,3 +2082,18 @@ papers:
     - University of Science and Technology of China
     - Shanghai Jiao Tong University Ant Group
     - Wuhan University Shanghai Artificial Intelligence Laboratory
+  '2612.06161':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242566802
+    retrieved_at: '2026-12-05'
+    institutions:
+    - Princeton University
+    - Prime Intellect (United States)
+    - Massachusetts Institute of Technology
+  '2612.06254':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242568323
+    retrieved_at: '2026-12-05'
+    institutions:
+    - University of Pisa
+    - Institute for Computational Linguistics “A. Zampolli”
