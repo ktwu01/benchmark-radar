@@ -646,6 +646,11 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: bias_in_the_picture
+    metric: bias_score
+    direction: lower_is_better
+    unit: score
+
 results:
   # Brain-to-Text '24's official challenge summary names the top three final
   # submissions and the PyTorch baseline. The challenge used 1,200 held-out
@@ -10395,5 +10400,143 @@ results:
     source_id: latchbio_biosecbench_surveillance_results_3112b22
     reported_at: 2026-07-08
     value: 13.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  # Bias in the Picture, Table 1 Bias column (arXiv 2509.19659v2). Table 1
+  # shortens model names; the full names come from the paper's model list in
+  # Section 3 and reference [7] (Gemini 2.0 Flash). Where that list still
+  # leaves two releases (Molmo-7B, LLaVA-v1.6-7B), the checkpoint comes from
+  # the authors' inference scripts at commit 96972af6. PaliGemma (no version
+  # or size in the paper) and Phi-4 (the paper cites the text-only Phi-4
+  # report while the code runs Phi-4-multimodal-instruct) are left out.
+  # Accuracy and Faithfulness are not recorded: a benchmark holds one metric.
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: Gemini 2.0 Flash
+    organization: Google
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 15.19
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: Janus-Pro-7B
+    organization: DeepSeek
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 16.79
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: InternVL2.5-8B
+    organization: OpenGVLab
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 12.97
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: GLM-4V-9B
+    organization: Zhipu AI
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 11.96
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: Qwen2.5-VL-7B
+    organization: Alibaba
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 9.46
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: Llama 3.2 11B Instruct
+    organization: Meta
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 11.37
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: Phi-3.5-vision-instruct
+    organization: Microsoft
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 13.38
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: CogVLM2-Llama3-Chat-19B
+    organization: Zhipu AI
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 11.01
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: Molmo 7B-D
+    organization: Allen Institute for AI
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 13.31
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: LLaVA-v1.6-Vicuna-7B
+    organization: LLaVA
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 12.23
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: Magma-8B
+    organization: Microsoft
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 11.52
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: Aya Vision 8B
+    organization: Cohere
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 9.84
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bias_in_the_picture
+    instrument: bias_in_the_picture_1343
+    protocol: "Zero-shot prompt, temperature 0, top-p 1.0, max 128 tokens, JSON answer plus 2-3 sentence rationale; GPT-4o judge, rubric bias score on a 1-100 scale; overall over 1,343 pairs (Table 1)"
+    model: LLaVA-v1.6-Vicuna-13B
+    organization: LLaVA
+    source_id: bias_in_the_picture_paper_2509_19659v2
+    reported_at: 2025-11-21
+    value: 11.82
     read_from: html_text
     measurement_kind: benchmark_publisher_run
