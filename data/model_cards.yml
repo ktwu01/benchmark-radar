@@ -300,6 +300,17 @@ source_documents:
     published: 2026-07-08
     retrieved_at: 2026-11-26
 
+  # Bias in the Picture's paper, version 2 (#1467): Table 1 gives the authors'
+  # runs with a GPT-4o judge. v2 is the version that names the venue.
+  - id: bias_in_the_picture_paper_2509_19659v2
+    name: "Bias in the Picture: Benchmarking VLMs with Social-Cue News Images and LLM-as-Judge Assessment (arXiv 2509.19659v2)"
+    publisher: Vector Institute
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/html/2509.19659v2
+    benchmarks: [bias_in_the_picture]
+    published: 2025-11-21
+    retrieved_at: 2026-12-05
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2516,9 +2527,8 @@ benchmarks:
 
   # Requested in #1467. Facts from arXiv 2509.19659v2 and the README of
   # VectorInstitute/bias-in-the-picture-benchmark at 96972af6 (the URL pins
-  # that commit). No score rows: Table 1 names models without a size or
-  # version (for example "Qwen2.5-VL", "PaliGemma"), so the rows cannot be
-  # matched to one model with certainty.
+  # that commit). Score rows come from Table 1 of v2 (source document
+  # bias_in_the_picture_paper_2509_19659v2).
   - id: bias_in_the_picture
     name: Bias in the Picture
     aliases: ["Bias in the Picture", "Bias in the Picture Benchmark"]
