@@ -42,8 +42,8 @@ INDEXABLE_VIEWS: tuple[tuple[str, str], ...] = (
 
 BENCHMARK_DIRECTORY_PATH = "/benchmarks/"
 
-# Talks are hand-written static pages committed under site/talks/, one folder per
-# talk. Nothing in the build writes them, so the sitemap finds them on disk.
+# Each talk deck is a hand-written page committed under site/talks/<slug>/, and
+# the build writes only site/talks/index.html, so the sitemap finds them on disk.
 TALKS_PATH = "/talks/"
 
 ET.register_namespace("sm", SITEMAP_NAMESPACE)

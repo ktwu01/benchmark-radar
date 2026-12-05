@@ -58,6 +58,7 @@ from .search_index import write_search_index
 from .site_about import write_about
 from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
+from .site_talks import write_talks
 from .sources import github_release_title
 
 SCHEMA_VERSION = 2
@@ -1975,6 +1976,8 @@ def rebuild_dashboard(
         site_updated = site_lastmod(snapshots)
         about = write_about(sitemap_output.parent)
         page_entries = [(path, site_updated) for path in about["paths"]]
+        # /talks/ is written before the sitemap looks for it on disk.
+        write_talks(sitemap_output.parent)
         page_entries.extend(talk_page_entries(sitemap_output.parent))
         # The feed, blog and sitemap read the same published history as the
         # dashboard (#1232): a copy hidden from radar.json and search must not

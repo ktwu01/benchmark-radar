@@ -15,6 +15,7 @@ from benchmark_radar.site_seo import (
     talk_page_entries,
     write_sitemap,
 )
+from benchmark_radar.site_talks import write_talks
 
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
@@ -273,7 +274,17 @@ def test_sitemap_lists_no_talks_when_the_folder_is_absent(tmp_path):
     assert talk_page_entries(tmp_path) == []
 
 
-def test_the_committed_talks_are_found():
-    paths = [path for path, _ in talk_page_entries(Path("site"))]
+def test_the_committed_talks_are_found(tmp_path):
+    """The list is generated, so build it beside copies of the committed decks."""
+    site = tmp_path / "site"
+    (site / "assets").mkdir(parents=True)
+    for name in ("index.html", "assets/app.js"):
+        (site / name).write_text(Path("site", name).read_text(encoding="utf-8"), encoding="utf-8")
+    for deck in Path("site/talks").glob("*/index.html"):
+        copy = site / "talks" / deck.parent.name / "index.html"
+        copy.parent.mkdir(parents=True)
+        copy.write_text(deck.read_text(encoding="utf-8"), encoding="utf-8")
+    write_talks(site)
+    paths = [path for path, _ in talk_page_entries(site)]
     assert paths[0] == TALKS_PATH
     assert len(paths) >= 2

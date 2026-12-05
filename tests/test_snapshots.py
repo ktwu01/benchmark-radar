@@ -575,11 +575,14 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
         f"{SITE_URL}/blog/2026-07-27/",
         f"{SITE_URL}/about/",
         f"{SITE_URL}/media/",
+        f"{SITE_URL}/talks/",
     ]
+    assert (tmp_path / "site" / "talks" / "index.html").exists()
     lastmods = [node.text for node in root.findall("sm:url/sm:lastmod", ns)]
-    # The two shards carry no dated evidence, so their pages claim no lastmod
-    # rather than borrowing today's snapshot date.
-    assert lastmods == ["2026-07-27"] * (len(urls) - 2)
+    # The two shards carry no dated evidence, and /talks/ changes only when a
+    # talk is added, so those pages claim no lastmod rather than borrowing
+    # today's snapshot date.
+    assert lastmods == ["2026-07-27"] * (len(urls) - 3)
 
 
 def test_rescore_applies_a_new_category_to_older_snapshots(tmp_path):
