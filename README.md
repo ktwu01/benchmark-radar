@@ -122,6 +122,11 @@ written in the
 
 ## More
 
+[![Benchmark Radar: Keeping a Living Map of AI Evaluation — Cohere Labs Open Science Community](https://img.youtube.com/vi/1J4scKjeUoI/hqdefault.jpg)](https://www.youtube.com/watch?v=1J4scKjeUoI)
+
+*Cohere Labs Open Science Community — Benchmark Radar: Keeping a Living Map of AI Evaluation*
+
+
 - [Design principles](design.md)
 - [Scoring rubric](https://benchmark-radar.org/rubric/)
 - [Catalog data contract](docs/catalog/STRUCTURE.md)
