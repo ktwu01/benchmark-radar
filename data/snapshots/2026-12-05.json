@@ -123577,5 +123577,123 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "ExecLayer Inc."
+        ],
+        "authors": [
+          "Jr. Benton James D."
+        ],
+        "blurb": "The newly released Agent Authority Benchmark evaluates whether an agent control system actually blocks unauthorized effects, not merely whether it records a plausible decision.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-04T19:17:37+00:00",
+        "source": "DataCite",
+        "title": "Agent Authority Benchmark (AAB): Measuring Containment, Human Approval, and Evidence at the Execution Boundary",
+        "url": "https://doi.org/10.5281/zenodo.24842886"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Melissa Z. Pan",
+          "Shuo Yang",
+          "Negar Arabzadeh",
+          "Wei-Lin Chiang",
+          "I. Stoica",
+          "Matei Zaharia"
+        ],
+        "blurb": "The new HarnessTax study tests eight models inside three production coding-agent harnesses—the surrounding software that supplies tools and manages execution—across four benchmarks.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-03T00:00:00+00:00",
+        "source": "Semantic Scholar",
+        "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+        "url": "https://www.semanticscholar.org/paper/00997880605419652bdb4a2f2a81ee21bea5d79e"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Alireza Malektojari",
+          "Sara Ghazizadeh",
+          "Vahid Ashoorion",
+          "Fatemeh zahra Seyed-Kolbadi",
+          "Ghazal Rezaee",
+          "Mina Mahram",
+          "Rozhan Dehghani",
+          "Fatemeh Bagheri",
+          "Ghazale Sadat Vezvaie"
+        ],
+        "blurb": "A new prospective protocol will test two agents on up to 30 healthcare systematic reviews published only after the platform configuration, prompts, and analysis plan are locked.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-04T09:56:35+00:00",
+        "source": "DataCite",
+        "title": "Protocol for a Prospective, Blinded, Publication-Triggered Benchmark of an Agent-Operated Evidence-Synthesis Platform",
+        "url": "https://doi.org/10.17605/osf.io/yhvu7"
+      },
+      {
+        "affiliations": [
+          "IBM (United States)"
+        ],
+        "authors": [
+          "Sara Rosenthal",
+          "Siva Sankalp Patel",
+          "Kshitij P. Fadnis",
+          "Sadhana Kumaravel",
+          "Danish Contractor"
+        ],
+        "blurb": "The newly released PLAIDEval maps 11 instruction-following benchmarks onto 78 shared constraint types and adds 1,450 items covering ordinary constraints, reasoning directives, in-context examples, agentic tasks, and unsolvable instructions, with common verification rules.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-04T06:05:10+00:00",
+        "source": "DataCite",
+        "title": "PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers",
+        "url": "https://doi.org/10.48550/arxiv.2612.06258"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Qi Wang",
+          "Han Zheng",
+          "Cheng-Cheng Wan",
+          "Yu-Yang Zhao"
+        ],
+        "blurb": "The new TraceWitness benchmark evaluates a reconstructed chain of thought—a narrative claiming to explain an agent’s reasoning—against one designated tool-using execution.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "data_quality"
+        ],
+        "published_at": "2026-12-03T00:00:00+00:00",
+        "source": "Semantic Scholar",
+        "title": "TraceWitness: Evidence-Grounded Evaluation of Chain-of-Thought Reconstructions",
+        "url": "https://www.semanticscholar.org/paper/067cac7b01c3ba9334a53fdab5efe48883e09857"
+      }
+    ],
+    "date": "2026-12-05",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.5281/zenodo.24842886",
+      "https://www.semanticscholar.org/paper/00997880605419652bdb4a2f2a81ee21bea5d79e",
+      "https://doi.org/10.17605/osf.io/yhvu7"
+    ]
+  },
   "since": "2026-12-03T13:55:21.920408+00:00"
 }
