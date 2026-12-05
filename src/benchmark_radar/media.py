@@ -13,6 +13,11 @@ MEDIA_CONTACT = "ktwu@utexas.edu"
 # Keep labels factual: a paper listing or social post is not an endorsement.
 MEDIA_COVERAGE: tuple[tuple[str, str, str], ...] = (
     (
+        "Cohere Labs Open Science Community",
+        "https://www.youtube.com/watch?v=1J4scKjeUoI",
+        "Talk: Benchmark Radar: Keeping a Living Map of AI Evaluation",
+    ),
+    (
         "Daily AI Wire News",
         "https://dailyaiwire.news/article/benchmark-radar-ai-evaluation-database-search-engine",
         "Article",
