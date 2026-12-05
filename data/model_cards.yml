@@ -300,6 +300,17 @@ source_documents:
     published: 2026-07-08
     retrieved_at: 2026-11-26
 
+  # Bias in the Picture's paper, version 2 (#1467): Table 1 gives the authors'
+  # runs with a GPT-4o judge. v2 is the version that names the venue.
+  - id: bias_in_the_picture_paper_2509_19659v2
+    name: "Bias in the Picture: Benchmarking VLMs with Social-Cue News Images and LLM-as-Judge Assessment (arXiv 2509.19659v2)"
+    publisher: Vector Institute
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/html/2509.19659v2
+    benchmarks: [bias_in_the_picture]
+    published: 2025-11-21
+    retrieved_at: 2026-12-05
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2513,6 +2524,28 @@ benchmarks:
       against weighted, section-gated rubrics, so scores depend on that judge
       and on the agent harness. Part of Handshake's ATLAS suite (arXiv
       2611.22085).
+
+  # Requested in #1467. Facts from arXiv 2509.19659v2 and the README of
+  # VectorInstitute/bias-in-the-picture-benchmark at 96972af6 (the URL pins
+  # that commit). Score rows come from Table 1 of v2 (source document
+  # bias_in_the_picture_paper_2509_19659v2).
+  - id: bias_in_the_picture
+    name: Bias in the Picture
+    aliases: ["Bias in the Picture", "Bias in the Picture Benchmark"]
+    domain: multimodal
+    url: https://github.com/VectorInstitute/bias-in-the-picture-benchmark/blob/96972af614570021b9374fbd5b3277a3e9b28a26/README.md
+    # arXiv 2509.19659v1 submitted 2025-09-24; v2 (2025-11-21) adds the
+    # NeurIPS 2025 Workshop on Evaluating the Evolving LLM Lifecycle venue.
+    released: 2025-09-24
+    caveat: >-
+      1,343 image-question pairs built from real news photos, annotated with
+      age, gender, race, occupation and sports attributes, to test whether
+      vision-language models make ungrounded demographic assumptions in
+      open-ended answers. Accuracy, bias and faithfulness are all scored by an
+      LLM judge with a released rubric and human verification, so scores
+      depend on that judge. Bias is lower-is-better, and the paper reports
+      that higher faithfulness does not imply lower bias, so no single column
+      ranks the models.
 
 # Model cards, technical reports and release posts.
 #
