@@ -15,7 +15,7 @@ MEDIA_COVERAGE: tuple[tuple[str, str, str], ...] = (
     (
         "Cohere Labs Open Science Community",
         "https://www.youtube.com/watch?v=1J4scKjeUoI",
-        "Talk: Benchmark Radar: Keeping a Living Map of AI Evaluation",
+        "Talk recording",
     ),
     (
         "Daily AI Wire News",
