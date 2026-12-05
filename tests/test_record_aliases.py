@@ -1,0 +1,102 @@
+from xml.etree import ElementTree as ET
+
+from benchmark_radar.feed import SITE_URL
+from benchmark_radar.record_aliases import github_repo
+from benchmark_radar.record_pages import write_record_pages
+
+
+def _paper(arxiv_id, *artifact_urls, date="2026-11-10"):
+    return {
+        "observation_kind": "evidence",
+        "source": "Hugging Face Papers",
+        "source_id": arxiv_id,
+        "title": f"Paper {arxiv_id}",
+        "url": f"https://huggingface.co/papers/{arxiv_id}",
+        "artifact_urls": list(artifact_urls),
+        "snapshot_date": date,
+        "discovered_at": f"{date}T13:00:00+00:00",
+    }
+
+
+def _github(source_id, date="2026-11-10"):
+    return {
+        "observation_kind": "evidence",
+        "source": "GitHub",
+        "source_id": source_id,
+        "title": f"Repo {source_id}",
+        "url": f"https://github.com/{source_id}",
+        "snapshot_date": date,
+        "discovered_at": f"{date}T13:00:00+00:00",
+    }
+
+
+def _page(site, slug):
+    return (site / "records" / slug / "index.html").read_text(encoding="utf-8")
+
+
+def _sitemap_locs(site):
+    index = ET.parse(site / "sitemap-records.xml").getroot()
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = []
+    for part in index.findall("sm:sitemap/sm:loc", ns):
+        name = part.text.rsplit("/", 1)[-1]
+        locs += [node.text for node in ET.parse(site / name).getroot().findall("sm:url/sm:loc", ns)]
+    return locs
+
+
+def test_github_repo_reads_only_repository_links():
+    assert github_repo("https://github.com/franciscoliu/SAFI") == "franciscoliu/SAFI"
+    assert github_repo("https://www.github.com/o/r.git") == "o/r"
+    assert github_repo("https://github.com/o/r/tree/main/bench") == "o/r"
+    assert github_repo("https://github.com/orgs/naver-ai/repositories") is None
+    assert github_repo("https://github.com/topics/benchmark") is None
+    assert github_repo("https://github.com/franciscoliu") is None
+    assert github_repo("https://gist.github.com/o/abc123") is None
+    assert github_repo("https://huggingface.co/o/r") is None
+    assert github_repo(None) is None
+
+
+def test_a_paper_citing_a_repo_is_reachable_at_the_repo_address(tmp_path):
+    report = write_record_pages(
+        [_paper("2611.26239", "https://github.com/franciscoliu/SAFI")], tmp_path
+    )
+    assert report["page_count"] == 1
+    assert report["alias_count"] == 1
+    target = "/records/hugging-face-papers/2611.26239/"
+    alias = _page(tmp_path, "github/franciscoliu/safi")
+    assert f'<meta http-equiv="refresh" content="0; url={target}">' in alias
+    assert '<meta name="robots" content="noindex">' in alias
+    assert f'<link rel="canonical" href="{SITE_URL}{target}">' in alias
+    assert "Paper 2611.26239" in _page(tmp_path, "hugging-face-papers/2611.26239")
+
+
+def test_aliases_stay_out_of_the_sitemap(tmp_path):
+    write_record_pages([_paper("2611.26239", "https://github.com/o/r")], tmp_path)
+    locs = _sitemap_locs(tmp_path)
+    assert f"{SITE_URL}/records/hugging-face-papers/2611.26239/" in locs
+    assert not any("/records/github/o/r/" in loc for loc in locs)
+
+
+def test_a_genuine_github_record_keeps_its_own_page(tmp_path):
+    report = write_record_pages(
+        [_github("o/r"), _paper("2611.00001", "https://github.com/o/r")], tmp_path
+    )
+    assert report["alias_count"] == 0
+    page = _page(tmp_path, "github/o/r")
+    assert "Repo o/r" in page
+    assert "noindex" not in page
+
+
+def test_several_papers_citing_one_repo_share_a_listing(tmp_path):
+    rows = [
+        _paper("2611.00001", "https://github.com/Lab/Shared"),
+        _paper("2611.00002", "https://github.com/lab/shared/tree/main"),
+    ]
+    report = write_record_pages(rows, tmp_path)
+    assert report["alias_count"] == 1
+    listing = _page(tmp_path, "github/lab/shared")
+    assert "http-equiv" not in listing
+    assert '<meta name="robots" content="noindex">' in listing
+    assert 'href="/records/hugging-face-papers/2611.00001/"' in listing
+    assert 'href="/records/hugging-face-papers/2611.00002/"' in listing
+    assert not list((tmp_path / "records" / "github" / "lab").glob("shared-*"))
