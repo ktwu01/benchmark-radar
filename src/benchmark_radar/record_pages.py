@@ -254,9 +254,17 @@ If you made this work and something here is wrong or missing,
     return _shell(title, description, canonical, body, payload)
 
 
-def _shell(title: str, description: str, canonical: str, body: str, payload: dict[str, Any]) -> str:
+def _shell(
+    title: str,
+    description: str,
+    canonical: str,
+    body: str,
+    payload: dict[str, Any],
+    extra_head: str = "",
+) -> str:
     """The page frame every record page shares, styled like the rest of the site."""
     jsonld = json.dumps(payload, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")
+    extra = f"\n{extra_head}" if extra_head else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -264,7 +272,7 @@ def _shell(title: str, description: str, canonical: str, body: str, payload: dic
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(title)} · Benchmark Radar</title>
 <meta name="description" content="{_esc(description)}">
-<link rel="canonical" href="{canonical}">
+<link rel="canonical" href="{canonical}">{extra}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Benchmark Radar">
 <meta property="og:title" content="{_esc(title)}">
@@ -515,6 +523,14 @@ def write_record_pages(
         page_dir = staging / slug
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(page, encoding="utf-8")
+    # Imported here because record_aliases builds on this module's page frame.
+    from .record_aliases import alias_html, alias_targets
+
+    aliases = alias_targets(assigned, {slug for slug, _ in assigned} | dict(directories).keys())
+    for alias, records in aliases.items():
+        page_dir = staging / alias
+        page_dir.mkdir(parents=True, exist_ok=True)
+        (page_dir / "index.html").write_text(alias_html(alias, records), encoding="utf-8")
     (staging / CHROME_SCRIPT.removeprefix(RECORDS_PATH)).write_text(
         chrome_script(site_source_dir), encoding="utf-8"
     )
@@ -529,7 +545,12 @@ def write_record_pages(
         ),
         site_dir,
     )
-    return {"page_count": len(assigned), "output_dir": output_dir, "sitemap": sitemap}
+    return {
+        "page_count": len(assigned),
+        "alias_count": len(aliases),
+        "output_dir": output_dir,
+        "sitemap": sitemap,
+    }
 
 
 def write_records_sitemap(entries: Sequence[tuple[str, str | None]], site_dir: Path) -> Path:
