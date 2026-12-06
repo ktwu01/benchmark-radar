@@ -3729,6 +3729,15 @@ benchmarks:
       reported it. Not yet curated: protocol, task set and score comparability
       have not been checked against the benchmark's own documentation.
 
+  - id: ifeval_voicebench
+    name: "IFEval (VoiceBench)"
+    aliases: ["IFEval (VoiceBench)"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
   - id: include
     name: "INCLUDE"
     aliases: ["INCLUDE"]
@@ -6589,7 +6598,7 @@ model_cards:
     compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
     compiled_as_of: 2026-11-10
     basis: official
-    benchmarks: [fd_bench, qivd, audio_multichallenge, big_bench_audio, ifeval, harmbench, timespeak, cuespeak, repcount_a, proactivevideoqa, charades]
+    benchmarks: [fd_bench, qivd, audio_multichallenge, big_bench_audio, ifeval_voicebench, ifeval, harmbench, timespeak, cuespeak, repcount_a, proactivevideoqa, charades]
 
   - id: jw_google_gemini_3_5_flash
     organization: "Google"

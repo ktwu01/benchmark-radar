@@ -56,8 +56,14 @@ OVERRIDES = {
     ("Apex (math)", "Apex"): "matharena_apex_2025",
     ("Apex (math)", "Apex Shortlist"): "matharena_apex_2025",
     ("Apex (math)", "Apex 2025"): "matharena_apex_2025",
+    # The matrix keeps VoiceBench's spoken IFEval apart from IFEval; dropping the
+    # parenthetical would merge the two and lose the VoiceBench mention.
+    ("IFEval (VoiceBench)", "IFEval (VoiceBench)"): "ifeval_voicebench",
 }
-EXTRA_NEW = {"tau3_bench": ("τ³-bench", "τ-bench (τ² / τ³)")}
+EXTRA_NEW = {
+    "tau3_bench": ("τ³-bench", "τ-bench (τ² / τ³)"),
+    "ifeval_voicebench": ("IFEval (VoiceBench)", "IFEval (VoiceBench)"),
+}
 
 
 def org_name(name):

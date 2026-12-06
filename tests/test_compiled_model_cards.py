@@ -70,3 +70,10 @@ def test_compiled_provenance_reaches_adoption_rank_and_catalog_documents():
     doc = next(d for d in record["documents"] if d["source_id"] == "jw_z_ai_glm_image")
     assert doc["basis"] == "tracker" and doc["tracker_only"] is True
     assert doc["compiled_from"] == glm["compiled_from"]
+
+
+def test_parenthetical_family_keeps_its_own_benchmark():
+    """IFEval (VoiceBench) is a separate matrix family from IFEval, so it keeps its own id."""
+    registry = load_registry(DEFAULT_REGISTRY_PATH)
+    card = next(c for c in registry["model_cards"] if "ifeval_voicebench" in c["benchmarks"])
+    assert "ifeval" in card["benchmarks"]
