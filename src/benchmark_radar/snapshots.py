@@ -57,6 +57,7 @@ from .science_domains import science_domains_for_record
 from .search_index import write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
+from .site_not_found import write_not_found
 from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_talks import write_talks
@@ -1987,6 +1988,8 @@ def rebuild_dashboard(
             page_exists=lambda bid: (benchmark_shard_dir / f"{bid}.json").is_file(),
         )
         page_entries.extend((path, None) for path in bfe["paths"])
+        # 404.html wears the same chrome; it is never listed in the sitemap.
+        write_not_found(sitemap_output.parent)
         # The feed, blog and sitemap read the same published history as the
         # dashboard (#1232): a copy hidden from radar.json and search must not
         # reappear in a feed entry or a day's blog page. dashboard_data takes

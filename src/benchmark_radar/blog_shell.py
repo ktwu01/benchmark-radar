@@ -127,13 +127,15 @@ def _today_link(button: str) -> str:
     return f'<a href="{href}">{inner}</a>'
 
 
-def _mark_active(html: str, active_path: str) -> tuple[str, bool]:
+def _mark_active(html: str, active_path: str | None) -> tuple[str, bool]:
     """Mark the link to ``active_path`` as the current page, if this region has it.
 
     The dashboard writes an anchor's attributes across several lines once it
     carries more than a couple of them, so href is matched after any run of
     whitespace rather than after a single space.
     """
+    if active_path is None:
+        return html, False
     marked, count = re.subn(
         r'<a\s+href="' + re.escape(active_path) + '"',
         f'<a class="nav-active" aria-current="page" href="{active_path}"',
@@ -143,7 +145,7 @@ def _mark_active(html: str, active_path: str) -> tuple[str, bool]:
     return marked, count == 1
 
 
-def _adapt_navigation(nav: str, active_path: str) -> tuple[str, bool]:
+def _adapt_navigation(nav: str, active_path: str | None) -> tuple[str, bool]:
     nav = _strip_comments(nav)
     nav = re.sub(r"<button\b[^>]*>.*?</button>", lambda m: _today_link(m.group(0)), nav, flags=re.S)
     nav = _drop_spa_attributes(nav)
@@ -154,7 +156,7 @@ def _adapt_navigation(nav: str, active_path: str) -> tuple[str, bool]:
     return _mark_active(nav, active_path)
 
 
-def _adapt_header(header: str, active_path: str) -> tuple[str, bool]:
+def _adapt_header(header: str, active_path: str | None) -> tuple[str, bool]:
     header = _strip_comments(header)
     navigation = _region(header, r'<nav class="view-nav".*?</nav>', "section nav")
     marked, in_nav = _adapt_navigation(navigation, active_path)
@@ -162,18 +164,19 @@ def _adapt_header(header: str, active_path: str) -> tuple[str, bool]:
     return header, in_nav
 
 
-def extract_site_chrome(dashboard_html: str, *, active_path: str = BLOG_PATH) -> SiteChrome:
+def extract_site_chrome(dashboard_html: str, *, active_path: str | None = BLOG_PATH) -> SiteChrome:
     """Pull the shared masthead and footer out of ``site/index.html``.
 
     ``active_path`` is the nav entry this page belongs under. It must be a link
     the dashboard already carries, in the view row or in the footer's document
     links, so a standalone page cannot claim a section the site does not have.
+    ``None`` marks no section, for a page that belongs to none (the 404 page).
     """
     header = _region(dashboard_html, r'<header class="masthead">.*?</header>', "masthead")
     footer = _region(dashboard_html, r"<footer>.*?</footer>", "footer")
     header, in_nav = _adapt_header(header, active_path)
     footer, in_footer = _mark_active(_strip_comments(footer), active_path)
-    if not in_nav and not in_footer:
+    if active_path is not None and not in_nav and not in_footer:
         raise ValueError(
             "the dashboard no longer links to "
             f"{active_path!r} from its view row or its footer nav; "
@@ -254,12 +257,21 @@ def render_page(
     share_meta: str = SHARE_CARD_META,
     extra_head: str = "",
     view_class: str = "",
+    robots: str = "index,follow,max-image-preview:large",
 ) -> str:
     """Wrap one rendered body in the extracted site chrome.
 
     ``share_meta`` lets a page that owns its own figure (/bfe/) share that figure;
     ``extra_head`` and ``view_class`` carry that page's own stylesheet, script and width.
+    An empty ``canonical`` omits the canonical link and og:url, for the 404 page, which is
+    served at every missing address.
     """
+    canonical_meta = (
+        f'<link rel="canonical" href="{esc(canonical)}">\n'
+        f'<meta property="og:url" content="{esc(canonical)}">'
+        if canonical
+        else ""
+    )
     view_classes = f"blog-view {view_class}".strip()
     schema_blocks = "".join(
         f'<script type="application/ld+json">{json_ld(payload)}</script>' for payload in schemas
@@ -277,14 +289,13 @@ def render_page(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(description)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{esc(robots)}">
 <title>{esc(title)}</title>
-<link rel="canonical" href="{esc(canonical)}">
+{canonical_meta}
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:site_name" content="Benchmark Radar">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
-<meta property="og:url" content="{esc(canonical)}">
 {share_meta}
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
