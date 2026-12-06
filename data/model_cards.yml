@@ -2546,6 +2546,17 @@ benchmarks:
       depend on that judge. Bias is lower-is-better, and the paper reports
       that higher faithfulness does not imply lower bias, so no single column
       ranks the models.
+    # Status stays unknown: the MIT LICENSE covers the repository, but the
+    # repository states no separate terms for the news photos in
+    # data/data.parquet, so no data licence is recorded.
+    openness:
+      status: unknown
+      basis: reviewed_data_found_without_license
+      code_license: MIT
+      data_located: found
+      evidence:
+        - https://github.com/VectorInstitute/bias-in-the-picture-benchmark/blob/96972af614570021b9374fbd5b3277a3e9b28a26/LICENSE
+        - https://github.com/VectorInstitute/bias-in-the-picture-benchmark/blob/96972af614570021b9374fbd5b3277a3e9b28a26/data/data.parquet
 
 # Model cards, technical reports and release posts.
 #
