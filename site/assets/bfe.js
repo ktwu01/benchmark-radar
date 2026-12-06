@@ -563,7 +563,10 @@ function renderPanel() {
     el("dt", { text: t("Why this level") }),
     el("dd", { text: row.rationale }),
     el("dt", { text: t("Source the labeller read") }),
-    el("dd", {}, [el("a", { href: row.evidence_url, rel: "noopener", text: row.evidence_title || row.evidence_url })]),
+    // Label data is model output: only http(s) sources become links, so a javascript: URL cannot run.
+    el("dd", {}, [/^https?:\/\//i.test(row.evidence_url || "")
+      ? el("a", { href: row.evidence_url, rel: "noopener", text: row.evidence_title || row.evidence_url })
+      : document.createTextNode(row.evidence_title || row.evidence_url || "")]),
   ]);
   const actions = el("p", { class: "bfe-panel-actions" });
   if (row.page) actions.append(el("a", { href: row.page, text: t("Benchmark page →") }));
@@ -665,7 +668,9 @@ function bindControls() {
     });
   }
   if (search) {
-    const onSearch = () => {
+    // Typing only highlights; Enter or leaving the field opens the panel, so on a phone the
+    // page does not scroll the search box away mid-word.
+    const onSearch = (event) => {
       const row = matchSearch(search.value);
       state.highlight = row ? row.id : null;
       if (status) {
@@ -673,7 +678,7 @@ function bindControls() {
           ? t("No single benchmark matches “{query}”.", { query: search.value.trim() })
           : "";
       }
-      if (row) select(row.id);
+      if (row && event.type === "change") select(row.id);
       else applyState();
     };
     search.addEventListener("input", onSearch);
