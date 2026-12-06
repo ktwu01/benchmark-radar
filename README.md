@@ -122,6 +122,10 @@ written in the
 
 ## More
 
+[Only One of 4,631 AI Benchmarks Asks a Question With No Known Answer — Pebblous](https://blog.pebblous.ai/blog/benchmarks-first-exam-13-levels/en/)
+
+*Pebblous — Only One of 4,631 AI Benchmarks Asks a Question With No Known Answer*
+
 [![Benchmark Radar: Keeping a Living Map of AI Evaluation — Cohere Labs Open Science Community](https://img.youtube.com/vi/1J4scKjeUoI/hqdefault.jpg)](https://www.youtube.com/watch?v=1J4scKjeUoI)
 
 *Cohere Labs Open Science Community — Benchmark Radar: Keeping a Living Map of AI Evaluation*

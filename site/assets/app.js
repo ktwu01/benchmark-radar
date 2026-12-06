@@ -12570,6 +12570,7 @@ function citeCredit() {
 // Coverage under the citation formats. This mirrors MEDIA_COVERAGE in
 // media.py, which also feeds the seeded card and the /media/ page.
 const MEDIA_COVERAGE = [
+  ["Pebblous", "https://blog.pebblous.ai/blog/benchmarks-first-exam-13-levels/en/", "Article"],
   ["Cohere Labs Open Science Community", "https://www.youtube.com/watch?v=1J4scKjeUoI", "Talk recording"],
   ["Daily AI Wire News", "https://dailyaiwire.news/article/benchmark-radar-ai-evaluation-database-search-engine", "Article"],
   ["Moonlight", "https://www.themoonlight.io/en/review/benchmark-radar-a-living-database-and-search-engine-for-ai-benchmarks-and-evaluation", "Paper summary"],
