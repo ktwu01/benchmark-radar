@@ -3395,7 +3395,7 @@ benchmarks:
     name: "ERQA"
     aliases: ["ERQA"]
     domain: uncategorized
-    creator: "Google DeepMind"
+    creator: "Google"
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
@@ -3424,7 +3424,7 @@ benchmarks:
     name: "FACTS Parametric"
     aliases: ["FACTS Parametric"]
     domain: uncategorized
-    creator: "Google DeepMind"
+    creator: "Google"
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 0 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
@@ -3705,7 +3705,7 @@ benchmarks:
     name: "Human SxS image Elo (internal)"
     aliases: ["Human SxS image editing Elo (internal)", "Human SxS image generation Elo (internal)"]
     domain: uncategorized
-    creator: "Google DeepMind"
+    creator: "Google"
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
@@ -3752,7 +3752,7 @@ benchmarks:
     name: "Infographic factuality (internal)"
     aliases: ["Infographic factuality (internal)"]
     domain: uncategorized
-    creator: "Google DeepMind"
+    creator: "Google"
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
@@ -4570,7 +4570,7 @@ benchmarks:
     name: "QwenSWEBench"
     aliases: ["QwenSWEBench", "QwenSWEBench v2"]
     domain: uncategorized
-    creator: "Alibaba (Qwen)"
+    creator: "Qwen"
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability

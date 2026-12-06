@@ -60,6 +60,11 @@ OVERRIDES = {
 EXTRA_NEW = {"tau3_bench": ("τ³-bench", "τ-bench (τ² / τ³)")}
 
 
+def org_name(name):
+    # The registry names Google DeepMind "Google" (tests/test_catalog.py).
+    return ORG.get(name, name) if name else name
+
+
 def norm(s):
     s = s.lower().replace("τ²", "tau2").replace("τ³", "tau3").replace("τ", "tau")
     s = s.replace("²", "2").replace("³", "3")
@@ -154,7 +159,7 @@ def main():
                     {
                         "name": EXTRA_NEW.get(bid, (fam,))[0],
                         "aliases": set(),
-                        "creator": matrix["aff"].get(fam) or matrix["affx"].get(n),
+                        "creator": org_name(matrix["aff"].get(fam) or matrix["affx"].get(n)),
                         "companies": set(),
                     },
                 )
