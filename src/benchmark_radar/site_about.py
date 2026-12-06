@@ -133,6 +133,12 @@ _INSIDE: tuple[tuple[str, str, str], ...] = (
     ("/models/", "Models", "Compare AI models' reported benchmark scores side by side, by lab"),
     ("/leaderboard/", "Landscape", "Compare reported scores across the benchmark frontier"),
     ("/saturation/", "Saturation", "Watch scores on a benchmark climb toward saturation"),
+    (
+        "/bfe/",
+        "BFE levels",
+        "See which of 13 levels the benchmarks in AI model cards reach, and which labs test "
+        "answers nobody knows yet",
+    ),
     ("/trends/", "Trends", "See which research directions are producing new benchmarks"),
     ("/blog/", "Blog", "Read the daily brief: what appeared today and what it means"),
     ("/cli/", "CLI", "Query the whole catalog offline from the command line"),

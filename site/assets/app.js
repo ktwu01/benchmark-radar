@@ -1,4 +1,5 @@
 import { starPrompt } from "./star-prompt.js";
+import { enableNearestTouchTargets } from "./touch-targets.js";
 import { briefingCaption, radarCaption, summaryCaption } from "./share-caption.js";
 import { searchCatalog, searchCatalogMatches } from "./catalog-search.js";
 import { SKYLINE_DOMAINS, SKYLINE_START_DATE, benchmarkDateLabel, skylineModel, skylineGeometry, skylineDateLanes, skylineScoreLanes, skylineCapPositions, skylineFrontierSteps, scorePopulation, matchesScoreCutoff, scoreBrowserSummary } from "./skyline.js";
@@ -1507,6 +1508,96 @@ const I18N = {
     "Upvote us": "帮我们投一票",
     "Hugging Face: #1 Paper of the Day, September 14, 2026. View the ranking":
       "Hugging Face 每日论文第 1 名，2026 年 9 月 14 日。查看榜单",
+    // /bfe/ (site_bfe.py, bfe.js): Benchmarks' First Exam levels.
+    "BFE levels": "BFE 等级",
+    "Retrieval": "检索",
+    "Quiz": "小测",
+    "Expert quiz": "专家题",
+    "Real coding": "真实编程",
+    "Long agent tasks": "长程智能体任务",
+    "Whole jobs": "完整工作",
+    "Testing the tests": "检验测试",
+    "Reproducing research": "复现研究",
+    "Self-improvement": "自我改进",
+    "Open problems": "开放问题",
+    "Hidden facts": "未知事实",
+    "Chaotic systems": "混沌系统",
+    "Laplace's demon": "拉普拉斯妖",
+    "Finding and returning information that already exists in a source.": "找到并返回某个来源中已有的信息。",
+    "A short, fixed answer that a non-specialist could derive in minutes.": "一个简短、固定的答案，非专业人士几分钟内就能推出。",
+    "A fixed answer that needs domain expertise. Experts wrote or checked the items to be hard.": "一个需要领域专业知识的固定答案。题目由专家编写或审核，刻意做难。",
+    "Changing code inside a real project, where running tests on that code decides the score.": "在真实项目里修改代码，由运行这些代码的测试决定得分。",
+    "Many tool or environment actions toward one stated goal, over a long human-time horizon.": "朝一个明确目标执行许多工具或环境操作，按人类耗时计算跨度很长。",
+    "A complete professional deliverable from real paid work, judged at professional quality.": "来自真实有偿工作的完整专业交付物，按专业水准评判。",
+    "Judging whether a test, a grader, or a claimed result is valid.": "判断一项测试、一个评分器或一个声称的结果是否成立。",
+    "A research result the evaluator already knows: replicating it when the task names it, or rediscovering it when the task does not.": "评测方已经知道的研究结果：任务点明时是复现，任务不点明时是重新发现。",
+    "An output that measurably improves an AI system over a stated baseline.": "相对给定基线可测量地改进某个 AI 系统的产出。",
+    "A result that nobody had when the benchmark was built, checked by a verifier.": "构建 benchmark 时还没有人得到的结果，由验证器检查。",
+    "A prediction of a fact that nobody knows yet, scored when the world reveals it.": "对尚无人知道的事实做预测，等现实揭晓时计分。",
+    "A prediction of a system sensitive to initial conditions, scored against observations made after the prediction.": "对初始条件敏感的系统做预测，用预测之后的观测来计分。",
+    "A prediction of any state of the world.": "预测世界的任意状态。",
+    "Exam (L0 to L2): a single known answer is scored.": "考试（L0 到 L2）：给一个已知答案打分。",
+    "Work & research (L3 to L8): a task or a known research result is scored.": "工作与研究（L3 到 L8）：给一项任务或一个已知研究结果打分。",
+    "Unknown answers (L9 and up): nobody knows the answer when the model runs.": "未知答案（L9 及以上）：模型运行时没有人知道答案。",
+    "How to read this": "怎么看这张图",
+    "Method": "方法",
+    "Papers and data": "论文与数据",
+    "Find a benchmark": "查找 benchmark",
+    "BFE chart": "BFE 图表",
+    "BFE level against model cards reporting each benchmark": "每个 benchmark 的 BFE 等级与报告它的模型卡数量",
+    "Exams in 5+ cards": "出现在 5 张及以上模型卡中的考试",
+    "Exams in 2–4 cards": "出现在 2 到 4 张模型卡中的考试",
+    "Work & research in 5+ cards": "出现在 5 张及以上模型卡中的工作与研究",
+    "Work & research in 2–4 cards": "出现在 2 到 4 张模型卡中的工作与研究",
+    "Unknown answers": "未知答案",
+    "Download the figure (PNG)": "下载图片（PNG）",
+    "Download the data (JSON)": "下载数据（JSON）",
+    "bfe.read.lead": "每个点是一个 benchmark。从左到右是通过它所需的最难能力，从 L0 到 L12。越高的点被越多 AI 模型卡报告。点一下就能看到它为什么在这个等级。",
+    "bfe.method.labeller": "标注由 Antigravity 中运行的 Gemini 4 Neon 完成，依据是每个 benchmark 自己的来源：论文、代码仓库或主页。每条标注都保留了理由和它读过的链接。这些标注没有经过人工审核。",
+    "bfe.method.scope": "统计对象是 Benchmark Radar 模型卡登记表中被 2 张及以上模型卡报告的全部 benchmark。一张卡无论列出多少条结果，对同一个 benchmark 只算一次。",
+    "bfe.method.unclassified": "标注者读到的来源没有把任务、计分方式或单一等级描述清楚，无法定级。其中很多是内部评测。",
+    "bfe.method.meta": "这些是综合指数、排行榜、竞技场或评测框架，而不是单一任务，所以得分不由某一种能力决定。",
+    "without enough evidence to level": "个证据不足、无法定级",
+    "composite indices or arenas, not levelled": "个综合指数或竞技场，不定级",
+    "Model cards reporting benchmark (of {total}, log scale)": "报告该 benchmark 的模型卡数量（共 {total} 张，对数刻度）",
+    "L11–L12|chaotic /|Laplace||none": "L11–L12|混沌 /|拉普拉斯||无",
+    "No level:|not enough|evidence": "未定级：|证据|不足",
+    "Composite|index": "综合|指数",
+    "← EXAM: single known answer (L0–L2)": "← 考试：单一已知答案（L0–L2）",
+    "WORK & RESEARCH (L3–L8) →": "工作与研究（L3–L8）→",
+    "UNKNOWN (L9–L10)": "未知（L9–L10）",
+    "EXAMS": "考试",
+    "IN 5+ CARDS": "5 张卡及以上",
+    "IN 2–4 CARDS": "2 到 4 张卡",
+    "WORK & RESEARCH": "工作与研究",
+    "Most reported overall:": "被报告最多：",
+    "{name} ({level}), {count}/{total} cards": "{name}（{level}），{count}/{total} 张卡",
+    "{count} L5 whole-job benchmarks": "{count} 个 L5 完整工作 benchmark",
+    "(led by {name}, {count}/{total} cards)": "（{name} 最多，{count}/{total} 张卡）",
+    "Only {count} test": "只有 {count} 个",
+    "unknown answers": "测试未知答案",
+    "(L10, {count} cards each)": "（L10，各 {count} 张卡）",
+    "not enough evidence to level": "证据不足、无法定级",
+    "composite index": "综合指数",
+    "{name}, {level}, {count} of {total} cards": "{name}，{level}，{total} 张卡中有 {count} 张",
+    "{cards} cards, reporting {count} of these benchmarks. Of the {placed} with a level, {exam} ({percent}%) only score a known answer; across all labs it is {overall}%.": "{cards} 张卡，报告了其中 {count} 个 benchmark。已定级的 {placed} 个里，{exam} 个（{percent}%）只给已知答案打分；全部实验室合计为 {overall}%。",
+    "BFE {level} · {name}": "BFE {level} · {name}",
+    "BFE: not enough evidence to level": "BFE：证据不足、无法定级",
+    "BFE: composite index": "BFE：综合指数",
+    "Cards reporting it": "报告它的模型卡",
+    "of {total}": "/ {total}",
+    "Labs": "实验室",
+    "Why this level": "为什么是这个等级",
+    "Source the labeller read": "标注者读过的来源",
+    "Benchmark page →": "benchmark 页面 →",
+    "Labelled by {labeller} from the benchmark's own source; not human-audited.": "由 {labeller} 依据该 benchmark 自己的来源标注，未经人工审核。",
+    "AI labs grade their models on exams. Only {k} of {n} labs tests answers nobody knows yet.": "AI 实验室用考试给自家模型打分。{n} 家实验室里只有 {k} 家在测没人知道答案的问题。",
+    "AI labs grade their models on exams. Only {k} of {n} labs test answers nobody knows yet.": "AI 实验室用考试给自家模型打分。{n} 家实验室里只有 {k} 家在测没人知道答案的问题。",
+    "{benchmarks} benchmarks across {cards} AI model cards from {labs} labs. Of the {placed} we could place, {exam} ({percent}%) only score a known answer.": "{labs} 家实验室的 {cards} 张 AI 模型卡共报告了 {benchmarks} 个 benchmark。能定级的 {placed} 个里，{exam} 个（{percent}%）只给已知答案打分。",
+    "The {count} that test unknown answers, {names}, appear only in {labs}'s cards.": "测试未知答案的 {count} 个，{names}，只出现在 {labs} 的模型卡里。",
+    "No lab named “{lab}” in these cards.": "这些模型卡里没有名为“{lab}”的实验室。",
+    "No single benchmark matches “{query}”.": "没有唯一匹配“{query}”的 benchmark。",
+    "The chart data did not load. The static figure is below.": "图表数据没有加载成功，下面是静态图。",
   },
 };
 
@@ -9825,36 +9916,9 @@ function makeFrontierPointInteractive(group, details) {
   });
 }
 
-// Dense runs cannot carry one independent 44px SVG rectangle per marker: those
-// rectangles overlap and the last one in paint order hides its neighbours. A
-// chart-level resolver gives every tap a 22px acquisition radius, then assigns an
-// overlap to the geometrically nearest visible mark instead of DOM paint order.
+// The 22px nearest-mark resolver lives in touch-targets.js, shared with /bfe/.
 function enableFrontierTouchTargets(svg) {
-  svg.addEventListener("click", (event) => {
-    // Keyboard activation dispatches a detail-0 click from the focused group and
-    // must keep that explicit target. Pointer-generated clicks are resolved by
-    // geometry even when their painted DOM target is a different overlapping mark.
-    if (event.detail === 0) return;
-    let nearest = null;
-    let nearestDistance = Infinity;
-    svg.querySelectorAll("[data-frontier-point]").forEach((group) => {
-      const box = (group.querySelector("[data-frontier-anchor]") || group).getBoundingClientRect();
-      const distance = Math.hypot(
-        event.clientX - (box.left + box.right) / 2,
-        event.clientY - (box.top + box.bottom) / 2,
-      );
-      if (distance < nearestDistance) {
-        nearest = group;
-        nearestDistance = distance;
-      }
-    });
-    const direct = event.target.closest("[data-frontier-point]");
-    if (nearest && nearestDistance <= 22 && nearest !== direct) {
-      event.preventDefault();
-      event.stopPropagation();
-      nearest.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    }
-  }, true);
+  enableNearestTouchTargets(svg, "[data-frontier-point]", "[data-frontier-anchor]");
 }
 
 // A legend keyed to the marks actually on the chart. Only score marks remain:

@@ -56,6 +56,7 @@ from .rubric import (
 from .science_domains import science_domains_for_record
 from .search_index import write_search_index
 from .site_about import write_about
+from .site_bfe import write_bfe
 from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_talks import write_talks
@@ -1979,6 +1980,13 @@ def rebuild_dashboard(
         # /talks/ is written before the sitemap looks for it on disk.
         write_talks(sitemap_output.parent)
         page_entries.extend(talk_page_entries(sitemap_output.parent))
+        # /bfe/ reads the frozen v0.18.0 card census, not this build's registry, so
+        # today's snapshot date says nothing about it; it is listed without lastmod.
+        bfe = write_bfe(
+            sitemap_output.parent,
+            page_exists=lambda bid: (benchmark_shard_dir / f"{bid}.json").is_file(),
+        )
+        page_entries.extend((path, None) for path in bfe["paths"])
         # The feed, blog and sitemap read the same published history as the
         # dashboard (#1232): a copy hidden from radar.json and search must not
         # reappear in a feed entry or a day's blog page. dashboard_data takes

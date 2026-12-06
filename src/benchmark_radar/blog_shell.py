@@ -251,8 +251,16 @@ def render_page(
     chrome_i18n: dict[str, str] | None = None,
     schemas: Iterable[dict[str, Any]] = (),
     og_type: str = "website",
+    share_meta: str = SHARE_CARD_META,
+    extra_head: str = "",
+    view_class: str = "",
 ) -> str:
-    """Wrap one rendered body in the extracted site chrome."""
+    """Wrap one rendered body in the extracted site chrome.
+
+    ``share_meta`` lets a page that owns its own figure (/bfe/) share that figure;
+    ``extra_head`` and ``view_class`` carry that page's own stylesheet, script and width.
+    """
+    view_classes = f"blog-view {view_class}".strip()
     schema_blocks = "".join(
         f'<script type="application/ld+json">{json_ld(payload)}</script>' for payload in schemas
     )
@@ -277,7 +285,7 @@ def render_page(
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
-{SHARE_CARD_META}
+{share_meta}
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -290,11 +298,12 @@ def render_page(
 {i18n_block}
 <script src="/assets/blog.js" defer></script>
 <script src="/assets/clarity.js" defer></script>
+{extra_head}
 </head>
 <body class="blog-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
 {chrome.header}
-<main id="main-content" tabindex="-1"><div class="blog-view">{body}</div></main>
+<main id="main-content" tabindex="-1"><div class="{view_classes}">{body}</div></main>
 {chrome.footer}
 </body>
 </html>

@@ -1,0 +1,2035 @@
+{
+ "release": "v0.18.0",
+ "source": "data/model_cards.yml",
+ "source_commit": "c177ce9148ee7d92a2734508b602e933ed429402",
+ "min_cards": 2,
+ "totals": {
+  "model_cards": 121,
+  "organizations": 18,
+  "benchmarks": 210,
+  "mentions": 1759
+ },
+ "cards_by_organization": {
+  "Ai2": 1,
+  "Aleph Alpha Research": 1,
+  "Anthropic": 15,
+  "ByteDance": 1,
+  "DeepSeek": 9,
+  "Google": 17,
+  "Meta": 11,
+  "Microsoft": 1,
+  "Mistral": 3,
+  "Moonshot AI": 5,
+  "NVIDIA": 4,
+  "OpenAI": 14,
+  "Qwen": 16,
+  "Reflection AI": 1,
+  "Tencent": 1,
+  "Thinking Machines Lab": 4,
+  "Z.ai": 11,
+  "xAI": 6
+ },
+ "benchmarks": {
+  "terminal_bench": {
+   "name": "Terminal-Bench",
+   "card_count": 79,
+   "organizations": [
+    "Anthropic",
+    "ByteDance",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "hle": {
+   "name": "Humanity's Last Exam",
+   "card_count": 65,
+   "organizations": [
+    "Anthropic",
+    "ByteDance",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "gpqa_diamond": {
+   "name": "GPQA Diamond",
+   "card_count": 59,
+   "organizations": [
+    "Anthropic",
+    "ByteDance",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Mistral",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "swe_bench_verified": {
+   "name": "SWE-bench Verified",
+   "card_count": 44,
+   "organizations": [
+    "Anthropic",
+    "ByteDance",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "swe_bench_pro": {
+   "name": "SWE-bench Pro",
+   "card_count": 43,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "osworld": {
+   "name": "OSWorld",
+   "card_count": 42,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Qwen"
+   ]
+  },
+  "gdpval": {
+   "name": "GDPval",
+   "card_count": 38,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "browsecomp": {
+   "name": "BrowseComp",
+   "card_count": 32,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "aime": {
+   "name": "AIME",
+   "card_count": 30,
+   "organizations": [
+    "Ai2",
+    "Anthropic",
+    "ByteDance",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Moonshot AI",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "deepswe": {
+   "name": "DeepSWE",
+   "card_count": 30,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "automationbench": {
+   "name": "AutomationBench",
+   "card_count": 28,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "mcp_atlas": {
+   "name": "MCP Atlas",
+   "card_count": 26,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "OpenAI",
+    "Qwen",
+    "Reflection AI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "livecodebench": {
+   "name": "LiveCodeBench",
+   "card_count": 25,
+   "organizations": [
+    "Ai2",
+    "ByteDance",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Mistral",
+    "Moonshot AI",
+    "NVIDIA",
+    "OpenAI",
+    "Qwen",
+    "xAI"
+   ]
+  },
+  "swe_bench_multilingual": {
+   "name": "SWE-bench Multilingual",
+   "card_count": 25,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Moonshot AI",
+    "NVIDIA",
+    "Qwen",
+    "Reflection AI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "mmmu_pro": {
+   "name": "MMMU-Pro",
+   "card_count": 23,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "OpenAI",
+    "Qwen",
+    "Thinking Machines Lab"
+   ]
+  },
+  "charxiv_reasoning": {
+   "name": "CharXiv Reasoning",
+   "card_count": 21,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "Qwen",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "mrcr": {
+   "name": "MRCR",
+   "card_count": 21,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "OpenAI",
+    "Qwen"
+   ]
+  },
+  "mmlu_pro": {
+   "name": "MMLU-Pro",
+   "card_count": 18,
+   "organizations": [
+    "Ai2",
+    "Anthropic",
+    "ByteDance",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Mistral",
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "agents_last_exam": {
+   "name": "Agents' Last Exam",
+   "card_count": 15,
+   "organizations": [
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "OpenAI",
+    "Qwen",
+    "Tencent",
+    "Z.ai"
+   ]
+  },
+  "healthbench": {
+   "name": "HealthBench",
+   "card_count": 15,
+   "organizations": [
+    "Anthropic",
+    "ByteDance",
+    "Meta",
+    "OpenAI"
+   ]
+  },
+  "lab_bench": {
+   "name": "LAB-Bench",
+   "card_count": 15,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "OpenAI",
+    "xAI"
+   ]
+  },
+  "tool_decathlon": {
+   "name": "Tool Decathlon",
+   "card_count": 15,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Moonshot AI",
+    "OpenAI",
+    "Qwen",
+    "Z.ai"
+   ]
+  },
+  "cybergym": {
+   "name": "CyberGym",
+   "card_count": 14,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Meta",
+    "Moonshot AI",
+    "OpenAI",
+    "Tencent",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "healthbench_professional": {
+   "name": "HealthBench Professional",
+   "card_count": 14,
+   "organizations": [
+    "Anthropic",
+    "Meta",
+    "OpenAI",
+    "xAI"
+   ]
+  },
+  "programbench": {
+   "name": "ProgramBench",
+   "card_count": 14,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Meta",
+    "Moonshot AI",
+    "Qwen",
+    "Tencent",
+    "Z.ai"
+   ]
+  },
+  "tau2_bench": {
+   "name": "tau2-bench",
+   "card_count": 14,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "OpenAI",
+    "Qwen",
+    "Z.ai"
+   ]
+  },
+  "deepsearchqa": {
+   "name": "DeepSearchQA",
+   "card_count": 13,
+   "organizations": [
+    "Anthropic",
+    "Meta",
+    "Moonshot AI",
+    "Reflection AI",
+    "Thinking Machines Lab",
+    "xAI"
+   ]
+  },
+  "exploitbench": {
+   "name": "ExploitBench",
+   "card_count": 13,
+   "organizations": [
+    "Anthropic",
+    "OpenAI",
+    "Z.ai"
+   ]
+  },
+  "imo_answer_bench": {
+   "name": "IMOAnswerBench",
+   "card_count": 13,
+   "organizations": [
+    "ByteDance",
+    "DeepSeek",
+    "Moonshot AI",
+    "NVIDIA",
+    "Qwen",
+    "Z.ai"
+   ]
+  },
+  "nl2repo": {
+   "name": "NL2Repo",
+   "card_count": 13,
+   "organizations": [
+    "DeepSeek",
+    "Qwen",
+    "Tencent",
+    "Z.ai"
+   ]
+  },
+  "office_qa_pro": {
+   "name": "OfficeQA Pro",
+   "card_count": 13,
+   "organizations": [
+    "Anthropic",
+    "Moonshot AI",
+    "OpenAI",
+    "Tencent",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "scicode": {
+   "name": "SciCode",
+   "card_count": 13,
+   "organizations": [
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "Qwen",
+    "Reflection AI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "simpleqa": {
+   "name": "SimpleQA",
+   "card_count": 13,
+   "organizations": [
+    "Ai2",
+    "Anthropic",
+    "ByteDance",
+    "DeepSeek",
+    "Google",
+    "Mistral",
+    "OpenAI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "terminal_bench_science": {
+   "name": "Terminal-Bench Science",
+   "card_count": 13,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Moonshot AI",
+    "OpenAI",
+    "Reflection AI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "toolathlon_verified": {
+   "name": "Toolathlon Verified",
+   "card_count": 13,
+   "organizations": [
+    "Anthropic",
+    "Meta",
+    "Qwen",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "arc_agi": {
+   "name": "ARC-AGI",
+   "card_count": 12,
+   "organizations": [
+    "Anthropic",
+    "ByteDance",
+    "Google",
+    "OpenAI",
+    "Thinking Machines Lab",
+    "xAI"
+   ]
+  },
+  "arc_agi_2": {
+   "name": "ARC-AGI-2",
+   "card_count": 12,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "OpenAI",
+    "Thinking Machines Lab",
+    "xAI"
+   ]
+  },
+  "chartography": {
+   "name": "Chartography",
+   "card_count": 12,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Moonshot AI",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "finance_agent": {
+   "name": "Finance Agent",
+   "card_count": 12,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "OpenAI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "frontiercode": {
+   "name": "FrontierCode",
+   "card_count": 12,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "OpenAI",
+    "Thinking Machines Lab",
+    "xAI"
+   ]
+  },
+  "harvey_lab": {
+   "name": "Harvey LAB (Legal Agent Benchmark)",
+   "card_count": 12,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "hmmt": {
+   "name": "HMMT",
+   "card_count": 12,
+   "organizations": [
+    "ByteDance",
+    "DeepSeek",
+    "Moonshot AI",
+    "Qwen",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "ifbench": {
+   "name": "IFBench",
+   "card_count": 12,
+   "organizations": [
+    "Ai2",
+    "Meta",
+    "NVIDIA",
+    "Qwen",
+    "Reflection AI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "mmmlu": {
+   "name": "MMMLU",
+   "card_count": 12,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Mistral",
+    "NVIDIA",
+    "Qwen"
+   ]
+  },
+  "mmmu": {
+   "name": "MMMU",
+   "card_count": 12,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "OpenAI",
+    "Qwen",
+    "xAI"
+   ]
+  },
+  "securebio_vct": {
+   "name": "SecureBio VCT (virology)",
+   "card_count": 12,
+   "organizations": [
+    "Anthropic",
+    "Meta",
+    "OpenAI",
+    "xAI"
+   ]
+  },
+  "aa_briefcase": {
+   "name": "AA-Briefcase",
+   "card_count": 11,
+   "organizations": [
+    "Anthropic",
+    "Moonshot AI",
+    "Thinking Machines Lab",
+    "xAI"
+   ]
+  },
+  "critpt": {
+   "name": "CritPt",
+   "card_count": 11,
+   "organizations": [
+    "Anthropic",
+    "Moonshot AI",
+    "NVIDIA",
+    "Qwen",
+    "Reflection AI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "exploitgym": {
+   "name": "ExploitGym",
+   "card_count": 11,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "OpenAI",
+    "Z.ai"
+   ]
+  },
+  "math_500": {
+   "name": "MATH-500",
+   "card_count": 11,
+   "organizations": [
+    "Anthropic",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Mistral",
+    "Qwen"
+   ]
+  },
+  "cursor_bench": {
+   "name": "CursorBench",
+   "card_count": 10,
+   "organizations": [
+    "Anthropic",
+    "xAI"
+   ]
+  },
+  "global_mmlu": {
+   "name": "Global-MMLU",
+   "card_count": 10,
+   "organizations": [
+    "Anthropic",
+    "Thinking Machines Lab"
+   ]
+  },
+  "graphwalks": {
+   "name": "GraphWalks",
+   "card_count": 10,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "NVIDIA",
+    "OpenAI"
+   ]
+  },
+  "ifeval": {
+   "name": "IFEval",
+   "card_count": 10,
+   "organizations": [
+    "Ai2",
+    "Anthropic",
+    "DeepSeek",
+    "Meta",
+    "Mistral",
+    "OpenAI",
+    "Qwen",
+    "Thinking Machines Lab"
+   ]
+  },
+  "mask": {
+   "name": "MASK",
+   "card_count": 10,
+   "organizations": [
+    "Anthropic",
+    "xAI"
+   ]
+  },
+  "mathvision": {
+   "name": "MathVision",
+   "card_count": 10,
+   "organizations": [
+    "Google",
+    "Moonshot AI",
+    "NVIDIA",
+    "Qwen",
+    "Thinking Machines Lab"
+   ]
+  },
+  "mmlu": {
+   "name": "MMLU",
+   "card_count": 10,
+   "organizations": [
+    "Ai2",
+    "Aleph Alpha Research",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Mistral",
+    "OpenAI",
+    "Qwen"
+   ]
+  },
+  "omnidocbench": {
+   "name": "OmniDocBench",
+   "card_count": 10,
+   "organizations": [
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "OpenAI",
+    "Qwen",
+    "Z.ai"
+   ]
+  },
+  "aa_intelligence_index": {
+   "name": "AA Intelligence Index",
+   "card_count": 9,
+   "organizations": [
+    "Google",
+    "Meta",
+    "OpenAI",
+    "Thinking Machines Lab",
+    "xAI"
+   ]
+  },
+  "aa_omniscience": {
+   "name": "AA-Omniscience",
+   "card_count": 9,
+   "organizations": [
+    "Anthropic",
+    "Meta",
+    "NVIDIA",
+    "Reflection AI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "bbq": {
+   "name": "BBQ",
+   "card_count": 9,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "biomysterybench": {
+   "name": "BioMysteryBench",
+   "card_count": 9,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Tencent",
+    "Thinking Machines Lab"
+   ]
+  },
+  "gdp_pdf": {
+   "name": "GDP.pdf",
+   "card_count": 9,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "humaneval": {
+   "name": "HumanEval",
+   "card_count": 9,
+   "organizations": [
+    "Ai2",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Mistral",
+    "Qwen"
+   ]
+  },
+  "posttrainbench": {
+   "name": "PostTrainBench",
+   "card_count": 9,
+   "organizations": [
+    "Google",
+    "Moonshot AI",
+    "OpenAI",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "shade_arena": {
+   "name": "SHADE-Arena",
+   "card_count": 9,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "swe_bench_multimodal": {
+   "name": "SWE-bench Multimodal",
+   "card_count": 9,
+   "organizations": [
+    "Anthropic",
+    "Thinking Machines Lab"
+   ]
+  },
+  "tau3_bench": {
+   "name": "τ³-bench",
+   "card_count": 9,
+   "organizations": [
+    "Meta",
+    "NVIDIA",
+    "Qwen",
+    "Reflection AI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "aa_lcr": {
+   "name": "AA-LCR",
+   "card_count": 8,
+   "organizations": [
+    "Meta",
+    "Moonshot AI",
+    "NVIDIA",
+    "Qwen",
+    "Reflection AI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "aav_capsid_packaging_prediction": {
+   "name": "AAV capsid packaging prediction",
+   "card_count": 8,
+   "organizations": [
+    "Anthropic",
+    "OpenAI"
+   ]
+  },
+  "babyvision": {
+   "name": "BabyVision",
+   "card_count": 8,
+   "organizations": [
+    "DeepSeek",
+    "Meta",
+    "Moonshot AI",
+    "Qwen",
+    "Thinking Machines Lab",
+    "Z.ai"
+   ]
+  },
+  "jobbench": {
+   "name": "JobBench",
+   "card_count": 8,
+   "organizations": [
+    "Meta",
+    "Qwen",
+    "Tencent",
+    "Thinking Machines Lab"
+   ]
+  },
+  "milu": {
+   "name": "MILU",
+   "card_count": 8,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "swe_marathon": {
+   "name": "SWE-Marathon",
+   "card_count": 8,
+   "organizations": [
+    "Meta",
+    "Moonshot AI",
+    "Qwen",
+    "Tencent",
+    "Thinking Machines Lab",
+    "Z.ai",
+    "xAI"
+   ]
+  },
+  "apex_agents": {
+   "name": "APEX-Agents",
+   "card_count": 7,
+   "organizations": [
+    "DeepSeek",
+    "Google",
+    "Moonshot AI",
+    "Tencent",
+    "xAI"
+   ]
+  },
+  "benchcad": {
+   "name": "BenchCAD",
+   "card_count": 7,
+   "organizations": [
+    "Anthropic",
+    "Moonshot AI"
+   ]
+  },
+  "claweval": {
+   "name": "ClawEval",
+   "card_count": 7,
+   "organizations": [
+    "Moonshot AI",
+    "Qwen",
+    "Z.ai"
+   ]
+  },
+  "cyscenariobench": {
+   "name": "CyScenarioBench",
+   "card_count": 7,
+   "organizations": [
+    "Anthropic",
+    "OpenAI"
+   ]
+  },
+  "draco": {
+   "name": "DRACO",
+   "card_count": 7,
+   "organizations": [
+    "Anthropic",
+    "Tencent"
+   ]
+  },
+  "gray_swan_red_teaming_arenas": {
+   "name": "Gray Swan red-teaming arenas (ART / IPI)",
+   "card_count": 7,
+   "organizations": [
+    "Anthropic",
+    "OpenAI"
+   ]
+  },
+  "gsm8k": {
+   "name": "GSM8K",
+   "card_count": 7,
+   "organizations": [
+    "Ai2",
+    "DeepSeek",
+    "Google",
+    "Meta",
+    "Mistral",
+    "Qwen"
+   ]
+  },
+  "latchbio": {
+   "name": "LatchBio",
+   "card_count": 7,
+   "organizations": [
+    "Anthropic",
+    "xAI"
+   ]
+  },
+  "longbench": {
+   "name": "LongBench",
+   "card_count": 7,
+   "organizations": [
+    "DeepSeek",
+    "Moonshot AI",
+    "Qwen",
+    "Reflection AI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "mathvista": {
+   "name": "MathVista",
+   "card_count": 7,
+   "organizations": [
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "protocols": {
+   "name": "Protocols (internal)",
+   "card_count": 7,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "vending_bench": {
+   "name": "Vending Bench",
+   "card_count": 7,
+   "organizations": [
+    "Anthropic",
+    "Google",
+    "Z.ai"
+   ]
+  },
+  "video_mme": {
+   "name": "Video-MME",
+   "card_count": 7,
+   "organizations": [
+    "Google",
+    "Meta",
+    "Moonshot AI",
+    "OpenAI",
+    "Qwen"
+   ]
+  },
+  "zerobench": {
+   "name": "ZeroBench",
+   "card_count": 7,
+   "organizations": [
+    "ByteDance",
+    "DeepSeek",
+    "Meta",
+    "Moonshot AI"
+   ]
+  },
+  "arxivmath": {
+   "name": "ArXivMath",
+   "card_count": 6,
+   "organizations": [
+    "Anthropic",
+    "Tencent"
+   ]
+  },
+  "black_box_rna_sequence_modeling_and_design": {
+   "name": "Black-box RNA sequence modeling and design",
+   "card_count": 6,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "codeforces": {
+   "name": "Codeforces",
+   "card_count": 6,
+   "organizations": [
+    "ByteDance",
+    "DeepSeek",
+    "Google"
+   ]
+  },
+  "drop": {
+   "name": "DROP",
+   "card_count": 6,
+   "organizations": [
+    "Ai2",
+    "DeepSeek",
+    "Google",
+    "Meta"
+   ]
+  },
+  "fortress": {
+   "name": "FORTRESS",
+   "card_count": 6,
+   "organizations": [
+    "Meta",
+    "Thinking Machines Lab",
+    "xAI"
+   ]
+  },
+  "mle_bench": {
+   "name": "MLE-bench",
+   "card_count": 6,
+   "organizations": [
+    "Google",
+    "OpenAI"
+   ]
+  },
+  "mmlu_redux": {
+   "name": "MMLU-Redux",
+   "card_count": 6,
+   "organizations": [
+    "DeepSeek",
+    "Qwen"
+   ]
+  },
+  "organic_chemistry": {
+   "name": "Organic Chemistry (internal)",
+   "card_count": 6,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "oss_fuzz_binary_exploitation_benchmark": {
+   "name": "OSS-Fuzz / Binary Exploitation Benchmark",
+   "card_count": 6,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "screenspot_pro": {
+   "name": "ScreenSpot-Pro",
+   "card_count": 6,
+   "organizations": [
+    "Anthropic",
+    "Meta",
+    "OpenAI",
+    "Thinking Machines Lab"
+   ]
+  },
+  "skillsbench": {
+   "name": "SkillsBench",
+   "card_count": 6,
+   "organizations": [
+    "Meta",
+    "Qwen",
+    "Tencent"
+   ]
+  },
+  "strongreject": {
+   "name": "StrongREJECT",
+   "card_count": 6,
+   "organizations": [
+    "Meta",
+    "Thinking Machines Lab",
+    "xAI"
+   ]
+  },
+  "widesearch": {
+   "name": "WideSearch",
+   "card_count": 6,
+   "organizations": [
+    "Moonshot AI",
+    "Qwen",
+    "Tencent"
+   ]
+  },
+  "cot_control": {
+   "name": "CoT-Control",
+   "card_count": 5,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "cvebench": {
+   "name": "CVE-Bench",
+   "card_count": 5,
+   "organizations": [
+    "OpenAI",
+    "xAI"
+   ]
+  },
+  "linuxarena": {
+   "name": "LinuxArena",
+   "card_count": 5,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "mbpp": {
+   "name": "MBPP",
+   "card_count": 5,
+   "organizations": [
+    "Ai2",
+    "DeepSeek",
+    "Meta",
+    "Mistral",
+    "Qwen"
+   ]
+  },
+  "mcp_mark": {
+   "name": "MCPMark",
+   "card_count": 5,
+   "organizations": [
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "sec_bench_pro": {
+   "name": "SEC-Bench Pro",
+   "card_count": 5,
+   "organizations": [
+    "DeepSeek",
+    "Google",
+    "OpenAI"
+   ]
+  },
+  "structural_biology": {
+   "name": "Structural Biology (internal)",
+   "card_count": 5,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "super_gpqa": {
+   "name": "SuperGPQA",
+   "card_count": 5,
+   "organizations": [
+    "ByteDance",
+    "DeepSeek",
+    "Qwen"
+   ]
+  },
+  "agieval": {
+   "name": "AGIEval",
+   "card_count": 4,
+   "organizations": [
+    "Ai2",
+    "DeepSeek",
+    "Meta"
+   ]
+  },
+  "aider_polyglot": {
+   "name": "Aider Polyglot",
+   "card_count": 4,
+   "organizations": [
+    "DeepSeek",
+    "Google",
+    "Mistral",
+    "OpenAI"
+   ]
+  },
+  "arena_hard": {
+   "name": "Arena-Hard",
+   "card_count": 4,
+   "organizations": [
+    "DeepSeek",
+    "Meta",
+    "Qwen"
+   ]
+  },
+  "bfcl": {
+   "name": "BFCL",
+   "card_count": 4,
+   "organizations": [
+    "Ai2",
+    "Meta",
+    "Qwen"
+   ]
+  },
+  "biopipelinebench": {
+   "name": "BioPipelineBench",
+   "card_count": 4,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "cybench": {
+   "name": "Cybench",
+   "card_count": 4,
+   "organizations": [
+    "Anthropic",
+    "xAI"
+   ]
+  },
+  "erqa": {
+   "name": "ERQA",
+   "card_count": 4,
+   "organizations": [
+    "Meta",
+    "Qwen"
+   ]
+  },
+  "firefox_147_exploit_development": {
+   "name": "Firefox 147 exploit development (internal)",
+   "card_count": 4,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "irregular_atomic_challenges": {
+   "name": "Irregular Atomic Challenges",
+   "card_count": 4,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "lvbench": {
+   "name": "LVBench",
+   "card_count": 4,
+   "organizations": [
+    "Google",
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "petri": {
+   "name": "Petri",
+   "card_count": 4,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "pinchbench": {
+   "name": "PinchBench",
+   "card_count": 4,
+   "organizations": [
+    "NVIDIA",
+    "Qwen",
+    "Z.ai"
+   ]
+  },
+  "protein_design": {
+   "name": "Protein design (internal)",
+   "card_count": 4,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "qwenclawbench": {
+   "name": "QwenClawBench",
+   "card_count": 4,
+   "organizations": [
+    "Meta",
+    "Qwen"
+   ]
+  },
+  "simplevqa": {
+   "name": "SimpleVQA",
+   "card_count": 4,
+   "organizations": [
+    "Meta",
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "wandr": {
+   "name": "WANDR",
+   "card_count": 4,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "wmdp": {
+   "name": "WMDP",
+   "card_count": 4,
+   "organizations": [
+    "Meta",
+    "xAI"
+   ]
+  },
+  "androidworld": {
+   "name": "AndroidWorld",
+   "card_count": 3,
+   "organizations": [
+    "Qwen",
+    "Z.ai"
+   ]
+  },
+  "audio_multichallenge": {
+   "name": "Audio MultiChallenge",
+   "card_count": 3,
+   "organizations": [
+    "Thinking Machines Lab"
+   ]
+  },
+  "biglaw_bench": {
+   "name": "BigLaw Bench",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic",
+    "OpenAI"
+   ]
+  },
+  "biomedical_image_analysis": {
+   "name": "Biomedical image analysis (internal)",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "bixbench": {
+   "name": "BixBench",
+   "card_count": 3,
+   "organizations": [
+    "OpenAI",
+    "xAI"
+   ]
+  },
+  "blueprint_bench_2": {
+   "name": "Blueprint-Bench 2",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic",
+    "Google"
+   ]
+  },
+  "browsecomp_zh": {
+   "name": "BrowseComp-ZH",
+   "card_count": 3,
+   "organizations": [
+    "Qwen",
+    "Z.ai"
+   ]
+  },
+  "c_eval": {
+   "name": "C-Eval",
+   "card_count": 3,
+   "organizations": [
+    "Qwen"
+   ]
+  },
+  "capture_the_flag_challenges": {
+   "name": "Capture-the-Flag challenges (internal)",
+   "card_count": 3,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "de_novo_binder_design": {
+   "name": "De novo binder design (internal)",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "frontiermath": {
+   "name": "FrontierMath",
+   "card_count": 3,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "gpqa": {
+   "name": "GPQA (full)",
+   "card_count": 3,
+   "organizations": [
+    "Ai2",
+    "Meta",
+    "Qwen"
+   ]
+  },
+  "include": {
+   "name": "INCLUDE",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "internal_research_debugging_evaluation": {
+   "name": "Internal Research Debugging Evaluation",
+   "card_count": 3,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "kernelgen_1p": {
+   "name": "KernelGen 1P (internal)",
+   "card_count": 3,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "matharena_apex_2025": {
+   "name": "MathArena Apex 2025",
+   "card_count": 3,
+   "organizations": [
+    "DeepSeek",
+    "Tencent",
+    "Thinking Machines Lab"
+   ]
+  },
+  "medicinal_chemistry": {
+   "name": "Medicinal chemistry (internal)",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "mentalhealthbench": {
+   "name": "MentalHealthBench",
+   "card_count": 3,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "morphology_to_molecule_matching": {
+   "name": "Morphology-to-molecule matching (internal)",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "phylogenetics": {
+   "name": "Phylogenetics (internal)",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "proteingym_hard": {
+   "name": "ProteinGym Hard",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "qwenwebbench": {
+   "name": "QwenWebBench",
+   "card_count": 3,
+   "organizations": [
+    "Qwen"
+   ]
+  },
+  "real_world_finance": {
+   "name": "Real-World Finance (internal)",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "swe_atlas": {
+   "name": "SWE Atlas",
+   "card_count": 3,
+   "organizations": [
+    "Meta",
+    "Tencent"
+   ]
+  },
+  "tacit_knowledge_and_troubleshooting": {
+   "name": "Tacit Knowledge and Troubleshooting",
+   "card_count": 3,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "tau_bench": {
+   "name": "tau-bench",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic",
+    "OpenAI"
+   ]
+  },
+  "troubleshootingbench": {
+   "name": "TroubleshootingBench",
+   "card_count": 3,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "usamo_2026": {
+   "name": "USAMO 2026",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "v": {
+   "name": "V*",
+   "card_count": 3,
+   "organizations": [
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "vals_index": {
+   "name": "Vals Index",
+   "card_count": 3,
+   "organizations": [
+    "Google",
+    "Thinking Machines Lab"
+   ]
+  },
+  "webarena": {
+   "name": "WebArena",
+   "card_count": 3,
+   "organizations": [
+    "Anthropic",
+    "OpenAI"
+   ]
+  },
+  "agentdojo": {
+   "name": "AgentDojo",
+   "card_count": 2,
+   "organizations": [
+    "Meta",
+    "xAI"
+   ]
+  },
+  "apex_bench": {
+   "name": "APEX Bench",
+   "card_count": 2,
+   "organizations": [
+    "DeepSeek"
+   ]
+  },
+  "apollo_research_sabotage_evaluation": {
+   "name": "Apollo Research sabotage evaluation",
+   "card_count": 2,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "arc_agi_3": {
+   "name": "ARC-AGI-3",
+   "card_count": 2,
+   "organizations": [
+    "Anthropic",
+    "OpenAI"
+   ]
+  },
+  "biousebench": {
+   "name": "BioUseBench",
+   "card_count": 2,
+   "organizations": [
+    "xAI"
+   ]
+  },
+  "cadgenbench": {
+   "name": "CADGenBench",
+   "card_count": 2,
+   "organizations": [
+    "xAI"
+   ]
+  },
+  "chartmuseum": {
+   "name": "ChartMuseum",
+   "card_count": 2,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "chartqa": {
+   "name": "ChartQA",
+   "card_count": 2,
+   "organizations": [
+    "Google",
+    "Meta"
+   ]
+  },
+  "cobench": {
+   "name": "CoBench",
+   "card_count": 2,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "code_arena": {
+   "name": "Code Arena",
+   "card_count": 2,
+   "organizations": [
+    "Google",
+    "Thinking Machines Lab"
+   ]
+  },
+  "coworkbench": {
+   "name": "CoWorkBench",
+   "card_count": 2,
+   "organizations": [
+    "Qwen"
+   ]
+  },
+  "cwe_bench": {
+   "name": "CWE-bench",
+   "card_count": 2,
+   "organizations": [
+    "Google"
+   ]
+  },
+  "cyber_range": {
+   "name": "Cyber Range (internal)",
+   "card_count": 2,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "cyberbench": {
+   "name": "CyberBench",
+   "card_count": 2,
+   "organizations": [
+    "Meta",
+    "Thinking Machines Lab"
+   ]
+  },
+  "design_arena": {
+   "name": "Design Arena",
+   "card_count": 2,
+   "organizations": [
+    "Thinking Machines Lab"
+   ]
+  },
+  "docvqa": {
+   "name": "DocVQA",
+   "card_count": 2,
+   "organizations": [
+    "Google",
+    "Meta"
+   ]
+  },
+  "eebench": {
+   "name": "EEBench",
+   "card_count": 2,
+   "organizations": [
+    "xAI"
+   ]
+  },
+  "expert_swe": {
+   "name": "Expert-SWE (internal)",
+   "card_count": 2,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "forecastbench": {
+   "name": "ForecastBench",
+   "card_count": 2,
+   "organizations": [
+    "Thinking Machines Lab"
+   ]
+  },
+  "frontierscience": {
+   "name": "FrontierScience",
+   "card_count": 2,
+   "organizations": [
+    "Meta",
+    "OpenAI"
+   ]
+  },
+  "hackerbench": {
+   "name": "HackerBench",
+   "card_count": 2,
+   "organizations": [
+    "xAI"
+   ]
+  },
+  "human_sxs_image_elo": {
+   "name": "Human SxS image Elo (internal)",
+   "card_count": 2,
+   "organizations": [
+    "Google"
+   ]
+  },
+  "international_science_olympiads": {
+   "name": "International Science Olympiads (IMO / IPhO / IChO)",
+   "card_count": 2,
+   "organizations": [
+    "Google",
+    "Meta"
+   ]
+  },
+  "investment_banking_modeling_tasks": {
+   "name": "Investment Banking Modeling Tasks (internal)",
+   "card_count": 2,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "kimi_code_bench": {
+   "name": "Kimi Code Bench",
+   "card_count": 2,
+   "organizations": [
+    "Moonshot AI"
+   ]
+  },
+  "livecodebench_pro": {
+   "name": "LiveCodeBench Pro",
+   "card_count": 2,
+   "organizations": [
+    "Google",
+    "Meta"
+   ]
+  },
+  "minimal_linuxbench": {
+   "name": "Minimal-LinuxBench",
+   "card_count": 2,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "mls_bench": {
+   "name": "MLS-Bench",
+   "card_count": 2,
+   "organizations": [
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "mmau": {
+   "name": "MMAU",
+   "card_count": 2,
+   "organizations": [
+    "Thinking Machines Lab"
+   ]
+  },
+  "mmvu": {
+   "name": "MMVU",
+   "card_count": 2,
+   "organizations": [
+    "Moonshot AI",
+    "Z.ai"
+   ]
+  },
+  "monorepo_bench": {
+   "name": "Monorepo-Bench",
+   "card_count": 2,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "multichallenge": {
+   "name": "MultiChallenge",
+   "card_count": 2,
+   "organizations": [
+    "NVIDIA",
+    "Qwen"
+   ]
+  },
+  "mvbench": {
+   "name": "MVbench",
+   "card_count": 2,
+   "organizations": [
+    "Qwen",
+    "Z.ai"
+   ]
+  },
+  "ocrbench": {
+   "name": "OCRBench",
+   "card_count": 2,
+   "organizations": [
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "ojbench": {
+   "name": "OJBench",
+   "card_count": 2,
+   "organizations": [
+    "Moonshot AI"
+   ]
+  },
+  "online_mind2web": {
+   "name": "Online-Mind2Web",
+   "card_count": 2,
+   "organizations": [
+    "Anthropic",
+    "OpenAI"
+   ]
+  },
+  "openai_proof_q_a": {
+   "name": "OpenAI-Proof Q&A",
+   "card_count": 2,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "openrca": {
+   "name": "OpenRCA",
+   "card_count": 2,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "paperbench": {
+   "name": "PaperBench",
+   "card_count": 2,
+   "organizations": [
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "perceptionbench": {
+   "name": "PerceptionBench",
+   "card_count": 2,
+   "organizations": [
+    "Meta",
+    "Thinking Machines Lab"
+   ]
+  },
+  "personal_superintelligence_index": {
+   "name": "Personal Superintelligence Index",
+   "card_count": 2,
+   "organizations": [
+    "Meta"
+   ]
+  },
+  "physicianbench": {
+   "name": "PhysicianBench",
+   "card_count": 2,
+   "organizations": [
+    "Anthropic"
+   ]
+  },
+  "prophet_arena": {
+   "name": "Prophet Arena",
+   "card_count": 2,
+   "organizations": [
+    "Thinking Machines Lab"
+   ]
+  },
+  "realworldqa": {
+   "name": "RealWorldQA",
+   "card_count": 2,
+   "organizations": [
+    "Qwen"
+   ]
+  },
+  "refcoco": {
+   "name": "RefCOCO",
+   "card_count": 2,
+   "organizations": [
+    "Qwen"
+   ]
+  },
+  "riemannbench": {
+   "name": "RiemannBench",
+   "card_count": 2,
+   "organizations": [
+    "Google"
+   ]
+  },
+  "sandbox_bench": {
+   "name": "Sandbox Bench",
+   "card_count": 2,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "securebio_capability_tests": {
+   "name": "SecureBio capability tests (MBCT / HPCT / WCB)",
+   "card_count": 2,
+   "organizations": [
+    "Meta",
+    "OpenAI"
+   ]
+  },
+  "sre_bench": {
+   "name": "SRE-Bench",
+   "card_count": 2,
+   "organizations": [
+    "OpenAI"
+   ]
+  },
+  "vibe_code_bench": {
+   "name": "Vibe Code Bench",
+   "card_count": 2,
+   "organizations": [
+    "Google",
+    "Thinking Machines Lab"
+   ]
+  },
+  "videommmu": {
+   "name": "VideoMMMU",
+   "card_count": 2,
+   "organizations": [
+    "Moonshot AI",
+    "Qwen"
+   ]
+  },
+  "voicebench": {
+   "name": "VoiceBench",
+   "card_count": 2,
+   "organizations": [
+    "Thinking Machines Lab"
+   ]
+  },
+  "worldvqa": {
+   "name": "WorldVQA",
+   "card_count": 2,
+   "organizations": [
+    "Meta",
+    "Moonshot AI"
+   ]
+  }
+ }
+}
