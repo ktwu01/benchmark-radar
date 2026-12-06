@@ -29,9 +29,12 @@ from typing import Any
 
 import yaml
 
-LABELS_PATH = Path("data/bfe/model_card_levels.jsonl")
-CENSUS_PATH = Path("data/bfe/model_card_census_v0.18.0.json")
-REGISTRY_PATH = Path("data/model_cards.yml")
+# Anchored to the repository, not the working directory: the dashboard build also runs
+# from other directories (tests, maintainer scripts) and must still find the inputs.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+LABELS_PATH = REPO_ROOT / "data/bfe/model_card_levels.jsonl"
+CENSUS_PATH = REPO_ROOT / "data/bfe/model_card_census_v0.18.0.json"
+REGISTRY_PATH = REPO_ROOT / "data/model_cards.yml"
 
 FREEZE_RELEASE = "v0.18.0"
 # The merge of #1479, which v0.18.0 tags (kw decision).

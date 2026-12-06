@@ -1038,7 +1038,7 @@ def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext
 def write_benchmark_pages(
     shard_dir: Path = DEFAULT_SHARD_DIR,
     output_dir: Path = DEFAULT_PAGES_DIR,
-    bfe_labels_path: Path = SITE_SOURCE_DIR.parent / LABELS_PATH,
+    bfe_labels_path: Path = LABELS_PATH,
 ) -> dict[str, Any]:
     """Render one static page per shard plus the directory page, atomically.
 
