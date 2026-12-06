@@ -143,6 +143,13 @@ def _link_cards(benchmarks: int) -> str:
             "Labels and census",
             f"All {benchmarks} labels with rationale and evidence, and the frozen card counts.",
         ),
+        (
+            "https://huggingface.co/datasets/ktwu01/benchmark-radar/tree/main/bfe-1.0",
+            "huggingface.co",
+            "All BFE 1.0 labels",
+            "The census of 33,735 records, the second-labeller check, the rubric, "
+            f"and these {benchmarks} levels.",
+        ),
     )
     items = "".join(
         f'<li><a class="link-card" href="{esc(href)}" rel="noopener">'

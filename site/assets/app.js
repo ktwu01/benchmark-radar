@@ -1579,6 +1579,7 @@ const I18N = {
     "(L10, {count} cards each)": "（L10，各 {count} 张卡）",
     "not enough evidence to level": "证据不足、无法定级",
     "composite index": "综合指数",
+    "{count} of {total} cards": "{total} 张卡中有 {count} 张",
     "{name}, {level}, {count} of {total} cards": "{name}，{level}，{total} 张卡中有 {count} 张",
     "{cards} cards, reporting {count} of these benchmarks. Of the {placed} with a level, {exam} ({percent}%) only score a known answer; across all labs it is {overall}%.": "{cards} 张卡，报告了其中 {count} 个 benchmark。已定级的 {placed} 个里，{exam} 个（{percent}%）只给已知答案打分；全部实验室合计为 {overall}%。",
     "BFE {level} · {name}": "BFE {level} · {name}",

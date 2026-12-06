@@ -414,7 +414,6 @@ function render() {
       }),
       "aria-pressed": "false",
     });
-    group.append(svg("title", {}, `${row.name} · ${levelText} · ${row.cards}/${total}`));
     const cx = s.x(row.x);
     const cy = s.y(row.cards);
     group.append(svg("circle", {
@@ -430,6 +429,13 @@ function render() {
       event.stopPropagation();
       select(state.selected === row.id ? null : row.id, { focusPanel: event.detail === 0 });
     });
+    // Mouse and keyboard readers see the name at once; touch readers tap for the panel instead.
+    group.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") showTip(row, levelText, total, group);
+    });
+    group.addEventListener("pointerleave", hideTip);
+    group.addEventListener("focus", () => showTip(row, levelText, total, group));
+    group.addEventListener("blur", hideTip);
     group.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
@@ -442,8 +448,38 @@ function render() {
   }
   root.append(dots);
   enableNearestTouchTargets(root, "[data-bfe-point]", "[data-bfe-anchor]");
-  host.replaceChildren(root);
+  const tip = el("div", { class: "bfe-tip", id: "bfe-tip", role: "tooltip", hidden: "" });
+  host.replaceChildren(root, tip);
   applyState();
+}
+
+function showTip(row, levelText, total, group) {
+  const host = document.getElementById("bfe-chart");
+  const tip = document.getElementById("bfe-tip");
+  const mark = group.querySelector(".bfe-mark");
+  if (!host || !tip || !mark) return;
+  const labs = [...row.organizations];
+  const shown = labs.slice(0, 3).join(", ") + (labs.length > 3 ? ` +${labs.length - 3}` : "");
+  tip.replaceChildren(
+    el("strong", {}, [row.name]),
+    el("span", {}, [levelText]),
+    el("span", {}, [t("{count} of {total} cards", { count: row.cards, total })]),
+    el("span", { class: "bfe-tip-labs" }, [shown]),
+  );
+  tip.hidden = false;
+  const hb = host.getBoundingClientRect();
+  const mb = mark.getBoundingClientRect();
+  const half = tip.offsetWidth / 2;
+  const x = Math.min(Math.max(mb.left + mb.width / 2 - hb.left, half + 4), host.clientWidth - half - 4);
+  const below = mb.top - hb.top < tip.offsetHeight + 16;
+  tip.style.left = `${x}px`;
+  tip.style.top = `${below ? mb.bottom - hb.top + 8 : mb.top - hb.top - 8}px`;
+  tip.classList.toggle("is-below", below);
+}
+
+function hideTip() {
+  const tip = document.getElementById("bfe-tip");
+  if (tip) tip.hidden = true;
 }
 
 function labsOf(row) {

@@ -60,7 +60,42 @@
 }
 
 .bfe-chart {
+  position: relative;
   min-width: 900px;
+}
+
+.bfe-tip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 260px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+  font-size: 13px;
+  line-height: 1.35;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+.bfe-tip.is-below {
+  transform: translate(-50%, 0);
+}
+
+.bfe-tip[hidden] {
+  display: none;
+}
+
+.bfe-tip strong {
+  font-size: 14px;
+}
+
+.bfe-tip-labs {
+  color: #666;
 }
 
 .bfe-chart img,
