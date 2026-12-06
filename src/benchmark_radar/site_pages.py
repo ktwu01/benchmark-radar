@@ -31,6 +31,15 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from .bfe import (
+    BFE_PAPER_URL,
+    BFE_PATH,
+    LABELLER_DISPLAY,
+    LABELS_PATH,
+    LEVEL_NAMES,
+    UNCLASSIFIED,
+    labels_by_record,
+)
 from .cards import benchmark_card_url
 from .feed import SITE_URL
 from .site_links import resource_link
@@ -198,6 +207,8 @@ class CatalogContext:
 
     by_category: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
     by_artifact: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
+    # BFE 1.0 labels keyed by exact record key (bfe.labels_by_record).
+    bfe_labels: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
 def _source_label(record: dict[str, Any]) -> str | None:
@@ -706,6 +717,44 @@ def _tie_break(slug: str, other: str) -> str:
     return hashlib.sha256(f"{slug}\x00{other}".encode()).hexdigest()
 
 
+def _bfe_section(record: dict[str, Any], context: CatalogContext) -> str:
+    """The benchmark's BFE level, or an honest non-level, with who labelled it and why.
+
+    Joined by the record's exact key, so a same-named record from another source gets no
+    label it was never given.
+    """
+    label = context.bfe_labels.get(str(record.get("key") or ""))
+    if not label:
+        return ""
+    level = label["level"]
+    if level in LEVEL_NAMES:
+        badge = f"BFE {level} · {LEVEL_NAMES[level]}"
+        badge_class = "record-bfe-badge"
+    elif level == UNCLASSIFIED:
+        badge = "BFE: not enough evidence to level"
+        badge_class = "record-bfe-badge is-none"
+    else:
+        badge = "BFE: composite index"
+        badge_class = "record-bfe-badge is-none"
+    evidence = _http_url(label.get("evidence_url"))
+    source = (
+        f'<p>Source read: <a href="{_esc(evidence)}" rel="noopener">'
+        f"{_esc(label.get('evidence_title') or evidence)}</a></p>"
+        if evidence
+        else ""
+    )
+    return (
+        '<section class="record-bfe" aria-label="Benchmarks\' First Exam level">'
+        f'<a class="{badge_class}" href="{BFE_PAPER_URL}" rel="noopener">{_esc(badge)}</a> '
+        f'<a class="record-bfe-more" href="{BFE_PATH}">See the model-card benchmarks on the '
+        "BFE scale</a>"
+        f'<p class="record-bfe-note">Labelled by {_esc(LABELLER_DISPLAY)} from the '
+        "benchmark's own source; not human-audited.</p>"
+        f"<details><summary>Why this level</summary><p>{_esc(label['rationale'])}</p>"
+        f"{source}</details></section>"
+    )
+
+
 def _related_section(slug: str, record: dict[str, Any], context: CatalogContext) -> str:
     """Neighbouring benchmarks, ranked by the evidence they share, as real links.
 
@@ -792,6 +841,7 @@ def _page_html(
         # The h1 already names the benchmark, so the overview needs no heading.
         f'<section><p class="lede">{_esc(overview)}</p>'
         f"<dl>{facts}</dl></section>"
+        f"{_bfe_section(record, context)}"
         f"{_provenance_section(record)}"
         f"{_artifacts_section(name, artifacts)}"
         f"{scores_html}"
@@ -808,6 +858,7 @@ def _page_html(
     )
     jsonld = _webpage_jsonld(slug, name, description, title, record, artifacts)
     interactive = f"{SITE_URL}/saturation/?lfrontier={slug}"
+    bfe_css = '<link rel="stylesheet" href="/assets/bfe.css">\n' if "record-bfe" in body else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -829,7 +880,7 @@ def _page_html(
 <style>@layer legacy {{{_BENCH_CSS}}}</style>
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/design-system.css">
-</head>
+{bfe_css}</head>
 <body class="record-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
 {header}
@@ -987,6 +1038,7 @@ def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext
 def write_benchmark_pages(
     shard_dir: Path = DEFAULT_SHARD_DIR,
     output_dir: Path = DEFAULT_PAGES_DIR,
+    bfe_labels_path: Path = LABELS_PATH,
 ) -> dict[str, Any]:
     """Render one static page per shard plus the directory page, atomically.
 
@@ -1008,6 +1060,11 @@ def write_benchmark_pages(
 
     loaded = [_load_shard(path) for path in shard_paths]
     context = _catalog_context(loaded)
+    context = CatalogContext(
+        by_category=context.by_category,
+        by_artifact=context.by_artifact,
+        bfe_labels=labels_by_record(bfe_labels_path),
+    )
 
     from .blog_shell import chrome_i18n_table, extract_site_chrome
 

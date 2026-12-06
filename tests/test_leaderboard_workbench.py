@@ -132,7 +132,9 @@ def test_trajectory_points_expose_and_pin_record_details():
     assert "if (selectedFrontierPoint === group)" in script
     assert "clearFrontierPointSelection();" in script.split("function openRubric", 1)[1]
     assert "function enableFrontierTouchTargets(svg)" in script
-    assert "nearestDistance <= 22" in script
+    # The resolver is shared with /bfe/ through touch-targets.js.
+    assert 'import { enableNearestTouchTargets } from "./touch-targets.js"' in script
+    assert "radius = 22" in source("site/assets/touch-targets.js")
     assert 'window.addEventListener("resize", repositionFrontierTooltip)' in script
     assert 'window.addEventListener("scroll", repositionFrontierTooltip' in script
     assert "pointer-events: none" in styles

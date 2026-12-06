@@ -37,6 +37,9 @@ on:
       - "data/catalog/claire_library_categories.json"
       - "data/catalog/claire_library_signals.json"
       - "data/catalog/library_direction_reviews.yml"
+      # BFE labels and the frozen card census behind /bfe/ and the level block on
+      # benchmark pages (site_bfe.py, site_pages.py).
+      - "data/bfe/**"
       - "site/**"
       # The dashboard build imports the package transitively through
       # snapshots.py. Keep the trigger broad so a new scoring, insight, rubric,

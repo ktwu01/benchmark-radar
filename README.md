@@ -105,6 +105,7 @@ catalog. Each record keeps its scores, test conditions and citations.
 - **[Query it locally](https://benchmark-radar.org/cli/)** — install and use the offline CLI
 - **[Subscribe via RSS](https://benchmark-radar.org/feed.xml)** — get new benchmark signals every day
 - **[Hugging Face Data](https://huggingface.co/datasets/ktwu01/benchmark-radar)** — the benchmark catalog, scores and daily discovery records
+- **[BFE levels](https://benchmark-radar.org/bfe/)**: where the benchmarks in AI model cards sit on the 13 levels of [Benchmarks' First Exam](https://arxiv.org/abs/2612.02337) ([labels on Hugging Face](https://huggingface.co/datasets/ktwu01/benchmark-radar/tree/main/bfe-1.0))
 - **[Contribute](CONTRIBUTING.md)** — add benchmarks, model cards, sources, or fixes
 
 If Benchmark Radar saves you research time, **[star the repository](https://github.com/ktwu01/benchmark-radar)**. It helps other eval builders find it.
