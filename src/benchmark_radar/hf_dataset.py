@@ -243,8 +243,7 @@ CC BY-NC-SA 4.0, as stated in the
 ## Uses
 
 - [Benchmarks' First Exam: 13 Levels of AI Benchmarks](https://benchmarkfirstexam.com)
-  ([arXiv:2612.02337](https://arxiv.org/abs/2612.02337)) places the Benchmark Radar
-  v0.16.0 corpus on a thirteen-level scale (L0–L12). Its labels are in
+  places the Benchmark Radar v0.16.0 corpus on a thirteen-level scale (L0–L12). Its labels are in
   [`bfe-1.0/`](https://huggingface.co/datasets/ktwu01/benchmark-radar/tree/main/bfe-1.0):
   33,735 census labels, a blind second labeller on 1,500 records, the agreement
   between them, and the rubric. They join to v0.16.0 records by `record_id`, not to
