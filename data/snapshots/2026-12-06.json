@@ -106134,5 +106134,119 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Karmendra Pandey"
+        ],
+        "blurb": "Cost Per Correct v2 is a new 66-task benchmark for large language model agents that measures cost per correct answer rather than accuracy alone.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-06T00:04:13+00:00",
+        "source": "DataCite",
+        "title": "Cost Per Correct v2 — LLM Agent Cost-Effectiveness Benchmark (66 tasks)",
+        "url": "https://doi.org/10.5281/zenodo.24879508"
+      },
+      {
+        "affiliations": [
+          "Khalifa University of Science and Technology"
+        ],
+        "authors": [
+          "Mohamed Elgendi"
+        ],
+        "blurb": "A new scientific-chart benchmark pairs 530 tasks derived from public biomedical and activity-monitoring data, plus 228 synthetic tasks, with answers calculated from the underlying observations.",
+        "categories": [
+          "benchmark",
+          "dataset",
+          "data_quality"
+        ],
+        "published_at": "2026-12-06T08:20:36+00:00",
+        "source": "DataCite",
+        "title": "<b>A benchmark dataset for testing how accurately computers read scientific charts</b>",
+        "url": "https://doi.org/10.6084/m9.figshare.35234077"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "sijie Zeng"
+        ],
+        "blurb": "The newly released LLM Post-training Benchmark is an executable, deterministically graded Chinese multi-tool test set built around an industrial inspection workflow.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-06T06:49:43+00:00",
+        "source": "Hugging Face",
+        "title": "sijieZ/llm-posttraining-benchmark-v0.1",
+        "url": "https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.1"
+      },
+      {
+        "affiliations": [
+          "Ehab Khedr Research"
+        ],
+        "authors": [
+          "Ehab Khedr Fathy"
+        ],
+        "blurb": "Arabic Business Agent Eval is a new offline suite of 160 synthetic scenarios spanning procurement, sales, billing, tax, and support workflows.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-05T21:22:40+00:00",
+        "source": "DataCite",
+        "title": "Arabic Business Agent Eval: Dialect-Aware Multi-Turn Tool-Calling Benchmark for MENA Enterprise Agents",
+        "url": "https://doi.org/10.5281/zenodo.24875913"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Mehmet Aksoy",
+          "Halil Yiğit",
+          "Zeynep Hilal Kilimci"
+        ],
+        "blurb": "A new study for air-gapped institutions evaluates model-and-deployment combinations rather than ranking base models alone.",
+        "categories": [
+          "evaluation"
+        ],
+        "published_at": "2026-12-06T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "A scenario-aware multi-criteria protocol supports selection of open-weight large language models for air-gapped institutions",
+        "url": "https://doi.org/10.1038/s41598-026-82914-8"
+      },
+      {
+        "affiliations": [
+          "Columbia University"
+        ],
+        "authors": [
+          "He Xiao"
+        ],
+        "blurb": "A new text-to-Structured Query Language evaluation separates two stopping conditions: knowing which result wins and identifying the exact query that the selector would return.",
+        "categories": [
+          "benchmark"
+        ],
+        "published_at": "2026-12-06T04:42:00+00:00",
+        "source": "DataCite",
+        "title": "Cost-Aware Early Stopping for LLM-Based Text-to-SQL Selection [Experiment, Analysis & Benchmark]",
+        "url": "https://doi.org/10.5281/zenodo.24885605"
+      }
+    ],
+    "date": "2026-12-06",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.5281/zenodo.24879508",
+      "https://doi.org/10.6084/m9.figshare.35234077",
+      "https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.1"
+    ]
+  },
   "since": "2026-12-04T14:03:39.293718+00:00"
 }
