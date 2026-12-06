@@ -14,6 +14,10 @@ from .url_hosts import url_on_host
 SOURCE = "model_reports"
 
 
+# Provenance a compiled-source card carries into every document built from it.
+COMPILED_KEYS = ("compiled_from", "compiled_as_of", "basis", "tracker_only")
+
+
 def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[str, Any]:
     """Keep every registered benchmark, its score rows and its cited documents.
 
@@ -49,6 +53,7 @@ def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[
                 "organization": card["organization"],
                 "published": card["published"],
                 "retrieved_at": str(cards[card["model_card_id"]].get("retrieved_at") or "") or None,
+                **{key: card[key] for key in COMPILED_KEYS if key in card},
             }
             for card in entry["adopters"]
         ]

@@ -455,6 +455,22 @@ def load_registry(path: Path = DEFAULT_REGISTRY_PATH) -> dict[str, Any]:
     }
 
 
+def compiled_provenance(card: dict[str, Any], benchmark_id: str) -> dict[str, Any]:
+    """Provenance of a card imported from a compiled source, empty for a hand-read card.
+
+    A compiled card's mentions were read by the source's author, sometimes from a secondary
+    transcription, so every published copy of the mention carries that qualification.
+    """
+    if not card.get("compiled_from"):
+        return {}
+    return {
+        "compiled_from": str(card["compiled_from"]),
+        "compiled_as_of": str(card.get("compiled_as_of") or "") or None,
+        "basis": str(card.get("basis") or "") or None,
+        "tracker_only": benchmark_id in {str(b) for b in card.get("tracker_benchmarks", [])},
+    }
+
+
 def adoption_rank(registry: dict[str, Any]) -> dict[str, Any]:
     """Rank benchmarks by how many distinct model cards report them.
 
@@ -488,16 +504,16 @@ def adoption_rank(registry: dict[str, Any]) -> dict[str, Any]:
         for benchmark_id in sorted({str(ref) for ref in card["benchmarks"]}):
             card_counts[benchmark_id] += 1
             organizations.setdefault(benchmark_id, set()).add(organization)
-            adopters.setdefault(benchmark_id, []).append(
-                {
-                    "model_card_id": str(card["id"]),
-                    "organization": organization,
-                    "model": str(card["model"]),
-                    "document_type": str(card.get("document_type") or "model_card"),
-                    "published": str(card["published"]) if card.get("published") else None,
-                    "url": str(card["url"]),
-                }
-            )
+            adopter = {
+                "model_card_id": str(card["id"]),
+                "organization": organization,
+                "model": str(card["model"]),
+                "document_type": str(card.get("document_type") or "model_card"),
+                "published": str(card["published"]) if card.get("published") else None,
+                "url": str(card["url"]),
+            }
+            adopter.update(compiled_provenance(card, benchmark_id))
+            adopters.setdefault(benchmark_id, []).append(adopter)
 
     total_cards = len(cards)
     entries = []

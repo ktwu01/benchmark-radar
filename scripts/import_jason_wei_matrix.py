@@ -135,10 +135,14 @@ def main():
     new = {}  # id -> {name, aliases, families, companies, creator}
     resolve = {}
     names = defaultdict(set)
+    # Companies are counted over the whole matrix, including releases skipped below as
+    # already registered, because the caveat states how many companies the matrix records.
+    reporters = defaultdict(set)
     for r in matrix["releases"]:
         for e in r["evals"]:
             if not e["x"]:
                 names[e["f"]].add(e["n"])
+                reporters[(e["f"], e["n"])].add(r["co"])
     for fam, ns in names.items():
         fam_hit = alias.get(norm(fam), set())
         for n in sorted(ns):
@@ -164,6 +168,7 @@ def main():
                     },
                 )
                 entry["aliases"].add(n)
+                entry["companies"] |= reporters[(fam, n)]
 
     cards, skipped, review = [], [], []
     for r in matrix["releases"]:
@@ -193,8 +198,6 @@ def main():
             bid = resolve[(e["f"], e["n"])]
             if bid not in bms:
                 bms.append(bid)
-            if bid in new:
-                new[bid]["companies"].add(r["co"])
             if not e["o"]:
                 tracker.add(bid)
         tracker = [
