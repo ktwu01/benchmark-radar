@@ -139,9 +139,13 @@ def test_bfe_page_alias_and_data_are_written(tmp_path, data):
     assert f'<link rel="canonical" href="{SITE_URL}/bfe/">' in page
     assert f'content="{SITE_URL}/assets/bfe-quadrant.png"' in page
     assert "Only 1 of 18 labs tests answers nobody knows yet." in page
-    assert "https://arxiv.org/abs/2612.02337" in page
-    assert "https://arxiv.org/abs/2609.11115" in page
-    assert "https://benchmarkfirstexam.com/" in page
+    # Compared as exact href values, not substrings of the page.
+    hrefs = set(re.findall(r'href="([^"]+)"', page))
+    assert {
+        "https://arxiv.org/abs/2612.02337",
+        "https://arxiv.org/abs/2609.11115",
+        "https://benchmarkfirstexam.com/",
+    } <= hrefs
     assert page.count("<h1") == 1
     # Every benchmark without a level is listed by name in the method notes.
     for label in data.labels:
