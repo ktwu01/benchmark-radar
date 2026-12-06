@@ -34,40 +34,6 @@ papers:
     institutions:
     - King Abdullah University of Science and Technology
     - Miami University
-  '2609.04280':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7211901482
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of North Carolina at Chapel Hill
-    - University of Wisconsin–Madison
-  '2609.04720':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7211901234
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Pohang University of Science and Technology
-  '2609.05258':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7211881297
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Shanghai Jiao Tong University
-  '2609.05324':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7211908156
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Zhejiang University
-    - University of Electronic Science and Technology of China
-    - South China Normal University
-  '2609.05405':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7211918531
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Korea Advanced Institute of Science and Technology
-    - Korea University
   '2609.06245':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7212029130
@@ -146,7 +112,7 @@ papers:
   '2609.13498':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2609.14302':
     basis: openalex_linked_institutions
@@ -219,7 +185,7 @@ papers:
   '2609.18605':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2609.18708':
     basis: openalex_linked_institutions
@@ -271,7 +237,7 @@ papers:
   '2609.29028':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2609.29142':
     basis: openalex_linked_institutions
@@ -289,7 +255,7 @@ papers:
   '2609.29892':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2609.30192':
     basis: openalex_linked_institutions
@@ -371,7 +337,7 @@ papers:
   '2609.35504':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2609.35504
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - ZODA
     - HKUST
@@ -428,7 +394,7 @@ papers:
   '2609.39420':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2609.39903':
     basis: openalex_linked_institutions
@@ -540,7 +506,7 @@ papers:
   '2610.02298':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2610.02858':
     basis: openalex_linked_institutions
@@ -551,7 +517,7 @@ papers:
   '2610.03825':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.03825
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Centific
   '2610.04184':
@@ -583,7 +549,7 @@ papers:
   '2610.05949':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2610.06100':
     basis: openalex_linked_institutions
@@ -611,7 +577,7 @@ papers:
   '2610.06496':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.06496
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - 1 HKUST, 2 Tencent Hy
   '2610.07557':
@@ -649,7 +615,7 @@ papers:
   '2610.09633':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.09633
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - JetBrains Research
   '2610.09823':
@@ -1030,7 +996,7 @@ papers:
   '2610.20939':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2610.21073':
     basis: openalex_linked_institutions
@@ -1085,7 +1051,7 @@ papers:
   '2610.22306':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.22306
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Athlitix Inc
   '2610.22350':
@@ -1112,12 +1078,12 @@ papers:
   '2610.22602':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2610.22708':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2610.23230':
     basis: openalex_linked_institutions
@@ -1137,7 +1103,7 @@ papers:
   '2610.25459':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.25459
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Zhejiang University Ant Group
   '2610.25950':
@@ -1153,7 +1119,7 @@ papers:
   '2610.26185':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.26185
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Keep, Beijing, China
     - Capital University of Physical Education and Sports, Beijing, China
@@ -1181,7 +1147,7 @@ papers:
   '2610.27597':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2610.27782':
     basis: openalex_linked_institutions
@@ -1216,7 +1182,7 @@ papers:
   '2610.28402':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2610.28416':
     basis: openalex_linked_institutions
@@ -1244,7 +1210,7 @@ papers:
   '2610.28522':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.28522
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Peixian Ma
     - StartLux
@@ -1261,7 +1227,7 @@ papers:
   '2610.28763':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.28763
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Anthropic Fellows Program Anthropic
   '2610.29139':
@@ -1289,13 +1255,13 @@ papers:
   '2610.30113':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.30113
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Navers Lab, Einsia.AI
   '2610.30970':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2610.31494':
     basis: openalex_linked_institutions
@@ -1357,12 +1323,12 @@ papers:
   '2610.35671':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2610.35864':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.35864
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Beijing University of Posts and Telecommunications Zhongguancun Academy
     - Peking University Jilin University Tianjin University
@@ -1375,7 +1341,7 @@ papers:
   '2610.36420':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.36420
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Independent
   '2610.37739':
@@ -1402,7 +1368,7 @@ papers:
   '2610.38568':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2611.00359':
     basis: openalex_linked_institutions
@@ -1487,12 +1453,12 @@ papers:
   '2611.03998':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2611.05280':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2611.05862':
     basis: openalex_linked_institutions
@@ -1639,7 +1605,7 @@ papers:
   '2611.16661':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.16661
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Ling Team, Ant Group
   '2611.17048':
@@ -1651,7 +1617,7 @@ papers:
   '2611.17621':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2611.17955':
     basis: openalex_linked_institutions
@@ -1793,7 +1759,7 @@ papers:
   '2611.29798':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2611.30013':
     basis: openalex_linked_institutions
@@ -1811,7 +1777,7 @@ papers:
   '2611.30017':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2611.30157':
     basis: openalex_linked_institutions
@@ -1861,7 +1827,7 @@ papers:
   '2611.32172':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.32172
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - NTU
     - SJTU
@@ -1999,7 +1965,7 @@ papers:
   '2611.39488':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions: []
   '2611.39842':
     basis: openalex_linked_institutions
@@ -2030,15 +1996,18 @@ papers:
   '2612.00485':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.00485
-    retrieved_at: '2026-12-03'
+    retrieved_at: '2026-12-06'
     institutions:
     - Independent Researcher, Milpitas, California, United States
   '2612.00853':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.00853
-    retrieved_at: '2026-12-03'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242150121
+    retrieved_at: '2026-12-06'
     institutions:
-    - The University of Tokyo OMRON SINIC X Corporation Institute of Science Tokyo The University of Osaka
+    - The University of Tokyo
+    - Omron Sinic X Corporation (Japan)
+    - Institute of Science Tokyo
+    - The University of Osaka
   '2612.01173':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7242235927
@@ -2046,34 +2015,38 @@ papers:
     institutions:
     - University of Illinois Urbana-Champaign
   '2612.01356':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.01356
-    retrieved_at: '2026-12-03'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242122452
+    retrieved_at: '2026-12-06'
     institutions:
-    - Beihang University IQuest Research Shanghai Jiao Tong University Peking University
+    - Beihang University
+    - Shanghai Jiao Tong University
+    - Peking University
   '2612.01501':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.01501
-    retrieved_at: '2026-12-03'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242232374
+    retrieved_at: '2026-12-06'
     institutions:
-    - Stefanos Zafeiriou 1
+    - Imperial College London
+    - Princeton University
   '2612.01881':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-12-03'
-    institutions: []
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242274710
+    retrieved_at: '2026-12-06'
+    institutions:
+    - Georgia Institute of Technology
   '2612.02380':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.02380
-    retrieved_at: '2026-12-03'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242081809
+    retrieved_at: '2026-12-06'
     institutions:
-    - University of Colorado Boulder, Boulder, Colorado, USA
+    - University of Colorado Boulder
   '2612.02438':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.02438
-    retrieved_at: '2026-12-03'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242119008
+    retrieved_at: '2026-12-06'
     institutions:
-    - EmPACT Lab, Nanyang Technological University, Singapore
+    - Nanyang Technological University
   '2612.05164':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.05164
