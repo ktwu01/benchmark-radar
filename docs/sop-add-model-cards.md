@@ -103,6 +103,25 @@ looks checkable and is not. When you cannot find a real one, omit `url`.
 `released` is the benchmark's own publication date. It lets a reader separate a
 newly adopted benchmark from a newly published one. Omit it rather than guess.
 
+## Compiled sources
+
+A curated dataset that records, per release, which benchmarks a company's own
+launch materials reported may be imported as a whole, when kw approves the
+source. Jason Wei's 2026 release-eval matrix is the first (issue #1478). Rules:
+
+- Every imported card names the dataset in `compiled_from` and the date it
+  describes in `compiled_as_of`, and keeps the company document the dataset
+  cites as `url`. A reader can still open that document and check the row.
+- Record where the dataset's author read each mention: `basis` for the card,
+  and `tracker_benchmarks` for mentions taken from a secondary transcription.
+- Skip a release already in the registry under any of its URLs, so no
+  document counts twice. Map names to existing benchmark ids only by exact
+  name or alias; add a new benchmark with `domain: uncategorized` otherwise.
+- Do not edit a hand-curated card from a compiled source. List the
+  differences for a person to check against the document instead.
+- Scores from a compiled source need their own pass, because its free-text
+  scores do not carry the protocol this file requires.
+
 ## Step 3: add the scores
 
 Append to `data/benchmark_scores.yml`. Two blocks usually need an edit.

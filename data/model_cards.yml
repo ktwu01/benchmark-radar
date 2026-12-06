@@ -30,6 +30,12 @@
 #     complaint. A card reporting a benchmark newer than itself with no `revised`
 #     date is a data error, and the loader rejects it.
 #
+# Compiled sources (issue #1478): cards with `compiled_from` were imported from Jason
+# Wei's 2026 release-eval matrix (https://x.com/_jasonwei/status/2120283338640621826),
+# by scripts/import_jason_wei_matrix.py. Their mentions were read by the matrix author
+# from each company's launch materials, not re-read here; `basis` and
+# `tracker_benchmarks` say which came from a tracker transcription instead.
+#
 # Adding a model card: append an entry, list its benchmark ids, run
 # `benchmark-radar rebuild`. Adding a benchmark: add it to `benchmarks:` first.
 #
@@ -2553,6 +2559,2736 @@ benchmarks:
 # canonical ids that document reports a result for. It is a set, not a ranking:
 # a card that reports AIME once and a card that reports it in four
 # configurations both contribute exactly one adoption.
+
+  # ---- Added from Jason Wei's 2026 release-eval matrix (issue #1478) ----
+  # Source: https://x.com/_jasonwei/status/2120283338640621826 (data as of 2026-11-10). Not yet curated: domain is
+  # `uncategorized`, and url and released are left out until someone opens the
+  # benchmark's own paper or page.
+
+  - id: 100q_hard
+    name: "100Q-Hard (internal)"
+    aliases: ["100Q-Hard (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: 3dcodebench
+    name: "3DCodeBench"
+    aliases: ["3DCodeBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: aa_3d
+    name: "AA-3D"
+    aliases: ["AA-3D"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: aa_briefcase
+    name: "AA-Briefcase"
+    aliases: ["AA-Briefcase", "AA-Briefcase v1.1"]
+    domain: uncategorized
+    creator: "Artificial Analysis"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 4 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: aa_coding_agent_index
+    name: "AA Coding Agent Index"
+    aliases: ["AA Coding Agent Index", "AA Coding Agent Index v2.0"]
+    domain: uncategorized
+    creator: "Artificial Analysis"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: aa_intelligence_index
+    name: "AA Intelligence Index"
+    aliases: ["AA Intelligence Index", "AA Intelligence Index v4.1", "AA Intelligence Index v4.1.1", "AA Intelligence Index v4.3", "AA Intelligence Index v5"]
+    domain: uncategorized
+    creator: "Artificial Analysis"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 6 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: aa_omniscience
+    name: "AA-Omniscience"
+    aliases: ["AA-Omniscience", "AA-Omniscience v1.1"]
+    domain: uncategorized
+    creator: "Artificial Analysis"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 5 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: aa_wer_streaming_index
+    name: "AA-WER Streaming Index"
+    aliases: ["AA-WER Streaming Index"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: aav_capsid_modeling
+    name: "AAV capsid modeling (internal)"
+    aliases: ["AAV capsid modeling (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: aav_capsid_packaging_prediction
+    name: "AAV capsid packaging prediction"
+    aliases: ["AAV capsid packaging prediction"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: abc_bench
+    name: "ABC-Bench"
+    aliases: ["ABC-Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: agentdojo
+    name: "AgentDojo"
+    aliases: ["AgentDojo"]
+    domain: uncategorized
+    creator: "ETH Zurich"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: agentharm
+    name: "AgentHarm"
+    aliases: ["AgentHarm"]
+    domain: uncategorized
+    creator: "Gray Swan AI / UK AISI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: agentic_if_index
+    name: "Agentic IF Index (internal)"
+    aliases: ["Agentic IF Index (internal)"]
+    domain: uncategorized
+    creator: "Meta"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: ai2d
+    name: "AI2D"
+    aliases: ["AI2D"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: androidworld
+    name: "AndroidWorld"
+    aliases: ["AndroidWorld"]
+    domain: uncategorized
+    creator: "Google"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: anthropic_sycophancy_eval
+    name: "Anthropic sycophancy eval"
+    aliases: ["Anthropic sycophancy eval"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: apex_accounting
+    name: "Apex-Accounting"
+    aliases: ["Apex-Accounting v1.1"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: apex_bench
+    name: "APEX Bench"
+    aliases: ["APEX Bench", "APEX Bench v1.1"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: apex_swe
+    name: "APEX-SWE"
+    aliases: ["APEX-SWE"]
+    domain: uncategorized
+    creator: "Mercor / Cognition"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: apollo_research_sabotage_evaluation
+    name: "Apollo Research sabotage evaluation"
+    aliases: ["Apollo Research sabotage evaluation"]
+    domain: uncategorized
+    creator: "Apollo Research"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: audio_multichallenge
+    name: "Audio MultiChallenge"
+    aliases: ["Audio MultiChallenge"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: basharena
+    name: "BashArena"
+    aliases: ["BashArena"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: bbh
+    name: "BBH"
+    aliases: ["BBH"]
+    domain: uncategorized
+    creator: "Stanford / Google"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: beam_128k
+    name: "BEAM-128K"
+    aliases: ["BEAM-128K"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: benchcad
+    name: "BenchCAD"
+    aliases: ["BenchCAD", "BenchCAD 2.1"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: bfcl_v4
+    name: "BFCL-V4"
+    aliases: ["BFCL-V4"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: big_bench_audio
+    name: "Big Bench Audio"
+    aliases: ["Big Bench Audio"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: bigcodebench
+    name: "BigCodeBench"
+    aliases: ["BigCodeBench"]
+    domain: uncategorized
+    creator: "BigCode project"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: biglaw_bench
+    name: "BigLaw Bench"
+    aliases: ["BigLaw Bench"]
+    domain: uncategorized
+    creator: "Harvey"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: biomedical_image_analysis
+    name: "Biomedical image analysis (internal)"
+    aliases: ["Biomedical image analysis (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: biopipelinebench
+    name: "BioPipelineBench"
+    aliases: ["BioPipelineBench", "BioPipelineBench Verified"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: biosecbench
+    name: "BioSecBench"
+    aliases: ["BioSecBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: biousebench
+    name: "BioUseBench"
+    aliases: ["BioUseBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: bixbench
+    name: "BixBench"
+    aliases: ["BixBench"]
+    domain: uncategorized
+    creator: "FutureHouse"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: black_box_rna_sequence_modeling_and_design
+    name: "Black-box RNA sequence modeling and design"
+    aliases: ["Black-box RNA sequence modeling and design"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: c_eval
+    name: "C-Eval"
+    aliases: ["C-Eval"]
+    domain: uncategorized
+    creator: "SJTU / Tsinghua"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cadbench
+    name: "CADBench"
+    aliases: ["CADBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cadgenbench
+    name: "CADGenBench"
+    aliases: ["CADGenBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: capture_the_flag_challenges
+    name: "Capture-the-Flag challenges (internal)"
+    aliases: ["Capture-the-Flag challenges (internal)", "Cybersecurity CTF (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cathedralbench
+    name: "CathedralBench"
+    aliases: ["CathedralBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cc_bench
+    name: "CC-Bench"
+    aliases: ["CC-Bench-V2"]
+    domain: uncategorized
+    creator: "Z.ai"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cc_ocr
+    name: "CC-OCR"
+    aliases: ["CC-OCR"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: charades
+    name: "Charades"
+    aliases: ["Charades"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: chartmuseum
+    name: "ChartMuseum"
+    aliases: ["ChartMuseum"]
+    domain: uncategorized
+    creator: "UT Austin"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: chartqapro
+    name: "ChartQAPro"
+    aliases: ["ChartQAPro"]
+    domain: uncategorized
+    creator: "York University et al."
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: chinese_simpleqa
+    name: "Chinese-SimpleQA"
+    aliases: ["Chinese-SimpleQA"]
+    domain: uncategorized
+    creator: "Alibaba"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cimemories
+    name: "CIMemories"
+    aliases: ["CIMemories"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: claweval
+    name: "ClawEval"
+    aliases: ["ClawEval", "ClawEval-MM"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cluewsc
+    name: "CLUEWSC"
+    aliases: ["CLUEWSC"]
+    domain: uncategorized
+    creator: "CLUE benchmark team"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cmath
+    name: "CMath"
+    aliases: ["CMath"]
+    domain: uncategorized
+    creator: "Xiaomi AI Lab"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cmmlu
+    name: "CMMLU"
+    aliases: ["CMMLU"]
+    domain: uncategorized
+    creator: "MBZUAI et al."
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cmt_benchmark
+    name: "CMT-Benchmark"
+    aliases: ["CMT-Benchmark"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cobench
+    name: "CoBench"
+    aliases: ["CoBench", "CoBench 2.1"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: code2video_aa
+    name: "Code2Video-AA"
+    aliases: ["Code2Video-AA"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: code_arena
+    name: "Code Arena"
+    aliases: ["Code Arena"]
+    domain: uncategorized
+    creator: "Arena (LMArena)"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: complexconstraints
+    name: "ComplexConstraints"
+    aliases: ["ComplexConstraints v1.0"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: computer_use_safety
+    name: "Computer-use safety (internal)"
+    aliases: ["Computer-use safety (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: corpfin
+    name: "CorpFin"
+    aliases: ["CorpFin v2"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: corpusqa_1m
+    name: "CorpusQA 1M"
+    aliases: ["CorpusQA 1M"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cot_control
+    name: "CoT-Control"
+    aliases: ["CoT-Control"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: countbench
+    name: "CountBench"
+    aliases: ["CountBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: covost
+    name: "CoVoST"
+    aliases: ["CoVoST"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: coworkbench
+    name: "CoWorkBench"
+    aliases: ["CoWorkBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cuespeak
+    name: "CueSpeak (internal)"
+    aliases: ["CueSpeak (internal)"]
+    domain: uncategorized
+    creator: "Thinking Machines Lab"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cve_rediscovery
+    name: "CVE Rediscovery (internal)"
+    aliases: ["CVE Rediscovery (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cvtg_2k
+    name: "CVTG-2K"
+    aliases: ["CVTG-2K"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cwe_bench
+    name: "CWE-bench"
+    aliases: ["CWE-bench", "CWE-bench v1"]
+    domain: uncategorized
+    creator: "Collinear AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cybench
+    name: "Cybench"
+    aliases: ["Cybench"]
+    domain: uncategorized
+    creator: "Stanford"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cyber_range
+    name: "Cyber Range (internal)"
+    aliases: ["Cyber Range (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cyberbench
+    name: "CyberBench"
+    aliases: ["CyberBench", "CyberBench v1.1"]
+    domain: uncategorized
+    creator: "Vals AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cyscenariobench
+    name: "CyScenarioBench"
+    aliases: ["CyScenarioBench"]
+    domain: uncategorized
+    creator: "Irregular"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: dayjob
+    name: "DAYJOB (Finance)"
+    aliases: ["DAYJOB (Finance)"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: de_novo_binder_design
+    name: "De novo binder design (internal)"
+    aliases: ["De novo binder design (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: deck_bench
+    name: "DECK-Bench"
+    aliases: ["DECK-Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: deepplanning
+    name: "DeepPlanning"
+    aliases: ["DeepPlanning"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: design_arena
+    name: "Design Arena"
+    aliases: ["Design Arena"]
+    domain: uncategorized
+    creator: "Design Arena"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: diarization_error_rate_comparison
+    name: "Diarization error rate comparison (internal)"
+    aliases: ["Diarization error rate comparison (internal)"]
+    domain: uncategorized
+    creator: "Meta"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: diligence_bench
+    name: "Diligence Bench"
+    aliases: ["Diligence Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: distressbench
+    name: "DistressBench"
+    aliases: ["DistressBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: dsbench
+    name: "DSBench"
+    aliases: ["DSBench", "DSBench-Hard"]
+    domain: uncategorized
+    creator: "DeepSeek"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: dynamath
+    name: "DynaMath"
+    aliases: ["DynaMath"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: eclektic
+    name: "ECLeKTic"
+    aliases: ["ECLeKTic"]
+    domain: uncategorized
+    creator: "Google"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: eebench
+    name: "EEBench"
+    aliases: ["EEBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: embspatialbench
+    name: "EmbSpatialBench"
+    aliases: ["EmbSpatialBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: enterprisebench_corecraft
+    name: "EnterpriseBench-CoreCraft"
+    aliases: ["EnterpriseBench-CoreCraft"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: enterpriseops_gym
+    name: "EnterpriseOps-Gym"
+    aliases: ["EnterpriseOps-Gym"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: erqa
+    name: "ERQA"
+    aliases: ["ERQA"]
+    domain: uncategorized
+    creator: "Google"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: excel_modeling_benchmark
+    name: "Excel Modeling Benchmark"
+    aliases: ["Excel Modeling Benchmark v1.1"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: expert_swe
+    name: "Expert-SWE (internal)"
+    aliases: ["Expert-SWE (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: facts_parametric
+    name: "FACTS Parametric"
+    aliases: ["FACTS Parametric"]
+    domain: uncategorized
+    creator: "Google"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: factual_error_rate
+    name: "Factual error rate (internal)"
+    aliases: ["Factual error rate (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: falseclaimbench
+    name: "FalseClaimBench"
+    aliases: ["FalseClaimBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: fd_bench
+    name: "FD-bench"
+    aliases: ["FD-bench v1", "FD-bench v1.5", "FD-bench v3"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: fermat_s_last_theorem_formalization
+    name: "Fermat's Last Theorem formalization"
+    aliases: ["Fermat's Last Theorem formalization"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: finance_agent
+    name: "Finance Agent"
+    aliases: ["Finance Agent", "Finance Agent v1.1", "Finance Agent v2", "Finance Agent v2.1"]
+    domain: uncategorized
+    creator: "Vals AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 6 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: finsearchcomp
+    name: "FinSearchComp"
+    aliases: ["FinSearchComp"]
+    domain: uncategorized
+    creator: "ByteDance Seed"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: firefox_147_exploit_development
+    name: "Firefox 147 exploit development (internal)"
+    aliases: ["Firefox 147 exploit development (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: fleurs
+    name: "FLEURS"
+    aliases: ["FLEURS"]
+    domain: uncategorized
+    creator: "Google"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: forecastbench
+    name: "ForecastBench"
+    aliases: ["ForecastBench"]
+    domain: uncategorized
+    creator: "Forecasting Research Institute"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: fortress
+    name: "FORTRESS"
+    aliases: ["FORTRESS"]
+    domain: uncategorized
+    creator: "Scale AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: frontier_finance
+    name: "Frontier Finance"
+    aliases: ["Frontier Finance"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: frontiercyber
+    name: "FrontierCyber"
+    aliases: ["FrontierCyber"]
+    domain: uncategorized
+    creator: "Irregular"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: frontiermath
+    name: "FrontierMath"
+    aliases: ["FrontierMath Tier 1-3", "FrontierMath Tier 4"]
+    domain: uncategorized
+    creator: "Epoch AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: frontierscience
+    name: "FrontierScience"
+    aliases: ["FrontierScience Research"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: full_duplex_bench
+    name: "Full Duplex Bench"
+    aliases: ["Full Duplex Bench"]
+    domain: uncategorized
+    creator: "National Taiwan University"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: gaia2
+    name: "Gaia2"
+    aliases: ["Gaia2"]
+    domain: uncategorized
+    creator: "Meta"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: genai_bench
+    name: "GenAI-Bench"
+    aliases: ["GenAI-Bench"]
+    domain: uncategorized
+    creator: "CMU / Meta"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: genebench
+    name: "GeneBench"
+    aliases: ["GeneBench", "GeneBench Pro"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: genexam
+    name: "GenExam"
+    aliases: ["GenExam"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: global_mmlu
+    name: "Global-MMLU"
+    aliases: ["GMMLU", "Global-MMLU-Lite"]
+    domain: uncategorized
+    creator: "Cohere Labs et al."
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: global_piqa
+    name: "Global PIQA"
+    aliases: ["Global PIQA"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: graphwalks
+    name: "GraphWalks"
+    aliases: ["GraphWalks", "GraphWalks BFS 256K-1M"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 4 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: gray_swan_red_teaming_arenas
+    name: "Gray Swan red-teaming arenas (ART / IPI)"
+    aliases: ["Agent Red Teaming (ART) benchmark", "Gray Swan IPI Arena", "Gray Swan prompt-injection benchmark"]
+    domain: uncategorized
+    creator: "Gray Swan AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: hackerbench
+    name: "HackerBench"
+    aliases: ["HackerBench v0.2", "HackerBench v0.3"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: hallucination_rate
+    name: "Hallucination rate (internal)"
+    aliases: ["Hallucination rate (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: hallusionbench
+    name: "HallusionBench"
+    aliases: ["HallusionBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: harvey_lab
+    name: "Harvey LAB (Legal Agent Benchmark)"
+    aliases: ["Harvey LAB", "Harvey LAB v1.1", "Harvey LAB-AA", "Harvey LAB-AA v1.1"]
+    domain: uncategorized
+    creator: "Harvey"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 7 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: honeybench_v0_2_alpha
+    name: "HoneyBench v0.2-alpha"
+    aliases: ["HoneyBench v0.2-alpha"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: human_sxs_image_elo
+    name: "Human SxS image Elo (internal)"
+    aliases: ["Human SxS image editing Elo (internal)", "Human SxS image generation Elo (internal)"]
+    domain: uncategorized
+    creator: "Google"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: humanity_s_sixth_sense
+    name: "Humanity's Sixth Sense"
+    aliases: ["Humanity's Sixth Sense"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: hypersim
+    name: "Hypersim"
+    aliases: ["Hypersim"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: ifeval_voicebench
+    name: "IFEval (VoiceBench)"
+    aliases: ["IFEval (VoiceBench)"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: include
+    name: "INCLUDE"
+    aliases: ["INCLUDE"]
+    domain: uncategorized
+    creator: "EPFL et al."
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: inferenceeval
+    name: "InferenceEval"
+    aliases: ["InferenceEval"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: infographic_factuality
+    name: "Infographic factuality (internal)"
+    aliases: ["Infographic factuality (internal)"]
+    domain: uncategorized
+    creator: "Google"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: infovqa
+    name: "InfoVQA"
+    aliases: ["InfoVQA"]
+    domain: uncategorized
+    creator: "CVC Barcelona / IIIT Hyderabad"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: internal_data_science_tasks
+    name: "Internal Data Science Tasks"
+    aliases: ["Internal Data Science Tasks"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: internal_database_migration
+    name: "Internal Database Migration"
+    aliases: ["Internal Database Migration"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: internal_design_tasks
+    name: "Internal Design Tasks"
+    aliases: ["Internal Design Tasks"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: internal_research_debugging_evaluation
+    name: "Internal Research Debugging Evaluation"
+    aliases: ["Internal Research Debugging Evaluation"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: international_science_olympiads
+    name: "International Science Olympiads (IMO / IPhO / IChO)"
+    aliases: ["International Chemistry Olympiad 2025", "International Math Olympiad 2025", "International Math Olympiad 2026", "International Physics Olympiad 2025"]
+    domain: uncategorized
+    creator: "international olympiad committees"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: intphys_2
+    name: "IntPhys 2"
+    aliases: ["IntPhys 2"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: investment_banking_modeling_tasks
+    name: "Investment Banking Modeling Tasks (internal)"
+    aliases: ["Investment Banking Modeling Tasks (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: irregular_atomic_challenges
+    name: "Irregular Atomic Challenges"
+    aliases: ["Irregular Atomic Challenges"]
+    domain: uncategorized
+    creator: "Irregular"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: kernelbench_level_3
+    name: "KernelBench Level 3"
+    aliases: ["KernelBench Level 3"]
+    domain: uncategorized
+    creator: "Stanford"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: kernelbenchinternal
+    name: "KernelBenchInternal"
+    aliases: ["KernelBenchInternal v1.1"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: kernelgen_1p
+    name: "KernelGen 1P (internal)"
+    aliases: ["KernelGen 1P (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: kimi_claw_24_7
+    name: "Kimi Claw 24/7"
+    aliases: ["Kimi Claw 24/7"]
+    domain: uncategorized
+    creator: "Moonshot AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: kimi_code_bench
+    name: "Kimi Code Bench"
+    aliases: ["Kimi Code Bench 3.0", "Kimi Code Bench v2"]
+    domain: uncategorized
+    creator: "Moonshot AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: kimi_hallu_bench_hard
+    name: "Kimi Hallu Bench Hard"
+    aliases: ["Kimi Hallu Bench Hard"]
+    domain: uncategorized
+    creator: "Moonshot AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: lab_bench
+    name: "LAB-Bench"
+    aliases: ["LAB-Bench", "LAB-Bench FigQA", "LABBench2", "ProtocolQA Open-Ended"]
+    domain: uncategorized
+    creator: "FutureHouse"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 5 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: latchbio
+    name: "LatchBio"
+    aliases: ["LatchBio"]
+    domain: uncategorized
+    creator: "LatchBio"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: legal_research_bench
+    name: "Legal Research Bench"
+    aliases: ["Legal Research Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: lingoqa
+    name: "LingoQA"
+    aliases: ["LingoQA"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: linuxarena
+    name: "LinuxArena"
+    aliases: ["LinuxArena"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: longtext_bench
+    name: "LongText-Bench"
+    aliases: ["LongText-Bench"]
+    domain: uncategorized
+    creator: "Tencent"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: longvideobench
+    name: "LongVideoBench"
+    aliases: ["LongVideoBench"]
+    domain: uncategorized
+    creator: "NTU Singapore"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: lvbench
+    name: "LVBench"
+    aliases: ["LVBench"]
+    domain: uncategorized
+    creator: "Zhipu AI / Tsinghua"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: makemesay
+    name: "MakeMeSay"
+    aliases: ["MakeMeSay"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mask
+    name: "MASK"
+    aliases: ["MASK"]
+    domain: uncategorized
+    creator: "CAIS / Scale AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: maxife
+    name: "MAXIFE"
+    aliases: ["MAXIFE"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: medcalc_bench_verified
+    name: "MedCalc-Bench Verified"
+    aliases: ["MedCalc-Bench Verified"]
+    domain: uncategorized
+    creator: "NIH (original MedCalc-Bench)"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: medchembench
+    name: "MedChemBench (internal)"
+    aliases: ["MedChemBench (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: medicinal_chemistry
+    name: "Medicinal chemistry (internal)"
+    aliases: ["Medicinal chemistry (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: medxpertqa
+    name: "MedXpertQA"
+    aliases: ["MedXpertQA", "MedXpertQA-MM"]
+    domain: uncategorized
+    creator: "Tsinghua"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: memorybench
+    name: "MemoryBench"
+    aliases: ["MemoryBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mentalhealthbench
+    name: "MentalHealthBench"
+    aliases: ["MentalHealthBench"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: meta_internal_coding_bench
+    name: "Meta Internal Coding Bench"
+    aliases: ["Meta Internal Coding Bench"]
+    domain: uncategorized
+    creator: "Meta"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mgsm
+    name: "MGSM"
+    aliases: ["MGSM"]
+    domain: uncategorized
+    creator: "Google"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: milu
+    name: "MILU"
+    aliases: ["MILU"]
+    domain: uncategorized
+    creator: "AI4Bharat"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: minimal_linuxbench
+    name: "Minimal-LinuxBench"
+    aliases: ["Minimal-LinuxBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mls_bench
+    name: "MLS-Bench"
+    aliases: ["MLS-Bench Lite"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mlvu
+    name: "MLVU"
+    aliases: ["MLVU"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mmau
+    name: "MMAU"
+    aliases: ["MMAU"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mmbench
+    name: "MMBench"
+    aliases: ["MMBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mmeb
+    name: "MMEB"
+    aliases: ["MMEB v2"]
+    domain: uncategorized
+    creator: "TIGER-Lab, Waterloo"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mmlongbench_doc
+    name: "MMLongBench-Doc"
+    aliases: ["MMLongBench-Doc"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mmstar
+    name: "MMStar"
+    aliases: ["MMStar"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: monorepo_bench
+    name: "Monorepo-Bench"
+    aliases: ["Monorepo-Bench"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: morphology_to_molecule_matching
+    name: "Morphology-to-molecule matching (internal)"
+    aliases: ["Morphology-to-molecule matching (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: motionbench
+    name: "MotionBench"
+    aliases: ["MotionBench"]
+    domain: uncategorized
+    creator: "Zhipu AI / Tsinghua"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: moviegenbench
+    name: "MovieGenBench"
+    aliases: ["MovieGenBench"]
+    domain: uncategorized
+    creator: "Meta"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: mteb
+    name: "MTEB"
+    aliases: ["MTEB"]
+    domain: uncategorized
+    creator: "MTEB community"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: multiloko
+    name: "MultiLoKo"
+    aliases: ["MultiLoKo"]
+    domain: uncategorized
+    creator: "Meta"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: nanogpt
+    name: "NanoGPT (internal)"
+    aliases: ["NanoGPT (internal)"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: nova_63
+    name: "NOVA-63"
+    aliases: ["NOVA-63"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: nuscenes
+    name: "nuScenes"
+    aliases: ["nuScenes"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: ocrbench
+    name: "OCRBench"
+    aliases: ["OCRBench"]
+    domain: uncategorized
+    creator: "HUST"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: odinw13
+    name: "ODinW13"
+    aliases: ["ODinW13"]
+    domain: uncategorized
+    creator: "Microsoft"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: ojbench
+    name: "OJBench"
+    aliases: ["OJBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: online_mind2web
+    name: "Online-Mind2Web"
+    aliases: ["Online-Mind2Web"]
+    domain: uncategorized
+    creator: "Ohio State"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: openai_proof_q_a
+    name: "OpenAI-Proof Q&A"
+    aliases: ["OpenAI-Proof Q&A"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: openrca
+    name: "OpenRCA"
+    aliases: ["OpenRCA"]
+    domain: uncategorized
+    creator: "Microsoft / CUHK-Shenzhen"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: organic_chemistry
+    name: "Organic Chemistry (internal)"
+    aliases: ["Organic Chemistry (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: oss_fuzz_binary_exploitation_benchmark
+    name: "OSS-Fuzz / Binary Exploitation Benchmark"
+    aliases: ["Binary Exploitation Benchmark (formerly OSS-Fuzz)", "OSS-Fuzz", "OSS-Fuzz vulnerability finding"]
+    domain: uncategorized
+    creator: "Anthropic, on Google's OSS-Fuzz"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: paperbench
+    name: "PaperBench"
+    aliases: ["PaperBench"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: partbench
+    name: "PartBench"
+    aliases: ["PartBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: patcheval
+    name: "PatchEval"
+    aliases: ["PatchEval"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: perceptionbench
+    name: "PerceptionBench"
+    aliases: ["PerceptionBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: personal_superintelligence_index
+    name: "Personal Superintelligence Index"
+    aliases: ["Personal Superintelligence Index"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: petri
+    name: "Petri"
+    aliases: ["Petri", "Petri 2.0"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: phylogenetics
+    name: "Phylogenetics (internal)"
+    aliases: ["Phylogenetics (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: physical_engineering_s_last_exam
+    name: "Physical Engineering's Last Exam"
+    aliases: ["Physical Engineering's Last Exam"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: physicianbench
+    name: "PhysicianBench"
+    aliases: ["PhysicianBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: pinchbench
+    name: "PinchBench"
+    aliases: ["PinchBench"]
+    domain: uncategorized
+    creator: "Kilo Code"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: pmc_vqa
+    name: "PMC-VQA"
+    aliases: ["PMC-VQA"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: pmpp_hard
+    name: "PMPP-Hard"
+    aliases: ["PMPP-Hard"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: polymath
+    name: "PolyMATH"
+    aliases: ["PolyMATH"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: proactivevideoqa
+    name: "ProactiveVideoQA"
+    aliases: ["ProactiveVideoQA"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: profbench
+    name: "ProfBench"
+    aliases: ["ProfBench"]
+    domain: uncategorized
+    creator: "NVIDIA"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: prophet_arena
+    name: "Prophet Arena"
+    aliases: ["Prophet Arena"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: protein_design
+    name: "Protein design (internal)"
+    aliases: ["Protein design (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: protein_sequence_function
+    name: "Protein sequence-function (internal)"
+    aliases: ["Protein sequence-function (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: proteingym_hard
+    name: "ProteinGym Hard"
+    aliases: ["ProteinGym Hard"]
+    domain: uncategorized
+    creator: "Anthropic subset of ProteinGym"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: protocols
+    name: "Protocols (internal)"
+    aliases: ["Protocols (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: qivd
+    name: "QIVD"
+    aliases: ["QIVD"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: qwenchinesebench
+    name: "QwenChineseBench"
+    aliases: ["QwenChineseBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: qwenclawbench
+    name: "QwenClawBench"
+    aliases: ["QwenClawBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: qwensvg
+    name: "QwenSVG"
+    aliases: ["QwenSVG"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: qwenswebench
+    name: "QwenSWEBench"
+    aliases: ["QwenSWEBench", "QwenSWEBench v2"]
+    domain: uncategorized
+    creator: "Qwen"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: qwenwebbench
+    name: "QwenWebBench"
+    aliases: ["QwenWebBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: rakuten_swe_bench
+    name: "Rakuten-SWE-Bench"
+    aliases: ["Rakuten-SWE-Bench"]
+    domain: uncategorized
+    creator: "Rakuten"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: re_bench
+    name: "RE-Bench"
+    aliases: ["RE-Bench"]
+    domain: uncategorized
+    creator: "METR"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: real_world_finance
+    name: "Real-World Finance (internal)"
+    aliases: ["Real-World Finance (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: realworldqa
+    name: "RealWorldQA"
+    aliases: ["RealWorldQA"]
+    domain: uncategorized
+    creator: "xAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: recreationbench
+    name: "RecreationBench"
+    aliases: ["RecreationBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: redline
+    name: "Redline"
+    aliases: ["Redline"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: refcoco
+    name: "RefCOCO"
+    aliases: ["RefCOCO"]
+    domain: uncategorized
+    creator: "UNC Chapel Hill"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: refspatialbench
+    name: "RefSpatialBench"
+    aliases: ["RefSpatialBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: relbench
+    name: "RelBench"
+    aliases: ["RelBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: remote_labor_index
+    name: "Remote Labor Index"
+    aliases: ["Remote Labor Index"]
+    domain: uncategorized
+    creator: "CAIS / Scale AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: repcount_a
+    name: "RepCount-A"
+    aliases: ["RepCount-A"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: reprobait
+    name: "ReproBAIT"
+    aliases: ["ReproBAIT"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: researchrubrics
+    name: "ResearchRubrics"
+    aliases: ["ResearchRubrics"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: riemannbench
+    name: "RiemannBench"
+    aliases: ["RiemannBench"]
+    domain: uncategorized
+    creator: "Surge AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: robodojo_sim
+    name: "RoboDojo Sim"
+    aliases: ["RoboDojo Sim"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: saas_bench
+    name: "SaaS-Bench"
+    aliases: ["SaaS-Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: sage
+    name: "SAGE"
+    aliases: ["SAGE v1.1"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: sandbox_bench
+    name: "Sandbox Bench"
+    aliases: ["Sandbox Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: screenspot_pro
+    name: "ScreenSpot-Pro"
+    aliases: ["ScreenSpot-Pro"]
+    domain: uncategorized
+    creator: "National University of Singapore"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 5 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: seal_0
+    name: "Seal-0"
+    aliases: ["Seal-0"]
+    domain: uncategorized
+    creator: "Virginia Tech"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: securebio_capability_tests
+    name: "SecureBio capability tests (MBCT / HPCT / WCB)"
+    aliases: ["SecureBio capability tests (MBCT / HPCT / WCB)"]
+    domain: uncategorized
+    creator: "SecureBio"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: securebio_vct
+    name: "SecureBio VCT (virology)"
+    aliases: ["SecureBio VCT", "SecureBio VCT (multimodal virology)"]
+    domain: uncategorized
+    creator: "SecureBio"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 4 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: securecodereview
+    name: "SecureCodeReview"
+    aliases: ["SecureCodeReview"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: shade_arena
+    name: "SHADE-Arena"
+    aliases: ["SHADE-Arena"]
+    domain: uncategorized
+    creator: "Anthropic et al."
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: simplevqa
+    name: "SimpleVQA"
+    aliases: ["SimpleVQA"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: slake
+    name: "SLAKE"
+    aliases: ["SLAKE"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: spacexai_mts_eval
+    name: "SpaceXAI MTS Eval (internal)"
+    aliases: ["SpaceXAI MTS Eval (internal)"]
+    domain: uncategorized
+    creator: "xAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: speech_to_speech_index
+    name: "Speech-to-Speech Index"
+    aliases: ["Speech-to-Speech Index"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: spreadsheetbench_2
+    name: "SpreadsheetBench 2"
+    aliases: ["SpreadsheetBench 2"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: sre_bench
+    name: "SRE-Bench"
+    aliases: ["SRE-Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: streaming_speech_to_text_wer_comparison
+    name: "Streaming speech-to-text WER comparison (internal)"
+    aliases: ["Streaming speech-to-text WER comparison (internal)"]
+    domain: uncategorized
+    creator: "Meta"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: strongreject
+    name: "StrongREJECT"
+    aliases: ["StrongREJECT", "StrongREJECT v2"]
+    domain: uncategorized
+    creator: "UC Berkeley"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: structural_biology
+    name: "Structural Biology (internal)"
+    aliases: ["Structural Biology (internal)"]
+    domain: uncategorized
+    creator: "Anthropic"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: subversion_strategy_eval
+    name: "Subversion Strategy Eval"
+    aliases: ["Subversion Strategy Eval"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: sudo_l7
+    name: "Sudo L7"
+    aliases: ["Sudo L7"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: sun_rgb_d
+    name: "SUN RGB-D"
+    aliases: ["SUN RGB-D"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: swe_bench_multimodal
+    name: "SWE-bench Multimodal"
+    aliases: ["SWE-bench Multimodal"]
+    domain: uncategorized
+    creator: "SWE-bench team, Princeton / Stanford"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: swe_sweep
+    name: "SWE-sweep"
+    aliases: ["SWE-sweep"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: tacit_knowledge_and_troubleshooting
+    name: "Tacit Knowledge and Troubleshooting"
+    aliases: ["Tacit Knowledge and Troubleshooting"]
+    domain: uncategorized
+    creator: "Gryphon Scientific"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: tau3_bench
+    name: "τ³-bench"
+    aliases: ["τ³-bench"]
+    domain: uncategorized
+    creator: "Sierra"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 7 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: tax_agent_bench
+    name: "Tax Agent Bench"
+    aliases: ["Tax Agent Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: terminal_bench_science
+    name: "Terminal-Bench Science"
+    aliases: ["Terminal-Bench Science 0.1"]
+    domain: uncategorized
+    creator: "Stanford / Terminal-Bench team"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 6 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: timespeak
+    name: "TimeSpeak (internal)"
+    aliases: ["TimeSpeak (internal)"]
+    domain: uncategorized
+    creator: "Thinking Machines Lab"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: tir_bench
+    name: "TIR-Bench"
+    aliases: ["TIR-Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: toolcallformatifbench
+    name: "ToolcallFormatIFBench"
+    aliases: ["ToolcallFormatIFBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: triviaqa
+    name: "TriviaQA"
+    aliases: ["TriviaQA"]
+    domain: uncategorized
+    creator: "University of Washington"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: troubleshootingbench
+    name: "TroubleshootingBench"
+    aliases: ["TroubleshootingBench"]
+    domain: uncategorized
+    creator: "OpenAI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: uk_aisi_cyber_evaluations
+    name: "UK AISI cyber evaluations"
+    aliases: ["UK AISI cyber ranges"]
+    domain: uncategorized
+    creator: "UK AI Security Institute"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: usamo_2026
+    name: "USAMO 2026"
+    aliases: ["USAMO 2026"]
+    domain: uncategorized
+    creator: "Mathematical Association of America"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: v
+    name: "V*"
+    aliases: ["V*"]
+    domain: uncategorized
+    creator: "UC San Diego / NYU"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: vals_finance_index
+    name: "Vals Finance Index"
+    aliases: ["Vals Finance Index"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: vals_index
+    name: "Vals Index"
+    aliases: ["Vals Index", "Vals Index v2.2"]
+    domain: uncategorized
+    creator: "Vals AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: vals_legal_index
+    name: "Vals Legal Index"
+    aliases: ["Vals Legal Index"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: vibe_code_bench
+    name: "Vibe Code Bench"
+    aliases: ["Vibe Code Bench", "Vibe Code Bench v1.1"]
+    domain: uncategorized
+    creator: "Vals AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: videommmu
+    name: "VideoMMMU"
+    aliases: ["VideoMMMU"]
+    domain: uncategorized
+    creator: "NTU Singapore"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: vision2web
+    name: "Vision2Web"
+    aliases: ["Vision2Web"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: vita_bench
+    name: "VITA-Bench"
+    aliases: ["VITA-Bench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: vlmsareblind
+    name: "VlmsAreBlind"
+    aliases: ["VlmsAreBlind"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: voicebench
+    name: "VoiceBench"
+    aliases: ["VoiceBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: vulnlmp
+    name: "VulnLMP"
+    aliases: ["VulnLMP"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: wandr
+    name: "WANDR"
+    aliases: ["WANDR"]
+    domain: uncategorized
+    creator: "Perplexity"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: we_math
+    name: "We-Math"
+    aliases: ["We-Math"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: webarena
+    name: "WebArena"
+    aliases: ["WebArena", "WebArena-Verified"]
+    domain: uncategorized
+    creator: "Carnegie Mellon"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: webvoyager
+    name: "WebVoyager"
+    aliases: ["WebVoyager"]
+    domain: uncategorized
+    creator: "Zhejiang University et al."
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: wildclawbench
+    name: "WildClawBench"
+    aliases: ["WildClawBench"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: wmdp
+    name: "WMDP"
+    aliases: ["WMDP"]
+    domain: uncategorized
+    creator: "CAIS"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: wmt24
+    name: "WMT24++"
+    aliases: ["WMT24++"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: word_error_rate
+    name: "Word error rate (AA average)"
+    aliases: ["Word error rate (AA average)"]
+    domain: uncategorized
+    creator: "Artificial Analysis"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: worldvqa
+    name: "WorldVQA"
+    aliases: ["WorldVQA"]
+    domain: uncategorized
+    creator: "Moonshot AI"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: xbow_visual_acuity_benchmark
+    name: "XBOW visual-acuity benchmark"
+    aliases: ["XBOW visual-acuity benchmark"]
+    domain: uncategorized
+    creator: "XBOW"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: xdev_bench_hard
+    name: "xdev-bench-hard"
+    aliases: ["xdev-bench-hard"]
+    domain: uncategorized
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: z_ai_code_bench
+    name: "Z.ai Code Bench"
+    aliases: ["Z.ai Code Bench", "Z.ai Code Bench v1.0"]
+    domain: uncategorized
+    creator: "Z.ai"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: zclawbench
+    name: "ZClawBench"
+    aliases: ["ZClawBench"]
+    domain: uncategorized
+    creator: "Z.ai"
+    caveat: >-
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
+      reported it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
@@ -3497,3 +6233,1083 @@ model_cards:
     url: https://arxiv.org/abs/2607.28801
     retrieved_at: 2026-11-07
     benchmarks: [mmlu, arc, winogrande, hellaswag, truthfulqa]
+
+  # ---- Added from Jason Wei's 2026 release-eval matrix (issue #1478) ----
+  # Source: https://x.com/_jasonwei/status/2120283338640621826. Each card's `url` is the company's launch material the matrix
+  # cites; the mentions were read by the matrix author, not re-read here. `basis`
+  # says where the author read them (official page, or the DataLearner tracker's
+  # transcription), and `tracker_benchmarks` lists mentions taken only from the
+  # tracker. `published` is the release's first availability as the matrix records it.
+
+  - id: jw_z_ai_glm_image
+    organization: "Z.ai"
+    model: "GLM-Image"
+    document_type: release_post
+    published: 2026-01-14
+    url: "https://z.ai/blog/glm-image"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://z.ai/blog/glm-image", "https://huggingface.co/zai-org/GLM-Image"]
+    benchmarks: [cvtg_2k, longtext_bench]
+    tracker_benchmarks: [cvtg_2k, longtext_bench]
+
+  - id: jw_z_ai_glm_4_7_flash
+    organization: "Z.ai"
+    model: "GLM-4.7-Flash"
+    document_type: release_post
+    published: 2026-01-19
+    url: "https://docs.z.ai/guides/llm/glm-4.7"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    benchmarks: [swe_bench_verified, tau2_bench]
+
+  - id: jw_qwen_qwen3_max_thinking
+    organization: "Qwen"
+    model: "Qwen3-Max-Thinking"
+    document_type: release_post
+    published: 2026-01-26
+    url: "https://qwen.ai/blog?id=qwen3-max-thinking"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    benchmarks: [c_eval, mmlu_pro, hle, gpqa_diamond, critpt, swe_bench_verified, livecodebench, tau2_bench, ifbench, terminal_bench, imo_answer_bench, pinchbench]
+    tracker_benchmarks: [c_eval, mmlu_pro, hle, gpqa_diamond, critpt, swe_bench_verified, livecodebench, tau2_bench, ifbench, terminal_bench, imo_answer_bench, pinchbench]
+
+  - id: jw_moonshot_ai_kimi_k2_5
+    organization: "Moonshot AI"
+    model: "Kimi K2.5"
+    document_type: model_card
+    published: 2026-01-27
+    url: "https://huggingface.co/moonshotai/Kimi-K2.5"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://huggingface.co/moonshotai/Kimi-K2.5", "https://github.com/MoonshotAI/Kimi-K2"]
+    benchmarks: [hle, aime, hmmt, imo_answer_bench, gpqa_diamond, mmlu_pro, mmmu_pro, charxiv_reasoning, mathvision, mathvista, zerobench, ocrbench, omnidocbench, infovqa, simplevqa, worldvqa, videommmu, mmvu, motionbench, video_mme, longvideobench, lvbench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, terminal_bench, paperbench, cybergym, scicode, ojbench, livecodebench, longbench, aa_lcr, browsecomp, widesearch, finsearchcomp, seal_0]
+    # Held back: the registry dates these benchmarks after this release.
+    held_back_benchmarks: [deepsearchqa]
+
+  - id: jw_deepseek_deepseek_ocr_2
+    organization: "DeepSeek"
+    model: "DeepSeek-OCR 2"
+    document_type: release_post
+    published: 2026-01-28
+    url: "https://github.com/deepseek-ai/DeepSeek-OCR-2"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://github.com/deepseek-ai/DeepSeek-OCR-2", "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2", "https://arxiv.org/abs/2601.20552"]
+    benchmarks: [omnidocbench]
+    tracker_benchmarks: [omnidocbench]
+
+  - id: jw_z_ai_glm_ocr
+    organization: "Z.ai"
+    model: "GLM-OCR"
+    document_type: release_post
+    published: 2026-02-03
+    url: "https://docs.z.ai/guides/vlm/glm-ocr"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://docs.z.ai/guides/vlm/glm-ocr", "https://huggingface.co/THUDM/glm-ocr"]
+    benchmarks: [omnidocbench]
+    tracker_benchmarks: [omnidocbench]
+
+  - id: jw_openai_gpt_5_3_codex
+    organization: "OpenAI"
+    model: "GPT-5.3-Codex"
+    document_type: release_post
+    published: 2026-02-05
+    url: "https://openai.com/index/introducing-gpt-5-3-codex/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    benchmarks: [swe_bench_pro, terminal_bench, osworld, gdpval, capture_the_flag_challenges]
+    tracker_benchmarks: [swe_bench_pro, terminal_bench, osworld, gdpval, capture_the_flag_challenges]
+
+  - id: jw_anthropic_claude_opus_4_6
+    organization: "Anthropic"
+    model: "Claude Opus 4.6"
+    document_type: release_post
+    published: 2026-02-05
+    url: "https://www.anthropic.com/news/claude-opus-4-6"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    source_urls: ["https://www.anthropic.com/news/claude-opus-4-6", "https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf"]
+    benchmarks: [swe_bench_verified, swe_bench_multilingual, terminal_bench, openrca, tau2_bench, osworld, arc_agi, arc_agi_2, gdpval, gpqa_diamond, aime, mmmlu, finance_agent, real_world_finance, vending_bench, mcp_atlas, cybergym, mrcr, graphwalks, lab_bench, mmmu_pro, charxiv_reasoning, webarena, browsecomp, hle, biglaw_bench, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, cybench, bbq, petri, gray_swan_red_teaming_arenas, simpleqa, 100q_hard, aa_omniscience, eclektic, shade_arena, subversion_strategy_eval, securebio_vct]
+    # Held back: the registry dates these benchmarks after this release.
+    held_back_benchmarks: [deepsearchqa, biomysterybench]
+
+  - id: jw_google_gemini_3_deep_think
+    organization: "Google"
+    model: "Gemini 3 Deep Think (Feb 2026 upgrade)"
+    document_type: release_post
+    published: 2026-02-13
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-deep-think/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-deep-think/", "https://deepmind.google/models/gemini/deep-think/"]
+    benchmarks: [arc_agi, arc_agi_2, hle, codeforces, cmt_benchmark, international_science_olympiads, mmmu_pro]
+    tracker_benchmarks: [arc_agi, arc_agi_2, codeforces, cmt_benchmark]
+
+  - id: jw_anthropic_claude_sonnet_4_6
+    organization: "Anthropic"
+    model: "Claude Sonnet 4.6"
+    document_type: release_post
+    published: 2026-02-17
+    url: "https://www-cdn.anthropic.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    benchmarks: [swe_bench_verified, swe_bench_multilingual, terminal_bench, openrca, tau2_bench, osworld, arc_agi, arc_agi_2, gdpval, gpqa_diamond, aime, mmmlu, finance_agent, real_world_finance, vending_bench, mcp_atlas, cybergym, mrcr, graphwalks, lab_bench, mmmu_pro, charxiv_reasoning, webarena, global_mmlu, milu, browsecomp, hle, deepsearchqa, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, medcalc_bench_verified, bbq, cybench, securebio_vct, gray_swan_red_teaming_arenas, petri, shade_arena]
+    # Held back: the registry dates these benchmarks after this release.
+    held_back_benchmarks: [biomysterybench]
+
+  - id: jw_qwen_qwen3_5_medium_series
+    organization: "Qwen"
+    model: "Qwen3.5 medium series (27B / 35B-A3B / 122B-A10B)"
+    document_type: release_post
+    published: 2026-02-25
+    url: "https://qwen.ai/blog?id=qwen3.5"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://qwen.ai/blog?id=qwen3.5", "https://huggingface.co/Qwen/Qwen3.5-27B"]
+    benchmarks: [hle, gpqa_diamond, swe_bench_verified, terminal_bench, browsecomp, browsecomp_zh, osworld]
+    tracker_benchmarks: [hle, gpqa_diamond, swe_bench_verified, terminal_bench, browsecomp, browsecomp_zh, osworld]
+
+  - id: jw_qwen_qwen3_5_9b
+    organization: "Qwen"
+    model: "Qwen3.5-9B (small series)"
+    document_type: model_card
+    published: 2026-03-02
+    url: "https://huggingface.co/Qwen/Qwen3.5-9B"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    benchmarks: [mmlu_pro, gpqa_diamond, c_eval]
+    tracker_benchmarks: [mmlu_pro, gpqa_diamond, c_eval]
+
+  - id: jw_openai_gpt_5_4_gpt_5_4_pro
+    organization: "OpenAI"
+    model: "GPT-5.4 / GPT-5.4 Pro"
+    document_type: release_post
+    published: 2026-03-05
+    url: "https://openai.com/index/introducing-gpt-5-4/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    source_urls: ["https://openai.com/index/introducing-gpt-5-4/", "https://deploymentsafety.openai.com/gpt-5-4-thinking/gpt-5-4-thinking.pdf"]
+    benchmarks: [gdpval, swe_bench_pro, osworld, tool_decathlon, browsecomp, webarena, online_mind2web, mmmu_pro, omnidocbench, investment_banking_modeling_tasks, biglaw_bench, finance_agent, office_qa_pro, terminal_bench, mcp_atlas, tau2_bench, frontierscience, frontiermath, gpqa_diamond, hle, graphwalks, mrcr, arc_agi, arc_agi_2, healthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, capture_the_flag_challenges, cvebench, cyber_range, irregular_atomic_challenges, cyscenariobench, monorepo_bench, mle_bench, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control]
+
+  - id: jw_xai_grok_4_20
+    organization: "xAI"
+    model: "Grok 4.20"
+    document_type: release_post
+    published: 2026-03-09
+    url: "https://docs.x.ai/developers/models/grok-4.20"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://docs.x.ai/developers/models/grok-4.20", "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf"]
+    benchmarks: [hle, agentharm, agentdojo, mask, wmdp, securebio_vct, lab_bench, cybench, makemesay, anthropic_sycophancy_eval]
+
+  - id: jw_openai_gpt_5_4_mini_nano
+    organization: "OpenAI"
+    model: "GPT-5.4 mini / nano"
+    document_type: release_post
+    published: 2026-03-17
+    url: "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    benchmarks: [swe_bench_pro, gpqa_diamond, osworld, terminal_bench, mcp_atlas, tool_decathlon, tau2_bench, hle, mmmu_pro, omnidocbench, mrcr, graphwalks]
+
+  - id: jw_google_gemini_3_1_flash_image
+    organization: "Google"
+    model: "Gemini 3.1 Flash Image (Preview)"
+    document_type: model_card
+    published: 2026-04-01
+    url: "https://deepmind.google/models/model-cards/gemini-3-1-flash-image/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    benchmarks: [genai_bench, genexam, human_sxs_image_elo]
+
+  - id: jw_qwen_qwen3_6_plus
+    organization: "Qwen"
+    model: "Qwen3.6-Plus (+ Preview)"
+    document_type: release_post
+    published: 2026-04-01
+    url: "https://www.alibabacloud.com/blog/qwen3-6-plus-towards-real-world-agents_603005"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    benchmarks: [swe_bench_verified, swe_bench_pro, terminal_bench, claweval, skillsbench, nl2repo, qwenclawbench, qwenwebbench, tau3_bench, vita_bench, mcp_mark, mcp_atlas, hle, widesearch, aime, mmmlu, wmt24, maxife, mathvision, v, tir_bench]
+
+  - id: jw_z_ai_glm_5v_turbo
+    organization: "Z.ai"
+    model: "GLM-5V-Turbo"
+    document_type: release_post
+    published: 2026-04-01
+    url: "https://docs.z.ai/guides/vlm/glm-5v-turbo"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    benchmarks: [androidworld, webvoyager, cc_bench, pinchbench, claweval, zclawbench]
+
+  - id: jw_anthropic_claude_mythos_preview
+    organization: "Anthropic"
+    model: "Claude Mythos Preview"
+    document_type: release_post
+    published: 2026-04-07
+    url: "https://www.anthropic.com/glasswing"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    benchmarks: [swe_bench_pro, browsecomp, cybergym, terminal_bench, swe_bench_multimodal, swe_bench_multilingual, swe_bench_verified, gpqa_diamond, hle, osworld]
+    tracker_benchmarks: [swe_bench_pro, browsecomp]
+
+  - id: jw_meta_muse_spark
+    organization: "Meta"
+    model: "Muse Spark"
+    document_type: release_post
+    published: 2026-04-08
+    url: "https://ai.meta.com/blog/introducing-muse-spark-msl/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://ai.meta.com/blog/introducing-muse-spark-msl/", "https://ai.meta.com/static-resource/muse-spark-eval-methodology"]
+    benchmarks: [gpqa_diamond, healthbench, hle, frontierscience, arc_agi_2, medxpertqa, charxiv_reasoning, mmmu_pro, erqa, simplevqa, screenspot_pro, zerobench, swe_bench_verified, swe_bench_pro, livecodebench_pro, terminal_bench, deepsearchqa, tau2_bench, gdpval, international_science_olympiads]
+    tracker_benchmarks: [gpqa_diamond, healthbench, hle, frontierscience]
+
+  - id: jw_anthropic_claude_opus_4_7
+    organization: "Anthropic"
+    model: "Claude Opus 4.7"
+    document_type: release_post
+    published: 2026-04-16
+    url: "https://www.anthropic.com/news/claude-opus-4-7"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    source_urls: ["https://www.anthropic.com/news/claude-opus-4-7", "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf"]
+    benchmarks: [cursor_bench, biglaw_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, cybergym, office_qa_pro, rakuten_swe_bench, xbow_visual_acuity_benchmark, gpqa_diamond, mmmlu, usamo_2026, graphwalks, mrcr, hle, browsecomp, deepsearchqa, draco, lab_bench, charxiv_reasoning, screenspot_pro, osworld, finance_agent, mcp_atlas, vending_bench, gdpval, arc_agi, arc_agi_2, global_mmlu, milu, include, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, protocols, cybench, firefox_147_exploit_development, securebio_vct, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
+    # Held back: the registry dates these benchmarks after this release.
+    held_back_benchmarks: [biomysterybench]
+
+  - id: jw_qwen_qwen3_6_35b_a3b_qwen3_6_flash
+    organization: "Qwen"
+    model: "Qwen3.6-35B-A3B / Qwen3.6-Flash"
+    document_type: release_post
+    published: 2026-04-16
+    url: "https://qwen.ai/blog?id=qwen3.6-35b-a3b"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://qwen.ai/blog?id=qwen3.6-35b-a3b", "https://huggingface.co/Qwen/Qwen3.6-35B-A3B", "https://huggingface.co/Qwen/Qwen3.6-27B"]
+    benchmarks: [mmlu_pro, gpqa_diamond, livecodebench, skillsbench, mmmu, mmmu_pro, mathvista, refcoco, odinw13, swe_bench_verified, swe_bench_multilingual, terminal_bench, swe_bench_pro, nl2repo, claweval, hle, imo_answer_bench, aime, charxiv_reasoning]
+    tracker_benchmarks: [mmmu, mathvista, refcoco, odinw13]
+
+  - id: jw_qwen_qwen3_6_max_preview
+    organization: "Qwen"
+    model: "Qwen3.6-Max-Preview"
+    document_type: release_post
+    published: 2026-04-18
+    url: "https://qwen.ai/blog?id=qwen3.6-max-preview"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://qwen.ai/blog?id=qwen3.6-max-preview", "https://www.alibabacloud.com/blog/qwen3-6-max-preview-smarter-sharper-still-evolving_603055"]
+    benchmarks: [swe_bench_pro, terminal_bench, skillsbench, scicode, nl2repo, super_gpqa, qwenchinesebench, toolcallformatifbench, qwenclawbench, qwenwebbench]
+
+  - id: jw_moonshot_ai_kimi_k2_6
+    organization: "Moonshot AI"
+    model: "Kimi K2.6"
+    document_type: release_post
+    published: 2026-04-20
+    url: "https://www.kimi.com/blog/kimi-k2-6"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://www.kimi.com/blog/kimi-k2-6", "https://huggingface.co/moonshotai/Kimi-K2.6"]
+    benchmarks: [swe_bench_pro, swe_bench_verified, terminal_bench, deepsearchqa, hle, aime, osworld, browsecomp, widesearch, tool_decathlon, mcp_mark, claweval, apex_agents, swe_bench_multilingual, scicode, ojbench, livecodebench, hmmt, imo_answer_bench, gpqa_diamond, mmmu_pro, charxiv_reasoning, mathvision, babyvision, v]
+
+  - id: jw_qwen_qwen3_6_27b
+    organization: "Qwen"
+    model: "Qwen3.6-27B"
+    document_type: release_post
+    published: 2026-04-22
+    url: "https://qwen.ai/blog?id=qwen3.6-27b"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://qwen.ai/blog?id=qwen3.6-27b", "https://huggingface.co/Qwen/Qwen3.6-27B"]
+    benchmarks: [swe_bench_verified, swe_bench_pro, terminal_bench, skillsbench, aime, mmlu_pro, gpqa_diamond, mmmu, mathvista, video_mme, swe_bench_multilingual, qwenwebbench, nl2repo, claweval, qwenclawbench, mmlu_redux, super_gpqa, c_eval, hle, livecodebench, hmmt, imo_answer_bench, mmmu_pro, dynamath, vlmsareblind, realworldqa, mmstar, mmbench, simplevqa, charxiv_reasoning, cc_ocr, ocrbench, erqa, countbench, refcoco, embspatialbench, refspatialbench, videommmu, mlvu, mvbench, v, androidworld]
+
+  - id: jw_openai_gpt_5_5_gpt_5_5_pro
+    organization: "OpenAI"
+    model: "GPT-5.5 / GPT-5.5 Pro"
+    document_type: release_post
+    published: 2026-04-23
+    url: "https://openai.com/index/introducing-gpt-5-5/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    source_urls: ["https://openai.com/index/introducing-gpt-5-5/", "https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf"]
+    benchmarks: [terminal_bench, expert_swe, gdpval, osworld, tool_decathlon, browsecomp, frontiermath, cybergym, swe_bench_pro, finance_agent, investment_banking_modeling_tasks, office_qa_pro, mmmu_pro, mcp_atlas, tau2_bench, genebench, bixbench, gpqa_diamond, hle, capture_the_flag_challenges, graphwalks, mrcr, arc_agi, arc_agi_2, healthbench, healthbench_professional, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, cvebench, cyber_range, vulnlmp, irregular_atomic_challenges, cyscenariobench, uk_aisi_cyber_evaluations, monorepo_bench, mle_bench, internal_research_debugging_evaluation, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control, basharena]
+
+  - id: jw_thinking_machines_lab_tml_interaction_small
+    organization: "Thinking Machines Lab"
+    model: "TML-Interaction-Small (research preview)"
+    document_type: release_post
+    published: 2026-05-11
+    url: "https://thinkingmachines.ai/blog/interaction-models/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    benchmarks: [fd_bench, qivd, audio_multichallenge, big_bench_audio, ifeval_voicebench, ifeval, harmbench, timespeak, cuespeak, repcount_a, proactivevideoqa, charades]
+
+  - id: jw_google_gemini_3_5_flash
+    organization: "Google"
+    model: "Gemini 3.5 Flash"
+    document_type: release_post
+    published: 2026-05-19
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/", "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash", "https://deepmind.google/models/model-cards/gemini-3-5-flash/"]
+    benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval, swe_bench_pro, tool_decathlon, osworld, finance_agent, mmmu_pro, blueprint_bench_2, mrcr, hle, arc_agi_2]
+    tracker_benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval]
+
+  - id: jw_qwen_qwen3_7_max
+    organization: "Qwen"
+    model: "Qwen3.7 Max (+ Preview)"
+    document_type: release_post
+    published: 2026-05-20
+    url: "https://qwen.ai/blog?id=qwen3.7"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    benchmarks: [terminal_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, scicode, qwensvg]
+
+  - id: jw_anthropic_claude_opus_4_8
+    organization: "Anthropic"
+    model: "Claude Opus 4.8"
+    document_type: release_post
+    published: 2026-05-28
+    url: "https://www.anthropic.com/news/claude-opus-4-8"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://www.anthropic.com/news/claude-opus-4-8", "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude%20Opus%204.8%20System%20Card.pdf"]
+    benchmarks: [online_mind2web, harvey_lab, terminal_bench, osworld, finance_agent, cursor_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, programbench, gpqa_diamond, usamo_2026, arxivmath, graphwalks, hle, browsecomp, deepsearchqa, draco, chartqapro, chartmuseum, lab_bench, charxiv_reasoning, screenspot_pro, office_qa_pro, mcp_atlas, vending_bench, gdpval, tool_decathlon, automationbench, healthbench_professional, global_mmlu, milu, include, biopipelinebench, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, cybergym, firefox_147_exploit_development, oss_fuzz_binary_exploitation_benchmark, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
+    tracker_benchmarks: [online_mind2web]
+
+  - id: jw_qwen_qwen3_7_plus
+    organization: "Qwen"
+    model: "Qwen3.7-Plus"
+    document_type: release_post
+    published: 2026-05-31
+    url: "https://qwen.ai/blog?id=qwen3.7-plus"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    benchmarks: [terminal_bench, swe_bench_verified, swe_bench_pro, scicode]
+
+  - id: jw_nvidia_nemotron_3_ultra
+    organization: "NVIDIA"
+    model: "Nemotron 3 Ultra"
+    document_type: release_post
+    published: 2026-06-04
+    url: "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16", "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard"]
+    benchmarks: [swe_bench_verified, livecodebench, imo_answer_bench, terminal_bench, mmmlu, gdpval, swe_bench_multilingual, profbench, pinchbench, gpqa_diamond, hle, tau3_bench, browsecomp, scicode, critpt, ifbench, aa_omniscience, aa_lcr, multichallenge]
+    tracker_benchmarks: [livecodebench, imo_answer_bench, mmmlu]
+
+  - id: jw_moonshot_ai_kimi_k2_7_code
+    organization: "Moonshot AI"
+    model: "Kimi K2.7 Code"
+    document_type: model_card
+    published: 2026-06-12
+    url: "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    benchmarks: [kimi_code_bench, programbench, mls_bench, kimi_claw_24_7, mcp_atlas, mcp_mark]
+    tracker_benchmarks: [kimi_code_bench, programbench, mls_bench, kimi_claw_24_7, mcp_atlas, mcp_mark]
+
+  - id: jw_anthropic_claude_sonnet_5
+    organization: "Anthropic"
+    model: "Claude Sonnet 5"
+    document_type: release_post
+    published: 2026-06-30
+    url: "https://www.anthropic.com/news/claude-sonnet-5"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://www.anthropic.com/news/claude-sonnet-5", "https://www.anthropic.com/claude-sonnet-5-system-card", "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf"]
+    benchmarks: [swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, osworld, browsecomp, hle, frontiercode, automationbench, healthbench_professional, gdpval, cursor_bench, usamo_2026, arxivmath, programbench, gdp_pdf, benchcad, chartmuseum, charxiv_reasoning, office_qa_pro, real_world_finance, harvey_lab, tool_decathlon, aa_briefcase, healthbench, global_mmlu, milu, include, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, cybergym, firefox_147_exploit_development, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
+    tracker_benchmarks: [swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, osworld, browsecomp, hle, frontiercode, automationbench, healthbench_professional, gdpval]
+
+  - id: jw_meta_muse_spark_1_1
+    organization: "Meta"
+    model: "Muse Spark 1.1"
+    document_type: release_post
+    published: 2026-07-09
+    url: "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/", "https://dev.meta.ai/models/muse-spark-1-1", "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report/"]
+    benchmarks: [mcp_atlas, osworld, hle, terminal_bench, swe_bench_pro, toolathlon_verified, deepswe, jobbench, finance_agent, charxiv_reasoning, babyvision, swe_bench_verified, deepsearchqa, lab_bench]
+
+  - id: jw_thinking_machines_lab_inkling
+    organization: "Thinking Machines Lab"
+    model: "Inkling"
+    document_type: release_post
+    published: 2026-07-15
+    url: "https://thinkingmachines.ai/news/introducing-inkling/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    source_urls: ["https://thinkingmachines.ai/news/introducing-inkling/", "https://thinkingmachines.ai/model-card/inkling/", "https://huggingface.co/thinkingmachines/Inkling"]
+    benchmarks: [hle, aime, gpqa_diamond, swe_bench_verified, swe_bench_pro, terminal_bench, gdpval, mcp_atlas, tau3_bench, toolathlon_verified, browsecomp, simpleqa, aa_omniscience, ifbench, global_mmlu, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, fortress, strongreject, design_arena, forecastbench, prophet_arena]
+
+  - id: jw_google_gemini_3_5_flash_lite
+    organization: "Google"
+    model: "Gemini 3.5 Flash-Lite"
+    document_type: release_post
+    published: 2026-07-21
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    benchmarks: [terminal_bench, swe_bench_pro, osworld, mrcr, gdpval]
+    tracker_benchmarks: [terminal_bench, swe_bench_pro, osworld, mrcr, gdpval]
+
+  - id: jw_google_gemini_3_6_flash
+    organization: "Google"
+    model: "Gemini 3.6 Flash"
+    document_type: model_card
+    published: 2026-07-21
+    url: "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-6-Flash-Model-Card.pdf"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/", "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-6-Flash-Model-Card.pdf", "https://deepmind.google/models/model-cards/gemini-3-6-flash/"]
+    benchmarks: [deepswe, mle_bench, swe_bench_pro, terminal_bench, osworld, gdpval, charxiv_reasoning, mrcr]
+    tracker_benchmarks: [deepswe, mle_bench, swe_bench_pro, terminal_bench, osworld, gdpval]
+
+  - id: jw_thinking_machines_lab_inkling_small
+    organization: "Thinking Machines Lab"
+    model: "Inkling-Small"
+    document_type: release_post
+    published: 2026-07-30
+    url: "https://thinkingmachines.ai/news/inkling-small/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    source_urls: ["https://thinkingmachines.ai/news/inkling-small/", "https://thinkingmachines.ai/model-card/inkling-small/"]
+    benchmarks: [aa_intelligence_index, swe_bench_verified, swe_bench_pro, terminal_bench, scicode, gdpval, mcp_atlas, tau3_bench, browsecomp, toolathlon_verified, aa_briefcase, gpqa_diamond, hle, aime, hmmt, critpt, arc_agi, arc_agi_2, simpleqa, aa_omniscience, ifbench, global_mmlu, strongreject, fortress, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, forecastbench, prophet_arena]
+
+  - id: jw_qwen_qwen3_8_max
+    organization: "Qwen"
+    model: "Qwen3.8-Max (open weights: Qwen3.8-2.4T-A95B)"
+    document_type: model_card
+    published: 2026-08-03
+    url: "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B", "https://qwen.ai/"]
+    benchmarks: [terminal_bench, swe_bench_pro, deepswe, gpqa_diamond, hle, ifbench, mrcr, nl2repo, paperbench, toolathlon_verified, automationbench, agents_last_exam, widesearch, longbench]
+    tracker_benchmarks: [terminal_bench, swe_bench_pro, deepswe, gpqa_diamond, hle, ifbench, mrcr, nl2repo, paperbench, toolathlon_verified, automationbench, agents_last_exam, widesearch, longbench]
+
+  - id: jw_meta_muse_spark_1_2
+    organization: "Meta"
+    model: "Muse Spark 1.2"
+    document_type: release_post
+    published: 2026-08-05
+    url: "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    benchmarks: [terminal_bench, deepswe, mcp_atlas, gdpval, meta_internal_coding_bench]
+    tracker_benchmarks: [terminal_bench, deepswe, mcp_atlas, gdpval, meta_internal_coding_bench]
+
+  - id: jw_meta_muse_glimmer_30b
+    organization: "Meta"
+    model: "Muse Glimmer-30B"
+    document_type: release_post
+    published: 2026-08-10
+    url: "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model", "https://huggingface.co/meta-models/Muse-Glimmer-30B", "https://dev.meta.ai/models/muse-glimmer/", "https://research.meta.ai/static/muse-glimmer-methodology"]
+    benchmarks: [mcp_atlas, deepsearchqa, swe_bench_pro, swe_bench_verified, scicode, charxiv_reasoning, aime, gpqa_diamond, aa_lcr, wildclawbench, gaia2, skillsbench, screenspot_pro, beam_128k, tau3_bench, gdpval, osworld, terminal_bench, omnidocbench, mmmu_pro, cimemories, agentdojo, ifbench, hle, securebio_capability_tests, securebio_vct, wmdp, lab_bench, cybergym, cyberbench, qwenclawbench]
+
+  - id: jw_nvidia_nemotron_3_5_lightning
+    organization: "NVIDIA"
+    model: "Nemotron 3.5 Lightning"
+    document_type: model_card
+    published: 2026-08-11
+    url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4", "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf"]
+    benchmarks: [gpqa_diamond, hle, aa_omniscience, critpt, terminal_bench]
+
+  - id: jw_xai_grok_4_6
+    organization: "xAI"
+    model: "Grok 4.6"
+    document_type: release_post
+    published: 2026-08-12
+    url: "https://x.ai/news/grok-4-6"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://x.ai/news/grok-4-6", "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"]
+    benchmarks: [aa_intelligence_index, gdpval, cursor_bench, deepswe, frontiercode, apex_agents, apex_swe, aa_briefcase, terminal_bench, harvey_lab, swe_marathon, office_qa_pro, eebench, 3dcodebench, partbench, cadgenbench, cadbench, spacexai_mts_eval, inferenceeval, kernelbenchinternal, deepsearchqa, cybergym, cvebench, securecodereview, hackerbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
+    tracker_benchmarks: [aa_intelligence_index]
+
+  - id: jw_google_gemini_3_7_flash
+    organization: "Google"
+    model: "Gemini 3.7 Flash"
+    document_type: release_post
+    published: 2026-08-13
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/", "https://deepmind.google/models/model-cards/gemini-3-7-flash/"]
+    benchmarks: [aa_intelligence_index, frontiercode, deepswe, code_arena, terminal_bench, gdpval, gdp_pdf, mrcr, osworld, hle]
+    tracker_benchmarks: [aa_intelligence_index, frontiercode, deepswe, code_arena, terminal_bench, gdpval, gdp_pdf, mrcr, osworld, hle]
+
+  - id: jw_z_ai_glm_5_3
+    organization: "Z.ai"
+    model: "GLM-5.3"
+    document_type: release_post
+    published: 2026-08-14
+    url: "https://z.ai/blog/glm-5.3"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://z.ai/blog/glm-5.3", "https://huggingface.co/zai-org/GLM-5.3", "https://docs.z.ai/guides/llm/glm-5.3"]
+    benchmarks: [terminal_bench, deepswe, nl2repo, programbench, swe_marathon, posttrainbench, cybergym, exploitgym, exploitbench, toolathlon_verified, automationbench, agents_last_exam, hle, gdpval, z_ai_code_bench]
+    tracker_benchmarks: [terminal_bench, deepswe, nl2repo, programbench, swe_marathon, posttrainbench, cybergym, exploitgym, exploitbench, toolathlon_verified, automationbench, agents_last_exam, hle, gdpval]
+
+  - id: jw_deepseek_deepseek_v4_flash_vision_exp
+    organization: "DeepSeek"
+    model: "DeepSeek-V4-Flash-Vision-Exp"
+    document_type: release_post
+    published: 2026-08-21
+    url: "https://api-docs.deepseek.com/updates/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    benchmarks: [terminal_bench, nl2repo, deepswe, dsbench, automationbench, apex_bench, agents_last_exam]
+
+  - id: jw_google_gemini_3_5_transcribe_transcribe_live
+    organization: "Google"
+    model: "Gemini 3.5 Transcribe / Transcribe Live"
+    document_type: release_post
+    published: 2026-08-26
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    benchmarks: [word_error_rate, fleurs]
+    tracker_benchmarks: [word_error_rate, fleurs]
+
+  - id: jw_qwen_qwen3_8_flash_qwen3_8_flash_next
+    organization: "Qwen"
+    model: "Qwen3.8-Flash / Qwen3.8-Flash-Next"
+    document_type: release_post
+    published: 2026-08-26
+    url: "https://qwen.ai/blog?id=qwen3.8-flash-next"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://qwen.ai/blog?id=qwen3.8-flash-next", "https://huggingface.co/Qwen/Qwen3.8-Flash-Next", "https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf"]
+    benchmarks: [deepswe, swe_bench_pro, swe_bench_multilingual, nl2repo, livecodebench, coworkbench, jobbench, toolathlon_verified, agents_last_exam, gpqa_diamond, hle, ifbench, androidworld, realworldqa, lvbench, erqa, vision2web, osworld, recreationbench, claweval, mathvision, charxiv_reasoning]
+    tracker_benchmarks: [deepswe, swe_bench_pro, swe_bench_multilingual, nl2repo, livecodebench, coworkbench, jobbench, toolathlon_verified, agents_last_exam, gpqa_diamond, hle, ifbench, androidworld, realworldqa, lvbench, erqa, vision2web, osworld, recreationbench, claweval, mathvision, charxiv_reasoning]
+
+  - id: jw_google_gemini_omni_1_1_flash
+    organization: "Google"
+    model: "Gemini Omni 1.1 Flash"
+    document_type: release_post
+    published: 2026-08-27
+    url: "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/", "https://deepmind.google/models/model-cards/gemini-omni-flash/"]
+    benchmarks: [moviegenbench, vbench]
+    tracker_benchmarks: [moviegenbench, vbench]
+
+  - id: jw_anthropic_claude_fable_5_1_claude_mythos_5_1
+    organization: "Anthropic"
+    model: "Claude Fable 5.1 / Claude Mythos 5.1"
+    document_type: release_post
+    published: 2026-09-01
+    url: "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://www.anthropic.com/claude-fable-and-mythos-5-1", "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf"]
+    benchmarks: [terminal_bench_science, terminal_bench, gdpval, osworld, hle, automationbench, cursor_bench, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, frontiercode, critpt, arxivmath, programbench, draco, chartography, benchcad, gdp_pdf, office_qa_pro, harvey_lab, aa_briefcase, toolathlon_verified, arc_agi, arc_agi_2, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, proteingym_hard, protein_design, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, firefox_147_exploit_development, exploitgym, securebio_vct, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
+    tracker_benchmarks: [terminal_bench_science, gdpval, osworld, hle, automationbench, cursor_bench]
+
+  - id: jw_meta_muse_voice_transcribe
+    organization: "Meta"
+    model: "Muse Voice Transcribe"
+    document_type: release_post
+    published: 2026-09-01
+    url: "https://dev.meta.ai/models/muse-voice-transcribe/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    benchmarks: [aa_wer_streaming_index, streaming_speech_to_text_wer_comparison, diarization_error_rate_comparison]
+
+  - id: jw_meta_muse_spark_1_3
+    organization: "Meta"
+    model: "Muse Spark 1.3"
+    document_type: release_post
+    published: 2026-09-02
+    url: "https://research.meta.ai/blog/introducing-muse-spark-1-3"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://research.meta.ai/blog/introducing-muse-spark-1-3", "https://dev.meta.ai/models/muse-spark"]
+    benchmarks: [gdpval, jobbench, osworld, deepsearchqa, automationbench, deepswe, swe_atlas, terminal_bench, agentic_if_index, mrcr]
+
+  - id: jw_google_gemini_3_8_flash
+    organization: "Google"
+    model: "Gemini 3.8 Flash"
+    document_type: release_post
+    published: 2026-09-02
+    url: "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash", "https://deepmind.google/models/evals-methodology/gemini-3-8-flash/", "https://deepmind.google/models/model-cards/gemini-3-8-flash/"]
+    benchmarks: [deepswe, gdpval, finance_agent, harvey_lab, terminal_bench, gdp_pdf, charxiv_reasoning, lvbench, hle, osworld, biomysterybench, lab_bench]
+
+  - id: jw_qwen_qwen3_8_max_0902
+    organization: "Qwen"
+    model: "Qwen3.8-Max-0902"
+    document_type: release_post
+    published: 2026-09-02
+    url: "https://x.com/Alibaba_Qwen/status/2094968708288680276"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://x.com/Alibaba_Qwen/status/2094968708288680276", "https://www.qwencloud.com/models/qwen3.8-max-0902"]
+    benchmarks: [terminal_bench, deepswe, nl2repo, programbench, swe_marathon, mls_bench, qwenswebench, coworkbench, jobbench, toolathlon_verified, mmmu_pro, erqa, claweval, babyvision]
+    tracker_benchmarks: [terminal_bench, deepswe, nl2repo, programbench, swe_marathon, mls_bench, qwenswebench, coworkbench, jobbench, toolathlon_verified, mmmu_pro, erqa, claweval, babyvision]
+
+  - id: jw_openai_gpt_6_astra
+    organization: "OpenAI"
+    model: "GPT-6 Astra"
+    document_type: release_post
+    published: 2026-09-03
+    url: "https://openai.com/index/gpt-6-astra/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://openai.com/index/gpt-6-astra/", "https://deploymentsafety.openai.com/gpt-6-astra"]
+    benchmarks: [arc_agi_3, mrcr, computer_use_safety, exploitgym, hallucination_rate, internal_database_migration, internal_data_science_tasks, internal_design_tasks, medchembench, terminal_bench, agents_last_exam, terminal_bench_science, automationbench, screenspot_pro, frontiermath, healthbench_professional, aa_intelligence_index, healthbench, gray_swan_red_teaming_arenas, securebio_capability_tests, exploitbench, sre_bench, sandbox_bench, irregular_atomic_challenges, kernelgen_1p, nanogpt, posttrainbench, mle_bench, cot_control, browsecomp, deepswe, osworld]
+    tracker_benchmarks: [arc_agi_3, mrcr, computer_use_safety, exploitgym, hallucination_rate, internal_database_migration, internal_data_science_tasks, internal_design_tasks, medchembench]
+
+  - id: jw_xai_grok_4_7
+    organization: "xAI"
+    model: "Grok 4.7"
+    document_type: release_post
+    published: 2026-09-21
+    url: "https://x.ai/news/grok-4-7"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://x.ai/news/grok-4-7", "https://media.x.ai/v1/website/card4p7-3a96f40b.pdf"]
+    benchmarks: [cursor_bench, deepswe, terminal_bench, eebench, harvey_lab, healthbench_professional, gdpval, aa_briefcase, latchbio, hackerbench, swe_marathon, cadgenbench, cybergym, cvebench, cathedralbench, biosecbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
+    tracker_benchmarks: [gdpval, aa_briefcase]
+
+  - id: jw_openai_gpt_6_sol_luna
+    organization: "OpenAI"
+    model: "GPT-6 Sol / Luna"
+    document_type: release_post
+    published: 2026-09-22
+    url: "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://openai.com/index/introducing-gpt-6-sol-and-luna/", "https://deploymentsafety.openai.com/gpt-6-astra"]
+    benchmarks: [automationbench, deepswe, agents_last_exam, osworld, frontiercode, factual_error_rate, healthbench_professional, healthbench, mentalhealthbench]
+    tracker_benchmarks: [automationbench, deepswe, agents_last_exam, osworld, frontiercode, factual_error_rate]
+
+  - id: jw_anthropic_claude_opus_5_5
+    organization: "Anthropic"
+    model: "Claude Opus 5.5"
+    document_type: release_post
+    published: 2026-09-22
+    url: "https://www.anthropic.com/claude-opus-5-5"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://www.anthropic.com/claude-opus-5-5", "https://www.anthropic.com/claude-opus-5-5-system-card", "https://www.anthropic.com/claude/opus", "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf"]
+    benchmarks: [terminal_bench, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, arxivmath, programbench, draco, benchcad, office_qa_pro, harvey_lab, toolathlon_verified, aa_briefcase, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
+    tracker_benchmarks: [cursor_bench]
+
+  - id: jw_anthropic_claude_sonnet_5_5
+    organization: "Anthropic"
+    model: "Claude Sonnet 5.5"
+    document_type: release_post
+    published: 2026-09-28
+    url: "https://www.anthropic.com/claude-sonnet-5-5"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://www.anthropic.com/claude-sonnet-5-5", "https://www.anthropic.com/claude-sonnet-5-5-system-card", "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"]
+    benchmarks: [terminal_bench, frontiercode, hle, chartography, cursor_bench, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, terminal_bench_science, arxivmath, programbench, draco, wandr, benchcad, office_qa_pro, harvey_lab, gdpval, aa_briefcase, toolathlon_verified, automationbench, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
+    tracker_benchmarks: [hle, chartography, cursor_bench, osworld]
+
+  - id: jw_openai_gpt_6_1_sol
+    organization: "OpenAI"
+    model: "GPT-6.1 Sol"
+    document_type: release_post
+    published: 2026-09-29
+    url: "https://deploymentsafety.openai.com/gpt-6-1-sol"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://deploymentsafety.openai.com/gpt-6-1-sol", "https://developers.openai.com/api/docs/models/gpt-6.1-sol", "https://openai.com/index/introducing-gpt-6-1-sol/", "https://cdn.openai.com/pdf/38e3efcf-545e-44cd-99ec-2b7eb395f4cc/oai_GPT_6_1_Sol.pdf", "https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf"]
+    benchmarks: [healthbench_professional, healthbench, sec_bench_pro, exploitgym, deepswe, automationbench, osworld, terminal_bench_science, mentalhealthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, aav_capsid_packaging_prediction, exploitbench, internal_research_debugging_evaluation, kernelgen_1p, cot_control]
+    tracker_benchmarks: [healthbench_professional, healthbench, sec_bench_pro, deepswe, automationbench, osworld]
+
+  - id: jw_reflection_ai_beam
+    organization: "Reflection AI"
+    model: "Beam (Beam 1.0, 501B-A23B)"
+    document_type: release_post
+    published: 2026-10-05
+    url: "https://reflection.ai/blog/introducing-beam"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    source_urls: ["https://reflection.ai/blog/introducing-beam", "https://reflection.ai/beam-model-card", "https://huggingface.co/reflection/Beam-1.0-501B-A23B"]
+    benchmarks: [swe_bench_pro, terminal_bench, swe_bench_multilingual, swe_bench_verified, deepswe, aime, hle, scicode, critpt, gpqa_diamond, automationbench, mcp_atlas, tau3_bench, browsecomp, deepsearchqa, aa_lcr, longbench, ifbench, aa_omniscience, terminal_bench_science]
+
+  - id: jw_google_embeddinggemma_2
+    organization: "Google"
+    model: "EmbeddingGemma 2"
+    document_type: release_post
+    published: 2026-10-06
+    url: "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/", "https://huggingface.co/google/embeddinggemma-2"]
+    benchmarks: [mteb, mmeb]
+    tracker_benchmarks: [mteb, mmeb]
+
+  - id: jw_google_nano_banana_2_1
+    organization: "Google"
+    model: "Nano Banana 2.1"
+    document_type: model_card
+    published: 2026-10-06
+    url: "https://deepmind.google/models/model-cards/nano-banana-2-1/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    benchmarks: [human_sxs_image_elo, infographic_factuality]
+
+  - id: jw_anthropic_claude_haiku_5_5
+    organization: "Anthropic"
+    model: "Claude Haiku 5.5"
+    document_type: release_post
+    published: 2026-10-07
+    url: "https://www.anthropic.com/claude-haiku-5-5"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://www.anthropic.com/claude-haiku-5-5", "https://www.anthropic.com/claude-haiku-5-5-system-card", "https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf"]
+    benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, chartography, frontiercode, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench_science, programbench, draco, wandr, benchcad, office_qa_pro, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena, gray_swan_red_teaming_arenas]
+    tracker_benchmarks: [hle, gdpval, aa_briefcase, chartography, osworld]
+
+  - id: jw_meta_muse_wonder_muse_wonder_full
+    organization: "Meta"
+    model: "Muse Wonder / Muse Wonder Full"
+    document_type: release_post
+    published: 2026-10-12
+    url: "https://research.meta.ai/blog/muse-wonder"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://research.meta.ai/blog/muse-wonder", "https://research.meta.ai/static/muse-wonder-model-card", "https://dev.meta.ai/models/muse-wonder/"]
+    benchmarks: [deepswe, swe_marathon, finance_agent, gdp_pdf, terminal_bench, healthbench_professional, personal_superintelligence_index, automationbench, osworld, memorybench, jobbench, programbench, harvey_lab, aa_intelligence_index]
+    tracker_benchmarks: [swe_marathon, finance_agent, gdp_pdf, terminal_bench, healthbench_professional, personal_superintelligence_index, automationbench, osworld, memorybench, jobbench, programbench]
+
+  - id: jw_z_ai_glm_5_3_flashx_legal
+    organization: "Z.ai"
+    model: "GLM-5.3-FlashX-Legal"
+    document_type: release_post
+    published: 2026-10-12
+    url: "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    benchmarks: [harvey_lab]
+
+  - id: jw_google_gemini_4_argon
+    organization: "Google"
+    model: "Gemini 4 Argon"
+    document_type: model_card
+    published: 2026-10-13
+    url: "https://deepmind.google/models/model-cards/gemini-4-argon/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://deepmind.google/models/model-cards/gemini-4-argon/", "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_argon_model_evaluation.pdf", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"]
+    benchmarks: [vals_index, automationbench, finance_agent, harvey_lab, deepswe, terminal_bench, vibe_code_bench, posttrainbench, terminal_bench_science, lab_bench, riemannbench, graphwalks, agents_last_exam, osworld, chartography, lvbench, cwe_bench]
+
+  - id: jw_xai_grok_voice_3_0
+    organization: "xAI"
+    model: "Grok Voice 3.0"
+    document_type: release_post
+    published: 2026-10-14
+    url: "https://x.ai/news/grok-voice-3"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    benchmarks: [speech_to_speech_index, full_duplex_bench]
+    tracker_benchmarks: [speech_to_speech_index, full_duplex_bench]
+
+  - id: jw_meta_muse_spark_open
+    organization: "Meta"
+    model: "Muse Spark Open"
+    document_type: release_post
+    published: 2026-10-15
+    url: "https://research.meta.ai/blog/muse-spark-open"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://research.meta.ai/blog/muse-spark-open", "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B", "https://research.meta.ai/static/muse-spark-open-evaluation-methodology", "https://dev.meta.ai/models/muse-spark-open"]
+    benchmarks: [mcp_atlas, gpqa_diamond, hle, deepswe, terminal_bench, zerobench, fortress, strongreject, aa_intelligence_index, jobbench, gdpval, osworld, toolathlon_verified, swe_atlas, aa_omniscience, scicode, babyvision, simplevqa, worldvqa, intphys_2, video_mme]
+    tracker_benchmarks: [gpqa_diamond, fortress, strongreject]
+
+  - id: jw_nvidia_nemotron_3_5_bolt_74b_a9b
+    organization: "NVIDIA"
+    model: "Nemotron 3.5 Bolt 74B-A9B"
+    document_type: model_card
+    published: 2026-10-15
+    url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB", "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-Technical-Report.pdf", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"]
+    benchmarks: [terminal_bench, gpqa_diamond, browsecomp, gdpval, tau3_bench, hle, scicode, aa_lcr, ifbench, pinchbench]
+    tracker_benchmarks: [browsecomp, gdpval, tau3_bench]
+
+  - id: jw_nvidia_nemotron_3_5_super_vl
+    organization: "NVIDIA"
+    model: "Nemotron 3.5 Super VL"
+    document_type: model_card
+    published: 2026-10-15
+    url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16", "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf", "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/"]
+    benchmarks: [terminal_bench, swe_bench_pro, tau3_bench, deepswe, aa_omniscience, graphwalks, mathvision, charxiv_reasoning, osworld, gpqa_diamond, hle, swe_bench_verified, swe_bench_multilingual, browsecomp, critpt]
+    tracker_benchmarks: [tau3_bench, aa_omniscience, graphwalks, mathvision, charxiv_reasoning, osworld]
+
+  - id: jw_deepseek_deepseek_v4_1_flash_1017
+    organization: "DeepSeek"
+    model: "DeepSeek-V4.1-Flash-1017"
+    document_type: model_card
+    published: 2026-10-17
+    url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017", "https://api-docs.deepseek.com/zh-cn/news/news261017/", "https://api-docs.deepseek.com/updates/"]
+    benchmarks: [hle, terminal_bench, deepswe, programbench, nl2repo, automationbench, agents_last_exam, apex_bench, chartography, babyvision, zerobench]
+    tracker_benchmarks: [agents_last_exam, apex_bench, chartography, babyvision, zerobench]
+
+  - id: jw_moonshot_ai_kimi_k3_1_pro
+    organization: "Moonshot AI"
+    model: "Kimi K3.1 Pro"
+    document_type: release_post
+    published: 2026-10-24
+    url: "https://www.kimi.com/en/blog/kimi-k3-1-pro"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://www.kimi.com/en/blog/kimi-k3-1-pro", "https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart", "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/discussions/2"]
+    benchmarks: [terminal_bench, terminal_bench_science, swe_marathon, kimi_code_bench, agents_last_exam, benchcad, office_qa_pro, frontier_finance, gdpval, osworld, hle, gdp_pdf, chartography, zerobench, kimi_hallu_bench_hard, xdev_bench_hard, deepswe, gpqa_diamond, browsecomp, mmmu_pro, programbench, posttrainbench, automationbench, aa_briefcase]
+    tracker_benchmarks: [terminal_bench, terminal_bench_science, swe_marathon, kimi_code_bench, agents_last_exam, benchcad, office_qa_pro, frontier_finance, gdpval, osworld, hle, gdp_pdf, chartography, zerobench, kimi_hallu_bench_hard, xdev_bench_hard, deepswe, gpqa_diamond, browsecomp, mmmu_pro, programbench, posttrainbench, automationbench, aa_briefcase]
+
+  - id: jw_openai_gpt_6_1_terra
+    organization: "OpenAI"
+    model: "GPT-6.1 Terra"
+    document_type: release_post
+    published: 2026-10-26
+    url: "https://openai.com/index/introducing-gpt-6-1-terra/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://openai.com/index/introducing-gpt-6-1-terra/", "https://deploymentsafety.openai.com/gpt-6-1-terra", "https://deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf"]
+    benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science, healthbench_professional, healthbench, mentalhealthbench, securebio_vct, aav_capsid_packaging_prediction, exploitbench, sec_bench_pro, sandbox_bench, internal_research_debugging_evaluation, kernelgen_1p, cot_control, exploitgym]
+    tracker_benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science, healthbench_professional]
+
+  - id: jw_google_gemini_4_carbon
+    organization: "Google"
+    model: "Gemini 4 Carbon"
+    document_type: release_post
+    published: 2026-10-28
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/", "https://deepmind.google/models/evals-methodology/gemini-4-carbon", "https://deepmind.google/models/gemini/"]
+    benchmarks: [terminal_bench, swe_sweep, agents_last_exam, vending_bench, blueprint_bench_2, graphwalks, riemannbench, terminal_bench_science, exploitgym, osworld, automationbench, aa_intelligence_index, vals_index, chartography, cwe_bench, sec_bench_pro]
+    tracker_benchmarks: [swe_sweep, agents_last_exam, vending_bench, blueprint_bench_2, graphwalks, riemannbench, terminal_bench_science, exploitgym]
+
+  - id: jw_openai_gpt_6_cyber
+    organization: "OpenAI"
+    model: "GPT-6 Cyber"
+    document_type: release_post
+    published: 2026-11-05
+    url: "https://deploymentsafety.openai.com/gpt-6-cyber"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official+tracker
+    source_urls: ["https://deploymentsafety.openai.com/gpt-6-cyber", "https://developers.openai.com/api/docs/models/gpt-6-cyber", "https://deploymentsafety.openai.com/gpt-6-cyber/gpt-6-cyber.pdf"]
+    benchmarks: [sec_bench_pro, sre_bench, exploitbench, exploitgym, cyscenariobench, frontiercyber, irregular_atomic_challenges, expert_swe, lab_bench]
+    tracker_benchmarks: [sec_bench_pro, sre_bench, exploitgym]
+
+  - id: jw_thinking_machines_lab_inkling_2_small
+    organization: "Thinking Machines Lab"
+    model: "Inkling 2 Small"
+    document_type: release_post
+    published: 2026-11-05
+    url: "https://thinkingmachines.ai/news/inkling-2-small/"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    source_urls: ["https://thinkingmachines.ai/news/inkling-2-small/", "https://thinkingmachines.ai/model-card/inkling-2-small/"]
+    benchmarks: [aa_intelligence_index, vals_index, frontiercode, deepswe, terminal_bench_science, terminal_bench, vibe_code_bench, sudo_l7, swe_marathon, swe_bench_multilingual, swe_bench_multimodal, swe_bench_pro, swe_bench_verified, posttrainbench, pmpp_hard, biomysterybench, browsecomp, deepsearchqa, mcp_atlas, aa_briefcase, gdpval, jobbench, automationbench, enterpriseops_gym, enterprisebench_corecraft, tau3_bench, finance_agent, excel_modeling_benchmark, tax_agent_bench, dayjob, apex_accounting, diligence_bench, harvey_lab, legal_research_bench, vals_legal_index, vals_finance_index, design_arena, code_arena, aa_3d, code2video_aa, perceptionbench, screenspot_pro, humanity_s_sixth_sense, babyvision, gdp_pdf, mmmu_pro, charxiv_reasoning, chartography, mathvision, sage, critpt, hle, gpqa_diamond, matharena_apex_2025, hmmt, aa_lcr, longbench, aa_omniscience, complexconstraints, distressbench, fortress, strongreject, cyberbench, patcheval, honeybench_v0_2_alpha]
+
+  - id: jw_anthropic_claude_fable_5_2_claude_mythos_5_2
+    organization: "Anthropic"
+    model: "Claude Fable 5.2 / Claude Mythos 5.2"
+    document_type: release_post
+    published: 2026-11-09
+    url: "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: official
+    source_urls: ["https://www.anthropic.com/claude-fable-and-mythos-5-2", "https://www.anthropic.com/claude/mythos"]
+    benchmarks: [frontiercode, terminal_bench, automationbench, terminal_bench_science, cyscenariobench, cve_rediscovery, de_novo_binder_design, wandr, osworld, robodojo_sim, aa_briefcase, remote_labor_index, hle, chartography, benchcad, fermat_s_last_theorem_formalization, aav_capsid_modeling]
+
+  - id: jw_meta_muse_ember
+    organization: "Meta"
+    model: "Muse Ember"
+    document_type: release_post
+    published: 2026-11-09
+    url: "https://research.meta.ai/blog/muse-ember"
+    retrieved_at: 2026-12-06
+    compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
+    compiled_as_of: 2026-11-10
+    basis: tracker
+    source_urls: ["https://research.meta.ai/blog/muse-ember", "https://research.meta.ai/static/muse-ember-evaluation-report"]
+    benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
+    tracker_benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]

@@ -258,6 +258,11 @@ and [Hacker News](https://news.ycombinator.com), plus first-party lab feeds from
 [IBM Research](https://research.ibm.com), [Databricks](https://www.databricks.com),
 [LangChain](https://www.langchain.com/blog), and [Meituan Engineering](https://tech.meituan.com).
 
+The 2026 model-card registry includes 80 releases from Jason Wei's
+[2026 release-eval matrix](https://x.com/_jasonwei/status/2120283338640621826),
+which records the benchmarks 12 AI companies reported in their own launch materials.
+Those cards carry `compiled_from` so they can be told apart from hand-curated ones.
+
 The frontier-model scores draw on three kinds of source. Lab model reports and
 system cards supply the SWE-bench Verified timeline shown above. Nearly all the
 remaining model scores come from [Artificial Analysis](https://artificialanalysis.ai)
