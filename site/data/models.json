@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "model_count": 1063,
+  "model_count": 1117,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 267
+    "model_reports": 337
   },
-  "multiple_sources": 151,
+  "multiple_sources": 164,
   "organizations": [
     "AI21 Labs",
     "AI9Stars",
@@ -44,6 +44,7 @@
     "Korea Telecom",
     "KwaiKAT",
     "LG AI Research",
+    "LLaVA",
     "Liquid AI",
     "LongCat",
     "MBZUAI Institute of Foundation Models",
@@ -72,6 +73,7 @@
     "Poolside",
     "Prime Intellect",
     "Qwen",
+    "Reflection AI",
     "Reka AI",
     "SK Telecom",
     "Sakana AI",
@@ -288,7 +290,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {
@@ -384,10 +386,12 @@
       "model": "Molmo 7B-D",
       "organization": "Allen Institute for AI",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 10
+        "artificial_analysis": 10,
+        "model_reports": 1
       }
     },
     {
@@ -1050,6 +1054,28 @@
       }
     },
     {
+      "key": "anthropic-claude-fable-5-1-claude-mythos-5-1",
+      "model": "Claude Fable 5.1 / Claude Mythos 5.1",
+      "organization": "Anthropic",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "anthropic-claude-fable-5-2-claude-mythos-5-2",
+      "model": "Claude Fable 5.2 / Claude Mythos 5.2",
+      "organization": "Anthropic",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "anthropic-claude-fable-5-adaptive-reasoning-max-effort-opus-4-8-fallback",
       "model": "Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback)",
       "organization": "Anthropic",
@@ -1107,6 +1133,17 @@
       }
     },
     {
+      "key": "anthropic-claude-haiku-5-5",
+      "model": "Claude Haiku 5.5",
+      "organization": "Anthropic",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "anthropic-claude-instant",
       "model": "Claude Instant",
       "organization": "Anthropic",
@@ -1122,10 +1159,12 @@
       "model": "Claude Mythos Preview",
       "organization": "Anthropic",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 16
+        "llm_stats": 16,
+        "model_reports": 1
       }
     },
     {
@@ -1221,7 +1260,7 @@
       ],
       "source_counts": {
         "llm_stats": 27,
-        "model_reports": 9
+        "model_reports": 10
       }
     },
     {
@@ -1256,7 +1295,7 @@
       ],
       "source_counts": {
         "llm_stats": 17,
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -1291,7 +1330,7 @@
       ],
       "source_counts": {
         "llm_stats": 26,
-        "model_reports": 14
+        "model_reports": 15
       }
     },
     {
@@ -1337,7 +1376,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -1466,7 +1505,7 @@
       ],
       "source_counts": {
         "llm_stats": 17,
-        "model_reports": 8
+        "model_reports": 9
       }
     },
     {
@@ -1512,7 +1551,7 @@
       ],
       "source_counts": {
         "llm_stats": 22,
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -1523,7 +1562,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 5
+        "model_reports": 6
       }
     },
     {
@@ -1945,6 +1984,17 @@
       }
     },
     {
+      "key": "cohere-aya-vision-8b",
+      "model": "Aya Vision 8B",
+      "organization": "Cohere",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "cohere-command-a-03958f7698bfb01e4be29c4f2473a719b1556dbd3bf26267bb98d92c07145a23",
       "model": "Command A+",
       "organization": "Cohere",
@@ -2098,6 +2148,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 4
+      }
+    },
+    {
+      "key": "deepseek-deepseek-ocr-2",
+      "model": "DeepSeek-OCR 2",
+      "organization": "DeepSeek",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -2535,7 +2596,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -2650,6 +2711,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 21
+      }
+    },
+    {
+      "key": "deepseek-deepseek-v4-flash-vision-exp",
+      "model": "DeepSeek-V4-Flash-Vision-Exp",
+      "organization": "DeepSeek",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -2789,6 +2861,17 @@
       }
     },
     {
+      "key": "deepseek-janus-pro-7b",
+      "model": "Janus-Pro-7B",
+      "organization": "DeepSeek",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "epfl-inl-epfl-inl-submission",
       "model": "EPFL-INL submission",
       "organization": "EPFL-INL",
@@ -2819,6 +2902,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "google-embeddinggemma-2",
+      "model": "EmbeddingGemma 2",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -2951,10 +3045,12 @@
       "model": "Gemini 2.0 Flash",
       "organization": "Google",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 13
+        "llm_stats": 13,
+        "model_reports": 1
       }
     },
     {
@@ -3329,6 +3425,17 @@
       }
     },
     {
+      "key": "google-gemini-3-1-flash-image-preview",
+      "model": "Gemini 3.1 Flash Image (Preview)",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "google-gemini-3-1-flash-lite",
       "model": "Gemini 3.1 Flash-Lite",
       "organization": "Google",
@@ -3379,7 +3486,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 7
+        "model_reports": 8
       }
     },
     {
@@ -3410,11 +3517,13 @@
       "organization": "Google",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 14,
-        "llm_stats": 6
+        "llm_stats": 6,
+        "model_reports": 1
       }
     },
     {
@@ -3440,6 +3549,17 @@
       }
     },
     {
+      "key": "google-gemini-3-5-transcribe-transcribe-live",
+      "model": "Gemini 3.5 Transcribe / Transcribe Live",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "google-gemini-3-6-flash",
       "model": "Gemini 3.6 Flash",
       "organization": "Google",
@@ -3449,7 +3569,7 @@
       ],
       "source_counts": {
         "llm_stats": 7,
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {
@@ -3473,7 +3593,7 @@
       ],
       "source_counts": {
         "llm_stats": 18,
-        "model_reports": 4
+        "model_reports": 5
       }
     },
     {
@@ -3517,7 +3637,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 4
+        "model_reports": 5
       }
     },
     {
@@ -3529,6 +3649,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 1
+      }
+    },
+    {
+      "key": "google-gemini-3-deep-think-feb-2026-upgrade",
+      "model": "Gemini 3 Deep Think (Feb 2026 upgrade)",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -3651,12 +3782,23 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {
       "key": "google-gemini-4-argon-medium",
       "model": "Gemini 4 Argon Medium",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "google-gemini-4-carbon",
+      "model": "Gemini 4 Carbon",
       "organization": "Google",
       "provenance_sources": [
         "model_reports"
@@ -3674,6 +3816,17 @@
       ],
       "source_counts": {
         "llm_stats": 10
+      }
+    },
+    {
+      "key": "google-gemini-omni-1-1-flash",
+      "model": "Gemini Omni 1.1 Flash",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -4083,6 +4236,17 @@
       ],
       "source_counts": {
         "llm_stats": 7
+      }
+    },
+    {
+      "key": "google-nano-banana-2-1",
+      "model": "Nano Banana 2.1",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -4651,6 +4815,28 @@
       }
     },
     {
+      "key": "llava-llava-v1-6-vicuna-13b",
+      "model": "LLaVA-v1.6-Vicuna-13B",
+      "organization": "LLaVA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "llava-llava-v1-6-vicuna-7b",
+      "model": "LLaVA-v1.6-Vicuna-7B",
+      "organization": "LLaVA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "longcat-longcat-2-0",
       "model": "LongCat 2.0",
       "organization": "LongCat",
@@ -4890,10 +5076,12 @@
       "model": "Llama 3.2 11B Instruct",
       "organization": "Meta",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 11
+        "llm_stats": 11,
+        "model_reports": 1
       }
     },
     {
@@ -5103,14 +5291,27 @@
       }
     },
     {
+      "key": "meta-muse-ember",
+      "model": "Muse Ember",
+      "organization": "Meta",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "meta-muse-glimmer-30b",
       "model": "Muse Glimmer-30B",
       "organization": "Meta",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 25
+        "llm_stats": 25,
+        "model_reports": 1
       }
     },
     {
@@ -5130,11 +5331,13 @@
       "organization": "Meta",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 15,
-        "llm_stats": 19
+        "llm_stats": 19,
+        "model_reports": 1
       }
     },
     {
@@ -5142,10 +5345,12 @@
       "model": "Muse Spark 1.1",
       "organization": "Meta",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 11
+        "llm_stats": 11,
+        "model_reports": 1
       }
     },
     {
@@ -5169,7 +5374,7 @@
       ],
       "source_counts": {
         "llm_stats": 3,
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {
@@ -5184,6 +5389,17 @@
       }
     },
     {
+      "key": "meta-muse-spark-1-3",
+      "model": "Muse Spark 1.3",
+      "organization": "Meta",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "meta-muse-spark-1-3-contributor",
       "model": "Muse Spark 1.3 Contributor",
       "organization": "Meta",
@@ -5195,9 +5411,53 @@
       }
     },
     {
+      "key": "meta-muse-spark-open",
+      "model": "Muse Spark Open",
+      "organization": "Meta",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "meta-muse-voice-transcribe",
+      "model": "Muse Voice Transcribe",
+      "organization": "Meta",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "meta-muse-wonder",
       "model": "Muse Wonder",
       "organization": "Meta",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "meta-muse-wonder-muse-wonder-full",
+      "model": "Muse Wonder / Muse Wonder Full",
+      "organization": "Meta",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "microsoft-magma-8b",
+      "model": "Magma-8B",
+      "organization": "Microsoft",
       "provenance_sources": [
         "model_reports"
       ],
@@ -5265,10 +5525,12 @@
       "model": "Phi-3.5-vision-instruct",
       "organization": "Microsoft",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 9
+        "llm_stats": 9,
+        "model_reports": 1
       }
     },
     {
@@ -6365,7 +6627,7 @@
       ],
       "source_counts": {
         "llm_stats": 40,
-        "model_reports": 4
+        "model_reports": 5
       }
     },
     {
@@ -6402,7 +6664,7 @@
       "source_counts": {
         "artificial_analysis": 21,
         "llm_stats": 28,
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -6433,11 +6695,13 @@
       "organization": "Moonshot AI",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 18,
-        "llm_stats": 9
+        "llm_stats": 9,
+        "model_reports": 1
       }
     },
     {
@@ -6506,6 +6770,17 @@
       "source_counts": {
         "llm_stats": 31,
         "model_reports": 35
+      }
+    },
+    {
+      "key": "moonshot-ai-kimi-k3-1-pro",
+      "model": "Kimi K3.1 Pro",
+      "organization": "Moonshot AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -6850,14 +7125,27 @@
       }
     },
     {
+      "key": "nvidia-nemotron-3-5-bolt-74b-a9b",
+      "model": "Nemotron 3.5 Bolt 74B-A9B",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "nvidia-nemotron-3-5-lightning",
       "model": "Nemotron 3.5 Lightning",
       "organization": "NVIDIA",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 11
+        "artificial_analysis": 11,
+        "model_reports": 1
       }
     },
     {
@@ -6869,6 +7157,17 @@
       ],
       "source_counts": {
         "llm_stats": 13
+      }
+    },
+    {
+      "key": "nvidia-nemotron-3-5-super-vl",
+      "model": "Nemotron 3.5 Super VL",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -6913,6 +7212,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 17
+      }
+    },
+    {
+      "key": "nvidia-nemotron-3-ultra",
+      "model": "Nemotron 3 Ultra",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -7598,6 +7908,17 @@
       }
     },
     {
+      "key": "openai-gpt-5-3-codex-89f80d2a50e9bd3ec89635588c98f41db2d89cf920fc8b6e8e60f79f03080f4e",
+      "model": "GPT-5.3-Codex",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "openai-gpt-5-3-codex-d4f887d8798f096e531e9e559cd4af3d0073c36f299772328832e271029951d6",
       "model": "GPT-5.3 Codex",
       "organization": "OpenAI",
@@ -7666,6 +7987,17 @@
       }
     },
     {
+      "key": "openai-gpt-5-4-gpt-5-4-pro",
+      "model": "GPT-5.4 / GPT-5.4 Pro",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "openai-gpt-5-4-low",
       "model": "GPT-5.4 (low)",
       "organization": "OpenAI",
@@ -7709,6 +8041,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 11
+      }
+    },
+    {
+      "key": "openai-gpt-5-4-mini-nano",
+      "model": "GPT-5.4 mini / nano",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -7832,6 +8175,17 @@
       "source_counts": {
         "llm_stats": 28,
         "model_reports": 13
+      }
+    },
+    {
+      "key": "openai-gpt-5-5-gpt-5-5-pro",
+      "model": "GPT-5.5 / GPT-5.5 Pro",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -8454,7 +8808,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 8
+        "model_reports": 9
       }
     },
     {
@@ -8465,7 +8819,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -8476,7 +8830,18 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 18
+        "model_reports": 19
+      }
+    },
+    {
+      "key": "openai-gpt-6-cyber",
+      "model": "GPT-6 Cyber",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -8499,6 +8864,17 @@
       ],
       "source_counts": {
         "model_reports": 3
+      }
+    },
+    {
+      "key": "openai-gpt-6-sol-luna",
+      "model": "GPT-6 Sol / Luna",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -8848,6 +9224,17 @@
     {
       "key": "opengvlab-internvl-2-5",
       "model": "InternVL-2.5",
+      "organization": "OpenGVLab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "opengvlab-internvl2-5-8b",
+      "model": "InternVL2.5-8B",
       "organization": "OpenGVLab",
       "provenance_sources": [
         "model_reports"
@@ -9846,6 +10233,28 @@
       }
     },
     {
+      "key": "qwen-qwen3-5-9b-small-series",
+      "model": "Qwen3.5-9B (small series)",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "qwen-qwen3-5-medium-series-27b-35b-a3b-122b-a10b",
+      "model": "Qwen3.5 medium series (27B / 35B-A3B / 122B-A10B)",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "qwen-qwen3-5-omni-flash",
       "model": "Qwen3.5 Omni Flash",
       "organization": "Qwen",
@@ -9872,10 +10281,12 @@
       "model": "Qwen3.6-27B",
       "organization": "Qwen",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 44
+        "llm_stats": 44,
+        "model_reports": 1
       }
     },
     {
@@ -9923,6 +10334,17 @@
       }
     },
     {
+      "key": "qwen-qwen3-6-35b-a3b-qwen3-6-flash",
+      "model": "Qwen3.6-35B-A3B / Qwen3.6-Flash",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "qwen-qwen3-6-35b-a3b-reasoning",
       "model": "Qwen3.6 35B A3B (Reasoning)",
       "organization": "Qwen",
@@ -9934,7 +10356,7 @@
       }
     },
     {
-      "key": "qwen-qwen3-6-max-preview",
+      "key": "qwen-qwen3-6-max-preview-35ad79ab3c071557f638ef312fc231daab24f47b7c45f50356b93e1f3a889c43",
       "model": "Qwen3.6 Max Preview",
       "organization": "Qwen",
       "provenance_sources": [
@@ -9942,6 +10364,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 10
+      }
+    },
+    {
+      "key": "qwen-qwen3-6-max-preview-60e73a803d8f43c31c8cf097f18ed593ebf3f7a10e4256045945c248b85a5520",
+      "model": "Qwen3.6-Max-Preview",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -9958,6 +10391,17 @@
       }
     },
     {
+      "key": "qwen-qwen3-6-plus-preview",
+      "model": "Qwen3.6-Plus (+ Preview)",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "qwen-qwen3-7-max",
       "model": "Qwen3.7 Max",
       "organization": "Qwen",
@@ -9971,14 +10415,27 @@
       }
     },
     {
+      "key": "qwen-qwen3-7-max-preview",
+      "model": "Qwen3.7 Max (+ Preview)",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "qwen-qwen3-7-plus-2e7d42bac72f68daf836c89be1b08b007eff3bb3242205d4b207c6ba0a8a9a3f",
       "model": "Qwen3.7-Plus",
       "organization": "Qwen",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 70
+        "llm_stats": 70,
+        "model_reports": 1
       }
     },
     {
@@ -10061,6 +10518,17 @@
       }
     },
     {
+      "key": "qwen-qwen3-8-flash-qwen3-8-flash-next",
+      "model": "Qwen3.8-Flash / Qwen3.8-Flash-Next",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "qwen-qwen3-8-max",
       "model": "Qwen3.8 Max",
       "organization": "Qwen",
@@ -10071,6 +10539,28 @@
       "source_counts": {
         "artificial_analysis": 14,
         "llm_stats": 42
+      }
+    },
+    {
+      "key": "qwen-qwen3-8-max-0902",
+      "model": "Qwen3.8-Max-0902",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "qwen-qwen3-8-max-open-weights-qwen3-8-2-4t-a95b",
+      "model": "Qwen3.8-Max (open weights: Qwen3.8-2.4T-A95B)",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -10186,7 +10676,18 @@
       }
     },
     {
-      "key": "qwen-qwen3-max-thinking",
+      "key": "qwen-qwen3-max-thinking-f30e3f5aaaba33b802778b72669eb17716872b05b5b1652b76a1d9fed444cfd7",
+      "model": "Qwen3-Max-Thinking",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "qwen-qwen3-max-thinking-f5bf67c613f22074bc35975936cb52c8d04cb515be0a986b41a7ca69c5ea3bc5",
       "model": "Qwen3 Max Thinking",
       "organization": "Qwen",
       "provenance_sources": [
@@ -10514,6 +11015,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 4
+      }
+    },
+    {
+      "key": "reflection-ai-beam-beam-1-0-501b-a23b",
+      "model": "Beam (Beam 1.0, 501B-A23B)",
+      "organization": "Reflection AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -10895,14 +11407,49 @@
       }
     },
     {
+      "key": "thinking-machines-lab-inkling",
+      "model": "Inkling",
+      "organization": "Thinking Machines Lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "thinking-machines-lab-inkling-2-small",
+      "model": "Inkling 2 Small",
+      "organization": "Thinking Machines Lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "thinking-machines-lab-inkling-small",
       "model": "Inkling-Small",
       "organization": "Thinking Machines Lab",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 24
+        "llm_stats": 24,
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "thinking-machines-lab-tml-interaction-small-research-preview",
+      "model": "TML-Interaction-Small (research preview)",
+      "organization": "Thinking Machines Lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -11255,6 +11802,17 @@
       }
     },
     {
+      "key": "xai-grok-4-20",
+      "model": "Grok 4.20",
+      "organization": "xAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "xai-grok-4-20-0309-non-reasoning",
       "model": "Grok 4.20 0309 (Non-reasoning)",
       "organization": "xAI",
@@ -11422,7 +11980,7 @@
       ],
       "source_counts": {
         "llm_stats": 10,
-        "model_reports": 9
+        "model_reports": 10
       }
     },
     {
@@ -11477,7 +12035,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -11607,6 +12165,17 @@
       "source_counts": {
         "artificial_analysis": 12,
         "llm_stats": 1
+      }
+    },
+    {
+      "key": "xai-grok-voice-3-0",
+      "model": "Grok Voice 3.0",
+      "organization": "xAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -11883,10 +12452,12 @@
       "model": "GLM-4.7-Flash",
       "organization": "Z.ai",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 6
+        "llm_stats": 6,
+        "model_reports": 1
       }
     },
     {
@@ -12037,7 +12608,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 4
+        "model_reports": 5
       }
     },
     {
@@ -12049,6 +12620,17 @@
       ],
       "source_counts": {
         "model_reports": 17
+      }
+    },
+    {
+      "key": "z-ai-glm-5-3-flashx-legal",
+      "model": "GLM-5.3-FlashX-Legal",
+      "organization": "Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -12100,10 +12682,12 @@
       "model": "GLM-5V-Turbo",
       "organization": "Z.ai",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 19
+        "llm_stats": 19,
+        "model_reports": 1
       }
     },
     {
@@ -12115,6 +12699,50 @@
       ],
       "source_counts": {
         "artificial_analysis": 11
+      }
+    },
+    {
+      "key": "z-ai-glm-image",
+      "model": "GLM-Image",
+      "organization": "Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "z-ai-glm-ocr",
+      "model": "GLM-OCR",
+      "organization": "Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "zhipu-ai-cogvlm2-llama3-chat-19b",
+      "model": "CogVLM2-Llama3-Chat-19B",
+      "organization": "Zhipu AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "zhipu-ai-glm-4v-9b",
+      "model": "GLM-4V-9B",
+      "organization": "Zhipu AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
