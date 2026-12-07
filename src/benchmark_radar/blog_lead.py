@@ -259,7 +259,8 @@ def lead_description(picks: list[tuple[str, str, str]], fallback: str = "") -> s
     the description names what the day's lead items are rather than one
     briefing bullet. A day whose summaries come to fewer than 140 characters,
     the issue's lower bound, keeps adding text until it reaches 140: the rest
-    of the picks' summaries, then ``fallback``, then what every brief is.
+    of the picks' summaries, then ``fallback``, then what every brief is,
+    skipping any sentence the description already has.
     Text past 160 characters, the length a search result shows, is shared out:
     each part is clipped to the same cap, so every pick keeps a place.
     """
@@ -267,12 +268,16 @@ def lead_description(picks: list[tuple[str, str, str]], fallback: str = "") -> s
     parts = [first for first, *_ in (s for s in summaries[:3] if s)]
     more = [sentence for s in summaries[:3] for sentence in s[1:]]
     more += [sentence for s in summaries[3:] for sentence in s]
-    more += [_plain(fallback)] if fallback else []
+    more += _sentences(fallback)
     more.append(ABOUT)
     for sentence in more:
         if len(" ".join(parts)) >= DESCRIPTION_MINIMUM:
             break
-        parts.append(sentence)
+        # The fallback is often the briefing bullet a card blurb was taken
+        # from, so a sentence already in the description is not added twice.
+        core = sentence.rstrip("…").strip()
+        if core and not any(core in part or part in core for part in parts):
+            parts.append(sentence)
     text = _fit(parts, at_word=True)
     # Cuts at words can each give back a few characters; if together they
     # leave the text short, cut mid-word instead.

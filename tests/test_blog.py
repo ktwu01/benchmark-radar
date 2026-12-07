@@ -880,11 +880,16 @@ def test_the_description_comes_from_the_first_picks_summaries():
     tail = short.removeprefix("Alpha shipped. Fallback text. ").removesuffix("…")
     assert ABOUT.startswith(tail)
     assert DESCRIPTION_MINIMUM <= len(short) <= DESCRIPTION_LIMIT
-    rest = lead_description([("A", "u", "Alpha shipped. " + "More detail here. " * 8)])
-    assert rest.startswith("Alpha shipped. More detail here.") and ABOUT[:20] not in rest
+    detail = " ".join(f"Detail {n} is here." for n in range(10))
+    rest = lead_description([("A", "u", "Alpha shipped. " + detail)])
+    assert rest.startswith("Alpha shipped. Detail 0 is here.") and ABOUT[:20] not in rest
     assert len(rest) >= DESCRIPTION_MINIMUM
     empty = lead_description([("A", "u", "")])
     assert empty == ABOUT and len(empty) >= DESCRIPTION_MINIMUM
+    # A fallback that repeats a pick's summary is not added twice.
+    once = lead_description([("A", "u", "Alpha shipped.")], "Alpha shipped. It has 9 tasks.")
+    assert once.count("Alpha shipped.") == 1 and "It has 9 tasks." in once
+    assert DESCRIPTION_MINIMUM <= len(once) <= DESCRIPTION_LIMIT
     # A long first summary does not crowd out the second and third picks.
     long_picks = [
         ("A", "u", "AlphaBench " + "measures planning " * 12 + "."),
