@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1117,
+  "model_count": 1118,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 337
+    "model_reports": 338
   },
   "multiple_sources": 164,
   "organizations": [
@@ -1376,7 +1376,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 11
+        "model_reports": 12
       }
     },
     {
@@ -2585,7 +2585,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 25
+        "model_reports": 26
       }
     },
     {
@@ -3637,7 +3637,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 5
+        "model_reports": 6
       }
     },
     {
@@ -5396,7 +5396,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {
@@ -6253,6 +6253,17 @@
       ],
       "source_counts": {
         "llm_stats": 5
+      }
+    },
+    {
+      "key": "mistral-mistral-large-4",
+      "model": "Mistral Large 4",
+      "organization": "Mistral",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -8808,7 +8819,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 9
+        "model_reports": 10
       }
     },
     {
@@ -8830,7 +8841,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 19
+        "model_reports": 20
       }
     },
     {
@@ -9339,7 +9350,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -12035,7 +12046,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 4
+        "model_reports": 5
       }
     },
     {
