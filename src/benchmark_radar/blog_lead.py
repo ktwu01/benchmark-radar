@@ -1,8 +1,13 @@
-"""Name a daily post after the benchmark it leads with (#593).
+"""Name a daily post after the benchmark it leads with (#593, #1107).
 
 A search result titled "Daily AI benchmark brief: 2026-11-03" names nothing a
 reader searches for. These helpers pick the same benchmarks as the day's share
-cards and turn the first into a short, faithful title.
+cards and turn them into a short, faithful title and meta description.
+
+Search results cut titles near 60 characters, so a title leads with the date
+and topic, "AI benchmark brief, Oct 27 2026: V3AST-Bench +6", and stays within
+60 characters before the site suffix (#1107). It names the day's first pick
+with a proper name, never a bare repository slug, LaTeX or a clipped phrase.
 """
 
 from __future__ import annotations
@@ -44,31 +49,72 @@ def _lead_name(title: str) -> str:
 
 def _lead_picks(
     snapshot: dict[str, Any], days: list[dict[str, Any]] | None
-) -> list[tuple[str, str]]:
+) -> list[tuple[str, str, str]]:
     """The day's picks: its share cards, else the rule the share step would apply.
 
     Share blocks exist only from 2026-10-25. Older days get the same choice the
     share step makes (``daily_top.build_share_block``): the daily briefing's
     benchmarks, else the radar-score top new releases, one per owner.
-    Each pick is (title, URL); a pick without a title is dropped.
+    Each pick is (title, URL, one-line summary); a pick without a title is
+    dropped, and the summary may be empty.
     """
     cards = (snapshot.get("share") or {}).get("cards") or []
     if cards:
-        return _titled(cards)
+        return _titled((card, card.get("blurb")) for card in cards)
     # Imported here: daily_top imports snapshots, which imports this module.
     from .daily_top import DEFAULT_LIMIT, briefing_items, select_top_items
 
-    picked = _titled(item for item, _ in briefing_items(snapshot))
+    picked = _titled(briefing_items(snapshot))
     if not picked and days is not None:
-        picked = _titled(
-            select_top_items(days, str(snapshot.get("date") or ""), limit=DEFAULT_LIMIT)
-        )
+        top = select_top_items(days, str(snapshot.get("date") or ""), limit=DEFAULT_LIMIT)
+        picked = _titled((item, item.get("summary")) for item in top)
     return picked
 
 
-def _titled(items: Any) -> list[tuple[str, str]]:
-    picks = ((str(item.get("title") or "").strip(), str(item.get("url") or "")) for item in items)
-    return [(title, url) for title, url in picks if title]
+def _titled(entries: Any) -> list[tuple[str, str, str]]:
+    picks = (
+        (
+            str(item.get("title") or "").strip(),
+            str(item.get("url") or ""),
+            " ".join(str(blurb or "").split()),
+        )
+        for item, blurb in entries
+    )
+    return [pick for pick in picks if pick[0]]
+
+
+# Commands and markup a title may carry: `V$^3$AST-Bench` reads as V3AST-Bench.
+_TEX_COMMAND = re.compile(r"\\[A-Za-z]+\*?")
+_MARKUP = re.compile(r"</?[A-Za-z][^>]*>|[$^_{}\\*`]")
+# A bare repository slug: lower-case words joined by `-`, `_` or `.`, such as
+# `kusaal-wikipedia-benchmark` or `qwen3.8-27b-benchmark-results`.
+_SLUG = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)+")
+TITLE_LIMIT = 60
+DESCRIPTION_LIMIT = 160
+
+
+def _plain(text: str) -> str:
+    """Text without LaTeX commands, math delimiters or markup."""
+    return " ".join(_MARKUP.sub("", _TEX_COMMAND.sub("", text)).split())
+
+
+def _display_name(title: str) -> str | None:
+    """The lead name a title can show, or None if it has only a clipped phrase."""
+    name = _plain(_lead_name(_plain(title)))
+    return None if not name or name.endswith("…") else name
+
+
+def _when(day: str) -> str:
+    try:
+        year, month, date_of_month = (int(part) for part in day.split("-"))
+        return f"{_MONTHS[month - 1]} {date_of_month} {year}"
+    except (ValueError, IndexError):
+        return day
+
+
+def dated_title(day: str) -> tuple[str, str]:
+    """The title of a day with no nameable pick: the date and topic alone."""
+    return f"AI benchmark brief, {_when(day)}", f"AI benchmark 简报 {day}"
 
 
 def _lead_titles(
@@ -76,37 +122,60 @@ def _lead_titles(
     day: str,
     days: list[dict[str, Any]] | None = None,
     *,
-    picks: list[tuple[str, str]] | None = None,
+    picks: list[tuple[str, str, str]] | None = None,
 ) -> tuple[str, str] | None:
-    """Title a day after its lead benchmark, the same pick as its top share card.
+    """Title a day after its lead benchmark, the same picks as its share cards.
 
-    A search result titled "Daily AI benchmark brief: 2026-11-03" says nothing a
-    reader can search for; "MemHarmBench and 4 more in AI benchmark news" names
-    the day's lead benchmark (#593). The share block is the daily briefing's
-    benchmarks, or the radar-score top three on a day without a briefing.
-    A day with no pick keeps its dated title.
+    "AI benchmark brief, Nov 3 2026: MemHarmBench +4" puts the date and topic
+    where a clipped search result still shows them, and names a benchmark a
+    reader can search for (#593, #1107). The share block is the daily
+    briefing's benchmarks, or the radar-score top three on a day without a
+    briefing.
+
+    The lead is the first pick whose name fits whole within 60 characters,
+    with the count of other picks if that fits too; a bare repository slug
+    leads only when no pick has a proper name. When no name fits, the title is
+    the date and topic alone. A day with no pick
+    returns None and keeps its dated title. Picks include tool updates and
+    audits as well as releases, so the title says "brief", never "new
+    benchmarks".
     """
     if picks is None:
         picks = _lead_picks(snapshot, days)
-    name = _lead_name(picks[0][0]) if picks else ""
-    if not name:
+    if not picks:
         return None
-    try:
-        year, month, date_of_month = (int(part) for part in day.split("-"))
-        when = f"{_MONTHS[month - 1]} {date_of_month}, {year}"
-    except (ValueError, IndexError):
-        when = day
-    # Picks include tool updates and audits as well as releases, so the title
-    # says "AI benchmark news", never "new AI benchmarks".
+    english, chinese = dated_title(day)
     more = len(picks) - 1
-    english = (
-        f"{name} and {more} more in AI benchmark news · {when}"
-        if more
-        else f"AI benchmark news: {name} · {when}"
-    )
-    chinese = (
-        f"{name} 等 {len(picks)} 条 AI benchmark 动态 · {day}"
-        if more
-        else f"AI benchmark 动态：{name} · {day}"
-    )
+    names = [name for name in (_display_name(pick[0]) for pick in picks) if name]
+    proper = [name for name in names if not _SLUG.fullmatch(name)]
+    # The count first, then the name alone if only that fits: a named topic
+    # tells a searcher more than "+N" does.
+    for plus in dict.fromkeys((f" +{more}" if more else "", "")):
+        for name in proper or names:
+            candidate = f"{english}: {name}{plus}"
+            if len(candidate) <= TITLE_LIMIT:
+                others = f" 等 {len(picks)} 条" if plus else ""
+                return candidate, f"{chinese}：{name}{others}"
     return english, chinese
+
+
+def _first_sentence(text: str) -> str:
+    text = _plain(text)
+    return re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0] if text else ""
+
+
+def lead_description(picks: list[tuple[str, str, str]]) -> str | None:
+    """A meta description from the first two or three picks' summaries (#1107).
+
+    Each pick contributes its summary's first sentence, so the description
+    names what the day's lead items are rather than one briefing bullet. It is
+    clipped at a word to 160 characters, the length a search result shows.
+    None when no pick has a summary.
+    """
+    sentences = [sentence for sentence in (_first_sentence(p[2]) for p in picks[:3]) if sentence]
+    if not sentences:
+        return None
+    text = " ".join(sentences)
+    if len(text) <= DESCRIPTION_LIMIT:
+        return text
+    return text[: DESCRIPTION_LIMIT - 1].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"

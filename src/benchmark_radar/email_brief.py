@@ -86,7 +86,8 @@ def render_email(
     )
     return EmailBrief(
         day=post.slug,
-        subject=f"Benchmark Radar daily brief: {post.slug}",
+        # The page title, so the email and the post read as one brief (#1107).
+        subject=post.title,
         preview_text=post.description,
         html=html,
     )

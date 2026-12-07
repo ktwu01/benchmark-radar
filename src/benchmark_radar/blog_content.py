@@ -30,7 +30,7 @@ import re
 from typing import Any
 from urllib.parse import urlparse
 
-from .blog_lead import _lead_picks, _lead_titles
+from .blog_lead import _lead_picks, _lead_titles, dated_title, lead_description
 from .blog_shell import BlogPost
 from .site_shell import esc
 
@@ -426,7 +426,7 @@ def _kind(snapshot: dict[str, Any]) -> str:
 
 
 def _picks_section(
-    picks: list[tuple[str, str]], language: str, catalog_pages: dict[str, str]
+    picks: list[tuple[str, str, str]], language: str, catalog_pages: dict[str, str]
 ) -> str:
     """The benchmarks the title names, each shown in full.
 
@@ -437,7 +437,7 @@ def _picks_section(
     if not picks:
         return ""
     rendered = []
-    for title, raw_url in picks:
+    for title, raw_url, _summary in picks:
         url = _safe_url(raw_url)
         heading = f'<a href="{esc(url)}">{esc(title)}</a>' if url else esc(title)
         page = _benchmark_link(url, catalog_pages, language) if url else ""
@@ -478,13 +478,12 @@ def build_post(
         title = f"Benchmark evidence summary: {day}"
         title_zh = f"Benchmark 证据汇总：{day}"
     else:
-        title = f"Daily AI benchmark brief: {day}"
-        title_zh = f"AI Benchmark 每日简报：{day}"
+        title, title_zh = dated_title(day)
     generated = str(snapshot.get("generated_at") or day)
     return BlogPost(
         slug=day,
         title=title,
-        description=_description(snapshot),
+        description=lead_description(picks) or _description(snapshot),
         published=day,
         updated=generated[:10] if len(generated) >= 10 else day,
         kind=kind,
