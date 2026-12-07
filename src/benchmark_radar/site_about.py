@@ -54,14 +54,13 @@ ABOUT_HEADING = ABOUT_TITLE
 # who already clicked, so it says what the page hands them rather than saying
 # the heading directly above it a second time.
 ABOUT_DESCRIPTION = (
-    "An open, daily-updated database and search engine for AI benchmarks: LLM, agent, "
-    "multimodal, coding, safety and AI-for-science evaluations, each with the paper, "
-    "code and scores it has."
+    "Search AI benchmarks and evaluations in an open database updated daily. "
+    "Find the papers, code, datasets, and reported scores available for each benchmark."
 )
 ABOUT_LEDE = (
-    "Every benchmark the catalog has found, with the paper, code, dataset and scores on "
-    "record for it. Collected from public sources and rebuilt every day, so a number here "
-    "is never older than the last run."
+    "Search the benchmark catalog and follow new evaluations, datasets, and data-quality "
+    "research from public sources. Benchmark pages link to the papers, code, datasets, "
+    "and reported scores on record. The collection is updated daily."
 )
 
 # Every place this project publishes. External links are part of the point:

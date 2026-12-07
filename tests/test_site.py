@@ -2923,10 +2923,7 @@ def test_heading_outline_and_scale_stay_quiet():
     # It is read, not seen: a banner repeating what the search box below it
     # already says pushed the first result most of a screen down, so the
     # heading keeps its words and gives up its pixels (issue #593).
-    assert (
-        '<h1 class="visually-hidden" '
-        'data-i18n="Search AI, LLM, agent, multimodal, and AI-for-science benchmarks">' in html
-    )
+    assert re.search(r'<h1 class="visually-hidden" data-i18n="([^"]+)">\s*\1\s*</h1>', html)
     assert '<h2 id="today-heading" class="today-heading" data-i18n="Today\'s radar">' in html
     for heading_id in (
         "leaderboard-heading",

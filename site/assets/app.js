@@ -1180,8 +1180,8 @@ const I18N = {
     "About this site": "关于本站",
     "About this benchmark": "关于这个 benchmark",
     Publications: "论文与引用",
-    "Search AI, LLM, agent, multimodal, and AI-for-science benchmarks":
-      "搜索 AI、大模型、智能体、多模态与科学智能 benchmark",
+    "Benchmark Radar: Search AI Benchmarks and Evaluations":
+      "Benchmark Radar：搜索 AI 基准和评测",
     "Cite this work": "引用这项工作",
     "Pick the format your paper or repository needs, then click it to copy.":
       "选择你的论文或仓库需要的格式，点击即可复制。",
