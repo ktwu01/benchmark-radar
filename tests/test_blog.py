@@ -803,6 +803,11 @@ def test_a_day_is_titled_after_its_lead_benchmark():
     slugs = _lead_titles(day("agent-eval-platform", "owner/logic_conflict"), "2026-09-27")[0]
     assert "agent-eval-platform" in slugs and "logicconflict" not in slugs
     assert "logic_conflict" in _lead_titles(day("owner/logic_conflict"), "2026-09-27")[0]
+    # A one-word lower-case repository is a slug too; a later proper name leads.
+    repo = _lead_titles(day("devashish-1305/repo2bench", "Era by Eon", "c"), "2026-09-26")[0]
+    assert "Era by Eon" in repo and "repo2bench" not in repo
+    # A repository name with capitals stays a proper name.
+    assert "ChartAct" in _lead_titles(day("x/ChartAct", "Era by Eon"), "2026-09-26")[0]
     assert _lead_titles({"share": {}}, "2026-11-03") is None
     assert _lead_titles({}, "2026-11-03") is None
 

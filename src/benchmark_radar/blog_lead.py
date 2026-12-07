@@ -91,6 +91,8 @@ _MARKUP = re.compile(r"</?[A-Za-z][^>]*>|[$^{}\\*`]")
 # A bare repository slug: lower-case words joined by `-`, `_` or `.`, such as
 # `kusaal-wikipedia-benchmark` or `qwen3.8-27b-benchmark-results`.
 _SLUG = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)+")
+# A repository title, `owner/name`, as the Today card shows a GitHub release.
+_REPOSITORY = re.compile(r"[\w.-]+/[\w.-]+")
 TITLE_LIMIT = 60
 DESCRIPTION_LIMIT = 160
 
@@ -104,6 +106,19 @@ def _display_name(title: str) -> str | None:
     """The lead name a title can show, or None if it has only a clipped phrase."""
     name = _plain(_lead_name(_plain(title)))
     return None if not name or name.endswith("…") else name
+
+
+def _is_slug(title: str, name: str) -> bool:
+    """Whether a pick's name is a bare repository slug rather than a proper name.
+
+    A slug joins lower-case words with `-`, `_` or `.`. A repository title,
+    `owner/name`, also counts when its name is all lower case, so a one-word
+    repository such as `devashish-1305/repo2bench` is a slug too; a name with
+    capitals, `chartact-benchmark/ChartAct`, is a proper name.
+    """
+    if _SLUG.fullmatch(name):
+        return True
+    return bool(_REPOSITORY.fullmatch(title.strip())) and name == name.lower()
 
 
 def _when(day: str) -> str:
@@ -148,8 +163,9 @@ def _lead_titles(
         return None
     english, chinese = dated_title(day)
     more = len(picks) - 1
-    names = [name for name in (_display_name(pick[0]) for pick in picks) if name]
-    proper = [name for name in names if not _SLUG.fullmatch(name)]
+    named = [(name, _is_slug(pick[0], name)) for pick in picks if (name := _display_name(pick[0]))]
+    names = [name for name, _ in named]
+    proper = [name for name, slug in named if not slug]
     # Picks in order; for each, the count first, then the name alone if only
     # that fits. An earlier pick leads even without its count (#1107).
     counts = dict.fromkeys((f" +{more}" if more else "", ""))
