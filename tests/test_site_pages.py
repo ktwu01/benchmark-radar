@@ -686,12 +686,30 @@ def test_title_lists_only_the_search_intents_the_page_can_answer(tmp_path):
     )
     alpha = _page_text(output, "alpha-bench")
     gpqa = _page_text(output, "gpqa")
-    assert "<title>Alpha Bench: Paper &amp; Code | Benchmark Radar</title>" in alpha
+    # The facets follow the links and scores the page holds; the wording of
+    # each is not the subject here (review on #1436).
+    alpha_title = alpha.split("<title>", 1)[1].split("</title>", 1)[0]
+    gpqa_title = gpqa.split("<title>", 1)[1].split("</title>", 1)[0]
+    assert "Paper" in alpha_title and "Code" in alpha_title
+    assert "Dataset" not in alpha_title
+    assert "Dataset" in gpqa_title
+    assert "Paper" not in gpqa_title and "Code" not in gpqa_title
     # "GPQA" carries no "bench", so the word a reader types is added to it.
-    assert "<title>GPQA Benchmark: Dataset &amp; Results | Benchmark Radar</title>" in gpqa
+    assert gpqa_title.startswith("GPQA Benchmark: ")
 
 
-def test_a_name_used_by_two_sources_gets_two_distinct_titles(tmp_path):
+def test_the_heading_keeps_the_catalog_name(tmp_path):
+    """Codex on #1436: the title rule is for search; the visible heading keeps
+    the catalog name and does not add a second "Benchmark" to one that has it."""
+    name = "LegalBench: A Collaboratively Built Benchmark for Legal Reasoning"
+    page = _page_text(_generated_pages(tmp_path, _shard("legal", name)), "legal")
+    heading = page.split("<h1>", 1)[1].split("</h1>", 1)[0]
+    assert heading == name
+
+
+def test_the_source_label_is_on_the_page_not_in_the_title(tmp_path):
+    """#1101: "(LLM Stats)" is provenance a searcher never types, and it pushed
+    the useful words past the cut-off. It stays on the page as the importer."""
     output = _generated_pages(
         tmp_path,
         _shard("mvbench-llm-stats", "MVBench", source="llm_stats"),
@@ -699,9 +717,41 @@ def test_a_name_used_by_two_sources_gets_two_distinct_titles(tmp_path):
     )
     first = _page_text(output, "mvbench-llm-stats")
     second = _page_text(output, "mvbench-opencompass")
-    assert "MVBench (LLM Stats)" in first
-    assert "MVBench (OpenCompass Hub)" in second
-    assert first.split("<title>")[1] != second.split("<title>")[1]
+    for page in (first, second):
+        title = page.split("<title>", 1)[1].split("</title>", 1)[0]
+        assert "LLM Stats" not in title and "OpenCompass Hub" not in title, title
+    assert "<dt>Importer</dt><dd>LLM Stats</dd>" in first
+    assert "<dt>Importer</dt><dd>OpenCompass Hub</dd>" in second
+
+
+def test_every_benchmark_title_follows_the_search_pattern(tmp_path):
+    """#1101: every page title starts with the name, then "Benchmark" unless the
+    name already ends in "bench", "benchmark" or "benchmarks", and never carries
+    the importer's label. Checked structurally on every generated page, not
+    against fixed wording, so the facet words can change (review on #1436)."""
+    shards = [
+        _artifact_shard("agieval", "AGIEval", ["paper", "repo"]),
+        _artifact_shard("mvbench", "MVBench", ["dataset"], source="llm_stats"),
+        _artifact_shard(
+            "swe", "SWE-bench Verified", [], scores=[{"model_name": "A", "value": 0.5}]
+        ),
+        _artifact_shard("plural", "ChemE ML Benchmarks", ["paper"]),
+        _artifact_shard("closing", "MGSM (Multilingual Grade School Math (MGSM) benchmark)", []),
+        _shard("mvbench-two", "MVBench", source="opencompass_hub"),
+    ]
+    output = _generated_pages(tmp_path, *shards)
+    for shard in shards:
+        record = shard["record"]
+        page = _page_text(output, record["slug"])
+        title = page.split("<title>", 1)[1].split("</title>", 1)[0]
+        name = record["name"]
+        assert title.startswith(name), title
+        rest = title[len(name) :]
+        ends = name.lower().rstrip(" )].").endswith(("bench", "benchmark", "benchmarks"))
+        assert rest.startswith(": " if ends else " Benchmark: "), title
+        assert title.endswith(" | Benchmark Radar"), title
+        assert "(" not in rest.split(" | ")[0], title
+        assert record["source"] not in title
 
 
 def test_artifact_links_are_published_instead_of_staying_in_the_shard(tmp_path):
