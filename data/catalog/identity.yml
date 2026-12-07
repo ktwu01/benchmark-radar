@@ -23,6 +23,36 @@
 schema_version: 1
 
 equivalent:
+  # Aider's own leaderboards (#1366) beside the records other sources keep of
+  # the same instruments. Source-preserving links: each record keeps its own
+  # scores and series; none inherits another's fields.
+  - group_id: aider-polyglot
+    basis: reviewer_asserted
+    members: [aider:polyglot, llm-stats:aider-polyglot, model-reports:aider_polyglot]
+    anchors: [gh:Aider-AI/polyglot-benchmark]
+    reviewed_by: jellyfishing2346
+    reviewed_at: 2026-12-01
+    note: >-
+      One instrument: Aider's Polyglot leaderboard. The LLM Stats record
+      describes it as 225 Exercism exercises in C++, Go, Java, JavaScript,
+      Python and Rust with two attempts and links its exercise repository,
+      Aider-AI/polyglot-benchmark; Aider's file scores the same 225 exercises
+      by pass_rate_2; the model-reports record cites Aider's leaderboard page.
+      LLM Stats' "Aider-Polyglot Edit" is a different measure on the same
+      exercises and is not linked.
+
+  - group_id: aider-code-editing
+    basis: reviewer_asserted
+    members: [aider:edit, llm-stats:aider]
+    anchors: [gh:Aider-AI/aider]
+    reviewed_by: jellyfishing2346
+    reviewed_at: 2026-12-01
+    note: >-
+      One instrument: Aider's Code Editing leaderboard. The LLM Stats record
+      "Aider" describes it as 133 practice exercises from Exercism's Python
+      repository; Aider's edit_leaderboard.yml, in Aider-AI/aider, scores the
+      same 133 exercises.
+
   # Reviewed source-preserving links for the Claire import. These groups expose
   # siblings only: neither record inherits fields or scores from the other.
   - group_id: claire-gauge-2608-05948
