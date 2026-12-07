@@ -1564,7 +1564,7 @@ papers:
   '2611.13843':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-04'
+    retrieved_at: '2026-12-07'
     institutions: []
   '2611.15348':
     basis: openalex_linked_institutions
@@ -1641,7 +1641,7 @@ papers:
   '2611.18553':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.18553
-    retrieved_at: '2026-12-04'
+    retrieved_at: '2026-12-07'
     institutions:
     - The University of Southern Mississippi, Hattiesburg, MS 39401, USA
   '2611.18639':
@@ -1731,7 +1731,7 @@ papers:
   '2611.26358':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.26358
-    retrieved_at: '2026-12-04'
+    retrieved_at: '2026-12-07'
     institutions:
     - Reflection Team
   '2611.26408':
@@ -1845,7 +1845,7 @@ papers:
   '2611.32649':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.32649
-    retrieved_at: '2026-12-04'
+    retrieved_at: '2026-12-07'
     institutions:
     - Tsinghua University
     - 'Dataset: huggingface.co/datasets/Aoraku/ICLWorld'
@@ -1863,6 +1863,16 @@ papers:
     - Johns Hopkins University
     - University of Virginia
     - Stanford University
+  '2611.33165':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7223194437
+    retrieved_at: '2026-12-07'
+    institutions:
+    - École nationale des ponts et chaussées
+    - CERMICS
+    - Institut Polytechnique de Paris
+    - New York University
+    - Korea Institute for Advanced Study
   '2611.33307':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7240042125
@@ -1960,7 +1970,7 @@ papers:
   '2611.38972':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-04'
+    retrieved_at: '2026-12-07'
     institutions: []
   '2611.39488':
     basis: null
@@ -1990,7 +2000,7 @@ papers:
   '2611.41874':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.41874
-    retrieved_at: '2026-12-04'
+    retrieved_at: '2026-12-07'
     institutions:
     - LLMs For All
   '2612.00485':
@@ -2047,14 +2057,21 @@ papers:
     retrieved_at: '2026-12-06'
     institutions:
     - Nanyang Technological University
+  '2612.04464':
+    basis: null
+    source_url: null
+    retrieved_at: '2026-12-07'
+    institutions: []
   '2612.05164':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.05164
-    retrieved_at: '2026-12-04'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242542899
+    retrieved_at: '2026-12-07'
     institutions:
     - University of Science and Technology of China
-    - Shanghai Jiao Tong University Ant Group
-    - Wuhan University Shanghai Artificial Intelligence Laboratory
+    - Shanghai Artificial Intelligence Laboratory
+    - Shanghai Jiao Tong University
+    - Ant Group (China)
+    - Wuhan University
   '2612.06161':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7242566802
