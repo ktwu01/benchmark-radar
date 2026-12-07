@@ -483,7 +483,7 @@ def build_post(
     return BlogPost(
         slug=day,
         title=title,
-        description=lead_description(picks) or _description(snapshot),
+        description=lead_description(picks, _description(snapshot)),
         published=day,
         updated=generated[:10] if len(generated) >= 10 else day,
         kind=kind,

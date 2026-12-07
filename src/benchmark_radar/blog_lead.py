@@ -7,7 +7,8 @@ cards and turn them into a short, faithful title and meta description.
 Search results cut titles near 60 characters, so a title leads with the date
 and topic, "AI benchmark brief, Oct 27 2026: V3AST-Bench +6", and stays within
 60 characters before the site suffix (#1107). It names the day's first pick
-with a proper name, never a bare repository slug, LaTeX or a clipped phrase.
+with a proper name that fits, a repository slug only when no proper name
+fits, and never LaTeX or a clipped phrase.
 """
 
 from __future__ import annotations
@@ -91,10 +92,20 @@ _MARKUP = re.compile(r"</?[A-Za-z][^>]*>|[$^{}\\*`]")
 # A bare repository slug: lower-case words joined by `-`, `_` or `.`, such as
 # `kusaal-wikipedia-benchmark` or `qwen3.8-27b-benchmark-results`.
 _SLUG = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)+")
-# A repository title, `owner/name`, as the Today card shows a GitHub release.
-_REPOSITORY = re.compile(r"[\w.-]+/[\w.-]+")
+# A repository title, `owner/name`, as the Today card shows a GitHub release,
+# with the release version when it has one: `NVIDIA/garak v0.17.1`.
+_REPOSITORY = re.compile(r"[\w.-]+/(?P<name>[\w.-]+)(?:\s+v?\d[\w.+-]*)?")
 TITLE_LIMIT = 60
+DESCRIPTION_MINIMUM = 140
 DESCRIPTION_LIMIT = 160
+# What every brief is, adapted from the brief index's description (blog.py):
+# the last text a short day's meta description draws on. On its own it fills
+# the 140-character minimum.
+ABOUT = (
+    "Benchmark Radar's daily brief: what new AI benchmarks and evaluations "
+    "appeared, how strong the evidence was, and which claims the record does "
+    "not support."
+)
 
 
 def _plain(text: str) -> str:
@@ -112,13 +123,15 @@ def _is_slug(title: str, name: str) -> bool:
     """Whether a pick's name is a bare repository slug rather than a proper name.
 
     A slug joins lower-case words with `-`, `_` or `.`. A repository title,
-    `owner/name`, also counts when its name is all lower case, so a one-word
-    repository such as `devashish-1305/repo2bench` is a slug too; a name with
-    capitals, `chartact-benchmark/ChartAct`, is a proper name.
+    `owner/name` with or without a release version, also counts when its
+    repository name is all lower case, so `devashish-1305/repo2bench` and
+    `NVIDIA/garak v0.17.1` are slugs too; a name with capitals,
+    `chartact-benchmark/ChartAct`, is a proper name.
     """
     if _SLUG.fullmatch(name):
         return True
-    return bool(_REPOSITORY.fullmatch(title.strip())) and name == name.lower()
+    repository = _REPOSITORY.fullmatch(title.strip())
+    return bool(repository) and repository["name"] == repository["name"].lower()
 
 
 def _when(day: str) -> str:
@@ -151,7 +164,7 @@ def _lead_titles(
 
     The lead is the first pick whose name fits whole within 60 characters,
     with the count of other picks if that fits too and without it otherwise;
-    a bare repository slug leads only when no pick has a proper name. When no
+    a bare repository slug leads only when no proper name fits. When no
     name fits, the title is the date and topic alone. A day with no pick
     returns None and keeps its dated title. Picks include tool updates and
     audits as well as releases, so the title says "brief", never "new
@@ -164,12 +177,12 @@ def _lead_titles(
     english, chinese = dated_title(day)
     more = len(picks) - 1
     named = [(name, _is_slug(pick[0], name)) for pick in picks if (name := _display_name(pick[0]))]
-    names = [name for name, _ in named]
-    proper = [name for name, slug in named if not slug]
+    # Proper names first, then slugs: a slug leads only when no proper name fits.
+    names = [name for name, slug in named if not slug] + [name for name, slug in named if slug]
     # Picks in order; for each, the count first, then the name alone if only
     # that fits. An earlier pick leads even without its count (#1107).
     counts = dict.fromkeys((f" +{more}" if more else "", ""))
-    for name in proper or names:
+    for name in names:
         for plus in counts:
             candidate = f"{english}: {name}{plus}"
             if len(candidate) <= TITLE_LIMIT:
@@ -178,23 +191,33 @@ def _lead_titles(
     return english, chinese
 
 
-def _first_sentence(text: str) -> str:
+def _sentences(text: str) -> list[str]:
     text = _plain(text)
-    return re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0] if text else ""
+    return re.split(r"(?<=[.!?])\s", text) if text else []
 
 
-def lead_description(picks: list[tuple[str, str, str]]) -> str | None:
+def lead_description(picks: list[tuple[str, str, str]], fallback: str = "") -> str:
     """A meta description from the first two or three picks' summaries (#1107).
 
-    Each pick contributes its summary's first sentence, so the description
-    names what the day's lead items are rather than one briefing bullet. It is
-    clipped at a word to 160 characters, the length a search result shows.
-    None when no pick has a summary.
+    Each of the first three picks contributes its summary's first sentence, so
+    the description names what the day's lead items are rather than one
+    briefing bullet. A day whose summaries come to fewer than 140 characters,
+    the issue's lower bound, keeps adding text until it reaches 140: the rest
+    of the picks' summaries, then ``fallback``, then what every brief
+    is. It is clipped at a word to 160 characters, the length a
+    search result shows.
     """
-    sentences = [sentence for sentence in (_first_sentence(p[2]) for p in picks[:3]) if sentence]
-    if not sentences:
-        return None
+    summaries = [_sentences(pick[2]) for pick in picks]
+    sentences = [first for first, *_ in (s for s in summaries[:3] if s)]
+    more = [sentence for s in summaries[:3] for sentence in s[1:]]
+    more += [sentence for s in summaries[3:] for sentence in s]
+    more += [_plain(fallback)] if fallback else []
+    more.append(ABOUT)
     text = " ".join(sentences)
+    for sentence in more:
+        if len(text) >= DESCRIPTION_MINIMUM:
+            break
+        text = f"{text} {sentence}".strip()
     if len(text) <= DESCRIPTION_LIMIT:
         return text
     return text[: DESCRIPTION_LIMIT - 1].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"

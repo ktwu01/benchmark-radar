@@ -551,6 +551,8 @@ def test_a_brief_states_the_day_once_and_opens_on_its_own_text(tmp_path):
     third time, and a lede that was the first briefing paragraph clipped
     mid-sentence a screen above the full version of itself.
     """
+    from benchmark_radar.blog_lead import ABOUT
+
     write_blog_with_chrome([_briefed()], tmp_path)
     page = (tmp_path / "blog" / "2026-08-30" / "index.html").read_text(encoding="utf-8")
     hero = re.search(r'<header class="blog-hero">.*?</header>', page, re.S).group(0)
@@ -563,7 +565,9 @@ def test_a_brief_states_the_day_once_and_opens_on_its_own_text(tmp_path):
     # the page it summarizes that does not need a preview of itself, so its
     # opening words are now read once, in the paragraph they were clipped from.
     assert f'<meta name="description" content="{esc(post.description)}"' in page
-    opening = post.description.split("…")[0].strip()
+    # A short day's description ends with what every brief is (#1107),
+    # which the page does not repeat; the day's own words are read once.
+    opening = post.description.split("…")[0].split(ABOUT[:30])[0].strip()
     assert len(opening) > 40
     read = _readable_text(page)
     assert read.count(opening) == 1
@@ -806,6 +810,14 @@ def test_a_day_is_titled_after_its_lead_benchmark():
     # A one-word lower-case repository is a slug too; a later proper name leads.
     repo = _lead_titles(day("devashish-1305/repo2bench", "Era by Eon", "c"), "2026-09-26")[0]
     assert "Era by Eon" in repo and "repo2bench" not in repo
+    # So is one with a release version.
+    for release in ("NVIDIA/garak v0.17.1", "UKGovernmentBEIS/inspect_ai 0.3.278"):
+        versioned = _lead_titles(day(release, "DialFork", "c"), "2026-10-17")[0]
+        assert "DialFork" in versioned and "garak" not in versioned and "inspect" not in versioned
+    # A slug leads when no proper name fits.
+    long_name = "Benchmarking LLM Judges for Voice-Agent Evaluation"
+    fallback = _lead_titles(day(long_name, "open-compass/opencompass 0.5.4"), "2026-08-27")[0]
+    assert fallback == "AI benchmark brief, Aug 27 2026: opencompass 0.5.4 +1"
     # A repository name with capitals stays a proper name.
     assert "ChartAct" in _lead_titles(day("x/ChartAct", "Era by Eon"), "2026-09-26")[0]
     assert _lead_titles({"share": {}}, "2026-11-03") is None
@@ -815,9 +827,9 @@ def test_a_day_is_titled_after_its_lead_benchmark():
 def test_every_brief_title_and_description_fits_a_search_result():
     """#1107: every committed day's brief title stays within 60 characters
     before the site suffix with no LaTeX, backslash or clipped phrase, and its
-    meta description is a full 100 to 160 characters."""
+    meta description is a full 140 to 160 characters."""
     from benchmark_radar.blog import build_posts
-    from benchmark_radar.blog_lead import DESCRIPTION_LIMIT, TITLE_LIMIT
+    from benchmark_radar.blog_lead import DESCRIPTION_LIMIT, DESCRIPTION_MINIMUM, TITLE_LIMIT
     from benchmark_radar.snapshots import load_snapshots
 
     posts = build_posts(load_snapshots(Path("data/snapshots")))
@@ -825,28 +837,44 @@ def test_every_brief_title_and_description_fits_a_search_result():
     for post in posts:
         assert len(post.title) <= TITLE_LIMIT, post.title
         assert not set(post.title) & set("$\\…"), post.title
-        assert 100 <= len(post.description) <= DESCRIPTION_LIMIT, (post.slug, post.description)
+        length = len(post.description)
+        assert DESCRIPTION_MINIMUM <= length <= DESCRIPTION_LIMIT, (post.slug, post.description)
     assert len({post.title for post in posts}) == len(posts)
 
 
 def test_the_description_comes_from_the_first_picks_summaries():
     """#1107: the meta description is built from the first two or three picks'
-    one-line summaries, clipped at a word to 160 characters."""
-    from benchmark_radar.blog_lead import DESCRIPTION_LIMIT, lead_description
+    one-line summaries, clipped at a word to 160 characters, and never shorter
+    than 140 characters."""
+    from benchmark_radar.blog_lead import (
+        ABOUT,
+        DESCRIPTION_LIMIT,
+        DESCRIPTION_MINIMUM,
+        lead_description,
+    )
 
     picks = [
-        ("AlphaBench", "u", "AlphaBench tests alpha. It has 100 tasks."),
-        ("BetaBench", "u", "BetaBench tests beta."),
-        ("GammaBench", "u", "GammaBench tests gamma."),
+        ("AlphaBench", "u", "AlphaBench tests whether agents plan alpha tasks. It has 100 tasks."),
+        ("BetaBench", "u", "BetaBench measures beta reasoning across languages."),
+        ("GammaBench", "u", "GammaBench audits gamma scores on held-out splits."),
         ("DeltaBench", "u", "DeltaBench tests delta."),
     ]
     text = lead_description(picks)
-    assert "AlphaBench tests alpha." in text and "GammaBench" in text
-    # One sentence per pick, and no more than three picks.
+    assert "AlphaBench tests whether" in text and "GammaBench" in text
+    # One sentence per pick, and no more than three picks, once that reaches 140.
     assert "100 tasks" not in text and "DeltaBench" not in text
     clipped = lead_description([("A", "u", "word " * 60)])
     assert len(clipped) <= DESCRIPTION_LIMIT and clipped.endswith("…")
-    assert lead_description([("A", "u", "")]) is None
+    # A short day keeps collecting: the rest of its summaries, the fallback,
+    # then what every brief is.
+    short = lead_description([("Alpha", "u", "Alpha shipped.")], "Fallback text.")
+    assert short.startswith("Alpha shipped. Fallback text. Benchmark Radar's daily brief")
+    assert DESCRIPTION_MINIMUM <= len(short) <= DESCRIPTION_LIMIT
+    rest = lead_description([("A", "u", "Alpha shipped. " + "More detail here. " * 8)])
+    assert rest.startswith("Alpha shipped. More detail here.") and ABOUT[:20] not in rest
+    assert len(rest) >= DESCRIPTION_MINIMUM
+    empty = lead_description([("A", "u", "")])
+    assert empty == ABOUT and len(empty) >= DESCRIPTION_MINIMUM
 
 
 def test_a_cited_benchmark_links_to_its_page_only_by_exact_url():
