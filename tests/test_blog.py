@@ -794,6 +794,15 @@ def test_a_day_is_titled_after_its_lead_benchmark():
     long = "A very long benchmark title without any clause break " * 2
     assert "ShortBench" in _lead_titles(day(long, "ShortBench: y"), "2026-11-03")[0]
     assert _lead_titles(day(long), "2026-11-03")[0] == dated
+    # An earlier pick that fits only without its count still leads: picks are
+    # tried in order, each with the count and then without it.
+    fits_alone = "Training Data Size Matters"
+    earlier = _lead_titles(day(fits_alone, "Short", "c", "d", "e", "f", "g"), "2026-09-13")[0]
+    assert fits_alone in earlier and "Short" not in earlier and "+" not in earlier
+    # An underscore-joined repository name is a slug, not a proper name.
+    slugs = _lead_titles(day("agent-eval-platform", "owner/logic_conflict"), "2026-09-27")[0]
+    assert "agent-eval-platform" in slugs and "logicconflict" not in slugs
+    assert "logic_conflict" in _lead_titles(day("owner/logic_conflict"), "2026-09-27")[0]
     assert _lead_titles({"share": {}}, "2026-11-03") is None
     assert _lead_titles({}, "2026-11-03") is None
 

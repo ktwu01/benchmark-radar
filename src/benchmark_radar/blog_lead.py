@@ -84,8 +84,10 @@ def _titled(entries: Any) -> list[tuple[str, str, str]]:
 
 
 # Commands and markup a title may carry: `V$^3$AST-Bench` reads as V3AST-Bench.
+# `_` is kept: it joins words in names such as `logic_conflict`, and stripping
+# it would hide that a name is a repository slug.
 _TEX_COMMAND = re.compile(r"\\[A-Za-z]+\*?")
-_MARKUP = re.compile(r"</?[A-Za-z][^>]*>|[$^_{}\\*`]")
+_MARKUP = re.compile(r"</?[A-Za-z][^>]*>|[$^{}\\*`]")
 # A bare repository slug: lower-case words joined by `-`, `_` or `.`, such as
 # `kusaal-wikipedia-benchmark` or `qwen3.8-27b-benchmark-results`.
 _SLUG = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)+")
@@ -133,9 +135,9 @@ def _lead_titles(
     briefing.
 
     The lead is the first pick whose name fits whole within 60 characters,
-    with the count of other picks if that fits too; a bare repository slug
-    leads only when no pick has a proper name. When no name fits, the title is
-    the date and topic alone. A day with no pick
+    with the count of other picks if that fits too and without it otherwise;
+    a bare repository slug leads only when no pick has a proper name. When no
+    name fits, the title is the date and topic alone. A day with no pick
     returns None and keeps its dated title. Picks include tool updates and
     audits as well as releases, so the title says "brief", never "new
     benchmarks".
@@ -148,10 +150,11 @@ def _lead_titles(
     more = len(picks) - 1
     names = [name for name in (_display_name(pick[0]) for pick in picks) if name]
     proper = [name for name in names if not _SLUG.fullmatch(name)]
-    # The count first, then the name alone if only that fits: a named topic
-    # tells a searcher more than "+N" does.
-    for plus in dict.fromkeys((f" +{more}" if more else "", "")):
-        for name in proper or names:
+    # Picks in order; for each, the count first, then the name alone if only
+    # that fits. An earlier pick leads even without its count (#1107).
+    counts = dict.fromkeys((f" +{more}" if more else "", ""))
+    for name in proper or names:
+        for plus in counts:
             candidate = f"{english}: {name}{plus}"
             if len(candidate) <= TITLE_LIMIT:
                 others = f" 等 {len(picks)} 条" if plus else ""
