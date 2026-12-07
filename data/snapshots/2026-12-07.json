@@ -114576,5 +114576,113 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Amit Singh Bhatti",
+          "Vishal Vaddina"
+        ],
+        "blurb": "The new “Same Runs, Different Winner” study tests whether coding-agent leaderboards mishandle step limits.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-07T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent",
+        "url": "https://arxiv.org/abs/2612.06816"
+      },
+      {
+        "affiliations": [
+          "ESIEE Paris",
+          "Université Gustave Eiffel"
+        ],
+        "authors": [
+          "Kévin Feltrin"
+        ],
+        "blurb": "NoPeek-8K introduces a self-refreshing benchmark for forecasting market reactions to corporate filings.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-07T02:45:14+00:00",
+        "source": "DataCite",
+        "title": "No Peeking: A Self-Refreshing Benchmark for Look-Ahead Bias in LLM Forecasts of Market Reactions to Corporate Filings",
+        "url": "https://doi.org/10.5281/zenodo.24912444"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Mohamed Tarek Ibn Ziad",
+          "Bodhisatwa Chatterjee",
+          "Siva Kumar Sastry Hari",
+          "Rajan Yadav",
+          "Humphrey Shi",
+          "Christos Kozyrakis"
+        ],
+        "blurb": "The new “Correct but Unsafe” study adds memory and thread-safety checks to evaluations of large language model-generated graphics-processing-unit kernels.",
+        "categories": [
+          "benchmark",
+          "agentic"
+        ],
+        "published_at": "2026-12-07T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Correct but Unsafe: Memory- and Thread-Safety Violations in LLM-Generated CUDA Kernels",
+        "url": "https://arxiv.org/abs/2612.06798"
+      },
+      {
+        "affiliations": [
+          "Seoul AI School, Seoul School of Integrated Sciences and Technologies"
+        ],
+        "authors": [
+          "Hyung-Chul Lee",
+          "Bo-Young Kim"
+        ],
+        "blurb": "A new financial-operations benchmark evaluates an agent’s executed effect rather than trusting the privilege level declared for its chosen tool.",
+        "categories": [
+          "benchmark",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-07T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "Measuring what selection logs miss: a deterministic benchmark for execution-level auditing of air-gapped financial-operations LLM agents",
+        "url": "https://doi.org/10.3389/fcomp.2026.2001093"
+      },
+      {
+        "affiliations": [
+          "CodeDayOne Co., Ltd., Daejeon 35345, Republic of Korea",
+          "Department of Computer Engineering, Pai Chai University, Daejeon 35345, Republic of Korea"
+        ],
+        "authors": [
+          "Sungock Lee",
+          "Yun-Haeng Lee",
+          "Hun-Min Kim",
+          "Hyun-Jong Cha"
+        ],
+        "blurb": "A Korean speech-recognition benchmark shows that reference-transcript formatting materially changes measured error.",
+        "categories": [
+          "benchmark",
+          "dataset"
+        ],
+        "published_at": "2026-12-07T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "Reference Markup Changes How Far Apart Korean Speech-to-Text Engines Appear: A 1000-Utterance, 180-Meeting Benchmark of Five Commercial Engines",
+        "url": "https://doi.org/10.3390/app162312127"
+      }
+    ],
+    "date": "2026-12-07",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.06816",
+      "https://doi.org/10.5281/zenodo.24912444",
+      "https://arxiv.org/abs/2612.06798"
+    ]
+  },
   "since": "2026-12-05T16:30:06.592128+00:00"
 }
