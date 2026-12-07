@@ -150,6 +150,12 @@ def _link_cards(benchmarks: int) -> str:
             "The census of 33,735 records, the second-labeller check, the rubric, "
             f"and these {benchmarks} levels.",
         ),
+        (
+            "https://github.com/ktwu01/benchmark-first-exam",
+            "github.com",
+            "Code of the paper",
+            "The repository of Benchmarks' First Exam.",
+        ),
     )
     items = "".join(
         f'<li><a class="link-card" href="{esc(href)}" rel="noopener">'
