@@ -790,6 +790,14 @@ def test_a_day_is_titled_after_its_lead_benchmark():
     # LaTeX and markup are stripped from the name.
     tex = _lead_titles(day("V$^3$AST-Bench: Video Benchmarks", "x"), "2026-10-27")[0]
     assert "V3AST-Bench" in tex and "$" not in tex and "^" not in tex
+    # A math symbol in a name is written out, not dropped with its markup.
+    for card, name in (
+        ("$\\Delta\\tau$-Bench: x", "Δτ-Bench"),
+        ("$\\tau$-Rec-Books: x", "τ-Rec-Books"),
+        ("$\\mu$-Bench: x", "μ-Bench"),
+    ):
+        greek = _lead_titles(day(card, "x"), "2026-10-27")
+        assert name in greek[0] and name in greek[1] and "\\" not in greek[0]
     # A bare repository slug does not lead when a later pick has a proper name.
     named = _lead_titles(day("owner/kusaal-wikipedia-benchmark", "AgentBench: x"), "2026-08-22")[0]
     assert "AgentBench" in named and "kusaal" not in named
@@ -868,13 +876,28 @@ def test_the_description_comes_from_the_first_picks_summaries():
     # A short day keeps collecting: the rest of its summaries, the fallback,
     # then what every brief is.
     short = lead_description([("Alpha", "u", "Alpha shipped.")], "Fallback text.")
-    assert short.startswith("Alpha shipped. Fallback text. Benchmark Radar's daily brief")
+    assert short.startswith("Alpha shipped. Fallback text. ")
+    tail = short.removeprefix("Alpha shipped. Fallback text. ").removesuffix("…")
+    assert ABOUT.startswith(tail)
     assert DESCRIPTION_MINIMUM <= len(short) <= DESCRIPTION_LIMIT
     rest = lead_description([("A", "u", "Alpha shipped. " + "More detail here. " * 8)])
     assert rest.startswith("Alpha shipped. More detail here.") and ABOUT[:20] not in rest
     assert len(rest) >= DESCRIPTION_MINIMUM
     empty = lead_description([("A", "u", "")])
     assert empty == ABOUT and len(empty) >= DESCRIPTION_MINIMUM
+    # A long first summary does not crowd out the second and third picks.
+    long_picks = [
+        ("A", "u", "AlphaBench " + "measures planning " * 12 + "."),
+        ("B", "u", "BetaBench tests retrieval."),
+        ("C", "u", "GammaBench " + "audits grading " * 12 + "."),
+    ]
+    shared = lead_description(long_picks)
+    assert "AlphaBench" in shared and "BetaBench tests retrieval." in shared
+    assert "GammaBench" in shared
+    assert DESCRIPTION_MINIMUM <= len(shared) <= DESCRIPTION_LIMIT
+    # A long unbroken token is cut mid-token rather than dropped whole.
+    token = lead_description([("A", "u", "See " + "x" * 200 + ".")])
+    assert token.startswith("See xxx") and DESCRIPTION_MINIMUM <= len(token) <= DESCRIPTION_LIMIT
 
 
 def test_a_cited_benchmark_links_to_its_page_only_by_exact_url():

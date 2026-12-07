@@ -88,6 +88,29 @@ def _titled(entries: Any) -> list[tuple[str, str, str]]:
 # `_` is kept: it joins words in names such as `logic_conflict`, and stripping
 # it would hide that a name is a repository slug.
 _TEX_COMMAND = re.compile(r"\\[A-Za-z]+\*?")
+# A math symbol is part of a name, `$\tau$-Rec-Books` reads as τ-Rec-Books, so
+# it is written out before other commands are dropped.
+_GREEK = {
+    name: chr(code)
+    for names, start in (
+        (
+            "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi "
+            "omicron pi rho varsigma sigma tau upsilon phi chi psi omega",
+            0x3B1,
+        ),
+        (
+            "Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota Kappa Lambda Mu Nu Xi "
+            "Omicron Pi Rho _ Sigma Tau Upsilon Phi Chi Psi Omega",
+            0x391,
+        ),
+    )
+    for code, name in enumerate(names.split(), start)
+    if name != "_"
+}
+_GREEK |= {"varepsilon": "ε", "vartheta": "ϑ", "varphi": "φ", "varpi": "ϖ", "varrho": "ϱ"}
+_MATH_SYMBOL = re.compile(
+    r"\\(" + "|".join(sorted(_GREEK, key=len, reverse=True)) + r")(?![A-Za-z])"
+)
 _MARKUP = re.compile(r"</?[A-Za-z][^>]*>|[$^{}\\*`]")
 # A bare repository slug: lower-case words joined by `-`, `_` or `.`, such as
 # `kusaal-wikipedia-benchmark` or `qwen3.8-27b-benchmark-results`.
@@ -98,6 +121,8 @@ _REPOSITORY = re.compile(r"[\w.-]+/(?P<name>[\w.-]+)(?:\s+v?\d[\w.+-]*)?")
 TITLE_LIMIT = 60
 DESCRIPTION_MINIMUM = 140
 DESCRIPTION_LIMIT = 160
+# The most a cut at a word may give back before it cuts mid-word instead.
+_WORD_SLACK = 12
 # What every brief is, adapted from the brief index's description (blog.py):
 # the last text a short day's meta description draws on. On its own it fills
 # the 140-character minimum.
@@ -110,6 +135,7 @@ ABOUT = (
 
 def _plain(text: str) -> str:
     """Text without LaTeX commands, math delimiters or markup."""
+    text = _MATH_SYMBOL.sub(lambda match: _GREEK[match[1]], text)
     return " ".join(_MARKUP.sub("", _TEX_COMMAND.sub("", text)).split())
 
 
@@ -196,6 +222,36 @@ def _sentences(text: str) -> list[str]:
     return re.split(r"(?<=[.!?])\s", text) if text else []
 
 
+def _clip(text: str, length: int, *, at_word: bool = True) -> str:
+    """``text`` within ``length`` characters, ending in "…" when cut.
+
+    The cut falls at a word unless that would drop more than a few characters,
+    as before a long URL or hash; then it falls mid-word.
+    """
+    if len(text) <= length:
+        return text
+    cut = text[: length - 1]
+    head = cut.rsplit(" ", 1)[0].rstrip(" ,;:-") if at_word else cut
+    if len(head) < len(cut) - _WORD_SLACK:
+        head = cut
+    return head + "…"
+
+
+def _fit(parts: list[str], *, at_word: bool) -> str:
+    """The parts joined within 160 characters, each clipped to a shared cap.
+
+    The cap is the largest one that fits, so a short part keeps its whole
+    text and leaves room for the others, and no single long part crowds the
+    rest out of the description.
+    """
+    low, high = 1, max(len(part) for part in parts)
+    while low < high:
+        cap = (low + high + 1) // 2
+        joined = " ".join(_clip(part, cap, at_word=at_word) for part in parts)
+        low, high = (cap, high) if len(joined) <= DESCRIPTION_LIMIT else (low, cap - 1)
+    return " ".join(_clip(part, low, at_word=at_word) for part in parts)
+
+
 def lead_description(picks: list[tuple[str, str, str]], fallback: str = "") -> str:
     """A meta description from the first two or three picks' summaries (#1107).
 
@@ -203,21 +259,21 @@ def lead_description(picks: list[tuple[str, str, str]], fallback: str = "") -> s
     the description names what the day's lead items are rather than one
     briefing bullet. A day whose summaries come to fewer than 140 characters,
     the issue's lower bound, keeps adding text until it reaches 140: the rest
-    of the picks' summaries, then ``fallback``, then what every brief
-    is. It is clipped at a word to 160 characters, the length a
-    search result shows.
+    of the picks' summaries, then ``fallback``, then what every brief is.
+    Text past 160 characters, the length a search result shows, is shared out:
+    each part is clipped to the same cap, so every pick keeps a place.
     """
     summaries = [_sentences(pick[2]) for pick in picks]
-    sentences = [first for first, *_ in (s for s in summaries[:3] if s)]
+    parts = [first for first, *_ in (s for s in summaries[:3] if s)]
     more = [sentence for s in summaries[:3] for sentence in s[1:]]
     more += [sentence for s in summaries[3:] for sentence in s]
     more += [_plain(fallback)] if fallback else []
     more.append(ABOUT)
-    text = " ".join(sentences)
     for sentence in more:
-        if len(text) >= DESCRIPTION_MINIMUM:
+        if len(" ".join(parts)) >= DESCRIPTION_MINIMUM:
             break
-        text = f"{text} {sentence}".strip()
-    if len(text) <= DESCRIPTION_LIMIT:
-        return text
-    return text[: DESCRIPTION_LIMIT - 1].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+        parts.append(sentence)
+    text = _fit(parts, at_word=True)
+    # Cuts at words can each give back a few characters; if together they
+    # leave the text short, cut mid-word instead.
+    return text if len(text) >= DESCRIPTION_MINIMUM else _fit(parts, at_word=False)
