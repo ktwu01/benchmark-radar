@@ -2572,8 +2572,10 @@ benchmarks:
     aliases: ["BFSI-Bench", "BFSI Bench"]
     domain: professional
     url: https://www.ground-truth.in/benchmarks/bfsi-bench
-    # The page's "Updated 12 October 2026", the release the issue asks to index.
-    released: 2026-10-12
+    # No `released`: the results page's "Updated 12 October 2026" dates this
+    # release, not the benchmark, and an earlier Hugging Face release exists
+    # with no sourced publication date. The October date stays on the source
+    # document and the score rows.
     caveat: >-
       GroundTruth's fact-seeking benchmark on Indian banking, financial
       services and insurance rules: 200 questions on applying them to
