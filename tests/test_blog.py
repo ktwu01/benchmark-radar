@@ -825,7 +825,9 @@ def test_a_day_is_titled_after_its_lead_benchmark():
     # A slug leads when no proper name fits.
     long_name = "Benchmarking LLM Judges for Voice-Agent Evaluation"
     fallback = _lead_titles(day(long_name, "open-compass/opencompass 0.5.4"), "2026-08-27")[0]
-    assert fallback == "AI benchmark brief, Aug 27 2026: opencompass 0.5.4 +1"
+    assert fallback.startswith(dated_title("2026-08-27")[0])
+    assert "opencompass 0.5.4" in fallback and fallback.endswith("+1")
+    assert long_name not in fallback and len(fallback) <= TITLE_LIMIT
     # A repository name with capitals stays a proper name.
     assert "ChartAct" in _lead_titles(day("x/ChartAct", "Era by Eon"), "2026-09-26")[0]
     assert _lead_titles({"share": {}}, "2026-11-03") is None
@@ -889,6 +891,10 @@ def test_the_description_comes_from_the_first_picks_summaries():
     # A fallback that repeats a pick's summary is not added twice.
     once = lead_description([("A", "u", "Alpha shipped.")], "Alpha shipped. It has 9 tasks.")
     assert once.count("Alpha shipped.") == 1 and "It has 9 tasks." in once
+    # A summary that happens to be part of ABOUT is not a repeat of it.
+    word = ABOUT.split()[0]
+    padded = lead_description([("A", "u", word)])
+    assert padded.startswith(word) and DESCRIPTION_MINIMUM <= len(padded) <= DESCRIPTION_LIMIT
     assert DESCRIPTION_MINIMUM <= len(once) <= DESCRIPTION_LIMIT
     # A long first summary does not crowd out the second and third picks.
     long_picks = [

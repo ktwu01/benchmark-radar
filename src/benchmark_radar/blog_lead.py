@@ -222,6 +222,11 @@ def _sentences(text: str) -> list[str]:
     return re.split(r"(?<=[.!?])\s", text) if text else []
 
 
+def _same(sentence: str) -> str:
+    """A sentence reduced for comparison: case, spacing and end punctuation dropped."""
+    return " ".join(sentence.rstrip(" .!?…").casefold().split())
+
+
 def _clip(text: str, length: int, *, at_word: bool = True) -> str:
     """``text`` within ``length`` characters, ending in "…" when cut.
 
@@ -274,9 +279,9 @@ def lead_description(picks: list[tuple[str, str, str]], fallback: str = "") -> s
         if len(" ".join(parts)) >= DESCRIPTION_MINIMUM:
             break
         # The fallback is often the briefing bullet a card blurb was taken
-        # from, so a sentence already in the description is not added twice.
-        core = sentence.rstrip("…").strip()
-        if core and not any(core in part or part in core for part in parts):
+        # from, so a sentence the description already has is not added twice.
+        # Only a whole sentence counts as a repeat: ABOUT always pads.
+        if sentence is ABOUT or _same(sentence) not in {_same(part) for part in parts}:
             parts.append(sentence)
     text = _fit(parts, at_word=True)
     # Cuts at words can each give back a few characters; if together they
