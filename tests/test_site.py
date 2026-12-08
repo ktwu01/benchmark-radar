@@ -3477,10 +3477,11 @@ def test_a_zenodo_deposit_card_links_every_version():
     # A Zenodo DOI outside the verified deposit stays an ordinary link.
     assert deposit[0][1] == "https://zenodo.org/doi/10.5281/zenodo.23403673"
     deposit = deposit[1:]
+    # Each links Zenodo's own record page, which exists whoever minted its DOI.
     assert [href for _, href in deposit] == [
-        "https://doi.org/10.5281/zenodo.23912714",
-        "https://doi.org/10.5281/zenodo.23912715",
-        "https://doi.org/10.5281/zenodo.24538325",
+        "https://zenodo.org/records/23912714",
+        "https://zenodo.org/records/23912715",
+        "https://zenodo.org/records/24538325",
     ]
     # Each link reads differently, and a version's names its record.
     labels = [text for text, _ in deposit]

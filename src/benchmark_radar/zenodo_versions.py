@@ -327,6 +327,45 @@ def deposit_groups(items: Iterable[dict[str, Any]]) -> dict[str, str]:
     return groups
 
 
+def annotate_deposits(items: Iterable[dict[str, Any]]) -> int:
+    """Mark each record of a verified deposit with the deposit and its members.
+
+    ``record_identity`` (``zenodo-deposit:<concept>``) is shared by every
+    version, so search shows the deposit once; ``deposit_records`` lists the
+    deposit's verified member records, so the result can link each one.
+    Deposits come only from the map and from the concept a record's own
+    source named; nothing is matched by name, and no record is removed.
+    Used by the web build and by `QueryService` alike. Returns the number of
+    records marked.
+    """
+    items = list(items)
+    groups = deposit_groups(items)
+    versions: dict[str, list[dict[str, Any]]] = {}
+    for item in items:
+        deposit = groups.get(own_zenodo_record(item) or "")
+        if deposit:
+            item["record_identity"] = f"zenodo-deposit:{deposit}"
+            versions.setdefault(deposit, []).append(item)
+    for deposit, grouped in versions.items():
+        # A record that absorbed another version in a daily merge keeps that
+        # version's own version_of entry; its parent names this deposit.
+        absorbed = {
+            record
+            for item in grouped
+            for doi, concept in (item.get("version_of") or {}).items()
+            if (record := zenodo_record_id(doi))
+            and ZENODO_DOI_PREFIX in str(doi).casefold()
+            and zenodo_record_id(concept) == deposit
+        }
+        members = sorted(
+            {deposit, *absorbed, *(own_zenodo_record(item) or deposit for item in grouped)},
+            key=int,
+        )
+        for item in grouped:
+            item["deposit_records"] = members
+    return sum(len(grouped) for grouped in versions.values())
+
+
 def write_zenodo_versions(
     path: Path, versions: dict[str, str], unresolved: Iterable[str] = ()
 ) -> None:

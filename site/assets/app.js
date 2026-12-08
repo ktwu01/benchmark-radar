@@ -12056,7 +12056,7 @@ function linkHost(href) {
 }
 
 // One result stands for every version of a Zenodo deposit (#1367), so each
-// verified version's DOI and the deposit's "all versions" DOI get a link of
+// verified version and the deposit's "all versions" record get a link of
 // their own rather than collapsing into a single "Data" link. Only records
 // listed in deposit_records count; any other Zenodo DOI stays an ordinary link.
 const ZENODO_DOI = /^https?:\/\/(?:doi\.org|zenodo\.org\/doi)\/10\.5281\/zenodo\.(\d+)$/i;
@@ -12076,7 +12076,9 @@ function depositVersionLinks(item) {
     element("a", {
       text: `${record === deposit ? t("All versions") : t("Version {id}", { id: record })} ↗`,
       attrs: {
-        href: `https://doi.org/10.5281/zenodo.${record}`,
+        // Zenodo's own record page: a record whose DOI another registry
+        // assigned has no 10.5281/zenodo DOI to link.
+        href: `https://zenodo.org/records/${record}`,
         target: "_blank",
         rel: "noopener noreferrer",
       },

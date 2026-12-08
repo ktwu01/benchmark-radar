@@ -62,12 +62,7 @@ from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_talks import write_talks
 from .sources import github_release_title
-from .zenodo_versions import (
-    ZENODO_DOI_PREFIX,
-    deposit_groups,
-    own_zenodo_record,
-    zenodo_record_id,
-)
+from .zenodo_versions import annotate_deposits
 
 SCHEMA_VERSION = 2
 SUPPORTED_SCHEMA_VERSIONS = {1, SCHEMA_VERSION}
@@ -1946,41 +1941,11 @@ def mark_zenodo_deposits(dashboard: dict[str, Any]) -> int:
     Archive search keeps one result per record. A record is otherwise keyed by
     source and source ID, so each version of one deposit was its own result.
     Records sharing a ``record_identity`` are one result, on the archive and
-    search-index paths alike. Deposits are verified only: the map in
-    data/zenodo_versions.yml and the concept DOI a connector carried. Nothing
-    is matched by name, and each version keeps its own row and record page.
+    search-index paths alike; `QueryService` groups by the same annotation.
     """
-    items = [
+    return annotate_deposits(
         item for day in dashboard.get("days") or [] for item in day.get("evidence_items") or []
-    ]
-    groups = deposit_groups(items)
-    versions: dict[str, list[dict[str, Any]]] = {}
-    for item in items:
-        deposit = groups.get(own_zenodo_record(item) or "")
-        if deposit:
-            item["record_identity"] = f"zenodo-deposit:{deposit}"
-            versions.setdefault(deposit, []).append(item)
-    # Whichever version a result shows, it lists every version of its
-    # deposit: only records verified as members, never every Zenodo DOI a
-    # merge left among its links.
-    for deposit, grouped in versions.items():
-        # A record that absorbed another version in a daily merge keeps that
-        # version's own version_of entry; its parent names this deposit.
-        absorbed = {
-            record
-            for item in grouped
-            for doi, concept in (item.get("version_of") or {}).items()
-            if (record := zenodo_record_id(doi))
-            and ZENODO_DOI_PREFIX in str(doi).casefold()
-            and zenodo_record_id(concept) == deposit
-        }
-        members = sorted(
-            {deposit, *absorbed, *(own_zenodo_record(item) or deposit for item in grouped)},
-            key=int,
-        )
-        for item in grouped:
-            item["deposit_records"] = members
-    return sum(len(grouped) for grouped in versions.values())
+    )
 
 
 def rebuild_dashboard(

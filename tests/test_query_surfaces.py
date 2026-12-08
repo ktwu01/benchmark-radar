@@ -3325,3 +3325,42 @@ def test_cli_and_http_search_hide_only_copies_of_present_originals(tmp_path: Pat
         "HYUKI5/acme__cvdp-solo",
         "nvidia/cvdp-benchmark-dataset",
     ]
+
+
+def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path, monkeypatch) -> None:
+    # #1367: CLI and HTTP search group versions of one deposit as the site
+    # does, from the same annotation; unrelated records stay apart.
+    from benchmark_radar import zenodo_versions
+
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {"24538325": "23912714"})
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714"}))
+    paths = _catalog(tmp_path)
+    for day, record in ((3, "23912714"), (26, "24538325")):
+        generated_at = datetime(2026, 11, day, 8, tzinfo=UTC)
+        doi = f"https://doi.org/10.5281/zenodo.{record}"
+        write_snapshot(
+            RadarRun(
+                generated_at=generated_at,
+                since=generated_at - timedelta(days=1),
+                items=[
+                    RadarItem(
+                        source="DataCite",
+                        source_id=f"10.5281/zenodo.{record}",
+                        title="SigNest benchmark dataset",
+                        url=doi,
+                        published_at=generated_at - timedelta(hours=1),
+                        summary="Signal nesting benchmark.",
+                        categories=["benchmark"],
+                        artifact_urls=[doi],
+                    )
+                ],
+                health=[SourceHealth(source="datacite", ok=True, item_count=1, method="API")],
+            ),
+            paths.snapshots,
+        )
+
+    searched = QueryService(paths).search("signest", scope="radar", limit=10)
+    [row] = [record for record in searched["results"] if record["kind"] == "radar"]
+    assert row["source_id"] == "10.5281/zenodo.24538325"
+    assert row["record_identity"] == "zenodo-deposit:23912714"
+    assert row["deposit_records"] == ["23912714", "24538325"]

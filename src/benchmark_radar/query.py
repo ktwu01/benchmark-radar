@@ -21,6 +21,7 @@ from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
 from .snapshots import REQUIRED_SOURCES, load_snapshots
 from .url_hosts import url_on_host
+from .zenodo_versions import annotate_deposits
 
 if TYPE_CHECKING:
     from .related_work import ManuscriptContext
@@ -1513,6 +1514,14 @@ class QueryService:
         # Same filter as the site build (#1232), so a declared copy the web
         # search leaves out is not returned by CLI or HTTP search either.
         snapshots, _ = hide_copies_of_present_originals(self._load_snapshots())
+        # Versions of one Zenodo deposit are one result here as on the site
+        # (#1367): the same annotation, on copies so cached snapshots stay as
+        # they were loaded.
+        snapshots = [
+            {**snapshot, "evidence_items": [dict(item) for item in snapshot["evidence_items"]]}
+            for snapshot in snapshots
+        ]
+        annotate_deposits(item for snapshot in snapshots for item in snapshot["evidence_items"])
         for snapshot in snapshots:
             for item in snapshot["evidence_items"]:
                 source = str(item.get("source") or "")
@@ -1526,7 +1535,12 @@ class QueryService:
                         {"source": source, "source_id": source_id, "url": item.get("url")}
                     )
                 urls = [str(item.get("url") or ""), *(item.get("artifact_urls") or [])]
-                latest_by_identity[(source, identity)] = {
+                group = (
+                    ("zenodo-deposit", item["record_identity"])
+                    if item.get("record_identity")
+                    else (source, identity)
+                )
+                latest_by_identity[group] = {
                     "kind": "radar",
                     "key": f"radar:{source.casefold()}:{identity}",
                     "slug": None,
@@ -1561,6 +1575,14 @@ class QueryService:
                     ),
                     "has_size": False,
                     "snapshot_date": snapshot["date"],
+                    **(
+                        {
+                            "record_identity": item["record_identity"],
+                            "deposit_records": list(item["deposit_records"]),
+                        }
+                        if item.get("record_identity")
+                        else {}
+                    ),
                 }
         return list(latest_by_identity.values())
 
