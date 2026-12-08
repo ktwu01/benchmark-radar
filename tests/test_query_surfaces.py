@@ -3327,16 +3327,26 @@ def test_cli_and_http_search_hide_only_copies_of_present_originals(tmp_path: Pat
     ]
 
 
-def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path, monkeypatch) -> None:
+def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path) -> None:
     # #1367: CLI and HTTP search group versions of one deposit as the site
-    # does, from the same annotation; unrelated records stay apart.
-    from benchmark_radar import zenodo_versions
+    # does, from the same annotation and the map shipped with the data.
+    from dataclasses import replace
 
-    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {"24538325": "23912714"})
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714"}))
+    from benchmark_radar.zenodo_versions import write_zenodo_versions
+
     paths = _catalog(tmp_path)
-    for day, record in ((3, "23912714"), (26, "24538325")):
+    version_map = tmp_path / "installed" / "zenodo_versions.yml"
+    version_map.parent.mkdir()
+    write_zenodo_versions(version_map, {"24538325": "23912714"})
+    paths = replace(paths, zenodo_versions=version_map)
+    observations = (
+        (3, "DataCite", "10.5281/zenodo.23912714"),
+        (20, "Zenodo", "23912714"),
+        (26, "DataCite", "10.5281/zenodo.24538325"),
+    )
+    for day, source, source_id in observations:
         generated_at = datetime(2026, 11, day, 8, tzinfo=UTC)
+        record = source_id.rsplit(".", 1)[-1]
         doi = f"https://doi.org/10.5281/zenodo.{record}"
         write_snapshot(
             RadarRun(
@@ -3344,8 +3354,8 @@ def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path, monkeypatch) 
                 since=generated_at - timedelta(days=1),
                 items=[
                     RadarItem(
-                        source="DataCite",
-                        source_id=f"10.5281/zenodo.{record}",
+                        source=source,
+                        source_id=source_id,
                         title="SigNest benchmark dataset",
                         url=doi,
                         published_at=generated_at - timedelta(hours=1),
@@ -3354,13 +3364,21 @@ def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path, monkeypatch) 
                         artifact_urls=[doi],
                     )
                 ],
-                health=[SourceHealth(source="datacite", ok=True, item_count=1, method="API")],
+                health=[SourceHealth(source=source.casefold(), ok=True, item_count=1)],
             ),
             paths.snapshots,
         )
 
-    searched = QueryService(paths).search("signest", scope="radar", limit=10)
+    service = QueryService(paths)
+    searched = service.search("signest", scope="radar", limit=10)
     [row] = [record for record in searched["results"] if record["kind"] == "radar"]
     assert row["source_id"] == "10.5281/zenodo.24538325"
     assert row["record_identity"] == "zenodo-deposit:23912714"
     assert row["deposit_records"] == ["23912714", "24538325"]
+    # A source filter picks that source's version before the deposit is
+    # collapsed, so another provider's newer copy does not hide it.
+    [zenodo] = service.search("signest", scope="radar", limit=10, source="Zenodo")["results"]
+    assert zenodo["source_id"] == "23912714"
+    # Without the shipped map nothing is grouped: versions stay apart.
+    alone = replace(paths, zenodo_versions=tmp_path / "missing.yml")
+    assert QueryService(alone).search("signest", scope="radar", limit=10)["total_matches"] == 3

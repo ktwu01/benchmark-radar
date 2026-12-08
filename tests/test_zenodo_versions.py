@@ -33,7 +33,6 @@ SIGNEST = {"23912715": "23912714", "24538325": "23912714"}
 @pytest.fixture
 def signest_map(monkeypatch):
     monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: dict(SIGNEST))
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset(SIGNEST.values()))
 
 
 def _datacite(record: str, title: str = "SigNest benchmark dataset", **extra) -> dict:
@@ -223,7 +222,6 @@ def test_a_deleted_version_joins_through_the_concept_doi_it_stored(monkeypatch):
     # the map cannot hold it; its stored copy still links 23912714, a deposit
     # the map verifies through another version.
     monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {"24538325": "23912714"})
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714"}))
     stored = _datacite("23912715")
     stored["artifact_urls"].append("https://doi.org/10.5281/zenodo.23912714")
     # A record a lookup answered for (no parent) is its own deposit, links aside.
@@ -237,7 +235,9 @@ def test_a_deleted_version_joins_through_the_concept_doi_it_stored(monkeypatch):
     other = _datacite("23912716")
     other["artifact_urls"].append("https://doi.org/10.5281/zenodo.99")
     assert zenodo_versions.record_deposit(other) is None
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714", "5"}))
+    monkeypatch.setattr(
+        zenodo_versions, "_default_versions", lambda: {"24538325": "23912714", "6": "5"}
+    )
     stored["artifact_urls"].append("https://doi.org/10.5281/zenodo.5")
     assert zenodo_versions.record_deposit(stored) is None
 
@@ -246,7 +246,6 @@ def test_a_deposit_collected_after_the_backfill_is_one_result(monkeypatch):
     # The map knows neither record: the connector named the version's deposit
     # in version_of, and that alone joins it to the concept record.
     monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
     version = _datacite("30000002", title="NewBench")
     version["version_of"] = {_doi("30000002"): _doi("30000001")}
     concept = _datacite("30000001", title="NewBench")
@@ -260,7 +259,6 @@ def test_a_daily_merge_of_two_versions_keeps_its_deposit(monkeypatch):
     # Two versions merged in one run carry the concept and the absorbed
     # version among their links; version_of still names each one's deposit.
     monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
     merged = _datacite("30000003")
     merged["artifact_urls"] += [
         "https://doi.org/10.5281/zenodo.30000001",
@@ -285,7 +283,6 @@ def test_links_a_merge_left_behind_are_not_a_deposit(monkeypatch):
     # deposit, in a daily merge: it carries that record's links and its
     # version_of entry, but both describe 23403674, not 23422659.
     monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
     monkeypatch.setattr(zenodo_versions, "_default_unresolved", lambda: frozenset())
     results = _datacite("23422659")
     results["artifact_urls"] += [_doi("23403673"), _doi("23403674")]

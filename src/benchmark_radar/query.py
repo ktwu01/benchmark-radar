@@ -21,7 +21,12 @@ from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
 from .snapshots import REQUIRED_SOURCES, load_snapshots
 from .url_hosts import url_on_host
-from .zenodo_versions import annotate_deposits
+from .zenodo_versions import (
+    DEFAULT_ZENODO_VERSIONS_PATH,
+    VersionMap,
+    annotate_deposits,
+    load_version_map,
+)
 
 if TYPE_CHECKING:
     from .related_work import ManuscriptContext
@@ -118,6 +123,8 @@ class QueryPaths:
     index: Path = DEFAULT_INDEX_PATH
     shards: Path = DEFAULT_SHARD_DIR
     snapshots: Path = DEFAULT_SNAPSHOT_DIR
+    # Zenodo versions -> deposit (#1367); shipped in each data release.
+    zenodo_versions: Path = DEFAULT_ZENODO_VERSIONS_PATH
     data_version: str | None = None
     generated_at: str | None = None
     synced_at: str | None = None
@@ -1427,6 +1434,7 @@ class QueryService:
         self._index: dict[str, Any] | None = None
         self._snapshots: list[dict[str, Any]] | None = None
         self._validated_shards: int | None = None
+        self._zenodo_version_map: VersionMap | None = None
 
     def _load_index(self) -> dict[str, Any]:
         if self._index is None:
@@ -1509,19 +1517,28 @@ class QueryService:
         self._validate_detail_shards()
         return index
 
+    def _version_map(self) -> VersionMap:
+        if self._zenodo_version_map is None:
+            self._zenodo_version_map = load_version_map(self.paths.zenodo_versions)
+        return self._zenodo_version_map
+
     def _radar_candidates(self) -> list[dict[str, Any]]:
         latest_by_identity: dict[tuple[str, str], dict[str, Any]] = {}
         # Same filter as the site build (#1232), so a declared copy the web
         # search leaves out is not returned by CLI or HTTP search either.
         snapshots, _ = hide_copies_of_present_originals(self._load_snapshots())
         # Versions of one Zenodo deposit are one result here as on the site
-        # (#1367): the same annotation, on copies so cached snapshots stay as
-        # they were loaded.
+        # (#1367): each row carries the same annotation, on copies so cached
+        # snapshots stay as they were loaded, and search() keeps one row per
+        # deposit after its filters, as the site does.
         snapshots = [
             {**snapshot, "evidence_items": [dict(item) for item in snapshot["evidence_items"]]}
             for snapshot in snapshots
         ]
-        annotate_deposits(item for snapshot in snapshots for item in snapshot["evidence_items"])
+        annotate_deposits(
+            (item for snapshot in snapshots for item in snapshot["evidence_items"]),
+            self._version_map(),
+        )
         for snapshot in snapshots:
             for item in snapshot["evidence_items"]:
                 source = str(item.get("source") or "")
@@ -1535,12 +1552,7 @@ class QueryService:
                         {"source": source, "source_id": source_id, "url": item.get("url")}
                     )
                 urls = [str(item.get("url") or ""), *(item.get("artifact_urls") or [])]
-                group = (
-                    ("zenodo-deposit", item["record_identity"])
-                    if item.get("record_identity")
-                    else (source, identity)
-                )
-                latest_by_identity[group] = {
+                latest_by_identity[(source, identity)] = {
                     "kind": "radar",
                     "key": f"radar:{source.casefold()}:{identity}",
                     "slug": None,
@@ -1674,8 +1686,28 @@ class QueryService:
         weak_filtered_count = 0
         filter_excluded_match_count = 0
         query_token_set = set(query_tokens)
+        # A Zenodo deposit is one result (#1367): among its versions that pass
+        # the filters, the latest observation stands for it, so a filter on
+        # one provider still finds that provider's version.
+        deposit_rows: dict[str, dict[str, Any]] = {}
         for document in corpus.documents:
             record = document.record
+            identity = record.get("record_identity")
+            if identity and _matches_filter(record, filters):
+                current = deposit_rows.get(identity)
+                if current is None or str(record.get("snapshot_date") or "") >= str(
+                    current.get("snapshot_date") or ""
+                ):
+                    deposit_rows[identity] = record
+        for document in corpus.documents:
+            record = document.record
+            identity = record.get("record_identity")
+            if (
+                identity
+                and deposit_rows.get(identity) is not record
+                and _matches_filter(record, filters)
+            ):
+                continue
             if not _matches_filter(record, filters):
                 # The filter hid this record before overlap was tracked, so
                 # a name hit outside the filter looked like no record

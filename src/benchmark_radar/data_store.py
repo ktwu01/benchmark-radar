@@ -132,6 +132,7 @@ class DataStore:
             index=current / "benchmark-index.json",
             shards=current / "benchmarks",
             snapshots=current / "snapshots",
+            zenodo_versions=current / "zenodo_versions.yml",
             data_version=state["data_version"],
             generated_at=state.get("generated_at"),
             synced_at=state.get("synced_at"),
@@ -457,6 +458,7 @@ class DataStore:
                     index=staging / "benchmark-index.json",
                     shards=staging / "benchmarks",
                     snapshots=staging / "snapshots",
+                    zenodo_versions=staging / "zenodo_versions.yml",
                 )
                 staged_status = QueryService(staged_paths).status()
                 if staged_status["status"] != "ok":

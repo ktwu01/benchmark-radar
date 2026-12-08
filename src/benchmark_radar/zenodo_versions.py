@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterable
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -237,14 +238,31 @@ def _default_versions() -> dict[str, str]:
     return load_zenodo_versions()
 
 
+@dataclass(frozen=True)
+class VersionMap:
+    """The committed map's evidence: version -> concept, and unresolved records."""
+
+    versions: dict[str, str]
+    unresolved: frozenset[str]
+
+    @property
+    def concepts(self) -> frozenset[str]:
+        return frozenset(self.versions.values())
+
+
+def load_version_map(path: Path) -> VersionMap:
+    """The map at ``path``, as an installed data version ships it."""
+    return VersionMap(load_zenodo_versions(path), load_unresolved(path))
+
+
+def _default_map() -> VersionMap:
+    """The checkout's data/zenodo_versions.yml."""
+    return VersionMap(_default_versions(), _default_unresolved())
+
+
 def concept_record(record: str) -> str | None:
     """The concept record of a Zenodo version, from the committed map."""
     return _default_versions().get(record)
-
-
-@lru_cache(maxsize=1)
-def _default_concepts() -> frozenset[str]:
-    return frozenset(_default_versions().values())
 
 
 def carried_concept(item: dict[str, Any]) -> str | None:
@@ -265,7 +283,9 @@ def carried_concept(item: dict[str, Any]) -> str | None:
     return None
 
 
-def _linked_concept(item: dict[str, Any], concepts: frozenset[str]) -> str | None:
+def _linked_concept(
+    item: dict[str, Any], concepts: frozenset[str], unresolved: frozenset[str]
+) -> str | None:
     """The one known deposit a stored record links to among its own links.
 
     A record the last lookup run listed as unresolved, as SigNest's 23912715
@@ -277,7 +297,7 @@ def _linked_concept(item: dict[str, Any], concepts: frozenset[str]) -> str | Non
     record = own_zenodo_record(item)
     # A record DataCite or Zenodo answered for is settled by that answer: no
     # parent there means it is its own deposit, whatever a merge linked.
-    if record not in _default_unresolved():
+    if record not in unresolved:
         return None
     linked = {
         other
@@ -290,26 +310,34 @@ def _linked_concept(item: dict[str, Any], concepts: frozenset[str]) -> str | Non
     return next(iter(linked)) if len(linked) == 1 else None
 
 
-def record_deposit(item: dict[str, Any], concepts: frozenset[str] = frozenset()) -> str | None:
+def record_deposit(
+    item: dict[str, Any],
+    concepts: frozenset[str] = frozenset(),
+    version_map: VersionMap | None = None,
+) -> str | None:
     """The concept record of this record's Zenodo deposit, if verified.
 
     In order: the version map, the concept the record's source named, the
     record itself when it is a known concept, and the one known concept its
     stored links name. ``concepts`` adds deposits other records' sources
-    named. Any other record, Zenodo or not, gives None.
+    named. ``version_map`` defaults to the checkout's map. Any other record,
+    Zenodo or not, gives None.
     """
+    evidence = version_map or _default_map()
     record = own_zenodo_record(item)
     if not record:
         return None
-    if concept := concept_record(record) or carried_concept(item):
+    if concept := evidence.versions.get(record) or carried_concept(item):
         return concept
-    known = _default_concepts() | concepts
+    known = evidence.concepts | concepts
     if record in known:
         return record
-    return _linked_concept(item, known)
+    return _linked_concept(item, known, evidence.unresolved)
 
 
-def deposit_groups(items: Iterable[dict[str, Any]]) -> dict[str, str]:
+def deposit_groups(
+    items: Iterable[dict[str, Any]], version_map: VersionMap | None = None
+) -> dict[str, str]:
     """Each Zenodo record in a verified deposit -> that deposit's concept.
 
     Deposits come from the map and from the concept DOIs connectors carried,
@@ -321,13 +349,15 @@ def deposit_groups(items: Iterable[dict[str, Any]]) -> dict[str, str]:
     groups: dict[str, str] = {}
     for item in items:
         record = own_zenodo_record(item)
-        deposit = record_deposit(item, concepts)
+        deposit = record_deposit(item, concepts, version_map)
         if record and deposit:
             groups[record] = deposit
     return groups
 
 
-def annotate_deposits(items: Iterable[dict[str, Any]]) -> int:
+def annotate_deposits(
+    items: Iterable[dict[str, Any]], version_map: VersionMap | None = None
+) -> int:
     """Mark each record of a verified deposit with the deposit and its members.
 
     ``record_identity`` (``zenodo-deposit:<concept>``) is shared by every
@@ -335,11 +365,12 @@ def annotate_deposits(items: Iterable[dict[str, Any]]) -> int:
     deposit's verified member records, so the result can link each one.
     Deposits come only from the map and from the concept a record's own
     source named; nothing is matched by name, and no record is removed.
-    Used by the web build and by `QueryService` alike. Returns the number of
-    records marked.
+    Used by the web build and by `QueryService` alike; an installed data
+    version passes the map it shipped with. Returns the number of records
+    marked.
     """
     items = list(items)
-    groups = deposit_groups(items)
+    groups = deposit_groups(items, version_map)
     versions: dict[str, list[dict[str, Any]]] = {}
     for item in items:
         deposit = groups.get(own_zenodo_record(item) or "")
