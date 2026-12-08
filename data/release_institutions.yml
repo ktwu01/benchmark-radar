@@ -34,35 +34,6 @@ papers:
     institutions:
     - King Abdullah University of Science and Technology
     - Miami University
-  '2609.06245':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7212029130
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of California, Los Angeles
-  '2609.07369':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7212083156
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Ukrainian Catholic University
-    - Czech Technical University in Prague
-    - National Academy of Sciences of Ukraine
-    - Institute of Software Systems
-  '2609.08126':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7212020693
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of Michigan
-  '2609.08149':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7212059813
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Shanghai Artificial Intelligence Laboratory
-    - East China Normal University
-    - Fudan University
   '2609.09264':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7212133990
@@ -2087,3 +2058,32 @@ papers:
     institutions:
     - University of Pisa
     - Institute for Computational Linguistics “A. Zampolli”
+  '2612.07598':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7247618544
+    retrieved_at: '2026-12-08'
+    institutions:
+    - Czech Technical University in Prague
+  '2612.10041':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.10041
+    retrieved_at: '2026-12-08'
+    institutions:
+    - SpeakLeash
+    - Azurro
+    - Jagiellonian University
+    - Enelpol
+  '2612.10884':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.10884
+    retrieved_at: '2026-12-08'
+    institutions:
+    - NVIDIA
+    - EPFL
+  '2612.11702':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.11702
+    retrieved_at: '2026-12-08'
+    institutions:
+    - ARC Lab, Tencent IEG Independent Researcher Tsinghua University
+    - Shanghai Jiao Tong University
