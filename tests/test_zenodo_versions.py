@@ -222,7 +222,10 @@ def test_the_fetch_script_writes_links_and_reports_failures(tmp_path, monkeypatc
     monkeypatch.setattr(
         script,
         "load_snapshots",
-        lambda _: [{"evidence_items": [_datacite("24538325"), _datacite("23912714")]}, {}],
+        lambda _: [
+            {"evidence_items": [_datacite("24538325"), _datacite("23912714")]},
+            {"evidence_items": [_datacite("23912715")]},
+        ],
     )
 
     calls = []
@@ -234,18 +237,40 @@ def test_the_fetch_script_writes_links_and_reports_failures(tmp_path, monkeypatc
             assert '"10.5281/zenodo.24538325"' in params["query"]
             entry = _datacite_payload(("IsVersionOf", "DOI", "10.5281/zenodo.23912714"))
             return {"data": [{"id": "10.5281/zenodo.24538325", **entry["data"]}]}
+        if url == zenodo_versions.ZENODO_RECORD_URL.format(record="23912715"):
+            # DataCite no longer has it; Zenodo's own record names its deposit.
+            return {"id": 23912715, "conceptrecid": "23912714"}
         raise OSError("unavailable")
 
     monkeypatch.setattr(script, "get_json", get_json)
     output = tmp_path / "zenodo_versions.yml"
     arguments = ["--snapshots", str(snapshots), "--output", str(output), "--delay", "0"]
     assert script.main(arguments) == 0
-    assert load_zenodo_versions(output) == {"24538325": "23912714"}
-    assert "unresolved: 23912714" in capsys.readouterr().err
-    assert calls == [
-        zenodo_versions.DATACITE_SEARCH_URL,
-        zenodo_versions.DATACITE_DOI_URL.format(record="23912714"),
-    ]
+    assert load_zenodo_versions(output) == {"23912715": "23912714", "24538325": "23912714"}
+    errors = capsys.readouterr().err
+    assert "unresolved: 23912714" in errors and "unresolved: 23912715" not in errors
+    assert calls[0] == zenodo_versions.DATACITE_SEARCH_URL
+    assert sorted(calls[1:]) == sorted(
+        [
+            zenodo_versions.DATACITE_DOI_URL.format(record="23912714"),
+            zenodo_versions.ZENODO_RECORD_URL.format(record="23912714"),
+            zenodo_versions.DATACITE_DOI_URL.format(record="23912715"),
+            zenodo_versions.ZENODO_RECORD_URL.format(record="23912715"),
+        ]
+    )
+
+
+def test_zenodos_record_names_the_deposit_when_datacite_has_none():
+    version = zenodo_versions.zenodo_answer(
+        {"id": 23912715, "conceptrecid": "23912714"}, "23912715"
+    )
+    assert concept_from_datacite(version, "23912715") == "23912714"
+    concept = zenodo_versions.zenodo_answer(
+        {"id": 23912714, "conceptrecid": "23912714"}, "23912714"
+    )
+    assert concept_from_datacite(concept, "23912714") is None
+    with pytest.raises(ZenodoVersionsError):
+        zenodo_versions.zenodo_answer({"id": 1, "conceptrecid": "2"}, "3")
 
 
 def test_a_search_answer_counts_only_for_records_it_returns_with_relations():

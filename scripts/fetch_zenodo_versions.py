@@ -7,7 +7,8 @@ dates: rerunning over the same evidence leaves the file unchanged, so its diff
 shows only what is new.
 
 Records are asked for 100 at a time through DataCite's search; a record a
-search does not return is then looked up on its own. A failed lookup keeps the
+search does not return is then looked up on its own, at DataCite and, if
+DataCite has no record for it, in Zenodo's own record API. A failed lookup keeps the
 link the file already has and is listed at the end as unresolved; rerun to
 retry it. Snapshots are only read, never rewritten.
 
@@ -31,12 +32,14 @@ from benchmark_radar.zenodo_versions import (
     DATACITE_DOI_URL,
     DATACITE_SEARCH_URL,
     DEFAULT_ZENODO_VERSIONS_PATH,
+    ZENODO_RECORD_URL,
     batch_query,
     load_zenodo_versions,
     refresh_versions,
     snapshot_record_ids,
     split_batch,
     write_zenodo_versions,
+    zenodo_answer,
 )
 
 USER_AGENT = "benchmark-radar/zenodo-versions (+https://github.com/ktwu01/benchmark-radar)"
@@ -95,8 +98,16 @@ def main(argv: list[str] | None = None) -> int:
         time.sleep(args.delay)
         try:
             answer = get_json(DATACITE_DOI_URL.format(record=record), headers=HEADERS, attempts=3)
-        except Exception as error:  # noqa: BLE001 - reported as unresolved below
-            answer = error
+        except Exception:  # noqa: BLE001 - Zenodo's own record is asked next
+            try:
+                payload = get_json(
+                    ZENODO_RECORD_URL.format(record=record),
+                    headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+                    attempts=3,
+                )
+                answer = zenodo_answer(payload, record)
+            except Exception as error:  # noqa: BLE001 - reported as unresolved below
+                answer = error
         with lock:
             done += 1
             if done % 250 == 0:

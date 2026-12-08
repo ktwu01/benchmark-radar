@@ -34,6 +34,7 @@ SCHEMA_VERSION = 1
 ZENODO_DOI_PREFIX = "10.5281/zenodo."
 DATACITE_DOI_URL = "https://api.datacite.org/dois/10.5281/zenodo.{record}"
 DATACITE_SEARCH_URL = "https://api.datacite.org/dois"
+ZENODO_RECORD_URL = "https://zenodo.org/api/records/{record}"
 BATCH_SIZE = 100
 
 _ZENODO_DOI = re.compile(r"10\.5281/zenodo\.(\d+)")
@@ -134,6 +135,32 @@ def split_batch(payload: Any) -> dict[str, dict[str, Any]]:
         if record and isinstance(attributes, dict) and "relatedIdentifiers" in attributes:
             answers[record] = {"data": {"attributes": attributes}}
     return answers
+
+
+def zenodo_answer(payload: Any, record: str) -> dict[str, Any]:
+    """Zenodo's own record as an answer `concept_from_datacite` reads.
+
+    Zenodo's API gives each record's ``conceptrecid``: the deposit's "all
+    versions" record. It is asked only when DataCite has no record for the
+    DOI. A record that is its own concept has no parent.
+    """
+    if not isinstance(payload, dict) or str(payload.get("id") or "") != record:
+        raise ZenodoVersionsError(f"Zenodo response is not record {record}")
+    concept = zenodo_record_id(payload.get("conceptrecid"))
+    if not concept:
+        raise ZenodoVersionsError(f"Zenodo record {record} has no conceptrecid")
+    relations = (
+        []
+        if concept == record
+        else [
+            {
+                "relationType": "IsVersionOf",
+                "relatedIdentifierType": "DOI",
+                "relatedIdentifier": f"{ZENODO_DOI_PREFIX}{concept}",
+            }
+        ]
+    )
+    return {"data": {"attributes": {"relatedIdentifiers": relations}}}
 
 
 def refresh_versions(
