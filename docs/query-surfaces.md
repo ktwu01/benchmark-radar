@@ -30,9 +30,10 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   description only (issue #432): generic prose words must not fill every
   slot while the rarer query words match nothing. BM25F is the primary
   retrieval score. Exact/prefix/token-sequence name matches and
-  non-name contiguous phrases are bounded, query-IDF-scaled boosts; lexical
-  coverage is only a tie-breaker and explanation because BM25F already rewards
-  additional matched terms. Every result must expose matched and missing tokens,
+  non-name contiguous phrases are bounded, query-IDF-scaled boosts. Results
+  are ordered first by the number of missing query tokens, so full matches rank
+  above partial ones (issue #1457), then by BM25F; IDF coverage is a
+  tie-breaker and explanation. Every result must expose matched and missing tokens,
   fields, coverage, `retrieval_score`, `idf_coverage`, and score components.
   `full_matches_found` means at least one candidate covers every query token,
   `partial_candidates_only` preserves weaker evidence without claiming an answer,

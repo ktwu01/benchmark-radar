@@ -238,3 +238,30 @@ def test_issue_883_queries_return_records_on_the_published_catalog():
     names = {item["key"]: item["name"] for item in records}
     first_page = [names[key] for key in site["human"]["keys"][:50]]
     assert "Humanity's Last Exam" in first_page
+
+
+def test_full_matches_rank_above_partial_matches():
+    # Issue #1457: "benchmarks plateau" listed Tibetan and Loess Plateau
+    # datasets, which share only the rare word, above every record that
+    # matched both words. A record matching every query token now ranks
+    # first on both implementations; the partial ones stay in the results.
+    filler = " ".join(f"word{n}" for n in range(40))
+    records = [
+        record(
+            "full",
+            "Scaling Study",
+            description=f"When agent benchmarks plateau, scaling stops paying. {filler}",
+        ),
+        record("tibet", "Tibetan Plateau lake area", description="Plateau lake dataset."),
+        record("loess", "Loess Plateau soil moisture", description="Plateau soil dataset."),
+        *(
+            record(f"bench{n}", f"Bench {n}", description=f"Benchmarks for task {n}.")
+            for n in range(6)
+        ),
+    ]
+    query = "benchmarks plateau"
+    service = service_ranking(records, query)
+    assert service["full"] and set(service["keys"]) - set(service["full"])
+    full_count = len(service["full"])
+    assert service["keys"][:full_count] == service["full"]
+    assert site_ranking(records, [query])[query] == service

@@ -48,8 +48,12 @@ Search has three explicit stages:
    prefix match, so `human` ranks Humanity's Last Exam on the first page. A partial
    word counts as a matched token and no record leaves the corpus.
 3. Candidates are returned with the evidence an agent needs to make the final
-   relevance and suitability judgment. Weighted query coverage is a tie-breaker and
-   explanation, never an eligibility gate or an additive score component.
+   relevance and suitability judgment. Records are ordered first by how many
+   query tokens they miss, so every full match ranks above every partial one
+   (issue #1457: one rare word repeated in long dataset descriptions outscored
+   every record matching both words). BM25F orders records within that. Weighted
+   query coverage is a tie-breaker and explanation, never an eligibility gate or
+   an additive score component; partial matches stay in the results.
 
 The response exposes `candidate_count`, `total_matches`, `weak_filtered_count`,
 `filter_excluded_match_count`, `full_match_count`, `partial_match_count`, `search_status`, `decision`, `decision_reason`, policy

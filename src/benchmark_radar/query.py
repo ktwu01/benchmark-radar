@@ -1389,6 +1389,12 @@ def _match(
         1 for field in ("publisher", "released", "modality") if record.get(field) not in (None, "")
     ) + sum(1 for field in ("has_paper", "has_repo", "has_dataset") if record.get(field))
     sort_key = (
+        # Issue #1457: a record that matches every query token ranks above
+        # one that misses some, whatever its BM25F score. Partial matches
+        # stay in the results, ordered by how many tokens they miss; a long
+        # dataset description repeating one rare token can no longer
+        # outscore every full match.
+        len(query_token_set - matched_tokens),
         -retrieval_score,
         -idf_coverage,
         name_tier,
