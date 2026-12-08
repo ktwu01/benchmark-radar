@@ -211,6 +211,21 @@ def test_archive_search_shows_one_result_per_deposit_with_every_version_doi(sign
     assert len(leaderboards) == 2
 
 
+def test_a_deleted_version_joins_through_the_concept_doi_it_stored(signest_map, monkeypatch):
+    # Zenodo has deleted 23912715 (410) and DataCite no longer lists it, so
+    # the map cannot hold it; its stored copy still names 23912714.
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {"24538325": "23912714"})
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714"}))
+    stored = _datacite("23912715")
+    stored["artifact_urls"].append("https://doi.org/10.5281/zenodo.23912714")
+    assert zenodo_versions.record_deposit(stored) == "23912714"
+    # A record naming no concept, or two, is not joined.
+    assert zenodo_versions.record_deposit(_datacite("23912716")) is None
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714", "5"}))
+    stored["artifact_urls"].append("https://doi.org/10.5281/zenodo.5")
+    assert zenodo_versions.record_deposit(stored) is None
+
+
 def test_the_fetch_script_writes_links_and_reports_failures(tmp_path, monkeypatch, capsys):
     spec = importlib.util.spec_from_file_location(
         "fetch_zenodo_versions", ROOT / "scripts" / "fetch_zenodo_versions.py"

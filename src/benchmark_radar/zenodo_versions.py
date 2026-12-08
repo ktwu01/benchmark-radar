@@ -231,12 +231,29 @@ def record_deposit(item: dict[str, Any]) -> str | None:
     """The concept record of a Zenodo or DataCite record's deposit, if known.
 
     A listed version gives its concept; a concept record that some listed
-    version names gives itself. Any other record, Zenodo or not, gives None.
+    version names gives itself. A record Zenodo has since deleted cannot be
+    looked up, but its stored copy may still name its deposit's concept DOI
+    among its own links, as SigNest's 23912715 does; that exact link counts
+    too. Any other record, Zenodo or not, gives None.
     """
     record = _own_record(item)
     if not record:
         return None
-    return concept_record(record) or (record if record in _default_concepts() else None)
+    concepts = _default_concepts()
+    if concept := concept_record(record) or (record if record in concepts else None):
+        return concept
+    linked = sorted(
+        {
+            linked
+            for url in item.get("artifact_urls") or []
+            if (linked := zenodo_record_id(url))
+            and ZENODO_DOI_PREFIX in str(url).casefold()
+            and linked in concepts
+        },
+        key=int,
+    )
+    # Two different deposits named by one record is no exact link to either.
+    return linked[0] if len(linked) == 1 else None
 
 
 def write_zenodo_versions(path: Path, versions: dict[str, str]) -> None:
