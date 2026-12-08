@@ -225,9 +225,15 @@ def test_the_fetch_script_writes_links_and_reports_failures(tmp_path, monkeypatc
         lambda _: [{"evidence_items": [_datacite("24538325"), _datacite("23912714")]}, {}],
     )
 
-    def get_json(url, **_):
-        if url.endswith("24538325"):
-            return _datacite_payload(("IsVersionOf", "DOI", "10.5281/zenodo.23912714"))
+    calls = []
+
+    def get_json(url, params=None, **_):
+        calls.append(url)
+        if url == zenodo_versions.DATACITE_SEARCH_URL:
+            # The search answers one record; the other is looked up alone.
+            assert '"10.5281/zenodo.24538325"' in params["query"]
+            entry = _datacite_payload(("IsVersionOf", "DOI", "10.5281/zenodo.23912714"))
+            return {"data": [{"id": "10.5281/zenodo.24538325", **entry["data"]}]}
         raise OSError("unavailable")
 
     monkeypatch.setattr(script, "get_json", get_json)
@@ -236,3 +242,27 @@ def test_the_fetch_script_writes_links_and_reports_failures(tmp_path, monkeypatc
     assert script.main(arguments) == 0
     assert load_zenodo_versions(output) == {"24538325": "23912714"}
     assert "unresolved: 23912714" in capsys.readouterr().err
+    assert calls == [
+        zenodo_versions.DATACITE_SEARCH_URL,
+        zenodo_versions.DATACITE_DOI_URL.format(record="23912714"),
+    ]
+
+
+def test_a_search_answer_counts_only_for_records_it_returns_with_relations():
+    query = zenodo_versions.batch_query(["1", "24538325"])
+    assert query["query"] == 'doi:("10.5281/zenodo.1" OR "10.5281/zenodo.24538325")'
+    version = _datacite_payload(("IsVersionOf", "DOI", "10.5281/zenodo.23912714"))["data"]
+    answers = zenodo_versions.split_batch(
+        {
+            "data": [
+                {"id": "10.5281/zenodo.24538325", **version},
+                # No relatedIdentifiers field: not an answer, so not "no parent".
+                {"id": "10.5281/zenodo.1", "attributes": {}},
+                {"id": "10.1234/other", "attributes": {"relatedIdentifiers": []}},
+            ]
+        }
+    )
+    assert list(answers) == ["24538325"]
+    assert concept_from_datacite(answers["24538325"], "24538325") == "23912714"
+    with pytest.raises(ZenodoVersionsError):
+        zenodo_versions.split_batch({"errors": [{"title": "bad query"}]})

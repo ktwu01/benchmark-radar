@@ -33,6 +33,8 @@ DEFAULT_ZENODO_VERSIONS_PATH = Path("data/zenodo_versions.yml")
 SCHEMA_VERSION = 1
 ZENODO_DOI_PREFIX = "10.5281/zenodo."
 DATACITE_DOI_URL = "https://api.datacite.org/dois/10.5281/zenodo.{record}"
+DATACITE_SEARCH_URL = "https://api.datacite.org/dois"
+BATCH_SIZE = 100
 
 _ZENODO_DOI = re.compile(r"10\.5281/zenodo\.(\d+)")
 
@@ -101,6 +103,37 @@ def concept_from_datacite(payload: Any, record: str) -> str | None:
         if concept and concept != record:
             return concept
     return None
+
+
+def batch_query(records: list[str]) -> dict[str, str]:
+    """DataCite search parameters asking for ``records`` in one request."""
+    dois = " OR ".join(f'"{ZENODO_DOI_PREFIX}{record}"' for record in records)
+    return {
+        "query": f"doi:({dois})",
+        "page[size]": str(len(records)),
+        "fields[dois]": "relatedIdentifiers",
+    }
+
+
+def split_batch(payload: Any) -> dict[str, dict[str, Any]]:
+    """A DataCite search response as one single-record response per record.
+
+    Each answer has the shape `concept_from_datacite` reads. A record the
+    search did not return is absent, never read as having no parent.
+    """
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+        raise ZenodoVersionsError("DataCite search response must list data")
+    answers: dict[str, dict[str, Any]] = {}
+    for entry in payload["data"]:
+        if not isinstance(entry, dict):
+            continue
+        doi = str(entry.get("id") or (entry.get("attributes") or {}).get("doi") or "")
+        record = zenodo_record_id(doi) if doi.casefold().startswith(ZENODO_DOI_PREFIX) else None
+        attributes = entry.get("attributes")
+        # Without the relatedIdentifiers field there is no answer to read.
+        if record and isinstance(attributes, dict) and "relatedIdentifiers" in attributes:
+            answers[record] = {"data": {"attributes": attributes}}
+    return answers
 
 
 def refresh_versions(
