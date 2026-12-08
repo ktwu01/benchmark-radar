@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import ssl
 import urllib.error
 import urllib.request
 import zipfile
@@ -17,6 +18,8 @@ from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import urlsplit
+
+import certifi
 
 from . import __version__
 from .data_release import DATA_RELEASE_SCHEMA_VERSION
@@ -209,9 +212,19 @@ class DataStore:
             lock_path.unlink(missing_ok=True)
 
     def _open(self, request: urllib.request.Request, *, allow_not_modified: bool = False):
-        opener = self.urlopen or urllib.request.urlopen
         try:
-            response = opener(request, timeout=60)
+            if self.urlopen is not None:
+                response = self.urlopen(request, timeout=60)
+            else:
+                # certifi's CA bundle, as http.py uses: python.org's macOS
+                # Python has no system CA store until its "Install
+                # Certificates" step is run, so init and sync failed with
+                # CERTIFICATE_VERIFY_FAILED (#1446).
+                response = urllib.request.urlopen(
+                    request,
+                    timeout=60,
+                    context=ssl.create_default_context(cafile=certifi.where()),
+                )
             final_url = response.geturl() if hasattr(response, "geturl") else request.full_url
             if not _allowed_download_url(final_url):
                 response.close()
