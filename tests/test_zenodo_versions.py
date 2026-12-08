@@ -9,6 +9,7 @@ import pytest
 
 from benchmark_radar import zenodo_versions
 from benchmark_radar.corpus import artifact_alias_map, exact_artifact_key
+from benchmark_radar.record_pages import assign_slugs
 from benchmark_radar.removed_records import page_identity
 from benchmark_radar.search_index import record_key
 from benchmark_radar.snapshots import dashboard_search_index, mark_zenodo_deposits
@@ -211,19 +212,64 @@ def test_archive_search_shows_one_result_per_deposit_with_every_version_doi(sign
     assert len(leaderboards) == 2
 
 
-def test_a_deleted_version_joins_through_the_concept_doi_it_stored(signest_map, monkeypatch):
+def test_a_deleted_version_joins_through_the_concept_doi_it_stored(monkeypatch):
     # Zenodo has deleted 23912715 (410) and DataCite no longer lists it, so
     # the map cannot hold it; its stored copy still names 23912714.
-    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {"24538325": "23912714"})
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714"}))
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
     stored = _datacite("23912715")
     stored["artifact_urls"].append("https://doi.org/10.5281/zenodo.23912714")
     assert zenodo_versions.record_deposit(stored) == "23912714"
-    # A record naming no concept, or two, is not joined.
+    # A record naming no other Zenodo record, or two, is not joined.
     assert zenodo_versions.record_deposit(_datacite("23912716")) is None
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714", "5"}))
     stored["artifact_urls"].append("https://doi.org/10.5281/zenodo.5")
     assert zenodo_versions.record_deposit(stored) is None
+
+
+def test_a_deposit_collected_after_the_backfill_is_one_result(monkeypatch):
+    # The map knows neither record: the collector carried the concept DOI on
+    # the version, and that alone joins it to the concept record.
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
+    version = _datacite("30000002", title="NewBench")
+    version["artifact_urls"].append("https://doi.org/10.5281/zenodo.30000001")
+    concept = _datacite("30000001", title="NewBench")
+    dashboard = _dashboard([("2026-12-09", [concept]), ("2026-12-10", [version])])
+    assert mark_zenodo_deposits(dashboard) == 2
+    rows = dashboard_search_index(dashboard)["observations"]
+    assert {record_key(row) for row in rows} == {"evidence\0zenodo-deposit:30000001"}
+
+
+def test_a_concept_linking_back_to_its_version_stays_one_group(monkeypatch):
+    # Stored copies can link both ways after a merge, as SigNest's do: the
+    # group takes the lowest record, the concept Zenodo minted first.
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
+    concept = _datacite("40000001")
+    concept["artifact_urls"].append("https://doi.org/10.5281/zenodo.40000002")
+    version = _datacite("40000002")
+    version["artifact_urls"].append("https://doi.org/10.5281/zenodo.40000001")
+    groups = zenodo_versions.deposit_groups([concept, version, _github("DialFork")])
+    assert groups == {"40000001": "40000001", "40000002": "40000001"}
+
+
+def test_each_version_keeps_its_own_record_page(signest_map):
+    # Search folds the versions; their permalinks under /records/ stay.
+    dashboard = _dashboard(
+        [
+            ("2026-11-03", [_datacite("23912715")]),
+            ("2026-11-04", [_datacite("23912714")]),
+            ("2026-11-26", [_datacite("24538325")]),
+        ]
+    )
+    mark_zenodo_deposits(dashboard)
+    rows = dashboard_search_index(dashboard)["observations"]
+    slugs = sorted(slug for slug, _ in assign_slugs(rows))
+    assert slugs == [
+        "datacite/10.5281/zenodo.23912714",
+        "datacite/10.5281/zenodo.23912715",
+        "datacite/10.5281/zenodo.24538325",
+    ]
 
 
 def test_the_fetch_script_writes_links_and_reports_failures(tmp_path, monkeypatch, capsys):

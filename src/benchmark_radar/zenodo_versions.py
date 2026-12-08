@@ -61,7 +61,7 @@ def zenodo_record_id(doi_or_id: Any) -> str | None:
     return str(int(match[1])) if match else None
 
 
-def _own_record(item: dict[str, Any]) -> str | None:
+def own_zenodo_record(item: dict[str, Any]) -> str | None:
     """The Zenodo record a Zenodo or DataCite record is about, else None."""
     source_id = str(item.get("source_id") or "").strip()
     if item.get("source") == "Zenodo" and source_id.isdigit():
@@ -77,7 +77,7 @@ def snapshot_record_ids(snapshots: Iterable[dict[str, Any]]) -> list[str]:
         record
         for snapshot in snapshots
         for item in snapshot.get("evidence_items") or []
-        if (record := _own_record(item))
+        if (record := own_zenodo_record(item))
     }
     return sorted(found, key=int)
 
@@ -227,33 +227,71 @@ def _default_concepts() -> frozenset[str]:
     return frozenset(_default_versions().values())
 
 
-def record_deposit(item: dict[str, Any]) -> str | None:
-    """The concept record of a Zenodo or DataCite record's deposit, if known.
+def linked_deposit(item: dict[str, Any]) -> str | None:
+    """The one other Zenodo record a stored record names among its own links.
 
-    A listed version gives its concept; a concept record that some listed
-    version names gives itself. A record Zenodo has since deleted cannot be
-    looked up, but its stored copy may still name its deposit's concept DOI
-    among its own links, as SigNest's 23912715 does; that exact link counts
-    too. Any other record, Zenodo or not, gives None.
+    The collectors carry a version's concept DOI (`sources`, #1367), and a
+    record deleted from Zenodo since may still carry it from an exact-key
+    merge, as SigNest's 23912715 does. A record naming two other Zenodo
+    records is no exact link to either.
     """
-    record = _own_record(item)
+    record = own_zenodo_record(item)
     if not record:
         return None
-    concepts = _default_concepts()
-    if concept := concept_record(record) or (record if record in concepts else None):
+    others = {
+        other
+        for url in item.get("artifact_urls") or []
+        if ZENODO_DOI_PREFIX in str(url).casefold()
+        and (other := zenodo_record_id(url))
+        and other != record
+    }
+    return next(iter(others)) if len(others) == 1 else None
+
+
+def record_deposit(item: dict[str, Any]) -> str | None:
+    """The Zenodo record this record's deposit is filed under, if known.
+
+    A version listed in data/zenodo_versions.yml gives its concept, and a
+    concept the map names gives itself. Otherwise the one other Zenodo record
+    the stored record links to: the collectors carry a version's concept DOI,
+    and a record no lookup can confirm any more, as SigNest's deleted
+    23912715, may still carry it. Any other record, Zenodo or not, gives None.
+    """
+    record = own_zenodo_record(item)
+    if not record:
+        return None
+    if concept := concept_record(record):
         return concept
-    linked = sorted(
-        {
-            linked
-            for url in item.get("artifact_urls") or []
-            if (linked := zenodo_record_id(url))
-            and ZENODO_DOI_PREFIX in str(url).casefold()
-            and linked in concepts
-        },
-        key=int,
-    )
-    # Two different deposits named by one record is no exact link to either.
-    return linked[0] if len(linked) == 1 else None
+    if record in _default_concepts():
+        return record
+    return linked_deposit(item)
+
+
+def deposit_groups(items: Iterable[dict[str, Any]]) -> dict[str, str]:
+    """Each linked Zenodo record -> the deposit its group is filed under.
+
+    Records are joined only along the exact links `record_deposit` finds.
+    A concept record's stored copy can link back to a version it was merged
+    with, so links are followed both ways and a group takes its lowest record
+    ID: Zenodo mints the concept record before any of its versions.
+    """
+    parent: dict[str, str] = {}
+
+    def root(record: str) -> str:
+        while parent.get(record, record) != record:
+            record = parent[record]
+        return record
+
+    for item in items:
+        record = own_zenodo_record(item)
+        deposit = record_deposit(item)
+        if not record or not deposit:
+            continue
+        for node in (record, deposit):
+            parent.setdefault(node, node)
+        low, high = sorted((root(record), root(deposit)), key=int)
+        parent[high] = low
+    return {record: root(record) for record in parent}
 
 
 def write_zenodo_versions(path: Path, versions: dict[str, str]) -> None:

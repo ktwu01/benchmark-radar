@@ -615,6 +615,8 @@ const I18N = {
     "Switch to English": "切换到英文",
     "Get in touch · Email, WeChat, Discord": "联系我 · 邮件、微信、Discord",
     Data: "数据",
+    "All versions": "全部版本",
+    "Version {id}": "版本 {id}",
     "Privacy notice": "隐私声明",
     "Change analytics choice": "更改分析设置",
     Accept: "接受",
@@ -12053,14 +12055,45 @@ function linkHost(href) {
   }
 }
 
+// One result stands for every version of a Zenodo deposit (#1367), so each
+// version's DOI and the deposit's "all versions" DOI get a link of their own
+// rather than collapsing into a single "Data" link.
+const ZENODO_DOI = /^https?:\/\/(?:doi\.org|zenodo\.org\/doi)\/10\.5281\/zenodo\.(\d+)$/i;
+
+function depositVersionLinks(item) {
+  const deposit = String(item.record_identity || "").match(/^zenodo-deposit:(\d+)$/)?.[1];
+  if (!deposit) return [];
+  const records = new Set();
+  for (const url of item.artifact_urls || []) {
+    const record = String(url).match(ZENODO_DOI)?.[1];
+    if (record) records.add(record);
+  }
+  records.add(deposit);
+  const others = [...records].filter((record) => record !== deposit);
+  const ordered = [deposit, ...others.sort((a, b) => Number(a) - Number(b))];
+  return ordered.map((record) =>
+    element("a", {
+      text: `${record === deposit ? t("All versions") : t("Version {id}", { id: record })} ↗`,
+      attrs: {
+        href: `https://doi.org/10.5281/zenodo.${record}`,
+        target: "_blank",
+        rel: "noopener noreferrer",
+      },
+    }),
+  );
+}
+
 function artifactLinks(item) {
   const primary = safeHttpUrl(item.url);
   const seen = new Set([primary]);
   const kinds = new Set();
+  const versions = depositVersionLinks(item);
   const links = [];
   for (const url of item.artifact_urls || []) {
     const href = safeHttpUrl(url);
     if (!href || seen.has(href)) continue;
+    // Listed one by one below.
+    if (versions.length && ZENODO_DOI.test(href)) continue;
     seen.add(href);
     const kind = ARTIFACT_LINK_KINDS.find(([pattern]) => pattern.test(href))?.[1] || "Link";
     const railCovers = kind === SOURCE_LINK_KIND[item.source] && linkHost(href) === linkHost(primary);
@@ -12073,6 +12106,7 @@ function artifactLinks(item) {
       }),
     );
   }
+  links.push(...versions);
   return links.length ? element("div", { className: "radar-links" }, links) : null;
 }
 

@@ -62,7 +62,7 @@ from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_talks import write_talks
 from .sources import github_release_title
-from .zenodo_versions import ZENODO_DOI_PREFIX, record_deposit
+from .zenodo_versions import ZENODO_DOI_PREFIX, deposit_groups, own_zenodo_record
 
 SCHEMA_VERSION = 2
 SUPPORTED_SCHEMA_VERSIONS = {1, SCHEMA_VERSION}
@@ -1765,12 +1765,10 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
                     observation["recommended"] = threshold is not None and float(
                         item.get("total_score") or 0
                     ) >= float(threshold)
-                if item.get("record_identity"):
-                    # Versions of one Zenodo deposit are one search result,
-                    # whichever version was collected (#1367).
-                    key = ("evidence", item["record_identity"])
-                else:
-                    key = ("evidence", f"{item.get('source')}\0{item.get('source_id')}")
+                # Each Zenodo version keeps its own row, and so its own record
+                # page; search shows a deposit as one result by grouping rows
+                # on record_identity (search_index.record_key, #1367).
+                key = ("evidence", f"{item.get('source')}\0{item.get('source_id')}")
             filter_key = json.dumps(
                 [
                     key,
@@ -1919,27 +1917,32 @@ def mark_zenodo_deposits(dashboard: dict[str, Any]) -> int:
     Archive search keeps one result per record. A record is otherwise keyed by
     source and source ID, so each version of one deposit was its own result.
     Records sharing a ``record_identity`` are one result, on the archive and
-    search-index paths alike. Only deposits listed in data/zenodo_versions.yml
-    are marked; nothing is matched by name.
+    search-index paths alike. Records are grouped along exact links only: the
+    map in data/zenodo_versions.yml, and the one other Zenodo record a stored
+    record links to, as the collectors now carry it. Nothing is matched by
+    name, and each version keeps its own row and record page.
     """
+    items = [
+        item for day in dashboard.get("days") or [] for item in day.get("evidence_items") or []
+    ]
+    groups = deposit_groups(items)
     versions: dict[str, list[dict[str, Any]]] = {}
-    for day in dashboard.get("days") or []:
-        for item in day.get("evidence_items") or []:
-            deposit = record_deposit(item)
-            if deposit:
-                item["record_identity"] = f"zenodo-deposit:{deposit}"
-                versions.setdefault(deposit, []).append(item)
+    for item in items:
+        deposit = groups.get(own_zenodo_record(item) or "")
+        if deposit:
+            item["record_identity"] = f"zenodo-deposit:{deposit}"
+            versions.setdefault(deposit, []).append(item)
     # Whichever version a result shows, it links every version's DOI and the
     # deposit's "all versions" DOI.
-    for deposit, items in versions.items():
+    for deposit, grouped in versions.items():
         shared = [f"https://doi.org/{ZENODO_DOI_PREFIX}{deposit}"]
-        for item in items:
+        for item in grouped:
             shared.extend(item.get("artifact_urls") or [])
-        for item in items:
+        for item in grouped:
             item["artifact_urls"] = list(
                 dict.fromkeys([*(item.get("artifact_urls") or []), *shared])
             )
-    return sum(len(items) for items in versions.values())
+    return sum(len(grouped) for grouped in versions.values())
 
 
 def rebuild_dashboard(
