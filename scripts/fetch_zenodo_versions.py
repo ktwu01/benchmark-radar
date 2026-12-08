@@ -9,14 +9,17 @@ shows only what is new.
 A failed lookup keeps the link the file already has and is listed at the end
 as unresolved; rerun to retry it. Snapshots are only read, never rewritten.
 
-    python scripts/fetch_zenodo_versions.py
+    python scripts/fetch_zenodo_versions.py            # six lookups in flight
+    python scripts/fetch_zenodo_versions.py --workers 1  # one at a time
 """
 
 from __future__ import annotations
 
 import argparse
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from benchmark_radar.http import get_json
@@ -41,25 +44,48 @@ def main(argv: list[str] | None = None) -> int:
         "--delay",
         type=float,
         default=0.1,
-        help="seconds between DataCite requests (it allows about 3,000 per 5 minutes)",
+        help="seconds each worker waits between requests",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=6,
+        help="requests in flight at once; DataCite allows about 3,000 per 5 minutes",
     )
     args = parser.parse_args(argv)
 
     records = snapshot_record_ids(load_snapshots(args.snapshots))
     existing = load_zenodo_versions(args.output)
     done = 0
+    lock = threading.Lock()
+
+    def lookup(record: str):
+        nonlocal done
+        time.sleep(args.delay)
+        try:
+            answer = get_json(
+                DATACITE_DOI_URL.format(record=record),
+                headers={"User-Agent": USER_AGENT, "Accept": "application/vnd.api+json"},
+                attempts=3,
+            )
+        except Exception as error:  # noqa: BLE001 - reported as unresolved below
+            answer = error
+        with lock:
+            done += 1
+            if done % 250 == 0:
+                print(f"{done}/{len(records)} looked up", file=sys.stderr)
+        return answer
+
+    # Lookups run in parallel; the map is still built in record order, so the
+    # output does not depend on which answer arrived first.
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        answers = dict(zip(records, pool.map(lookup, records), strict=True))
 
     def fetch(record: str):
-        nonlocal done
-        done += 1
-        if done % 250 == 0:
-            print(f"{done}/{len(records)} looked up", file=sys.stderr)
-        time.sleep(args.delay)
-        return get_json(
-            DATACITE_DOI_URL.format(record=record),
-            headers={"User-Agent": USER_AGENT, "Accept": "application/vnd.api+json"},
-            attempts=3,
-        )
+        answer = answers[record]
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
 
     versions, unresolved = refresh_versions(records, existing, fetch)
     write_zenodo_versions(args.output, versions)
