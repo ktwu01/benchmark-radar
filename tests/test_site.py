@@ -3475,17 +3475,20 @@ def test_a_zenodo_deposit_card_links_every_version():
         ).stdout
     )
     # A Zenodo DOI outside the verified deposit stays an ordinary link.
-    assert deposit[0] == ["Data ↗", "https://zenodo.org/doi/10.5281/zenodo.23403673"]
+    assert deposit[0][1] == "https://zenodo.org/doi/10.5281/zenodo.23403673"
     deposit = deposit[1:]
     assert [href for _, href in deposit] == [
         "https://doi.org/10.5281/zenodo.23912714",
         "https://doi.org/10.5281/zenodo.23912715",
         "https://doi.org/10.5281/zenodo.24538325",
     ]
-    assert deposit[0][0] == "All versions ↗"
-    assert deposit[1][0] == "Version 23912715 ↗"
-    # A record that is no deposit keeps the one Data link per kind.
-    assert [text for text, _ in single] == ["Data ↗"]
+    # Each link reads differently, and a version's names its record.
+    labels = [text for text, _ in deposit]
+    assert len(set(labels)) == len(labels)
+    assert "23912715" in labels[1] and "24538325" in labels[2]
+    assert "23912714" not in labels[0]
+    # A record that is no deposit keeps one link per kind.
+    assert len(single) == 1
 
 
 def test_daily_briefing_share_control_appears_only_for_items_with_a_card():

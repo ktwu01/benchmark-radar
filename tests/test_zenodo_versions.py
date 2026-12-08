@@ -50,6 +50,10 @@ def _datacite(record: str, title: str = "SigNest benchmark dataset", **extra) ->
     }
 
 
+def _doi(record: str) -> str:
+    return f"https://doi.org/10.5281/zenodo.{record}"
+
+
 def _github(owner: str) -> dict:
     url = f"https://github.com/{owner}/leaderboard"
     return {
@@ -240,11 +244,11 @@ def test_a_deleted_version_joins_through_the_concept_doi_it_stored(monkeypatch):
 
 def test_a_deposit_collected_after_the_backfill_is_one_result(monkeypatch):
     # The map knows neither record: the connector named the version's deposit
-    # in concept_dois, and that alone joins it to the concept record.
+    # in version_of, and that alone joins it to the concept record.
     monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
     monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
     version = _datacite("30000002", title="NewBench")
-    version["concept_dois"] = ["https://doi.org/10.5281/zenodo.30000001"]
+    version["version_of"] = {_doi("30000002"): _doi("30000001")}
     concept = _datacite("30000001", title="NewBench")
     dashboard = _dashboard([("2026-12-09", [concept]), ("2026-12-10", [version])])
     assert mark_zenodo_deposits(dashboard) == 2
@@ -254,7 +258,7 @@ def test_a_deposit_collected_after_the_backfill_is_one_result(monkeypatch):
 
 def test_a_daily_merge_of_two_versions_keeps_its_deposit(monkeypatch):
     # Two versions merged in one run carry the concept and the absorbed
-    # version among their links; concept_dois still names one deposit.
+    # version among their links; version_of still names each one's deposit.
     monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
     monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
     merged = _datacite("30000003")
@@ -262,28 +266,32 @@ def test_a_daily_merge_of_two_versions_keeps_its_deposit(monkeypatch):
         "https://doi.org/10.5281/zenodo.30000001",
         "https://doi.org/10.5281/zenodo.30000002",
     ]
-    merged["concept_dois"] = ["https://doi.org/10.5281/zenodo.30000001"]
+    merged["version_of"] = {
+        _doi("30000003"): _doi("30000001"),
+        _doi("30000002"): _doi("30000001"),
+    }
     later = _datacite("30000004")
-    later["concept_dois"] = ["https://doi.org/10.5281/zenodo.30000001"]
+    later["version_of"] = {_doi("30000004"): _doi("30000001")}
     groups = zenodo_versions.deposit_groups([merged, later])
     assert groups == {"30000003": "30000001", "30000004": "30000001"}
 
 
 def test_links_a_merge_left_behind_are_not_a_deposit(monkeypatch):
-    # A record merged with another deposit's records (a shared repository
-    # page) links them, but neither is its verified deposit.
-    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {"23403674": "23403673"})
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23403673"}))
+    # 23422659 (resolved, no parent) absorbed 23403674, a version of another
+    # deposit, in a daily merge: it carries that record's links and its
+    # version_of entry, but both describe 23403674, not 23422659.
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
+    monkeypatch.setattr(zenodo_versions, "_default_unresolved", lambda: frozenset())
     results = _datacite("23422659")
-    results["artifact_urls"] += [
-        "https://doi.org/10.5281/zenodo.23403673",
-        "https://doi.org/10.5281/zenodo.23403674",
-    ]
-    results["concept_dois"] = ["https://doi.org/10.5281/zenodo.23422658"]
-    dashboard = _dashboard([("2026-10-17", [results])])
+    results["artifact_urls"] += [_doi("23403673"), _doi("23403674")]
+    results["version_of"] = {_doi("23403674"): _doi("23403673")}
+    version = _datacite("23403674")
+    version["version_of"] = {_doi("23403674"): _doi("23403673")}
+    dashboard = _dashboard([("2026-10-16", [version]), ("2026-10-18", [results])])
     mark_zenodo_deposits(dashboard)
-    assert results["record_identity"] == "zenodo-deposit:23422658"
-    assert results["deposit_records"] == ["23422658", "23422659"]
+    assert "record_identity" not in results
+    assert version["deposit_records"] == ["23403673", "23403674"]
 
 
 def test_each_version_keeps_its_own_record_page(signest_map):

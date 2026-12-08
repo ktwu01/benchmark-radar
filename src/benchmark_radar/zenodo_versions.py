@@ -248,18 +248,21 @@ def _default_concepts() -> frozenset[str]:
 
 
 def carried_concept(item: dict[str, Any]) -> str | None:
-    """The deposit a record's source named for it, from ``concept_dois``.
+    """The deposit this record's own source named, from ``version_of``.
 
-    The Zenodo and DataCite connectors store a version's concept DOI there
-    and nowhere a merge can add other records' links (#1367).
+    ``version_of`` maps a record's DOI to its concept DOI. Only the entry for
+    this record's own DOI counts: entries a merge brought in describe the
+    absorbed records, not this one (#1367).
     """
     record = own_zenodo_record(item)
-    concepts = {
-        concept
-        for doi in item.get("concept_dois") or []
-        if (concept := zenodo_record_id(doi)) and concept != record
-    }
-    return next(iter(concepts)) if len(concepts) == 1 else None
+    if not record:
+        return None
+    for doi, concept in (item.get("version_of") or {}).items():
+        if zenodo_record_id(doi) == record and ZENODO_DOI_PREFIX in str(doi).casefold():
+            parent = zenodo_record_id(concept)
+            if parent and parent != record and ZENODO_DOI_PREFIX in str(concept).casefold():
+                return parent
+    return None
 
 
 def _linked_concept(item: dict[str, Any], concepts: frozenset[str]) -> str | None:

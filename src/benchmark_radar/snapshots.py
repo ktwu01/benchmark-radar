@@ -844,9 +844,15 @@ def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[
             }
             for field in ("authors", "organizations", "artifact_urls"):
                 merged[field] = sorted(set(selected.get(field) or []) | set(other.get(field) or []))
-            if selected.get("concept_dois") or other.get("concept_dois"):
-                merged["concept_dois"] = sorted(
-                    set(selected.get("concept_dois") or []) | set(other.get("concept_dois") or [])
+            if selected.get("version_of") or other.get("version_of"):
+                # Each entry stays keyed by the record it describes (#1367).
+                merged["version_of"] = dict(
+                    sorted(
+                        {
+                            **(other.get("version_of") or {}),
+                            **(selected.get("version_of") or {}),
+                        }.items()
+                    )
                 )
             if other["url"] != selected["url"] and other["url"] not in merged["artifact_urls"]:
                 merged["artifact_urls"].append(other["url"])
