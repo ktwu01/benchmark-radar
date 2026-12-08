@@ -3344,6 +3344,7 @@ def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path) -> None:
         (20, "Zenodo", "23912714"),
         (26, "DataCite", "10.5281/zenodo.24538325"),
     )
+    summaries = {26: "Signal benchmark, second release."}
     for day, source, source_id in observations:
         generated_at = datetime(2026, 11, day, 8, tzinfo=UTC)
         record = source_id.rsplit(".", 1)[-1]
@@ -3359,7 +3360,7 @@ def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path) -> None:
                         title="SigNest benchmark dataset",
                         url=doi,
                         published_at=generated_at - timedelta(hours=1),
-                        summary="Signal nesting benchmark.",
+                        summary=summaries.get(day, "Signal nesting benchmark."),
                         categories=["benchmark"],
                         artifact_urls=[doi],
                     )
@@ -3379,6 +3380,10 @@ def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path) -> None:
     # collapsed, so another provider's newer copy does not hide it.
     [zenodo] = service.search("signest", scope="radar", limit=10, source="Zenodo")["results"]
     assert zenodo["source_id"] == "23912714"
+    # An older version's own wording still finds the deposit, through that
+    # version, when the newer one no longer matches it.
+    [older] = service.search("nesting", scope="radar", limit=10)["results"]
+    assert older["record_identity"] == "zenodo-deposit:23912714"
     # Without the shipped map nothing is grouped: versions stay apart.
     alone = replace(paths, zenodo_versions=tmp_path / "missing.yml")
     assert QueryService(alone).search("signest", scope="radar", limit=10)["total_matches"] == 3

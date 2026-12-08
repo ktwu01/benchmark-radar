@@ -882,19 +882,28 @@ def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[
                 for field in ("evidence_score", "adoption_score", "total_score"):
                     merged[field] = getattr(scored, field)
             item = merged
-        elif previous is not None and previous.get("source_id") != item.get("source_id"):
-            # Two records of one source joined by a shared identifier, such
-            # as two versions of one Zenodo deposit carrying its concept DOI
-            # (#1367). The newer row wins, but the earlier record's DOI and
-            # its version_of entry are collected evidence and are kept.
+        elif previous is not None:
+            # Two rows of one source joined by a shared identifier, such as
+            # two versions of one Zenodo deposit carrying its concept DOI
+            # (#1367). The newer row wins, but versions the earlier row held
+            # are collected evidence: their DOIs and version_of entries are
+            # kept, whether the earlier row was another record or this one
+            # holding versions an earlier merge folded into it.
+            own = {str(item.get("url") or ""), *(item.get("artifact_urls") or [])}
+            carried = dict(previous.get("version_of") or {})
+            if previous.get("source_id") != item.get("source_id"):
+                kept = [previous.get("url"), *(previous.get("artifact_urls") or [])]
+            else:
+                kept = list(carried)
             links = [*(item.get("artifact_urls") or [])]
-            for url in [previous.get("url"), *(previous.get("artifact_urls") or [])]:
-                if url and url != item.get("url") and url not in links:
+            for url in kept:
+                if url and url not in own and url not in links:
                     links.append(url)
-            version_of = {**(previous.get("version_of") or {}), **(item.get("version_of") or {})}
-            item = {**item, "artifact_urls": links}
-            if version_of:
-                item["version_of"] = dict(sorted(version_of.items()))
+            version_of = {**carried, **(item.get("version_of") or {})}
+            if links != list(item.get("artifact_urls") or []) or version_of:
+                item = {**item, "artifact_urls": links}
+                if version_of:
+                    item["version_of"] = dict(sorted(version_of.items()))
         merged_items[key] = item
     evidence_items = list(merged_items.values())
 

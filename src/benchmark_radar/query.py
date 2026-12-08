@@ -1686,28 +1686,8 @@ class QueryService:
         weak_filtered_count = 0
         filter_excluded_match_count = 0
         query_token_set = set(query_tokens)
-        # A Zenodo deposit is one result (#1367): among its versions that pass
-        # the filters, the latest observation stands for it, so a filter on
-        # one provider still finds that provider's version.
-        deposit_rows: dict[str, dict[str, Any]] = {}
         for document in corpus.documents:
             record = document.record
-            identity = record.get("record_identity")
-            if identity and _matches_filter(record, filters):
-                current = deposit_rows.get(identity)
-                if current is None or str(record.get("snapshot_date") or "") >= str(
-                    current.get("snapshot_date") or ""
-                ):
-                    deposit_rows[identity] = record
-        for document in corpus.documents:
-            record = document.record
-            identity = record.get("record_identity")
-            if (
-                identity
-                and deposit_rows.get(identity) is not record
-                and _matches_filter(record, filters)
-            ):
-                continue
             if not _matches_filter(record, filters):
                 # The filter hid this record before overlap was tracked, so
                 # a name hit outside the filter looked like no record
@@ -1731,6 +1711,25 @@ class QueryService:
             candidate_count += 1
             sort_key, explanation = match
             scored.append((sort_key, {**record, "match": explanation}))
+        # A Zenodo deposit is one result (#1367): among its versions that pass
+        # the filters and match the query, the latest observation stands for
+        # it, as the site groups after matching. A filter on one provider, or
+        # an older version's own title, still finds that version.
+        newest: dict[str, dict[str, Any]] = {}
+        for _, record in scored:
+            identity = record.get("record_identity")
+            current = newest.get(identity) if identity else None
+            if identity and (
+                current is None
+                or str(record.get("snapshot_date") or "") >= str(current.get("snapshot_date") or "")
+            ):
+                newest[identity] = record
+        scored = [
+            (key, record)
+            for key, record in scored
+            if not record.get("record_identity") or newest[record["record_identity"]] is record
+        ]
+        candidate_count = len(scored)
         scored.sort(key=lambda value: value[0])
         full_match_count = sum(not record["match"]["missing_tokens"] for _, record in scored)
         partial_match_count = len(scored) - full_match_count
