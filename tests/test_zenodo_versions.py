@@ -274,6 +274,10 @@ def test_a_daily_merge_of_two_versions_keeps_its_deposit(monkeypatch):
     later["version_of"] = {_doi("30000004"): _doi("30000001")}
     groups = zenodo_versions.deposit_groups([merged, later])
     assert groups == {"30000003": "30000001", "30000004": "30000001"}
+    # The absorbed 30000002 is listed among the deposit's members too.
+    dashboard = _dashboard([("2026-12-10", [merged]), ("2026-12-11", [later])])
+    mark_zenodo_deposits(dashboard)
+    assert later["deposit_records"] == ["30000001", "30000002", "30000003", "30000004"]
 
 
 def test_links_a_merge_left_behind_are_not_a_deposit(monkeypatch):

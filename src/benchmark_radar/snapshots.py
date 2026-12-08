@@ -62,7 +62,12 @@ from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_talks import write_talks
 from .sources import github_release_title
-from .zenodo_versions import deposit_groups, own_zenodo_record
+from .zenodo_versions import (
+    ZENODO_DOI_PREFIX,
+    deposit_groups,
+    own_zenodo_record,
+    zenodo_record_id,
+)
 
 SCHEMA_VERSION = 2
 SUPPORTED_SCHEMA_VERSIONS = {1, SCHEMA_VERSION}
@@ -882,6 +887,19 @@ def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[
                 for field in ("evidence_score", "adoption_score", "total_score"):
                     merged[field] = getattr(scored, field)
             item = merged
+        elif previous is not None and previous.get("source_id") != item.get("source_id"):
+            # Two records of one source joined by a shared identifier, such
+            # as two versions of one Zenodo deposit carrying its concept DOI
+            # (#1367). The newer row wins, but the earlier record's DOI and
+            # its version_of entry are collected evidence and are kept.
+            links = [*(item.get("artifact_urls") or [])]
+            for url in [previous.get("url"), *(previous.get("artifact_urls") or [])]:
+                if url and url != item.get("url") and url not in links:
+                    links.append(url)
+            version_of = {**(previous.get("version_of") or {}), **(item.get("version_of") or {})}
+            item = {**item, "artifact_urls": links}
+            if version_of:
+                item["version_of"] = dict(sorted(version_of.items()))
         merged_items[key] = item
     evidence_items = list(merged_items.values())
 
@@ -1946,8 +1964,19 @@ def mark_zenodo_deposits(dashboard: dict[str, Any]) -> int:
     # deposit: only records verified as members, never every Zenodo DOI a
     # merge left among its links.
     for deposit, grouped in versions.items():
+        # A record that absorbed another version in a daily merge keeps that
+        # version's own version_of entry; its parent names this deposit.
+        absorbed = {
+            record
+            for item in grouped
+            for doi, concept in (item.get("version_of") or {}).items()
+            if (record := zenodo_record_id(doi))
+            and ZENODO_DOI_PREFIX in str(doi).casefold()
+            and zenodo_record_id(concept) == deposit
+        }
         members = sorted(
-            {deposit, *(own_zenodo_record(item) or deposit for item in grouped)}, key=int
+            {deposit, *absorbed, *(own_zenodo_record(item) or deposit for item in grouped)},
+            key=int,
         )
         for item in grouped:
             item["deposit_records"] = members

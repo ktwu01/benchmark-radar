@@ -2491,3 +2491,32 @@ def test_bootstrap_carries_every_held_back_release():
     boot = dashboard_bootstrap(dashboard)["latest_releases_leaderboard"]["windows"]["30d"]
     assert boot["held_back"] == held
     assert boot["held_back_count"] == 25
+
+
+def test_same_day_merge_keeps_both_versions_of_one_deposit():
+    # #1367: two passes on one day return different versions of one Zenodo
+    # deposit. Both carry its concept DOI, so they merge; the earlier
+    # version's DOI and version_of entry are collected evidence and stay.
+    def version(record: str, hour: int) -> dict:
+        run = radar_run()
+        run.generated_at += timedelta(hours=hour)
+        doi = f"https://doi.org/10.5281/zenodo.{record}"
+        concept = "https://doi.org/10.5281/zenodo.20965123"
+        run.items[0] = replace(
+            run.items[0],
+            source="DataCite",
+            source_id=f"10.5281/zenodo.{record}",
+            url=doi,
+            artifact_urls=[doi, concept],
+            version_of={doi: concept},
+        )
+        return snapshot_for_run(run)
+
+    merged = merge_snapshots(version("20965124", 0), version("23882695", 1))
+    [item] = merged["evidence_items"]
+    assert item["source_id"] == "10.5281/zenodo.23882695"
+    assert "https://doi.org/10.5281/zenodo.20965124" in item["artifact_urls"]
+    assert set(item["version_of"]) == {
+        "https://doi.org/10.5281/zenodo.20965124",
+        "https://doi.org/10.5281/zenodo.23882695",
+    }
