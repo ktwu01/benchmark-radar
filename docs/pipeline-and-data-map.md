@@ -73,6 +73,17 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    `release_signals.load_release_signals`, then `affiliation_rank` counts
    institutions across these papers and `data/catalog/benchmark_institutions.yml`.
 
+5. **Zenodo versions.** `data/zenodo_versions.yml` maps each Zenodo version
+   record in the stored snapshots to its deposit's "all versions" (concept)
+   record, as DataCite's `IsVersionOf` relation states it (#1367). It is
+   written only by `scripts/fetch_zenodo_versions.py`: sorted, without check
+   dates, so a rerun over the same evidence changes nothing; a failed lookup
+   keeps its existing link and is reported as unresolved. The exact-identifier
+   join reads a listed version as also carrying its concept DOI, and archive
+   search shows one result per deposit, linking every version's DOI. Records
+   collected after the connector change carry the concept DOI themselves;
+   snapshots are never rewritten. Nothing is matched by name.
+
 Adding a document to either report file is one procedure, written up in
 [`docs/sop-add-model-cards.md`](sop-add-model-cards.md).
 

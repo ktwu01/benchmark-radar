@@ -50,7 +50,9 @@ def page_identity(
         "source": source or "",
         "source_id": source_id or "",
     }
-    return frozenset(exact_artifact_keys(record))
+    # A removed Zenodo version names that version alone, not every version
+    # of its deposit (#1367).
+    return frozenset(exact_artifact_keys(record, versions=False))
 
 
 def load_removed_records(path: Path = DEFAULT_REMOVED_RECORDS_PATH) -> list[dict[str, Any]]:

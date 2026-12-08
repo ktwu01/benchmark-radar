@@ -4705,6 +4705,8 @@ function observationRecordKey(item) {
   if (item.observation_kind === "attention") {
     return `attention\u0000${item.observation_id || `${item.source}\u0000${item.source_id}`}`;
   }
+  // Versions of one Zenodo deposit share a record_identity (#1367).
+  if (item.record_identity) return `evidence\u0000${item.record_identity}`;
   return `evidence\u0000${item.source}\u0000${item.source_id}`;
 }
 

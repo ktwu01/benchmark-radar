@@ -105,6 +105,9 @@ def record_key(item: dict[str, Any]) -> str:
             item.get("observation_id") or f"{_field(item, 'source')}\0{_field(item, 'source_id')}"
         )
         return f"attention\0{js_string(identity)}"
+    if item.get("record_identity"):
+        # Versions of one Zenodo deposit share it (#1367).
+        return f"evidence\0{js_string(item['record_identity'])}"
     return f"evidence\0{_field(item, 'source')}\0{_field(item, 'source_id')}"
 
 

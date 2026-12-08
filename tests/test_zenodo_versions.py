@@ -1,0 +1,238 @@
+"""Zenodo versions join their deposit through data/zenodo_versions.yml (#1367)."""
+
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+from benchmark_radar import zenodo_versions
+from benchmark_radar.corpus import artifact_alias_map, exact_artifact_key
+from benchmark_radar.removed_records import page_identity
+from benchmark_radar.search_index import record_key
+from benchmark_radar.snapshots import dashboard_search_index, mark_zenodo_deposits
+from benchmark_radar.zenodo_versions import (
+    ZenodoVersionsError,
+    concept_from_datacite,
+    load_zenodo_versions,
+    refresh_versions,
+    snapshot_record_ids,
+    write_zenodo_versions,
+    zenodo_record_id,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# SigNest, as DataCite states it: 24538325 and 23912715 are versions of the
+# deposit whose "all versions" record is 23912714.
+SIGNEST = {"23912715": "23912714", "24538325": "23912714"}
+
+
+@pytest.fixture
+def signest_map(monkeypatch):
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: dict(SIGNEST))
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset(SIGNEST.values()))
+
+
+def _datacite(record: str, title: str = "SigNest benchmark dataset", **extra) -> dict:
+    doi = f"https://doi.org/10.5281/zenodo.{record}"
+    return {
+        "source": "DataCite",
+        "source_id": f"10.5281/zenodo.{record}",
+        "title": title,
+        "url": doi,
+        "artifact_urls": [doi],
+        "summary": "",
+        "categories": ["benchmark"],
+        **extra,
+    }
+
+
+def _github(owner: str) -> dict:
+    url = f"https://github.com/{owner}/leaderboard"
+    return {
+        "source": "GitHub",
+        "source_id": f"{owner}/leaderboard",
+        "title": "leaderboard",
+        "url": url,
+        "artifact_urls": [url],
+        "summary": "",
+        "categories": ["benchmark"],
+    }
+
+
+def _datacite_payload(*relations: tuple[str, str, str]) -> dict:
+    return {
+        "data": {
+            "attributes": {
+                "relatedIdentifiers": [
+                    {
+                        "relationType": relation,
+                        "relatedIdentifierType": kind,
+                        "relatedIdentifier": identifier,
+                    }
+                    for relation, kind, identifier in relations
+                ]
+            }
+        }
+    }
+
+
+def test_a_zenodo_record_id_is_read_from_a_doi_url_or_bare_id():
+    assert zenodo_record_id("10.5281/zenodo.24538325") == "24538325"
+    assert zenodo_record_id("https://doi.org/10.5281/ZENODO.24538325") == "24538325"
+    assert zenodo_record_id("24538325") == "24538325"
+    assert zenodo_record_id("10.48550/arxiv.2502.19187") is None
+
+
+def test_ids_come_from_zenodo_and_datacite_records_only():
+    snapshots = [
+        {
+            "evidence_items": [
+                {"source": "Zenodo", "source_id": "22159711"},
+                _datacite("24538325"),
+                {"source": "DataCite", "source_id": "10.1234/other.5"},
+                {"source": "GitHub", "source_id": "zenodo/12345"},
+            ]
+        },
+        {"evidence_items": [_datacite("24538325"), {"source": "Zenodo", "source_id": "9"}]},
+    ]
+    assert snapshot_record_ids(snapshots) == ["9", "22159711", "24538325"]
+
+
+def test_only_a_doi_is_version_of_relation_names_the_deposit():
+    payload = _datacite_payload(
+        ("Cites", "DOI", "10.5281/zenodo.1"),
+        ("IsSupplementTo", "DOI", "10.5281/zenodo.2"),
+        ("IsVersionOf", "URL", "https://zenodo.org/records/3"),
+        ("IsVersionOf", "DOI", "10.5281/zenodo.23912714"),
+    )
+    assert concept_from_datacite(payload, "24538325") == "23912714"
+    # The deposit's own record lists its versions, not a parent.
+    concept = _datacite_payload(("HasVersion", "DOI", "10.5281/zenodo.24538325"))
+    assert concept_from_datacite(concept, "23912714") is None
+    with pytest.raises(ZenodoVersionsError):
+        concept_from_datacite({"errors": []}, "1")
+
+
+def test_a_failed_lookup_keeps_its_verified_link_and_is_reported():
+    answers = {
+        "24538325": _datacite_payload(("IsVersionOf", "DOI", "10.5281/zenodo.23912714")),
+        "23912714": _datacite_payload(),
+        "777": _datacite_payload(),
+    }
+
+    def fetch(record):
+        if record not in answers:
+            raise OSError("timed out")
+        return answers[record]
+
+    existing = {"23912715": "23912714", "777": "700", "gone": "1"}
+    versions, unresolved = refresh_versions(
+        ["23912714", "23912715", "24538325", "777", "888"], existing, fetch
+    )
+    assert versions == {"23912715": "23912714", "24538325": "23912714"}
+    assert unresolved == ["23912715", "888"]
+
+
+def test_a_rerun_over_the_same_evidence_writes_the_same_bytes(tmp_path):
+    path = tmp_path / "zenodo_versions.yml"
+    write_zenodo_versions(path, {"24538325": "23912714", "23912715": "23912714", "9": "8"})
+    first = path.read_bytes()
+    write_zenodo_versions(path, load_zenodo_versions(path))
+    assert path.read_bytes() == first
+    assert list(load_zenodo_versions(path)) == ["9", "23912715", "24538325"]
+    assert b"retrieved" not in first and b"checked" not in first
+
+
+def test_a_malformed_map_is_rejected(tmp_path):
+    path = tmp_path / "zenodo_versions.yml"
+    path.write_text("schema_version: 1\nversions:\n  '5': '5'\n", encoding="utf-8")
+    with pytest.raises(ZenodoVersionsError):
+        load_zenodo_versions(path)
+
+
+def test_the_committed_map_loads():
+    versions = load_zenodo_versions(ROOT / "data" / "zenodo_versions.yml")
+    assert all(record != concept for record, concept in versions.items())
+
+
+def test_a_version_joins_its_deposit_and_same_names_stay_apart(signest_map):
+    items = [
+        _datacite("23912714"),
+        _datacite("23912715"),
+        # Nov 26's stored record names only its own DOI.
+        _datacite("24538325"),
+        _github("DialFork"),
+        _github("GSMA"),
+    ]
+    aliases = artifact_alias_map(items)
+    identities = [aliases[exact_artifact_key(item)] for item in items]
+    assert len(set(identities[:3])) == 1
+    assert len(set(identities)) == 3
+
+
+def test_removing_a_version_does_not_name_its_whole_deposit(signest_map):
+    version = page_identity("https://doi.org/10.5281/zenodo.24538325")
+    assert "artifact:doi:10.5281/zenodo.23912714" not in version
+
+
+def _dashboard(days: list[tuple[str, list[dict]]]) -> dict:
+    return {
+        "generated_at": "build",
+        "latest_date": days[-1][0],
+        "days": [
+            {"date": date, "generated_at": f"{date}T12:00:00Z", "evidence_items": items}
+            for date, items in days
+        ],
+    }
+
+
+def test_archive_search_shows_one_result_per_deposit_with_every_version_doi(signest_map):
+    dashboard = _dashboard(
+        [
+            ("2026-11-03", [_datacite("23912715"), _github("DialFork")]),
+            ("2026-11-04", [_datacite("23912714"), _github("GSMA")]),
+            ("2026-11-26", [_datacite("24538325", summary="v2")]),
+        ]
+    )
+    assert mark_zenodo_deposits(dashboard) == 3
+    rows = dashboard_search_index(dashboard)["observations"]
+    signest = [row for row in rows if row["source"] == "DataCite"]
+    # One SigNest result, the latest version, whose links reach every version.
+    assert {record_key(row) for row in signest} == {"evidence\0zenodo-deposit:23912714"}
+    latest = max(signest, key=lambda row: row["snapshot_date"])
+    assert latest["source_id"] == "10.5281/zenodo.24538325"
+    for record in ("23912714", "23912715", "24538325"):
+        assert f"https://doi.org/10.5281/zenodo.{record}" in latest["artifact_urls"]
+    # Same-named repositories remain separate results.
+    leaderboards = {record_key(row) for row in rows if row["source"] == "GitHub"}
+    assert len(leaderboards) == 2
+
+
+def test_the_fetch_script_writes_links_and_reports_failures(tmp_path, monkeypatch, capsys):
+    spec = importlib.util.spec_from_file_location(
+        "fetch_zenodo_versions", ROOT / "scripts" / "fetch_zenodo_versions.py"
+    )
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    monkeypatch.setattr(
+        script,
+        "load_snapshots",
+        lambda _: [{"evidence_items": [_datacite("24538325"), _datacite("23912714")]}, {}],
+    )
+
+    def get_json(url, **_):
+        if url.endswith("24538325"):
+            return _datacite_payload(("IsVersionOf", "DOI", "10.5281/zenodo.23912714"))
+        raise OSError("unavailable")
+
+    monkeypatch.setattr(script, "get_json", get_json)
+    output = tmp_path / "zenodo_versions.yml"
+    arguments = ["--snapshots", str(snapshots), "--output", str(output), "--delay", "0"]
+    assert script.main(arguments) == 0
+    assert load_zenodo_versions(output) == {"24538325": "23912714"}
+    assert "unresolved: 23912714" in capsys.readouterr().err
