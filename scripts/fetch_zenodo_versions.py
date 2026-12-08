@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
         return answer
 
     versions, unresolved = refresh_versions(records, existing, fetch)
-    write_zenodo_versions(args.output, versions)
+    write_zenodo_versions(args.output, versions, unresolved)
     print(
         f"{len(records)} Zenodo records; {len(versions)} versions linked to a deposit; "
         f"{len(unresolved)} unresolved",

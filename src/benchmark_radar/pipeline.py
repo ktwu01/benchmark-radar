@@ -114,6 +114,9 @@ def deduplicate(items: list[RadarItem]) -> list[RadarItem]:
         for url in duplicate.artifact_urls:
             if url != target.url and url not in target.artifact_urls:
                 target.artifact_urls.append(url)
+        for doi in duplicate.concept_dois:
+            if doi not in target.concept_dois:
+                target.concept_dois.append(doi)
         for author in duplicate.authors:
             if author not in target.authors:
                 target.authors.append(author)

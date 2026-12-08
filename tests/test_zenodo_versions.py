@@ -144,6 +144,9 @@ def test_a_rerun_over_the_same_evidence_writes_the_same_bytes(tmp_path):
     write_zenodo_versions(path, load_zenodo_versions(path))
     assert path.read_bytes() == first
     assert list(load_zenodo_versions(path)) == ["9", "23912715", "24538325"]
+    write_zenodo_versions(path, load_zenodo_versions(path), ["700", "12"])
+    assert zenodo_versions.load_unresolved(path) == {"12", "700"}
+    assert path.read_text(encoding="utf-8").endswith("unresolved:\n- '12'\n- '700'\n")
     assert b"retrieved" not in first and b"checked" not in first
 
 
@@ -205,8 +208,7 @@ def test_archive_search_shows_one_result_per_deposit_with_every_version_doi(sign
     assert {record_key(row) for row in signest} == {"evidence\0zenodo-deposit:23912714"}
     latest = max(signest, key=lambda row: row["snapshot_date"])
     assert latest["source_id"] == "10.5281/zenodo.24538325"
-    for record in ("23912714", "23912715", "24538325"):
-        assert f"https://doi.org/10.5281/zenodo.{record}" in latest["artifact_urls"]
+    assert latest["deposit_records"] == ["23912714", "23912715", "24538325"]
     # Same-named repositories remain separate results.
     leaderboards = {record_key(row) for row in rows if row["source"] == "GitHub"}
     assert len(leaderboards) == 2
@@ -214,25 +216,35 @@ def test_archive_search_shows_one_result_per_deposit_with_every_version_doi(sign
 
 def test_a_deleted_version_joins_through_the_concept_doi_it_stored(monkeypatch):
     # Zenodo has deleted 23912715 (410) and DataCite no longer lists it, so
-    # the map cannot hold it; its stored copy still names 23912714.
-    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
-    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
+    # the map cannot hold it; its stored copy still links 23912714, a deposit
+    # the map verifies through another version.
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {"24538325": "23912714"})
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714"}))
     stored = _datacite("23912715")
     stored["artifact_urls"].append("https://doi.org/10.5281/zenodo.23912714")
+    # A record a lookup answered for (no parent) is its own deposit, links aside.
+    monkeypatch.setattr(zenodo_versions, "_default_unresolved", lambda: frozenset())
+    assert zenodo_versions.record_deposit(stored) is None
+    monkeypatch.setattr(
+        zenodo_versions, "_default_unresolved", lambda: frozenset({"23912715", "23912716"})
+    )
     assert zenodo_versions.record_deposit(stored) == "23912714"
-    # A record naming no other Zenodo record, or two, is not joined.
-    assert zenodo_versions.record_deposit(_datacite("23912716")) is None
+    # A link to an unverified record, or to two deposits, joins nothing.
+    other = _datacite("23912716")
+    other["artifact_urls"].append("https://doi.org/10.5281/zenodo.99")
+    assert zenodo_versions.record_deposit(other) is None
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23912714", "5"}))
     stored["artifact_urls"].append("https://doi.org/10.5281/zenodo.5")
     assert zenodo_versions.record_deposit(stored) is None
 
 
 def test_a_deposit_collected_after_the_backfill_is_one_result(monkeypatch):
-    # The map knows neither record: the collector carried the concept DOI on
-    # the version, and that alone joins it to the concept record.
+    # The map knows neither record: the connector named the version's deposit
+    # in concept_dois, and that alone joins it to the concept record.
     monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
     monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
     version = _datacite("30000002", title="NewBench")
-    version["artifact_urls"].append("https://doi.org/10.5281/zenodo.30000001")
+    version["concept_dois"] = ["https://doi.org/10.5281/zenodo.30000001"]
     concept = _datacite("30000001", title="NewBench")
     dashboard = _dashboard([("2026-12-09", [concept]), ("2026-12-10", [version])])
     assert mark_zenodo_deposits(dashboard) == 2
@@ -240,17 +252,38 @@ def test_a_deposit_collected_after_the_backfill_is_one_result(monkeypatch):
     assert {record_key(row) for row in rows} == {"evidence\0zenodo-deposit:30000001"}
 
 
-def test_a_concept_linking_back_to_its_version_stays_one_group(monkeypatch):
-    # Stored copies can link both ways after a merge, as SigNest's do: the
-    # group takes the lowest record, the concept Zenodo minted first.
+def test_a_daily_merge_of_two_versions_keeps_its_deposit(monkeypatch):
+    # Two versions merged in one run carry the concept and the absorbed
+    # version among their links; concept_dois still names one deposit.
     monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
     monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset())
-    concept = _datacite("40000001")
-    concept["artifact_urls"].append("https://doi.org/10.5281/zenodo.40000002")
-    version = _datacite("40000002")
-    version["artifact_urls"].append("https://doi.org/10.5281/zenodo.40000001")
-    groups = zenodo_versions.deposit_groups([concept, version, _github("DialFork")])
-    assert groups == {"40000001": "40000001", "40000002": "40000001"}
+    merged = _datacite("30000003")
+    merged["artifact_urls"] += [
+        "https://doi.org/10.5281/zenodo.30000001",
+        "https://doi.org/10.5281/zenodo.30000002",
+    ]
+    merged["concept_dois"] = ["https://doi.org/10.5281/zenodo.30000001"]
+    later = _datacite("30000004")
+    later["concept_dois"] = ["https://doi.org/10.5281/zenodo.30000001"]
+    groups = zenodo_versions.deposit_groups([merged, later])
+    assert groups == {"30000003": "30000001", "30000004": "30000001"}
+
+
+def test_links_a_merge_left_behind_are_not_a_deposit(monkeypatch):
+    # A record merged with another deposit's records (a shared repository
+    # page) links them, but neither is its verified deposit.
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {"23403674": "23403673"})
+    monkeypatch.setattr(zenodo_versions, "_default_concepts", lambda: frozenset({"23403673"}))
+    results = _datacite("23422659")
+    results["artifact_urls"] += [
+        "https://doi.org/10.5281/zenodo.23403673",
+        "https://doi.org/10.5281/zenodo.23403674",
+    ]
+    results["concept_dois"] = ["https://doi.org/10.5281/zenodo.23422658"]
+    dashboard = _dashboard([("2026-10-17", [results])])
+    mark_zenodo_deposits(dashboard)
+    assert results["record_identity"] == "zenodo-deposit:23422658"
+    assert results["deposit_records"] == ["23422658", "23422659"]
 
 
 def test_each_version_keeps_its_own_record_page(signest_map):
@@ -308,6 +341,7 @@ def test_the_fetch_script_writes_links_and_reports_failures(tmp_path, monkeypatc
     arguments = ["--snapshots", str(snapshots), "--output", str(output), "--delay", "0"]
     assert script.main(arguments) == 0
     assert load_zenodo_versions(output) == {"23912715": "23912714", "24538325": "23912714"}
+    assert zenodo_versions.load_unresolved(output) == {"23912714"}
     errors = capsys.readouterr().err
     assert "unresolved: 23912714" in errors and "unresolved: 23912715" not in errors
     assert calls[0] == zenodo_versions.DATACITE_SEARCH_URL

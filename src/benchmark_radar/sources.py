@@ -1108,6 +1108,7 @@ def fetch_zenodo_records(
             concept = _concept_doi_url(row.get("conceptdoi"))
             if concept and concept not in artifact_urls:
                 artifact_urls.append(concept)
+            concept_dois = [concept] if concept and concept != _concept_doi_url(doi) else []
             stats = row.get("stats") or {}
             if not isinstance(stats, dict):
                 raise ConnectorPayloadError("Zenodo stats must be an object")
@@ -1128,6 +1129,7 @@ def fetch_zenodo_records(
                     if isinstance(creator, dict) and str(creator.get("name") or "").strip()
                 ],
                 artifact_urls=artifact_urls,
+                concept_dois=concept_dois,
                 metrics=_reported_metrics(stats, downloads="downloads", views="views"),
                 raw=row,
                 parser_version="zenodo-records/2",
@@ -1807,6 +1809,7 @@ def fetch_datacite(
             # merge every version of one deposit, across days (#1367). Other
             # relations (cites, is part of, ...) name different works and
             # are not identities.
+            concept_dois: list[str] = []
             for related in _datacite_array(attributes, "relatedIdentifiers"):
                 if (
                     str(related.get("relationType") or "") == "IsVersionOf"
@@ -1815,6 +1818,8 @@ def fetch_datacite(
                     parent = _concept_doi_url(related.get("relatedIdentifier"))
                     if parent and parent not in artifact_urls:
                         artifact_urls.append(parent)
+                    if parent and parent not in concept_dois:
+                        concept_dois.append(parent)
             found[doi] = RadarItem(
                 source="DataCite",
                 source_id=doi,
@@ -1841,6 +1846,7 @@ def fetch_datacite(
                 authors=authors,
                 organizations=list(dict.fromkeys(organizations)),
                 artifact_urls=artifact_urls,
+                concept_dois=concept_dois,
                 metrics=_reported_metrics(
                     attributes,
                     citations="citationCount",

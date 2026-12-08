@@ -3462,8 +3462,10 @@ def test_a_zenodo_deposit_card_links_every_version():
         + "(a) => [a.props.text, a.props.attrs.href]);"
         + "const doi = (n) => `https://doi.org/10.5281/zenodo.${n}`;"
         + "console.log(JSON.stringify([links({source: 'DataCite', url: doi(24538325), "
-        + "record_identity: 'zenodo-deposit:23912714', artifact_urls: [doi(24538325), "
-        + "'https://zenodo.org/doi/10.5281/zenodo.24538325', doi(23912714), doi(23912715)]}), "
+        + "record_identity: 'zenodo-deposit:23912714', "
+        + "deposit_records: ['23912714', '23912715', '24538325'], artifact_urls: [doi(24538325), "
+        + "'https://zenodo.org/doi/10.5281/zenodo.24538325', doi(23912714), doi(23912715), "
+        + "'https://zenodo.org/doi/10.5281/zenodo.23403673']}), "
         + "links({source: 'GitHub', url: 'https://github.com/a/b', "
         + "artifact_urls: [doi(5), doi(6)]})]));"
     )
@@ -3472,6 +3474,9 @@ def test_a_zenodo_deposit_card_links_every_version():
             [node, "-e", program], capture_output=True, text=True, check=True, timeout=60
         ).stdout
     )
+    # A Zenodo DOI outside the verified deposit stays an ordinary link.
+    assert deposit[0] == ["Data ↗", "https://zenodo.org/doi/10.5281/zenodo.23403673"]
+    deposit = deposit[1:]
     assert [href for _, href in deposit] == [
         "https://doi.org/10.5281/zenodo.23912714",
         "https://doi.org/10.5281/zenodo.23912715",

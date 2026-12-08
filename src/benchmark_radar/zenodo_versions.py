@@ -45,6 +45,7 @@ HEADER = """\
 # relation for every Zenodo record in data/snapshots; rerun it rather than
 # editing by hand. Only verified links are listed, sorted, without check
 # dates, so a rerun over the same evidence leaves this file unchanged.
+# `unresolved` lists records neither DataCite nor Zenodo answered for.
 """
 
 
@@ -205,6 +206,25 @@ def _validated(raw: Any, path: Path) -> dict[str, str]:
     return result
 
 
+def load_unresolved(path: Path = DEFAULT_ZENODO_VERSIONS_PATH) -> frozenset[str]:
+    """Records the last run could not look up: deleted, or a failed request."""
+    if not path.exists():
+        return frozenset()
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    unresolved = raw.get("unresolved") or []
+    if not isinstance(unresolved, list):
+        raise ZenodoVersionsError(f"{path}: unresolved must be a list")
+    records = {zenodo_record_id(record) for record in unresolved}
+    if None in records:
+        raise ZenodoVersionsError(f"{path}: unresolved holds a non-Zenodo record")
+    return frozenset(record for record in records if record)
+
+
+@lru_cache(maxsize=1)
+def _default_unresolved() -> frozenset[str]:
+    return load_unresolved()
+
+
 def load_zenodo_versions(path: Path = DEFAULT_ZENODO_VERSIONS_PATH) -> dict[str, str]:
     """The committed version map; empty when the file does not exist."""
     if not path.exists():
@@ -227,79 +247,96 @@ def _default_concepts() -> frozenset[str]:
     return frozenset(_default_versions().values())
 
 
-def linked_deposit(item: dict[str, Any]) -> str | None:
-    """The one other Zenodo record a stored record names among its own links.
+def carried_concept(item: dict[str, Any]) -> str | None:
+    """The deposit a record's source named for it, from ``concept_dois``.
 
-    The collectors carry a version's concept DOI (`sources`, #1367), and a
-    record deleted from Zenodo since may still carry it from an exact-key
-    merge, as SigNest's 23912715 does. A record naming two other Zenodo
-    records is no exact link to either.
+    The Zenodo and DataCite connectors store a version's concept DOI there
+    and nowhere a merge can add other records' links (#1367).
     """
     record = own_zenodo_record(item)
-    if not record:
+    concepts = {
+        concept
+        for doi in item.get("concept_dois") or []
+        if (concept := zenodo_record_id(doi)) and concept != record
+    }
+    return next(iter(concepts)) if len(concepts) == 1 else None
+
+
+def _linked_concept(item: dict[str, Any], concepts: frozenset[str]) -> str | None:
+    """The one known deposit a stored record links to among its own links.
+
+    A record the last lookup run listed as unresolved, as SigNest's 23912715
+    (deleted from Zenodo and DataCite since), cannot be confirmed, but its
+    stored copy may still link its deposit's concept DOI. Only a deposit the
+    map or a connector already verified counts: a same-day merge can also
+    leave other records' links here.
+    """
+    record = own_zenodo_record(item)
+    # A record DataCite or Zenodo answered for is settled by that answer: no
+    # parent there means it is its own deposit, whatever a merge linked.
+    if record not in _default_unresolved():
         return None
-    others = {
+    linked = {
         other
         for url in item.get("artifact_urls") or []
         if ZENODO_DOI_PREFIX in str(url).casefold()
         and (other := zenodo_record_id(url))
         and other != record
+        and other in concepts
     }
-    return next(iter(others)) if len(others) == 1 else None
+    return next(iter(linked)) if len(linked) == 1 else None
 
 
-def record_deposit(item: dict[str, Any]) -> str | None:
-    """The Zenodo record this record's deposit is filed under, if known.
+def record_deposit(item: dict[str, Any], concepts: frozenset[str] = frozenset()) -> str | None:
+    """The concept record of this record's Zenodo deposit, if verified.
 
-    A version listed in data/zenodo_versions.yml gives its concept, and a
-    concept the map names gives itself. Otherwise the one other Zenodo record
-    the stored record links to: the collectors carry a version's concept DOI,
-    and a record no lookup can confirm any more, as SigNest's deleted
-    23912715, may still carry it. Any other record, Zenodo or not, gives None.
+    In order: the version map, the concept the record's source named, the
+    record itself when it is a known concept, and the one known concept its
+    stored links name. ``concepts`` adds deposits other records' sources
+    named. Any other record, Zenodo or not, gives None.
     """
     record = own_zenodo_record(item)
     if not record:
         return None
-    if concept := concept_record(record):
+    if concept := concept_record(record) or carried_concept(item):
         return concept
-    if record in _default_concepts():
+    known = _default_concepts() | concepts
+    if record in known:
         return record
-    return linked_deposit(item)
+    return _linked_concept(item, known)
 
 
 def deposit_groups(items: Iterable[dict[str, Any]]) -> dict[str, str]:
-    """Each linked Zenodo record -> the deposit its group is filed under.
+    """Each Zenodo record in a verified deposit -> that deposit's concept.
 
-    Records are joined only along the exact links `record_deposit` finds.
-    A concept record's stored copy can link back to a version it was merged
-    with, so links are followed both ways and a group takes its lowest record
-    ID: Zenodo mints the concept record before any of its versions.
+    Deposits come from the map and from the concept DOIs connectors carried,
+    so a deposit first collected after the backfill is grouped too. Nothing
+    is matched by name.
     """
-    parent: dict[str, str] = {}
-
-    def root(record: str) -> str:
-        while parent.get(record, record) != record:
-            record = parent[record]
-        return record
-
+    items = list(items)
+    concepts = frozenset(concept for item in items if (concept := carried_concept(item)))
+    groups: dict[str, str] = {}
     for item in items:
         record = own_zenodo_record(item)
-        deposit = record_deposit(item)
-        if not record or not deposit:
-            continue
-        for node in (record, deposit):
-            parent.setdefault(node, node)
-        low, high = sorted((root(record), root(deposit)), key=int)
-        parent[high] = low
-    return {record: root(record) for record in parent}
+        deposit = record_deposit(item, concepts)
+        if record and deposit:
+            groups[record] = deposit
+    return groups
 
 
-def write_zenodo_versions(path: Path, versions: dict[str, str]) -> None:
-    """Write the map sorted by record ID, so equal evidence gives equal bytes."""
+def write_zenodo_versions(
+    path: Path, versions: dict[str, str], unresolved: Iterable[str] = ()
+) -> None:
+    """Write the map sorted by record ID, so equal evidence gives equal bytes.
+
+    ``unresolved`` lists the records no lookup could answer for, so a stored
+    link is read only for those (`record_deposit`).
+    """
     body = yaml.safe_dump(
         {
             "schema_version": SCHEMA_VERSION,
             "versions": {record: versions[record] for record in sorted(versions, key=int)},
+            "unresolved": sorted(set(unresolved), key=int),
         },
         sort_keys=False,
         allow_unicode=True,

@@ -12056,20 +12056,21 @@ function linkHost(href) {
 }
 
 // One result stands for every version of a Zenodo deposit (#1367), so each
-// version's DOI and the deposit's "all versions" DOI get a link of their own
-// rather than collapsing into a single "Data" link.
+// verified version's DOI and the deposit's "all versions" DOI get a link of
+// their own rather than collapsing into a single "Data" link. Only records
+// listed in deposit_records count; any other Zenodo DOI stays an ordinary link.
 const ZENODO_DOI = /^https?:\/\/(?:doi\.org|zenodo\.org\/doi)\/10\.5281\/zenodo\.(\d+)$/i;
 
-function depositVersionLinks(item) {
+function depositMembers(item) {
   const deposit = String(item.record_identity || "").match(/^zenodo-deposit:(\d+)$/)?.[1];
+  if (!deposit) return { deposit: "", members: new Set() };
+  return { deposit, members: new Set([deposit, ...(item.deposit_records || []).map(String)]) };
+}
+
+function depositVersionLinks(item) {
+  const { deposit, members } = depositMembers(item);
   if (!deposit) return [];
-  const records = new Set();
-  for (const url of item.artifact_urls || []) {
-    const record = String(url).match(ZENODO_DOI)?.[1];
-    if (record) records.add(record);
-  }
-  records.add(deposit);
-  const others = [...records].filter((record) => record !== deposit);
+  const others = [...members].filter((record) => record !== deposit);
   const ordered = [deposit, ...others.sort((a, b) => Number(a) - Number(b))];
   return ordered.map((record) =>
     element("a", {
@@ -12088,12 +12089,13 @@ function artifactLinks(item) {
   const seen = new Set([primary]);
   const kinds = new Set();
   const versions = depositVersionLinks(item);
+  const { members } = depositMembers(item);
   const links = [];
   for (const url of item.artifact_urls || []) {
     const href = safeHttpUrl(url);
     if (!href || seen.has(href)) continue;
     // Listed one by one below.
-    if (versions.length && ZENODO_DOI.test(href)) continue;
+    if (members.has(href.match(ZENODO_DOI)?.[1])) continue;
     seen.add(href);
     const kind = ARTIFACT_LINK_KINDS.find(([pattern]) => pattern.test(href))?.[1] || "Link";
     const railCovers = kind === SOURCE_LINK_KIND[item.source] && linkHost(href) === linkHost(primary);

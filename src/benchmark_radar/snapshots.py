@@ -62,7 +62,7 @@ from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_talks import write_talks
 from .sources import github_release_title
-from .zenodo_versions import ZENODO_DOI_PREFIX, deposit_groups, own_zenodo_record
+from .zenodo_versions import deposit_groups, own_zenodo_record
 
 SCHEMA_VERSION = 2
 SUPPORTED_SCHEMA_VERSIONS = {1, SCHEMA_VERSION}
@@ -844,6 +844,10 @@ def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[
             }
             for field in ("authors", "organizations", "artifact_urls"):
                 merged[field] = sorted(set(selected.get(field) or []) | set(other.get(field) or []))
+            if selected.get("concept_dois") or other.get("concept_dois"):
+                merged["concept_dois"] = sorted(
+                    set(selected.get("concept_dois") or []) | set(other.get("concept_dois") or [])
+                )
             if other["url"] != selected["url"] and other["url"] not in merged["artifact_urls"]:
                 merged["artifact_urls"].append(other["url"])
             merged["rationale"] = list(selected.get("rationale") or [])
@@ -1837,6 +1841,7 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         "supporting_observations",
         "watchlist_note",
         "record_identity",
+        "deposit_records",
     }
     observations = [
         {key: item[key] for key in searchable_fields if key in item}
@@ -1917,10 +1922,9 @@ def mark_zenodo_deposits(dashboard: dict[str, Any]) -> int:
     Archive search keeps one result per record. A record is otherwise keyed by
     source and source ID, so each version of one deposit was its own result.
     Records sharing a ``record_identity`` are one result, on the archive and
-    search-index paths alike. Records are grouped along exact links only: the
-    map in data/zenodo_versions.yml, and the one other Zenodo record a stored
-    record links to, as the collectors now carry it. Nothing is matched by
-    name, and each version keeps its own row and record page.
+    search-index paths alike. Deposits are verified only: the map in
+    data/zenodo_versions.yml and the concept DOI a connector carried. Nothing
+    is matched by name, and each version keeps its own row and record page.
     """
     items = [
         item for day in dashboard.get("days") or [] for item in day.get("evidence_items") or []
@@ -1932,16 +1936,15 @@ def mark_zenodo_deposits(dashboard: dict[str, Any]) -> int:
         if deposit:
             item["record_identity"] = f"zenodo-deposit:{deposit}"
             versions.setdefault(deposit, []).append(item)
-    # Whichever version a result shows, it links every version's DOI and the
-    # deposit's "all versions" DOI.
+    # Whichever version a result shows, it lists every version of its
+    # deposit: only records verified as members, never every Zenodo DOI a
+    # merge left among its links.
     for deposit, grouped in versions.items():
-        shared = [f"https://doi.org/{ZENODO_DOI_PREFIX}{deposit}"]
+        members = sorted(
+            {deposit, *(own_zenodo_record(item) or deposit for item in grouped)}, key=int
+        )
         for item in grouped:
-            shared.extend(item.get("artifact_urls") or [])
-        for item in grouped:
-            item["artifact_urls"] = list(
-                dict.fromkeys([*(item.get("artifact_urls") or []), *shared])
-            )
+            item["deposit_records"] = members
     return sum(len(grouped) for grouped in versions.values())
 
 
