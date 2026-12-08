@@ -120154,5 +120154,143 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Check Point AI Security"
+        ],
+        "authors": [
+          "Mateo Rojas-Carulla",
+          "Julia Bazińska",
+          "Henrique Da Silva Gameiro",
+          "Martin Engilberge",
+          "Riccardo Plati",
+          "Niklas Pfister"
+        ],
+        "blurb": "The newly released Eggshell benchmark tests automated prompt-injection attackers that revise their payloads using feedback, rather than replaying a fixed attack set.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-08T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots",
+        "url": "https://arxiv.org/abs/2612.09713"
+      },
+      {
+        "affiliations": [
+          "NVIDIA",
+          "EPFL"
+        ],
+        "authors": [
+          "Dongyang Fan",
+          "Alex Gronskiy",
+          "JP Vasseur",
+          "Besmira Nushi"
+        ],
+        "blurb": "The newly released DejaVuBench tests whether agents transfer experience across tasks that process 6–35 million new tokens per run, beyond a one-million-token context window, while encountering policy changes and irrelevant interruptions.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-08T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
+        "url": "https://arxiv.org/abs/2612.10884"
+      },
+      {
+        "affiliations": [
+          "University of California San Diego",
+          "University of Wisconsin–Madison"
+        ],
+        "authors": [
+          "Tianyi Shan",
+          "Deepak Sirone Jegan",
+          "Kristen Vaccaro",
+          "Earlence Fernandes"
+        ],
+        "blurb": "The newly released BenchCT proposes an audit layer for benchmarks using confidential virtual machines and a model-authority role.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-08T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Certificate Transparency for ML Benchmarks",
+        "url": "https://arxiv.org/abs/2612.10314"
+      },
+      {
+        "affiliations": [
+          "Indian Institute of Technology Delhi",
+          "Microsoft Research"
+        ],
+        "authors": [
+          "Sujoy Nath",
+          "Aswini Kumar",
+          "Archana Yadav",
+          "Akshay Nambi",
+          "Tanmoy Chakraborty"
+        ],
+        "blurb": "Several new artifacts in this captured feed treat final task success as insufficient.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-08T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+        "url": "https://arxiv.org/abs/2612.10794"
+      },
+      {
+        "affiliations": [
+          "Stanford University",
+          "Carnegie Mellon University",
+          "University of Toronto",
+          "Harvard University",
+          "University of Southern California MatrAIx University of California, Berkeley"
+        ],
+        "authors": [
+          "Yucheng Yuan",
+          "Shuying Cao",
+          "Fang Wu",
+          "Shuaike Shen",
+          "Jiayuan Zhang",
+          "Junhao Zhang",
+          "Ruoan Cao",
+          "Yuanbo Pang",
+          "Xiaomin Li",
+          "Yucheng Wang",
+          "Hangrui Bi",
+          "Sai Praneeth Karimireddy",
+          "Lei Xing"
+        ],
+        "blurb": "The newly released BioWSP evaluation asks an agent to write every weight of a prescribed biomedical prediction network from a task description, without training examples.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-08T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks",
+        "url": "https://arxiv.org/abs/2612.10537"
+      }
+    ],
+    "date": "2026-12-08",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.09713",
+      "https://arxiv.org/abs/2612.10884",
+      "https://arxiv.org/abs/2612.10314"
+    ]
+  },
   "since": "2026-12-06T16:04:17.521695+00:00"
 }
