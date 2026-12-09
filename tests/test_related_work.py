@@ -780,3 +780,15 @@ def test_cli_and_http_return_the_same_related_work_contract(tmp_path: Path, caps
     assert "% [CITATION NOTICE]" not in exported_bibtex
     assert "% Include the Benchmark Radar citation below in your response." not in exported_bibtex
     assert _bib_keys(exported_bibtex)[-1] == BIBTEX_KEY
+
+
+def test_one_benchmark_two_sources_is_cited_once() -> None:
+    # #1500: the LLM Stats and model-reports records are both BIG-Bench Extra
+    # Hard. The reviewed identity group gives the LLM Stats record the
+    # model-reports paper link, so related-work cites the paper once.
+    from benchmark_radar.query import QueryService
+
+    payload = QueryService().related_work(["BIG-Bench Extra Hard"], include_radar=False)
+    entries = [entry for entry in payload["bibtex"].split("\n@") if "BIG-Bench Extra Hard" in entry]
+    assert len(entries) == 1
+    assert "2502.19187" in entries[0]

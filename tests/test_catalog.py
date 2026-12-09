@@ -1056,7 +1056,9 @@ def test_all_twenty_one_exact_name_pairs_inherit_a_publisher_or_artifacts(
     identity = load_identity(full_records, DEFAULT_IDENTITY_PATH)
     resolved = {r["key"]: r for r in apply_inherited_identity(full_records, identity)}
     recipients = [key for key in identity.inheritance_by_key if key.startswith("llm-stats:")]
-    assert len(recipients) == 21
+    # The 21 #262 pairs, plus any reviewed since (#1500 adds BIG-Bench Extra
+    # Hard); every recipient must read something established.
+    assert len(recipients) >= 21
     for key in recipients:
         record = resolved[key]
         assert record.get("identity_inheritance")

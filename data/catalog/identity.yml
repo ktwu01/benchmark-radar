@@ -53,6 +53,22 @@ equivalent:
       repository; Aider's edit_leaderboard.yml, in Aider-AI/aider, scores the
       same 133 exercises.
 
+  # #1500: one benchmark that related-work cited twice. The LLM Stats record
+  # carries no artifact of its own, so it inherits the model-reports record's
+  # paper link; both rows keep their own scores.
+  - group_id: big-bench-extra-hard
+    basis: reviewer_asserted
+    members: [llm-stats:big-bench-extra-hard, model-reports:bigbench_extra_hard]
+    inherit_from: model-reports:bigbench_extra_hard
+    anchors: [arxiv:2502.19187]
+    reviewed_by: jellyfishing2346
+    reviewed_at: 2026-12-08
+    note: >-
+      Both are BIG-Bench Extra Hard (Kazemi et al., 2025). The model-reports
+      record cites arXiv:2502.19187, and LLM Stats' benchmark page links the
+      same paper as its source paper
+      (https://llm-stats.com/benchmarks/big-bench-extra-hard).
+
   # Reviewed source-preserving links for the Claire import. These groups expose
   # siblings only: neither record inherits fields or scores from the other.
   - group_id: claire-gauge-2608-05948
