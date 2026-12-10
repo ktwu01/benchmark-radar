@@ -68,7 +68,7 @@ CARD_SIZE = (1200, 630)
 
 # Every radar item is some mix of these, so naming them on a card tells the
 # reader nothing. The topical categories after them (agentic, multimodal) do.
-GENERIC_CATEGORIES = frozenset({"benchmark", "evaluation", "dataset"})
+GENERIC_CATEGORIES = frozenset({"benchmark", "evaluation", "dataset", "uncategorized"})
 
 # The images are English only and DejaVu has no CJK glyphs, so "Vivien Jiaqian
 # Zhu 朱佳谦" would end in empty boxes.
