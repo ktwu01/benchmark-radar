@@ -979,7 +979,7 @@ const I18N = {
     " triage threshold; not an endorsement.": " 分诊阈值,并非背书。",
     "not an endorsement": "并非背书",
     "Evaluation task": "评测任务",
-    "Other benchmarks": "其他基准",
+    "Other benchmarks": "其他 benchmark",
     "How is this scored?": "这个分数怎么来的?",
     "Not quality-scored": "未做质量评分",
     "This is a public attention signal. Its activity is shown separately from scientific evidence and priority.":
