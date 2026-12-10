@@ -1514,7 +1514,7 @@ papers:
   '2611.13843':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-07'
+    retrieved_at: '2026-12-10'
     institutions: []
   '2611.15348':
     basis: openalex_linked_institutions
@@ -1591,7 +1591,7 @@ papers:
   '2611.18553':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.18553
-    retrieved_at: '2026-12-07'
+    retrieved_at: '2026-12-10'
     institutions:
     - The University of Southern Mississippi, Hattiesburg, MS 39401, USA
   '2611.18639':
@@ -1681,7 +1681,7 @@ papers:
   '2611.26358':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.26358
-    retrieved_at: '2026-12-07'
+    retrieved_at: '2026-12-10'
     institutions:
     - Reflection Team
   '2611.26408':
@@ -1795,7 +1795,7 @@ papers:
   '2611.32649':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.32649
-    retrieved_at: '2026-12-07'
+    retrieved_at: '2026-12-10'
     institutions:
     - Tsinghua University
     - 'Dataset: huggingface.co/datasets/Aoraku/ICLWorld'
@@ -1920,7 +1920,7 @@ papers:
   '2611.38972':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-07'
+    retrieved_at: '2026-12-10'
     institutions: []
   '2611.39488':
     basis: null
@@ -1950,7 +1950,7 @@ papers:
   '2611.41874':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.41874
-    retrieved_at: '2026-12-07'
+    retrieved_at: '2026-12-10'
     institutions:
     - LLMs For All
   '2612.00485':
@@ -1989,6 +1989,12 @@ papers:
     institutions:
     - Imperial College London
     - Princeton University
+  '2612.01540':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242104259
+    retrieved_at: '2026-12-10'
+    institutions:
+    - Ant Group (China)
   '2612.01881':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7242274710
@@ -2010,7 +2016,7 @@ papers:
   '2612.04464':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-07'
+    retrieved_at: '2026-12-10'
     institutions: []
   '2612.04778':
     basis: openalex_linked_institutions
@@ -2031,6 +2037,14 @@ papers:
     - Shanghai Jiao Tong University
     - Ant Group (China)
     - Wuhan University
+  '2612.05870':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242634081
+    retrieved_at: '2026-12-10'
+    institutions:
+    - AIRI - Artificial Intelligence Research Institute
+    - National Research University Higher School of Economics
+    - Skolkovo Institute of Science and Technology
   '2612.06161':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7242566802
@@ -2099,8 +2113,33 @@ papers:
     source_url: null
     retrieved_at: '2026-12-09'
     institutions: []
+  '2612.13385':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7249628961
+    retrieved_at: '2026-12-10'
+    institutions:
+    - Shanghai Jiao Tong University
   '2612.13637':
     basis: null
     source_url: null
     retrieved_at: '2026-12-09'
     institutions: []
+  '2612.13699':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7249955461
+    retrieved_at: '2026-12-10'
+    institutions:
+    - Xiamen University
+    - Alibaba Group (China)
+    - Chinese Academy of Sciences
+    - Institute of Automation
+    - State Key Laboratory of New Technology of Computer Software
+    - Nanjing University
+  '2612.14961':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.14961
+    retrieved_at: '2026-12-10'
+    institutions:
+    - Nanyang Technological University
+    - Hyundai-NTU-A*STAR Corporate Lab
+    - Hyundai Motor Group Innovation Center Singapore
