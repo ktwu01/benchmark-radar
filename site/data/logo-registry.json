@@ -2,7 +2,7 @@
   "note": "Frozen IDs for the logo audit page (site/logos.html). An ID is assigned once and never reused, so review feedback citing it stays valid across rebuilds. Which models and organizations exist is decided by models.json, not here.",
   "high_water": {
     "O": 97,
-    "M": 1331
+    "M": 1335
   },
   "organizations": {
     "AI21 Labs": "O-01",
@@ -449,6 +449,10 @@
     "Granite 3.3 8B Instruct␟IBM": "M-133",
     "GLM-4V-9B␟Zhipu AI": "M-1330",
     "Mistral Large 4␟Mistral": "M-1331",
+    "Claude Fable 5.2␟Anthropic": "M-1332",
+    "DeepSeek V4.1␟DeepSeek": "M-1333",
+    "Qwen 3.8 Flash␟Qwen": "M-1334",
+    "Qwen 3.8 Flash Next␟Qwen": "M-1335",
     "IBM Granite 4.0 Tiny Preview␟IBM": "M-134",
     "Mercury 2␟Inception": "M-135",
     "K-EXAONE-236B-A23B␟LG AI Research": "M-136",

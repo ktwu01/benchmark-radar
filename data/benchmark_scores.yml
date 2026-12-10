@@ -10892,7 +10892,7 @@ results:
   - benchmark_id: persona_code_bench
     instrument: persona_code_bench_lite_100_tasks
     protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_code_bench_paper_2611_05739v1
     reported_at: 2026-11-03
@@ -11045,7 +11045,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition original; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11055,7 +11055,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition expert; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11065,7 +11065,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition senior; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11075,7 +11075,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition young; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11085,7 +11085,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition practical; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11145,7 +11145,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition original; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11155,7 +11155,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition expert; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11165,7 +11165,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition senior; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11175,7 +11175,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition young; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11185,7 +11185,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition practical; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11295,7 +11295,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition original; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11305,7 +11305,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition expert; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11315,7 +11315,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition senior; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11325,7 +11325,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition young; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -11335,7 +11335,7 @@ results:
   - benchmark_id: persona_cua_bench
     instrument: persona_cua_bench_74_tasks
     protocol: Table 3; task completion as printed (0-1); request condition practical; GPT-5.6 Terra persona agent and objective judges; text tools; 100 agent turns and 5 ask_user calls maximum; agent and persona temperature 1.0; backbone reasoning effort not specified
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_cua_bench_paper_2610_22990v1
     reported_at: '2026-10-16'
@@ -12025,7 +12025,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_health
     protocol: Table 2; persona-needs satisfaction (0-100); health; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort low; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12035,7 +12035,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_coding
     protocol: Table 2; persona-needs satisfaction (0-100); coding; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort low; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12045,7 +12045,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_math
     protocol: Table 2; persona-needs satisfaction (0-100); math; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort low; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12055,7 +12055,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_finance
     protocol: Table 2; persona-needs satisfaction (0-100); finance; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort low; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12065,7 +12065,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
     protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort low; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12075,7 +12075,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_travel
     protocol: Table 2; persona-needs satisfaction (0-100); travel; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort low; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12085,7 +12085,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
     protocol: Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort low; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12515,7 +12515,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_health
     protocol: Table 2; persona-needs satisfaction (0-100); health; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12525,7 +12525,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_coding
     protocol: Table 2; persona-needs satisfaction (0-100); coding; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12535,7 +12535,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_math
     protocol: Table 2; persona-needs satisfaction (0-100); math; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12545,7 +12545,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_finance
     protocol: Table 2; persona-needs satisfaction (0-100); finance; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12555,7 +12555,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
     protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12565,7 +12565,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_travel
     protocol: Table 2; persona-needs satisfaction (0-100); travel; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12575,7 +12575,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
     protocol: Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Qwen 3.8 27B
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12725,7 +12725,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_health
     protocol: Table 2; persona-needs satisfaction (0-100); health; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12735,7 +12735,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_coding
     protocol: Table 2; persona-needs satisfaction (0-100); coding; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12745,7 +12745,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_math
     protocol: Table 2; persona-needs satisfaction (0-100); math; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12755,7 +12755,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_finance
     protocol: Table 2; persona-needs satisfaction (0-100); finance; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12765,7 +12765,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
     protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12775,7 +12775,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_travel
     protocol: Table 2; persona-needs satisfaction (0-100); travel; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12785,7 +12785,7 @@ results:
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
     protocol: Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
-    model: Muse Glimmer 30B
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
     reported_at: '2026-10-30'
@@ -12794,7 +12794,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [45.02, 54.14]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Claude Opus 5.5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12804,7 +12804,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [48.15, 53.06]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Claude Opus 5.5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12814,7 +12814,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [40.61, 50.02]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Claude Sonnet 5.5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12824,7 +12824,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [42.22, 47.17]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Claude Sonnet 5.5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12834,7 +12834,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [29.82, 39.27]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Claude Sonnet 5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12844,7 +12844,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [31.94, 36.73]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Claude Sonnet 5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12854,7 +12854,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [29.34, 37.76]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Claude Haiku 5.5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12864,7 +12864,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [32.10, 36.44]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Claude Haiku 5.5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12874,7 +12874,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; separate earlier collaborator run; estimation procedures not harmonized; descriptive comparisons only; 95% CI [16.25, 27.71]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; separate earlier collaborator run; estimation procedures not harmonized; descriptive comparisons only
     model: Claude Haiku 4.5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12884,7 +12884,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; separate earlier collaborator run; estimation procedures not harmonized; descriptive comparisons only; 95% CI [15.19, 24.14]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; separate earlier collaborator run; estimation procedures not harmonized; descriptive comparisons only
     model: Claude Haiku 4.5
     organization: Anthropic
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12894,7 +12894,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [42.73, 53.77]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Gemini 3.7 Flash
     organization: Google
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12904,7 +12904,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [45.56, 50.83]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Gemini 3.7 Flash
     organization: Google
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12914,7 +12914,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [28.55, 37.91]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Gemini 3 Flash
     organization: Google
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12924,7 +12924,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [29.46, 34.42]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: Gemini 3 Flash
     organization: Google
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12934,7 +12934,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; available trials averaged per task (up to three for off, 155 and 001); low actor/simulator effort; 121 questions with complete five-setting scores; 20000 study-cluster bootstrap draws within benchmarks; up to three trials averaged for off,155,001; descriptive comparisons only; 95% CI [37.47, 51.95]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; available trials averaged per task (up to three for off, 155 and 001); low actor/simulator effort; 121 questions with complete five-setting scores; 20000 study-cluster bootstrap draws within benchmarks; up to three trials averaged for off,155,001; descriptive comparisons only
     model: GPT-6 Astra
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12944,7 +12944,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; available trials averaged per task (up to three for off, 155 and 001); low actor/simulator effort; 121 questions with complete five-setting scores; 20000 study-cluster bootstrap draws within benchmarks; up to three trials averaged for off,155,001; descriptive comparisons only; 95% CI [38.81, 53.30]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; available trials averaged per task (up to three for off, 155 and 001); low actor/simulator effort; 121 questions with complete five-setting scores; 20000 study-cluster bootstrap draws within benchmarks; up to three trials averaged for off,155,001; descriptive comparisons only
     model: GPT-6 Astra
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12954,7 +12954,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [33.28, 43.71]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-6 Sol
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12964,7 +12964,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [35.78, 40.81]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-6 Sol
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12974,7 +12974,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [28.19, 38.03]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-6 Luna
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12984,7 +12984,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [30.21, 35.06]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-6 Luna
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -12994,7 +12994,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [30.05, 39.16]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-5.6 Terra
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13004,7 +13004,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [30.95, 35.73]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-5.6 Terra
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13014,7 +13014,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [37.66, 49.48]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-5.5
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13024,7 +13024,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [35.04, 40.22]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-5.5
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13034,7 +13034,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [22.19, 30.94]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-5 mini
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13044,7 +13044,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [28.32, 35.10]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-5 mini
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13054,7 +13054,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [10.41, 18.69]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-5 nano
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13064,7 +13064,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only; 95% CI [13.29, 17.83]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; collaborator-reported summaries; 10000 task bootstrap draws for performance; descriptive comparisons only
     model: GPT-5 nano
     organization: OpenAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13074,7 +13074,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; descriptive comparisons only; 95% CI [33.29, 45.99]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; descriptive comparisons only
     model: Grok 4.6
     organization: xAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13084,7 +13084,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; descriptive comparisons only; 95% CI [33.73, 44.45]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; descriptive comparisons only
     model: Grok 4.6
     organization: xAI
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13094,8 +13094,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; descriptive comparisons only; 95% CI [31.35, 42.39]
-    model: Muse Glimmer 30B
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; descriptive comparisons only
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_science_bench_paper_2610_32106v1
     reported_at: '2026-10-23'
@@ -13104,8 +13104,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; descriptive comparisons only; 95% CI [29.17, 39.23]
-    model: Muse Glimmer 30B
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; descriptive comparisons only
+    model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_science_bench_paper_2610_32106v1
     reported_at: '2026-10-23'
@@ -13114,7 +13114,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; initial actor output limit 12288 tokens, repair passes 16384; descriptive comparisons only; 95% CI [27.20, 39.17]
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; initial actor output limit 12288 tokens, repair passes 16384; descriptive comparisons only
     model: GLM-5.3-Flash
     organization: Z.ai
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13124,7 +13124,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; initial actor output limit 12288 tokens, repair passes 16384; descriptive comparisons only; 95% CI [26.28, 37.50]
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; initial actor output limit 12288 tokens, repair passes 16384; descriptive comparisons only
     model: GLM-5.3-Flash
     organization: Z.ai
     source_id: persona_science_bench_paper_2610_32106v1
@@ -13134,8 +13134,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; initial actor output limit 12288 tokens, repair passes 16384; descriptive comparisons only; 95% CI [26.62, 38.66]
-    model: Qwen 3.8 27B
+    protocol: Table 3; normalized scientific performance (0-100); persona off; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; initial actor output limit 12288 tokens, repair passes 16384; descriptive comparisons only
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_science_bench_paper_2610_32106v1
     reported_at: '2026-10-23'
@@ -13144,8 +13144,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_science_bench
     instrument: persona_science_bench_200_tasks
-    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; initial actor output limit 12288 tokens, repair passes 16384; descriptive comparisons only; 95% CI [25.08, 35.88]
-    model: Qwen 3.8 27B
+    protocol: Table 3; normalized scientific performance (0-100); mean across personas 155,001,003,046; five benchmarks weighted equally; actor and researcher simulator share the named model; GPT-6 Astra low judge; one trial per task and setting; actor/simulator effort not specified; model-specific complete-five-setting questions; unresolved execution errors excluded; 20000 study-cluster bootstrap draws within benchmarks; initial actor output limit 12288 tokens, repair passes 16384; descriptive comparisons only
+    model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_science_bench_paper_2610_32106v1
     reported_at: '2026-10-23'
@@ -13165,7 +13165,7 @@ results:
   - benchmark_id: persona_robot_bench
     instrument: persona_robot_bench_stage2_100_tasks_217_personas
     protocol: Table 3; Stage 2 oracle-persona execution; task-balanced Rule A strict native success; NVIDIA Isaac Sim, Unitree G1; structured simulator state, supplied reference goals and assisted skill interfaces, no RGB; at most 5 requests, 64 actions and 180 simulated seconds (Appendix G); reasoning effort high; 2170 trials, 10 seeds per persona; process Rule B and Stage 1 inference excluded
-    model: DeepSeek V4.1 Flash
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_robot_bench_paper_2612_01475v1
     reported_at: '2026-12-01'

@@ -2710,8 +2710,8 @@ benchmarks:
       self-repetition, and the paper notes that estimation procedures differ
       across rows, so cross-model comparisons are descriptive. Table 3
       normalized scientific performance (0-100) is retained for persona off
-      and the four-persona mean, including its row-specific estimation and
-      uncertainty. Fact recovery and self-repetition are different metrics
+      and the four-persona mean, with its row-specific estimation procedures;
+      uncertainty intervals remain in the cited paper. Fact recovery and self-repetition are different metrics
       and cannot share this benchmark's one metric identity.
 
   - id: persona_robot_bench
