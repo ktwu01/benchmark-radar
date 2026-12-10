@@ -341,6 +341,77 @@ def _escape_text(value: str) -> str:
     return "".join(_latex_char(char) for char in value)
 
 
+# arXiv metadata writes some author names in TeX, such as `Pican\c{c}o` or
+# `{\DJ}or{\dj}evi\'c`. Escaping them prints the backslashes, so the accents
+# are read back to the Unicode letters the name spells (#1445).
+_TEX_ACCENTS = {
+    "'": "́",
+    "`": "̀",
+    "^": "̂",
+    '"': "̈",
+    "~": "̃",
+    "=": "̄",
+    ".": "̇",
+    "u": "̆",
+    "v": "̌",
+    "H": "̋",
+    "c": "̧",
+    "k": "̨",
+    "r": "̊",
+    "d": "̣",
+    "b": "̱",
+}
+_TEX_LETTERS = {
+    "i": "ı",
+    "j": "ȷ",
+    "o": "ø",
+    "O": "Ø",
+    "l": "ł",
+    "L": "Ł",
+    "ss": "ß",
+    "ae": "æ",
+    "AE": "Æ",
+    "oe": "œ",
+    "OE": "Œ",
+    "aa": "å",
+    "AA": "Å",
+    "dj": "đ",
+    "DJ": "Đ",
+    "dh": "ð",
+    "DH": "Ð",
+    "th": "þ",
+    "TH": "Þ",
+}
+_TEX_LETTER = re.compile(
+    r"\\(" + "|".join(sorted(_TEX_LETTERS, key=len, reverse=True)) + r")(?![A-Za-z])(?:\{\}| )?"
+)
+# `\'e`, `\'{e}`, `\c{c}`, `\c c`, and `\'{\i}` once `\i` is a letter.
+_TEX_ACCENT = re.compile(
+    r"\\(?:([" + re.escape("'`^\"~=.") + r"])\s*|([uvHckrdb])(?: +|(?=\{)))"
+    r"(?:\{([^\W\d_])\}|([^\W\d_]))"
+)
+_TEX_GROUPED_LETTERS = re.compile(r"\{([^\W\d_]+)\}")
+
+
+def tex_name_to_unicode(value: str) -> str:
+    """A name's TeX accent commands as Unicode letters; other TeX is left as is."""
+    if "\\" not in value:
+        return value
+    text = _TEX_LETTER.sub(lambda match: _TEX_LETTERS[match.group(1)], value)
+
+    def accented(match: re.Match[str]) -> str:
+        accent, braced, bare = match.group(1) or match.group(2), match.group(3), match.group(4)
+        # `\'{\i}` accents the dotless i; the accent takes the dot's place.
+        letter = {"ı": "i", "ȷ": "j"}.get(braced or bare, braced or bare)
+        return letter + _TEX_ACCENTS[accent]
+
+    text = _TEX_ACCENT.sub(accented, text)
+    text = _TEX_GROUPED_LETTERS.sub(r"\1", unicodedata.normalize("NFC", text))
+    # A command outside these lists keeps the whole name as written, so it is
+    # escaped exactly as before rather than half-converted.
+    return value if any(char in text for char in "\\{}") else text
+
+
 def latex_escape_plain(value: str) -> str:
     """Render a title as in exports written before TeX math was recognized."""
     value = unicodedata.normalize("NFKC", value).replace("\u2026", "...")

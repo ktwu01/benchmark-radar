@@ -22,7 +22,13 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
 from .citation import BIBTEX_KEY, bibtex_citation, required_citations
-from .related_work_render import latex_escape, latex_escape_plain, render_latex, render_markdown
+from .related_work_render import (
+    latex_escape,
+    latex_escape_plain,
+    render_latex,
+    render_markdown,
+    tex_name_to_unicode,
+)
 from .url_hosts import url_on_host
 
 if TYPE_CHECKING:
@@ -181,7 +187,11 @@ def _radar_entry(result: dict[str, Any]) -> dict[str, Any]:
         "kind": "radar",
         "key": result["key"],
         "name": result["name"],
-        "authors": [str(name) for name in result.get("authors") or [] if str(name).strip()],
+        "authors": [
+            tex_name_to_unicode(str(name))
+            for name in result.get("authors") or []
+            if str(name).strip()
+        ],
         "url": result.get("url"),
         "arxiv_id": arxiv_id,
         "year": _year(result, arxiv_id),
