@@ -247,9 +247,11 @@ function sortKey(document, queryTokens, corpus) {
     ["publisher", "released", "modality"].filter((field) => present(record[field])).length +
     ["has_paper", "has_repo", "has_dataset"].filter((field) => record[field]).length;
   const name = String(record.name || "");
+  const missing = queryTokens.filter((token) => !matched.has(token));
   return {
-    key: [-retrievalScore, -idfCoverage, nameTier, -completeness, Array.from(name).length, casefold(name), String(record.key || "")],
-    missing: queryTokens.filter((token) => !matched.has(token)),
+    // Issue #1457: full matches rank above partial ones, as in QueryService.
+    key: [missing.length, -retrievalScore, -idfCoverage, nameTier, -completeness, Array.from(name).length, casefold(name), String(record.key || "")],
+    missing,
   };
 }
 
