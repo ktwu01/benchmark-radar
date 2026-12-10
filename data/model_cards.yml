@@ -329,6 +329,17 @@ source_documents:
     published: 2025-11-21
     retrieved_at: 2026-12-05
 
+  # PersonaCodeBench's paper, version 1 (#1485): Table 2 gives the authors'
+  # runs on the 100-task public Lite release. The PDF and HTML tables agree.
+  - id: persona_code_bench_paper_2611_05739v1
+    name: "PersonaCodeBench: Evaluating Coding Agents in Persona-driven Human-Interactive Sessions (arXiv 2611.05739v1)"
+    publisher: PersonaCodeBench authors
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/html/2611.05739v1
+    benchmarks: [persona_code_bench]
+    published: 2026-11-03
+    retrieved_at: 2026-12-10
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2588,6 +2599,90 @@ benchmarks:
       whose main source is from 2026 than on older ones. The earlier Hugging
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
+
+  # Requested in #1485: five Persona Bench siblings of AgentPersonaBench
+  # (2610.04379, already in the catalog via claire-radar). Each keeps a source
+  # benchmark's tasks and graders and varies only the simulated user. Facts
+  # come from each arXiv paper; `released` is the v1 submission date. Only
+  # PersonaCodeBench reports one headline per-model metric, so it alone has
+  # score rows (source document persona_code_bench_paper_2611_05739v1).
+  - id: persona_cua_bench
+    name: PersonaCUABench
+    aliases: ["PersonaCUABench", "PersonaCUA Bench", "Persona CUA Bench"]
+    domain: computer_use
+    url: https://arxiv.org/abs/2610.22990
+    released: 2026-10-16
+    caveat: >-
+      Keeps 74 web tasks in 11 domains (from Odysseys and REAL) and their
+      checkers fixed and varies only who asks: a persona agent playing one of
+      44 personas in four groups rewrites each request and answers the
+      agent's questions. Scores depend on that persona set and on the
+      GPT-5.6 Terra persona agent and judges. The paper reports task
+      completion separately for the original request and each persona group,
+      plus a 1-5 satisfaction rating, with no single per-model score, so no
+      score rows are recorded.
+
+  - id: persona_chat_bench
+    name: PersonaChatBench
+    aliases: ["PersonaChatBench", "PersonaChat Bench", "Persona Chat Bench"]
+    domain: general
+    url: https://arxiv.org/abs/2610.42060
+    released: 2026-10-30
+    caveat: >-
+      806 tasks in six domains (health, coding, math tutoring, finance,
+      customer service, travel), each run with a domain-specific panel of
+      simulated users holding private persona cards, plus a neutral user.
+      Task performance uses a different evaluator in each domain and need
+      fulfillment is a separate judged score, so an average mixes unlike
+      measures and the paper has no single per-model metric; no score rows
+      are recorded. Scores depend on the persona set and user simulator.
+
+  - id: persona_code_bench
+    name: PersonaCodeBench
+    aliases: ["PersonaCodeBench", "PersonaCode Bench", "Persona Code Bench"]
+    domain: coding_agent
+    url: https://arxiv.org/abs/2611.05739
+    released: 2026-11-03
+    caveat: >-
+      Binds each of the 100 tasks in the public Lite release (from
+      Terminal-bench 3, DeepSWE, SWE-bench-Live, SWE-bench Pro and
+      SWE-Together) to one of 35 personas whose extra requirements surface
+      during a multi-turn session. Joint pass needs both the native tests and
+      a judged personalization check to pass, and errors or unexecuted tasks
+      count as failures, so a low score can reflect evaluation coverage as
+      well as capability. Numbers are comparable only under the same persona
+      set, GPT-6 Luna user simulator and judge, and reasoning effort. The
+      231-task Full collection is a different task set.
+
+  - id: persona_science_bench
+    name: PersonaScienceBench
+    aliases: ["PersonaScienceBench", "PersonaScience Bench", "Persona Science Bench"]
+    domain: scientific_agent
+    url: https://arxiv.org/abs/2610.32106
+    released: 2026-10-23
+    caveat: >-
+      200 tasks from five benchmarks in four scientific domains, run with four
+      simulated researcher personas who reveal context and preferences only
+      through conversation while task objectives and grading stay fixed. The
+      actor and simulator share a model and one GPT-6 Astra judge grades all
+      models. The scorecard reports task performance, fact recovery and
+      self-repetition, and the paper notes that estimation procedures differ
+      across rows, so no score rows are recorded.
+
+  - id: persona_robot_bench
+    name: PersonaRobotBench
+    aliases: ["PersonaRobotBench", "PersonaRobot Bench", "Persona Robot Bench"]
+    domain: robotics
+    url: https://arxiv.org/abs/2612.01475
+    released: 2026-12-01
+    caveat: >-
+      100 daily tasks with 217 counterfactual personas on a Unitree G1
+      humanoid in NVIDIA Isaac Sim. Stage 1 scores whether a model infers the
+      user's preference from 1,000 shared profiles and interaction histories;
+      Stage 2 scores execution with the true preference supplied, under a
+      strict rule and a stricter process rule. With two stages and two rules,
+      and one planner run on 3 seeds against 10 for the others, no single
+      per-model number heads the paper, so no score rows are recorded.
 
 # Model cards, technical reports and release posts.
 #
