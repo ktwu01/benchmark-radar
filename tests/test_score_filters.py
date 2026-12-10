@@ -132,7 +132,7 @@ def test_generated_catalog_index_and_shards_share_summary():
         series = payload["series"]
         expected = score_summary(
             payload["rows"],
-            fractional_display=series.get("unit") is None,
+            fractional_display=series.get("unit") is None or series["declared_max"] == 1,
             unit=series.get("unit"),
             declared_max=series["declared_max"],
             max_score_contradicted=series["max_score_contradicted"],
@@ -151,7 +151,13 @@ def test_generated_catalog_index_and_shards_share_summary():
 def test_generated_curated_summary_counts_all_observations():
     data = json.loads(Path("site/data/radar.json").read_text())
     for record in data["benchmark_score_progression"]["benchmarks"].values():
-        assert record["score_summary"] == score_summary(record["observations"], unit=record["unit"])
+        bound = (record.get("bounds") or {}).get("max")
+        assert record["score_summary"] == score_summary(
+            record["observations"],
+            unit=record["unit"],
+            declared_max=bound,
+            fractional_display=bound == 1,
+        )
         assert record["score_summary"]["model_count"] == len(
             {(row["organization"], row["model"]) for row in record["observations"]}
         )
