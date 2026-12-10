@@ -45,7 +45,7 @@ def test_showcase_is_not_in_the_menu(showcase: str):
 def test_showcase_has_one_contact_address(showcase: str):
     body = re.search(r'<main id="main-content".*?</main>', showcase, re.S).group(0)
     addresses = set(re.findall(r'href="mailto:([^"?]+)', body))
-    assert addresses == {"ktwu@utexas.edu"}
+    assert addresses == {"k@benchmark-radar.org"}
 
 
 def test_every_entry_states_scope_and_links_its_proof():

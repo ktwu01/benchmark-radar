@@ -38,7 +38,7 @@ SHOWCASE_DESCRIPTION = (
     "model coding, scientific agents, and a 13-level map of AI benchmarks. Each with its "
     "scope, sources and a real sample task."
 )
-CONTACT_EMAIL = "ktwu@utexas.edu"
+CONTACT_EMAIL = "k@benchmark-radar.org"
 CONTACT_SUBJECT = "Benchmark creation enquiry"
 
 

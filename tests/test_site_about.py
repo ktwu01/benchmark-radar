@@ -96,7 +96,7 @@ def test_media_contains_every_coverage_link_from_issue_626(media: str, about: st
 
 def test_media_names_the_contact_for_press(media: str):
     lede = re.search(r'<p class="blog-lede">.*?</p>', media, re.S).group(0)
-    assert 'href="mailto:ktwu@utexas.edu"' in lede
+    assert 'href="mailto:k@benchmark-radar.org"' in lede
     assert "media inquiries" in lede
     assert f'<link rel="canonical" href="{SITE_URL}/media/">' in media
     assert media.count("<h1>") == 1
