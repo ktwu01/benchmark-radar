@@ -381,7 +381,10 @@ def test_arxiv_config_keeps_named_bench_releases(monkeypatch):
         "https://rss.arxiv.org/rss/cs.CL",
         "https://rss.arxiv.org/rss/cs.CR",
         "https://rss.arxiv.org/rss/cs.CV",
+        "https://rss.arxiv.org/rss/cs.RO",
         "https://rss.arxiv.org/rss/cs.SE",
+        "https://rss.arxiv.org/rss/eess.IV",
+        "https://rss.arxiv.org/rss/q-bio.QM",
     ]
 
 
@@ -411,8 +414,59 @@ def test_arxiv_config_keeps_forge_smart_contract_dataset(monkeypatch):
         "https://rss.arxiv.org/rss/cs.CL",
         "https://rss.arxiv.org/rss/cs.CR",
         "https://rss.arxiv.org/rss/cs.CV",
+        "https://rss.arxiv.org/rss/cs.RO",
         "https://rss.arxiv.org/rss/cs.SE",
+        "https://rss.arxiv.org/rss/eess.IV",
+        "https://rss.arxiv.org/rss/q-bio.QM",
     ]
+
+
+def test_arxiv_config_fetches_robotics_and_healthcare_categories(monkeypatch):
+    """Issue #1515: primary robotics (cs.RO), medical imaging (eess.IV), and
+    quantitative biomedical (q-bio.QM) benchmarks are fetched without requiring
+    cross-listing into cs.AI or cs.CV."""
+    config = yaml.safe_load(Path("config.yml").read_text(encoding="utf-8"))["sources"]["arxiv"]
+    robo_rss = """<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <channel>
+        <item>
+          <title>RoboExam: A Shared-Task Benchmark for Robotic Components and Systems</title>
+          <link>https://arxiv.org/abs/2612.90001</link>
+          <guid isPermaLink="false">oai:arXiv.org:2612.90001v1</guid>
+          <pubDate>Thu, 10 Dec 2026 00:00:00 -0500</pubDate>
+          <dc:creator>Example Robotics Authors</dc:creator>
+          <category>cs.RO</category>
+          <description>arXiv:2612.90001v1 Announce Type: new
+Abstract: We introduce a benchmark for closed-loop robotic evaluation.</description>
+        </item>
+      </channel>
+    </rss>"""
+    health_rss = """<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <channel>
+        <item>
+          <title>ClinicalBench: Evaluation Benchmark for Hospital Triage AI</title>
+          <link>https://arxiv.org/abs/2612.90002</link>
+          <guid isPermaLink="false">oai:arXiv.org:2612.90002v1</guid>
+          <pubDate>Thu, 10 Dec 2026 00:00:00 -0500</pubDate>
+          <dc:creator>Example Clinical Authors</dc:creator>
+          <category>q-bio.QM</category>
+          <description>arXiv:2612.90002v1 Announce Type: new
+Abstract: We present a benchmark dataset for clinical decision support.</description>
+        </item>
+      </channel>
+    </rss>"""
+
+    def fake_get_text(url, params=None):
+        assert params is None
+        if url == "https://rss.arxiv.org/rss/cs.RO":
+            return robo_rss
+        if url == "https://rss.arxiv.org/rss/q-bio.QM":
+            return health_rss
+        return "<rss version='2.0'><channel /></rss>"
+
+    monkeypatch.setattr("benchmark_radar.sources.get_text", fake_get_text)
+
+    items = fetch_arxiv(config, datetime(2026, 12, 9, 5, tzinfo=UTC), 10)
+    assert sorted(item.source_id for item in items) == ["2612.90001", "2612.90002"]
 
 
 def test_openalex_carries_author_institutions(monkeypatch):
@@ -4349,3 +4403,16 @@ def test_release_budget_reaches_every_allowlisted_repository():
     releases = config["sources"]["github_releases"]
     pages = releases["max_pages_per_repository"]
     assert releases["max_requests"] >= len(releases["repositories"]) * pages
+
+
+def test_search_budgets_cover_every_configured_search():
+    """Every search connector with an explicit request budget must reach all
+    configured queries so newly added domain searches are not starved (#1515).
+    """
+    config = yaml.safe_load(Path("config.yml").read_text(encoding="utf-8"))
+    for name, source in config["sources"].items():
+        if isinstance(source, dict) and "searches" in source and "max_requests" in source:
+            assert source["max_requests"] >= len(source["searches"]), (
+                f"sources.{name}.max_requests ({source['max_requests']}) < "
+                f"len(searches) ({len(source['searches'])})"
+            )
