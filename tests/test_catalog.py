@@ -520,6 +520,22 @@ def test_opencompass_card_metadata_survives_round2_enrichment() -> None:
     )
 
 
+def test_opencompass_lists_the_card_declared_paper_first() -> None:
+    """A README's citation of an older paper is not the benchmark's paper (#1458)."""
+    from benchmark_radar.catalog_opencompass import normalize_opencompass
+
+    records = {r["key"]: r for r in normalize_opencompass()["source_records"]}
+
+    def papers(key: str) -> list[str]:
+        return [a["id"] for a in records[key]["artifacts"] if a["kind"] == "paper"]
+
+    # The card declares the AI Language Proficiency Monitor paper; the fork's
+    # README also links GPT-3, which is kept but no longer first.
+    assert papers("opencompass:2128") == ["arxiv:2507.08538", "arxiv:2005.14165"]
+    assert papers("opencompass:1351")[0] == "arxiv:2410.09024"  # AgentHarm
+    assert len(records) == 461
+
+
 def test_index_has_one_row_per_source_record(normalized: dict) -> None:
     """Merging two sources into one row is a claim identity.yml has to make."""
     from benchmark_radar.catalog import build_benchmark_index
