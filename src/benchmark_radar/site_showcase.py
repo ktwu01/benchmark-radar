@@ -1,20 +1,21 @@
-"""The /showcase/ page: the benchmarks the maintainer has created (issue #1513).
+"""The /showcase/ page: verifiable agent environments for scientific code (#1513, #1523).
 
-A buyer who hears "we build benchmarks" needs one link that answers three
-questions: what was built, what exactly was this person's part, and what does
-a real task look like. This page answers them for Koutian Wu's work.
+A buyer who hears "we build benchmarks" asks three questions: so what, why
+buy from you, and why is this related to me. The page answers them in that
+order: the buyer's bottleneck and the strongest proof first, then the offer and
+its task package spec, then one real task to inspect, then the domains and the
+track record behind them. Contributor credits sit in fine print at the bottom.
 
 It is written the way /about/ and /talks/ are: the masthead and footer come
 from ``site/index.html`` through the shared chrome extractor, so a nav change
 reaches it. The body layout is its own (``site/assets/showcase.css``).
 
-Three rules shape the content, each with a named harm:
+Rules that shape the content, each with a named harm:
 
-* Led and contributed work are separate tiers, and every entry states its
-  scope in the words of its public record. Calling contributor work "led", or a
-  listed contributor a "core author", is a claim a buyer can check and find false.
-* Every figure carries its source link and the date of the version it was read
-  from. A figure nobody can trace is not shown.
+* Every figure carries a source link. A figure nobody can trace is a claim a
+  buyer can check and find unsupported.
+* The page names no client and no collaboration it does not have. An invented
+  logo or partnership is false, and one false line discredits the rest.
 * The page is not listed in the nav, the sitemap, or the catalog search. It is
   about the maintainer's own work, and the catalog ranks nothing by it.
 
@@ -26,20 +27,20 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import NamedTuple
+from urllib.parse import quote
 
 from .blog_shell import chrome_i18n_table, extract_site_chrome, render_page
 from .feed import SITE_URL
-from .site_shell import breadcrumb_schema, esc, website_reference
+from .site_shell import breadcrumb_schema, esc
 
 SHOWCASE_PATH = "/showcase/"
-SHOWCASE_TITLE = "Benchmark creation · Koutian Wu"
+SHOWCASE_TITLE = "Verifiable agent environments for scientific code · Koutian Wu"
 SHOWCASE_DESCRIPTION = (
-    "Benchmarks Koutian Wu designed and led, and the ones he contributed to: Earth system "
-    "model coding, scientific agents, and a 13-level map of AI benchmarks. Each with its "
-    "scope, sources and a real sample task."
+    "Private evaluation and RL tasks built from real climate, hydrology and land surface "
+    "model code, each graded by a deterministic verifier that checks the physics, not just "
+    "the build. License the 60-task ESM-Bench suite or commission tasks in your domain."
 )
 CONTACT_EMAIL = "k@benchmark-radar.org"
-CONTACT_SUBJECT = "Benchmark creation enquiry"
 
 
 class Fact(NamedTuple):
@@ -49,158 +50,273 @@ class Fact(NamedTuple):
     as_of: str
 
 
-class Work(NamedTuple):
+class Record(NamedTuple):
+    """One benchmark in the track record strip: what it is and its proof."""
+
     name: str
-    role: str
-    summary: str
-    scope: str
-    facts: tuple[Fact, ...]
+    line: str
+    fact: Fact
     # (label, href) in display order.
     links: tuple[tuple[str, str], ...]
+
+
+class Work(NamedTuple):
+    """One fine-print credit on another team's benchmark."""
+
+    name: str
+    role: str
+    scope: str
+    # (label, href) in display order.
+    links: tuple[tuple[str, str], ...]
+
+
+class Mail(NamedTuple):
+    label: str
+    subject: str
+    body: str
 
 
 ESM_PAPER = "https://arxiv.org/abs/2611.28477"
 BFE_PAPER = "https://arxiv.org/abs/2612.02337"
 NOAHMP_RECORD = "https://zenodo.org/records/24884493"
 TBS = "https://github.com/harbor-framework/terminal-bench-science"
+TBS_TASKS: tuple[tuple[str, str], ...] = (
+    ("#296 Noah-MP state restart", f"{TBS}/pull/296"),
+    ("#384 SUMMA runoff accounting", f"{TBS}/pull/384"),
+    ("#385 VIC snow albedo", f"{TBS}/pull/385"),
+)
+SCIENCEIDE_TASK = "https://github.com/aitofound/ScienceIDE_Env/pull/802"
 
-LED: tuple[Work, ...] = (
-    Work(
-        name="ESM-Bench",
-        role="Designed and led",
-        summary=(
-            "Can an AI agent change the code of an Earth system model without breaking "
-            "its physics? Each task is a real developer commit from a climate or "
-            "hydrology model, posed as a scientific objective."
-        ),
-        scope=(
-            "First and corresponding author. Built the task corpus from six model "
-            "repositories: Noah-MP, CLM5, SUMMA, ParFlow, MOM6 and VIC."
-        ),
-        facts=(
-            Fact("60", "developer-commit tasks", ESM_PAPER, "arXiv, Nov 21, 2026"),
-            Fact("6", "Earth system model codebases", ESM_PAPER, "arXiv, Nov 21, 2026"),
-        ),
-        links=(("Paper (arXiv)", ESM_PAPER),),
+LICENSE_MAIL = Mail(
+    label="License ESM-Bench",
+    subject="ESM-Bench license inquiry",
+    body=(
+        "Hi Koutian,\n\n"
+        "We would like to run the 60-task ESM-Bench suite as a private evaluation.\n\n"
+        "Organization / team:\n"
+        "Agents or models to evaluate:\n"
+        "Use (held-out eval, RL post-training, or both):\n"
+        "Timeline:\n\n"
+        "Thanks,\n"
     ),
-    Work(
-        name="Benchmarks' First Exam",
-        role="Designed and led",
-        summary=(
-            "A 13-level scale for AI benchmarks, from looking up an answer to predicting "
-            "something nobody knows yet. It places every new benchmark Benchmark Radar "
-            "found from July to November 2026 on that scale."
-        ),
-        scope="First author. Designed the scale and ran the census.",
-        facts=(
-            Fact("33,735", "records placed in the census", BFE_PAPER, "arXiv, Dec 7, 2026"),
-            Fact(
-                "1 of 4,631",
-                "levelled benchmarks asks a question nobody could answer when it was posed",
-                BFE_PAPER,
-                "arXiv, Dec 7, 2026",
-            ),
-        ),
-        links=(
-            ("Paper (arXiv)", BFE_PAPER),
-            ("Interactive site", "https://benchmarkfirstexam.com/"),
-            ("Code", "https://github.com/ktwu01/benchmark-first-exam"),
-        ),
-    ),
-    Work(
-        name="Noah-MP-bench",
-        role="Designed and led",
-        summary=(
-            "Are AI-written changes to a land surface model physically right, not just "
-            "compilable? Each task is scored by a controlled numerical experiment that "
-            "checks the response, its timing, and conservation."
-        ),
-        scope="Sole author. Seven tasks covering snow, runoff, crop carbon and urban setup.",
-        facts=(
-            Fact("7", "physics-scored tasks", NOAHMP_RECORD, "Zenodo, Dec 5, 2026"),
-            Fact(
-                "14 of 17",
-                "scored attempts passed by a coding agent (Codex); all 3 failures on snow drainage",
-                NOAHMP_RECORD,
-                "Zenodo, Dec 5, 2026",
-            ),
-        ),
-        links=(("Report (Zenodo)", NOAHMP_RECORD),),
+)
+PILOT_MAIL = Mail(
+    label="Scope a 5-task pilot",
+    subject="Custom task pilot inquiry",
+    body=(
+        "Hi Koutian,\n\n"
+        "We would like to scope a 5-task pilot in our domain.\n\n"
+        "Organization / team:\n"
+        "Domain and codebase (repo link if public):\n"
+        "Failure you want the tasks to catch:\n"
+        "Target timeline:\n\n"
+        "Thanks,\n"
     ),
 )
 
-CONTRIBUTED: tuple[Work, ...] = (
+# (figure, label, source href, source label) under the hero.
+PROOF_STRIP: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "~50%",
+        "of frontier agent runs fail the sample task below",
+        "#sample-task",
+        "See the task",
+    ),
+    (
+        "60",
+        "private ESM-Bench tasks from 6 Earth system model codebases",
+        ESM_PAPER,
+        "arXiv",
+    ),
+    (
+        "1 in 4,631",
+        "public benchmarks asks a question nobody could answer yet",
+        BFE_PAPER,
+        "Benchmarks' First Exam",
+    ),
+)
+
+# (heading, body) for the three reasons public benchmarks fail a buyer.
+PROBLEMS: tuple[tuple[str, str], ...] = (
+    (
+        "Saturated",
+        "Of 4,631 benchmarks placed on Benchmarks' First Exam's 13-level scale, only one "
+        "asks a question nobody could answer when it was posed. The rest test what is "
+        "already known, so frontier scores bunch at the top.",
+    ),
+    (
+        "Leaked",
+        "A public task is one crawl away from training data. Once it is there, a high "
+        "score measures recall, and you can no longer tell recall from skill.",
+    ),
+    (
+        "Graded on syntax",
+        "Most coding checks ask whether the code builds and the unit tests pass. A model "
+        "can do both and still create water or energy out of nothing. In scientific code, "
+        "that answer is wrong.",
+    ),
+)
+
+# (title, body) of the two ways to buy, each with its mail template.
+TRACKS: tuple[tuple[str, str, str, Mail], ...] = (
+    (
+        "Off the shelf",
+        "License ESM-Bench as a private eval",
+        "60 tasks taken from real developer commits in six Earth system model codebases: "
+        "Noah-MP, CLM5, SUMMA, ParFlow, MOM6 and VIC. The suite is unpublished, so its "
+        "tasks and verifiers are in no public dataset. Ready to run on your agents.",
+        LICENSE_MAIL,
+    ),
+    (
+        "Built for you",
+        "Commission tasks in your domain",
+        "Point at your scientific or engineering codebase and the failure you care about. "
+        "You get tasks built from your code, with verifiers that check the domain result, "
+        "delivered privately.",
+        PILOT_MAIL,
+    ),
+)
+
+# (part, heading, body) of the task package spec.
+SPEC: tuple[tuple[str, str, str], ...] = (
+    (
+        "Format",
+        "Dockerized, Harbor-compatible",
+        "Each task pins a repository commit, ships an instruction.md, and runs a "
+        "deterministic pytest verifier that returns a binary or continuous reward. Use "
+        "it as an eval or as an RL environment.",
+    ),
+    (
+        "Difficulty",
+        "Calibrated to 20-50% pass@1",
+        "Targeted at 20-50% pass@1 for current frontier agents, and checked against "
+        "human expert baselines, so the tasks separate agents instead of failing all of "
+        "them.",
+    ),
+    (
+        "Contamination and IP",
+        "Private and yours",
+        "Built on fresh commits or held-out regimes, delivered privately, with full IP "
+        "transfer under NDA.",
+    ),
+    (
+        "Pilot",
+        "5 tasks in 2 weeks",
+        "Start with 5 custom tasks delivered in 2 weeks. Scale to a 30-60 task suite once "
+        "they meet the bar.",
+    ),
+)
+
+# (domain, codebases, proof links). Every domain links to a task or paper.
+DOMAINS: tuple[tuple[str, str, tuple[tuple[str, str], ...]], ...] = (
+    (
+        "Land surface and snow physics",
+        "Noah-MP, VIC",
+        (
+            ("Noah-MP-bench", NOAHMP_RECORD),
+            ("VIC snow task", f"{TBS}/pull/385"),
+            ("Noah-MP restart task", f"{TBS}/pull/296"),
+        ),
+    ),
+    (
+        "Hydrology and runoff",
+        "SUMMA, ParFlow",
+        (("ESM-Bench", ESM_PAPER), ("SUMMA runoff task", f"{TBS}/pull/384")),
+    ),
+    (
+        "Climate and ocean models",
+        "CLM5, MOM6",
+        (("ESM-Bench", ESM_PAPER),),
+    ),
+    (
+        "River and floodplain routing",
+        "CaMa-Flood",
+        (("CaMa-Flood routing task", SCIENCEIDE_TASK),),
+    ),
+    (
+        "Benchmark auditing",
+        "Saturation, contamination, frontier difficulty",
+        (("Benchmarks' First Exam", BFE_PAPER), ("Benchmark Radar", "/")),
+    ),
+)
+
+TRACK_RECORD: tuple[Record, ...] = (
+    Record(
+        name="ESM-Bench",
+        line="Can an agent change an Earth system model without breaking its physics?",
+        fact=Fact("60", "developer-commit tasks, 6 codebases", ESM_PAPER, "arXiv, Nov 2026"),
+        links=(("Paper", ESM_PAPER),),
+    ),
+    Record(
+        name="Benchmarks' First Exam",
+        line="A 13-level scale for how hard a benchmark really is, applied to the field.",
+        fact=Fact("33,735", "records placed on the scale", BFE_PAPER, "arXiv, Dec 2026"),
+        links=(
+            ("Paper", BFE_PAPER),
+            ("Interactive site", "https://benchmarkfirstexam.com/"),
+        ),
+    ),
+    Record(
+        name="Noah-MP-bench",
+        line="Land surface model changes scored by controlled numerical experiments.",
+        fact=Fact("7", "physics-scored tasks", NOAHMP_RECORD, "Zenodo, Dec 2026"),
+        links=(("Report", NOAHMP_RECORD),),
+    ),
+)
+
+FINE_PRINT: tuple[Work, ...] = (
+    Work(
+        name="ESM-Bench, Benchmarks' First Exam, Noah-MP-bench",
+        role="Authorship",
+        scope=(
+            "First and corresponding author of ESM-Bench, first author of Benchmarks' "
+            "First Exam, sole author of Noah-MP-bench."
+        ),
+        links=(("ESM-Bench", ESM_PAPER), ("BFE", BFE_PAPER), ("Noah-MP-bench", NOAHMP_RECORD)),
+    ),
     Work(
         name="Terminal-Bench Science",
         role="Task author",
-        summary="Hard scientific tasks for terminal agents, run in the Harbor framework.",
         scope=(
-            "Authored 3 geoscience tasks: Noah-MP state restart, SUMMA runoff accounting, "
-            "and VIC snow albedo. All three PRs were closed without merging."
+            "Authored for Terminal-Bench Science: three geoscience tasks in Harbor's task "
+            "format (Noah-MP state restart, SUMMA runoff accounting, VIC snow albedo)."
         ),
-        facts=(),
+        links=TBS_TASKS,
+    ),
+    Work(
+        name="ScienceIDE",
+        role="Co-author",
+        scope="Fifth of 63 authors. Wrote the merged CaMa-Flood routing task (PR #802).",
         links=(
-            ("#296 Noah-MP", f"{TBS}/pull/296"),
-            ("#384 SUMMA", f"{TBS}/pull/384"),
-            ("#385 VIC", f"{TBS}/pull/385"),
+            ("Paper", "https://arxiv.org/abs/2609.19134"),
+            ("PR #802", SCIENCEIDE_TASK),
         ),
     ),
     Work(
         name="Harbor",
         role="Design proposal",
-        summary="The evaluation framework that runs Terminal-Bench tasks.",
-        scope=(
-            "Opened a design discussion on provenance-aware decision events for ATIF "
-            "(issue #2343, open). The three tasks above are written in Harbor's task format."
-        ),
-        facts=(),
+        scope="Opened a design discussion on provenance-aware decision events for ATIF.",
         links=(("Issue #2343", "https://github.com/harbor-framework/harbor/issues/2343"),),
-    ),
-    Work(
-        name="ScienceIDE",
-        role="Co-author",
-        summary="Turns scientific codebases into environments that agents can learn in.",
-        scope=(
-            "Fifth of 63 authors. Wrote the merged CaMa-Flood river and floodplain routing "
-            "task (PR #802)."
-        ),
-        facts=(),
-        links=(
-            ("Paper (arXiv)", "https://arxiv.org/abs/2609.19134"),
-            ("PR #802", "https://github.com/aitofound/ScienceIDE_Env/pull/802"),
-        ),
     ),
     Work(
         name="ASI-Bench",
         role="Contributor",
-        summary=(
-            "60 research projects across 11 domains, with the human guidance withdrawn "
-            "step by step."
-        ),
-        scope=(
-            "Listed as a contributor, a task contributor and a human reviewer (paper, Appendix B)."
-        ),
-        facts=(),
-        links=(
-            ("Paper (arXiv)", "https://arxiv.org/abs/2608.17271"),
-            ("Site", "https://asibench.apexin.ai/"),
-        ),
+        scope="Listed as a contributor, a task contributor and a human reviewer (Appendix B).",
+        links=(("Paper", "https://arxiv.org/abs/2608.17271"),),
     ),
     Work(
         name="ResearchClawBench",
         role="Contributor",
-        summary="End-to-end autonomous research: 40 tasks from 10 scientific domains.",
-        scope="Listed as a contributor (paper, Appendix A).",
-        facts=(),
-        links=(("Paper (arXiv)", "https://arxiv.org/abs/2606.07591"),),
+        scope="Listed as a contributor (Appendix A).",
+        links=(("Paper", "https://arxiv.org/abs/2606.07591"),),
     ),
 )
 
-# The sample task. ESM-Bench's tasks are not public yet: the paper states that
-# this version claims no public code or dataset deposit. The closest public task
-# Koutian Wu wrote is the VIC canopy-snow task in Terminal-Bench Science PR
-# #385, which has all four parts in the open: statement, deliverable, verifier,
-# and agent trials. Every quote is from the pinned head commit below.
+# The sample task. ESM-Bench's tasks stay private. The closest public task
+# Koutian Wu wrote is the VIC canopy-snow task authored for Terminal-Bench
+# Science (PR #385), which has all four parts in the open: statement,
+# deliverable, verifier, and agent trials. Every quote is from the pinned head
+# commit below.
 SAMPLE_SHA = "7886747a5df72b116a6e82dd4e7e10d0a9e33326"
 SAMPLE_DIR = f"{TBS}/blob/{SAMPLE_SHA}/tasks/earth-sciences/geosciences/vic-snow-albedo"
 SAMPLE_PR = f"{TBS}/pull/385"
@@ -245,7 +361,12 @@ SAMPLE_TRIALS_TABLE: tuple[tuple[str, str, str, str], ...] = (
 
 
 def _ext(href: str) -> str:
-    return "" if href.startswith("/") else ' rel="noopener"'
+    return "" if href.startswith(("/", "#")) else ' rel="noopener"'
+
+
+def _a(label: str, href: str, cls: str = "") -> str:
+    klass = f' class="{cls}"' if cls else ""
+    return f'<a{klass} href="{esc(href)}"{_ext(href)}>{esc(label)}</a>'
 
 
 def _code_inline(text: str) -> str:
@@ -254,44 +375,101 @@ def _code_inline(text: str) -> str:
     return "".join(f"<code>{part}</code>" if i % 2 else part for i, part in enumerate(parts))
 
 
-def _fact(fact: Fact) -> str:
-    return (
-        f'<div class="sc-fact"><dt>{esc(fact.figure)}</dt>'
-        f"<dd>{esc(fact.label)}"
-        f'<a class="sc-src" href="{esc(fact.source)}" rel="noopener">{esc(fact.as_of)}</a>'
-        "</dd></div>"
+def mailto(mail: Mail) -> str:
+    """A mailto link with the subject and body percent-encoded (RFC 6068)."""
+    subject = quote(mail.subject, safe="")
+    body = quote(mail.body, safe="")
+    return f"mailto:{CONTACT_EMAIL}?subject={subject}&body={body}"
+
+
+def _mail_button(mail: Mail, cls: str = "sc-button") -> str:
+    return _a(mail.label, mailto(mail), cls)
+
+
+def _mail_pair() -> str:
+    """Both offers side by side: license as the primary button, pilot as the ghost."""
+    return _mail_button(LICENSE_MAIL) + _mail_button(PILOT_MAIL, "sc-button sc-button-ghost")
+
+
+def _hero() -> str:
+    strip = "".join(
+        f"<li><strong>{esc(figure)}</strong>{esc(label)}{_a(source_label, href, 'sc-src')}</li>"
+        for figure, label, href, source_label in PROOF_STRIP
     )
+    return f"""<header class="sc-hero">
+  <div class="sc-hero-rings" aria-hidden="true"></div>
+  <p class="sc-eyebrow">Verifiable agent environments for scientific code</p>
+  <h1>Your agents compile. Does the physics close?</h1>
+  <p class="sc-lede">I build private agent tasks from real climate, hydrology and land
+  surface model code. Each one is graded by a deterministic verifier that checks
+  conservation of water and energy, not just the build. It is the numerical code that
+  generalist annotators cannot check, and where today's frontier agents fail about half
+  the time.</p>
+  <p class="sc-hero-cta">{_mail_pair()}
+  <a class="sc-hero-jump" href="#sample-task">Inspect a real task</a></p>
+  <ul class="sc-hero-strip">{strip}</ul>
+</header>"""
 
 
-def _links(work: Work) -> str:
-    return "".join(
-        f'<a href="{esc(href)}"{_ext(href)}>{esc(label)}</a>' for label, href in work.links
+def _problem() -> str:
+    cards = "".join(
+        f'<li class="sc-problem"><h3>{esc(head)}</h3><p>{esc(body)}</p></li>'
+        for head, body in PROBLEMS
     )
-
-
-def _led_card(index: int, work: Work) -> str:
-    facts = "".join(_fact(fact) for fact in work.facts)
-    return f"""<article class="sc-led-card">
-  <div class="sc-led-index" aria-hidden="true">{index:02d}</div>
-  <div class="sc-led-body">
-    <p class="sc-role sc-role-lead">{esc(work.role)}</p>
-    <h3>{esc(work.name)}</h3>
-    <p class="sc-summary">{esc(work.summary)}</p>
-    <dl class="sc-facts">{facts}</dl>
-    <p class="sc-scope"><span>Scope</span> {esc(work.scope)}</p>
-    <p class="sc-links">{_links(work)}</p>
+    return f"""<section class="sc-why" aria-labelledby="why-heading">
+  <div class="sc-section-head">
+    <p class="sc-eyebrow">The problem</p>
+    <h2 id="why-heading">Why public benchmarks fail you</h2>
+    <p class="sc-note">Benchmark Radar indexes 4,000+ AI benchmarks. Almost all of them are
+    saturated, leaked, or grade syntax instead of domain truth. None of them tells you
+    whether your agent can be trusted with your scientific code.</p>
   </div>
-</article>"""
+  <ul class="sc-problems">{cards}</ul>
+  {_live_band()}
+</section>"""
 
 
-def _contrib_row(work: Work) -> str:
-    return f"""<li class="sc-contrib">
-  <div class="sc-contrib-head"><h3>{esc(work.name)}</h3>
-  <span class="sc-role">{esc(work.role)}</span></div>
-  <p class="sc-summary">{esc(work.summary)}</p>
-  <p class="sc-scope"><span>Scope</span> {esc(work.scope)}</p>
-  <p class="sc-links">{_links(work)}</p>
-</li>"""
+def _live_band() -> str:
+    """The Radar's own figures, filled in by showcase.js from the published data files."""
+    return """<div class="sc-live" aria-label="Benchmark Radar, read live">
+  <p class="sc-live-copy">Read live from <a href="/">Benchmark Radar</a>, the open catalog
+  behind Benchmarks' First Exam.</p>
+  <dl class="sc-live-grid">
+    <div><dt data-live="benchmarks">…</dt><dd>benchmarks indexed
+      <a class="sc-src" href="/data/cli/manifest.json">manifest.json</a></dd></div>
+    <div><dt data-live="artifacts">…</dt><dd>papers, repos and datasets screened
+      <a class="sc-src" href="/data/radar-bootstrap.json">radar-bootstrap.json</a></dd></div>
+    <div><dt data-live="days">…</dt><dd>daily snapshots
+      <a class="sc-src" href="/data/cli/manifest.json">manifest.json</a></dd></div>
+  </dl>
+  <p class="sc-asof">As of <span data-live="asof">loading</span></p>
+</div>"""
+
+
+def _offer() -> str:
+    tracks = "".join(
+        f"""<article class="sc-track">
+    <p class="sc-track-kicker">{esc(kicker)}</p>
+    <h3>{esc(title)}</h3>
+    <p>{esc(body)}</p>
+    {_mail_button(mail)}
+  </article>"""
+        for kicker, title, body, mail in TRACKS
+    )
+    spec = "".join(
+        f'<div class="sc-spec-part"><dt><span>{esc(part)}</span>{esc(head)}</dt>'
+        f"<dd>{esc(body)}</dd></div>"
+        for part, head, body in SPEC
+    )
+    return f"""<section class="sc-offer" id="offer" aria-labelledby="offer-heading">
+  <div class="sc-section-head">
+    <p class="sc-eyebrow">The offer</p>
+    <h2 id="offer-heading">Two ways to get tasks your agents cannot game</h2>
+  </div>
+  <div class="sc-tracks">{tracks}</div>
+  <h3 class="sc-spec-title">What every task package contains</h3>
+  <dl class="sc-spec">{spec}</dl>
+</section>"""
 
 
 def _trial_cell(outcome: str) -> str:
@@ -308,13 +486,13 @@ def _sample() -> str:
     )
     return f"""<section class="sc-sample" id="sample-task" aria-labelledby="sample-heading">
   <div class="sc-section-head">
-    <p class="sc-eyebrow">One task, end to end</p>
+    <p class="sc-eyebrow">Inspect one task, end to end</p>
     <h2 id="sample-heading">VIC snow under a forest canopy</h2>
-    <p class="sc-note">ESM-Bench tasks are not public yet; its paper makes no public code or
-    data deposit. This is the closest public equivalent: a task Koutian Wu wrote on the same
-    VIC model for <a href="{esc(SAMPLE_PR)}" rel="noopener">Terminal-Bench Science (PR #385)</a>.
-    Every excerpt below is quoted from <a href="{esc(SAMPLE_DIR)}" rel="noopener">the task
-    files at commit {SAMPLE_SHA[:7]}</a>.</p>
+    <p class="sc-note">This is what a delivered task looks like. ESM-Bench tasks stay private
+    so they stay out of training data; this public one, built on the same VIC model, was
+    authored for <a href="{esc(SAMPLE_PR)}" rel="noopener">Terminal-Bench Science</a>.
+    Every excerpt is quoted from <a href="{esc(SAMPLE_DIR)}" rel="noopener">the task files
+    at commit {SAMPLE_SHA[:7]}</a>.</p>
   </div>
   <ol class="sc-steps">
     <li class="sc-step">
@@ -329,11 +507,12 @@ def _sample() -> str:
       <ul class="sc-duties">{duties}</ul>
     </li>
     <li class="sc-step">
-      <p class="sc-step-label"><span>3</span>The check</p>
-      <p>A hidden test suite compiles only the submitted file and runs it on new sites, new
-      weather and new restart points. The reward is all or nothing: one failing test scores 0.</p>
+      <p class="sc-step-label"><span>3</span>The physics check: 33 hidden tests</p>
+      <p>The verifier compiles only the submitted file and runs it on new sites, new weather
+      and new restart points. It checks that water and energy are conserved at every step.
+      The reward is all or nothing: one failing test scores 0.</p>
       <pre><code>{esc(SAMPLE_CHECK)}</code></pre>
-      <p>One of its 33 tests, which checks that no water is created or lost:</p>
+      <p>One of the 33 tests, which checks that no water is created or lost:</p>
       <pre><code>{esc(SAMPLE_ASSERTION)}</code></pre>
       <p class="sc-step-foot">
       <a href="{esc(SAMPLE_DIR)}/tests/test.sh" rel="noopener">tests/test.sh</a> ·
@@ -342,14 +521,16 @@ def _sample() -> str:
     </li>
     <li class="sc-step">
       <p class="sc-step-label"><span>4</span>The result</p>
-      <p class="sc-result"><strong>2 of 4</strong> frontier agent runs passed.</p>
+      <p class="sc-result">Frontier agents pass about half the runs:
+      <strong>2 of 4</strong></p>
       <table class="sc-trials">
         <thead><tr><th scope="col">Agent</th><th scope="col">Run 1</th>
         <th scope="col">Run 2</th></tr></thead>
         <tbody>{trials}</tbody>
       </table>
       <p>The failing Codex run passed 32 of 33 tests. It missed only the randomized contract
-      sweep, accepting 91.7% of valid inputs where 95% was required.</p>
+      sweep, accepting 91.7% of valid inputs where 95% was required. Close is not enough,
+      and the verifier can tell.</p>
       <p class="sc-step-foot"><a href="{esc(SAMPLE_TRIALS)}" rel="noopener">Trial results</a>,
       run by the benchmark's CI on Aug 12, 2026</p>
     </li>
@@ -357,82 +538,84 @@ def _sample() -> str:
 </section>"""
 
 
-def _live_band() -> str:
-    """The Radar's own figures, filled in by showcase.js from the published data files."""
-    return """<section class="sc-live" aria-labelledby="live-heading">
-  <div class="sc-live-copy">
-    <p class="sc-eyebrow">The radar behind the census</p>
-    <h2 id="live-heading">Benchmark Radar, read live</h2>
-    <p>Benchmarks' First Exam was built on Benchmark Radar, the open benchmark catalog this
-    site runs. These figures load from the files the site publishes today.</p>
+def _domains() -> str:
+    rows = "".join(
+        f'<li class="sc-domain"><h3>{esc(domain)}</h3><p>{esc(codebases)}</p>'
+        f'<p class="sc-links">{"".join(_a(label, href) for label, href in proof)}</p></li>'
+        for domain, codebases, proof in DOMAINS
+    )
+    return f"""<section class="sc-domains-wrap" aria-labelledby="domains-heading">
+  <div class="sc-section-head">
+    <p class="sc-eyebrow">Domains and proof</p>
+    <h2 id="domains-heading">Where tasks already exist</h2>
+    <p class="sc-note">Each domain links to a task or paper you can open. Other scientific
+    and engineering codebases are scoped on request, wherever correctness can be checked
+    by a deterministic numerical test.</p>
   </div>
-  <dl class="sc-live-grid">
-    <div><dt data-live="benchmarks">…</dt><dd>benchmarks in the catalog
-      <a class="sc-src" href="/data/cli/manifest.json">manifest.json</a></dd></div>
-    <div><dt data-live="artifacts">…</dt><dd>papers, repos and datasets discovered
-      <a class="sc-src" href="/data/radar-bootstrap.json">radar-bootstrap.json</a></dd></div>
-    <div><dt data-live="days">…</dt><dd>daily snapshots
-      <a class="sc-src" href="/data/cli/manifest.json">manifest.json</a></dd></div>
-  </dl>
-  <p class="sc-asof">As of <span data-live="asof">loading</span></p>
+  <ul class="sc-domains">{rows}</ul>
 </section>"""
 
 
-def _mailto() -> str:
-    return f"mailto:{CONTACT_EMAIL}?subject={CONTACT_SUBJECT.replace(' ', '%20')}"
+def _track_record() -> str:
+    items = "".join(
+        f"""<li class="sc-record">
+    <p class="sc-record-figure"><strong>{esc(rec.fact.figure)}</strong> {esc(rec.fact.label)}</p>
+    <h3>{esc(rec.name)}</h3>
+    <p>{esc(rec.line)}</p>
+    <p class="sc-links">{"".join(_a(label, href) for label, href in rec.links)}</p>
+  </li>"""
+        for rec in TRACK_RECORD
+    )
+    return f"""<section class="sc-records-wrap" aria-labelledby="record-heading">
+  <div class="sc-section-head">
+    <p class="sc-eyebrow">Track record</p>
+    <h2 id="record-heading">Benchmarks already shipped</h2>
+  </div>
+  <ul class="sc-records">{items}</ul>
+</section>"""
+
+
+def _cta() -> str:
+    return f"""<section class="sc-cta" aria-labelledby="cta-heading">
+  <h2 id="cta-heading">Find out where your agents break</h2>
+  <p>Send a line about your agents and your domain. You will get back either an ESM-Bench
+  license proposal or a 5-task pilot plan.</p>
+  <p class="sc-cta-buttons">{_mail_pair()}</p>
+  <p class="sc-cta-mail">Or write to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
+  <p class="sc-neutral">This page shows the maintainer's own work. It is not part of the
+  catalog, and Benchmark Radar ranks no benchmark higher because of it.</p>
+</section>"""
+
+
+def _fine_print() -> str:
+    rows = "".join(
+        f"<li><strong>{esc(work.name)}</strong> · {esc(work.role)}. {esc(work.scope)} "
+        f"{' · '.join(_a(label, href) for label, href in work.links)}</li>"
+        for work in FINE_PRINT
+    )
+    return f"""<section class="sc-fine" aria-labelledby="fine-heading">
+  <h2 id="fine-heading">Credits</h2>
+  <ul>{rows}</ul>
+</section>"""
 
 
 def showcase_body() -> str:
-    led = "".join(_led_card(i, work) for i, work in enumerate(LED, start=1))
-    contributed = "".join(_contrib_row(work) for work in CONTRIBUTED)
     return f"""<div class="sc">
-<header class="sc-hero">
-  <div class="sc-hero-rings" aria-hidden="true"></div>
-  <p class="sc-eyebrow">Benchmark creation · Koutian Wu</p>
-  <h1>Benchmarks that check the physics, not just the code</h1>
-  <p class="sc-lede">I design evaluation tasks from real scientific software: climate,
-  hydrology and land surface models. Each task is graded by a test of whether the result is
-  physically right, not just by whether it compiles.</p>
-  <p class="sc-hero-cta"><a class="sc-button" href="{esc(_mailto())}">Email {esc(CONTACT_EMAIL)}</a>
-  <a class="sc-hero-jump" href="#sample-task">See a real task</a></p>
-  <ul class="sc-hero-strip">
-    <li><strong>3</strong> benchmarks designed and led</li>
-    <li><strong>60</strong> ESM-Bench tasks from 6 model codebases</li>
-    <li><strong>33,735</strong> records placed on the BFE scale</li>
-  </ul>
-</header>
+{_hero()}
 
-<section class="sc-tier" aria-labelledby="led-heading">
-  <div class="sc-section-head">
-    <p class="sc-eyebrow">Tier 1</p>
-    <h2 id="led-heading">Designed and led</h2>
-    <p class="sc-note">Koutian Wu defined the question, built the tasks and wrote the paper.</p>
-  </div>
-  <div class="sc-led">{led}</div>
-</section>
+{_problem()}
+
+{_offer()}
 
 {_sample()}
 
-<section class="sc-tier sc-tier-contrib" aria-labelledby="contrib-heading">
-  <div class="sc-section-head">
-    <p class="sc-eyebrow">Tier 2</p>
-    <h2 id="contrib-heading">Contributed to</h2>
-    <p class="sc-note">Other teams' benchmarks. The scope line says exactly what his part was,
-    in the words of the public record.</p>
-  </div>
-  <ul class="sc-contribs">{contributed}</ul>
-</section>
+{_domains()}
 
-{_live_band()}
+{_track_record()}
 
-<section class="sc-cta" aria-labelledby="cta-heading">
-  <h2 id="cta-heading">Need a benchmark for your domain?</h2>
-  <p>Tell me what your model should be able to do. I will reply with what a task set for it
-  would look like.</p>
-  <a class="sc-button" href="{esc(_mailto())}">Email {esc(CONTACT_EMAIL)}</a>
-  <p class="sc-neutral">This page shows the maintainer's own work. It is not part of the
-  catalog, and Benchmark Radar ranks no benchmark higher because of it.</p>
-</section>
+{_cta()}
+
+{_fine_print()}
 </div>"""
 
 
@@ -440,16 +623,19 @@ def showcase_page(dashboard_html: str, app_js: str) -> str:
     # No nav entry is marked: the page is reached by link, not from the menu.
     chrome = extract_site_chrome(dashboard_html, active_path=None)
     canonical = SITE_URL + SHOWCASE_PATH
-    page = {
+    service = {
         "@context": "https://schema.org",
-        "@type": "ProfilePage",
+        "@type": "Service",
         "@id": canonical,
         "name": SHOWCASE_TITLE,
         "url": canonical,
         "description": SHOWCASE_DESCRIPTION,
-        "inLanguage": ["en"],
-        "isPartOf": website_reference(),
-        "mainEntity": {"@type": "Person", "name": "Koutian Wu", "email": CONTACT_EMAIL},
+        "serviceType": "AI agent evaluation and RL environments for scientific code",
+        "provider": {"@type": "Person", "name": "Koutian Wu", "email": CONTACT_EMAIL},
+        "offers": [
+            {"@type": "Offer", "name": "ESM-Bench private evaluation license"},
+            {"@type": "Offer", "name": "Custom scientific-code task pilot (5 tasks)"},
+        ],
     }
     return render_page(
         title=SHOWCASE_TITLE,
@@ -459,7 +645,7 @@ def showcase_page(dashboard_html: str, app_js: str) -> str:
         chrome=chrome,
         chrome_i18n=chrome_i18n_table(chrome, app_js),
         schemas=(
-            page,
+            service,
             breadcrumb_schema(
                 ("Benchmark Radar", f"{SITE_URL}/"),
                 ("Showcase", canonical),

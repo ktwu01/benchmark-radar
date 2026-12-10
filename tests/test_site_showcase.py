@@ -1,14 +1,24 @@
-"""The /showcase/ page wears the shared chrome and stays off the menu (issue #1513)."""
+"""The /showcase/ page wears the shared chrome and stays off the menu (#1513, #1523)."""
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
 from benchmark_radar.feed import SITE_URL
-from benchmark_radar.site_showcase import CONTRIBUTED, LED, write_showcase
+from benchmark_radar.site_showcase import (
+    DOMAINS,
+    FINE_PRINT,
+    LICENSE_MAIL,
+    PILOT_MAIL,
+    TRACK_RECORD,
+    mailto,
+    write_showcase,
+)
 
 DASHBOARD = Path("site/index.html")
 APP_JS = Path("site/assets/app.js")
@@ -48,18 +58,38 @@ def test_showcase_has_one_contact_address(showcase: str):
     assert addresses == {"k@benchmark-radar.org"}
 
 
-def test_every_entry_states_scope_and_links_its_proof():
-    for work in (*LED, *CONTRIBUTED):
-        assert work.scope.strip()
-        assert work.links
+def test_mail_templates_round_trip_through_the_url():
+    """Subject and body survive percent-encoding, so the mail client opens prefilled."""
+    for mail in (LICENSE_MAIL, PILOT_MAIL):
+        url = urlsplit(mailto(mail))
+        assert url.scheme == "mailto" and url.path == "k@benchmark-radar.org"
+        query = parse_qs(url.query)
+        assert query["subject"] == [mail.subject]
+        assert query["body"] == [mail.body]
+
+
+def test_showcase_links_each_template_and_no_other_address(showcase: str):
+    for mail in (LICENSE_MAIL, PILOT_MAIL):
+        assert mailto(mail).replace("&", "&amp;") in showcase
+    assert "utexas" not in showcase
+
+
+def test_every_claim_links_its_proof():
+    for rec in TRACK_RECORD:
+        assert rec.fact.source.startswith("https://") and rec.fact.as_of.strip()
+        assert rec.links
+    for _, _, proof in DOMAINS:
+        assert proof
+    for work in FINE_PRINT:
+        assert work.scope.strip() and work.links
         for _, href in work.links:
             assert href.startswith("https://")
-        for fact in work.facts:
-            assert fact.source.startswith("https://") and fact.as_of.strip()
 
 
-def test_led_and_contributed_tiers_do_not_overlap():
-    assert not {work.name for work in LED} & {work.name for work in CONTRIBUTED}
+def test_structured_data_describes_a_service(showcase: str):
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', showcase, re.S)
+    types = {json.loads(block)["@type"] for block in blocks}
+    assert "Service" in types and "ProfilePage" not in types
 
 
 def test_live_figures_are_filled_from_published_files(showcase: str):
