@@ -120,6 +120,16 @@ def test_topics_keep_full_matches_unless_partial_is_requested(tmp_path: Path) ->
     assert len(loose["entries"]) >= len(strict["entries"])
 
 
+def test_full_radar_matches_rank_above_partial_catalog_matches(tmp_path: Path) -> None:
+    # Both catalog records miss "pro"; only the radar paper matches every
+    # token, so it must not lose the topic's slots to them (#1456).
+    service = QueryService(_paths(tmp_path))
+    payload = service.related_work(["workbench pro"], include_partial=True, per_topic=2)
+
+    keys = [entry["key"] for entry in payload["entries"]]
+    assert keys == ["radar:arxiv:2608.01234", "opencompass:agent-workbench"]
+
+
 def test_radar_leads_are_scholarly_records_with_recorded_authors(tmp_path: Path) -> None:
     payload = QueryService(_paths(tmp_path)).related_work(["agent workbench"])
     by_name = {entry["name"]: entry for entry in payload["entries"]}
