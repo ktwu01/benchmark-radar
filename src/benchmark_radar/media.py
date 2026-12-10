@@ -8,7 +8,7 @@ writer.
 
 from __future__ import annotations
 
-MEDIA_CONTACT = "ktwu@utexas.edu"
+MEDIA_CONTACT = "k@benchmark-radar.org"
 
 # Keep labels factual: a paper listing or social post is not an endorsement.
 MEDIA_COVERAGE: tuple[tuple[str, str, str], ...] = (

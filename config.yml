@@ -203,7 +203,10 @@ sources:
     # Smart-contract vulnerability datasets and benchmarks are likewise
     # primary cs.CR, not cross-listed into cs.AI (issue #382: FORGE,
     # arXiv:2506.18795, was missed because cs.CR was never fetched).
-    rss_categories: [cs.AI, cs.CL, cs.CR, cs.CV, cs.SE]
+    # Robotics (cs.RO), medical imaging (eess.IV), and quantitative
+    # biomedical/clinical methods (q-bio.QM) likewise host primary benchmark
+    # papers that are not always cross-listed into cs.AI or cs.CV (issue #1515).
+    rss_categories: [cs.AI, cs.CL, cs.CR, cs.CV, cs.RO, cs.SE, eess.IV, q-bio.QM]
     # "benchmark"/"evaluation"/"dataset" alone match most ML papers, since
     # almost every paper evaluates on some existing benchmark. cs.AI+cs.CL+cs.CV
     # publish 700+ papers a day, and the old bare-word list matched roughly two
@@ -278,6 +281,8 @@ sources:
       - preference
       - synthetic-data
       - agent benchmark
+      - robotics benchmark
+      - medical benchmark
 
   github:
     enabled: true
@@ -293,6 +298,9 @@ sources:
       # Keep discovery suite-specific: the broader capability phrase also
       # matches trading platforms, automation harnesses, and safety frameworks.
       - '"RSI-Exam" in:name,description,readme'
+      # Domain-specific queries for robotics and healthcare benchmarks (#1515).
+      - '"robotics benchmark" in:name,description,readme'
+      - '"medical AI benchmark" in:name,description,readme'
 
   # Reviewed public organizations are an additional discovery surface for new
   # repositories whose names may not match generic GitHub search phrases. The
@@ -343,8 +351,10 @@ sources:
       - benchmark dataset
       - data contamination
       - synthetic data evaluation
+      - robotics benchmark
+      - medical AI benchmark
     page_size: 20
-    max_requests: 6
+    max_requests: 8
     attempts: 3
     timeout_seconds: 30
 
@@ -361,8 +371,10 @@ sources:
       - benchmark dataset
       - data contamination
       - synthetic data evaluation
+      - robotics benchmark
+      - medical AI benchmark
     page_size: 20
-    max_requests: 6
+    max_requests: 8
     attempts: 3
     timeout_seconds: 30
 
@@ -377,8 +389,10 @@ sources:
       - artificial intelligence evaluation dataset
       - data contamination benchmark
       - agentic benchmark evaluation
+      - robotics embodied benchmark
+      - medical clinical AI benchmark
     page_size: 50
-    max_requests: 4
+    max_requests: 6
     attempts: 3
     timeout_seconds: 30
 
@@ -413,8 +427,10 @@ sources:
       - evaluation dataset
       - benchmark dataset
       - data contamination
+      - robotics benchmark
+      - medical benchmark
     page_size: 50
-    max_requests: 6
+    max_requests: 8
     attempts: 3
     timeout_seconds: 30
 
@@ -461,8 +477,10 @@ sources:
       - evaluation dataset
       - benchmark dataset
       - data contamination
+      - robotics benchmark
+      - medical AI benchmark
     page_size: 50
-    max_requests: 6
+    max_requests: 8
     attempts: 3
     timeout_seconds: 30
 
@@ -485,11 +503,13 @@ sources:
       - artificial intelligence evaluation dataset
       - data contamination benchmark
       - agentic benchmark evaluation
+      - robotics embodied benchmark
+      - medical clinical AI benchmark
     page_size: 100
     # The budget is shared across every search, not per search, so a value below
-    # the search count silently starves the trailing queries. Five covers all
-    # four searches plus one pagination follow-up.
-    max_requests: 5
+    # the search count silently starves the trailing queries. Seven covers all
+    # six searches plus one pagination follow-up.
+    max_requests: 7
     # A free individual API key starts at one request per second.
     request_delay_seconds: 1.1
     attempts: 3
@@ -539,6 +559,13 @@ sources:
       - UKGovernmentBEIS/inspect_ai
       - OpenMOSS/VLABench
       - EmbodiedBench/EmbodiedBench
+      # Issue #1515: actively releasing robotics and clinical benchmark repositories.
+      - haosulab/ManiSkill
+      - StanfordVL/BEHAVIOR-1K
+      - RoboTwin-Platform/RoboTwin
+      - isaac-sim/IsaacLab
+      - huggingface/lerobot
+      - MIT-LCP/mimic-code
       - thu-coai/SafetyBench
       # Issue #1240: AI Professions publishes each results round as a release.
       - aiprofessions/prompt-benchmark
@@ -574,7 +601,7 @@ sources:
       - xai-org/grok-1
     page_size: 30
     max_pages_per_repository: 1
-    max_requests: 64
+    max_requests: 70
     # Invalid future-dated rows may consume a page slot. Replacement requests
     # use a separate cap so they cannot steal the first request from later repos.
     future_replacement_requests: 2
@@ -736,6 +763,8 @@ sources:
       - artificial intelligence evaluation dataset
       - benchmark contamination data quality
       - agentic benchmark evaluation
+      - robotics embodied benchmark
+      - medical clinical AI benchmark
 
   brave:
     enabled: true
@@ -744,6 +773,8 @@ sources:
       - new LLM benchmark leaderboard
       - AI dataset release data quality
       - new agentic AI benchmark leaderboard
+      - new robotics embodied AI benchmark dataset
+      - new medical clinical healthcare AI benchmark dataset
       # Official pages whose RSS endpoints in Alina's list are missing,
       # unofficial, or broken. Search remains first-party-domain constrained.
       - site:anthropic.com/news benchmark evaluation dataset

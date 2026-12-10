@@ -29,7 +29,7 @@ const FACE = '"Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-s
 
 // Every radar item is some mix of these, so naming them tells the reader
 // nothing. The topical categories after them (agentic, multimodal) do.
-const GENERIC_CATEGORIES = new Set(["benchmark", "evaluation", "dataset"]);
+const GENERIC_CATEGORIES = new Set(["benchmark", "evaluation", "dataset", "uncategorized"]);
 
 // These sources hold an owner handle, not an institution; the daily cards look
 // the handle up before naming it, and a drawn card never guesses.

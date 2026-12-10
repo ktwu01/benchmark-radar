@@ -37,6 +37,7 @@ a timeout is not recoverable once published.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -100,7 +101,27 @@ def _clean_license(raw: Any) -> tuple[str | None, str | None]:
     return _SPDX_CASING.get(text.lower(), text), None
 
 
-def _artifacts(record: dict[str, Any]) -> list[dict[str, Any]]:
+_ARXIV_PAPER_URL = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.IGNORECASE)
+
+
+def _declared_paper_first(artifacts: list[dict[str, Any]], card: dict[str, str]) -> None:
+    """Put the paper the hub card declares ahead of papers its README cites.
+
+    Round 2 lists every arXiv link it found, in ID order, so a README's citation
+    of an older paper (GPT-3 in an evaluation-harness fork, bAbI in BABILong)
+    came first and was read as the benchmark's own paper (#1458). Every link is
+    kept; only the order changes.
+    """
+    match = _ARXIV_PAPER_URL.search(card.get("paper_url") or "")
+    if not match:
+        return
+    declared = f"arxiv:{match.group(1)}"
+    papers = [item for item in artifacts if item["kind"] == "paper"]
+    papers.sort(key=lambda item: item["id"] != declared)
+    artifacts[: len(papers)] = papers
+
+
+def _artifacts(record: dict[str, Any], card: dict[str, str]) -> list[dict[str, Any]]:
     """Paper, repo and dataset links with the locator each was read from."""
     evidence = record.get("identity_evidence") or {}
     artifacts: list[dict[str, Any]] = []
@@ -122,6 +143,7 @@ def _artifacts(record: dict[str, Any]) -> list[dict[str, Any]]:
                     "locator": item.get("locator"),
                 }
             )
+    _declared_paper_first(artifacts, card)
     return artifacts
 
 
@@ -357,7 +379,7 @@ def normalize_opencompass(
                 "name": (row.get("name") or source_id).strip(),
                 "description": _description(card),
                 "publisher": _publisher(row),
-                "artifacts": _artifacts(row),
+                "artifacts": _artifacts(row, card),
                 "openness": _openness(row),
                 "sizes": _sizes(row),
                 "released": ((row.get("hub_metadata") or {}).get("release_date") or None),

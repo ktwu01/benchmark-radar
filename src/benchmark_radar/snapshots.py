@@ -60,6 +60,7 @@ from .site_bfe import write_bfe
 from .site_not_found import write_not_found
 from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
+from .site_showcase import write_showcase
 from .site_talks import write_talks
 from .sources import github_release_title
 
@@ -1981,6 +1982,9 @@ def rebuild_dashboard(
         # /talks/ is written before the sitemap looks for it on disk.
         write_talks(sitemap_output.parent)
         page_entries.extend(talk_page_entries(sitemap_output.parent))
+        # /showcase/ is the maintainer's own work, so it stays out of the nav,
+        # the sitemap and the catalog search; it is reached by link (#1513).
+        write_showcase(sitemap_output.parent)
         # /bfe/ reads the frozen v0.18.0 card census, not this build's registry, so
         # today's snapshot date says nothing about it; it is listed without lastmod.
         bfe = write_bfe(
