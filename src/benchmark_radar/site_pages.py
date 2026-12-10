@@ -72,8 +72,11 @@ _TITLE_FACETS = ("paper", "repo", "dataset")
 _RELATED_LIMIT = 8
 # Tags that describe a record's status rather than what it tests. Two pages that
 # are both "Unsupported" in OpenCompass share nothing a reader came looking for.
+# "uncategorized" is the placeholder domain of not-yet-curated model-card imports
+# (#1506): it is never printed as a label, and sharing it makes no two pages related.
 _NON_TOPICAL_CATEGORIES = frozenset(
     {
+        "uncategorized",
         "Unsupported",
         "不支持",
         "Open-Source",
@@ -116,6 +119,9 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(
 th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;
   color: var(--muted); }
 .caveat { color: var(--muted); font-size: 0.9rem; }
+.record-status { margin: 0.25rem 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.record-status-badge { display: inline-block; margin-right: 0.4rem; padding: 0.1rem 0.6rem;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
 h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
 h3 { font-size: 1rem; margin: 1.25rem 0 0.25rem; }
 ul.links { list-style: none; padding: 0; }
@@ -736,9 +742,11 @@ def _bfe_section(record: dict[str, Any], context: CatalogContext) -> str:
     else:
         badge = "BFE: composite index"
         badge_class = "record-bfe-badge is-none"
+    # The source the level was read from sits beside the level, not inside the
+    # collapsed rationale: it is how a reader checks the label (#1506).
     evidence = _http_url(label.get("evidence_url"))
     source = (
-        f'<p>Source read: <a href="{_esc(evidence)}" rel="noopener">'
+        f'<p class="record-bfe-evidence">Evidence: <a href="{_esc(evidence)}" rel="noopener">'
         f"{_esc(label.get('evidence_title') or evidence)}</a></p>"
         if evidence
         else ""
@@ -748,10 +756,39 @@ def _bfe_section(record: dict[str, Any], context: CatalogContext) -> str:
         f'<a class="{badge_class}" href="{BFE_PAPER_URL}" rel="noopener">{_esc(badge)}</a> '
         f'<a class="record-bfe-more" href="{BFE_PATH}">See the model-card benchmarks on the '
         "BFE scale</a>"
+        f"{source}"
         f'<p class="record-bfe-note">Labelled by {_esc(LABELLER_DISPLAY)} from the '
         "benchmark's own source; not human-audited.</p>"
         f"<details><summary>Why this level</summary><p>{_esc(label['rationale'])}</p>"
-        f"{source}</details></section>"
+        "</details></section>"
+    )
+
+
+# The fixed opening of the caveat scripts/import_jason_wei_matrix.py writes on
+# every benchmark it adds. No curation flag is stored, so this is how a page
+# names where an uncurated entry came from.
+_MATRIX_IMPORT_CAVEAT = "Added from Jason Wei's 2026 release-eval matrix"
+
+
+def _curation_status(record: dict[str, Any], context: CatalogContext) -> str:
+    """A status marker and provenance line for an entry still on its placeholder domain.
+
+    The placeholder itself is never printed (#1506). A BFE label means someone
+    read the benchmark's own source, so the entry is partially verified.
+    """
+    if "uncategorized" not in {str(item) for item in record.get("categories") or []}:
+        return ""
+    labelled = bool(context.bfe_labels.get(str(record.get("key") or "")))
+    status = "Partially verified" if labelled else "Not yet curated"
+    caveat = str((record.get("description") or {}).get("en") or "")
+    origin = (
+        "Imported from Jason Wei's 2026 release-eval matrix"
+        if caveat.startswith(_MATRIX_IMPORT_CAVEAT)
+        else "Imported from a model-card registry"
+    )
+    return (
+        f'<p class="record-status"><strong class="record-status-badge">{status}</strong> '
+        f"{_esc(origin)}; curation pending.</p>"
     )
 
 
@@ -839,7 +876,8 @@ def _page_html(
         )
     body = (
         # The h1 already names the benchmark, so the overview needs no heading.
-        f'<section><p class="lede">{_esc(overview)}</p>'
+        f"<section>{_curation_status(record, context)}"
+        f'<p class="lede">{_esc(overview)}</p>'
         f"<dl>{facts}</dl></section>"
         f"{_bfe_section(record, context)}"
         f"{_provenance_section(record)}"

@@ -211,3 +211,27 @@ def test_benchmark_pages_show_the_level_or_an_honest_non_level(tmp_path):
     assert "BFE: not enough evidence to level" in page("cursor_bench")
     assert "BFE: composite index" in page("aa_intelligence_index")
     assert "record-bfe" not in page("not_in_census")
+    # The evidence link is visible beside the level, not hidden in the rationale.
+    evidence = level.index('class="record-bfe-evidence"')
+    assert 'href="https://arxiv.org/html/2601.11868"' in level[evidence:]
+    assert evidence < level.index("<details>")
+
+
+def test_a_labelled_uncurated_import_is_partially_verified_and_names_its_source(tmp_path):
+    """#1506: WANDR has a BFE label but still sits on the placeholder domain."""
+    shard = _shard("wandr", "WANDR")
+    shard["record"]["categories"] = ["uncategorized"]
+    shard["record"]["description"] = {
+        "en": "Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies "
+        "reported it. Not yet curated."
+    }
+    shard_dir = tmp_path / "shards"
+    shard_dir.mkdir()
+    (shard_dir / "wandr.json").write_text(json.dumps(shard), encoding="utf-8")
+    output = tmp_path / "benchmarks"
+    write_benchmark_pages(shard_dir, output)
+    page = (output / "wandr" / "index.html").read_text(encoding="utf-8")
+    assert "Partially verified" in page
+    assert "Imported from Jason Wei&#x27;s 2026 release-eval matrix; curation pending." in page
+    assert 'href="https://arxiv.org/abs/2608.14747"' in page
+    assert "uncategorized" not in page.lower()

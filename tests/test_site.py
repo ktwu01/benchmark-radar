@@ -1668,8 +1668,9 @@ def test_leaderboard_domain_filter_offers_every_tracked_domain():
 
     # board.domains counts only adopted benchmarks, so a domain whose
     # benchmarks are all unadopted would appear in the table with no way to
-    # filter to it. The options come from the entries themselves.
-    assert "new Set((board.entries || []).map((entry) => entry.domain))" in script
+    # filter to it. The options come from the entries themselves, minus the
+    # "uncategorized" placeholder, which is never shown as a label (#1506).
+    assert "new Set(shownCategories((board.entries || []).map((entry) => entry.domain)))" in script
 
 
 def test_filter_forms_do_not_submit_and_reload_the_page():
