@@ -58,8 +58,8 @@
 .sc-hero {
   position: relative;
   overflow: hidden;
-  margin-top: var(--space-4);
-  padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+  margin-top: 0;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 5vw, 4rem);
   border-radius: 20px;
   background:
     radial-gradient(120% 140% at 100% 0%, rgb(127 211 201 / 22%) 0%, transparent 55%),
@@ -104,16 +104,16 @@
 }
 
 .blog-page .sc-hero h1 {
-  max-width: 17ch;
-  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  max-width: 24ch;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
   line-height: 1.05;
   font-weight: 700;
   color: #ffffff;
 }
 
 .sc-lede {
-  max-width: 56ch;
-  margin: var(--space-6) 0 0;
+  max-width: 64ch;
+  margin: var(--space-4) 0 0;
   font-size: clamp(1rem, 1.6vw, 1.15rem);
   line-height: 1.6;
   color: rgb(243 251 250 / 86%);
@@ -569,10 +569,22 @@
   text-transform: lowercase;
 }
 
+/* The logos and Radar numbers sit together under the site header. */
+.sc-first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.sc-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
 .sc-readers {
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
+  margin: 0;
 }
 
 .sc-readers-head {
@@ -580,7 +592,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  margin: 0 0 var(--space-3);
+  margin: 0;
 }
 
 .sc-readers-head .sc-footnote-label {
@@ -594,8 +606,8 @@
 
 .sc-readers-toggle {
   flex-shrink: 0;
-  min-height: 44px;
-  padding: 8px 0 8px 12px;
+  min-height: 32px;
+  padding: 4px 0 4px 12px;
   border: 0;
   background: none;
   color: var(--muted);
@@ -632,13 +644,13 @@
 .sc-readers-list li {
   display: flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 40px;
 }
 
 .sc-readers-list img {
   width: auto;
-  max-width: 150px;
-  height: 28px;
+  max-width: 140px;
+  height: 24px;
   object-fit: contain;
   filter: grayscale(1);
   opacity: 0.7;
@@ -667,26 +679,64 @@
     display: none;
   }
 
+  /* Static: one row the reader can scroll sideways, so the hero stays near
+     the top instead of sitting under a wall of wrapped logos. */
   .sc-readers-window {
-    overflow: visible;
+    overflow-x: auto;
     mask-image: none;
   }
 
   .sc-readers-track {
-    width: 100%;
     animation: none;
   }
 
-  .sc-readers-list img {
-    height: 22px;
-  }
-
   .sc .sc-readers-list {
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    width: 100%;
+    gap: 32px;
     padding: 0;
   }
+}
+
+.sc-radar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 14px;
+}
+
+.sc-radar-lead,
+.sc-radar-asof {
+  margin: 0;
+  color: var(--muted);
+}
+
+.sc-radar-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+}
+
+.sc-radar-nums > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.sc-radar-nums dt {
+  font-family: var(--utility);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue-deep);
+}
+
+.sc-radar-nums dd {
+  margin: 0;
 }
 
 /* ---- CTA ---- */

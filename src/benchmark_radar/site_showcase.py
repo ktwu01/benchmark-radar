@@ -38,12 +38,16 @@ from .feed import SITE_URL
 from .site_shell import breadcrumb_schema, esc
 
 SHOWCASE_PATH = "/showcase/"
-SHOWCASE_TITLE = "Verifiable agent environments for scientific code · Koutian Wu"
-SHOWCASE_DESCRIPTION = (
-    "Private evaluation and RL tasks built from real climate, hydrology and land surface "
-    "model code, each graded by a deterministic verifier that checks the physics, not just "
-    "the build. License the 60-task ESM-Bench suite or commission tasks in your domain."
+HERO_EYEBROW = "For AI labs building coding agents"
+HERO_TITLE = "Private evaluation tasks for AI agents that write scientific code"
+HERO_LEDE = (
+    "We build and license verified agent tasks from real climate, hydrology and "
+    "Earth-system model code. Each task ships as a Docker environment with a deterministic "
+    "verifier that checks the physics, not just the build. License our 60-task suite, or "
+    "commission tasks in your own domain."
 )
+SHOWCASE_TITLE = f"{HERO_TITLE} · Benchmark Radar"
+SHOWCASE_DESCRIPTION = HERO_LEDE
 CONTACT_EMAIL = "k@benchmark-radar.org"
 
 
@@ -147,6 +151,12 @@ PROOF_STRIP: tuple[tuple[str, str, str, str], ...] = (
         "private ESM-Bench tasks from 6 Earth system model codebases",
         ESM_PAPER,
         "arXiv",
+    ),
+    (
+        "33",
+        "hidden physics tests in the sample task's verifier",
+        "#sample-task",
+        "See the tests",
     ),
 )
 
@@ -538,25 +548,33 @@ def _hero() -> str:
         f"<li><strong>{esc(figure)}</strong>{esc(label)}{_a(source_label, href, 'sc-src')}</li>"
         for figure, label, href, source_label in PROOF_STRIP
     )
-    strip += f"""<li><strong data-live="records-round">{RADAR_RECORDS_FALLBACK}</strong>benchmark
-    records collected by Benchmark Radar
-    <span class="sc-src sc-radar-line">{RADAR_SOURCES} sources ·
-    <span data-live="stars">{RADAR_STARS_FALLBACK}</span> GitHub stars · {RADAR_USERS} users ·
-    as of <span data-live="asof-date">{RADAR_ASOF_FALLBACK}</span> ·
-    <a href="/">Benchmark Radar</a></span></li>"""
     return f"""<header class="sc-hero">
   <div class="sc-hero-rings" aria-hidden="true"></div>
-  <p class="sc-eyebrow">Verifiable agent environments for scientific code</p>
-  <h1>Your agents compile. Does the physics close?</h1>
-  <p class="sc-lede">I build private agent tasks from real climate, hydrology and land
-  surface model code. Each one is graded by a deterministic verifier that checks
-  conservation of water and energy, not just the build. It is the numerical code that
-  generalist annotators cannot check, and where today's frontier agents fail about half
-  the time.</p>
+  <p class="sc-eyebrow">{esc(HERO_EYEBROW)}</p>
+  <h1>{esc(HERO_TITLE)}</h1>
+  <p class="sc-lede">{esc(HERO_LEDE)}</p>
   <p class="sc-hero-cta">{_mail_pair()}
   <a class="sc-hero-jump" href="#sample-task">Inspect a real task</a></p>
   <ul class="sc-hero-strip">{strip}</ul>
 </header>"""
+
+
+def _radar_band() -> str:
+    """Benchmark Radar's four headline numbers, shown once, right under the logos.
+
+    showcase.js refreshes records, stars and the date; the build-time values are
+    true fallbacks.
+    """
+    return f"""<section class="sc-radar" aria-label="Benchmark Radar in numbers">
+  <p class="sc-radar-lead"><a href="/">Benchmark Radar</a>, our public benchmark index:</p>
+  <dl class="sc-radar-nums">
+    <div><dt data-live="records-round">{RADAR_RECORDS_FALLBACK}</dt><dd>records collected</dd></div>
+    <div><dt>{RADAR_SOURCES}</dt><dd>sources</dd></div>
+    <div><dt data-live="stars">{RADAR_STARS_FALLBACK}</dt><dd>GitHub stars</dd></div>
+    <div><dt>{RADAR_USERS}</dt><dd>users</dd></div>
+  </dl>
+  <p class="sc-radar-asof">as of <span data-live="asof-date">{RADAR_ASOF_FALLBACK}</span></p>
+</section>"""
 
 
 def _problem() -> str:
@@ -712,7 +730,6 @@ def _track_record() -> str:
   <ul class="sc-records">{items}</ul>
   <p class="sc-footnote"><span class="sc-footnote-label">{esc(PEER_REVIEW_LABEL)}</span>
   {esc(PEER_REVIEW_TEXT)}</p>
-  {_readers()}
 </section>"""
 
 
@@ -737,12 +754,12 @@ def _readers() -> str:
         f"{logos(named=True)}</ul>"
         f'<ul class="sc-readers-list" aria-hidden="true">{logos(named=False)}</ul>'
     )
-    return f"""<div class="sc-readers" data-readers>
+    return f"""<section class="sc-readers" data-readers aria-label="{esc(READERS_LABEL)}">
     <p class="sc-readers-head"><span class="sc-footnote-label">{esc(READERS_LABEL)}</span>
     <button type="button" class="sc-readers-toggle" data-readers-toggle
       aria-pressed="false">Pause</button></p>
     <div class="sc-readers-window"><div class="sc-readers-track">{lists}</div></div>
-  </div>"""
+</section>"""
 
 
 # What a buyer gets, next to the two asks. Only facts shown elsewhere on the page.
@@ -788,7 +805,13 @@ def _fine_print() -> str:
 
 def showcase_body() -> str:
     return f"""<div class="sc">
+<div class="sc-first">
+<div class="sc-top">
+{_readers()}
+{_radar_band()}
+</div>
 {_hero()}
+</div>
 
 {_problem()}
 
