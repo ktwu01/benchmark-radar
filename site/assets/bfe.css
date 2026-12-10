@@ -334,6 +334,12 @@
   font-weight: 600;
 }
 
+.record-bfe-evidence {
+  margin: 8px 0 0;
+  font-size: 15px;
+  word-break: break-word;
+}
+
 .record-bfe-note {
   margin: 8px 0 0;
   color: var(--muted);

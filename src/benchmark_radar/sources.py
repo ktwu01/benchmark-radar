@@ -621,7 +621,7 @@ def fetch_github(config: dict[str, Any], since: datetime, limit: int) -> list[Ra
     # trip a 403, which fails a required source and aborts the whole run, so
     # bound the total requests and space them out when running tokenless.
     queries = list(config.get("queries", []))
-    budget = int(config.get("max_requests", 30 if token else 8))
+    budget = int(config.get("max_requests", 30 if token else max(8, len(queries))))
     delay = float(config.get("request_delay_seconds", 0 if token else 6.5))
     requests_made = 0
     # Page round-robin rather than query-by-query. Draining the first query to

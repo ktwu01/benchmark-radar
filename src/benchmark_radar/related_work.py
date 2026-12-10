@@ -22,7 +22,13 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
 from .citation import BIBTEX_KEY, bibtex_citation, required_citations
-from .related_work_render import latex_escape, latex_escape_plain, render_latex, render_markdown
+from .related_work_render import (
+    latex_escape,
+    latex_escape_plain,
+    render_latex,
+    render_markdown,
+    tex_name_to_unicode,
+)
 from .url_hosts import url_on_host
 
 if TYPE_CHECKING:
@@ -181,7 +187,11 @@ def _radar_entry(result: dict[str, Any]) -> dict[str, Any]:
         "kind": "radar",
         "key": result["key"],
         "name": result["name"],
-        "authors": [str(name) for name in result.get("authors") or [] if str(name).strip()],
+        "authors": [
+            tex_name_to_unicode(str(name))
+            for name in result.get("authors") or []
+            if str(name).strip()
+        ],
         "url": result.get("url"),
         "arxiv_id": arxiv_id,
         "year": _year(result, arxiv_id),
@@ -683,6 +693,8 @@ def build_related_work(
         row: dict[str, Any] = {"label": topic.label, "query": topic.query, "search_status": {}}
         kept: list[dict[str, Any]] = []
         taken = 0
+        full: list[tuple[str, dict[str, Any]]] = []
+        partial: list[tuple[str, dict[str, Any]]] = []
         for scope in scopes:
             payload = service.search(
                 topic.query,
@@ -692,28 +704,30 @@ def build_related_work(
             )
             row["search_status"][scope] = payload["search_status"]
             for result in payload["results"]:
-                if result["match"]["missing_tokens"] and not include_partial:
-                    continue
-                entry = (
-                    _catalog_entry(service, result) if scope == "catalog" else _radar_entry(result)
-                )
-                identity = f"arxiv:{entry['arxiv_id']}" if entry["arxiv_id"] else entry["key"]
-                target = by_identity.get(identity)
-                if taken >= per_topic and not any(item is target for item in kept):
-                    continue
-                if target is not None:
-                    if entry["key"] not in {target["key"], *target["merged_keys"]}:
-                        _merge(target, entry)
-                else:
-                    entry.update({"merged_keys": [], "topics": []})
-                    by_identity[identity] = entry
-                    entries.append(entry)
-                    target = entry
-                if topic.label not in target["topics"]:
-                    target["topics"].append(topic.label)
-                if not any(item is target for item in kept):
-                    kept.append(target)
-                    taken += 1
+                (partial if result["match"]["missing_tokens"] else full).append((scope, result))
+        # Full matches from every scope come before any partial match, so
+        # catalog records sharing one query token cannot fill the topic ahead
+        # of radar papers that match every token (#1456). Within each group,
+        # scope order and each search's own ranking are kept.
+        for scope, result in [*full, *(partial if include_partial else [])]:
+            entry = _catalog_entry(service, result) if scope == "catalog" else _radar_entry(result)
+            identity = f"arxiv:{entry['arxiv_id']}" if entry["arxiv_id"] else entry["key"]
+            target = by_identity.get(identity)
+            if taken >= per_topic and not any(item is target for item in kept):
+                continue
+            if target is not None:
+                if entry["key"] not in {target["key"], *target["merged_keys"]}:
+                    _merge(target, entry)
+            else:
+                entry.update({"merged_keys": [], "topics": []})
+                by_identity[identity] = entry
+                entries.append(entry)
+                target = entry
+            if topic.label not in target["topics"]:
+                target["topics"].append(topic.label)
+            if not any(item is target for item in kept):
+                kept.append(target)
+                taken += 1
         row["entries"] = kept
         topic_rows.append(row)
 
