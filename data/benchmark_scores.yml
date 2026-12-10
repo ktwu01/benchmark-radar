@@ -651,6 +651,11 @@ benchmarks:
     direction: lower_is_better
     unit: score
 
+  - benchmark_id: persona_code_bench
+    metric: joint_pass_rate
+    direction: higher_is_better
+    unit: percent
+
 results:
   # Brain-to-Text '24's official challenge summary names the top three final
   # submissions and the PyTorch baseline. The challenge used 1,200 held-out
@@ -10538,5 +10543,280 @@ results:
     source_id: bias_in_the_picture_paper_2509_19659v2
     reported_at: 2025-11-21
     value: 11.82
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  # persona_code_bench: Table 2 (Joint pass) of arXiv 2611.05739v1, pooled over
+  # the 100 Lite tasks. Names keep the table's spelling except Kimi K3 and
+  # GLM-5.3-Flash, which follow the registry. GLM-5.3 is left out because the
+  # table marks its row as counting only the textual part. Kimi K3's row mixes
+  # original settings and high-effort repairs, as the paper states.
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Gemini 4 Argon
+    organization: Google
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 19.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort high; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Gemini 4 Argon
+    organization: Google
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 23.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort high; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Claude Haiku 5.5
+    organization: Anthropic
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 11.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 31.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort high; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 38.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort xhigh; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 42.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort high; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 26.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 40.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort high; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 39.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort max; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-6 Sol
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 18.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-6 Luna
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 19.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort high; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Grok 4.7
+    organization: xAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 24.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort max; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: DeepSeek V4.1
+    organization: DeepSeek
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 5.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 38.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort high; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 45.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort xhigh; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 45.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort max; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 48.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Gemini 3.8 Flash
+    organization: Google
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 17.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort high; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Gemini 3.8 Flash
+    organization: Google
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 17.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort high; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Claude Fable 5.1
+    organization: Anthropic
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 39.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Qwen 3.8 Flash Next
+    organization: Qwen
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 1.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort max; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GLM-5.3-Flash
+    organization: Z.ai
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 15.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Qwen 3.8 27B
+    organization: Qwen
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 6.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Grok 4.6
+    organization: xAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 17.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort mixed (original settings plus high-effort repairs); errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: Kimi K3
+    organization: Moonshot AI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 6.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort xhigh; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-5.6 Terra
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 34.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort xhigh; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
+    model: GPT-5.5
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 18.0
     read_from: html_text
     measurement_kind: benchmark_publisher_run
