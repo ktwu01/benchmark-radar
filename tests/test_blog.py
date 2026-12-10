@@ -551,6 +551,8 @@ def test_a_brief_states_the_day_once_and_opens_on_its_own_text(tmp_path):
     third time, and a lede that was the first briefing paragraph clipped
     mid-sentence a screen above the full version of itself.
     """
+    from benchmark_radar.blog_lead import ABOUT
+
     write_blog_with_chrome([_briefed()], tmp_path)
     page = (tmp_path / "blog" / "2026-08-30" / "index.html").read_text(encoding="utf-8")
     hero = re.search(r'<header class="blog-hero">.*?</header>', page, re.S).group(0)
@@ -563,7 +565,9 @@ def test_a_brief_states_the_day_once_and_opens_on_its_own_text(tmp_path):
     # the page it summarizes that does not need a preview of itself, so its
     # opening words are now read once, in the paragraph they were clipped from.
     assert f'<meta name="description" content="{esc(post.description)}"' in page
-    opening = post.description.split("…")[0].strip()
+    # A short day's description ends with what every brief is (#1107),
+    # which the page does not repeat; the day's own words are read once.
+    opening = post.description.split("…")[0].split(ABOUT[:30])[0].strip()
     assert len(opening) > 40
     read = _readable_text(page)
     assert read.count(opening) == 1
@@ -764,49 +768,147 @@ def test_a_bilingual_brief_serves_one_h1(tmp_path):
 
 
 def test_a_day_is_titled_after_its_lead_benchmark():
-    """#593: the title names the day's lead benchmark, the same pick as its top
-    share card; a day without a share block keeps its dated title."""
-    from benchmark_radar.blog_lead import _lead_titles
+    """#593, #1107: the title leads with the date and topic, then names the
+    day's lead benchmark and how many more picks there are, within 60
+    characters; a day without a share block keeps its dated title."""
+    from benchmark_radar.blog_lead import TITLE_LIMIT, _lead_titles, dated_title
 
     def day(*titles):
         return {"share": {"cards": [{"title": title} for title in titles]}}
 
+    dated, dated_zh = dated_title("2026-11-03")
     lead = "MemHarmBench: Evaluating Cross-Session Prompt Injection in Memory-Persistent AI Agents"
-    assert _lead_titles(day(lead, "b", "c", "d", "e"), "2026-11-03") == (
-        "MemHarmBench and 4 more in AI benchmark news · Nov 3, 2026",
-        "MemHarmBench 等 5 条 AI benchmark 动态 · 2026-11-03",
-    )
-    assert _lead_titles(day(lead, "b"), "2026-11-03")[0] == (
-        "MemHarmBench and 1 more in AI benchmark news · Nov 3, 2026"
-    )
-    assert _lead_titles(day(lead), "2026-11-03")[0] == (
-        "AI benchmark news: MemHarmBench · Nov 3, 2026"
-    )
-    # A long title ends at its first natural break, never mid-phrase.
-    long = (
-        "Is Your Long-Horizon Benchmark Really Deep? "
-        "Measuring and Synthesizing Depth in Terminal Tasks"
-    )
-    assert _lead_titles(day(long), "2026-11-03")[0] == (
-        "AI benchmark news: Is Your Long-Horizon Benchmark Really Deep? · Nov 3, 2026"
-    )
-    # With no break, it is cut at a word near 60 characters.
-    plain = "A very long benchmark title without any clause break " * 2
-    cut = _lead_titles(day(plain), "2026-11-03")[0].split("news: ", 1)[1].split(" · ")[0]
-    assert cut.endswith("…") and len(cut) <= 61
+    english, chinese = _lead_titles(day(lead, "b", "c", "d", "e"), "2026-11-03")
+    assert english.startswith(dated + ": ") and english.endswith(" +4")
+    assert "MemHarmBench" in english and len(english) <= TITLE_LIMIT
+    assert chinese.startswith(dated_zh) and "MemHarmBench" in chinese
+    # A single pick has no count.
+    alone = _lead_titles(day(lead), "2026-11-03")[0]
+    assert alone.startswith(dated) and "MemHarmBench" in alone and "+" not in alone
     # A repository title names the repository, as the Today card does.
-    assert _lead_titles(day("chartact-benchmark/ChartAct", "x"), "2026-10-25")[0] == (
-        "ChartAct and 1 more in AI benchmark news · Oct 25, 2026"
-    )
-    assert _lead_titles(day("EleutherAI/lm-evaluation-harness v0.4.13"), "2026-09-01")[0] == (
-        "AI benchmark news: lm-evaluation-harness v0.4.13 · Sep 1, 2026"
-    )
-    # "T1: ..." is not a name a reader knows; the whole title is kept, then cut.
-    assert _lead_titles(day("T1: Terminal Agent Learning"), "2026-11-03")[0] == (
-        "AI benchmark news: T1: Terminal Agent Learning · Nov 3, 2026"
-    )
+    assert "ChartAct" in _lead_titles(day("chartact-benchmark/ChartAct", "x"), "2026-10-25")[0]
+    # LaTeX and markup are stripped from the name.
+    tex = _lead_titles(day("V$^3$AST-Bench: Video Benchmarks", "x"), "2026-10-27")[0]
+    assert "V3AST-Bench" in tex and "$" not in tex and "^" not in tex
+    # A math symbol in a name is written out, not dropped with its markup.
+    for card, name in (
+        ("$\\Delta\\tau$-Bench: x", "Δτ-Bench"),
+        ("$\\tau$-Rec-Books: x", "τ-Rec-Books"),
+        ("$\\mu$-Bench: x", "μ-Bench"),
+    ):
+        greek = _lead_titles(day(card, "x"), "2026-10-27")
+        assert name in greek[0] and name in greek[1] and "\\" not in greek[0]
+    # A bare repository slug does not lead when a later pick has a proper name.
+    named = _lead_titles(day("owner/kusaal-wikipedia-benchmark", "AgentBench: x"), "2026-08-22")[0]
+    assert "AgentBench" in named and "kusaal" not in named
+    # A name that cannot fit whole is never clipped: a later pick that fits
+    # leads instead, and with no such pick the title is the date and topic.
+    long = "A very long benchmark title without any clause break " * 2
+    assert "ShortBench" in _lead_titles(day(long, "ShortBench: y"), "2026-11-03")[0]
+    assert _lead_titles(day(long), "2026-11-03")[0] == dated
+    # An earlier pick that fits only without its count still leads: picks are
+    # tried in order, each with the count and then without it.
+    fits_alone = "Training Data Size Matters"
+    earlier = _lead_titles(day(fits_alone, "Short", "c", "d", "e", "f", "g"), "2026-09-13")[0]
+    assert fits_alone in earlier and "Short" not in earlier and "+" not in earlier
+    # An underscore-joined repository name is a slug, not a proper name.
+    slugs = _lead_titles(day("agent-eval-platform", "owner/logic_conflict"), "2026-09-27")[0]
+    assert "agent-eval-platform" in slugs and "logicconflict" not in slugs
+    assert "logic_conflict" in _lead_titles(day("owner/logic_conflict"), "2026-09-27")[0]
+    # A one-word lower-case repository is a slug too; a later proper name leads.
+    repo = _lead_titles(day("devashish-1305/repo2bench", "Era by Eon", "c"), "2026-09-26")[0]
+    assert "Era by Eon" in repo and "repo2bench" not in repo
+    # So is one with a release version.
+    for release in ("NVIDIA/garak v0.17.1", "UKGovernmentBEIS/inspect_ai 0.3.278"):
+        versioned = _lead_titles(day(release, "DialFork", "c"), "2026-10-17")[0]
+        assert "DialFork" in versioned and "garak" not in versioned and "inspect" not in versioned
+    # A slug leads when no proper name fits.
+    long_name = "Benchmarking LLM Judges for Voice-Agent Evaluation"
+    fallback = _lead_titles(day(long_name, "open-compass/opencompass 0.5.4"), "2026-08-27")[0]
+    assert fallback.startswith(dated_title("2026-08-27")[0])
+    assert "opencompass 0.5.4" in fallback and fallback.endswith("+1")
+    assert long_name not in fallback and len(fallback) <= TITLE_LIMIT
+    # A repository name with capitals stays a proper name.
+    assert "ChartAct" in _lead_titles(day("x/ChartAct", "Era by Eon"), "2026-09-26")[0]
     assert _lead_titles({"share": {}}, "2026-11-03") is None
     assert _lead_titles({}, "2026-11-03") is None
+
+
+def test_every_brief_title_and_description_fits_a_search_result():
+    """#1107: every committed day's brief title stays within 60 characters
+    before the site suffix with no LaTeX, backslash or clipped phrase, and its
+    meta description is a full 140 to 160 characters."""
+    from benchmark_radar.blog import build_posts
+    from benchmark_radar.blog_lead import DESCRIPTION_LIMIT, DESCRIPTION_MINIMUM, TITLE_LIMIT
+    from benchmark_radar.snapshots import load_snapshots
+
+    posts = build_posts(load_snapshots(Path("data/snapshots")))
+    assert posts
+    for post in posts:
+        assert len(post.title) <= TITLE_LIMIT, post.title
+        assert not set(post.title) & set("$\\…"), post.title
+        length = len(post.description)
+        assert DESCRIPTION_MINIMUM <= length <= DESCRIPTION_LIMIT, (post.slug, post.description)
+    assert len({post.title for post in posts}) == len(posts)
+
+
+def test_the_description_comes_from_the_first_picks_summaries():
+    """#1107: the meta description is built from the first two or three picks'
+    one-line summaries, clipped at a word to 160 characters, and never shorter
+    than 140 characters."""
+    from benchmark_radar.blog_lead import (
+        ABOUT,
+        DESCRIPTION_LIMIT,
+        DESCRIPTION_MINIMUM,
+        lead_description,
+    )
+
+    picks = [
+        ("AlphaBench", "u", "AlphaBench tests whether agents plan alpha tasks. It has 100 tasks."),
+        ("BetaBench", "u", "BetaBench measures beta reasoning across languages."),
+        ("GammaBench", "u", "GammaBench audits gamma scores on held-out splits."),
+        ("DeltaBench", "u", "DeltaBench tests delta."),
+    ]
+    text = lead_description(picks)
+    assert "AlphaBench tests whether" in text and "GammaBench" in text
+    # One sentence per pick, and no more than three picks, once that reaches 140.
+    assert "100 tasks" not in text and "DeltaBench" not in text
+    clipped = lead_description([("A", "u", "word " * 60)])
+    assert len(clipped) <= DESCRIPTION_LIMIT and clipped.endswith("…")
+    # A short day keeps collecting: the rest of its summaries, the fallback,
+    # then what every brief is.
+    short = lead_description([("Alpha", "u", "Alpha shipped.")], "Fallback text.")
+    assert short.startswith("Alpha shipped. Fallback text. ")
+    tail = short.removeprefix("Alpha shipped. Fallback text. ").removesuffix("…")
+    assert ABOUT.startswith(tail)
+    assert DESCRIPTION_MINIMUM <= len(short) <= DESCRIPTION_LIMIT
+    detail = " ".join(f"Detail {n} is here." for n in range(10))
+    rest = lead_description([("A", "u", "Alpha shipped. " + detail)])
+    assert rest.startswith("Alpha shipped. Detail 0 is here.") and ABOUT[:20] not in rest
+    assert len(rest) >= DESCRIPTION_MINIMUM
+    empty = lead_description([("A", "u", "")])
+    assert empty == ABOUT and len(empty) >= DESCRIPTION_MINIMUM
+    # A fallback that repeats a pick's summary is not added twice.
+    once = lead_description([("A", "u", "Alpha shipped.")], "Alpha shipped. It has 9 tasks.")
+    assert once.count("Alpha shipped.") == 1 and "It has 9 tasks." in once
+    # A summary that happens to be part of ABOUT is not a repeat of it.
+    word = ABOUT.split()[0]
+    padded = lead_description([("A", "u", word)])
+    assert padded.startswith(word) and DESCRIPTION_MINIMUM <= len(padded) <= DESCRIPTION_LIMIT
+    assert DESCRIPTION_MINIMUM <= len(once) <= DESCRIPTION_LIMIT
+    # A long first summary does not crowd out the second and third picks.
+    long_picks = [
+        ("A", "u", "AlphaBench " + "measures planning " * 12 + "."),
+        ("B", "u", "BetaBench tests retrieval."),
+        ("C", "u", "GammaBench " + "audits grading " * 12 + "."),
+    ]
+    shared = lead_description(long_picks)
+    assert "AlphaBench" in shared and "BetaBench tests retrieval." in shared
+    assert "GammaBench" in shared
+    assert DESCRIPTION_MINIMUM <= len(shared) <= DESCRIPTION_LIMIT
+    # A long unbroken token is cut mid-token rather than dropped whole.
+    token = lead_description([("A", "u", "See " + "x" * 200 + ".")])
+    assert token.startswith("See xxx") and DESCRIPTION_MINIMUM <= len(token) <= DESCRIPTION_LIMIT
 
 
 def test_a_cited_benchmark_links_to_its_page_only_by_exact_url():
@@ -860,7 +962,7 @@ def test_a_day_before_share_blocks_is_titled_by_the_share_rule():
         ],
     }
     title = _lead_titles(day, "2026-09-01", [day])[0]
-    assert title == "TopBench and 1 more in AI benchmark news · Sep 1, 2026"
+    assert "TopBench" in title and title.endswith(" +1")
     # Without the other days, a day with no briefing keeps its dated title.
     assert _lead_titles(day, "2026-09-01") is None
 
@@ -885,7 +987,7 @@ def test_the_headline_benchmark_appears_in_the_post_body():
     filler = [item(f"Filler{n}", 10) for n in range(10)]
     day = {"date": "2026-07-28", "evidence_items": [*filler, item("TopBench", 90)]}
     post = build_post(day, {"https://example.org/topbench": "topbench"}, [day])
-    assert post.title.startswith("TopBench and ")
+    assert "TopBench" in post.title
     body = _text(post.body_en)
     assert "TopBench: a benchmark release" in body
     assert body.index("Featured on this day") < body.index("What the radar collected")
