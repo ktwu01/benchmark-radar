@@ -416,67 +416,6 @@
   color: var(--muted);
 }
 
-/* ---- Live band ---- */
-.sc-live {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: var(--space-4) 2.5rem;
-  align-items: center;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border-radius: 16px;
-  background: var(--sc-night);
-  color: #e6f4f2;
-}
-
-.sc-live-copy {
-  margin: 0;
-  line-height: 1.6;
-  color: rgb(230 244 242 / 85%);
-}
-
-.sc .sc-live-copy a {
-  color: #ffffff;
-}
-
-.sc-live-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: 0;
-}
-
-.sc-live-grid > div {
-  padding: var(--space-4);
-  border-radius: 12px;
-  background: rgb(255 255 255 / 6%);
-  border: 1px solid rgb(255 255 255 / 10%);
-}
-
-.sc-live-grid dt {
-  font-family: var(--utility);
-  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #ffffff;
-}
-
-.sc-live-grid dd {
-  margin: 4px 0 0;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.sc .sc-live .sc-src {
-  color: var(--sc-glow);
-}
-
-.sc-asof {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 13px;
-  color: rgb(230 244 242 / 70%);
-}
-
 /* ---- Offer ---- */
 .sc-tracks {
   display: grid;
@@ -752,9 +691,12 @@
 
 /* ---- CTA ---- */
 .sc-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-6) 3rem;
+  align-items: center;
   padding: clamp(2rem, 5vw, 3.5rem);
   border-radius: 20px;
-  text-align: center;
   background:
     radial-gradient(80% 120% at 50% 0%, rgb(220 99 63 / 12%), transparent 70%),
     var(--panel);
@@ -765,9 +707,9 @@
   font-size: clamp(1.6rem, 3vw, 2.2rem);
 }
 
-.sc-cta > p:first-of-type {
+.sc-cta-copy > p:first-of-type {
   max-width: 52ch;
-  margin: var(--space-3) auto var(--space-6);
+  margin: var(--space-3) 0 var(--space-6);
   color: var(--muted);
   line-height: 1.6;
 }
@@ -775,7 +717,6 @@
 .sc-cta-buttons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-4);
   margin: 0;
 }
@@ -787,9 +728,47 @@
 }
 
 .sc-neutral {
-  margin: 2rem 0 0;
-  color: var(--muted);
+  margin: var(--space-2) 0 0;
+}
+
+.sc-cta-proof {
+  padding: var(--space-6);
+  border-radius: 14px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+}
+
+.sc-cta-proof h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 1rem;
+}
+
+.sc-cta-proof ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---- Sample: verbatim verifier excerpts ---- */
+.sc-details {
+  margin: var(--space-3) 0 0;
+}
+
+.sc-details summary {
+  cursor: pointer;
+  color: var(--blue-deep);
+  font-weight: 600;
+}
+
+.sc-test-names {
+  columns: 2 22rem;
+  margin: var(--space-3) 0 0;
+  padding-left: 1.6rem;
   font-size: 13px;
+  line-height: 1.6;
 }
 
 /* ---- Fine print ---- */
@@ -821,10 +800,6 @@
   .sc-spec {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .sc-live {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 760px) {
@@ -832,15 +807,12 @@
     gap: 3rem;
   }
 
+  .sc-cta,
   .sc-problems,
   .sc-tracks,
   .sc-spec,
   .sc-records {
     grid-template-columns: 1fr;
-  }
-
-  .sc-live-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .sc-fine {

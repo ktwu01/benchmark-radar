@@ -17,6 +17,7 @@ from benchmark_radar.site_showcase import (
     PILOT_MAIL,
     READERS,
     READERS_LABEL,
+    READERS_MERGED,
     TRACK_RECORD,
     mailto,
     write_showcase,
@@ -98,7 +99,7 @@ def test_live_figures_ship_a_true_fallback(showcase: str):
     """Every live slot is refreshed by showcase.js but already holds a value."""
     assert '<script src="/assets/showcase.js" defer></script>' in showcase
     slots = dict(re.findall(r'data-live="([^"]+)">([^<]*)<', showcase))
-    assert {"records", "records-round", "stars", "asof", "asof-date"} <= slots.keys()
+    assert {"records-round", "stars", "asof-date"} <= slots.keys()
     for value in slots.values():
         assert value.strip() and value.strip().lower() not in {"n/a", "…", "loading"}
     script = Path("site/assets/showcase.js").read_text(encoding="utf-8")
@@ -107,15 +108,20 @@ def test_live_figures_ship_a_true_fallback(showcase: str):
     assert Path("site/assets/showcase.css").is_file()
 
 
-def test_readers_strip_shows_every_institution_once_to_screen_readers(tmp_path: Path):
-    """All logos from the README strip, named once; the loop copy is aria-hidden."""
+def test_readers_strip_shows_every_institution_once(tmp_path: Path):
+    """One logo per institution: the README strip minus the documented merges."""
+    files = [file for file, _ in READERS]
+    names = [name for _, name in READERS]
+    assert len(set(files)) == len(files) and len(set(names)) == len(names)
+    merged_files = {file for file, _, _ in READERS_MERGED}
     logos = {path.name for path in Path("assets/researchers-logos").iterdir()}
-    assert {file for file, _ in READERS} == logos
-    readme_alt = re.search(
-        r'alt="Institutions whose researchers[^:]*: ([^"]+)"',
-        Path("README.md").read_text(encoding="utf-8"),
-    ).group(1)
-    assert sorted(name for _, name in READERS) == sorted(readme_alt.split(", "))
+    assert set(files) == logos - merged_files
+    for _, _, parent in READERS_MERGED:
+        assert parent in names
+    readme = Path("README.md").read_text(encoding="utf-8")
+    readme_alt = re.search(r'alt="Institutions whose researchers[^:]*: ([^"]+)"', readme).group(1)
+    merged_names = {name for _, name, _ in READERS_MERGED}
+    assert set(names) == set(readme_alt.split(", ")) - merged_names
 
     output = write_showcase(_site(tmp_path))
     page = output.read_text(encoding="utf-8")
@@ -124,3 +130,9 @@ def test_readers_strip_shows_every_institution_once_to_screen_readers(tmp_path: 
         assert page.count(f'alt="{name}"') == 1
     lowered = READERS_LABEL.lower()
     assert not any(word in lowered for word in ("team", "trusted", "client", "partner"))
+
+
+def test_featured_areas_link_no_closed_upstream_pr(showcase: str):
+    """Upstream Terminal-Bench Science PR links appear only in the fine-print credits."""
+    featured = showcase.split('<section class="sc-fine"')[0]
+    assert "terminal-bench-science/pull/" not in featured

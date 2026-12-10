@@ -24,7 +24,6 @@
     .then((badge) => {
       const records = Number(String(badge.message || "").match(/^\d+/)?.[0]);
       if (!Number.isFinite(records) || records <= 0) return;
-      fill("records", number.format(records));
       // Big and loose, rounded down so it never claims more than the corpus holds.
       fill("records-round", `${number.format(Math.floor(records / 1000) * 1000)}+`);
     })
@@ -35,7 +34,6 @@
       const when = new Date(manifest.generated_at);
       if (Number.isNaN(when.getTime())) return;
       fill("asof-date", day(when));
-      fill("asof", `${day(when)}, ${when.toISOString().slice(11, 16)} UTC`);
     })
     .catch(quiet);
 

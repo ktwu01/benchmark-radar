@@ -90,6 +90,22 @@ TBS_TASKS: tuple[tuple[str, str], ...] = (
     ("#385 VIC snow albedo", f"{TBS}/pull/385"),
 )
 SCIENCEIDE_TASK = "https://github.com/aitofound/ScienceIDE_Env/pull/802"
+# Live task packages on the author's fork, each pinned to the commit that was
+# submitted to Terminal-Bench Science. Featured areas link here; the upstream
+# PR links stay in the fine-print credits.
+TASK_FORK = "https://github.com/ktwu01/terminal-bench-science"
+VIC_TASK = (
+    f"{TASK_FORK}/tree/7886747a5df72b116a6e82dd4e7e10d0a9e33326"
+    "/tasks/earth-sciences/geosciences/vic-snow-albedo"
+)
+NOAH_TASK = (
+    f"{TASK_FORK}/tree/db409c5f0283c557f7a09fd52d8840b3bd266d31"
+    "/tasks/earth-sciences/atmospheric-sciences/noah-urban-init"
+)
+SUMMA_TASK = (
+    f"{TASK_FORK}/tree/6f2bed88f333551575b7b41fb4569a6a113833e7"
+    "/tasks/earth-sciences/geosciences/summa-runoff"
+)
 
 LICENSE_MAIL = Mail(
     label="License ESM-Bench",
@@ -224,14 +240,14 @@ DOMAINS: tuple[tuple[str, str, tuple[tuple[str, str], ...]], ...] = (
         "Noah-MP, VIC",
         (
             ("Noah-MP-bench", NOAHMP_RECORD),
-            ("VIC snow task", f"{TBS}/pull/385"),
-            ("Noah-MP restart task", f"{TBS}/pull/296"),
+            ("VIC snow task", VIC_TASK),
+            ("Noah-MP restart task", NOAH_TASK),
         ),
     ),
     (
         "Hydrology and runoff",
         "SUMMA, ParFlow",
-        (("ESM-Bench", ESM_PAPER), ("SUMMA runoff task", f"{TBS}/pull/384")),
+        (("ESM-Bench", ESM_PAPER), ("SUMMA runoff task", SUMMA_TASK)),
     ),
     (
         "Climate and ocean models",
@@ -259,8 +275,9 @@ TRACK_RECORD: tuple[Record, ...] = (
     ),
     Record(
         name="Benchmarks' First Exam",
-        line="A 13-level scale for how hard a benchmark really is, applied to the field.",
-        fact=Fact("33,735", "records placed on the scale", BFE_PAPER, "arXiv, Dec 2026"),
+        line="Which public benchmarks are still hard for frontier models, and which are "
+        "already solved?",
+        fact=Fact("33,735", "benchmark records sorted by difficulty", BFE_PAPER, "arXiv, Dec 2026"),
         links=(
             ("Paper", BFE_PAPER),
             ("Interactive site", "https://benchmarkfirstexam.com/"),
@@ -280,7 +297,7 @@ PEER_REVIEW_TEXT = (
     "Presented at NeurIPS 2026, AI-Native Academia Workshop: What Git Does Not Record."
 )
 
-# Where Benchmark Radar's readers work: the README's 37 institutions whose
+# Where Benchmark Radar's readers work: the README's institutions whose
 # researchers viewed or used the catalog (README.md, assets/researchers.svg).
 # It is a readership claim, so the label says exactly that and nothing about
 # clients or the team. (logo file, name) in the strip order of
@@ -295,7 +312,6 @@ READERS: tuple[tuple[str, str], ...] = (
     ("microsoft.svg", "Microsoft"),
     ("meta.svg", "Meta"),
     ("amazon.svg", "Amazon"),
-    ("aws.svg", "AWS"),
     ("ibm.svg", "IBM"),
     ("tesla.svg", "Tesla"),
     ("nvidia.svg", "NVIDIA"),
@@ -310,8 +326,6 @@ READERS: tuple[tuple[str, str], ...] = (
     ("xtracta.svg", "Xtracta"),
     ("unitree.svg", "Unitree"),
     ("alibaba.svg", "Alibaba"),
-    ("hunyuan.svg", "Tencent Hunyuan"),
-    ("qwen.svg", "Qwen"),
     ("bytedance.svg", "ByteDance"),
     ("antgroup.png", "Ant Group"),
     ("zai.svg", "Z.ai"),
@@ -328,6 +342,13 @@ READERS: tuple[tuple[str, str], ...] = (
     ("york.svg", "York"),
 )
 READERS_URL = SHOWCASE_PATH + "logos/"
+# One logo per institution: a product or cloud brand folds into its parent.
+# (merged logo, merged name, kept parent name)
+READERS_MERGED: tuple[tuple[str, str, str], ...] = (
+    ("aws.svg", "AWS", "Amazon"),
+    ("hunyuan.svg", "Tencent Hunyuan", "Tencent"),
+    ("qwen.svg", "Qwen", "Alibaba"),
+)
 
 FINE_PRINT: tuple[Work, ...] = (
     Work(
@@ -379,13 +400,11 @@ FINE_PRINT: tuple[Work, ...] = (
 
 # The sample task. ESM-Bench's tasks stay private. The closest public task
 # Koutian Wu wrote is the VIC canopy-snow task authored for Terminal-Bench
-# Science (PR #385), which has all four parts in the open: statement,
-# deliverable, verifier, and agent trials. Every quote is from the pinned head
-# commit below.
+# Science, which has all four parts in the open: statement, deliverable,
+# verifier, and agent trials. Every quote is from the pinned commit below, on
+# the author's fork where the package stays live.
 SAMPLE_SHA = "7886747a5df72b116a6e82dd4e7e10d0a9e33326"
-SAMPLE_DIR = f"{TBS}/blob/{SAMPLE_SHA}/tasks/earth-sciences/geosciences/vic-snow-albedo"
-SAMPLE_PR = f"{TBS}/pull/385"
-SAMPLE_TRIALS = f"{SAMPLE_PR}#issuecomment-5261520367"
+SAMPLE_DIR = VIC_TASK.replace("/tree/", "/blob/")
 SAMPLE_STATEMENT = (
     "Reconstruct and calibrate the reduced VIC canopy-snow timestep in "
     "`/workspace/vic_snow/src/snow_energy.c`, which is the required deliverable. "
@@ -417,7 +436,65 @@ def test_water_ledger_and_canopy_transfers_close(observed_rows):
             assert error == _absolute_approx(0.0, abs=ABS_TOL)
         for error in _transfer_subledgers(previous, row):
             assert error == _absolute_approx(0.0, abs=ABS_TOL)
-        assert _number(row, "water_residual") == _absolute_approx(0.0, abs=ABS_TOL)"""
+        assert _number(row, "water_residual") == _absolute_approx(0.0, abs=ABS_TOL)
+
+    assert _number(observed_rows[1], "intercepted_snow") > 0.0
+    assert _number(observed_rows[5], "unloaded_snow") > 0.0
+    assert any(_number(row, "intercepted_rain") > ABS_TOL
+               for row in observed_rows)"""
+SAMPLE_ENERGY_ASSERTION = """\
+def test_surface_energy_ledger_and_prognostic_temperatures_close(observed_rows):
+    for _, _, previous, row in _prior_rows(observed_rows):
+        error = _surface_energy_ledger(previous, row)
+        assert error == _absolute_approx(0.0, abs=2.0e-7)
+        assert _number(row, "energy_residual") == _absolute_approx(
+            error, abs=2.0e-7
+        )
+        for store, cold, temperature in (
+            ("ground_ice", "cold_content", "ground_surface_temp"),
+            ("canopy_ice", "canopy_cold_content", "canopy_surface_temp"),
+        ):
+            ice = _number(row, store)
+            expected = 0.0 if ice <= ABS_TOL else _number(row, cold) / (2.1 * ice)
+            assert _number(row, temperature) == _absolute_approx(
+                expected, abs=2.0e-7
+            )"""
+# The 33 test names in tests/test_snow_energy.py at SAMPLE_SHA, in file order.
+SAMPLE_TESTS: tuple[str, ...] = (
+    "test_regionalized_inverse_calibration_transfers_to_unobserved_cell",
+    "test_submitted_source_compiles_strictly",
+    "test_initializer_produces_the_valid_empty_state",
+    "test_public_step_rejects_invalid_categories_atomically",
+    "test_restart_v2_round_trip_and_rejection_are_atomic",
+    "test_finite_derived_overflow_is_rejected_atomically",
+    "test_driver_rejects_non_boolean_categories_before_cast",
+    "test_water_ledger_and_canopy_transfers_close",
+    "test_transfer_subledgers_reject_inconsistent_diagnostics",
+    "test_surface_energy_ledger_and_prognostic_temperatures_close",
+    "test_reported_net_energy_reconstructs_from_meteorology",
+    "test_warm_humid_radiative_forcing_increases_energy_and_melt",
+    "test_retained_ground_liquid_refreezes_under_cold_dry_forcing",
+    "test_radiation_ledger_preserves_each_channel_and_canopy_exposure",
+    "test_shortwave_uses_pre_phase_snow_exposure",
+    "test_canopy_memory_is_behavioral_bounded_and_restart_continuous",
+    "test_permuting_cell_execution_only_permutes_complete_outputs",
+    "test_duplicate_cells_match_separate_and_interleaved_execution",
+    "test_zero_vegetation_is_a_ground_only_limit",
+    "test_more_canopy_snow_changes_exposure_and_below_canopy_radiation",
+    "test_mild_subfreezing_canopy_intercepts_more_than_very_cold",
+    "test_static_optical_configuration_has_directional_effects",
+    "test_canopy_storage_and_unloading_parameters_have_directional_effects",
+    "test_elapsed_age_refresh_and_timestep_subdivision",
+    "test_contract_invariants_hold_across_a_randomised_input_sweep",
+    "test_trace_band_refreshes_age_but_leaves_the_regime_set",
+    "test_fresh_sky_snow_brightens_relative_to_an_aged_pack",
+    "test_interception_refreshes_canopy_memory_not_ground_age",
+    "test_wind_threshold_controls_unloading_and_destination_store",
+    "test_melting_is_seasonal_persistent_state_not_instantaneous_melt",
+    "test_melting_clear_uses_strict_vic_trace_threshold",
+    "test_outputs_are_finite_bounded_and_nonnegative",
+    "test_pinned_vic_provenance_is_reported_exactly",
+)
 # (agent, model, trial 1, trial 2) from the bot comment of Aug 12, 2026.
 SAMPLE_TRIALS_TABLE: tuple[tuple[str, str, str, str], ...] = (
     ("Claude Code", "claude-opus-5", "pass · 76 min", "fail · 81 min"),
@@ -496,26 +573,7 @@ def _problem() -> str:
     whether your agent can be trusted with your scientific code.</p>
   </div>
   <ul class="sc-problems">{cards}</ul>
-  {_live_band()}
 </section>"""
-
-
-def _live_band() -> str:
-    """Benchmark Radar's four headline numbers; showcase.js refreshes records and stars."""
-    return f"""<div class="sc-live" aria-label="Benchmark Radar, read live">
-  <p class="sc-live-copy">Read live from <a href="/">Benchmark Radar</a>, the open catalog
-  behind Benchmarks' First Exam.</p>
-  <dl class="sc-live-grid">
-    <div><dt data-live="records">{RADAR_RECORDS_FALLBACK}</dt><dd>benchmark records collected
-      <a class="sc-src" href="/data/records-badge.json">records-badge.json</a></dd></div>
-    <div><dt>{RADAR_SOURCES}</dt><dd>public sources, read daily</dd></div>
-    <div><dt data-live="stars">{RADAR_STARS_FALLBACK}</dt><dd>GitHub stars
-      <a class="sc-src" href="https://github.com/ktwu01/benchmark-radar"
-      rel="noopener">GitHub</a></dd></div>
-    <div><dt>{RADAR_USERS}</dt><dd>users</dd></div>
-  </dl>
-  <p class="sc-asof">As of <span data-live="asof">{RADAR_ASOF_FALLBACK}</span></p>
-</div>"""
 
 
 def _offer() -> str:
@@ -556,15 +614,16 @@ def _sample() -> str:
         f"{_trial_cell(one)}{_trial_cell(two)}</tr>"
         for agent, model, one, two in SAMPLE_TRIALS_TABLE
     )
+    tests = "".join(f"<li><code>{esc(name)}</code></li>" for name in SAMPLE_TESTS)
     return f"""<section class="sc-sample" id="sample-task" aria-labelledby="sample-heading">
   <div class="sc-section-head">
     <p class="sc-eyebrow">Inspect one task, end to end</p>
     <h2 id="sample-heading">VIC snow under a forest canopy</h2>
     <p class="sc-note">This is what a delivered task looks like. ESM-Bench tasks stay private
     so they stay out of training data; this public one, built on the same VIC model, was
-    authored for <a href="{esc(SAMPLE_PR)}" rel="noopener">Terminal-Bench Science</a>.
-    Every excerpt is quoted from <a href="{esc(SAMPLE_DIR)}" rel="noopener">the task files
-    at commit {SAMPLE_SHA[:7]}</a>.</p>
+    authored for Terminal-Bench Science. Every excerpt is quoted from
+    <a href="{esc(VIC_TASK)}" rel="noopener">the task package at commit {SAMPLE_SHA[:7]}</a>,
+    which you can open and run.</p>
   </div>
   <ol class="sc-steps">
     <li class="sc-step">
@@ -586,6 +645,14 @@ def _sample() -> str:
       <pre><code>{esc(SAMPLE_CHECK)}</code></pre>
       <p>One of the 33 tests, which checks that no water is created or lost:</p>
       <pre><code>{esc(SAMPLE_ASSERTION)}</code></pre>
+      <details class="sc-details">
+        <summary>The energy check, verbatim</summary>
+        <pre><code>{esc(SAMPLE_ENERGY_ASSERTION)}</code></pre>
+      </details>
+      <details class="sc-details">
+        <summary>All 33 test names</summary>
+        <ol class="sc-test-names">{tests}</ol>
+      </details>
       <p class="sc-step-foot">
       <a href="{esc(SAMPLE_DIR)}/tests/test.sh" rel="noopener">tests/test.sh</a> ·
       <a href="{esc(SAMPLE_DIR)}/tests/test_snow_energy.py"
@@ -603,8 +670,7 @@ def _sample() -> str:
       <p>The failing Codex run passed 32 of 33 tests. It missed only the randomized contract
       sweep, accepting 91.7% of valid inputs where 95% was required. Close is not enough,
       and the verifier can tell.</p>
-      <p class="sc-step-foot"><a href="{esc(SAMPLE_TRIALS)}" rel="noopener">Trial results</a>,
-      run by the benchmark's CI on Aug 12, 2026</p>
+      <p class="sc-step-foot">Trial results from the benchmark's CI run on Aug 12, 2026</p>
     </li>
   </ol>
 </section>"""
@@ -679,15 +745,30 @@ def _readers() -> str:
   </div>"""
 
 
+# What a buyer gets, next to the two asks. Only facts shown elsewhere on the page.
+CTA_PROOF: tuple[str, ...] = (
+    "60 private ESM-Bench tasks from 6 Earth system model codebases",
+    "Every delivered task graded by a deterministic pytest verifier",
+    "A sample task you can open: a 33-test check that water and energy are conserved",
+    "Frontier agents pass about half the runs on it",
+    "Built by the team behind Benchmark Radar, used by 300+ users",
+)
+
+
 def _cta() -> str:
+    proof = "".join(f"<li>{esc(item)}</li>" for item in CTA_PROOF)
     return f"""<section class="sc-cta" aria-labelledby="cta-heading">
-  <h2 id="cta-heading">Find out where your agents break</h2>
-  <p>Send a line about your agents and your domain. You will get back either an ESM-Bench
-  license proposal or a 5-task pilot plan.</p>
-  <p class="sc-cta-buttons">{_mail_pair()}</p>
-  <p class="sc-cta-mail">Or write to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
-  <p class="sc-neutral">This page shows the maintainer's own work. It is not part of the
-  catalog, and Benchmark Radar ranks no benchmark higher because of it.</p>
+  <div class="sc-cta-copy">
+    <h2 id="cta-heading">Find out where your agents break</h2>
+    <p>Send a line about your agents and your domain. You will get back either an ESM-Bench
+    license proposal or a 5-task pilot plan.</p>
+    <p class="sc-cta-buttons">{_mail_pair()}</p>
+    <p class="sc-cta-mail">Or write to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
+  </div>
+  <div class="sc-cta-proof">
+    <h3>What you get</h3>
+    <ul>{proof}</ul>
+  </div>
 </section>"""
 
 
@@ -700,6 +781,8 @@ def _fine_print() -> str:
     return f"""<section class="sc-fine" aria-labelledby="fine-heading">
   <h2 id="fine-heading">Credits</h2>
   <ul>{rows}</ul>
+  <p class="sc-neutral">This page shows the maintainer's own work. It is not part of the
+  catalog, and Benchmark Radar ranks no benchmark higher because of it.</p>
 </section>"""
 
 
