@@ -92,6 +92,46 @@ def test_load_scores_rejects_a_percent_outside_its_own_range(tmp_path):
         load_scores(path)
 
 
+@pytest.mark.parametrize("bound,value,display", [(1, 0.768, 76.8), (100, 91.27, 91.27)])
+def test_reported_score_bound_preserves_raw_value_and_display_scale(
+    tmp_path, bound, value, display
+):
+    document = minimal_scores(results=[result(value=value)])
+    document["benchmarks"][0].update(unit="score", max_score=bound)
+    scores = load_scores(write_scores(tmp_path, document))
+    track = score_progression(scores)["benchmarks"]["alpha"]
+    assert track["observations"][0]["value"] == value
+    assert track["bounds"]["max"] == bound
+    assert track["score_summary"]["display_max"] == pytest.approx(display)
+    from benchmark_radar.catalog_reports import normalize_reports
+
+    registry = {
+        "benchmarks": [
+            {"id": "alpha", "name": "Alpha", "domain": "reasoning", "caveat": "Fixture"}
+        ],
+        "model_cards": [],
+        "source_documents": [external_source(id="card_one")],
+    }
+    series = normalize_reports(registry, scores)["score_series"][0]
+    assert series["declared_max"] == bound
+    assert series["score_summary"]["display_max"] == pytest.approx(display)
+
+
+@pytest.mark.parametrize("bound", [0, -1, True, "unknown", float("nan"), float("inf")])
+def test_reported_score_bound_must_be_positive_and_finite(tmp_path, bound):
+    document = minimal_scores()
+    document["benchmarks"][0]["max_score"] = bound
+    with pytest.raises(BenchmarkScoreError, match="max_score"):
+        load_scores(write_scores(tmp_path, document))
+
+
+def test_reported_score_cannot_exceed_its_declared_bound(tmp_path):
+    document = minimal_scores(results=[result(value=1.1)])
+    document["benchmarks"][0].update(unit="score", max_score=1)
+    with pytest.raises(BenchmarkScoreError, match="max_score"):
+        load_scores(write_scores(tmp_path, document))
+
+
 def test_load_scores_rejects_a_non_finite_value(tmp_path):
     # Codex P2. YAML's `.nan` and `.inf` parse as floats, and NaN fails every
     # range comparison silently rather than tripping the percent check. Either

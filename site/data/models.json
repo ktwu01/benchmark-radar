@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1122,
+  "model_count": 1121,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 344
+    "model_reports": 343
   },
   "multiple_sources": 166,
   "organizations": [
@@ -2589,17 +2589,6 @@
       }
     },
     {
-      "key": "deepseek-deepseek-v4-1",
-      "model": "DeepSeek V4.1",
-      "organization": "DeepSeek",
-      "provenance_sources": [
-        "model_reports"
-      ],
-      "source_counts": {
-        "model_reports": 1
-      }
-    },
-    {
       "key": "deepseek-deepseek-v4-1-flash",
       "model": "DeepSeek-V4.1-Flash",
       "organization": "DeepSeek",
@@ -2607,7 +2596,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 39
+        "model_reports": 40
       }
     },
     {
@@ -8889,7 +8878,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 13
+        "model_reports": 14
       }
     },
     {

@@ -2693,7 +2693,9 @@ benchmarks:
       count as failures, so a low score can reflect evaluation coverage as
       well as capability. Numbers are comparable only under the same persona
       set, GPT-6 Luna user simulator and judge, and reasoning effort. The
-      231-task Full collection is a different task set.
+      231-task Full collection is a different task set. The opening-disclosure
+      ablation retains both verifiers under a separate protocol; the
+      without-persona control uses native verification alone and is excluded.
 
   - id: persona_science_bench
     name: PersonaScienceBench

@@ -297,6 +297,19 @@ const skylineModel = (benchmarks={},entries=[],catalog=[],cutoff=70,matchingIds=
 const cardSkyline = (benchmarks={},entries=[],catalog=[],cutoff=70,matchingIds=null) =>
   skylineModel(benchmarks,entries,catalog,cutoff,matchingIds,'documents');
 // --- Benchmark Frontier: identity, normalization and dominance ----------------
+const boundedRecord = (max, value, direction = 'higher_is_better') => ({
+  slug: 'bounded', name: 'Bounded score', source: 'model_reports',
+  released: '2026-10-16', score_direction: direction, unit: 'score', declared_max: max,
+  score_summary: { numeric_count: 1, raw_min: value, raw_max: value,
+    display_multiplier: max === 1 ? 100 : 1, display_max: value * (max === 1 ? 100 : 1) },
+});
+const fractionRecord = boundedRecord(1, .768);
+assert.equal(buildSkylineModel([fractionRecord], 70).visible.length, 0);
+assert.equal(buildSkylineModel([fractionRecord], 100).rows[0].score, 76.8);
+assert.equal(buildSkylineModel([boundedRecord(100, 91.27)], 100).rows[0].score, 91.27);
+assert.equal(buildSkylineModel([boundedRecord(1, .2, 'lower_is_better')], 100).rows[0].score, 80);
+assert.equal(buildSkylineModel([{ ...fractionRecord, declared_max: null }], 100).all[0].score, null);
+
 const entry = (id, count, extra = {}) => ({
   benchmark_id: id, name: id, released: '2025-01-01', domain: 'science',
   // A deliberately wrong summary guards against ever using it or score counts.

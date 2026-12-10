@@ -665,14 +665,17 @@ benchmarks:
     metric: task_completion
     direction: higher_is_better
     unit: score
+    max_score: 1
   - benchmark_id: persona_chat_bench
     metric: persona_needs_satisfaction
     direction: higher_is_better
     unit: score
+    max_score: 100
   - benchmark_id: persona_science_bench
     metric: normalized_scientific_performance
     direction: higher_is_better
     unit: score
+    max_score: 100
   - benchmark_id: persona_robot_bench
     metric: stage2_rule_a_strict_success_rate
     direction: higher_is_better
@@ -10792,7 +10795,7 @@ results:
   - benchmark_id: persona_code_bench
     instrument: persona_code_bench_lite_100_tasks
     protocol: "Lite release, one frozen persona per task; Harbor 0.23.0 with each source's agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort max; errors and unexecuted tasks count as failures; Joint pass (Table 2)"
-    model: DeepSeek V4.1
+    model: DeepSeek-V4.1-Flash
     organization: DeepSeek
     source_id: persona_code_bench_paper_2611_05739v1
     reported_at: 2026-11-03
@@ -11704,7 +11707,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_finance
-    protocol: Table 2; persona-needs satisfaction (0-100); finance; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort high; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); finance; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-5.6 Sol high needs judge and user simulator (outside main cohort); assistant effort high; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
     model: Claude Opus 5.5
     organization: Anthropic
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11724,7 +11727,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_travel
-    protocol: Table 2; persona-needs satisfaction (0-100); travel; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort high; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); travel; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-5.6 Sol high needs judge and user simulator (outside main cohort); assistant effort high; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
     model: Claude Opus 5.5
     organization: Anthropic
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11734,7 +11737,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium in Math, high in the other five domains; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-5.6 Sol high simulator and needs judge in Finance and Travel; GPT-6 Luna medium in other domains; assistant effort medium in Math, high in the other five domains; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
     model: Claude Opus 5.5
     organization: Anthropic
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12124,7 +12127,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_finance
-    protocol: Table 2; persona-needs satisfaction (0-100); finance; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort high; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); finance; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-5.6 Sol high needs judge and user simulator (outside main cohort); assistant effort high; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
     model: Grok 4.6
     organization: xAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12154,7 +12157,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort high in Health and Finance, medium in the other four domains; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-5.6 Sol high simulator and needs judge in Finance; GPT-6 Luna medium in other domains; assistant effort high in Health and Finance, medium in the other four domains; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
     model: Grok 4.6
     organization: xAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -13200,5 +13203,15 @@ results:
     source_id: persona_robot_bench_paper_2612_01475v1
     reported_at: '2026-12-01'
     value: 32.89
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: persona_code_bench
+    instrument: persona_code_bench_lite_100_tasks
+    protocol: 'Lite release, one frozen persona per task; Harbor 0.23.0 with each source''s agent scaffold; GPT-6 Luna (medium) user simulator and judge; reasoning effort medium; errors and unexecuted tasks count as failures; Joint pass (Table 4); opening-disclosure ablation: all evolved requirements in first message, with dependency order and applicable times; native and personalization verifiers, online gates and authorization requirements retained'
+    model: GPT-6 Luna
+    organization: OpenAI
+    source_id: persona_code_bench_paper_2611_05739v1
+    reported_at: 2026-11-03
+    value: 20.0
     read_from: html_text
     measurement_kind: benchmark_publisher_run

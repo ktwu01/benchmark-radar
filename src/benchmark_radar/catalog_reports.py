@@ -166,7 +166,7 @@ def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[
         if not rows:
             continue
         values = [row["value"] for row in rows]
-        bound = (scores["benchmarks"].get(benchmark_id) or {}).get("bounds", {}).get("max")
+        bound = (track.get("bounds") or {}).get("max")
         series.append(
             {
                 "key": key,
@@ -182,7 +182,9 @@ def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[
                 "observation_count": len(rows),
                 "first_score_report": first_score_record(rows, allow_model_dates=False),
                 "first_score_record": first_score_record(rows),
-                "score_summary": score_summary(rows, unit=track["unit"]),
+                "score_summary": score_summary(
+                    rows, unit=track["unit"], declared_max=bound, fractional_display=bound == 1
+                ),
             }
         )
     return {

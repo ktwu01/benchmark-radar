@@ -141,6 +141,11 @@ Required: `benchmark_id`, `metric`, `direction`, `unit`. `direction` is
 improves upward. An edit-distance metric inverts the axis, and a chart that
 assumed higher-is-better would draw the progression upside down.
 
+For a bounded score whose unit is not percent, set `max_score` to the maximum
+stated in the cited document. Keep values on their printed scale: a 0–1 score
+uses `max_score: 1`, while a normalized 0–100 score uses `max_score: 100`.
+The catalog retains that bound so display scaling and score cutoffs agree.
+
 **One row per number reported in the declared metric**, in the `results:` block.
 Rows carry no metric or unit of their own, so every row inherits the pair
 declared above. A benchmark holds exactly one metric, and a second entry for the

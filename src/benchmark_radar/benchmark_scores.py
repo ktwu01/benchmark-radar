@@ -184,6 +184,18 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
             "direction": direction,
             "unit": str(benchmark["unit"]),
         }
+        if "max_score" in benchmark:
+            bound = benchmark["max_score"]
+            if (
+                not isinstance(bound, (int, float))
+                or isinstance(bound, bool)
+                or not math.isfinite(bound)
+                or bound <= 0
+            ):
+                raise BenchmarkScoreError(
+                    f"{path}: {benchmark_id!r} max_score must be positive and finite"
+                )
+            metrics[benchmark_id]["max_score"] = float(bound)
 
     if "sources" in document:
         raise BenchmarkScoreError(
@@ -216,6 +228,9 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
         # chart and make every real value look flat.
         if unit == "percent" and not 0.0 <= value <= 100.0:
             raise BenchmarkScoreError(f"{label} value {value} is outside 0-100 for a percent")
+        bound = metrics[benchmark_id].get("max_score")
+        if bound is not None and value > bound:
+            raise BenchmarkScoreError(f"{label} value {value} exceeds max_score {bound}")
         read_from = str(result["read_from"])
         if read_from not in _READ_FROM:
             raise BenchmarkScoreError(f"{label} read_from must be one of {', '.join(_READ_FROM)}")
@@ -535,7 +550,7 @@ def _saturation(
     """
     direction = metric["direction"]
     best = _best_row(rows, direction)
-    bound = _BOUNDED_UNITS.get(metric["unit"])
+    bound = metric.get("max_score", _BOUNDED_UNITS.get(metric["unit"]))
     headroom = None
     if bound is not None:
         headroom = round(
@@ -696,7 +711,17 @@ def score_progression(
             "metric": metric["metric"],
             "direction": metric["direction"],
             "unit": metric["unit"],
-            "score_summary": score_summary(rows, unit=metric["unit"]),
+            "score_summary": score_summary(
+                rows,
+                unit=metric["unit"],
+                declared_max=metric.get("max_score"),
+                fractional_display=metric.get("max_score") == 1,
+            ),
+            **(
+                {"bounds": {"min": None, "max": metric["max_score"], "basis": "reported_metric"}}
+                if "max_score" in metric
+                else {}
+            ),
             "observation_count": len(rows),
             "dated_observation_count": len(dates),
             "organization_count": len({row["organization"] for row in rows}),
