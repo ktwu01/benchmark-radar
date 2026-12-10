@@ -144,3 +144,8 @@ def test_buy_bar_starts_hidden_and_offers_both_asks(showcase: str):
     assert " hidden " in bar.split(">")[0] + " "
     for mail in (LICENSE_MAIL, PILOT_MAIL):
         assert mailto(mail).replace("&", "&amp;") in bar
+
+
+def test_page_copy_uses_no_em_dash(showcase: str):
+    body = re.search(r'<main id="main-content".*?</main>', showcase, re.S).group(0)
+    assert "\u2014" not in body and "&mdash;" not in body

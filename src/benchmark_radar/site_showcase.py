@@ -41,10 +41,17 @@ SHOWCASE_PATH = "/showcase/"
 HERO_EYEBROW = "For AI labs building coding agents"
 HERO_TITLE = "Private agent tasks for scientific code"
 HERO_LEDE = (
-    "60 unreleased tasks from six Earth system models, each graded by a deterministic "
-    "physics verifier. License the suite today, or commission tasks built from your "
-    "codebase."
+    "107 unpublished ESM-Bench tasks from real Earth system model commits, licensed as a "
+    "private eval. Or commission tasks built from your codebase, each graded by a "
+    "deterministic physics verifier."
 )
+# The byline under the hero: who builds it, with the strongest outside proof.
+# Affiliation as printed on the ESM-Bench paper (arXiv:2611.28477).
+HERO_BYLINE_NAME = "Built by Koutian Wu, The University of Texas at Austin."
+# Benchmark Radar's paper (arXiv:2609.11115) was the most upvoted paper on
+# Hugging Face's daily papers page for Sep 14, 2026 (README badge).
+HF_POTD_DAY = "https://huggingface.co/papers/date/2026-09-14"
+HF_POTD_PAPER = "https://huggingface.co/papers/2609.11115"
 SHOWCASE_TITLE = f"{HERO_TITLE} · Benchmark Radar"
 SHOWCASE_DESCRIPTION = HERO_LEDE
 CONTACT_EMAIL = "k@benchmark-radar.org"
@@ -115,7 +122,7 @@ LICENSE_MAIL = Mail(
     subject="ESM-Bench license inquiry",
     body=(
         "Hi Koutian,\n\n"
-        "We would like to run the 60-task ESM-Bench suite as a private evaluation.\n\n"
+        "We would like to run the ESM-Bench task suite as a private evaluation.\n\n"
         "Organization / team:\n"
         "Agents or models to evaluate:\n"
         "Use (held-out eval, RL post-training, or both):\n"
@@ -140,16 +147,16 @@ PILOT_MAIL = Mail(
 # (figure, label, source href, source label) under the hero.
 PROOF_STRIP: tuple[tuple[str, str, str, str], ...] = (
     (
-        "~50%",
-        "of frontier agent runs fail our one public sample task (33 tests)",
-        "#sample-task",
-        "See the task",
-    ),
-    (
-        "60",
-        "private ESM-Bench tasks from 6 Earth system model codebases",
+        "107",
+        "unpublished ESM-Bench tasks (the paper's first version evaluated 60)",
         ESM_PAPER,
         "arXiv",
+    ),
+    (
+        "13",
+        "seeded scientific defects the sample task's verifier rejects",
+        "#grader-qa",
+        "See the grader QA",
     ),
     (
         "33",
@@ -197,9 +204,11 @@ TRACKS: tuple[tuple[str, str, str, Mail], ...] = (
     (
         "Off the shelf",
         "License ESM-Bench as a private eval",
-        "60 tasks taken from real developer commits in six Earth system model codebases: "
-        "Noah-MP, CLM5, SUMMA, ParFlow, MOM6 and VIC. The suite is unpublished, so its "
-        "tasks and verifiers are in no public dataset. Ready to run on your agents.",
+        "107 tasks taken from real developer commits in Earth system models, including "
+        "Noah-MP, CLM5 and MOM6 (the paper's first version evaluated 60 tasks from six "
+        "models). Each task has a scientific objective, the parent-commit source, a "
+        "reference diff and prompt variants. The task files are not publicly distributed, "
+        "so they are in no public dataset.",
         LICENSE_MAIL,
     ),
     (
@@ -264,11 +273,6 @@ DOMAINS: tuple[tuple[str, str, tuple[tuple[str, str], ...]], ...] = (
         (("ESM-Bench", ESM_PAPER),),
     ),
     (
-        "River and floodplain routing",
-        "CaMa-Flood",
-        (("CaMa-Flood routing task", SCIENCEIDE_TASK),),
-    ),
-    (
         "Benchmark auditing",
         "Saturation, contamination, frontier difficulty",
         (("Benchmarks' First Exam", BFE_PAPER), ("Benchmark Radar", "/")),
@@ -279,7 +283,12 @@ TRACK_RECORD: tuple[Record, ...] = (
     Record(
         name="ESM-Bench",
         line="Can an agent change an Earth system model without breaking its physics?",
-        fact=Fact("60", "developer-commit tasks, 6 codebases", ESM_PAPER, "arXiv, Nov 2026"),
+        fact=Fact(
+            "107",
+            "developer-commit tasks; the paper's first version evaluated 60",
+            ESM_PAPER,
+            "arXiv, Nov 2026",
+        ),
         links=(("Paper", ESM_PAPER),),
     ),
     Record(
@@ -359,6 +368,69 @@ READERS_MERGED: tuple[tuple[str, str, str], ...] = (
     ("qwen.svg", "Qwen", "Alibaba"),
 )
 
+# The grader QA spec for the sample task: what the verifier is checked
+# against before anyone trusts its reward. Each line is from the task's
+# verification_explanation (task.toml) or the benchmark CI's validation and
+# trial analysis on the submission. The randomized contract sweep is left out:
+# it resamples the cell configuration every step, so it is not offered as
+# evidence here.
+GRADER_QA: tuple[tuple[str, str], ...] = (
+    (
+        "Deterministic and all or nothing",
+        "Only the submitted C file is compiled and run, against 33 hidden tests. One "
+        "failing test scores 0.",
+    ),
+    (
+        "Reference passes, empty submission fails",
+        "The reference solution passes every test, and submitting nothing fails.",
+    ),
+    (
+        "Correct alternatives pass",
+        "Two independently written canopy-memory closures pass every test, so the "
+        "grader rewards correct physics, not one way of writing it.",
+    ),
+    (
+        "Seeded defects fail",
+        "Thirteen targeted scientific defects are rejected, from a dropped refreeze to "
+        "averaging independent per-site fits.",
+    ),
+    (
+        "Physics ledgers, not string matching",
+        "Water and energy ledgers are rebuilt independently from the reported "
+        "diagnostics, to absolute tolerances of 2e-9 to 2e-4.",
+    ),
+    (
+        "Hard to game",
+        "Compilation and execution run unprivileged, which closes a route where "
+        "adversarial C could embed hidden test files with the assembler's .incbin "
+        "directive. Reward-hacking review of agent trials: pass.",
+    ),
+)
+GRADER_QA_LINKS: tuple[tuple[str, str], ...] = (
+    ("verification_explanation (task.toml)", "TASK_TOML"),
+    ("13 seeded defects", "MUTANTS"),
+    ("Accepted alternatives", "VARIANTS"),
+)
+
+# Evaluation experience behind the offer. The vendor-evaluation line is an
+# independent collaboration, described without naming the team.
+EXPERIENCE: tuple[tuple[str, str, str], ...] = (
+    (
+        "Buyer side",
+        "I have sat on the buyer side: I evaluated vendor data samples against STEM "
+        "quality requirements for a major foundation-model team, and built a reusable "
+        "pipeline for those evaluations.",
+        "",
+    ),
+    (
+        "Agent evaluation",
+        "Built an agent evaluation pipeline for 19Pine.AI, with rule-based and "
+        "LLM-as-judge rubrics, and merged a 7,000+ line evaluation suite with a "
+        "deterministic validation harness into its ikp repository.",
+        "https://github.com/19PINE-AI/ikp/pull/4",
+    ),
+)
+
 FINE_PRINT: tuple[Work, ...] = (
     Work(
         name="ESM-Bench, Benchmarks' First Exam, Noah-MP-bench",
@@ -404,6 +476,12 @@ FINE_PRINT: tuple[Work, ...] = (
         role="Contributor",
         scope="Listed as a contributor (Appendix A).",
         links=(("Paper", "https://arxiv.org/abs/2606.07591"),),
+    ),
+    Work(
+        name="MatrAIx",
+        role="Contributor",
+        scope="11th listed author of 93, in the contributor group.",
+        links=(("Paper", "https://arxiv.org/abs/2608.04205"),),
     ),
 )
 
@@ -504,11 +582,6 @@ SAMPLE_TESTS: tuple[str, ...] = (
     "test_outputs_are_finite_bounded_and_nonnegative",
     "test_pinned_vic_provenance_is_reported_exactly",
 )
-# (agent, model, trial 1, trial 2) from the bot comment of Aug 12, 2026.
-SAMPLE_TRIALS_TABLE: tuple[tuple[str, str, str, str], ...] = (
-    ("Claude Code", "claude-opus-5", "pass · 76 min", "fail · 81 min"),
-    ("Codex", "gpt-5.6-sol", "pass · 23 min", "fail · 28 min"),
-)
 
 
 def _ext(href: str) -> str:
@@ -552,6 +625,9 @@ def _hero() -> str:
   <p class="sc-eyebrow">{esc(HERO_EYEBROW)}</p>
   <h1>{esc(HERO_TITLE)}</h1>
   <p class="sc-lede">{esc(HERO_LEDE)}</p>
+  <p class="sc-byline">{esc(HERO_BYLINE_NAME)} Author of
+  {_a("Benchmark Radar", HF_POTD_PAPER)}, the #1 Paper of the Day on
+  {_a("Hugging Face", HF_POTD_DAY)} on Sep 14, 2026.</p>
   <p class="sc-hero-cta">{_mail_pair()}
   <a class="sc-hero-jump" href="#sample-task">Inspect a real task</a></p>
   <ul class="sc-hero-strip">{strip}</ul>
@@ -619,26 +695,16 @@ def _offer() -> str:
 </section>"""
 
 
-def _trial_cell(outcome: str) -> str:
-    kind = "sc-pass" if outcome.startswith("pass") else "sc-fail"
-    return f'<td class="{kind}">{esc(outcome)}</td>'
-
-
 def _sample() -> str:
     duties = "".join(f"<li>{esc(duty)}</li>" for duty in SAMPLE_DUTIES)
-    trials = "".join(
-        f'<tr><th scope="row">{esc(agent)} <span>{esc(model)}</span></th>'
-        f"{_trial_cell(one)}{_trial_cell(two)}</tr>"
-        for agent, model, one, two in SAMPLE_TRIALS_TABLE
-    )
     tests = "".join(f"<li><code>{esc(name)}</code></li>" for name in SAMPLE_TESTS)
     return f"""<section class="sc-sample" id="sample-task" aria-labelledby="sample-heading">
   <div class="sc-section-head">
     <p class="sc-eyebrow">Inspect one task, end to end</p>
     <h2 id="sample-heading">VIC snow under a forest canopy</h2>
-    <p class="sc-note">This is what a delivered task looks like. ESM-Bench tasks stay private
-    so they stay out of training data; this public one, built on the same VIC model, was
-    authored for Terminal-Bench Science. Every excerpt is quoted from
+    <p class="sc-note">This is what a delivered task looks like. ESM-Bench task files are not
+    publicly distributed, so they stay out of training data; this public one, built on the
+    same VIC model, was authored for Terminal-Bench Science. Every excerpt is quoted from
     <a href="{esc(VIC_TASK)}" rel="noopener">the task package at commit {SAMPLE_SHA[:7]}</a>,
     which you can open and run.</p>
   </div>
@@ -676,21 +742,50 @@ def _sample() -> str:
       rel="noopener">tests/test_snow_energy.py</a></p>
     </li>
     <li class="sc-step">
-      <p class="sc-step-label"><span>4</span>The result</p>
-      <p class="sc-result">On this one task, frontier agents pass about half their runs:
-      <strong>2 of 4</strong></p>
-      <table class="sc-trials">
-        <thead><tr><th scope="col">Agent</th><th scope="col">Run 1</th>
-        <th scope="col">Run 2</th></tr></thead>
-        <tbody>{trials}</tbody>
-      </table>
-      <p>The failing Codex run passed 32 of 33 tests. It missed only the randomized contract
-      sweep, accepting 91.7% of valid inputs where 95% was required. Close is not enough,
-      and the verifier can tell.</p>
-      <p class="sc-step-foot">Trial results from the benchmark's CI run on Aug 12, 2026</p>
+      <p class="sc-step-label"><span>4</span>Checked before delivery</p>
+      <p>Before the task ships, its verifier is itself tested: the reference passes, an
+      empty submission fails, two different correct closures pass, and 13 seeded
+      scientific defects are rejected. <a href="#grader-qa">See the grader QA spec</a>.</p>
     </li>
   </ol>
 </section>"""
+
+
+def _grader_qa() -> str:
+    links = {
+        "TASK_TOML": f"{SAMPLE_DIR}/task.toml",
+        "MUTANTS": f"{VIC_TASK}/tests/mutants",
+        "VARIANTS": f"{VIC_TASK}/tests/variants",
+    }
+    items = "".join(
+        f'<div class="sc-spec-part"><dt>{esc(head)}</dt><dd>{esc(body)}</dd></div>'
+        for head, body in GRADER_QA
+    )
+    evidence = " · ".join(_a(label, links[key]) for label, key in GRADER_QA_LINKS)
+    return f"""<section class="sc-grader" id="grader-qa" aria-labelledby="grader-heading">
+  <div class="sc-section-head">
+    <p class="sc-eyebrow">Grader QA</p>
+    <h2 id="grader-heading">Do you have a grader that can back it up?</h2>
+    <p class="sc-note">Yes. A reward is only worth paying for if the grader is right, so the
+    grader is tested too. This is the QA the sample task's verifier passed; commissioned
+    tasks ship with the same checks.</p>
+  </div>
+  <dl class="sc-spec sc-grader-spec">{items}</dl>
+  <p class="sc-step-foot">Evidence: {evidence}</p>
+</section>"""
+
+
+def _experience() -> str:
+    items = "".join(
+        f'<li><span class="sc-footnote-label">{esc(label)}</span> {esc(text)}'
+        f"{' ' + _a('Merged PR', href) if href else ''}</li>"
+        for label, text, href in EXPERIENCE
+    )
+    return f"""<div class="sc-experience">
+    <h3>Who builds it</h3>
+    <p>{esc(HERO_BYLINE_NAME)}</p>
+    <ul>{items}</ul>
+  </div>"""
 
 
 def _domains() -> str:
@@ -729,6 +824,7 @@ def _track_record() -> str:
   <ul class="sc-records">{items}</ul>
   <p class="sc-footnote"><span class="sc-footnote-label">{esc(PEER_REVIEW_LABEL)}</span>
   {esc(PEER_REVIEW_TEXT)}</p>
+  {_experience()}
 </section>"""
 
 
@@ -763,10 +859,11 @@ def _readers() -> str:
 
 # What a buyer gets, next to the two asks. Only facts shown elsewhere on the page.
 CTA_PROOF: tuple[str, ...] = (
-    "60 private ESM-Bench tasks from 6 Earth system model codebases",
-    "Every delivered task graded by a deterministic pytest verifier",
+    "107 unpublished ESM-Bench tasks from real Earth system model commits "
+    "(the paper's first version evaluated 60)",
+    "Every commissioned task graded by a deterministic pytest verifier",
     "A sample task you can open, with a 33-test check that water and energy are "
-    "conserved; frontier agents fail about half their runs on that one task",
+    "conserved and a verifier that rejects 13 seeded defects",
     "Built by the team behind Benchmark Radar, used by 300+ users",
 )
 
@@ -828,6 +925,8 @@ def showcase_body() -> str:
 {_offer()}
 
 {_sample()}
+
+{_grader_qa()}
 
 {_problem()}
 
