@@ -122834,5 +122834,152 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "huggingface"
+        ],
+        "authors": [
+          "github-actions[bot]"
+        ],
+        "blurb": "LeRobot v0.7.1 is a software update with breaking operational defaults: logged-in users’ runs now synchronize to a private Trackio Space unless they opt out, while several policies, reward models, and environments require explicit permission to execute remotely supplied code.",
+        "categories": [
+          "dataset"
+        ],
+        "published_at": "2026-12-10T15:58:04+00:00",
+        "source": "GitHub Release",
+        "title": "Release v0.7.1",
+        "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1"
+      },
+      {
+        "affiliations": [
+          "Scale AI",
+          "Tokenless",
+          "Work done while at Scale AI"
+        ],
+        "authors": [
+          "Razvan-Gabriel Dumitru",
+          "Tu Trinh",
+          "Edgar Arakelyan",
+          "Kelvin Luu",
+          "Rohit Agarwal",
+          "Andrew Liu",
+          "Isaac Ng",
+          "Mateusz Cikowski",
+          "Revan Aleti",
+          "Renxiong Wang",
+          "Nikhil Thakur",
+          "Kai Hackney",
+          "Alexander Schwartzman",
+          "Judah Engel",
+          "Christina Ba",
+          "Minglai Yang",
+          "Christopher Wang",
+          "Chen Yang",
+          "Guangze Luo",
+          "Soham Dinesh Tiwari",
+          "Vaibhav Shah",
+          "Pablo Paniagua",
+          "Tejas Polakam",
+          "Mark Kejian Shi",
+          "Sunjie Hou",
+          "Mohamed Elfeki",
+          "Andrew Park",
+          "Yuan Xue",
+          "Daniel Yue Zhang"
+        ],
+        "blurb": "Cooperation Bench is a new agent benchmark for office work that grades whether an agent asks the right colleague, waits for a decision-maker, and informs affected people—not merely whether its tool calls succeed.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-10T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Cooperation Bench: Tools Are Easy, People Are Hard",
+        "url": "https://arxiv.org/abs/2612.15271"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Ilias Konstantinidis"
+        ],
+        "blurb": "Ariadne Agent Benchmark v1.0 released a closeout report showing a preregistered stopping rule in action: after the baseline reached its registered ceiling, a logical bound showed that the planned improvement criterion could no longer be met, so the benchmark was retired before the second arm ran.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-10T17:24:13+00:00",
+        "source": "DataCite",
+        "title": "Ariadne Agent — Benchmark v1.0: Pilot Closeout and Baseline Ceiling Assessment",
+        "url": "https://doi.org/10.5281/zenodo.25063635"
+      },
+      {
+        "affiliations": [
+          "Ocean University of China"
+        ],
+        "authors": [
+          "Guangyuan Luo",
+          "Fuhao Liu",
+          "Jiabao Cao",
+          "Chenqi Zhang",
+          "Yi He",
+          "Qian Che",
+          "Tianjiao Zhu",
+          "Wenxue Wang",
+          "Dehai Li"
+        ],
+        "blurb": "PiNMR released the evaluation data behind a tool-using agent for determining natural-product structures from nuclear magnetic resonance spectra.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-10T03:01:40+00:00",
+        "source": "DataCite",
+        "title": "PiNMR benchmark: NMR structure-elucidation tasks from NP-MRD, per-case outcomes and agent transcripts",
+        "url": "https://doi.org/10.5281/zenodo.25003748"
+      },
+      {
+        "affiliations": [
+          "University of Maryland, College Park",
+          "Beijing Academy of Artificial Intelligence",
+          "Artificial Intelligence Research Institute",
+          "Artificial Intelligence in Medicine (Canada)"
+        ],
+        "authors": [
+          "Aryan Vijay Bhosale",
+          "Kaousheik Jayakumar",
+          "Harshit Rajgarhia",
+          "Akhil Pothanapalli",
+          "Ramani Duraiswami",
+          "Abhishek Mukherji",
+          "Dinesh Manocha"
+        ],
+        "blurb": "DuplexWorld-Omni is a new benchmark for assistants that must converse, perceive audio and video, and use tools concurrently while their actions change subsequent events.",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-10T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "DuplexWorld-Omni: Live benchmarking of full-duplex audio-visual agents on everyday tasks",
+        "url": "https://arxiv.org/abs/2612.14354"
+      }
+    ],
+    "date": "2026-12-10",
+    "schema_version": 1,
+    "top": [
+      "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+      "https://arxiv.org/abs/2612.15271",
+      "https://doi.org/10.5281/zenodo.25063635"
+    ]
+  },
   "since": "2026-12-08T20:25:30.746705+00:00"
 }
