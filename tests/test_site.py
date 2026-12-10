@@ -1668,8 +1668,9 @@ def test_leaderboard_domain_filter_offers_every_tracked_domain():
 
     # board.domains counts only adopted benchmarks, so a domain whose
     # benchmarks are all unadopted would appear in the table with no way to
-    # filter to it. The options come from the entries themselves.
-    assert "new Set((board.entries || []).map((entry) => entry.domain))" in script
+    # filter to it. The options come from the entries themselves, minus the
+    # "uncategorized" placeholder, which is never shown as a label (#1506).
+    assert "new Set(shownCategories((board.entries || []).map((entry) => entry.domain)))" in script
 
 
 def test_filter_forms_do_not_submit_and_reload_the_page():
@@ -3147,7 +3148,7 @@ def test_footer_offers_signup_link_columns_and_contact():
     assert "issues/new?template=report.yml" in footer
     assert "data-lang-switch" in footer
     contact = footer.split('class="footer-contact"', 1)[1]
-    assert 'href="mailto:ktwu@utexas.edu"' in contact
+    assert 'href="mailto:k@benchmark-radar.org"' in contact
     # Issue #990: the footer carries the same reach-out channels as the dialog.
     assert 'href="https://discord.com/invite/JX9Caj4fMF"' in contact
     assert 'href="https://x.com/ktwu01"' in contact

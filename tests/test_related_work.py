@@ -18,7 +18,7 @@ from benchmark_radar.models import RadarItem, RadarRun, SourceHealth
 from benchmark_radar.query import QueryError, QueryPaths, QueryService
 from benchmark_radar.query_cli import run_query_cli
 from benchmark_radar.query_http import create_query_server
-from benchmark_radar.related_work_render import latex_escape
+from benchmark_radar.related_work_render import latex_escape, tex_name_to_unicode
 from benchmark_radar.snapshots import write_snapshot
 
 
@@ -118,6 +118,16 @@ def test_topics_keep_full_matches_unless_partial_is_requested(tmp_path: Path) ->
     assert "Science Discovery Suite" not in strict_names
     assert "New Agent Memory Benchmark" not in strict_names
     assert len(loose["entries"]) >= len(strict["entries"])
+
+
+def test_full_radar_matches_rank_above_partial_catalog_matches(tmp_path: Path) -> None:
+    # Both catalog records miss "pro"; only the radar paper matches every
+    # token, so it must not lose the topic's slots to them (#1456).
+    service = QueryService(_paths(tmp_path))
+    payload = service.related_work(["workbench pro"], include_partial=True, per_topic=2)
+
+    keys = [entry["key"] for entry in payload["entries"]]
+    assert keys == ["radar:arxiv:2608.01234", "opencompass:agent-workbench"]
 
 
 def test_radar_leads_are_scholarly_records_with_recorded_authors(tmp_path: Path) -> None:
@@ -424,6 +434,44 @@ def test_bibtex_title_carries_tex_math_as_math() -> None:
     title = next(line for line in related_work._bibtex(entry).splitlines() if "title" in line)
     assert latex_escape("τ") in title
     assert r"\$" not in title
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        (r"Mateus Pican\c{c}o Lima Gomes", "Mateus Picanço Lima Gomes"),
+        (r"Avram {\DJ}or{\dj}evi\'c", "Avram Đorđević"),
+        (r"Ond\v{r}ej Du\v{s}ek", "Ondřej Dušek"),
+        (r"Sof\'{\i}a", "Sofía"),
+        (r"Fran{\c c}ois", "François"),
+        (r"Ma\l{}gorzata", "Małgorzata"),
+        (r"Steinar Gu{\dh}j\'onsson", "Steinar Guðjónsson"),
+        ("Plain Name", "Plain Name"),
+        # A command off the list leaves the whole name as written.
+        (r"Name \foo{x}", r"Name \foo{x}"),
+    ],
+)
+def test_tex_accents_in_author_names_become_letters(name: str, expected: str) -> None:
+    assert tex_name_to_unicode(name) == expected
+
+
+def test_bibtex_author_written_in_tex_is_not_printed_literally() -> None:
+    # arXiv metadata spells Picanço as `Pican\c{c}o` (#1445).
+    entry = related_work._radar_entry(
+        {
+            "key": "radar:arxiv:2607.01245",
+            "name": "Example",
+            "authors": ["Firoz Shaik", r"Mateus Pican\c{c}o Lima Gomes"],
+            "source": "arXiv",
+            "source_id": "2607.01245",
+        }
+    )
+    entry["cite_key"] = "shaik2026example"
+
+    bibtex = related_work._bibtex(entry)
+
+    assert "author       = {Firoz Shaik and Mateus Picanço Lima Gomes}," in bibtex
+    assert "textbackslash" not in bibtex
 
 
 def test_cli_bibtex_output_is_parseable_and_keeps_choice_prompt_on_stderr(
