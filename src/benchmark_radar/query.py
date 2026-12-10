@@ -1711,18 +1711,22 @@ class QueryService:
             candidate_count += 1
             sort_key, explanation = match
             scored.append((sort_key, {**record, "match": explanation}))
+
         # A Zenodo deposit is one result (#1367): among its versions that pass
-        # the filters and match the query, the latest observation stands for
-        # it, as the site groups after matching. A filter on one provider, or
+        # the filters and match the query, the one that matches the most query
+        # tokens stands for it, and the latest observation breaks a tie. A
+        # newer version that matches only part of the query must not hide an
+        # older version that matches all of it. A filter on one provider, or
         # an older version's own title, still finds that version.
+        def _deposit_rank(record: dict[str, Any]) -> tuple[int, str]:
+            missing = len(record["match"].get("missing_tokens") or [])
+            return (-missing, str(record.get("snapshot_date") or ""))
+
         newest: dict[str, dict[str, Any]] = {}
         for _, record in scored:
             identity = record.get("record_identity")
             current = newest.get(identity) if identity else None
-            if identity and (
-                current is None
-                or str(record.get("snapshot_date") or "") >= str(current.get("snapshot_date") or "")
-            ):
+            if identity and (current is None or _deposit_rank(record) >= _deposit_rank(current)):
                 newest[identity] = record
         scored = [
             (key, record)
