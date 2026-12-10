@@ -94,11 +94,16 @@ def test_structured_data_describes_a_service(showcase: str):
     assert "Service" in types and "ProfilePage" not in types
 
 
-def test_live_figures_are_filled_from_published_files(showcase: str):
+def test_live_figures_ship_a_true_fallback(showcase: str):
+    """Every live slot is refreshed by showcase.js but already holds a value."""
     assert '<script src="/assets/showcase.js" defer></script>' in showcase
-    for slot in ("benchmarks", "artifacts", "days", "asof"):
-        assert f'data-live="{slot}"' in showcase
-    assert Path("site/assets/showcase.js").is_file()
+    slots = dict(re.findall(r'data-live="([^"]+)">([^<]*)<', showcase))
+    assert {"records", "records-round", "stars", "asof", "asof-date"} <= slots.keys()
+    for value in slots.values():
+        assert value.strip() and value.strip().lower() not in {"n/a", "…", "loading"}
+    script = Path("site/assets/showcase.js").read_text(encoding="utf-8")
+    for slot in slots:
+        assert f'"{slot}"' in script
     assert Path("site/assets/showcase.css").is_file()
 
 

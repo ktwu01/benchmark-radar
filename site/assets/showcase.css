@@ -380,6 +380,14 @@
   max-width: 17rem;
 }
 
+.sc-hero-strip .sc-radar-line {
+  color: var(--sc-glow);
+}
+
+.sc .sc-hero-strip .sc-radar-line a {
+  color: inherit;
+}
+
 /* ---- Problem ---- */
 .sc-problems {
   display: grid;
@@ -432,7 +440,7 @@
 
 .sc-live-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
   margin: 0;
 }
@@ -460,11 +468,6 @@
 
 .sc .sc-live .sc-src {
   color: var(--sc-glow);
-}
-
-.sc-live-missing {
-  font-size: 1rem !important;
-  color: #f2b8a8 !important;
 }
 
 .sc-asof {
@@ -832,9 +835,12 @@
   .sc-problems,
   .sc-tracks,
   .sc-spec,
-  .sc-records,
-  .sc-live-grid {
+  .sc-records {
     grid-template-columns: 1fr;
+  }
+
+  .sc-live-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .sc-fine {

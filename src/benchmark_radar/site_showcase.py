@@ -132,21 +132,27 @@ PROOF_STRIP: tuple[tuple[str, str, str, str], ...] = (
         ESM_PAPER,
         "arXiv",
     ),
-    (
-        "1 in 4,631",
-        "public benchmarks asks a question nobody could answer yet",
-        BFE_PAPER,
-        "Benchmarks' First Exam",
-    ),
 )
+
+# Benchmark Radar's four headline numbers, always shown together. Records and
+# stars are refreshed in the browser by showcase.js (records from
+# /data/records-badge.json, the README badge's own endpoint; stars from the
+# GitHub API, as the masthead does); the values here are the build-time
+# fallbacks, so a failed fetch shows a true, slightly older figure, never "n/a".
+# Sources is the README's count (17 direct connectors + 24 first-party feeds);
+# users is the founder's stated figure.
+RADAR_RECORDS_FALLBACK = "65,000+"
+RADAR_SOURCES = "41"
+RADAR_STARS_FALLBACK = "433"
+RADAR_USERS = "300+"
+RADAR_ASOF_FALLBACK = "Dec 10, 2026"
 
 # (heading, body) for the three reasons public benchmarks fail a buyer.
 PROBLEMS: tuple[tuple[str, str], ...] = (
     (
         "Saturated",
-        "Of 4,631 benchmarks placed on Benchmarks' First Exam's 13-level scale, only one "
-        "asks a question nobody could answer when it was posed. The rest test what is "
-        "already known, so frontier scores bunch at the top.",
+        "Most benchmarks test what is already known. Frontier scores bunch at the top, "
+        "and the benchmark stops telling one agent from the next.",
     ),
     (
         "Leaked",
@@ -455,6 +461,12 @@ def _hero() -> str:
         f"<li><strong>{esc(figure)}</strong>{esc(label)}{_a(source_label, href, 'sc-src')}</li>"
         for figure, label, href, source_label in PROOF_STRIP
     )
+    strip += f"""<li><strong data-live="records-round">{RADAR_RECORDS_FALLBACK}</strong>benchmark
+    records collected by Benchmark Radar
+    <span class="sc-src sc-radar-line">{RADAR_SOURCES} sources ·
+    <span data-live="stars">{RADAR_STARS_FALLBACK}</span> GitHub stars · {RADAR_USERS} users ·
+    as of <span data-live="asof-date">{RADAR_ASOF_FALLBACK}</span> ·
+    <a href="/">Benchmark Radar</a></span></li>"""
     return f"""<header class="sc-hero">
   <div class="sc-hero-rings" aria-hidden="true"></div>
   <p class="sc-eyebrow">Verifiable agent environments for scientific code</p>
@@ -489,19 +501,20 @@ def _problem() -> str:
 
 
 def _live_band() -> str:
-    """The Radar's own figures, filled in by showcase.js from the published data files."""
-    return """<div class="sc-live" aria-label="Benchmark Radar, read live">
+    """Benchmark Radar's four headline numbers; showcase.js refreshes records and stars."""
+    return f"""<div class="sc-live" aria-label="Benchmark Radar, read live">
   <p class="sc-live-copy">Read live from <a href="/">Benchmark Radar</a>, the open catalog
   behind Benchmarks' First Exam.</p>
   <dl class="sc-live-grid">
-    <div><dt data-live="benchmarks">…</dt><dd>benchmarks indexed
-      <a class="sc-src" href="/data/cli/manifest.json">manifest.json</a></dd></div>
-    <div><dt data-live="artifacts">…</dt><dd>papers, repos and datasets screened
-      <a class="sc-src" href="/data/radar-bootstrap.json">radar-bootstrap.json</a></dd></div>
-    <div><dt data-live="days">…</dt><dd>daily snapshots
-      <a class="sc-src" href="/data/cli/manifest.json">manifest.json</a></dd></div>
+    <div><dt data-live="records">{RADAR_RECORDS_FALLBACK}</dt><dd>benchmark records collected
+      <a class="sc-src" href="/data/records-badge.json">records-badge.json</a></dd></div>
+    <div><dt>{RADAR_SOURCES}</dt><dd>public sources, read daily</dd></div>
+    <div><dt data-live="stars">{RADAR_STARS_FALLBACK}</dt><dd>GitHub stars
+      <a class="sc-src" href="https://github.com/ktwu01/benchmark-radar"
+      rel="noopener">GitHub</a></dd></div>
+    <div><dt>{RADAR_USERS}</dt><dd>users</dd></div>
   </dl>
-  <p class="sc-asof">As of <span data-live="asof">loading</span></p>
+  <p class="sc-asof">As of <span data-live="asof">{RADAR_ASOF_FALLBACK}</span></p>
 </div>"""
 
 
