@@ -12075,19 +12075,24 @@ function linkHost(href) {
 // verified version and the deposit's "all versions" record get a link of
 // their own rather than collapsing into a single "Data" link. Only records
 // listed in deposit_records count; any other Zenodo DOI stays an ordinary link.
+// A record removed at its author's request is left out of deposit_records by
+// the build (#1438), so no link to it is made here, not even "All versions".
 const ZENODO_DOI = /^https?:\/\/(?:doi\.org|zenodo\.org\/doi)\/10\.5281\/zenodo\.(\d+)$/i;
 
 function depositMembers(item) {
   const deposit = String(item.record_identity || "").match(/^zenodo-deposit:(\d+)$/)?.[1];
   if (!deposit) return { deposit: "", members: new Set() };
-  return { deposit, members: new Set([deposit, ...(item.deposit_records || []).map(String)]) };
+  return { deposit, members: new Set((item.deposit_records || []).map(String)) };
 }
 
 function depositVersionLinks(item) {
   const { deposit, members } = depositMembers(item);
   if (!deposit) return [];
   const others = [...members].filter((record) => record !== deposit);
-  const ordered = [deposit, ...others.sort((a, b) => Number(a) - Number(b))];
+  const ordered = [
+    ...(members.has(deposit) ? [deposit] : []),
+    ...others.sort((a, b) => Number(a) - Number(b)),
+  ];
   return ordered.map((record) =>
     element("a", {
       text: `${record === deposit ? t("All versions") : t("Version {id}", { id: record })} ↗`,

@@ -3468,9 +3468,12 @@ def test_a_zenodo_deposit_card_links_every_version():
         + "'https://zenodo.org/doi/10.5281/zenodo.24538325', doi(23912714), doi(23912715), "
         + "'https://zenodo.org/doi/10.5281/zenodo.23403673']}), "
         + "links({source: 'GitHub', url: 'https://github.com/a/b', "
-        + "artifact_urls: [doi(5), doi(6)]})]));"
+        + "artifact_urls: [doi(5), doi(6)]}), "
+        + "links({source: 'DataCite', url: doi(30000002), "
+        + "record_identity: 'zenodo-deposit:30000001', "
+        + "deposit_records: ['30000002'], artifact_urls: [doi(30000002)]})]));"
     )
-    deposit, single = json.loads(
+    deposit, single, removed = json.loads(
         subprocess.run(
             [node, "-e", program], capture_output=True, text=True, check=True, timeout=60
         ).stdout
@@ -3491,6 +3494,9 @@ def test_a_zenodo_deposit_card_links_every_version():
     assert "23912714" not in labels[0]
     # A record that is no deposit keeps one link per kind.
     assert len(single) == 1
+    # A deposit removed at its author's request is left out of deposit_records
+    # by the build, so no "All versions" link brings it back (#1438).
+    assert "https://zenodo.org/records/30000001" not in [href for _, href in removed]
 
 
 def test_daily_briefing_share_control_appears_only_for_items_with_a_card():

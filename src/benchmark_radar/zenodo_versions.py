@@ -386,8 +386,33 @@ def deposit_groups(
     return groups
 
 
+def zenodo_pages(record: str) -> tuple[str, ...]:
+    """The addresses a Zenodo record is published under: DOI and record page."""
+    return (
+        f"https://doi.org/{ZENODO_DOI_PREFIX}{record}",
+        f"https://zenodo.org/records/{record}",
+        f"https://zenodo.org/record/{record}",
+    )
+
+
+def removed_zenodo_record(record: str) -> bool:
+    """Whether the record was removed at its author's request (#1438).
+
+    Reads data/removed_records.yml from the checkout. Without that file (an
+    installed data version run elsewhere) nothing is treated as removed here;
+    the pipeline already dropped removed records when it collected them.
+    """
+    from .removed_records import DEFAULT_REMOVED_RECORDS_PATH, is_removed_on_request
+
+    if not DEFAULT_REMOVED_RECORDS_PATH.exists():
+        return False
+    return any(is_removed_on_request(url) for url in zenodo_pages(record))
+
+
 def annotate_deposits(
-    items: Iterable[dict[str, Any]], version_map: VersionMap | None = None
+    items: Iterable[dict[str, Any]],
+    version_map: VersionMap | None = None,
+    removed: Callable[[str], bool] = removed_zenodo_record,
 ) -> int:
     """Mark each record of a verified deposit with the deposit and its members.
 
@@ -419,8 +444,19 @@ def annotate_deposits(
             and ZENODO_DOI_PREFIX in str(doi).casefold()
             and zenodo_record_id(concept) == deposit
         }
+        # A record removed at its author's request (#1438) is no member: the
+        # pipeline strips its links from kept records, and the version links
+        # built from this list must not publish it again.
         members = sorted(
-            {deposit, *absorbed, *(own_zenodo_record(item) or deposit for item in grouped)},
+            (
+                record
+                for record in {
+                    deposit,
+                    *absorbed,
+                    *(own_zenodo_record(item) or deposit for item in grouped),
+                }
+                if not removed(record)
+            ),
             key=int,
         )
         for item in grouped:

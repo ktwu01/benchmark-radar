@@ -295,6 +295,38 @@ def test_a_concept_row_that_absorbed_its_version_is_the_deposit(monkeypatch):
     assert concept["deposit_records"] == ["30000001", "30000002"]
 
 
+def test_a_record_removed_on_request_is_no_deposit_member(monkeypatch, tmp_path):
+    # #1438: the author asked to remove the concept 30000001, so the pipeline
+    # stripped its link from the kept version 30000002. The version still
+    # names it in version_of; the members list must not bring it back.
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
+    version = _datacite("30000002", title="NewBench")
+    version["version_of"] = {_doi("30000002"): _doi("30000001")}
+    dashboard = _dashboard([("2026-12-10", [version])])
+    zenodo_versions.annotate_deposits(
+        (item for day in dashboard["days"] for item in day["evidence_items"]),
+        removed=lambda record: record == "30000001",
+    )
+    assert version["record_identity"] == "zenodo-deposit:30000001"
+    assert version["deposit_records"] == ["30000002"]
+    # The checkout's list is read by default, by DOI or by record page.
+    removal = tmp_path / "data" / "removed_records.yml"
+    removal.parent.mkdir()
+    removal.write_text(
+        "records:\n  - url: https://zenodo.org/records/30000001\n    issue: 1\n",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(tmp_path)
+    from benchmark_radar import removed_records
+
+    removed_records._default_keys.cache_clear()
+    try:
+        assert zenodo_versions.removed_zenodo_record("30000001")
+        assert not zenodo_versions.removed_zenodo_record("30000002")
+    finally:
+        removed_records._default_keys.cache_clear()
+
+
 def test_links_a_merge_left_behind_are_not_a_deposit(monkeypatch):
     # 23422659 (resolved, no parent) absorbed 23403674, a version of another
     # deposit, in a daily merge: it carries that record's links and its
