@@ -848,6 +848,18 @@ def test_status_tags_do_not_relate_benchmarks(tmp_path):
     assert "beta-bench" not in _page_text(output, "alpha-bench")
 
 
+def test_uncategorized_placeholder_is_never_shown_or_used_to_relate(tmp_path):
+    """#1506: uncurated imports share only the placeholder domain."""
+    output = _generated_pages(
+        tmp_path,
+        _shard("alpha-bench", "Alpha Bench", categories=["uncategorized"]),
+        _shard("beta-bench", "Beta Bench", categories=["uncategorized"]),
+    )
+    page = _page_text(output, "alpha-bench")
+    assert "beta-bench" not in page
+    assert "uncategorized" not in page.lower()
+
+
 def test_citing_documents_are_listed_with_their_sources(tmp_path):
     shard = _shard("alpha-bench", "Alpha Bench")
     shard["record"]["documents"] = [

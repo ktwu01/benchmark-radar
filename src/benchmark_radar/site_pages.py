@@ -72,8 +72,11 @@ _TITLE_FACETS = ("paper", "repo", "dataset")
 _RELATED_LIMIT = 8
 # Tags that describe a record's status rather than what it tests. Two pages that
 # are both "Unsupported" in OpenCompass share nothing a reader came looking for.
+# "uncategorized" is the placeholder domain of not-yet-curated model-card imports
+# (#1506): it is never printed as a label, and sharing it makes no two pages related.
 _NON_TOPICAL_CATEGORIES = frozenset(
     {
+        "uncategorized",
         "Unsupported",
         "不支持",
         "Open-Source",

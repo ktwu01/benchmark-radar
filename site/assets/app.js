@@ -978,7 +978,8 @@ const I18N = {
     "Priority score meets this scan's": "本次扫描的优先度分数达到",
     " triage threshold; not an endorsement.": " 分诊阈值,并非背书。",
     "not an endorsement": "并非背书",
-    "uncategorized": "未分类",
+    "Evaluation task": "评测任务",
+    "Other benchmarks": "其他基准",
     "How is this scored?": "这个分数怎么来的?",
     "Not quality-scored": "未做质量评分",
     "This is a public attention signal. Its activity is shown separately from scientific evidence and priority.":
@@ -2660,6 +2661,15 @@ function scoreBlock(item) {
   ]);
 }
 
+// "uncategorized" is the placeholder domain of not-yet-curated imports (#1506).
+// It says nothing about what a benchmark tests, so it is never printed as a
+// label, filter option or heading; the record itself stays listed.
+const PLACEHOLDER_CATEGORIES = new Set(["uncategorized"]);
+
+function shownCategories(values) {
+  return (values || []).filter((value) => value && !PLACEHOLDER_CATEGORIES.has(String(value)));
+}
+
 function titleCase(value) {
   return String(value)
     .replaceAll("_", " ")
@@ -2712,7 +2722,7 @@ function eventVerb(item) {
 // uppercase chips: source and event in normal typography, at most two
 // categories, everything else under expansion (issue #248).
 function recordMeta(item) {
-  const categories = item.categories || [];
+  const categories = shownCategories(item.categories);
   const visible = categories.slice(0, 2).map(titleCase);
   const extra = categories.length - visible.length;
   return element("div", { className: "record-meta" }, [
@@ -2726,9 +2736,7 @@ function recordMeta(item) {
           : "",
       },
     }),
-    ...(visible.length
-      ? visible.map((category) => element("span", { className: "meta-category", text: category }))
-      : [element("span", { className: "meta-category", text: t("uncategorized") })]),
+    ...visible.map((category) => element("span", { className: "meta-category", text: category })),
     ...(extra > 0
       ? [element("span", { className: "meta-more", text: `+${extra}` })]
       : []),
@@ -4740,7 +4748,7 @@ function syncFilters() {
   );
   populateSelect(
     byId("category-filter"),
-    [...new Set(observations.flatMap((item) => item.categories || []))].sort(),
+    [...new Set(observations.flatMap((item) => shownCategories(item.categories)))].sort(),
     "categories",
     state.category,
   );
@@ -5142,9 +5150,7 @@ function expandedRecord(item, teaser) {
       attrs: { href: safeHttpUrl(item.url), target: "_blank", rel: "noopener noreferrer" },
     }),
   ]);
-  const categoryLine = (item.categories || []).length
-    ? (item.categories || []).map(titleCase).join(" · ")
-    : t("uncategorized");
+  const categoryLine = shownCategories(item.categories).map(titleCase).join(" · ");
   // The header already names the source, event, categories and date, and
   // says when the source published no description.
   const remainder = item.summary
@@ -5157,7 +5163,7 @@ function expandedRecord(item, teaser) {
       ? element("p", {
           className: "detail-source",
           text:
-            `${item.source} · ${eventVerb(item)} · ${categoryLine}` +
+            `${item.source} · ${eventVerb(item)}${categoryLine ? ` · ${categoryLine}` : ""}` +
             `${item.watchlist ? ` · ★ ${item.watchlist}` : ""} · ${item.snapshot_date}`,
         })
       : null,
@@ -5666,7 +5672,9 @@ const TASK_SHAPES = {
 function taskShape(entry) {
   return (
     BENCHMARK_TASK_SHAPES[entry.benchmark_id] || TASK_SHAPES[entry.domain] || {
-      title: `${entry.domain.replaceAll("_", " ")} evaluation task`,
+      title: shownCategories([entry.domain]).length
+        ? `${entry.domain.replaceAll("_", " ")} evaluation task`
+        : t("Evaluation task"),
       scenario:
         "Complete a domain-specific prompt under the benchmark's published protocol and return the requested output.",
       artifact: "An answer or artifact evaluated by the benchmark's own metric.",
@@ -10617,7 +10625,9 @@ function leaderboardRow(entry) {
     }),
     element("div", { className: "record-heading" }, [
       element("div", { className: "signal-meta" }, [
-        element("span", { text: entry.domain.replaceAll("_", " ") }),
+        shownCategories([entry.domain]).length
+          ? element("span", { text: entry.domain.replaceAll("_", " ") })
+          : null,
         // A benchmark in the registry that no curated card reports is a real
         // observation, not an empty row: it says the benchmark is discussed
         // without yet being adopted in vendor reporting. Say that, rather than
@@ -10720,7 +10730,7 @@ function renderLeaderboardFilters(board) {
   // Every domain present in the ranking, not board.domains: that summary counts
   // only adopted benchmarks, so a domain whose benchmarks are all unadopted
   // would be listed in the table with no way to filter to it.
-  const domains = [...new Set((board.entries || []).map((entry) => entry.domain))].sort();
+  const domains = [...new Set(shownCategories((board.entries || []).map((entry) => entry.domain)))].sort();
   replaceChildren(byId("leaderboard-domain"), [
     option("", t("All domains"), !state.ldomain),
     ...domains.map((domain) =>
@@ -11592,7 +11602,7 @@ function renderLeaderboard() {
   // spread of everything tracked. Count the distinct domains across all
   // entries, matching how the filter options are built, so the tracked tile's
   // breadth claim never collides with the adopted-only figure.
-  const domainCount = new Set((board.entries || []).map((entry) => entry.domain)).size;
+  const domainCount = new Set(shownCategories((board.entries || []).map((entry) => entry.domain))).size;
   replaceChildren(byId("leaderboard-insights"), [
     evidenceDisclosure(
       {
@@ -11748,9 +11758,15 @@ function modelCardRow(card) {
     byDomain.get(benchmark.domain).push(benchmark);
   }
 
-  const groups = [...byDomain.entries()].map(([domain, items]) =>
+  // Benchmarks without a curated domain go last, under a neutral heading, so
+  // they never read as part of the domain group above them.
+  const groups = [...byDomain.entries()]
+    .sort(([a], [b]) => Number(PLACEHOLDER_CATEGORIES.has(a)) - Number(PLACEHOLDER_CATEGORIES.has(b)))
+    .map(([domain, items]) =>
     element("div", { className: "card-benchmark-group" }, [
-      element("h4", { text: domain.replaceAll("_", " ") }),
+      element("h4", {
+        text: PLACEHOLDER_CATEGORIES.has(domain) ? t("Other benchmarks") : domain.replaceAll("_", " "),
+      }),
       element(
         "ul",
         { className: "adopter-list" },
@@ -12239,7 +12255,7 @@ function evidenceCard(item, day) {
   const catalog = catalogCardFor(item);
   const fullTitle = displayTitle(item);
   const { name, subtitle } = splitBenchmarkTitle(fullTitle);
-  const categories = (item.categories || []).slice(0, 3).map(titleCase);
+  const categories = shownCategories(item.categories).slice(0, 3).map(titleCase);
   const sourceHref = safeHttpUrl(item.url);
   return element("article", { className: `record-card radar-card${cardTierClass(item)}` }, [
     element("div", { className: "radar-rail" }, [
