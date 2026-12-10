@@ -15,6 +15,8 @@ from benchmark_radar.site_showcase import (
     FINE_PRINT,
     LICENSE_MAIL,
     PILOT_MAIL,
+    READERS,
+    READERS_LABEL,
     TRACK_RECORD,
     mailto,
     write_showcase,
@@ -98,3 +100,22 @@ def test_live_figures_are_filled_from_published_files(showcase: str):
         assert f'data-live="{slot}"' in showcase
     assert Path("site/assets/showcase.js").is_file()
     assert Path("site/assets/showcase.css").is_file()
+
+
+def test_readers_strip_shows_every_institution_once_to_screen_readers(tmp_path: Path):
+    """All logos from the README strip, named once; the loop copy is aria-hidden."""
+    logos = {path.name for path in Path("assets/researchers-logos").iterdir()}
+    assert {file for file, _ in READERS} == logos
+    readme_alt = re.search(
+        r'alt="Institutions whose researchers[^:]*: ([^"]+)"',
+        Path("README.md").read_text(encoding="utf-8"),
+    ).group(1)
+    assert sorted(name for _, name in READERS) == sorted(readme_alt.split(", "))
+
+    output = write_showcase(_site(tmp_path))
+    page = output.read_text(encoding="utf-8")
+    for file, name in READERS:
+        assert (output.parent / "logos" / file).is_file()
+        assert page.count(f'alt="{name}"') == 1
+    lowered = READERS_LABEL.lower()
+    assert not any(word in lowered for word in ("team", "trusted", "client", "partner"))

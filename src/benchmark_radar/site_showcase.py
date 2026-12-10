@@ -16,6 +16,9 @@ Rules that shape the content, each with a named harm:
   buyer can check and find unsupported.
 * The page names no client and no collaboration it does not have. An invented
   logo or partnership is false, and one false line discredits the rest.
+* The readers strip says what the README says: researchers at these
+  institutions viewed or used Benchmark Radar. Calling them clients, partners
+  or the team is a claim nobody here can back.
 * The page is not listed in the nav, the sitemap, or the catalog search. It is
   about the maintainer's own work, and the catalog ranks nothing by it.
 
@@ -25,6 +28,7 @@ from the same files the dashboard publishes, so they are never typed in here.
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 from typing import NamedTuple
 from urllib.parse import quote
@@ -263,6 +267,61 @@ TRACK_RECORD: tuple[Record, ...] = (
         links=(("Report", NOAHMP_RECORD),),
     ),
 )
+
+# A footnote to the track record. It names the workshop, never the main track.
+PEER_REVIEW_LABEL = "Peer-reviewed"
+PEER_REVIEW_TEXT = (
+    "Presented at NeurIPS 2026, AI-Native Academia Workshop: What Git Does Not Record."
+)
+
+# Where Benchmark Radar's readers work: the README's 37 institutions whose
+# researchers viewed or used the catalog (README.md, assets/researchers.svg).
+# It is a readership claim, so the label says exactly that and nothing about
+# clients or the team. (logo file, name) in the strip order of
+# scripts/build_researchers_svg.py. write_showcase publishes the logos from
+# assets/researchers-logos/ next to the page.
+READERS_LABEL = "Viewed or used by researchers from"
+READERS_LOGO_DIR = Path(__file__).resolve().parents[2] / "assets" / "researchers-logos"
+READERS: tuple[tuple[str, str], ...] = (
+    ("openai.svg", "OpenAI"),
+    ("anthropic.svg", "Anthropic"),
+    ("google.svg", "Google"),
+    ("microsoft.svg", "Microsoft"),
+    ("meta.svg", "Meta"),
+    ("amazon.svg", "Amazon"),
+    ("aws.svg", "AWS"),
+    ("ibm.svg", "IBM"),
+    ("tesla.svg", "Tesla"),
+    ("nvidia.svg", "NVIDIA"),
+    ("cmu.svg", "Carnegie Mellon"),
+    ("harvard.svg", "Harvard"),
+    ("mit.svg", "MIT"),
+    ("berkeley.svg", "UC Berkeley"),
+    ("ucla.svg", "UCLA"),
+    ("ucsd.svg", "UC San Diego"),
+    ("nus.svg", "NUS"),
+    ("auckland.svg", "Auckland"),
+    ("xtracta.svg", "Xtracta"),
+    ("unitree.svg", "Unitree"),
+    ("alibaba.svg", "Alibaba"),
+    ("hunyuan.svg", "Tencent Hunyuan"),
+    ("qwen.svg", "Qwen"),
+    ("bytedance.svg", "ByteDance"),
+    ("antgroup.png", "Ant Group"),
+    ("zai.svg", "Z.ai"),
+    ("stepfun.png", "StepFun"),
+    ("kuaishou.png", "Kuaishou"),
+    ("zhihu.svg", "Zhihu"),
+    ("tsinghua.svg", "Tsinghua"),
+    ("sjtu.png", "SJTU"),
+    ("tencent.svg", "Tencent"),
+    ("hebrew-university.svg", "Hebrew University of Jerusalem"),
+    ("fudan.svg", "Fudan"),
+    ("chungnam.png", "Chungnam National University"),
+    ("rise.svg", "RISE"),
+    ("york.svg", "York"),
+)
+READERS_URL = SHOWCASE_PATH + "logos/"
 
 FINE_PRINT: tuple[Work, ...] = (
     Work(
@@ -572,7 +631,39 @@ def _track_record() -> str:
     <h2 id="record-heading">Benchmarks already shipped</h2>
   </div>
   <ul class="sc-records">{items}</ul>
+  <p class="sc-footnote"><span class="sc-footnote-label">{esc(PEER_REVIEW_LABEL)}</span>
+  {esc(PEER_REVIEW_TEXT)}</p>
+  {_readers()}
 </section>"""
+
+
+def _readers() -> str:
+    """A continuous logo marquee, after the CredentialsSection pattern.
+
+    Screen readers read the first copy once (each logo's alt is its name); the
+    second copy, which only closes the loop, is aria-hidden. Reduced motion
+    drops the copy and wraps the logos in place, and a button pauses the motion
+    (WCAG 2.2.2). showcase.js wires the button.
+    """
+
+    def logos(*, named: bool) -> str:
+        return "".join(
+            f'<li><img src="{esc(READERS_URL + file)}" alt="{esc(name) if named else ""}" '
+            'height="28" decoding="async"></li>'
+            for file, name in READERS
+        )
+
+    lists = (
+        f'<ul class="sc-readers-list" aria-label="{esc(READERS_LABEL)}">'
+        f"{logos(named=True)}</ul>"
+        f'<ul class="sc-readers-list" aria-hidden="true">{logos(named=False)}</ul>'
+    )
+    return f"""<div class="sc-readers" data-readers>
+    <p class="sc-readers-head"><span class="sc-footnote-label">{esc(READERS_LABEL)}</span>
+    <button type="button" class="sc-readers-toggle" data-readers-toggle
+      aria-pressed="false">Pause</button></p>
+    <div class="sc-readers-window"><div class="sc-readers-track">{lists}</div></div>
+  </div>"""
 
 
 def _cta() -> str:
@@ -674,4 +765,8 @@ def write_showcase(
     output = site_dir / SHOWCASE_PATH.strip("/") / "index.html"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(showcase_page(dashboard_html, app_js), encoding="utf-8")
+    logos = output.parent / "logos"
+    logos.mkdir(exist_ok=True)
+    for file, _ in READERS:
+        shutil.copyfile(READERS_LOGO_DIR / file, logos / file)
     return output

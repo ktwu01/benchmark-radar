@@ -611,6 +611,142 @@
   line-height: 1.55;
 }
 
+/* ---- Track record footnote and readers marquee ---- */
+.sc-footnote {
+  margin: var(--space-6) 0 0;
+  line-height: 1.55;
+}
+
+.sc-footnote-label {
+  margin-right: 8px;
+  color: var(--muted);
+  font-size: 0.85em;
+  font-variant: small-caps;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+
+.sc-readers {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.sc-readers-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-3);
+}
+
+.sc-readers-head .sc-footnote-label {
+  margin: 0;
+  font-size: 14px;
+  font-variant: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sc-readers-toggle {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 0 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sc-readers-toggle:hover {
+  color: var(--ink);
+}
+
+.sc-readers-window {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.sc-readers-track {
+  display: flex;
+  width: max-content;
+  animation: sc-readers-loop 90s linear infinite;
+}
+
+.sc .sc-readers-list {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: max-content;
+  margin: 0;
+  padding: 0 48px 0 0;
+  list-style: none;
+}
+
+.sc-readers-list li {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.sc-readers-list img {
+  width: auto;
+  max-width: 150px;
+  height: 28px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+.sc-readers.is-paused .sc-readers-track,
+.sc-readers-window:focus-within .sc-readers-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .sc-readers-window:hover .sc-readers-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes sc-readers-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-readers-toggle,
+  .sc .sc-readers-list[aria-hidden] {
+    display: none;
+  }
+
+  .sc-readers-window {
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .sc-readers-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .sc-readers-list img {
+    height: 22px;
+  }
+
+  .sc .sc-readers-list {
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    width: 100%;
+    padding: 0;
+  }
+}
+
 /* ---- CTA ---- */
 .sc-cta {
   padding: clamp(2rem, 5vw, 3.5rem);

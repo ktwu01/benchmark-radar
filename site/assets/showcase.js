@@ -52,3 +52,15 @@
     })
     .catch(() => fail("artifacts"));
 })();
+
+// The readers marquee: a button pauses and resumes the motion (WCAG 2.2.2).
+(() => {
+  const strip = document.querySelector("[data-readers]");
+  const toggle = strip?.querySelector("[data-readers-toggle]");
+  if (!toggle) return;
+  toggle.addEventListener("click", () => {
+    const paused = strip.classList.toggle("is-paused");
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.textContent = paused ? "Resume" : "Pause";
+  });
+})();
