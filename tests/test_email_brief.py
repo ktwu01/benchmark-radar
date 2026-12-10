@@ -11,6 +11,8 @@ from pathlib import Path
 import pytest
 
 from benchmark_radar import email_brief
+from benchmark_radar.blog_content import build_post
+from benchmark_radar.blog_lead import dated_title
 from benchmark_radar.email_brief import (
     EmailError,
     broadcast_body,
@@ -37,7 +39,8 @@ def _snapshot(day: str = "2026-10-26", bullets: list[str] | None = None) -> dict
 
 def test_the_email_is_the_english_briefing_with_a_link_and_unsubscribe():
     brief = render_email(_snapshot())
-    assert brief.subject == "Benchmark Radar daily brief: 2026-10-26"
+    # #1107: the subject is the page title, so the email and post read as one.
+    assert brief.subject == build_post(_snapshot()).title
     assert "First &lt;finding&gt; &amp; why it matters." in brief.html
     # One language only: the hidden Chinese body of the blog page must not leak.
     assert "第一条" not in brief.html
@@ -276,12 +279,13 @@ def test_email_and_blog_headings_share_the_committed_history(tmp_path, monkeypat
 
     days = load_snapshots(snapshots)
     post = next(post for post in build_posts(days) if post.slug == "2026-10-26")
+    dated = dated_title("2026-10-26")[0]
     if case == "no_share":
-        assert post.title == "AI benchmark news: New & Safe Bench · Oct 26, 2026"
+        assert post.title == f"{dated}: New & Safe Bench"
     elif case == "share":
-        assert post.title == "AI benchmark news: CardBench · Oct 26, 2026"
+        assert post.title == f"{dated}: CardBench"
     else:
-        assert post.title == "Daily AI benchmark brief: 2026-10-26"
+        assert post.title == dated
 
     monkeypatch.setattr(email_brief, "_kit", lambda *a, **k: pytest.fail("Kit was called"))
     out = tmp_path / "email.html"
