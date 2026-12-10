@@ -178,8 +178,7 @@ CONTRIBUTED: tuple[Work, ...] = (
             "step by step."
         ),
         scope=(
-            "Listed as a contributor, a task contributor and a human reviewer "
-            "(paper, Appendix B)."
+            "Listed as a contributor, a task contributor and a human reviewer (paper, Appendix B)."
         ),
         facts=(),
         links=(
