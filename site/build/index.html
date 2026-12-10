@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expert-built benchmarks that frontier agents still fail · Koutian Wu</title>
+<meta name="description" content="Koutian Wu designs and leads expert-built benchmarks for AI agents: ESM-Bench, Benchmarks' First Exam and Noah-MP-bench. Every claim links to its source.">
+<link rel="canonical" href="https://benchmark-radar.org/build/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root {
+  --paper: #f3efe6; --paper-2: #e9e3d6; --ink: #142120; --soft: #4a5856;
+  --teal: #1d6b66; --teal-ink: #124a46; --amber: #b8691a; --panel: #0f1716;
+  --line: rgba(20, 33, 32, 0.16);
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 17px/1.55 var(--font); color: var(--ink); background: var(--paper); }
+a { color: var(--teal-ink); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 18ch; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin-bottom: 8px; }
+h3 { font-size: 1.1rem; line-height: 1.3; }
+.lede { color: var(--soft); max-width: 62ch; margin-top: 14px; }
+.eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+.topbar { padding: 16px 0; font-size: .9rem; color: var(--soft); }
+.grid { display: grid; gap: 16px; margin-top: 22px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.card p { color: var(--soft); font-size: .95rem; }
+.card .links { margin-top: auto; padding-top: 8px; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.badge { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 9px; border-radius: 99px; }
+.badge.lead { background: var(--teal); color: #fff; }
+.badge.help { background: transparent; color: var(--amber); border: 1.5px solid var(--amber); }
+.big { font-size: 2.1rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.hero-card { background: var(--panel); color: #e8f1ef; border-radius: 14px; padding: 26px; margin-top: 28px; max-width: 640px; }
+.hero-card a { color: #8ee0d3; }
+.hero-card .big { color: #8ee0d3; }
+.hero-card p { color: #b8c9c6; font-size: .95rem; margin-top: 8px; }
+.strip { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-top: 18px; }
+.strip > div { padding: 18px; border-right: 1px solid var(--line); }
+.strip > div:last-child { border-right: 0; }
+.strip small { display: block; color: var(--soft); margin-top: 6px; font-size: .85rem; }
+.tier-help { background: var(--paper-2); margin: 0 -24px; padding: 56px 24px; border-top: 6px double var(--amber); }
+.tier-help .card { background: var(--paper); border-style: dashed; }
+ol.steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 14px; margin-top: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+ol.steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+ol.steps li::before { content: counter(s); display: block; font-size: 1.6rem; font-weight: 700; color: var(--teal); }
+ul.plain { padding-left: 20px; margin-top: 14px; display: grid; gap: 8px; }
+.note { font-size: .88rem; color: var(--soft); margin-top: 14px; max-width: 72ch; }
+.live { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 20px; }
+.live .card .big { color: var(--teal-ink); }
+.cta { display: inline-block; margin-top: 18px; padding: 14px 26px; background: var(--teal); color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none; font-size: 1.05rem; }
+.cta:hover { background: var(--teal-ink); }
+footer { padding: 32px 0 56px; color: var(--soft); font-size: .88rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="topbar">Koutian Wu · founder of <a href="/">Benchmark Radar</a> · this page is a build offer, separate from the catalog</p>
+
+  <!-- 1. Hero -->
+  <section id="hero">
+    <p class="eyebrow">Benchmark creation</p>
+    <h1>Expert-built benchmarks that frontier agents still fail.</h1>
+    <p class="lede">I design hard, checkable tasks for AI agents, starting from real expert work instead of quiz questions. Every item on this page links to its public source.</p>
+    <div class="hero-card">
+      <p class="eyebrow" style="color:#8ee0d3;margin-bottom:6px">ESM-Bench · Lead</p>
+      <div class="big">107 tasks</div>
+      <p>Agents must change Earth system model code; each patch is compared with the expert's. On the public leaderboard (snapshot 2026-04-25, one-shot prompting) the best patch scores F1 0.312 against the expert's patch, where 1.0 means identical. <a href="https://koutian.is-a.dev/esm-leaderboard/">See the leaderboard</a>.</p>
+    </div>
+  </section>
+
+  <!-- 2. Trust strip -->
+  <section id="proof">
+    <h2>Public and checkable</h2>
+    <div class="strip">
+      <div><span class="big">107</span><small>ESM-Bench tasks · <a href="https://koutian.is-a.dev/esm-leaderboard/">leaderboard</a></small></div>
+      <div><span class="big">3</span><small>Terminal-Bench Science task PRs authored (closed, not merged): <a href="https://github.com/harbor-framework/terminal-bench-science/pull/296">#296</a>, <a href="https://github.com/harbor-framework/terminal-bench-science/pull/384">#384</a>, <a href="https://github.com/harbor-framework/terminal-bench-science/pull/385">#385</a></small></div>
+      <div><span class="big">33,735 → 4,631</span><small>benchmark records surveyed, then placed on a 13-level scale · <a href="https://arxiv.org/abs/2612.02337">paper</a></small></div>
+      <div><span class="big">#1</span><small>Hugging Face Paper of the Day, 2026-09-14 · <a href="https://huggingface.co/papers/date/2026-09-14">ranking</a></small></div>
+    </div>
+  </section>
+
+  <!-- 4. Led -->
+  <section id="led">
+    <h2>Benchmarks I designed and led</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="badge lead">Lead</span>
+        <h3>ESM-Bench</h3>
+        <p>Can an AI agent change Earth system model code the way the model's own scientists did? Best public patch score so far: F1 0.312 against the expert patch (Claude Opus 4.7, snapshot 2026-04-25).</p>
+        <div class="links"><a href="https://koutian.is-a.dev/esm-leaderboard/">Leaderboard</a></div>
+      </article>
+      <article class="card">
+        <span class="badge lead">Lead</span>
+        <h3>Benchmarks' First Exam</h3>
+        <p>Sorts AI benchmarks into 13 levels by what it takes to pass. 74.0% of 2,555 newly released benchmarks sit at the bottom three levels, where the answer is already known.</p>
+        <div class="links"><a href="https://benchmarkfirstexam.com">Site</a><a href="https://arxiv.org/abs/2612.02337">Paper</a><a href="https://github.com/ktwu01/benchmark-first-exam">Code</a><a href="/bfe/">Levels on Radar</a></div>
+      </article>
+      <article class="card">
+        <span class="badge lead">Lead</span>
+        <h3>Noah-MP-bench</h3>
+        <p>Are AI-generated changes to a land surface model physically consistent? Noah-MP is the land model used in weather and climate research.</p>
+        <div class="links"><a href="https://github.com/NCAR/noahmp">Noah-MP model</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Helped build: visually separate tier -->
+  <div class="tier-help">
+    <div class="wrap" style="padding:0">
+      <section id="helped" style="padding:0;border:0">
+        <p class="eyebrow" style="color:var(--amber)">Contributor, not lead</p>
+        <h2>Benchmarks I helped build</h2>
+        <p class="lede" style="margin-top:6px">Other teams lead these. This is exactly what I did on each.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="badge help">Contributor</span>
+            <h3>Terminal-Bench Science</h3>
+            <p>Authored 3 geoscience task PRs: Noah-MP (#296), SUMMA (#384), VIC (#385). All three are closed and none is merged.</p>
+            <div class="links"><a href="https://github.com/harbor-framework/terminal-bench-science/pull/296">#296</a><a href="https://github.com/harbor-framework/terminal-bench-science/pull/384">#384</a><a href="https://github.com/harbor-framework/terminal-bench-science/pull/385">#385</a><a href="https://github.com/harbor-framework/terminal-bench-science">Repo</a></div>
+          </article>
+          <article class="card">
+            <span class="badge help">Contributor</span>
+            <h3>Harbor</h3>
+            <p>Contributor to Harbor, the evaluation framework behind Terminal-Bench.</p>
+            <div class="links"><a href="https://github.com/harbor-framework/harbor">Repo</a></div>
+          </article>
+          <article class="card">
+            <span class="badge help">Core author</span>
+            <h3>ScienceIDE</h3>
+            <p>Scientific codebases turned into executable agent environments. Listed paper author; also authored a merged task in the environment repo (CaMa-Flood river routing, PR #802).</p>
+            <div class="links"><a href="https://github.com/aitofound/ScienceIDE">Repo</a><a href="https://github.com/aitofound/ScienceIDE_Env/pull/802">PR #802</a></div>
+          </article>
+          <article class="card">
+            <span class="badge help">Core contributor</span>
+            <h3>ASI-Bench</h3>
+            <p>Authored 3 Earth Science tasks and strengthened task and scorer validity. Listed paper author.</p>
+            <div class="links"><a href="https://github.com/apexin-ai/ASI-Bench">Repo</a></div>
+          </article>
+          <article class="card">
+            <span class="badge help">Contributor</span>
+            <h3>ResearchClawBench</h3>
+            <p>End-to-end autonomous scientific research for AI agents. Co-author of the paper, accepted to AAAI 2027.</p>
+            <div class="links"><a href="https://github.com/InternScience/ResearchClawBench">Repo</a><a href="https://arxiv.org/abs/2606.07591">Paper</a></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 6. Process -->
+  <section id="process">
+    <h2>How a task gets built</h2>
+    <ol class="steps">
+      <li><h3>A real problem</h3><p class="note">Start from work experts actually do, not a made-up puzzle.</p></li>
+      <li><h3>An expert solution</h3><p class="note">A specialist writes the correct answer, so there is something to compare against.</p></li>
+      <li><h3>Tests that pass on the fix and fail without it</h3><p class="note">The task counts only if the tests separate the two.</p></li>
+      <li><h3>Frontier agents try it</h3><p class="note">Current frontier agents attempt the task.</p></li>
+    </ol>
+    <p class="note" style="font-size:1rem">How we know a task is correct: a script runs the tests automatically, and it must pass on the expert's fix and fail on the original code.</p>
+  </section>
+
+  <!-- 7. Domains -->
+  <section id="domains">
+    <h2>Domains where tasks have shipped</h2>
+    <ul class="plain">
+      <li><strong>Earth system and geoscience</strong> · <a href="https://koutian.is-a.dev/esm-leaderboard/">ESM-Bench</a></li>
+      <li><strong>Coding agents on scientific code</strong> · <a href="https://koutian.is-a.dev/esm-leaderboard/">ESM-Bench</a></li>
+      <li><strong>Scientific computing environments</strong> · <a href="https://github.com/aitofound/ScienceIDE_Env/pull/802">ScienceIDE</a></li>
+      <li><strong>Autonomous research agents</strong> · <a href="https://arxiv.org/abs/2606.07591">ResearchClawBench</a></li>
+      <li><strong>Other domains on request.</strong> Tell me yours below.</li>
+    </ul>
+  </section>
+
+  <!-- 8. Founder -->
+  <section id="founder">
+    <h2>Who builds these</h2>
+    <p class="lede" style="margin-top:6px">Koutian Wu, founder of Benchmark Radar, author of Benchmarks' First Exam, and lead of ESM-Bench.</p>
+    <p class="note" style="font-size:1rem">20 papers and 70+ citations, as of 2026-12-09 on my resume. <a href="https://scholar.google.com/citations?user=s9w1k-cAAAAJ&hl=en">Check Google Scholar</a>.</p>
+  </section>
+
+  <!-- 9. Radar -->
+  <section id="radar">
+    <h2>Radar is the tool behind the work</h2>
+    <p class="lede" style="margin-top:6px">I use Benchmark Radar to see what already exists before building anything. Numbers below load live when you open this page.</p>
+    <div class="live">
+      <div class="card"><span class="big" id="live-records">…</span><p>records collected · <a href="https://benchmark-radar.org/data/records-badge.json">source</a></p><p id="live-records-asof" class="note" style="margin:0"></p></div>
+      <div class="card"><span class="big" id="live-stars">…</span><p>GitHub stars · <a href="https://github.com/ktwu01/benchmark-radar">source</a></p><p id="live-stars-asof" class="note" style="margin:0"></p></div>
+      <div class="card"><span class="big">41</span><p>discovery sources · <a href="https://github.com/ktwu01/benchmark-radar/blob/main/config.yml">source</a></p></div>
+    </div>
+    <p class="note"><span id="live-error"></span>Radar judges no benchmark's merit. This page is the founder's own build offer, separate from the catalog.</p>
+  </section>
+
+  <!-- 10. Contact -->
+  <section id="contact">
+    <h2>Want one built?</h2>
+    <p class="lede" style="margin-top:6px">Email three things: domain, agent type, rough task count.</p>
+    <a class="cta" href="mailto:ktwu@utexas.edu?subject=Benchmark%20build&amp;body=Domain%3A%0AAgent%20type%3A%0ARough%20task%20count%3A%0A">Email ktwu@utexas.edu</a>
+  </section>
+
+  <footer>Sources are linked beside each claim. Counts that change are fetched live; nothing here is typed in for Radar's own numbers.</footer>
+</div>
+
+<script>
+(function () {
+  var fmt = new Intl.NumberFormat("en-US");
+  var errors = [];
+  function setAsOf(id, label) { var el = document.getElementById(id); if (el) el.textContent = label; }
+  fetch("/data/records-badge.json", { cache: "no-store" })
+    .then(function (r) {
+      var modified = r.headers.get("Last-Modified");
+      return r.json().then(function (j) { return { j: j, modified: modified }; });
+    })
+    .then(function (x) {
+      var m = /([\d,]+)\s+records/.exec(x.j.message || "");
+      if (!m) throw new Error("unexpected badge format");
+      document.getElementById("live-records").textContent = fmt.format(Number(m[1].replace(/,/g, "")));
+      var d = x.modified ? new Date(x.modified) : null;
+      setAsOf("live-records-asof", d ? "As of " + d.toISOString().slice(0, 10) : "");
+    })
+    .catch(function () { document.getElementById("live-records").textContent = "n/a"; errors.push("Record count unavailable."); });
+  fetch("https://api.github.com/repos/ktwu01/benchmark-radar")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) {
+      document.getElementById("live-stars").textContent = fmt.format(j.stargazers_count);
+      setAsOf("live-stars-asof", "As of " + new Date().toISOString().slice(0, 10));
+    })
+    .catch(function () { document.getElementById("live-stars").textContent = "n/a"; errors.push("Star count unavailable."); });
+  setTimeout(function () { document.getElementById("live-error").textContent = errors.length ? errors.join(" ") + " " : ""; }, 4000);
+})();
+</script>
+</body>
+</html>

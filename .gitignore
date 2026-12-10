@@ -6,6 +6,7 @@ __pycache__/
 node_modules/
 dist/
 build/
+!/site/build/
 *.egg-info/
 .env
 out/
