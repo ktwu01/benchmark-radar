@@ -302,6 +302,33 @@ def test_init_downloads_validates_and_queries_managed_data(monkeypatch, tmp_path
     assert [path.name for path in (store.root / "versions").iterdir()] == [manifest["data_version"]]
 
 
+def test_downloads_verify_against_certifis_ca_bundle(monkeypatch, tmp_path: Path) -> None:
+    """#1446: python.org's macOS Python has no system CA store until its
+    "Install Certificates" step runs, so the default download must carry
+    certifi's bundle, as http.py does, rather than rely on the system one."""
+    import ssl
+
+    import certifi
+
+    manifest, bundle, manifest_url = _release(tmp_path)
+    remote = _Remote(manifest_url, manifest, bundle)
+    contexts = []
+
+    def urlopen(request, **kwargs):
+        contexts.append(kwargs.get("context"))
+        return remote.urlopen(request, **kwargs)
+
+    monkeypatch.setattr("benchmark_radar.data_store.urllib.request.urlopen", urlopen)
+    store = DataStore(root=tmp_path / "home", manifest_url=manifest_url)
+
+    assert store.initialize()["status"] == "initialized"
+    expected = ssl.create_default_context(cafile=certifi.where()).get_ca_certs()
+    assert contexts and all(isinstance(context, ssl.SSLContext) for context in contexts)
+    for context in contexts:
+        assert context.verify_mode == ssl.CERT_REQUIRED and context.check_hostname
+        assert context.get_ca_certs() == expected
+
+
 def test_sync_current_release_does_not_redownload_bundle(tmp_path: Path) -> None:
     # Regression: checking freshness downloaded the full dataset on every research run.
     manifest, bundle, manifest_url = _release(tmp_path)
