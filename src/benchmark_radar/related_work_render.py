@@ -345,21 +345,21 @@ def _escape_text(value: str) -> str:
 # `{\DJ}or{\dj}evi\'c`. Escaping them prints the backslashes, so the accents
 # are read back to the Unicode letters the name spells (#1445).
 _TEX_ACCENTS = {
-    "'": "́",
-    "`": "̀",
-    "^": "̂",
-    '"': "̈",
-    "~": "̃",
-    "=": "̄",
-    ".": "̇",
-    "u": "̆",
-    "v": "̌",
-    "H": "̋",
-    "c": "̧",
-    "k": "̨",
-    "r": "̊",
-    "d": "̣",
-    "b": "̱",
+    "'": "\u0301",  # combining acute accent
+    "`": "\u0300",  # combining grave accent
+    "^": "\u0302",  # combining circumflex accent
+    '"': "\u0308",  # combining diaeresis
+    "~": "\u0303",  # combining tilde
+    "=": "\u0304",  # combining macron
+    ".": "\u0307",  # combining dot above
+    "u": "\u0306",  # combining breve
+    "v": "\u030c",  # combining caron
+    "H": "\u030b",  # combining double acute accent
+    "c": "\u0327",  # combining cedilla
+    "k": "\u0328",  # combining ogonek
+    "r": "\u030a",  # combining ring above
+    "d": "\u0323",  # combining dot below
+    "b": "\u0331",  # combining macron below
 }
 _TEX_LETTERS = {
     "i": "ı",
