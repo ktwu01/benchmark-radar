@@ -621,6 +621,11 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: bfsi_bench
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+
   - benchmark_id: vibench_2
     metric: pass@1
     direction: higher_is_better
@@ -9108,6 +9113,103 @@ results:
     source_id: latchbio_scbench_results_106726f
     reported_at: 2026-11-16
     value: 23.59
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  # bfsi_bench: the Results table on GroundTruth's page ("Updated 12 October
+  # 2026"), the web-search evaluation on 200 questions, read on 2026-12-04.
+  # GroundTruth ran every model with the same setup: Inspect's ReAct agent,
+  # Exa as the only search tool, a 24-message limit, and GLM-5.3-Flash as a
+  # reference-based judge. The page states no number of runs and no intervals.
+  # It writes "Opus 5.5" and "DeepSeek V4.1 Flash"; the rows use the registry's
+  # "Claude Opus 5.5" and "DeepSeek-V4.1-Flash".
+  - benchmark_id: bfsi_bench
+    instrument: bfsi_bench_web_search_2026_10_12
+    protocol: "200 questions; Inspect ReAct agent with Exa search, 24-message limit; GLM-5.3-Flash reference-based judge; accuracy"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: bfsi_bench_groundtruth_results
+    reported_at: 2026-10-12
+    value: 67.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bfsi_bench
+    instrument: bfsi_bench_web_search_2026_10_12
+    protocol: "200 questions; Inspect ReAct agent with Exa search, 24-message limit; GLM-5.3-Flash reference-based judge; accuracy"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: bfsi_bench_groundtruth_results
+    reported_at: 2026-10-12
+    value: 64
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bfsi_bench
+    instrument: bfsi_bench_web_search_2026_10_12
+    protocol: "200 questions; Inspect ReAct agent with Exa search, 24-message limit; GLM-5.3-Flash reference-based judge; accuracy"
+    model: Grok 4.7
+    organization: xAI
+    source_id: bfsi_bench_groundtruth_results
+    reported_at: 2026-10-12
+    value: 61
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bfsi_bench
+    instrument: bfsi_bench_web_search_2026_10_12
+    protocol: "200 questions; Inspect ReAct agent with Exa search, 24-message limit; GLM-5.3-Flash reference-based judge; accuracy"
+    model: Muse Spark 1.3
+    organization: Meta
+    source_id: bfsi_bench_groundtruth_results
+    reported_at: 2026-10-12
+    value: 60.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bfsi_bench
+    instrument: bfsi_bench_web_search_2026_10_12
+    protocol: "200 questions; Inspect ReAct agent with Exa search, 24-message limit; GLM-5.3-Flash reference-based judge; accuracy"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: bfsi_bench_groundtruth_results
+    reported_at: 2026-10-12
+    value: 54
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bfsi_bench
+    instrument: bfsi_bench_web_search_2026_10_12
+    protocol: "200 questions; Inspect ReAct agent with Exa search, 24-message limit; GLM-5.3-Flash reference-based judge; accuracy"
+    model: Qwen 3.8 Max
+    organization: Qwen
+    source_id: bfsi_bench_groundtruth_results
+    reported_at: 2026-10-12
+    value: 48
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bfsi_bench
+    instrument: bfsi_bench_web_search_2026_10_12
+    protocol: "200 questions; Inspect ReAct agent with Exa search, 24-message limit; GLM-5.3-Flash reference-based judge; accuracy"
+    model: DeepSeek-V4.1-Flash
+    organization: DeepSeek
+    source_id: bfsi_bench_groundtruth_results
+    reported_at: 2026-10-12
+    value: 46
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bfsi_bench
+    instrument: bfsi_bench_web_search_2026_10_12
+    protocol: "200 questions; Inspect ReAct agent with Exa search, 24-message limit; GLM-5.3-Flash reference-based judge; accuracy"
+    model: Gemini 3.8 Flash
+    organization: Google
+    source_id: bfsi_bench_groundtruth_results
+    reported_at: 2026-10-12
+    value: 42.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: bfsi_bench
+    instrument: bfsi_bench_web_search_2026_10_12
+    protocol: "200 questions; Inspect ReAct agent with Exa search, 24-message limit; GLM-5.3-Flash reference-based judge; accuracy"
+    model: Mistral Large 4
+    organization: Mistral
+    source_id: bfsi_bench_groundtruth_results
+    reported_at: 2026-10-12
+    value: 41
     read_from: html_text
     measurement_kind: benchmark_publisher_run
   # vibench_2: Table 1 of arXiv 2611.05620v1, the independent runs by Fireworks

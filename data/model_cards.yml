@@ -124,6 +124,18 @@ source_documents:
     published: 2026-11-03
     retrieved_at: 2026-12-02
 
+  # BFSI-Bench's results on GroundTruth's own page (#1287): the web-search
+  # evaluation, which GroundTruth ran itself.
+  - id: bfsi_bench_groundtruth_results
+    name: BFSI-Bench results, web-search evaluation (GroundTruth)
+    publisher: GroundTruth
+    document_type: benchmark_leaderboard
+    url: https://www.ground-truth.in/benchmarks/bfsi-bench
+    benchmarks: [bfsi_bench]
+    # The page's own "Updated 12 October 2026".
+    published: 2026-10-12
+    retrieved_at: 2026-12-04
+
   - id: asi_bench_results_table
     name: ASI-Bench results table
     publisher: Apexin AI
@@ -2552,6 +2564,30 @@ benchmarks:
       depend on that judge. Bias is lower-is-better, and the paper reports
       that higher faithfulness does not imply lower bias, so no single column
       ranks the models.
+
+  # Requested in #1287: the 2026-10-12 website release. Facts from GroundTruth's
+  # benchmark page, read on 2026-12-04.
+  - id: bfsi_bench
+    name: BFSI-Bench
+    aliases: ["BFSI-Bench", "BFSI Bench"]
+    domain: professional
+    url: https://www.ground-truth.in/benchmarks/bfsi-bench
+    # No `released`: the results page's "Updated 12 October 2026" dates this
+    # release, not the benchmark, and an earlier Hugging Face release exists
+    # with no sourced publication date. The October date stays on the source
+    # document and the score rows.
+    caveat: >-
+      GroundTruth's fact-seeking benchmark on Indian banking, financial
+      services and insurance rules: 200 questions on applying them to
+      everyday situations. Each gold answer is a set of facts taken from an
+      official regulatory document (RBI, SEBI, IRDAI and other government
+      sites). In the web-search evaluation an agent built on Inspect's ReAct
+      harness searches with Exa for up to 24 messages, and a reference-based
+      judge (GLM-5.3-Flash) marks an answer correct only if it states every
+      vital fact. Scores belong to that setup. Models do much worse on rules
+      whose main source is from 2026 than on older ones. The earlier Hugging
+      Face release, a without-tools evaluation, uses a different test set and
+      is not comparable.
 
 # Model cards, technical reports and release posts.
 #
