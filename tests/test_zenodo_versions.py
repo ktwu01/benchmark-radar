@@ -278,6 +278,23 @@ def test_a_daily_merge_of_two_versions_keeps_its_deposit(monkeypatch):
     assert later["deposit_records"] == ["30000001", "30000002", "30000003", "30000004"]
 
 
+def test_a_concept_row_that_absorbed_its_version_is_the_deposit(monkeypatch):
+    # A deposit the backfill never saw: a daily merge kept the concept row
+    # 30000001 and folded in its version 30000002, so only the version's
+    # version_of entry names the concept. That entry still makes 30000001
+    # the deposit, with the absorbed version among its members.
+    monkeypatch.setattr(zenodo_versions, "_default_versions", lambda: {})
+    monkeypatch.setattr(zenodo_versions, "_default_unresolved", lambda: frozenset())
+    concept = _datacite("30000001", title="NewBench")
+    concept["artifact_urls"].append(_doi("30000002"))
+    concept["version_of"] = {_doi("30000002"): _doi("30000001")}
+    assert zenodo_versions.deposit_groups([concept]) == {"30000001": "30000001"}
+    dashboard = _dashboard([("2026-12-10", [concept])])
+    assert mark_zenodo_deposits(dashboard) == 1
+    assert concept["record_identity"] == "zenodo-deposit:30000001"
+    assert concept["deposit_records"] == ["30000001", "30000002"]
+
+
 def test_links_a_merge_left_behind_are_not_a_deposit(monkeypatch):
     # 23422659 (resolved, no parent) absorbed 23403674, a version of another
     # deposit, in a daily merge: it carries that record's links and its

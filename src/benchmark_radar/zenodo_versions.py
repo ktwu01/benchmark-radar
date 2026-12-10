@@ -283,6 +283,29 @@ def carried_concept(item: dict[str, Any]) -> str | None:
     return None
 
 
+def named_parents(item: dict[str, Any]) -> frozenset[str]:
+    """Every concept record a ``version_of`` entry on this row names.
+
+    Unlike `carried_concept`, entries a merge brought in count: a concept row
+    that absorbed one of its own versions in a daily merge keeps only that
+    version's entry, and the entry is what names the row as a concept
+    (#1367). Use it only to recognize a parent record itself.
+    """
+    parents = set()
+    for doi, concept in (item.get("version_of") or {}).items():
+        record = zenodo_record_id(doi)
+        parent = zenodo_record_id(concept)
+        if (
+            record
+            and parent
+            and parent != record
+            and ZENODO_DOI_PREFIX in str(doi).casefold()
+            and ZENODO_DOI_PREFIX in str(concept).casefold()
+        ):
+            parents.add(parent)
+    return frozenset(parents)
+
+
 def _linked_concept(
     item: dict[str, Any], concepts: frozenset[str], unresolved: frozenset[str]
 ) -> str | None:
@@ -346,10 +369,18 @@ def deposit_groups(
     """
     items = list(items)
     concepts = frozenset(concept for item in items if (concept := carried_concept(item)))
+    # A parent named by any retained version_of entry is a concept, even when
+    # the only row naming it is the parent's own (it absorbed that version).
+    # This only recognizes the parent record itself: it is not added to the
+    # concepts a stored link may point to, so an absorbed version's parent is
+    # never assigned to an unrelated survivor.
+    parents = frozenset().union(*(named_parents(item) for item in items))
     groups: dict[str, str] = {}
     for item in items:
         record = own_zenodo_record(item)
         deposit = record_deposit(item, concepts, version_map)
+        if record and not deposit and record in parents:
+            deposit = record
         if record and deposit:
             groups[record] = deposit
     return groups
