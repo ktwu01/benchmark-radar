@@ -2520,6 +2520,17 @@ def test_same_day_merge_keeps_both_versions_of_one_deposit():
         "https://doi.org/10.5281/zenodo.20965124",
         "https://doi.org/10.5281/zenodo.23882695",
     }
+    # The folded-in version keeps its record page address through this id.
+    assert item["absorbed_source_ids"] == ["10.5281/zenodo.20965124"]
+    # A later pass that sees only the newer version keeps it, and one that
+    # sees the older version again on its own does not list it as absorbed.
+    again = merge_snapshots(merged, version("23882695", 2))
+    [item] = again["evidence_items"]
+    assert item["absorbed_source_ids"] == ["10.5281/zenodo.20965124"]
+    back = merge_snapshots(merged, version("20965124", 2))
+    [item] = back["evidence_items"]
+    assert item["source_id"] == "10.5281/zenodo.20965124"
+    assert item["absorbed_source_ids"] == ["10.5281/zenodo.23882695"]
 
 
 def test_a_refresh_of_the_same_record_keeps_versions_folded_into_it():

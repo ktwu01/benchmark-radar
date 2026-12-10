@@ -524,13 +524,21 @@ def write_record_pages(
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(page, encoding="utf-8")
     # Imported here because record_aliases builds on this module's page frame.
-    from .record_aliases import alias_html, alias_targets
+    from .record_aliases import absorbed_targets, alias_html, alias_targets
 
-    aliases = alias_targets(assigned, {slug for slug, _ in assigned} | dict(directories).keys())
+    written = {slug for slug, _ in assigned} | dict(directories).keys()
+    aliases = alias_targets(assigned, written)
     for alias, records in aliases.items():
         page_dir = staging / alias
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(alias_html(alias, records), encoding="utf-8")
+    absorbed = absorbed_targets(assigned, written | aliases.keys())
+    for alias, (label, records) in absorbed.items():
+        page_dir = staging / alias
+        page_dir.mkdir(parents=True, exist_ok=True)
+        (page_dir / "index.html").write_text(
+            alias_html(alias, records, label=label), encoding="utf-8"
+        )
     (staging / CHROME_SCRIPT.removeprefix(RECORDS_PATH)).write_text(
         chrome_script(site_source_dir), encoding="utf-8"
     )
@@ -547,7 +555,7 @@ def write_record_pages(
     )
     return {
         "page_count": len(assigned),
-        "alias_count": len(aliases),
+        "alias_count": len(aliases) + len(absorbed),
         "output_dir": output_dir,
         "sitemap": sitemap,
     }

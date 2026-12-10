@@ -728,6 +728,22 @@ def _combined_metrics(by_source: dict[str, dict[str, float]]) -> dict[str, float
     return combined
 
 
+def _absorbed_source_ids(previous: dict[str, Any], item: dict[str, Any]) -> list[str]:
+    """Source ids of the same source that ``item`` stands for after a merge.
+
+    Both rows' earlier absorptions carry over, and ``previous`` joins them when
+    it is another record of the same source. The id ``item`` itself carries is
+    never listed: its own page exists.
+    """
+    ids = set(item.get("absorbed_source_ids") or [])
+    if previous.get("source") == item.get("source"):
+        ids |= set(previous.get("absorbed_source_ids") or [])
+        if previous.get("source_id"):
+            ids.add(str(previous["source_id"]))
+    ids.discard(str(item.get("source_id") or ""))
+    return sorted(ids)
+
+
 def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
     """Union two passes over the same UTC day into one snapshot.
 
@@ -793,6 +809,16 @@ def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[
                     }
                 ),
             }
+        if previous is not None:
+            # A same-source row folded into another, such as an earlier
+            # version of one Zenodo deposit seen in the same day (#1367),
+            # leaves no row of its own, so its record page would vanish. Keep
+            # its source id so the page builder can leave its address in place.
+            absorbed = _absorbed_source_ids(previous, item)
+            if absorbed or item.get("absorbed_source_ids"):
+                item = {**item, "absorbed_source_ids": absorbed}
+                if not absorbed:
+                    item.pop("absorbed_source_ids")
         if previous is not None and (
             previous["source"] != item["source"] or len(item.get("contributing_sources") or []) > 1
         ):
