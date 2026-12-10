@@ -136,3 +136,11 @@ def test_featured_areas_link_no_closed_upstream_pr(showcase: str):
     """Upstream Terminal-Bench Science PR links appear only in the fine-print credits."""
     featured = showcase.split('<section class="sc-fine"')[0]
     assert "terminal-bench-science/pull/" not in featured
+
+
+def test_buy_bar_starts_hidden_and_offers_both_asks(showcase: str):
+    """Without the script the bar never shows; when it does, it carries both mail asks."""
+    bar = re.search(r"<nav class=\"sc-buybar\"[^>]*>.*?</nav>", showcase, re.S).group(0)
+    assert " hidden " in bar.split(">")[0] + " "
+    for mail in (LICENSE_MAIL, PILOT_MAIL):
+        assert mailto(mail).replace("&", "&amp;") in bar

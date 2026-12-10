@@ -60,3 +60,22 @@
     toggle.textContent = paused ? "Resume" : "Pause";
   });
 })();
+
+// The buy bar: visible once the hero has scrolled away, hidden again while the
+// closing CTA (which has the same two buttons) is on screen.
+(() => {
+  const bar = document.querySelector("[data-buybar]");
+  const hero = document.querySelector("[data-hero]");
+  const cta = document.querySelector("[data-cta]");
+  if (!bar || !hero || !("IntersectionObserver" in window)) return;
+  const seen = new Map([[hero, true], [cta, false]]);
+  const update = () => {
+    bar.hidden = seen.get(hero) || Boolean(seen.get(cta));
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => seen.set(entry.target, entry.isIntersecting));
+    update();
+  });
+  observer.observe(hero);
+  if (cta) observer.observe(cta);
+})();

@@ -39,12 +39,11 @@ from .site_shell import breadcrumb_schema, esc
 
 SHOWCASE_PATH = "/showcase/"
 HERO_EYEBROW = "For AI labs building coding agents"
-HERO_TITLE = "Private evaluation tasks for AI agents that write scientific code"
+HERO_TITLE = "Private agent tasks for scientific code"
 HERO_LEDE = (
-    "We build and license verified agent tasks from real climate, hydrology and "
-    "Earth-system model code. Each task ships as a Docker environment with a deterministic "
-    "verifier that checks the physics, not just the build. License our 60-task suite, or "
-    "commission tasks in your own domain."
+    "60 unreleased tasks from six Earth system models, each graded by a deterministic "
+    "physics verifier. License the suite today, or commission tasks built from your "
+    "codebase."
 )
 SHOWCASE_TITLE = f"{HERO_TITLE} · Benchmark Radar"
 SHOWCASE_DESCRIPTION = HERO_LEDE
@@ -125,7 +124,7 @@ LICENSE_MAIL = Mail(
     ),
 )
 PILOT_MAIL = Mail(
-    label="Scope a 5-task pilot",
+    label="Commission tasks",
     subject="Custom task pilot inquiry",
     body=(
         "Hi Koutian,\n\n"
@@ -142,7 +141,7 @@ PILOT_MAIL = Mail(
 PROOF_STRIP: tuple[tuple[str, str, str, str], ...] = (
     (
         "~50%",
-        "of frontier agent runs fail the sample task below",
+        "of frontier agent runs fail our one public sample task (33 tests)",
         "#sample-task",
         "See the task",
     ),
@@ -548,7 +547,7 @@ def _hero() -> str:
         f"<li><strong>{esc(figure)}</strong>{esc(label)}{_a(source_label, href, 'sc-src')}</li>"
         for figure, label, href, source_label in PROOF_STRIP
     )
-    return f"""<header class="sc-hero">
+    return f"""<header class="sc-hero" data-hero>
   <div class="sc-hero-rings" aria-hidden="true"></div>
   <p class="sc-eyebrow">{esc(HERO_EYEBROW)}</p>
   <h1>{esc(HERO_TITLE)}</h1>
@@ -678,7 +677,7 @@ def _sample() -> str:
     </li>
     <li class="sc-step">
       <p class="sc-step-label"><span>4</span>The result</p>
-      <p class="sc-result">Frontier agents pass about half the runs:
+      <p class="sc-result">On this one task, frontier agents pass about half their runs:
       <strong>2 of 4</strong></p>
       <table class="sc-trials">
         <thead><tr><th scope="col">Agent</th><th scope="col">Run 1</th>
@@ -766,15 +765,15 @@ def _readers() -> str:
 CTA_PROOF: tuple[str, ...] = (
     "60 private ESM-Bench tasks from 6 Earth system model codebases",
     "Every delivered task graded by a deterministic pytest verifier",
-    "A sample task you can open: a 33-test check that water and energy are conserved",
-    "Frontier agents pass about half the runs on it",
+    "A sample task you can open, with a 33-test check that water and energy are "
+    "conserved; frontier agents fail about half their runs on that one task",
     "Built by the team behind Benchmark Radar, used by 300+ users",
 )
 
 
 def _cta() -> str:
     proof = "".join(f"<li>{esc(item)}</li>" for item in CTA_PROOF)
-    return f"""<section class="sc-cta" aria-labelledby="cta-heading">
+    return f"""<section class="sc-cta" aria-labelledby="cta-heading" data-cta>
   <div class="sc-cta-copy">
     <h2 id="cta-heading">Find out where your agents break</h2>
     <p>Send a line about your agents and your domain. You will get back either an ESM-Bench
@@ -803,6 +802,19 @@ def _fine_print() -> str:
 </section>"""
 
 
+def _buy_bar() -> str:
+    """A compact buy bar, shown by showcase.js once the hero is out of view.
+
+    It is showcase-only (the shared header is untouched), starts hidden so it
+    never shows without the script, hides again while the closing CTA is on
+    screen, and the page reserves its height at the bottom so it covers nothing.
+    """
+    return f"""<nav class="sc-buybar" data-buybar hidden aria-label="Buy">
+  {_mail_button(LICENSE_MAIL, "sc-button sc-button-small")}
+  {_mail_button(PILOT_MAIL, "sc-button sc-button-ghost sc-button-small")}
+</nav>"""
+
+
 def showcase_body() -> str:
     return f"""<div class="sc">
 <div class="sc-first">
@@ -813,11 +825,11 @@ def showcase_body() -> str:
 {_hero()}
 </div>
 
-{_problem()}
-
 {_offer()}
 
 {_sample()}
+
+{_problem()}
 
 {_domains()}
 
@@ -826,6 +838,7 @@ def showcase_body() -> str:
 {_cta()}
 
 {_fine_print()}
+{_buy_bar()}
 </div>"""
 
 

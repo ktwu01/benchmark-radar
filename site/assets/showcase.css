@@ -2,7 +2,8 @@
    dashboard tokens in styles.css, so the page reads as part of the site. */
 .blog-page .blog-view.sc-view {
   max-width: 1120px;
-  padding: var(--space-4) var(--space-4) 4rem;
+  /* The bottom padding leaves room for the sticky buy bar. */
+  padding: var(--space-4) var(--space-4) 6rem;
 }
 
 .sc {
@@ -737,6 +738,45 @@
 
 .sc-radar-nums dd {
   margin: 0;
+}
+
+/* ---- Sticky buy bar (showcase only) ---- */
+.sc-buybar {
+  position: fixed;
+  z-index: 15;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: 0 10px 30px rgb(15 47 54 / 18%);
+}
+
+.sc-buybar[hidden] {
+  display: none;
+}
+
+.sc .sc-button-small {
+  min-height: 40px;
+  padding: 0.35rem 1rem;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .sc-buybar {
+    right: 8px;
+    left: 8px;
+    bottom: 8px;
+    justify-content: center;
+    max-width: none;
+    border-radius: 16px;
+  }
 }
 
 /* ---- CTA ---- */
