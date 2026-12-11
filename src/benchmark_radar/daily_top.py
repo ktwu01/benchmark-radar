@@ -272,6 +272,48 @@ def _blurb(bullet: str) -> str:
     return match.group(1) if match else text
 
 
+# A Chinese sentence ends at a full-width stop with no space after it; an ASCII
+# stop still needs a space or the end, so 12.5 is not a sentence break.
+_FIRST_SENTENCE_ZH = re.compile(r"^(.+?(?:[。！？]|[.!?](?=\s|$)))")
+
+
+def _blurb_zh(bullet: str) -> str:
+    """The Chinese bullet's first sentence, the counterpart of ``_blurb``."""
+    text = " ".join(bullet.split())
+    match = _FIRST_SENTENCE_ZH.match(text)
+    return match.group(1) if match else text
+
+
+def _zh_blurbs_by_url(snapshot: dict[str, Any]) -> dict[str, str]:
+    """Map each briefing-cited URL to its Chinese blurb, when the day has one.
+
+    ``bullets_zh`` mirrors ``bullets`` by position (snapshot validation holds
+    the counts equal), so the bullet that picks a card also names its zh
+    rendering. A day without a zh translation maps nothing, and the card
+    carries no ``blurb_zh`` rather than an English stand-in.
+    """
+    briefing = snapshot.get("briefing") or {}
+    bullets = briefing.get("bullets") or []
+    bullets_zh = briefing.get("bullets_zh") or []
+    if briefing.get("generator") != _MODEL_BRIEFING or len(bullets_zh) != len(bullets):
+        return {}
+    citations = {str(entry.get("id")): entry for entry in briefing.get("citations") or []}
+    blurbs: dict[str, str] = {}
+    for bullet, bullet_zh in zip(bullets, bullets_zh, strict=True):
+        url = str((_citation(str(bullet), citations) or {}).get("url") or "")
+        zh = _blurb_zh(str(bullet_zh or ""))
+        if url and zh and url not in blurbs:
+            blurbs[url] = zh
+    return blurbs
+
+
+def _citation(bullet: str, citations: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    """The first cited evidence entry of a bullet ("Evidence: E014.")."""
+    match = _EVIDENCE_IDS.search(bullet)
+    ids = re.findall(r"\b[A-Z]\d+\b", match.group(1)) if match else []
+    return next((citations[i] for i in ids if i in citations), None)
+
+
 def briefing_items(snapshot: dict[str, Any]) -> list[tuple[dict[str, Any], str]]:
     """Return (evidence item, blurb) for each briefing bullet, in briefing order.
 
@@ -287,11 +329,9 @@ def briefing_items(snapshot: dict[str, Any]) -> list[tuple[dict[str, Any], str]]
     picked: list[tuple[dict[str, Any], str]] = []
     seen: set[str] = set()
     for bullet in briefing.get("bullets") or []:
-        match = _EVIDENCE_IDS.search(str(bullet))
-        ids = re.findall(r"\b[A-Z]\d+\b", match.group(1)) if match else []
-        citation = next((citations[i] for i in ids if i in citations), None)
+        citation = _citation(str(bullet), citations)
         url = str((citation or {}).get("url") or "")
-        if not url or url in seen:
+        if not citation or not url or url in seen:
             continue
         seen.add(url)
         item = by_url.get(url) or {
@@ -307,8 +347,9 @@ def _card(
     item: dict[str, Any],
     blurb: str,
     creators: dict[str, list[str]],
+    blurb_zh: str = "",
 ) -> dict[str, Any]:
-    return {
+    card = {
         "title": item.get("title"),
         "url": item.get("url"),
         "source": item.get("source"),
@@ -318,6 +359,9 @@ def _card(
         "authors": creators["authors"],
         "affiliations": creators["affiliations"],
     }
+    if blurb_zh:
+        card["blurb_zh"] = blurb_zh
+    return card
 
 
 def build_share_block(
@@ -347,10 +391,21 @@ def build_share_block(
     # content. A later pass only appends benchmarks the day had not carded.
     kept = [dict(card) for card in (previous or {}).get("cards") or [] if card.get("url")]
     carded = {card["url"] for card in kept}
+    zh_blurbs = _zh_blurbs_by_url(snapshot)
+    # A kept card gains its Chinese blurb when a later pass has one; the
+    # English card, which may be posted already, does not change.
+    for card in kept:
+        if not card.get("blurb_zh") and zh_blurbs.get(card["url"]):
+            card["blurb_zh"] = zh_blurbs[card["url"]]
     if fetch is None or fetch_text is None:
         fetch, fetch_text = budgeted_fetchers()
     cards = kept + [
-        _card(item, blurb, resolve_creators(item, fetch=fetch, fetch_text=fetch_text))
+        _card(
+            item,
+            blurb,
+            resolve_creators(item, fetch=fetch, fetch_text=fetch_text),
+            zh_blurbs.get(str(item.get("url") or ""), ""),
+        )
         for item, blurb in picked
         if item.get("url") not in carded
     ]
@@ -366,6 +421,21 @@ def build_share_block(
 def card_image_name(index: int) -> str:
     """File name of the ``index``-th (1-based) card in the day's folder."""
     return f"card-{index:02d}.png"
+
+
+def card_image_name_zh(index: int) -> str:
+    """File name of the ``index``-th (1-based) Chinese card in the day's folder."""
+    return f"card-{index:02d}-zh.png"
+
+
+def zh_top_ready(cards: list[dict[str, Any]]) -> bool:
+    """True when every card in the top image has a Chinese blurb.
+
+    The renderer draws ``top3-zh.png`` only then, because a mixed image would
+    put English blurbs under a Chinese heading; links to it use the same test.
+    """
+    top = cards[:DEFAULT_LIMIT]
+    return bool(top) and all(card.get("blurb_zh") for card in top)
 
 
 def daily_image_url(date: str, name: str) -> str:

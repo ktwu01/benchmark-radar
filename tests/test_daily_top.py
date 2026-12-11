@@ -652,3 +652,143 @@ def test_a_hidden_copy_is_never_a_share_card_pick():
     )
     selected = select_top_items(_days(copy, earlier=[original]), "2026-10-23")
     assert selected == []
+
+
+# --- Chinese share cards (issue #1538) --------------------------------------
+
+
+def _zh_day(*items, bullets, bullets_zh):
+    days = _briefed_day(*items, bullets=bullets)
+    days[-1]["briefing"]["bullets_zh"] = bullets_zh
+    return days
+
+
+def _no_lookup():
+    return {"fetch": _fetcher({}), "fetch_text": lambda u, **_: ""}
+
+
+def test_each_card_carries_the_chinese_first_sentence_of_its_own_bullet():
+    first, second = _item("First", 1), _item("Second", 2)
+    days = _zh_day(
+        first,
+        second,
+        bullets=[
+            "Second tests y at 12.5%. Why it matters: z. Evidence: E002. High confidence.",
+            "Second again. Evidence: E002.",
+            "First tests x. Evidence: E001.",
+        ],
+        bullets_zh=[
+            "Second 以 12.5% 测试 y。Why it matters: z。Evidence: E002. High confidence.",
+            "再次提到 Second。Evidence: E002.",
+            "First 测试 x。Evidence: E001.",
+        ],
+    )
+    block = build_share_block(days, "2026-10-23", **_no_lookup())
+    # A bullet that cites an already-carded benchmark does not shift the pairing.
+    assert [(card["title"], card["blurb_zh"]) for card in block["cards"]] == [
+        ("Second", "Second 以 12.5% 测试 y。"),
+        ("First", "First 测试 x。"),
+    ]
+
+
+def test_a_day_without_a_chinese_briefing_has_no_blurb_zh():
+    days = _briefed_day(_item("Only", 1), bullets=["Only tests x. Evidence: E001."])
+    block = build_share_block(days, "2026-10-23", **_no_lookup())
+    # Never an English stand-in under the Chinese key.
+    assert "blurb_zh" not in block["cards"][0]
+
+
+def test_a_kept_card_gains_its_chinese_blurb_without_changing_its_english_one():
+    first = _item("First", 1)
+    days = _zh_day(first, bullets=["First tests x. Evidence: E001."], bullets_zh=["First 测试 x。"])
+    previous = {"cards": [{"url": first["url"], "title": "First", "blurb": "Posted text."}]}
+    block = build_share_block(days, "2026-10-23", previous=previous, **_no_lookup())
+    assert block["cards"][0]["blurb"] == "Posted text."
+    assert block["cards"][0]["blurb_zh"] == "First 测试 x。"
+
+
+def _zh_cards(count, *, zh=True):
+    snapshot = _snapshot_with_cards(count)
+    for card in snapshot["share"]["cards"]:
+        if zh:
+            card["blurb_zh"] = "测试智能体在长程任务中的记忆，覆盖 12 个领域。"
+    return snapshot
+
+
+_CJK_FONTS = share.cjk_font_paths()
+needs_cjk = pytest.mark.skipif(_CJK_FONTS is None, reason="no CJK font installed")
+
+
+@needs_cjk
+def test_chinese_images_are_rendered_beside_the_english_ones(tmp_path):
+    written = share.render_day(_zh_cards(4), tmp_path)
+    names = [path.name for path in written]
+    assert names[:5] == ["top3.png", "card-01.png", "card-02.png", "card-03.png", "card-04.png"]
+    assert names[5:] == [
+        "top3-zh.png",
+        "card-01-zh.png",
+        "card-02-zh.png",
+        "card-03-zh.png",
+        "card-04-zh.png",
+    ]
+    with Image.open(tmp_path / "top3-zh.png") as image:
+        assert image.size == (1080, 1350)
+    with Image.open(tmp_path / "card-01-zh.png") as image:
+        assert image.size == (1200, 630)
+    assert (tmp_path / "card-01-zh.png").read_bytes() != (tmp_path / "card-01.png").read_bytes()
+
+
+@needs_cjk
+def test_a_top_image_with_one_english_only_card_has_no_chinese_version(tmp_path):
+    snapshot = _zh_cards(3)
+    del snapshot["share"]["cards"][1]["blurb_zh"]
+    names = [path.name for path in share.render_day(snapshot, tmp_path)]
+    assert "top3-zh.png" not in names
+    assert "card-02-zh.png" not in names
+    assert {"card-01-zh.png", "card-03-zh.png"} <= set(names)
+
+
+def test_without_a_cjk_font_only_the_english_images_are_rendered(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(share, "cjk_font_paths", lambda: None)
+    names = [path.name for path in share.render_day(_zh_cards(2), tmp_path)]
+    assert names == ["top3.png", "card-01.png", "card-02.png"]
+    assert "fonts-noto-cjk" in capsys.readouterr().err
+
+
+def test_cards_without_blurb_zh_render_no_chinese_images(tmp_path):
+    names = [path.name for path in share.render_day(_zh_cards(2, zh=False), tmp_path)]
+    assert not any(name.endswith("-zh.png") for name in names)
+
+
+@needs_cjk
+def test_chinese_text_wraps_by_width_without_spaces():
+    face = share.Faces(_CJK_FONTS)(22)
+    text = "评估智能体在长程任务中保持记忆的能力" * 6
+    lines = share._wrap(text, face, 400, 10, keep_cjk=True)
+    assert len(lines) > 1
+    assert all(face.getlength(line) <= 400 for line in lines)
+    # Nothing is dropped: the CJK text survives, unlike the English images.
+    assert "".join(lines) == text
+
+
+def test_chinese_mode_keeps_cjk_characters():
+    assert share._plain("Vivien Jiaqian Zhu 朱佳谦", keep_cjk=True) == "Vivien Jiaqian Zhu 朱佳谦"
+
+
+def test_social_checklist_lists_the_chinese_images_and_text():
+    block = _zh_cards(2)["share"]
+    section = render_social_section(
+        "insight", "repo", [], [{"name": "X"}], share=block, insight_zh="今天的中文要点。"
+    )
+    base = "https://cards.benchmark-radar.org/daily/2026-10-23"
+    assert f"({base}/top3-zh.png)" in section
+    for index in (1, 2):
+        assert f"({base}/card-0{index}-zh.png)" in section
+    assert "测试智能体在长程任务中的记忆" in section
+    assert "今天的中文要点。" in section
+
+
+def test_social_checklist_links_no_chinese_image_that_was_not_rendered():
+    block = _zh_cards(2, zh=False)["share"]
+    section = render_social_section("insight", "repo", [], [{"name": "X"}], share=block)
+    assert "-zh.png" not in section

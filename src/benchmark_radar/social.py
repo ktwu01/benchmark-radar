@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-from .daily_top import card_image_name, daily_image_url
+from .daily_top import card_image_name, card_image_name_zh, daily_image_url, zh_top_ready
 
 SECTION_HEADING = "## 🗣 Daily social post"
 
@@ -80,18 +80,19 @@ def _plain(text: str) -> str:
     return " ".join(re.sub(r"<[^>]+>", " ", text).split())
 
 
-def _card_text(card: dict) -> list[str]:
+def _card_text(card: dict, *, zh: bool = False) -> list[str]:
     """Return a card's full text as a fenced block, so it can be copied whole.
 
     The drawn card cuts the title, author list and summary to fit; the poster
-    needs the uncut text to paste beside the image.
+    needs the uncut text to paste beside the image. ``zh`` swaps in the
+    Chinese blurb.
     """
     published = str(card.get("published_at") or "")[:10]
     rows = [
         _plain(str(card.get("title") or "")),
         _plain(", ".join(str(name) for name in card.get("authors") or [])),
         _plain("; ".join(str(name) for name in card.get("affiliations") or [])),
-        _plain(str(card.get("blurb") or "")),
+        _plain(str(card.get("blurb_zh" if zh else "blurb") or "")),
         " · ".join(part for part in (str(card.get("source") or ""), published) if part),
         str(card.get("url") or ""),
     ]
@@ -150,6 +151,23 @@ def build_insight_sentence(items: list[dict]) -> str:
     return (
         f"Today's radar surfaced {len(items)} {noun} across {sources}; "
         f"top signal: {title} ({source}, {score:.0f}/{score_max:.0f})."
+    )
+
+
+def build_insight_sentence_zh(items: list[dict]) -> str:
+    """The Chinese counterpart of ``build_insight_sentence``, from the same facts."""
+    if not items:
+        return "今天雷达没有收录新的 benchmark 条目。"
+    source_counts = Counter(str(item.get("source") or "unknown") for item in items)
+    sources = "、".join(source for source, _ in source_counts.most_common())
+    top = max(items, key=lambda item: float(item.get("total_score") or 0.0))
+    title = str(top.get("title") or "untitled").strip()
+    source = str(top.get("source") or "unknown")
+    score = float(top.get("total_score") or 0.0)
+    score_max = float(top.get("score_max") or 100.0)
+    return (
+        f"今天雷达从 {sources} 收录了 {len(items)} 条新条目；"
+        f"最强信号：{title}（{source}，{score:.0f}/{score_max:.0f}）。"
     )
 
 
@@ -277,6 +295,7 @@ def render_social_section(
     post_sample: str | None = None,
     today: date | None = None,
     share: dict | None = None,
+    insight_zh: str | None = None,
 ) -> str:
     """Render the "Daily social post" section for today's radar run."""
     lines = [
@@ -312,6 +331,7 @@ def render_social_section(
                     "",
                 ]
             )
+        lines.extend(_chinese_images(share))
     lines += [
         "Ready-to-post material for today. Rephrase per platform; the two "
         "sentences below are the factual core.",
@@ -321,6 +341,8 @@ def render_social_section(
         f"**Repo change:** {_escape(repo_sentence)}",
         "",
     ]
+    if insight_zh:
+        lines.extend([f"**Benchmark 动态：** {_escape(insight_zh)}", ""])
     if commit_subjects:
         lines.extend(["_Latest commits:_", ""])
         lines.extend(f"- {_escape(subject)}" for subject in commit_subjects)
@@ -381,3 +403,36 @@ def render_social_section(
                 lines.append(f"- [ ] {_escape(name)}")
     lines.append("")
     return "\n".join(lines)
+
+
+def _chinese_images(share: dict) -> list[str]:
+    """The Chinese images and card text, for the cards that have ``blurb_zh``.
+
+    The renderer draws exactly these files (issue #1538), so no link here
+    points at an image that was never made.
+    """
+    cards = share.get("cards") or []
+    if not any(card.get("blurb_zh") for card in cards):
+        return []
+    day = str(share["date"])
+    lines = ["**中文图片** (Chinese images for WeChat, Xiaohongshu and Chinese X posts):", ""]
+    if zh_top_ready(cards):
+        top = daily_image_url(day, "top3-zh.png")
+        lines.extend([f"[![{day} 今日 benchmark]({top})]({top})", ""])
+    for index, card in enumerate(cards, start=1):
+        if not card.get("blurb_zh"):
+            continue
+        raw = _plain(str(card.get("title") or "")) or "untitled"
+        title = _escape(re.sub(r"([\\\[\]])", r"\\\1", raw))
+        url = daily_image_url(day, card_image_name_zh(index))
+        lines.extend(
+            [
+                f"{index}. [{title}]({url})",
+                "",
+                *_card_text(card, zh=True),
+                "",
+                f"[![{title}]({url})]({url})",
+                "",
+            ]
+        )
+    return lines

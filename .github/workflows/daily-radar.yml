@@ -209,6 +209,10 @@ jobs:
           cache: pip
       - name: Install
         run: python -m pip install '.[dev]'
+      # Issue #1538: the Chinese images (top3-zh.png, card-NN-zh.png) need a
+      # CJK face; without one the renderer skips them with a warning.
+      - name: Install CJK fonts for the Chinese share images
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       # The briefing's benchmarks, or the radar-score top 3 on a day without a
       # model briefing, and who made them. Cards an earlier pass recorded are
       # kept as they are, so a rerun never changes a posted card. The block is

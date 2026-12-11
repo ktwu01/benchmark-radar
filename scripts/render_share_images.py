@@ -11,6 +11,10 @@ here reads the network, so a snapshot always renders the same images. Output:
   and Discord all show uncropped on a phone.
 - card-NN.png: one 1200x630 card per benchmark in the block, the size X and
   most chat apps use for a link preview.
+- top3-zh.png and card-NN-zh.png: the same images with the Chinese blurb
+  (``blurb_zh``), for each card that carries one. They need a CJK font (Noto
+  Sans CJK in CI); without one they are skipped with a warning, because
+  DejaVu would draw every Chinese character as an empty box.
 
 With ``--catalog site/data/benchmark-index.json`` it renders one 1200x630
 card per catalog benchmark instead, named ``<slug>.png``, in the look of the
@@ -32,10 +36,15 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 from benchmark_radar.cards import benchmark_card_name
-from benchmark_radar.daily_top import DEFAULT_LIMIT, card_image_name
+from benchmark_radar.daily_top import (
+    DEFAULT_LIMIT,
+    card_image_name,
+    card_image_name_zh,
+    zh_top_ready,
+)
 from benchmark_radar.site_pages import _SAFE_SLUG
 from benchmark_radar.site_shell import SOURCE_LABELS
 
@@ -60,6 +69,7 @@ from generate_og_image import (  # noqa: E402
     font,
     mono,
 )
+from share_fonts import ENGLISH, CjkFonts, Faces, Font, cjk_font_paths  # noqa: E402
 
 WATERMARK = "benchmark-radar.org"
 MARGIN = 64
@@ -70,19 +80,23 @@ CARD_SIZE = (1200, 630)
 # reader nothing. The topical categories after them (agentic, multimodal) do.
 GENERIC_CATEGORIES = frozenset({"benchmark", "evaluation", "dataset", "uncategorized"})
 
-# The images are English only and DejaVu has no CJK glyphs, so "Vivien Jiaqian
-# Zhu 朱佳谦" would end in empty boxes.
+# The English images use DejaVu, which has no CJK glyphs, so "Vivien Jiaqian
+# Zhu 朱佳谦" would end in empty boxes there. The Chinese images use a CJK face
+# and keep these characters.
 _CJK = re.compile(r"[　-ヿ㐀-鿿가-힯＀-￯]+")
+# One wrap unit: a single CJK character (Chinese has no spaces between words),
+# a run of other non-space characters, or a run of spaces.
+_WRAP_TOKEN = re.compile(r"[　-ヿ㐀-鿿가-힯＀-￯]|[^\s　-ヿ㐀-鿿가-힯＀-￯]+|\s+")
 
-Font = ImageFont.FreeTypeFont | ImageFont.ImageFont
 
-
-def _plain(text: str) -> str:
+def _plain(text: str, *, keep_cjk: bool = False) -> str:
     # DataCite descriptions arrive as escaped HTML ("&lt;h3&gt;Recommended
     # Citation"), sometimes escaped twice.
     for _ in range(2):
         text = html.unescape(text)
     text = " ".join(re.sub(r"<[^>]+>", " ", text).split())
+    if keep_cjk:
+        return text
     latin = " ".join(_CJK.sub(" ", text).split())
     return latin or text
 
@@ -103,9 +117,13 @@ def _fit(text: str, face: Font, width: int) -> str:
     return text[:low].rstrip(" ,·;:-") + "…"
 
 
-def _wrap(text: str, face: Font, width: int, max_lines: int) -> list[str]:
+def _wrap(
+    text: str, face: Font, width: int, max_lines: int, *, keep_cjk: bool = False
+) -> list[str]:
     if max_lines <= 0:
         return []
+    if keep_cjk:
+        return _wrap_cjk(_plain(text, keep_cjk=True), face, width, max_lines)
     words = _plain(text).split(" ")
     lines: list[str] = []
     current = ""
@@ -129,9 +147,33 @@ def _wrap(text: str, face: Font, width: int, max_lines: int) -> list[str]:
     return [_fit(line, face, width) for line in lines[:max_lines]]
 
 
-def _names(values: list[str], limit: int) -> str:
+def _wrap_cjk(text: str, face: Font, width: int, max_lines: int) -> list[str]:
+    """Wrap by measured width at any CJK character or space, not only at spaces."""
+    tokens = _WRAP_TOKEN.findall(text)
+    lines: list[str] = []
+    current = ""
+    for index, token in enumerate(tokens):
+        if token.isspace():
+            token = " "
+        trial = (current + token).lstrip()
+        if face.getlength(trial.rstrip()) <= width:
+            current = trial
+            continue
+        # As in _wrap, the last line takes the rest so _fit ends it in "…".
+        if len(lines) == max_lines - 1:
+            current = (current + "".join(tokens[index:])).strip()
+            break
+        if current.strip():
+            lines.append(current.strip())
+        current = "" if token == " " else token
+    if current.strip():
+        lines.append(current.strip())
+    return [_fit(line, face, width) for line in lines[:max_lines]]
+
+
+def _names(values: list[str], limit: int, *, keep_cjk: bool = False) -> str:
     shown = ", ".join(values[:limit])
-    return _plain(f"{shown} et al." if len(values) > limit else shown)
+    return _plain(f"{shown} et al." if len(values) > limit else shown, keep_cjk=keep_cjk)
 
 
 def _institutions(values: list[str], face: Font, width: int) -> str:
@@ -142,20 +184,21 @@ def _institutions(values: list[str], face: Font, width: int) -> str:
     return _fit(shown, face, width - round(face.getlength(more))) + more
 
 
-def _day(value: Any) -> str:
+def _day(value: Any, *, zh: bool = False) -> str:
     try:
-        return date.fromisoformat(str(value or "")[:10]).strftime("%b %-d, %Y")
+        day = date.fromisoformat(str(value or "")[:10])
     except ValueError:
         return ""
+    return f"{day.year}年{day.month}月{day.day}日" if zh else day.strftime("%b %-d, %Y")
 
 
-def _meta_line(card: dict[str, Any]) -> str:
+def _meta_line(card: dict[str, Any], *, zh: bool = False) -> str:
     topics = [
         str(name).replace("_", " ")
         for name in card.get("categories") or []
         if str(name).casefold() not in GENERIC_CATEGORIES
     ]
-    parts = [str(card.get("source") or ""), _day(card.get("published_at")), *topics[:2]]
+    parts = [str(card.get("source") or ""), _day(card.get("published_at"), zh=zh), *topics[:2]]
     return " · ".join(part for part in parts if part)
 
 
@@ -170,33 +213,37 @@ def _block(
     title_size: int,
     title_lines: int,
     scale: float = 1.0,
+    faces: Faces = ENGLISH,
 ) -> None:
     """Draw one benchmark from ``y`` down, no lower than ``bottom``."""
+    zh = faces.zh
     body = round(22 * scale)
     step = round(body * 1.33)
-    title_face = font(title_size, bold=True)
-    for line in _wrap(str(card.get("title") or ""), title_face, width, title_lines):
+    title_face = faces(title_size, bold=True)
+    for line in _wrap(str(card.get("title") or ""), title_face, width, title_lines, keep_cjk=zh):
         draw.text((x, y), line, font=title_face, fill=INK)
         y += round(title_size * 1.27)
     y += round(6 * scale)
     if card.get("authors"):
-        face = font(body + 1)
-        draw.text((x, y), _fit(_names(card["authors"], 3), face, width), font=face, fill=INK)
+        face = faces(body + 1)
+        names = _names(card["authors"], 3, keep_cjk=zh)
+        draw.text((x, y), _fit(names, face, width), font=face, fill=INK)
         y += step + 2
     if card.get("affiliations"):
-        face = font(body + 1, bold=True)
-        text = _fit(_names(card["affiliations"], 2), face, width)
+        face = faces(body + 1, bold=True)
+        text = _fit(_names(card["affiliations"], 2, keep_cjk=zh), face, width)
         draw.text((x, y), text, font=face, fill=TEAL)
         y += step + 2
     y += round(6 * scale)
-    meta = font(round(19 * scale))
+    meta = faces(round(19 * scale))
     meta_height = round(19 * scale) + 8
-    summary = font(body)
+    summary = faces(body)
     lines = max(0, (bottom - meta_height - y) // step)
-    for line in _wrap(str(card.get("blurb") or ""), summary, width, lines):
+    blurb = card.get("blurb_zh") if zh else card.get("blurb")
+    for line in _wrap(str(blurb or ""), summary, width, lines, keep_cjk=zh):
         draw.text((x, y), line, font=summary, fill=SLATE)
         y += step
-    draw.text((x, y + 8), _meta_line(card), font=meta, fill=SLATE)
+    draw.text((x, y + 8), _meta_line(card, zh=zh), font=meta, fill=SLATE)
 
 
 def _canvas(size: tuple[int, int]) -> tuple[Image.Image, ImageDraw.ImageDraw]:
@@ -222,17 +269,22 @@ def _save(image: Image.Image, draw: ImageDraw.ImageDraw, output: Path) -> Path:
     return output
 
 
-def render_top(cards: list[dict[str, Any]], day: str, output: Path) -> Path:
+def render_top(
+    cards: list[dict[str, Any]], day: str, output: Path, *, faces: Faces = ENGLISH
+) -> Path:
     image, draw = _canvas(TOP_SIZE)
     width = TOP_SIZE[0] - 2 * MARGIN - 70
-    draw.text((MARGIN, 58), "Benchmark Radar", font=font(50, bold=True), fill=INK)
-    heading = f"Top {len(cards)} benchmarks · {_day(day)}"
-    draw.text((MARGIN, 124), heading, font=font(30), fill=TEAL)
+    draw.text((MARGIN, 58), "Benchmark Radar", font=faces(50, bold=True), fill=INK)
+    if faces.zh:
+        heading = f"今日前 {len(cards)} 个 benchmark · {_day(day, zh=True)}"
+    else:
+        heading = f"Top {len(cards)} benchmarks · {_day(day)}"
+    draw.text((MARGIN, 124), heading, font=faces(30), fill=TEAL)
     row_top, row_height = 210, 340
     draw.line([(MARGIN, row_top - 24), (TOP_SIZE[0] - MARGIN, row_top - 24)], fill=LIGHT, width=2)
     for index, card in enumerate(cards):
         top = row_top + index * row_height
-        draw.text((MARGIN, top), str(index + 1), font=font(44, bold=True), fill=TEAL)
+        draw.text((MARGIN, top), str(index + 1), font=faces(44, bold=True), fill=TEAL)
         x = MARGIN + 70
         _block(
             draw,
@@ -244,6 +296,7 @@ def render_top(cards: list[dict[str, Any]], day: str, output: Path) -> Path:
             title_size=34,
             title_lines=2,
             scale=1.2,
+            faces=faces,
         )
         if index < len(cards) - 1:
             divider = top + row_height - 16
@@ -251,18 +304,36 @@ def render_top(cards: list[dict[str, Any]], day: str, output: Path) -> Path:
     return _save(image, draw, output)
 
 
-def render_card(card: dict[str, Any], label: str, output: Path) -> Path:
+def render_card(card: dict[str, Any], label: str, output: Path, *, faces: Faces = ENGLISH) -> Path:
     """One benchmark on a 1200x630 card; ``label`` names where it was featured."""
     image, draw = _canvas(CARD_SIZE)
     width = CARD_SIZE[0] - 2 * MARGIN
-    draw.text((MARGIN, 40), f"Benchmark Radar · {label}", font=font(24, bold=True), fill=TEAL)
+    draw.text((MARGIN, 40), f"Benchmark Radar · {label}", font=faces(24, bold=True), fill=TEAL)
     _block(
-        draw, card, MARGIN, 96, width, CARD_SIZE[1] - 80, title_size=44, title_lines=3, scale=1.3
+        draw,
+        card,
+        MARGIN,
+        96,
+        width,
+        CARD_SIZE[1] - 80,
+        title_size=44,
+        title_lines=3,
+        scale=1.3,
+        faces=faces,
     )
     return _save(image, draw, output)
 
 
-def render_day(snapshot: dict[str, Any], output_dir: Path) -> list[Path]:
+def render_day(
+    snapshot: dict[str, Any],
+    output_dir: Path,
+    *,
+    cjk_fonts: CjkFonts | None = None,
+) -> list[Path]:
+    """Render the day's English images, then the Chinese ones it has text for.
+
+    ``cjk_fonts`` defaults to the first CJK face found on this machine.
+    """
     share = snapshot.get("share") or {}
     cards = share.get("cards") or []
     if not cards:
@@ -272,6 +343,25 @@ def render_day(snapshot: dict[str, Any], output_dir: Path) -> list[Path]:
     written = [render_top(cards[:DEFAULT_LIMIT], day, output_dir / "top3.png")]
     for index, card in enumerate(cards, start=1):
         written.append(render_card(card, label, output_dir / card_image_name(index)))
+    if not any(card.get("blurb_zh") for card in cards):
+        return written
+    cjk_fonts = cjk_fonts or cjk_font_paths()
+    if cjk_fonts is None:
+        print(
+            "::warning title=Chinese share images skipped::no CJK font found; "
+            "install fonts-noto-cjk to render top3-zh.png and card-NN-zh.png",
+            file=sys.stderr,
+        )
+        return written
+    faces = Faces(cjk_fonts)
+    if zh_top_ready(cards):
+        top = cards[:DEFAULT_LIMIT]
+        written.append(render_top(top, day, output_dir / "top3-zh.png", faces=faces))
+    label_zh = f"每日简报 · {_day(day, zh=True)}"
+    for index, card in enumerate(cards, start=1):
+        if card.get("blurb_zh"):
+            output = output_dir / card_image_name_zh(index)
+            written.append(render_card(card, label_zh, output, faces=faces))
     return written
 
 

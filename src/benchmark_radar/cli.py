@@ -32,6 +32,7 @@ from .snapshots import (
 )
 from .social import (
     build_insight_sentence,
+    build_insight_sentence_zh,
     collect_git_changes,
     load_channels,
     load_post_sample,
@@ -732,6 +733,7 @@ def main() -> None:
             post_sample=load_post_sample(args.channels),
             today=now.date(),
             share=share_block,
+            insight_zh=build_insight_sentence_zh(items),
         )
         if args.existing_body and args.existing_body.exists():
             section = merge_checked(section, args.existing_body.read_text(encoding="utf-8"))
