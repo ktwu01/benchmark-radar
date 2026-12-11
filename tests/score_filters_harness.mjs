@@ -299,7 +299,7 @@ const cardSkyline = (benchmarks={},entries=[],catalog=[],cutoff=70,matchingIds=n
 // --- Benchmark Frontier: identity, normalization and dominance ----------------
 const boundedRecord = (max, value, direction = 'higher_is_better') => ({
   slug: 'bounded', name: 'Bounded score', source: 'model_reports',
-  released: '2026-10-16', score_direction: direction, unit: 'score', declared_max: max,
+  released: '2026-10-16', score_direction: direction, metric: 'accuracy', unit: 'score', declared_max: max,
   score_summary: { numeric_count: 1, raw_min: value, raw_max: value,
     display_multiplier: max === 1 ? 100 : 1, display_max: value * (max === 1 ? 100 : 1) },
 });
@@ -309,6 +309,15 @@ assert.equal(buildSkylineModel([fractionRecord], 100).rows[0].score, 76.8);
 assert.equal(buildSkylineModel([boundedRecord(100, 91.27)], 100).rows[0].score, 91.27);
 assert.equal(buildSkylineModel([boundedRecord(1, .2, 'lower_is_better')], 100).rows[0].score, 80);
 assert.equal(buildSkylineModel([{ ...fractionRecord, declared_max: null }], 100).all[0].score, null);
+assert.equal(buildSkylineModel([{ ...fractionRecord, metric: null, unit: null }], 100).all[0].score, null);
+const boundedError = boundedRecord(1, .2, 'lower_is_better');
+boundedError.score_summary = { ...boundedError.score_summary, raw_max: .5,
+  source_reference: { source_url: 'https://example.org/highest' },
+  minimum_source_reference: { source_url: 'https://example.org/best' } };
+const errorPoint = buildSkylineModel([boundedError], 100).rows[0];
+assert.equal(errorPoint.sourceUrl, 'https://example.org/best');
+assert.equal(errorPoint.rawScore, .2);
+assert.equal(errorPoint.rawUnit, 'score');
 
 const entry = (id, count, extra = {}) => ({
   benchmark_id: id, name: id, released: '2025-01-01', domain: 'science',

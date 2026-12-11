@@ -189,7 +189,8 @@ def _score_findings(
         saturation = record["saturation"]
         headroom = saturation["headroom"]
 
-        if headroom is not None and headroom <= _HEADROOM_POINTS:
+        bound = saturation.get("bound")
+        if headroom is not None and bound and headroom * 100 <= _HEADROOM_POINTS * bound:
             findings.append(
                 _finding(
                     "closing_headroom",

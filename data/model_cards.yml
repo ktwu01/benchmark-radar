@@ -2657,7 +2657,9 @@ benchmarks:
       GPT-5.6 Terra persona agent and judges. The paper reports task
       completion separately for the original request and each persona group.
       Table 3 task-completion values are retained as printed (0-1), with each
-      request condition kept separate. The separate 1-5 satisfaction metric
+      request condition kept separate. Domain breakdowns (Table 15) and
+      clarification interventions (Table 24) use separate task cohorts and
+      protocols; compare the same subset and condition. The separate 1-5 satisfaction metric
       cannot share the registry's one metric identity for this benchmark.
 
   - id: persona_chat_bench
@@ -2677,6 +2679,10 @@ benchmarks:
       Task performance and simulator fidelity are different metrics and cannot
       share this benchmark's one metric identity. Scores depend on the persona
       set, domain-specific user simulator and GPT-6 Luna medium primary judge.
+      Appendix Customer Service scores use simulator-valid completed episodes,
+      with score-only and unverified packages labeled. Travel in Table 2 uses
+      67 official tasks and the Gemini raw-judge update; its appendix cohort
+      also includes five authored scenarios and retains original judging.
 
   - id: persona_code_bench
     name: PersonaCodeBench
@@ -2696,6 +2702,8 @@ benchmarks:
       231-task Full collection is a different task set. The opening-disclosure
       ablation retains both verifiers under a separate protocol; the
       without-persona control uses native verification alone and is excluded.
+      Source-task ladders and persona subsets retain their own instruments
+      and denominators; a small subset can reach 100 with a low pooled score.
 
   - id: persona_science_bench
     name: PersonaScienceBench
@@ -2713,7 +2721,9 @@ benchmarks:
       across rows, so cross-model comparisons are descriptive. Table 3
       normalized scientific performance (0-100) is retained for persona off
       and the four-persona mean, with its row-specific estimation procedures;
-      uncertainty intervals remain in the cited paper. Fact recovery and self-repetition are different metrics
+      uncertainty intervals remain in the cited paper. Table 4 domain slices
+      use domain weighting, separate from Table 3 benchmark weighting.
+      Fact recovery and self-repetition are different metrics
       and cannot share this benchmark's one metric identity.
 
   - id: persona_robot_bench
@@ -2729,7 +2739,8 @@ benchmarks:
       Stage 2 scores execution with the true preference supplied, under a
       strict rule and a stricter process rule.
       Table 3 Rule A strict success is retained with each planner's effort
-      and cohort: Fable 5.2 has 3 seeds versus 10 for the others. Stage 1
+      and cohort: Fable 5.2 has 3 seeds versus 10 for the others. Task-balanced
+      and persona-macro averages have separate protocols. Stage 1
       inference, Rule B process success and persona gaps are different
       metrics and cannot share this benchmark's one metric identity.
 

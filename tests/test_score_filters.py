@@ -67,6 +67,27 @@ def test_highest_is_numeric_maximum_even_for_lower_is_better_metrics():
     assert result["display_multiplier"] == 1
 
 
+def test_bounded_error_seed_uses_the_minimums_value_and_citation():
+    from benchmark_radar.app_seeds import _browser_score_summary
+
+    summary = score_summary(
+        [{"value": 0.2, "source_id": "best"}, {"value": 0.5, "source_id": "highest"}],
+        unit="score",
+        fractional_display=True,
+        declared_max=1,
+    )
+    record = {
+        "score_summary": summary,
+        "unit": "score",
+        "metric": "error",
+        "score_direction": "lower_is_better",
+        "declared_max": 1,
+    }
+    display = _browser_score_summary(record)
+    assert display["display_max"] == 80
+    assert display["source_reference"]["source_id"] == "best"
+
+
 def test_summary_ties_choose_a_stable_source_reference():
     rows = [{"value": 60, "obs_id": "z"}, {"value": 60, "obs_id": "a"}]
     assert score_summary(rows) == score_summary(list(reversed(rows)))

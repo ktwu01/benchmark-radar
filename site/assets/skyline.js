@@ -59,10 +59,11 @@ export function scoreBrowserSummary(record) {
   if (!summary) return null;
   const direction = record.score_direction || record.direction;
   const multiplier = summary.display_multiplier || 1;
-  const bounded = Number.isFinite(record.declared_max) && record.declared_max * multiplier === 100;
+  const bounded = record.metric && record.unit && Number.isFinite(record.declared_max) && record.declared_max * multiplier === 100;
   if ((record.unit === "percent" || bounded) && direction === "lower_is_better"
     && Number.isFinite(summary.raw_min) && summary.raw_min >= 0 && summary.raw_max * multiplier <= 100) {
-    return { ...summary, display_max: 100 - summary.raw_min * multiplier, normalized_from_lower: true };
+    return { ...summary, display_max: 100 - summary.raw_min * multiplier, normalized_from_lower: true,
+      source_reference: summary.minimum_source_reference ?? (summary.raw_min === summary.raw_max ? summary.source_reference : null) };
   }
   return summary;
 }
@@ -105,7 +106,7 @@ export function skylineModel(catalog = [], cutoff = 70, matchingIds = null, heig
     const direction = record.score_direction;
     const unit = record.unit || summary?.unit;
     const multiplier = summary?.display_multiplier || 1;
-    const bounded = Number.isFinite(record.declared_max) && record.declared_max * multiplier === 100;
+    const bounded = record.metric && unit && Number.isFinite(record.declared_max) && record.declared_max * multiplier === 100;
     const percent = (unit === "percent" || bounded) && ["higher_is_better", "lower_is_better"].includes(direction);
     const inverted = percent && direction === "lower_is_better";
     const rawScore = (inverted ? summary?.raw_min : summary?.raw_max) ?? summary?.display_max ?? null;
@@ -133,7 +134,7 @@ export function skylineModel(catalog = [], cutoff = 70, matchingIds = null, heig
       dateReference: dateBasis === "released" && record.released === date ? record.released_reference
         : dateBasis === "first_score" && record.first_score_reported_at === date ? record.first_score_source_reference : null,
       time: date ? Date.parse(`${date}T00:00:00Z`) : null,
-      score, plotScore, displayScore, rawScore, inverted, documentCount, modelCount, heightCount, missing,
+      score, plotScore, displayScore, rawScore, rawUnit: unit, inverted, documentCount, modelCount, heightCount, missing,
       domain: Object.keys(SKYLINE_DOMAINS).find((domain) => SKYLINE_DOMAINS[domain].some((value) => domainValues.includes(value))) || "Other",
       sourceUrl: summary?.source_reference?.source_url || record.source_url,
       sourceId: summary?.source_reference?.source_id, reportedAt: summary?.source_reference?.reported_at,

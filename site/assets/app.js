@@ -6260,7 +6260,7 @@ function skylineChart(model, cutoff) {
           { label: t("Score scale"), value: t("Not verified for comparison") },
           { label: t("Original score"), value: String(row.rawScore) },
         ] : []),
-        ...(row.inverted ? [{ label: t("Original score"), value: `${row.rawScore}% · ${t("lower is better")}` }] : []),
+        ...(row.inverted ? [{ label: t("Original score"), value: `${row.rawScore}${row.rawUnit === "percent" ? "%" : ` ${row.rawUnit || ""}`} · ${t("lower is better")}` }] : []),
         ...countRows(row),
         ...dateRows(row),
         { label: t("Domain"), value: t(row.domain) },
