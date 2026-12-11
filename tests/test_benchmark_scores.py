@@ -132,6 +132,13 @@ def test_reported_score_cannot_exceed_its_declared_bound(tmp_path):
         load_scores(write_scores(tmp_path, document))
 
 
+def test_fractional_headroom_is_not_rounded_across_the_five_percent_threshold(tmp_path):
+    document = minimal_scores(results=[result(value=0.946)])
+    document["benchmarks"][0].update(unit="score", max_score=1)
+    track = score_progression(load_scores(write_scores(tmp_path, document)))["benchmarks"]["alpha"]
+    assert track["saturation"]["headroom"] == pytest.approx(0.054)
+
+
 def test_load_scores_rejects_a_non_finite_value(tmp_path):
     # Codex P2. YAML's `.nan` and `.inf` parse as floats, and NaN fails every
     # range comparison silently rather than tripping the percent check. Either

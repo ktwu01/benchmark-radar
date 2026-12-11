@@ -555,7 +555,7 @@ def _saturation(
     if bound is not None:
         headroom = round(
             bound - best["value"] if direction == "higher_is_better" else best["value"],
-            0 if float(bound).is_integer() and float(best["value"]).is_integer() else 2,
+            max(2, 4 - math.floor(math.log10(bound))),
         )
 
     gain = None
