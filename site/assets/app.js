@@ -12133,6 +12133,18 @@ function artifactLinks(item) {
     );
   }
   links.push(...versions);
+  // Links the record's author asked to add (#1465), under their own labels.
+  for (const link of item.author_links || []) {
+    const href = safeHttpUrl(link?.url);
+    if (!href || seen.has(href) || !link.label) continue;
+    seen.add(href);
+    links.push(
+      element("a", {
+        text: `${link.label} ↗`,
+        attrs: { href, target: "_blank", rel: "noopener noreferrer" },
+      }),
+    );
+  }
   return links.length ? element("div", { className: "radar-links" }, links) : null;
 }
 
