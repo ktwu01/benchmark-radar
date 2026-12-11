@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1132,
+  "model_count": 1131,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 355
+    "model_reports": 354
   },
   "multiple_sources": 167,
   "organizations": [
@@ -5367,18 +5367,7 @@
       }
     },
     {
-      "key": "meta-muse-glimmer-30b-26daed161cd00ac7076dd476bab1058d18bdd4a21be63db25f3a182ec35328f5",
-      "model": "Muse Glimmer 30B",
-      "organization": "Meta",
-      "provenance_sources": [
-        "model_reports"
-      ],
-      "source_counts": {
-        "model_reports": 1
-      }
-    },
-    {
-      "key": "meta-muse-glimmer-30b-8b24bdaabf587fbbf1ad63ee1760ea6e8ca245b3b3e48b02857c7ceb3c24dd3c",
+      "key": "meta-muse-glimmer-30b",
       "model": "Muse Glimmer-30B",
       "organization": "Meta",
       "provenance_sources": [
@@ -5387,7 +5376,7 @@
       ],
       "source_counts": {
         "llm_stats": 25,
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {

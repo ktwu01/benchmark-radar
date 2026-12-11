@@ -10653,7 +10653,8 @@ results:
   # Every model ran through the Tool-augmented EEF interface. GLM-5.3 is the
   # paper's text-only reference and receives no images, so its row has its
   # own instrument. The paper writes "DeepSeek V4.1 Flash"; the row uses the
-  # registry's "DeepSeek-V4.1-Flash". The end-to-end policies follow, from
+  # registry's "DeepSeek-V4.1-Flash", and "Muse Glimmer 30B" as the
+  # registered "Muse Glimmer-30B". The end-to-end policies follow, from
   # Table 2.
   - benchmark_id: roboclock
     instrument: roboclock_easy_60
@@ -10748,7 +10749,7 @@ results:
   - benchmark_id: roboclock
     instrument: roboclock_easy_60
     protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
-    model: Muse Glimmer 30B
+    model: "Muse Glimmer-30B"
     organization: Meta
     source_id: roboclock_paper_2611_32233v1
     reported_at: 2026-11-24
