@@ -329,6 +329,17 @@ source_documents:
     published: 2025-11-21
     retrieved_at: 2026-12-05
 
+  # OlympicBench's leaderboard (#1505), on the home page at v1.3.0. The
+  # repository's only commit, e4ad1b2 "init", is dated 2026-12-09.
+  - id: olympicbench_leaderboard_v1_3_0
+    name: "OlympicBench leaderboard (v1.3.0)"
+    publisher: OlympicBench contributors
+    document_type: benchmark_leaderboard
+    url: https://olympicbench.com/
+    benchmarks: [olympicbench]
+    published: 2026-12-09
+    retrieved_at: 2026-12-11
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2588,6 +2599,28 @@ benchmarks:
       whose main source is from 2026 than on older ones. The earlier Hugging
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
+
+  # Requested in #1505. Facts from https://olympicbench.com/ (v1.3.0), read
+  # on 2026-12-11; code at github.com/reacher-z/OlympicBench, whose only
+  # commit, e4ad1b2 "init", is dated 2026-12-09.
+  - id: olympicbench
+    name: OlympicBench
+    aliases: ["OlympicBench", "Olympic Bench", "OlympicBench: Can Agents Win Olympic Events?"]
+    domain: coding_agent
+    url: https://olympicbench.com/
+    released: 2026-12-09
+    caveat: >-
+      Coding agents write the controller for a simulated Unitree G1 humanoid
+      (43 degrees of freedom, MuJoCo) in Olympic events: 19 events in
+      v1.3.0, 15 summer and 4 winter, of which the 13 v1 events are scored on
+      the leaderboard. Each event is a Harbor task package graded by an
+      isolated verifier over five seeds, the nominal seed and four held-out
+      seeds with perturbed wind, start pose, friction and water current.
+      Marks become points against certified human world records (1000 at the
+      record); an event passes at 650 points with at least 3 of 5 valid
+      seeds. Agents are ranked by events passed, then All-Around, the sum of
+      passed events' points out of 15,600. A reference controller ships with
+      every event as the calibrated baseline.
 
 # Model cards, technical reports and release posts.
 #

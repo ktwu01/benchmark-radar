@@ -656,6 +656,11 @@ benchmarks:
     direction: lower_is_better
     unit: score
 
+  - benchmark_id: olympicbench
+    metric: all_around_points
+    direction: higher_is_better
+    unit: points
+
 results:
   # Brain-to-Text '24's official challenge summary names the top three final
   # submissions and the PyTorch baseline. The challenge used 1,200 held-out
@@ -10640,5 +10645,61 @@ results:
     source_id: bias_in_the_picture_paper_2509_19659v2
     reported_at: 2025-11-21
     value: 11.82
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  # olympicbench: the v1.3.0 leaderboard on olympicbench.com, All-Around
+  # column. Agents ran at high reasoning effort (their replay files are named
+  # "..._reasoning_high"). The site writes "GPT 6.1 Sol" and "GPT 6 Astra";
+  # the rows use the registry's "GPT-6.1 Sol" and "GPT-6 Astra". The
+  # Reference policy is the benchmark's own calibrated controller, not a
+  # model, so its name says whose it is.
+  - benchmark_id: olympicbench
+    instrument: olympicbench_v1_13_events
+    protocol: "13 v1 events, one controller per event, each graded by its Harbor package over 5 seeds (nominal seed 0 plus held-out 101, 202, 303, 404); All-Around sums the points of passed events (pass: 650 points with 3 of 5 valid seeds), maximum 15,600; coding agent at high reasoning effort"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: olympicbench_leaderboard_v1_3_0
+    reported_at: 2026-12-09
+    value: 8059.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: olympicbench
+    instrument: olympicbench_v1_13_events
+    protocol: "13 v1 events, one controller per event, each graded by its Harbor package over 5 seeds (nominal seed 0 plus held-out 101, 202, 303, 404); All-Around sums the points of passed events (pass: 650 points with 3 of 5 valid seeds), maximum 15,600; coding agent at high reasoning effort"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: olympicbench_leaderboard_v1_3_0
+    reported_at: 2026-12-09
+    value: 7176.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: olympicbench
+    instrument: olympicbench_v1_13_events
+    protocol: "13 v1 events, one controller per event, each graded by its Harbor package over 5 seeds (nominal seed 0 plus held-out 101, 202, 303, 404); All-Around sums the points of passed events (pass: 650 points with 3 of 5 valid seeds), maximum 15,600; coding agent at high reasoning effort"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: olympicbench_leaderboard_v1_3_0
+    reported_at: 2026-12-09
+    value: 6412.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: olympicbench
+    instrument: olympicbench_v1_13_events
+    protocol: "13 v1 events, one controller per event, each graded by its Harbor package over 5 seeds (nominal seed 0 plus held-out 101, 202, 303, 404); All-Around sums the points of passed events (pass: 650 points with 3 of 5 valid seeds), maximum 15,600; coding agent at high reasoning effort"
+    model: "Gemini 4 Carbon"
+    organization: Google
+    source_id: olympicbench_leaderboard_v1_3_0
+    reported_at: 2026-12-09
+    value: 1663.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: olympicbench
+    instrument: olympicbench_v1_13_events
+    protocol: "13 v1 events, one controller per event, each graded by its Harbor package over 5 seeds (nominal seed 0 plus held-out 101, 202, 303, 404); All-Around sums the points of passed events (pass: 650 points with 3 of 5 valid seeds), maximum 15,600; the benchmark's reference controller"
+    model: "OlympicBench Reference policy"
+    organization: OlympicBench contributors
+    source_id: olympicbench_leaderboard_v1_3_0
+    reported_at: 2026-12-09
+    value: 11512.5
     read_from: html_text
     measurement_kind: benchmark_publisher_run

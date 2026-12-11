@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1118,
+  "model_count": 1120,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 338
+    "model_reports": 340
   },
   "multiple_sources": 164,
   "organizations": [
@@ -63,6 +63,7 @@
     "Nex AGI",
     "Nous Research",
     "Okubo Lab at CIBR",
+    "OlympicBench contributors",
     "OmniVinci",
     "OpenAI",
     "OpenBMB",
@@ -3804,6 +3805,17 @@
         "model_reports"
       ],
       "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "google-gemini-4-neon",
+      "model": "Gemini 4 Neon",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
         "model_reports": 1
       }
     },
@@ -7369,6 +7381,17 @@
       }
     },
     {
+      "key": "olympicbench-contributors-olympicbench-reference-policy",
+      "model": "OlympicBench Reference policy",
+      "organization": "OlympicBench contributors",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "omnivinci-omnivinci-9b",
       "model": "OmniVinci-9B",
       "organization": "OmniVinci",
@@ -8819,7 +8842,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -8841,7 +8864,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 20
+        "model_reports": 21
       }
     },
     {
