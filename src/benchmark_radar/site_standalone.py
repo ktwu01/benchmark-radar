@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import html
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import NamedTuple
 
@@ -45,56 +46,81 @@ STANDALONE_PAGES: tuple[StandalonePage, ...] = (
 )
 
 
-def _required(pattern: str, document: str, what: str, source: str) -> re.Match[str]:
-    found = re.search(pattern, document, re.S)
-    if not found:
-        raise ValueError(f"{source} has no {what}; site_standalone.py cannot publish it")
-    return found
+class _Head(HTMLParser):
+    """What a source's <head> says about the page, read by a real HTML parser."""
 
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.meta: dict[str, str] = {}
+        self.canonical = ""
+        # Re-emitted from parsed attributes, never copied as raw source text.
+        self.assets: list[str] = []
+        self._inside: str | None = None
+        self._style: list[str] = []
 
-def _meta(document: str, name: str) -> str | None:
-    found = re.search(
-        r'<meta\s+name="' + re.escape(name) + r'"\s+content="([^"]*)"\s*/?>', document, re.S
-    )
-    return html.unescape(found.group(1)) if found else None
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = {name: value or "" for name, value in attrs}
+        if tag == "meta" and "name" in values:
+            self.meta[values["name"]] = values.get("content", "")
+        elif tag == "link" and values.get("rel") == "canonical":
+            self.canonical = values.get("href", "")
+        elif tag == "link" and values.get("rel") == "stylesheet":
+            href = values.get("href", "")
+            if href not in _CHROME_ASSETS:
+                self.assets.append(f'<link rel="stylesheet" href="{html.escape(href)}">')
+        elif tag == "script" and values.get("src"):
+            src = values["src"]
+            if src not in _CHROME_ASSETS:
+                kind = values.get("type")
+                extra = f' type="{html.escape(kind)}"' if kind else ""
+                extra += " defer" if "defer" in values else ""
+                self.assets.append(f'<script src="{html.escape(src)}"{extra}></script>')
+        elif tag in ("title", "style"):
+            self._inside = tag
+            self._style = []
+
+    def handle_data(self, data: str) -> None:
+        if self._inside == "title":
+            self.title += data
+        elif self._inside == "style":
+            self._style.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "style" and self._inside == "style":
+            self.assets.append("<style>" + "".join(self._style) + "</style>")
+        if tag == self._inside:
+            self._inside = None
 
 
 def standalone_page(
     page: StandalonePage, source_html: str, dashboard_html: str, app_js: str
 ) -> str:
     """Wrap one hand-written source document in the shared site chrome."""
-    # A source's own notes to its editors are not published.
-    source_html = re.sub(r"<!--.*?-->", "", source_html, flags=re.S)
-    head = _required(r"<head>(.*?)</head>", source_html, "<head>", page.source).group(1)
-    title = html.unescape(
-        _required(r"<title>(.*?)</title>", head, "<title>", page.source).group(1).strip()
-    )
-    description = _meta(head, "description")
-    if description is None:
-        raise ValueError(f"{page.source} has no meta description; site_standalone.py needs one")
-    canonical = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', head)
-    main = _required(r"<main[^>]*>(.*?)</main>", source_html, "<main>", page.source).group(1)
-
-    extra = [
-        tag
-        for tag in re.findall(
-            r'<link\s+rel="stylesheet"[^>]*>|<script\s+src="[^"]*"[^>]*></script>|<style>.*?</style>',
-            head,
-            re.S,
+    head = _Head()
+    head.feed(source_html.split("<body", 1)[0])
+    head.close()
+    if not head.title.strip() or not head.meta.get("description"):
+        raise ValueError(
+            f"{page.source} needs a <title> and a meta description; "
+            "site_standalone.py cannot publish it"
         )
-        if not any(asset in tag for asset in _CHROME_ASSETS)
-    ]
+    main = re.search(r"<main[^>]*>(.*)</main>", source_html, re.S)
+    if not main:
+        raise ValueError(f"{page.source} has no <main>; site_standalone.py cannot publish it")
+    # A source's own notes to its editors are not published.
+    body = re.sub(r"<!--.*?-->", "", main.group(1), flags=re.S).strip()
     chrome = extract_site_chrome(dashboard_html, active_path=None)
     return render_page(
-        title=title,
-        description=description,
-        canonical=canonical.group(1) if canonical else "",
-        body=main.strip(),
+        title=head.title.strip(),
+        description=head.meta["description"],
+        canonical=head.canonical,
+        body=body,
         chrome=chrome,
         chrome_i18n=chrome_i18n_table(chrome, app_js),
-        extra_head="\n".join(extra),
+        extra_head="\n".join(head.assets),
         view_class=page.view_class,
-        robots=_meta(head, "robots") or _DEFAULT_ROBOTS,
+        robots=head.meta.get("robots") or _DEFAULT_ROBOTS,
     )
 
 
