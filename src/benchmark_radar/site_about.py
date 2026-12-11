@@ -142,7 +142,7 @@ _INSIDE: tuple[tuple[str, str, str], ...] = (
     ("/trends/", "Trends", "See which research directions are producing new benchmarks"),
     ("/blog/", "Blog", "Read the daily brief: what appeared today and what it means"),
     ("/cli/", "CLI", "Query the whole catalog offline from the command line"),
-    (CITE_PATH, "Publications", "Cite the technical report, or read the publications behind it"),
+    (CITE_PATH, "Cite", "Cite the technical report, or read the publications behind it"),
     (
         MEDIA_PATH,
         "Media",
@@ -414,10 +414,10 @@ def alias_page(target: str) -> str:
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="0; url={esc(target)}">
 <link rel="canonical" href="{esc(destination)}">
-<title>Publications · Benchmark Radar</title>
+<title>Cite · Benchmark Radar</title>
 </head>
 <body>
-<p>This page has moved to <a href="{esc(target)}">Publications</a>.</p>
+<p>This page has moved to <a href="{esc(target)}">Cite</a>.</p>
 <script>window.location.replace({json.dumps(target)});</script>
 </body>
 </html>

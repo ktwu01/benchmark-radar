@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .citation import CITE_INSTRUCTION, export_citation
 from .query import DEFAULT_INDEX_PATH
 
 # The exports are versioned separately from the registry schema. A consumer
@@ -103,6 +104,8 @@ def leaderboard_json(leaderboard: dict[str, Any], *, source_url: str | None = No
         "domains": leaderboard["domains"],
         "entries": leaderboard["entries"],
         "documents": leaderboard["documents"],
+        # A file fetched on its own still says how to cite it (#1548).
+        "citation": export_citation(),
     }
     if source_url:
         document["source_url"] = source_url
@@ -186,6 +189,7 @@ def leaderboard_markdown(
     if source_url:
         footer.append("")
         footer.append(f"Source: <{source_url}>")
+    footer += ["", CITE_INSTRUCTION]
     return "\n".join([*lines, *footer]) + "\n"
 
 

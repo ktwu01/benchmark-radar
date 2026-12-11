@@ -41,6 +41,7 @@ from .bfe import (
     summary,
 )
 from .blog_shell import chrome_i18n_table, extract_site_chrome, parse_zh_table, render_page
+from .citation import GUIDE_CITE_LEAD, cite_box
 from .feed import SITE_URL
 from .site_shell import breadcrumb_schema, esc, website_reference
 
@@ -167,6 +168,16 @@ def _link_cards(benchmarks: int) -> str:
     return f'<ul class="link-cards">{items}</ul>'
 
 
+def _cite_box(data: BfeData) -> str:
+    """The cite box under the title (#1548).
+
+    The levels come from a frozen model-card census rather than a daily
+    snapshot, so the census release is the snapshot a reader can check.
+    """
+    release = str(data.census.get("release") or "").strip()
+    return cite_box(GUIDE_CITE_LEAD, f"model-card census {release}" if release else None)
+
+
 def bfe_body(data: BfeData, payload: dict[str, Any]) -> str:
     stats = summary(data)
     title, counts, unknown = headline(stats)
@@ -193,6 +204,7 @@ def bfe_body(data: BfeData, payload: dict[str, Any]) -> str:
   <p class="blog-lede" id="bfe-subtitle-counts">{esc(counts)}</p>
   <p class="blog-lede" id="bfe-subtitle-unknown">{esc(unknown)}</p>
 </header>
+{_cite_box(data)}
 <section class="bfe-figure" aria-labelledby="bfe-title">
   <div class="bfe-controls">
     <label class="bfe-control">{_t("Lab")}

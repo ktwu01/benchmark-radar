@@ -37,6 +37,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
 
+from .citation import citation_json_script
 from .feed import SITE_URL
 from .site_shell import SHARE_CARD_META, esc, json_ld
 
@@ -320,6 +321,9 @@ def render_page(
         if chrome_i18n
         else ""
     )
+    # A page with a cite box carries the copy text its buttons read (#1548).
+    if 'class="cite-box"' in body:
+        i18n_block += citation_json_script()
     return f"""<!doctype html>
 <html lang="{esc(html_lang)}"{page_lang_attr}>
 <head>

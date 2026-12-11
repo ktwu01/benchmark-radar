@@ -196,11 +196,15 @@ def test_release_bundle_is_complete_deterministic_and_self_describing(tmp_path: 
     assert first["artifact"]["sha256"] == hashlib.sha256(first_bytes).hexdigest()
     with zipfile.ZipFile(io.BytesIO(first_bytes)) as archive:
         assert sorted(archive.namelist()) == [
+            "CITATION.txt",
             "benchmark-index.json",
             "benchmarks/agent-workbench.json",
             "snapshots/2026-08-29.json",
             "zenodo_versions.yml",
         ]
+        # The bundle says how to cite the data it carries (#1548).
+        assert "arXiv:2609.11115" in archive.read("CITATION.txt").decode("utf-8")
+    assert first["citation"]["arxiv_id"] == "2609.11115"
 
 
 def test_deploy_and_ci_build_the_downloadable_release_after_its_inputs() -> None:

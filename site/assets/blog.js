@@ -284,3 +284,37 @@ const activeNav = document.querySelector('.view-nav [aria-current="page"]');
 if (activeNav?.scrollIntoView) {
   activeNav.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
+
+// Cite boxes (#1548) under guide titles and on record pages. The copy text is
+// the #radar-citation block citation.py writes; each button ships hidden and
+// is shown only when this script can serve it, so a reader without JavaScript
+// or clipboard access sees the sentence and the /cite/ link, never a dead button.
+function initCiteBoxes() {
+  const boxes = document.querySelectorAll(".cite-box");
+  if (!boxes.length || !navigator.clipboard?.writeText) return;
+  let citation = {};
+  try {
+    citation = JSON.parse(document.getElementById("radar-citation")?.textContent || "{}");
+  } catch (_) {
+    citation = {};
+  }
+  boxes.forEach((box) => {
+    const status = box.querySelector(".cite-box-status");
+    box.querySelectorAll("[data-cite-copy]").forEach((button) => {
+      const kind = button.dataset.citeCopy;
+      const text = kind === "sentence" ? button.dataset.citeSentence : citation[kind];
+      if (!text) return;
+      const label = button.textContent;
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          if (status) status.textContent = `${label.replace(/^Copy /, "")} copied`;
+        } catch (_) {
+          if (status) status.textContent = "Copy failed. Every format is on the Cite page.";
+        }
+      });
+    });
+  });
+}
+initCiteBoxes();

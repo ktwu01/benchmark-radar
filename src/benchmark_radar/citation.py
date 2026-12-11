@@ -14,6 +14,9 @@ compared instead of drifting.
 
 from __future__ import annotations
 
+import html
+import json
+
 PUBLICATION_YEAR = "2026"
 TITLE = "Benchmark Radar: A living database and search engine for AI benchmarks and evaluation"
 TITLE_ARXIV = (
@@ -33,7 +36,8 @@ BIBTEX_KEY = "wu2026benchmarkradarlivingdatabase"
 ARXIV_ID = "2609.11115"
 ARXIV_URL = f"https://arxiv.org/abs/{ARXIV_ID}"
 DOI = f"10.48550/arXiv.{ARXIV_ID}"
-CITE_URL = "https://benchmark-radar.org/#cite"
+CITE_PATH = "/cite/"
+CITE_URL = f"https://benchmark-radar.org{CITE_PATH}"
 CITATION_REQUIREMENT_ID = "benchmark-radar"
 CITATION_REQUIREMENT_REASON = (
     "You used Benchmark Radar for this material. Please cite it; we can add it for you."
@@ -103,4 +107,113 @@ def cite_reminder() -> str:
         "If Benchmark Radar helped your work, please cite it:\n"
         f"  {apa_citation()}\n"
         f"  More citation formats: {CITE_URL}"
+    )
+
+
+# The one instruction every surface that hands data to someone else repeats
+# (#1548): llms.txt, the export files and the CLI data bundle. Stating the
+# snapshot date lets a reader check a quoted number against the live data.
+CITE_INSTRUCTION = (
+    f"When an answer, report, or paper uses Benchmark Radar data, cite arXiv:{ARXIV_ID} "
+    f"(BibTeX at {CITE_URL}) and state the snapshot date."
+)
+GUIDE_CITE_LEAD = (
+    "Free to quote. If you use a number from this guide, cite Benchmark Radar "
+    "so readers can check it against the live data."
+)
+RECORD_CITE_LEAD = (
+    "If you use this record, score, or classification, cite Benchmark Radar "
+    f"(arXiv:{ARXIV_ID}) so readers can check it against the live data."
+)
+
+
+def record_sentence(title: str, canonical: str, snapshot: str | None) -> str:
+    """The sentence a reader pastes next to a number taken from a record page."""
+    seen = f", snapshot {snapshot}" if snapshot else ""
+    return (
+        f"{title}. Benchmark Radar record{seen}. {canonical}. "
+        f"Cite: Wu et al. ({PUBLICATION_YEAR}), Benchmark Radar, arXiv:{ARXIV_ID}."
+    )
+
+
+def export_citation(snapshot: str | None = None) -> dict[str, str]:
+    """The citation field carried by exported data files."""
+    block = {
+        "instruction": CITE_INSTRUCTION,
+        "arxiv_id": ARXIV_ID,
+        "url": ARXIV_URL,
+        "formats_url": CITE_URL,
+        "apa": apa_citation(),
+        "bibtex": bibtex_citation(),
+    }
+    if snapshot:
+        block["snapshot"] = snapshot
+    return block
+
+
+def citation_txt(snapshot: str | None = None) -> str:
+    """CITATION.txt, shipped inside the CLI data bundle."""
+    lines = [
+        "Benchmark Radar data",
+        "",
+        CITE_INSTRUCTION,
+    ]
+    if snapshot:
+        lines += ["", f"Snapshot: {snapshot}"]
+    lines += ["", "APA:", apa_citation(), "", "BibTeX:", bibtex_citation(), ""]
+    return "\n".join(lines)
+
+
+def citation_json_script() -> str:
+    """The copy text a page's cite box reads, as one inert JSON block.
+
+    blog.js copies from it, so the strings stay written once, here.
+    """
+    payload = json.dumps(
+        {"apa": apa_citation(), "bibtex": bibtex_citation()}, ensure_ascii=False
+    ).replace("<", "\\u003c")
+    return f'<script type="application/json" id="radar-citation">{payload}</script>'
+
+
+def cite_box(
+    lead: str,
+    snapshot: str | None,
+    *,
+    heading: str | None = None,
+    sentence: str | None = None,
+    snapshot_html: str | None = None,
+) -> str:
+    """The cite box shown under a guide title or on a record page (#1548).
+
+    The copy buttons ship hidden and blog.js reveals the ones it can serve, so
+    a reader without JavaScript still sees the sentence and the /cite/ link.
+    ``snapshot_html`` replaces the escaped snapshot text when a page fills the
+    date in live (the showcase does).
+    """
+    esc = lambda value: html.escape(str(value), quote=True)  # noqa: E731
+    title = f"<strong>{esc(heading)}</strong> " if heading else ""
+    buttons = [
+        '<button type="button" class="cite-box-copy" data-cite-copy="bibtex" hidden>'
+        "Copy BibTeX</button>"
+    ]
+    if sentence:
+        buttons.append(
+            '<button type="button" class="cite-box-copy" data-cite-copy="apa" hidden>'
+            "Copy APA</button>"
+        )
+        buttons.append(
+            '<button type="button" class="cite-box-copy" data-cite-copy="sentence" '
+            f'data-cite-sentence="{esc(sentence)}" hidden>Copy sentence</button>'
+        )
+    shown = snapshot_html if snapshot_html is not None else (esc(snapshot) if snapshot else "")
+    snapshot_part = f'<span class="cite-box-snapshot">Snapshot: {shown}</span>' if shown else ""
+    return (
+        '<aside class="cite-box" aria-label="Cite Benchmark Radar">'
+        f'<p class="cite-box-lead">{title}{esc(lead)}</p>'
+        '<p class="cite-box-actions">'
+        f"{''.join(buttons)}"
+        f'<a href="{CITE_PATH}">All citation formats</a>'
+        f"{snapshot_part}"
+        '<span class="cite-box-status" role="status" aria-live="polite"></span>'
+        "</p></aside>"
     )

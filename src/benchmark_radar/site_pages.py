@@ -26,7 +26,7 @@ import re
 import shutil
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -41,6 +41,7 @@ from .bfe import (
     labels_by_record,
 )
 from .cards import benchmark_card_url
+from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
 from .feed import SITE_URL
 from .site_links import resource_link
 from .site_shell import SHARE_CARD_META, SOURCE_LABELS, share_card_meta, website_reference
@@ -843,12 +844,23 @@ def _related_section(slug: str, record: dict[str, Any], context: CatalogContext)
     return f'<section><h2>{_esc(heading)}</h2><ul class="links">{items}</ul></section>'
 
 
+def _benchmark_cite_box(name: str, canonical: str, snapshot: str | None) -> str:
+    """Cite this record (#1548), beside the scores a reader is most likely to quote."""
+    return cite_box(
+        RECORD_CITE_LEAD,
+        snapshot,
+        heading="Cite this record:",
+        sentence=record_sentence(name, canonical, snapshot),
+    )
+
+
 def _page_html(
     slug: str,
     shard: dict[str, Any],
     context: CatalogContext | None = None,
     header: str = "",
     footer: str = "",
+    snapshot: str | None = None,
 ) -> str:
     context = context or CatalogContext()
     record = shard.get("record") or {}
@@ -884,6 +896,7 @@ def _page_html(
         f"{_provenance_section(record)}"
         f"{_artifacts_section(name, artifacts)}"
         f"{scores_html}"
+        f"{_benchmark_cite_box(name, canonical, snapshot)}"
         f"{_documents_section(name, record)}"
         f"{_audits_section(name, record)}"
         f"{_related_section(slug, record, context)}"
@@ -1121,13 +1134,17 @@ def write_benchmark_pages(
         + json.dumps(translations, ensure_ascii=False).replace("<", "\\u003c")
         + '</script><script src="/assets/clarity.js" defer></script>'
         + '<script src="/assets/blog.js" defer></script>'
+        + citation_json_script()
     )
+    # The pages are rebuilt from fresh shards on every deploy, so the build
+    # day is the snapshot their cite box names.
+    snapshot = datetime.now(UTC).date().isoformat()
     entries: list[tuple[str, str]] = []
     for slug, shard in loaded:
         page_dir = staging / slug
         page_dir.mkdir(parents=True)
         (page_dir / "index.html").write_text(
-            _page_html(slug, shard, context, header, chrome.footer), encoding="utf-8"
+            _page_html(slug, shard, context, header, chrome.footer, snapshot), encoding="utf-8"
         )
         name = _text(shard.get("record") or {}, "name") or slug
         entries.append((name, _canonical(slug)))

@@ -478,8 +478,9 @@ def test_values_are_escaped_and_cannot_inject_markup(tmp_path):
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in page
     assert "<img src=x onerror" not in page
     assert "payload</script>" not in page
-    # two JSON-LD blocks, chrome data, two chrome scripts and share-card.js
-    assert page.count("</script>") == 6
+    # two JSON-LD blocks, chrome data, two chrome scripts, the citation copy
+    # text and share-card.js
+    assert page.count("</script>") == 7
 
 
 def test_no_placeholder_text_for_missing_fields(tmp_path):
