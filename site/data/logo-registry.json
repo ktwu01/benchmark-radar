@@ -1,8 +1,8 @@
 {
   "note": "Frozen IDs for the logo audit page (site/logos.html). An ID is assigned once and never reused, so review feedback citing it stays valid across rebuilds. Which models and organizations exist is decided by models.json, not here.",
   "high_water": {
-    "O": 97,
-    "M": 1331
+    "O": 100,
+    "M": 1336
   },
   "organizations": {
     "AI21 Labs": "O-01",
@@ -15,6 +15,7 @@
     "DeepSeek": "O-08",
     "Google": "O-09",
     "IBM": "O-10",
+    "URDFormer": "O-100",
     "Inception": "O-11",
     "LG AI Research": "O-12",
     "Liquid AI": "O-13",
@@ -95,7 +96,9 @@
     "Aleph Alpha Research": "O-92",
     "HuggingFaceTB": "O-93",
     "LLaVA": "O-96",
-    "Reflection AI": "O-97"
+    "Reflection AI": "O-97",
+    "MIDI": "O-98",
+    "SAM 3D": "O-99"
   },
   "models": {
     "Olmo 3 (7B and 32B)␟Ai2": "M-01",
@@ -449,6 +452,11 @@
     "Granite 3.3 8B Instruct␟IBM": "M-133",
     "GLM-4V-9B␟Zhipu AI": "M-1330",
     "Mistral Large 4␟Mistral": "M-1331",
+    "MIDI␟MIDI": "M-1332",
+    "MiniMax M3.1-Flash␟MiniMax": "M-1333",
+    "SAM 3D Objects␟SAM 3D": "M-1334",
+    "SAM 3D Objects + Particulate␟SAM 3D": "M-1335",
+    "URDFormer␟URDFormer": "M-1336",
     "IBM Granite 4.0 Tiny Preview␟IBM": "M-134",
     "Mercury 2␟Inception": "M-135",
     "K-EXAONE-236B-A23B␟LG AI Research": "M-136",

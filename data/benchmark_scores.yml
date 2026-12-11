@@ -656,6 +656,11 @@ benchmarks:
     direction: lower_is_better
     unit: score
 
+  - benchmark_id: rift
+    metric: code_rebuilt_score
+    direction: higher_is_better
+    unit: score
+
 results:
   # Brain-to-Text '24's official challenge summary names the top three final
   # submissions and the PyTorch baseline. The challenge used 1,200 held-out
@@ -10641,4 +10646,314 @@ results:
     reported_at: 2025-11-21
     value: 11.82
     read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  # rift: Table 3 of arXiv 2611.41314v2, the Overall column for each
+  # simulator (all 100 tasks; Overall is the 30/70 task-weighted mean of
+  # Household30 and Workplace70, and every value below matches that). Coding
+  # agents run in their native harness and are scored by the strict
+  # Code-Rebuilt Score; the four single-image 3D methods have no harness and
+  # are scored on their compiled scenes. The paper writes "GLM 5.3 Flash";
+  # the row uses the registry's "GLM-5.3-Flash". The table names methods,
+  # not organizations, so a 3D method's row names its method family.
+  # The project page's live leaderboard has later, different numbers; these
+  # rows are the paper's.
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness Claude Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 56.62
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness Claude Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 51.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness Claude Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 50.72
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness Codex; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 39.52
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness Codex; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 41.57
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness Codex; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 37.62
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness Kimi Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 26.29
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness Kimi Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 23.55
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness Kimi Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 26.01
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness DSH; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.36
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness DSH; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 20.21
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness DSH; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.31
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness ZCode; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.55
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness ZCode; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 16.81
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness ZCode; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 17.23
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness MiniMax Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 18.76
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness MiniMax Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 11.43
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness MiniMax Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 16.37
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.56
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.56
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.44
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 6.76
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 6.63
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 6.75
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 4.51
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 4.49
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 4.53
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 2.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 2.61
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 2.51
+    read_from: pdf_text
     measurement_kind: benchmark_publisher_run

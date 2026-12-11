@@ -329,6 +329,18 @@ source_documents:
     published: 2025-11-21
     retrieved_at: 2026-12-05
 
+  # RIFT's paper (#1532), arXiv 2611.41314v2 (2026-12-02): Table 3 gives the
+  # strict Code-Rebuilt Score of six coding agents in their native harnesses
+  # and four single-image 3D methods, per simulator.
+  - id: rift_paper_2611_41314v2
+    name: "RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds? (arXiv 2611.41314v2)"
+    publisher: Tsinghua University, Chongqing University and University of Chinese Academy of Sciences
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2611.41314v2
+    benchmarks: [rift]
+    published: 2026-12-02
+    retrieved_at: 2026-12-11
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2588,6 +2600,30 @@ benchmarks:
       whose main source is from 2026 than on older ones. The earlier Hugging
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
+
+  # Requested in #1532 by RIFT's first author. Facts from the paper, arXiv
+  # 2611.41314v2 (v1 submitted 2026-12-01), and the project page
+  # https://rift-team.github.io/, which dates the leaderboard's release to
+  # 2026-11-26. Code: github.com/JunhaoWu7/RIFT; dataset:
+  # huggingface.co/datasets/JunhaoWu7/RIFT.
+  - id: rift
+    name: RIFT
+    aliases: ["RIFT", "RIFT100", "Reconstruction and Interaction Fidelity Test", "RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?"]
+    domain: coding_agent
+    url: https://rift-team.github.io/
+    released: 2026-11-26
+    caveat: >-
+      Agents rebuild a physically interactive 3D indoor scene from one
+      uncalibrated photo by writing simulation code: 100 tasks (RIFT100) from
+      88 laser-scanned rooms in ten categories, split into Household30 and
+      Workplace70, in MuJoCo, Isaac Sim and SAPIEN. Agents work in isolated
+      containers with a 240-minute active-time budget; the saved scene is
+      rebuilt from the submitted code in a fresh offline container and scored
+      against hidden layout, depth and part references for appearance,
+      structure, interaction and reproducibility. The headline Code-Rebuilt
+      Score is 0 to 100, and a scene that fails to load or rebuild scores
+      zero. Each agent runs in its own native harness, so a score mixes model
+      and harness.
 
 # Model cards, technical reports and release posts.
 #
