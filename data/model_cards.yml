@@ -329,6 +329,17 @@ source_documents:
     published: 2025-11-21
     retrieved_at: 2026-12-05
 
+  # DuelLab GameBench 2's Dec 4 release (#1459): leaderboard.csv of release
+  # gb2-20261204-ad26db28c7a6, read in full on 2026-12-11.
+  - id: duellab_gamebench2_release_gb2_20261204_ad26db28c7a6
+    name: "DuelLab GameBench 2 release gb2-20261204-ad26db28c7a6 (leaderboard.csv)"
+    publisher: DuelLab
+    document_type: benchmark_leaderboard
+    url: https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard.csv
+    benchmarks: [duellab_gamebench_2]
+    published: 2026-12-04
+    retrieved_at: 2026-12-11
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2588,6 +2599,28 @@ benchmarks:
       whose main source is from 2026 than on older ones. The earlier Hugging
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
+
+  # Requested in #1459 by DuelLab's maintainer. Facts from the methodology
+  # page, https://benchmarks.duellab.org/methodology, and the Dec 4 release
+  # (suite 2-known8-r3). No `released`: GameBench 2 predates its current
+  # rating method (14 October 2026), and no first release date was read.
+  - id: duellab_gamebench_2
+    name: DuelLab GameBench 2
+    aliases: ["DuelLab GameBench 2", "GameBench 2", "GameBench2", "GB2", "DuelLab GameBench"]
+    domain: coding
+    url: https://benchmarks.duellab.org/
+    caveat: >-
+      Each model gets a game's rules and player interface and writes a
+      program that plays it; the programs then play each other in eight
+      strategy games with no further model calls, and match results, not a
+      judge, decide the score. Matches vary starting side, opening and
+      seeded setup; a crash or illegal move loses. Bradley-Terry ratings
+      give each game a 0-100 score, the expected share of points against a
+      fixed reference field, and the headline counts a failed generation
+      attempt as 0. Scores are relative to that field, so compare results
+      from the same release. The Reasoning Variants table gives each model
+      and reasoning setting its own row; Overall averages a model's
+      Baseline, Balanced and Intensive groups.
 
 # Model cards, technical reports and release posts.
 #
