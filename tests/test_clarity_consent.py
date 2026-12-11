@@ -8,6 +8,7 @@ from pathlib import Path
 from benchmark_radar.blog_shell import extract_site_chrome, render_page
 from benchmark_radar.site_not_found import not_found_page
 from benchmark_radar.site_pages import write_benchmark_pages
+from benchmark_radar.site_standalone import write_standalone_pages
 
 
 def test_clarity_consent_behavior():
@@ -22,10 +23,16 @@ def test_clarity_consent_behavior():
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def test_every_analytics_entry_point_has_a_place_to_change_consent():
-    for name in ("index.html", "logos.html"):
-        html = Path("site", name).read_text(encoding="utf-8")
-        assert 'class="privacy-note"' in html, name
+def test_every_analytics_entry_point_has_a_place_to_change_consent(tmp_path):
+    html = Path("site/index.html").read_text(encoding="utf-8")
+    assert 'class="privacy-note"' in html
+    # /logos.html and /guides/swe/ are wrapped in the shared chrome at build time.
+    for page in write_standalone_pages(
+        tmp_path,
+        dashboard_html=html,
+        app_js=Path("site/assets/app.js").read_text(encoding="utf-8"),
+    ):
+        assert 'class="privacy-note"' in page.read_text(encoding="utf-8"), page
     # 404.html is generated at build time from the shared chrome.
     missing = not_found_page(
         Path("site/index.html").read_text(encoding="utf-8"),

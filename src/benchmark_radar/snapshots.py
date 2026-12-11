@@ -61,6 +61,7 @@ from .site_not_found import write_not_found
 from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_showcase import write_showcase
+from .site_standalone import write_standalone_pages
 from .site_talks import write_talks
 from .sources import github_release_title
 from .zenodo_versions import annotate_deposits
@@ -2057,6 +2058,9 @@ def rebuild_dashboard(
         site_updated = site_lastmod(snapshots)
         about = write_about(sitemap_output.parent)
         page_entries = [(path, site_updated) for path in about["paths"]]
+        # /guides/swe/ and /logos.html are hand-written, but wear the shared
+        # chrome like every other page (#1540), so they are written here too.
+        write_standalone_pages(sitemap_output.parent)
         if (sitemap_output.parent / SWE_GUIDE_PATH.strip("/") / "index.html").is_file():
             page_entries.append((SWE_GUIDE_PATH, None))
         # /talks/ is written before the sitemap looks for it on disk.

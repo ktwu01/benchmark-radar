@@ -213,7 +213,7 @@ def test_every_model_that_draws_a_point_has_a_card_whichever_layer_it_came_from(
 
 def test_every_source_uses_the_same_provenance_chips_and_filters():
     logos = Path("site/assets/logos.js").read_text(encoding="utf-8")
-    html = Path("site/logos.html").read_text(encoding="utf-8")
+    html = Path("src/benchmark_radar/pages/logos.html").read_text(encoding="utf-8")
 
     # Layers come from models.json now -- the shared registry, not a list the
     # page assembles for itself.

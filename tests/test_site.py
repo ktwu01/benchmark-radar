@@ -58,8 +58,7 @@ def test_every_html_entry_point_loads_clarity_once_and_discloses_analytics():
         assert head.count("assets/clarity.js") == 1, path
 
     # The dashboard is also served at /leaderboard/, /trends/ and /explore/,
-    # where a relative src resolves one directory down and 404s. logos.html is
-    # only ever served from the root, so it may stay relative.
+    # where a relative src resolves one directory down and 404s.
     dashboard = Path("site/index.html").read_text(encoding="utf-8")
     dashboard_head = dashboard.split("<head>", 1)[1].split("</head>")[0]
     assert 'src="/assets/clarity.js"' in dashboard_head

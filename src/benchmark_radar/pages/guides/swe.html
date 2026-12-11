@@ -1,4 +1,6 @@
 <!doctype html>
+<!-- Source of /guides/swe/. site_standalone.py publishes the main element inside the
+     shared site masthead and footer; edit the guide here. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -13,25 +15,24 @@
   <link rel="stylesheet" href="/assets/record-page.css">
   <title>Software engineering benchmarks · Benchmark Radar</title>
   <style>
-    body { background: #f6f9fa; }
-    a { color: #15586c; text-underline-offset: .18em; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid #15586c; outline-offset: 4px; }
-    header, section { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
-    header p { max-width: 70ch; }
-    nav ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: .4rem 1.25rem; padding-left: 1.25rem; }
-    h2 { font-size: 1.35rem; margin-bottom: .5rem; }
-    .entries li { padding: .55rem 0; }
-    .entries li:last-child { border: 0; }
-    .entries a { font-weight: 600; }
-    details { margin: 1.5rem 0; }
-    summary { cursor: pointer; }
-    footer { padding: 1.25rem 0; }
+    /* Scoped to the guide body: site_standalone.py wraps this page in the
+       shared masthead and footer, which these rules must not restyle. */
+    .guide-view a { color: #15586c; text-underline-offset: .18em; }
+    .guide-view a:focus-visible, .guide-view summary:focus-visible { outline: 2px solid #15586c; outline-offset: 4px; }
+    .guide-view header, .guide-view section { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+    .guide-view header p { max-width: 70ch; }
+    .guide-view nav ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: .4rem 1.25rem; padding-left: 1.25rem; }
+    .guide-view h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+    .guide-view .entries li { padding: .55rem 0; }
+    .guide-view .entries li:last-child { border: 0; }
+    .guide-view .entries a { font-weight: 600; }
+    .guide-view details { margin: 1.5rem 0; }
+    .guide-view summary { cursor: pointer; }
   </style>
 </head>
 <body>
 <main>
   <header>
-    <a href="/">Benchmark Radar</a>
     <h1>Software engineering benchmarks</h1>
     <p class="lede"><strong>554 evaluations</strong> · December 10, 2026</p>
     <p>Choose a benchmark by the work you want to test. Writing a function from scratch, fixing a bug in an unfamiliar repository, and building an application over several rounds are different tasks.</p>
@@ -651,7 +652,6 @@
       <li><a href="/benchmarks/opencompass-1129-wikisql/">WikiSQL</a> · Writes SQL queries over individual tables drawn from Wikipedia.</li>
     </ul>
   </section>
-  <footer><a href="/">Explore Benchmark Radar</a></footer>
 </main>
 </body>
 </html>

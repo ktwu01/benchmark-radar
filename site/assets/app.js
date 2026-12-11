@@ -1179,7 +1179,7 @@ const I18N = {
     "Star the repository": "给仓库点 Star",
     "If this saved you research time, cite the work, star the repo and help other eval builders find it.":
       "如果它帮你节省了研究时间，请引用这项工作、给仓库点 Star，让更多评测开发者找到它。",
-    Cite: "引用",
+    "Cite us": "引用我们",
     About: "关于",
     "About this site": "关于本站",
     "About this benchmark": "关于这个 benchmark",
