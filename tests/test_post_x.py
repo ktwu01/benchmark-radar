@@ -5,6 +5,8 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 _SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "post_x.py"
 _spec = importlib.util.spec_from_file_location("post_x", _SCRIPT)
 post_x = importlib.util.module_from_spec(_spec)
@@ -207,3 +209,79 @@ def test_create_post_is_never_retried(monkeypatch):
     with pytest.raises(post_x.XApiError):
         post_x.create_post("hi", None, _CREDS)
     assert len(calls) == 1
+
+
+# --- Chinese posting (issue #1538) -----------------------------------------
+
+
+def test_chinese_post_prefers_each_cards_own_chinese_blurb():
+    snapshot = _snapshot()
+    snapshot["share"]["cards"][0]["blurb_zh"] = "卡片自己的中文简介。"
+    text = post_x.build_post(snapshot, "zh", None)
+    assert "卡片自己的中文简介。" in text
+    assert "Alpha Bench 测编程 agent 的新数据集。" not in text
+
+
+def test_chinese_post_never_falls_back_to_english_blurbs():
+    snapshot = _snapshot()
+    snapshot["briefing"]["bullets_zh"] = ["只有一条中文。Evidence: E001."]
+    text = post_x.build_post(snapshot, "zh", None)
+    assert "只有一条中文。" in text
+    assert "Beta Bench measures child safety." not in text
+    assert "Gamma Bench audits clinical plans." not in text
+
+
+def test_a_day_without_chinese_copy_is_detected():
+    snapshot = _snapshot()
+    assert post_x.has_chinese_copy(snapshot)
+    del snapshot["briefing"]["bullets_zh"]
+    assert not post_x.has_chinese_copy(snapshot)
+    snapshot["share"]["cards"][0]["blurb_zh"] = "中文。"
+    assert post_x.has_chinese_copy(snapshot)
+
+
+def test_chinese_run_skips_a_day_without_chinese_copy(tmp_path, monkeypatch, capsys):
+    snapshot = _snapshot()
+    del snapshot["briefing"]["bullets_zh"]
+    monkeypatch.setattr(post_x, "LEDGER_PATH", tmp_path / "x-posts.json")
+    monkeypatch.setattr(post_x, "pick_snapshot_date", lambda lang, requested: "2026-11-01")
+    monkeypatch.setattr(post_x, "load_snapshot", lambda date: snapshot)
+    monkeypatch.setattr(post_x, "fetch_total_records", lambda: pytest.fail("built a post"))
+    monkeypatch.setenv("X_API_KEY", "k")
+
+    assert post_x.main(["--lang", "zh"]) == 0
+
+    out = capsys.readouterr().out
+    assert "posted=false" in out
+    assert "no Chinese briefing" in out
+    assert not (tmp_path / "x-posts.json").exists()
+
+
+def test_chinese_post_tries_the_chinese_image_first(monkeypatch):
+    tried = []
+
+    def fake_urlopen(url, timeout):
+        tried.append(url)
+        if url.endswith("top3-zh.png"):
+            raise OSError("404")
+        return _FakeResponse("png")
+
+    monkeypatch.setattr(post_x.urllib.request, "urlopen", fake_urlopen)
+    assert post_x.fetch_image("2026-11-01", "zh") == b"png"
+    assert [url.rsplit("/", 1)[1] for url in tried] == ["top3-zh.png", "top3.png"]
+    tried.clear()
+    post_x.fetch_image("2026-11-01", "en")
+    assert [url.rsplit("/", 1)[1] for url in tried] == ["top3.png"]
+
+
+@pytest.mark.parametrize("lang", ["en", "zh"])
+def test_posting_workflows_run_the_script_with_the_daily_radar_action_pins(lang):
+    import re
+
+    root = _SCRIPT.parent.parent / ".github" / "workflows"
+    workflow = (root / f"post-x-{lang}.yml").read_text(encoding="utf-8")
+    daily = (root / "daily-radar.yml").read_text(encoding="utf-8")
+    assert f"python scripts/post_x.py --lang {lang}" in workflow
+    assert "dry_run" in workflow and "data/x-posts.json" in workflow
+    for pin in re.findall(r"uses: (actions/[\w-]+@[0-9a-f]{40})", workflow):
+        assert pin in daily, pin

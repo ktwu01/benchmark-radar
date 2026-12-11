@@ -298,3 +298,40 @@ def test_email_and_blog_headings_share_the_committed_history(tmp_path, monkeypat
     assert html.unescape(heading) == post.title
     assert heading == html.escape(post.title, quote=True)
     assert 'href="https://benchmark-radar.org/blog/2026-10-26/"' in rendered
+
+
+# --- Chinese email (issue #1538) --------------------------------------------
+
+
+def test_the_chinese_email_sends_the_chinese_bullets_and_links_the_chinese_page():
+    post = build_post(_snapshot())
+    brief = render_email(_snapshot(), lang="zh")
+    assert "第一条发现。" in brief.html
+    assert "First &lt;finding&gt;" not in brief.html
+    assert f'href="{post.zh_canonical}"' in brief.html
+    assert brief.subject == post.title_zh
+    assert brief.lang == "zh"
+    assert "(zh)" in broadcast_body(brief, [1], send_at=None)["description"]
+
+
+def test_a_day_without_chinese_bullets_is_not_sent_in_chinese():
+    snapshot = _snapshot()
+    del snapshot["briefing"]["bullets_zh"]
+    with pytest.raises(EmailError, match="bullets_zh"):
+        render_email(snapshot, lang="zh")
+
+
+def test_the_default_language_is_still_english():
+    assert render_email(_snapshot()) == render_email(_snapshot(), lang="en")
+
+
+def test_preview_with_lang_zh_links_the_chinese_page(tmp_path, monkeypatch):
+    monkeypatch.delenv("KIT_API_KEY", raising=False)
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    (snapshots / "2026-10-26.json").write_text(json.dumps(_snapshot()), encoding="utf-8")
+    monkeypatch.setattr(email_brief, "load_snapshots", lambda _dir: [_snapshot()])
+    out = tmp_path / "email.html"
+    args = ["--date", "2026-10-26", "--snapshots", str(snapshots), "--out", str(out)]
+    assert email_brief.main([*args, "--lang", "zh"]) == 0
+    assert "/blog/zh/2026-10-26/" in out.read_text(encoding="utf-8")

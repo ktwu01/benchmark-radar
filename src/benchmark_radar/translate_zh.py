@@ -5,9 +5,9 @@ translated in the browser through the I18N table in site/assets/app.js, but the
 daily briefing and the Q&A answers are model prose generated at runtime, so a
 Chinese reader toggling the interface still saw English paragraphs. This module
 translates that prose on the same run that generates it, normally with one
-extra OpenAI call each for the briefing and for the Q&A answers. An unsafe Q&A
-translation gets one fresh validation attempt before the Chinese fields are
-omitted.
+extra OpenAI call each for the briefing and for the Q&A answers. An unsafe
+translation of either gets one fresh validation attempt before the Chinese
+fields are omitted.
 
 The English text is the source of truth: it was validated against the evidence
 packet and the stat registry before this module runs. Translation therefore
@@ -275,13 +275,45 @@ def translate_briefing_to_zh(
         for bullet in bullets
     ]
     en_caveat = _output_text(caveat, field="caveat", max_chars=MAX_CAVEAT_CHARS)
-    parsed, meta = _translate(
-        {"bullets": en_bullets, "caveat": en_caveat},
-        _BRIEFING_ZH_SCHEMA,
-        "daily_radar_briefing_zh",
-        api_key,
-        model,
-    )
+    total_usage: dict[str, int] = {}
+    for attempt in range(MAX_ZH_VALIDATION_ATTEMPTS):
+        parsed, meta = _translate(
+            {"bullets": en_bullets, "caveat": en_caveat},
+            _BRIEFING_ZH_SCHEMA,
+            "daily_radar_briefing_zh",
+            api_key,
+            model,
+        )
+        for key, value in meta["usage"].items():
+            total_usage[key] = total_usage.get(key, 0) + value
+        try:
+            result = {**meta, "bullets_zh": _validated_bullets_zh(parsed, en_bullets)}
+            # An empty caveat is a legitimate briefing shape (the day had
+            # insights but no caveat), so it is skipped rather than translated;
+            # a non-empty caveat whose zh rendering comes back empty is a
+            # translation failure.
+            if en_caveat:
+                caveat_zh = _require_zh_text(
+                    parsed.get("caveat_zh"), field="caveat_zh", max_chars=MAX_ZH_CAVEAT_CHARS
+                )
+                _check_grounding(en_caveat, caveat_zh, "caveat")
+                result["caveat_zh"] = caveat_zh
+        except BriefingError:
+            # 2026-11-22 and 2026-12-09 each lost the whole day's Chinese
+            # briefing to one transient digit or marker slip (issue #1538).
+            if attempt + 1 < MAX_ZH_VALIDATION_ATTEMPTS:
+                continue
+            raise
+        # Usage includes the rejected call, so cost provenance stays honest.
+        result["usage"] = total_usage
+        if attempt:
+            result["validation_retries"] = attempt
+        return result
+
+    raise AssertionError("unreachable zh briefing attempt loop")
+
+
+def _validated_bullets_zh(parsed: dict[str, Any], en_bullets: list[str]) -> list[str]:
     raw_bullets = parsed.get("bullets_zh") or []
     if len(raw_bullets) != len(en_bullets):
         raise BriefingError("zh briefing returned the wrong number of bullets")
@@ -291,17 +323,7 @@ def translate_briefing_to_zh(
     ]
     for en, zh in zip(en_bullets, bullets_zh, strict=True):
         _check_bullet(en, zh)
-    result = {**meta, "bullets_zh": bullets_zh}
-    # An empty caveat is a legitimate briefing shape (the day had insights but
-    # no caveat), so it is skipped rather than translated; a non-empty caveat
-    # whose zh rendering comes back empty is a translation failure.
-    if en_caveat:
-        caveat_zh = _require_zh_text(
-            parsed.get("caveat_zh"), field="caveat_zh", max_chars=MAX_ZH_CAVEAT_CHARS
-        )
-        _check_grounding(en_caveat, caveat_zh, "caveat")
-        result["caveat_zh"] = caveat_zh
-    return result
+    return bullets_zh
 
 
 def translate_answers_to_zh(

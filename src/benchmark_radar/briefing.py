@@ -798,6 +798,8 @@ def generate_daily_briefing(
                 "response_id": zh["response_id"],
                 "usage": zh["usage"],
             }
+            if zh.get("validation_retries"):
+                metadata["zh_translation"]["validation_retries"] = zh["validation_retries"]
         except (BriefingError, RequestError, ValueError) as error:
             print(f"::warning title=zh briefing translation skipped::{error}")
     return GeneratedBriefing(bullets=bullets, metadata=metadata)

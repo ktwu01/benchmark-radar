@@ -43,6 +43,11 @@ from .site_shell import SHARE_CARD_META, esc, json_ld
 BLOG_PATH = "/blog/"
 BLOG_ARCHIVE_PATH = "/blog/archive/"
 BLOG_FEED_PATH = "/blog/feed.xml"
+# Issue #1538: a Chinese brief has its own URL, so a link shared on WeChat,
+# Zhihu or X unfurls in Chinese and opens in Chinese.
+BLOG_ZH_PATH = "/blog/zh/"
+BLOG_ZH_ARCHIVE_PATH = "/blog/zh/archive/"
+BLOG_ZH_FEED_PATH = "/blog/feed-zh.xml"
 
 # The SPA's Today control maps to the dashboard root; every other section is
 # already a real anchor whose href is the server-rendered page.
@@ -70,6 +75,12 @@ class BlogPost:
     body_en: str
     body_zh: str | None
     title_zh: str | None
+    # The Chinese meta description; None falls back to the English one.
+    description_zh: str | None = None
+    # True when the main prose (not only Q&A answers) is translated, so a
+    # standalone /blog/zh/ page will not show an English briefing under
+    # Chinese headings.
+    zh_page_ready: bool = True
 
     @property
     def path(self) -> str:
@@ -80,8 +91,20 @@ class BlogPost:
         return SITE_URL + self.path
 
     @property
+    def zh_path(self) -> str:
+        return f"{BLOG_ZH_PATH}{self.slug}/"
+
+    @property
+    def zh_canonical(self) -> str:
+        return SITE_URL + self.zh_path
+
+    @property
     def translated(self) -> bool:
         return self.body_zh is not None
+
+    @property
+    def has_zh_page(self) -> bool:
+        return self.body_zh is not None and self.zh_page_ready
 
 
 @dataclass(frozen=True)
@@ -258,6 +281,11 @@ def render_page(
     extra_head: str = "",
     view_class: str = "",
     robots: str = "index,follow,max-image-preview:large",
+    html_lang: str = "en",
+    page_lang: str | None = None,
+    alternates: Iterable[tuple[str, str]] = (),
+    feed_path: str = BLOG_FEED_PATH,
+    feed_title: str = "Benchmark Radar daily brief",
 ) -> str:
     """Wrap one rendered body in the extracted site chrome.
 
@@ -265,6 +293,10 @@ def render_page(
     ``extra_head`` and ``view_class`` carry that page's own stylesheet, script and width.
     An empty ``canonical`` omits the canonical link and og:url, for the 404 page, which is
     served at every missing address.
+
+    ``page_lang`` marks a page written in one language only (a /blog/zh/ brief);
+    blog.js then shows that language and sends the toggle to the ``alternates``
+    page (hreflang, absolute URL) instead of flipping text in place.
     """
     canonical_meta = (
         f'<link rel="canonical" href="{esc(canonical)}">\n'
@@ -276,6 +308,11 @@ def render_page(
     schema_blocks = "".join(
         f'<script type="application/ld+json">{json_ld(payload)}</script>' for payload in schemas
     )
+    alternate_links = "".join(
+        f'<link rel="alternate" hreflang="{esc(hreflang)}" href="{esc(href)}">\n'
+        for hreflang, href in alternates
+    )
+    page_lang_attr = f' data-page-lang="{esc(page_lang)}"' if page_lang else ""
     i18n_block = (
         '<script type="application/json" id="chrome-i18n">'
         + json.dumps(chrome_i18n, ensure_ascii=False, sort_keys=True)
@@ -284,7 +321,7 @@ def render_page(
         else ""
     )
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{esc(html_lang)}"{page_lang_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -300,8 +337,9 @@ def render_page(
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="Benchmark Radar daily brief"
-      href="{BLOG_FEED_PATH}">
+<link rel="alternate" type="application/rss+xml" title="{esc(feed_title)}"
+      href="{esc(feed_path)}">
+{alternate_links}
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/blog.css">
 <link rel="stylesheet" href="/assets/design-system.css">
@@ -319,3 +357,31 @@ def render_page(
 </body>
 </html>
 """
+
+
+def language_body(post: BlogPost, language: str, content: str, *, hidden: bool) -> str:
+    """One language's title and body, as the blog.js toggle shows and hides it."""
+    title = post.title_zh if language == "zh" and post.title_zh else post.title
+    hidden_attr = " hidden" if hidden else ""
+    # One h1 per page (#1066). Both languages ship in one document, so the
+    # hidden Chinese title is an h2 that looks the same; blog.js moves the
+    # h1 to whichever title the reader switches to.
+    tag = "h2" if hidden else "h1"
+    lang = ' lang="zh-Hans"' if language == "zh" else ""
+    return f"""<div data-lang-content="{language}"{hidden_attr}>
+<header class="blog-hero">
+  <{tag} class="blog-title"{lang}>{esc(title)}</{tag}>
+</header>
+<div class="blog-prose">{content}</div>
+</div>"""
+
+
+def language_alternates(post: BlogPost) -> tuple[tuple[str, str], ...]:
+    """hreflang links between a brief and its Chinese page, when it has one."""
+    if not post.has_zh_page:
+        return ()
+    return (
+        ("en", post.canonical),
+        ("zh-Hans", post.zh_canonical),
+        ("x-default", post.canonical),
+    )

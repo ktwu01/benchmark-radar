@@ -7,6 +7,10 @@ broadcast API for the right segment. It never decides *whether* today was
 already sent; the workflow's git tag does that, before this runs, because a
 lost API response must lead to a skipped day rather than a second mailing.
 
+``--lang zh`` renders the stored Chinese bullets instead and links the
+/blog/zh/ page (#1538). The default stays English, so send-email.yml, which
+passes no ``--lang``, sends what it always sent.
+
 Weekly subscribers have no roundup yet (#979). Until they do, Monday's daily
 brief goes to both segments, which is what the signup's "Weekly · every Monday"
 option promises.
@@ -51,45 +55,69 @@ class EmailBrief:
     subject: str
     preview_text: str
     html: str
+    lang: str = "en"
+
+
+# The email's fixed lines, per language.
+_COPY = {
+    "en": {
+        "read": "Read the full brief, with the questions, sources and evidence",
+        "why": "You get this because you subscribed at benchmark-radar.org.",
+        "font": "-apple-system,Segoe UI,sans-serif",
+    },
+    "zh": {
+        "read": "阅读完整简报，包括问答、来源和证据",
+        "why": "你收到这封邮件，是因为你在 benchmark-radar.org 订阅了简报。",
+        "font": "-apple-system,PingFang SC,Microsoft YaHei,sans-serif",
+    },
+}
 
 
 def render_email(
-    snapshot: dict[str, Any], *, days: list[dict[str, Any]] | None = None
+    snapshot: dict[str, Any], *, days: list[dict[str, Any]] | None = None, lang: str = "en"
 ) -> EmailBrief:
-    """The day's briefing bullets, in English only, with a link to the full page.
+    """The day's briefing bullets in one language, with a link to the full page.
 
-    The blog page carries both languages and the site's stylesheet; neither
-    survives an email client, so the email keeps the bullets and sends the
-    reader to the page for questions, sources and provenance.
+    The blog page carries the questions, sources, provenance and the site's
+    stylesheet; none of it survives an email client, so the email keeps the
+    bullets and sends the reader to the page. ``lang="zh"`` sends the stored
+    Chinese bullets and links /blog/zh/; a day without them raises rather than
+    mailing English to readers who asked for Chinese.
     """
+    if lang not in _COPY:
+        raise EmailError(f"unsupported email language {lang!r}")
+    zh = lang == "zh"
     # Match the blog's fallback lead selection on days without share cards.
     post = build_post(snapshot, days=days)
     briefing = snapshot.get("briefing") or {}
-    bullets = [str(bullet).strip() for bullet in briefing.get("bullets") or []]
+    field = "bullets_zh" if zh else "bullets"
+    bullets = [str(bullet).strip() for bullet in briefing.get(field) or []]
     bullets = [bullet for bullet in bullets if bullet]
     if len(bullets) < _MIN_BULLETS:
-        raise EmailError(f"{post.slug} has no stored briefing bullets to send")
+        raise EmailError(f"{post.slug} has no stored briefing {field} to send")
+    copy = _COPY[lang]
     items = "".join(f'<li style="margin:0 0 12px">{esc(bullet)}</li>' for bullet in bullets)
-    link = esc(post.canonical)
+    link = esc(post.zh_canonical if zh else post.canonical)
+    title = (post.title_zh or post.title) if zh else post.title
+    lang_attr = ' lang="zh-Hans"' if zh else ""
     html = (
-        '<div style="font-family:-apple-system,Segoe UI,sans-serif;font-size:16px;'
+        f'<div{lang_attr} style="font-family:{copy["font"]};font-size:16px;'
         'line-height:1.5;color:#15242a;max-width:640px">'
-        f'<h1 style="font-size:20px;margin:0 0 16px">{esc(post.title)}</h1>'
+        f'<h1 style="font-size:20px;margin:0 0 16px">{esc(title)}</h1>'
         f'<ol style="padding-left:20px;margin:0 0 20px">{items}</ol>'
-        f'<p style="margin:0 0 24px"><a href="{link}">Read the full brief, with the '
-        "questions, sources and evidence</a></p>"
+        f'<p style="margin:0 0 24px"><a href="{link}">{esc(copy["read"])}</a></p>'
         # Kit's account template appends the unsubscribe link and the postal
         # address under this; repeating them here printed both twice.
-        '<p style="font-size:13px;color:#5f7078;margin:0">You get this because you '
-        "subscribed at benchmark-radar.org.</p>"
+        f'<p style="font-size:13px;color:#5f7078;margin:0">{esc(copy["why"])}</p>'
         "</div>"
     )
     return EmailBrief(
         day=post.slug,
         # The page title, so the email and the post read as one brief (#1107).
-        subject=post.title,
-        preview_text=post.description,
+        subject=title,
+        preview_text=(post.description_zh or post.description) if zh else post.description,
         html=html,
+        lang=lang,
     )
 
 
@@ -162,7 +190,10 @@ def broadcast_body(
     return {
         "subject": brief.subject,
         "preview_text": brief.preview_text,
-        "description": f"Daily brief {brief.day} (sent by .github/workflows/send-email.yml)",
+        "description": (
+            f"Daily brief {brief.day}{' (zh)' if brief.lang == 'zh' else ''} "
+            "(sent by .github/workflows/send-email.yml)"
+        ),
         "content": brief.html,
         "public": False,
         # Required by the API; only shown when public, which this never is.
@@ -195,6 +226,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--snapshots", type=Path, default=Path("data/snapshots"))
     parser.add_argument("--mode", choices=("preview", "draft", "send"), default="preview")
     parser.add_argument("--out", type=Path, default=Path("email.html"))
+    parser.add_argument("--lang", choices=("en", "zh"), default="en")
     # Every check a send makes, without the POST. The workflow runs this before
     # it records the day, so a fault found here never blocks the day.
     parser.add_argument("--preflight", action="store_true")
@@ -202,7 +234,9 @@ def main(argv: list[str] | None = None) -> int:
     day = args.date.isoformat()
     try:
         days = load_snapshots(args.snapshots)
-        brief = render_email(_snapshot_for(args.snapshots, day, days=days), days=days)
+        brief = render_email(
+            _snapshot_for(args.snapshots, day, days=days), days=days, lang=args.lang
+        )
         args.out.write_text(brief.html, encoding="utf-8")
         print(f"rendered {brief.subject!r} to {args.out}")
         if args.mode == "preview":

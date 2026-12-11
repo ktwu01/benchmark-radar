@@ -37,12 +37,17 @@ from .blog_shell import (
     BLOG_ARCHIVE_PATH,
     BLOG_FEED_PATH,
     BLOG_PATH,
+    BLOG_ZH_FEED_PATH,
+    BLOG_ZH_PATH,
     BlogPost,
     SiteChrome,
     chrome_i18n_table,
     extract_site_chrome,
+    language_alternates,
+    language_body,
     render_page,
 )
+from .blog_zh import ZH_INDEX_DESCRIPTION, write_zh_pages
 from .feed import ATOM_NAMESPACE, SITE_URL
 from .site_shell import breadcrumb_schema, esc, organization_reference, webpage_schema
 
@@ -75,24 +80,9 @@ def _post_page(post: BlogPost, chrome: SiteChrome, chrome_i18n: dict[str, str]) 
     a reader who is here does not need a preview of the text in front of them.
     """
 
-    def language_body(language: str, content: str, *, hidden: bool) -> str:
-        title = post.title_zh if language == "zh" and post.title_zh else post.title
-        hidden_attr = " hidden" if hidden else ""
-        # One h1 per page (#1066). Both languages ship in one document, so the
-        # hidden Chinese title is an h2 that looks the same; blog.js moves the
-        # h1 to whichever title the reader switches to.
-        tag = "h2" if hidden else "h1"
-        lang = ' lang="zh-Hans"' if language == "zh" else ""
-        return f"""<div data-lang-content="{language}"{hidden_attr}>
-<header class="blog-hero">
-  <{tag} class="blog-title"{lang}>{esc(title)}</{tag}>
-</header>
-<div class="blog-prose">{content}</div>
-</div>"""
-
-    body = language_body("en", post.body_en, hidden=False)
+    body = language_body(post, "en", post.body_en, hidden=False)
     if post.body_zh is not None:
-        body += language_body("zh", post.body_zh, hidden=True)
+        body += language_body(post, "zh", post.body_zh, hidden=True)
     posting = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -132,6 +122,7 @@ def _post_page(post: BlogPost, chrome: SiteChrome, chrome_i18n: dict[str, str]) 
             ),
         ),
         og_type="article",
+        alternates=language_alternates(post),
     )
 
 
@@ -150,7 +141,12 @@ def _post_card(post: BlogPost) -> str:
 
 
 def _index_page(
-    posts: list[BlogPost], *, archive: bool, chrome: SiteChrome, chrome_i18n: dict[str, str]
+    posts: list[BlogPost],
+    *,
+    archive: bool,
+    chrome: SiteChrome,
+    chrome_i18n: dict[str, str],
+    has_zh: bool = False,
 ) -> str:
     canonical = SITE_URL + (BLOG_ARCHIVE_PATH if archive else BLOG_PATH)
     shown = posts if archive else posts[:LATEST_POST_LIMIT]
@@ -171,6 +167,8 @@ def _index_page(
             f'<p class="blog-lede">{esc(description)}</p>'
             f'<p class="blog-meta">{len(posts)} collection days</p>'
         )
+    if has_zh:
+        action += f'\n    <a class="secondary-link" href="{BLOG_ZH_PATH}" lang="zh-Hans">中文</a>'
     body = f"""<header class="blog-hero">
   <h1>{esc(heading)}</h1>{details}
   <div class="blog-actions">{action}
@@ -204,25 +202,32 @@ def _index_page(
     )
 
 
-def blog_feed_tree(posts: list[BlogPost]) -> ET.ElementTree:
+def blog_feed_tree(posts: list[BlogPost], *, zh: bool = False) -> ET.ElementTree:
     """A feed of the blog itself, separate from the site feed.
 
     ``/feed.xml`` publishes one count summary per collection day and points at
     the dashboard. This one points at the written pages and carries their
     descriptions, so a subscriber to either gets what that feed promised
     instead of two feeds racing to describe the same days differently.
+
+    ``zh`` builds ``feed-zh.xml``: the translated posts only, with Chinese
+    titles and descriptions and links to their /blog/zh/ pages.
     """
+    if zh:
+        posts = [post for post in posts if post.has_zh_page]
     root = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(root, "channel")
-    ET.SubElement(channel, "title").text = "Benchmark Radar daily brief"
-    ET.SubElement(channel, "link").text = SITE_URL + BLOG_PATH
-    ET.SubElement(channel, "description").text = _INDEX_DESCRIPTION
-    ET.SubElement(channel, "language").text = "en"
+    ET.SubElement(channel, "title").text = (
+        "Benchmark Radar 每日简报" if zh else "Benchmark Radar daily brief"
+    )
+    ET.SubElement(channel, "link").text = SITE_URL + (BLOG_ZH_PATH if zh else BLOG_PATH)
+    ET.SubElement(channel, "description").text = ZH_INDEX_DESCRIPTION if zh else _INDEX_DESCRIPTION
+    ET.SubElement(channel, "language").text = "zh-CN" if zh else "en"
     ET.SubElement(
         channel,
         f"{{{ATOM_NAMESPACE}}}link",
         {
-            "href": SITE_URL + BLOG_FEED_PATH,
+            "href": SITE_URL + (BLOG_ZH_FEED_PATH if zh else BLOG_FEED_PATH),
             "rel": "self",
             "type": "application/rss+xml",
         },
@@ -235,11 +240,14 @@ def blog_feed_tree(posts: list[BlogPost]) -> ET.ElementTree:
     for post in posts:
         published = datetime.combine(date.fromisoformat(post.published), time.min, tzinfo=UTC)
         item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = post.title
-        ET.SubElement(item, "link").text = post.canonical
-        ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = post.canonical
+        link = post.zh_canonical if zh else post.canonical
+        title = (post.title_zh or post.title) if zh else post.title
+        description = (post.description_zh or post.description) if zh else post.description
+        ET.SubElement(item, "title").text = title
+        ET.SubElement(item, "link").text = link
+        ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = link
         ET.SubElement(item, "pubDate").text = format_datetime(published, usegmt=True)
-        ET.SubElement(item, "description").text = post.description
+        ET.SubElement(item, "description").text = description
     return ET.ElementTree(root)
 
 
@@ -311,14 +319,16 @@ def write_blog(
     if staging.exists():
         shutil.rmtree(staging)
     staging.mkdir(parents=True)
+    zh_posts = [post for post in posts if post.has_zh_page]
+    has_zh = bool(zh_posts)
     (staging / "index.html").write_text(
-        _index_page(posts, archive=False, chrome=chrome, chrome_i18n=chrome_i18n),
+        _index_page(posts, archive=False, chrome=chrome, chrome_i18n=chrome_i18n, has_zh=has_zh),
         encoding="utf-8",
     )
     archive_dir = staging / "archive"
     archive_dir.mkdir()
     (archive_dir / "index.html").write_text(
-        _index_page(posts, archive=True, chrome=chrome, chrome_i18n=chrome_i18n),
+        _index_page(posts, archive=True, chrome=chrome, chrome_i18n=chrome_i18n, has_zh=has_zh),
         encoding="utf-8",
     )
     for post in posts:
@@ -332,6 +342,11 @@ def write_blog(
     tree = blog_feed_tree(posts)
     ET.indent(tree, space="  ")
     tree.write(staging / "feed.xml", encoding="utf-8", xml_declaration=True)
+    zh_entries = write_zh_pages(zh_posts, staging, chrome=chrome, chrome_i18n=chrome_i18n)
+    if zh_posts:
+        zh_tree = blog_feed_tree(posts, zh=True)
+        ET.indent(zh_tree, space="  ")
+        zh_tree.write(staging / "feed-zh.xml", encoding="utf-8", xml_declaration=True)
 
     if output_dir.exists():
         shutil.rmtree(output_dir)
@@ -343,9 +358,11 @@ def write_blog(
         (BLOG_ARCHIVE_PATH, lastmod),
     ]
     sitemap_entries.extend((post.path, post.updated) for post in posts)
+    sitemap_entries.extend(zh_entries)
     return {
         "post_count": len(posts),
-        "page_count": len(posts) + 2,
+        "zh_post_count": len(zh_posts),
+        "page_count": len(posts) + 2 + len(zh_entries),
         "sitemap_entries": sitemap_entries,
         "output_dir": output_dir,
     }

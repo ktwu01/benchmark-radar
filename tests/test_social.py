@@ -6,6 +6,7 @@ from benchmark_radar.social import (
     SECTION_HEADING,
     GitChange,
     build_insight_sentence,
+    build_insight_sentence_zh,
     extract_checked,
     load_channels,
     merge_checked,
@@ -391,3 +392,18 @@ def test_social_command_writes_section(monkeypatch, tmp_path: Path):
     assert "1 item across GitHub" in body
     assert "- [ ] X / Twitter" in body
     assert "一个反常识的发现：样本。" in body
+
+
+def test_chinese_insight_sentence_states_the_same_facts():
+    items = [
+        {"title": "A/Bench", "source": "GitHub", "total_score": 40.0, "score_max": 100.0},
+        {"title": "Top Signal", "source": "Hugging Face", "total_score": 72.4, "score_max": 100.0},
+    ]
+    sentence = build_insight_sentence_zh(items)
+    assert "2 条新条目" in sentence
+    assert "Top Signal" in sentence
+    assert "72/100" in sentence
+
+
+def test_chinese_insight_sentence_empty():
+    assert "没有" in build_insight_sentence_zh([])

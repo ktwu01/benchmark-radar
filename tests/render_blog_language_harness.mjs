@@ -8,7 +8,8 @@ import { dirname, join } from "node:path";
 const here = dirname(fileURLToPath(import.meta.url));
 const blogJsSource = readFileSync(join(here, "..", "site", "assets", "blog.js"), "utf8");
 
-const mode = process.argv[2] || "untranslated"; // "untranslated" | "translated" | "malformed-json"
+// "untranslated" | "translated" | "zh-page" | "malformed-json"
+const mode = process.argv[2] || "untranslated";
 const targetLang = process.argv[3] || "zh"; // "zh" | "en"
 const remember = process.argv[4] === "remember";
 
@@ -130,6 +131,12 @@ console.error = (...args) => {
 
 const docElement = new MockNode("html");
 docElement.lang = "en";
+// A /blog/zh/ page (#1538): Chinese only, with an hreflang link to English.
+const englishAlternate = { href: "http://localhost:8734/blog/test/" };
+if (mode === "zh-page") {
+  docElement.lang = "zh-Hans";
+  docElement.dataset.pageLang = "zh";
+}
 
 // Elements
 const bakedI18n = new MockNode("script", "chrome-i18n");
@@ -167,6 +174,7 @@ enContent.textContent = "English body content";
 enContent.hidden = false;
 
 let zhContent = null;
+if (mode === "zh-page") enContent.dataset.langContent = "zh";
 if (mode === "translated") {
   zhContent = new MockNode("div");
   zhContent.dataset.langContent = "zh";
@@ -203,12 +211,20 @@ globalThis.document = {
     if (selector === '[data-lang-content="zh"]') return zhContent;
     if (selector === '[data-lang-content="en"]') return enContent;
     if (selector === '.view-nav [aria-current="page"]') return null;
+    if (mode === "zh-page" && selector === 'link[rel="alternate"][hreflang="en"]') {
+      return englishAlternate;
+    }
     return null;
   },
 };
 
+const navigations = [];
 globalThis.window = {
-  location: { search: "", href: "http://localhost:8734/blog/test/" },
+  location: {
+    search: "",
+    href: "http://localhost:8734/blog/test/",
+    assign: (url) => navigations.push(url),
+  },
 };
 
 // blog.js fetches GitHub badge counts on load. Keep the harness offline and
@@ -228,7 +244,7 @@ if (targetLang && !mode.startsWith("consent-")) {
   langToggle.click();
   // If the toggle flip didn't match targetLang (e.g. if targetLang was 'en' and initial was 'en'):
   const currentLang = docElement.lang === "zh-CN" ? "zh" : "en";
-  if (currentLang !== targetLang) {
+  if (currentLang !== targetLang && mode !== "zh-page") {
     langToggle.click();
   }
 }
@@ -262,6 +278,7 @@ const result = {
   storedLang: storage.get("benchmark-radar:lang") ?? null,
   contactText: navContact.textContent,
   consoleErrors,
+  navigations,
 };
 
 process.stdout.write(JSON.stringify(result));
