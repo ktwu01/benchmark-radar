@@ -34,16 +34,6 @@ papers:
     institutions:
     - King Abdullah University of Science and Technology
     - Miami University
-  '2609.10895':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7212300048
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Mila - Quebec Artificial Intelligence Institute
-    - Université de Montréal
-    - McGill University
-    - McMaster University
-    - Meta (United States)
   '2609.12078':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7212956589
@@ -1410,6 +1400,26 @@ papers:
     source_url: null
     retrieved_at: '2026-12-09'
     institutions: []
+  '2611.05739':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7225340390
+    retrieved_at: '2026-12-11'
+    institutions:
+    - University of California, Los Angeles
+    - University of Southern California
+    - University of Illinois Urbana-Champaign
+    - University of Illinois Chicago
+    - Massachusetts Institute of Technology
+    - University of Chicago
+    - Texas A&M University
+    - Carnegie Mellon University
+    - Amherst College
+    - University of the Arts London
+    - Northwestern University
+    - Harvard University
+    - The University of Texas at Dallas
+    - Northeastern University
+    - The Ohio State University
   '2611.05862':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7225290365
@@ -2037,6 +2047,16 @@ papers:
     - Shanghai Jiao Tong University
     - Ant Group (China)
     - Wuhan University
+  '2612.05288':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7242543316
+    retrieved_at: '2026-12-11'
+    institutions:
+    - Nanyang Technological University
+    - Shanghai University of Finance and Economics
+    - Nanjing University
+    - The University of Texas at Dallas
+    - Tsinghua University
   '2612.05870':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7242634081
@@ -2072,14 +2092,11 @@ papers:
     institutions:
     - Czech Technical University in Prague
   '2612.10041':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.10041
-    retrieved_at: '2026-12-08'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7248836126
+    retrieved_at: '2026-12-11'
     institutions:
-    - SpeakLeash
-    - Azurro
     - Jagiellonian University
-    - Enelpol
   '2612.10395':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7248818134
@@ -2095,18 +2112,18 @@ papers:
     institutions:
     - MiniMax
   '2612.10884':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.10884
-    retrieved_at: '2026-12-08'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7248813617
+    retrieved_at: '2026-12-11'
     institutions:
-    - NVIDIA
-    - EPFL
+    - École Polytechnique Fédérale de Lausanne
   '2612.11702':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.11702
-    retrieved_at: '2026-12-08'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7248764565
+    retrieved_at: '2026-12-11'
     institutions:
-    - ARC Lab, Tencent IEG Independent Researcher Tsinghua University
+    - Tencent (China)
+    - Tsinghua University
     - Shanghai Jiao Tong University
   '2612.12838':
     basis: null
@@ -2143,3 +2160,8 @@ papers:
     - Nanyang Technological University
     - Hyundai-NTU-A*STAR Corporate Lab
     - Hyundai Motor Group Innovation Center Singapore
+  '2612.16984':
+    basis: null
+    source_url: null
+    retrieved_at: '2026-12-11'
+    institutions: []
