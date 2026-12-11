@@ -85,7 +85,10 @@ Run these from the repository root, in this order:
    normalized intermediates under
    `data/catalog/`, then the generated search index
    `site/data/benchmark-index.json` and detail shards under
-   `site/data/benchmarks/`.
+   `site/data/benchmarks/`. A source name in LaTeX (`M$^3$R-Bench`) is
+   written out (`M³R-Bench`), and a slug takes the capitalized spelling its
+   own description gives (`amo-bench-p` → `AMO-Bench-P`); the source string
+   stays an alias (`catalog_names.py`, #1476).
 2. `benchmark-radar classify` reads the dated snapshots plus the shared
    catalog shards and model-report YAML files. It regenerates
    `data/kw_bench_classifications.jsonl`, `site/data/radar.json`,
