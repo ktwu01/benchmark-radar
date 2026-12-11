@@ -2152,6 +2152,11 @@ papers:
     - Institute of Automation
     - State Key Laboratory of New Technology of Computer Software
     - Nanjing University
+  '2612.14240':
+    basis: null
+    source_url: null
+    retrieved_at: '2026-12-11'
+    institutions: []
   '2612.14961':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.14961

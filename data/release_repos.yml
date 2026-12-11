@@ -1451,6 +1451,16 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-05'
+  andrii-patrikei/local-llm-benchmark:
+    full_name: andrii-patrikei/local-llm-benchmark
+    size_kb: 2842
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-11'
+    pushed_at: '2026-12-11'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-11'
   angga99wijaya/ai-ops-platform:
     full_name: angga99wijaya/ai-ops-platform
     size_kb: 283
@@ -2994,6 +3004,26 @@ repos:
     - README.md
     - assets
     - scripts
+  bogamsahithya/ai-jury-agent:
+    full_name: bogamsahithya/ai-jury-agent
+    size_kb: 87
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-11'
+    pushed_at: '2026-12-11'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-11'
+    root:
+    - .env.example
+    - .gitignore
+    - README.md
+    - package-lock.json
+    - package.json
+    - public
+    - server.js
+    - services
+    - test
   bokoprin/pi-harness:
     full_name: bokoprin/pi-harness
     size_kb: 52
@@ -12035,6 +12065,31 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-08'
+  multimedia-semantic-analytics-lab/samtok-v2:
+    full_name: Multimedia-Semantic-Analytics-Lab/SAMTok-v2
+    size_kb: 1708
+    stars_at_check: 14
+    archived: false
+    created_at: '2026-12-08'
+    pushed_at: '2026-12-11'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-11'
+    root:
+    - .gitattributes
+    - .gitignore
+    - .gitmodules
+    - LICENSE
+    - README.md
+    - assets
+    - datalib
+    - docs
+    - envs
+    - jobs
+    - modeling
+    - notebooks
+    - pyproject.toml
+    - third_parts
   multiverse-benchmark/multiverse-benchmark.github.io:
     full_name: multiverse-benchmark/multiverse-benchmark.github.io
     size_kb: 666871
@@ -13387,6 +13442,17 @@ repos:
     - results
     - src
     - tests
+  phaedrusxy/local-llm-benchmarks:
+    full_name: PhaedrusXY/local-llm-benchmarks
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-11'
+    pushed_at: '2026-12-11'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-11'
+    root: []
   philipwright1295-wq/glassbox-agent-arena:
     full_name: philipwright1295-wq/glassbox-agent-arena
     size_kb: 82
@@ -17364,6 +17430,37 @@ repos:
     - tests
     - uv.lock
     - worldrender
+  termenator46/axi:
+    full_name: termenator46/axi
+    size_kb: 1134
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-11'
+    pushed_at: '2026-12-11'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-11'
+    root:
+    - .dockerignore
+    - .env.example
+    - .github
+    - .gitignore
+    - ARCHITECTURE.md
+    - CHANGELOG.md
+    - CONTRIBUTING.md
+    - LICENSE
+    - README.md
+    - ROADMAP.md
+    - SECURITY.md
+    - alembic.ini
+    - apps
+    - benchmarks
+    - compose.observability.yaml
+    - compose.yaml
+    - docs
+    - examples
+    - infrastructure
+    - migrations
   testruchir/ai-quality-evaluation-framework:
     full_name: TestRuchir/ai-quality-evaluation-framework
     size_kb: 52
@@ -17507,6 +17604,31 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-10'
+    root:
+    - .github
+    - .gitignore
+    - .python-version
+    - LICENSE
+    - README.md
+    - docs
+    - examples
+    - pyproject.toml
+    - requirements-dev.txt
+    - requirements-inkling.txt
+    - requirements-mlx.txt
+    - scripts
+    - src
+    - tests
+  thenthfool/multiagent-nudge-eval:
+    full_name: thenthfool/multiagent-nudge-eval
+    size_kb: 132
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-10'
+    pushed_at: '2026-12-11'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-11'
     root:
     - .github
     - .gitignore
@@ -18271,6 +18393,17 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-11'
+  vatsalam-krishna-jha/editscope-bench:
+    full_name: Vatsalam-Krishna-Jha/EditScope-Bench
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-11'
+    pushed_at: '2026-12-11'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-11'
+    root: []
   vbuxx/ai-evaluation-safety-guardrail:
     full_name: vbuxx/ai-evaluation-safety-guardrail
     size_kb: 76
