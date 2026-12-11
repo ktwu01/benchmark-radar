@@ -48,6 +48,7 @@ from .site_shell import SHARE_CARD_META, SOURCE_LABELS, share_card_meta, website
 DEFAULT_SHARD_DIR = Path("site/data/benchmarks")
 DEFAULT_PAGES_DIR = Path("site/benchmarks")
 SITE_SOURCE_DIR = Path(__file__).resolve().parents[2] / "site"
+SWE_GUIDE_PATH = "/guides/swe/"
 
 # Lowercase, digits, and the two separators the shard writers use. Nothing
 # else has ever appeared in a slug, and nothing else is safe in a URL.
@@ -992,6 +993,7 @@ def _directory_html(entries: list[tuple[str, str]], header: str = "", footer: st
   <p class="lede">Every benchmark in the catalog, each with its own page covering
     what it tests, who published it, and which scores are on record. The
     interactive dashboard is <a href="{SITE_URL}/saturation/">here</a>.</p>
+  <p><a href="{SWE_GUIDE_PATH}">Software engineering benchmark guide</a></p>
   <p class="count">{count}</p>
   <ul>{links}</ul>
 </main>

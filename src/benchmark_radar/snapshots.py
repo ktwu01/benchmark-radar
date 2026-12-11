@@ -58,7 +58,7 @@ from .search_index import write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
 from .site_not_found import write_not_found
-from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
+from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_showcase import write_showcase
 from .site_talks import write_talks
@@ -1979,6 +1979,8 @@ def rebuild_dashboard(
         site_updated = site_lastmod(snapshots)
         about = write_about(sitemap_output.parent)
         page_entries = [(path, site_updated) for path in about["paths"]]
+        if (sitemap_output.parent / SWE_GUIDE_PATH.strip("/") / "index.html").is_file():
+            page_entries.append((SWE_GUIDE_PATH, None))
         # /talks/ is written before the sitemap looks for it on disk.
         write_talks(sitemap_output.parent)
         page_entries.extend(talk_page_entries(sitemap_output.parent))
