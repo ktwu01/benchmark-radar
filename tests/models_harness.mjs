@@ -193,6 +193,8 @@ assert.equal(models.modelCapabilityGroup({ categories: [], library_direction: { 
 
 // The scale rule, as model_scores.score_scale: the multiplier alone is not a percentage.
 assert.equal(models.modelSeriesScale({ declared_max: 1, score_summary: { display_multiplier: 100, raw_max: 0.6 } }).percent, true);
+assert.equal(models.modelSeriesScale({ declared_min: 50, declared_max: 100, score_summary: { display_multiplier: 1, raw_min: 60, raw_max: 70, unit: 'score' } }).percent, false);
+assert.equal(models.modelSeriesScale({ declared_min: null, declared_max: 100, score_summary: { display_multiplier: 1, unit: 'score' } }).percent, false);
 assert.equal(models.modelSeriesScale({ score_summary: { display_multiplier: 100, raw_max: 0.6 } }).percent, false);
 assert.equal(models.modelSeriesScale({ score_summary: { display_multiplier: 1, unit: "percent", raw_max: 140 } }).percent, false);
 assert.equal(models.modelSeriesScale({ declared_max: 3000, score_summary: { display_multiplier: 1, unit: "elo" } }).unit, "Elo");

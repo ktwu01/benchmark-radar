@@ -49,6 +49,14 @@ def test_rule_2_scores_count_on_their_series_direction_and_scale():
     # A fraction declared out of 1 is put on 0-100 by the series' multiplier.
     fraction = {"declared_max": 1.0, "score_summary": {"display_multiplier": 100, "raw_max": 0.6}}
     assert score_scale(fraction) == (100, True)
+    for floor in (None, 50):
+        assert score_scale(
+            {
+                "declared_min": floor,
+                "declared_max": 100,
+                "score_summary": {"display_multiplier": 1, "unit": "score"},
+            }
+        ) == (1, False)
     # The multiplier alone is display convention, not evidence of a percentage.
     assert score_scale({"score_summary": {"display_multiplier": 100, "raw_max": 0.6}}) == (
         100,
