@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="549 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
+  <meta name="description" content="554 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
   <meta property="og:title" content="Software engineering benchmarks · Benchmark Radar">
-  <meta property="og:description" content="549 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
+  <meta property="og:description" content="554 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://benchmark-radar.org/guides/swe/">
   <link rel="canonical" href="https://benchmark-radar.org/guides/swe/">
@@ -33,18 +33,18 @@
   <header>
     <a href="/">Benchmark Radar</a>
     <h1>Software engineering benchmarks</h1>
-    <p class="lede"><strong>549 evaluations</strong> · December 10, 2026</p>
+    <p class="lede"><strong>554 evaluations</strong> · December 10, 2026</p>
     <p>Choose a benchmark by the work you want to test. Writing a function from scratch, fixing a bug in an unfamiliar repository, and building an application over several rounds are different tasks.</p>
   </header>
   <nav aria-label="Benchmark categories">
     <ul>
       <li><a href="#swe">SWE-bench family and derivatives (23)</a></li>
-      <li><a href="#change">Repository changes and bug fixes (84)</a></li>
+      <li><a href="#change">Repository changes and bug fixes (85)</a></li>
       <li><a href="#build">Apps, games and project building (96)</a></li>
       <li><a href="#assurance">Testing, review and secure development (55)</a></li>
       <li><a href="#understand">Code understanding, navigation and collaboration (73)</a></li>
-      <li><a href="#ops">Terminal, infrastructure and operations (35)</a></li>
-      <li><a href="#program">Executable programming and optimization (153)</a></li>
+      <li><a href="#ops">Terminal, infrastructure and operations (36)</a></li>
+      <li><a href="#program">Executable programming and optimization (156)</a></li>
       <li><a href="#data">Database programming and query generation (30)</a></li>
     </ul>
   </nav>
@@ -85,7 +85,7 @@
     </ul>
   </section>
   <section aria-labelledby="change">
-    <h2 id="change">Repository changes and bug fixes (84)</h2>
+    <h2 id="change">Repository changes and bug fixes (85)</h2>
     <ul class="links entries">
       <li><a href="/benchmarks/claire-radar-2608-04682/">Active-SWE</a> · Finds and fixes multiple upstream bugs without a supplied issue report.</li>
       <li><a href="/records/kaggle-dataset/gabrieldriaas/agriguardbench/">AgriGuardBench</a> · Repairs scientific programs under physics-based checks.</li>
@@ -155,6 +155,7 @@
       <li><a href="/records/hacker-news/49523147/">SWE-in-a-team</a> · Measures coding teams working together in a software factory.</li>
       <li><a href="/benchmarks/llm-stats-swe-lancer/">SWE-Lancer</a> · Completes or judges real freelance engineering work sourced from Upwork.</li>
       <li><a href="/benchmarks/llm-stats-swe-lancer-ic-diamond-subset/">SWE-Lancer IC-Diamond</a> · Implements the individually contributed engineering tasks in the Diamond subset.</li>
+      <li><a href="/benchmarks/llm-stats-swe-mm/">SWE-MM</a> · Completes repository tasks that require reading both source code and visual evidence.</li>
       <li><a href="/benchmarks/claire-radar-2607-27409/">SWE-NFI</a> · Improves non-functional properties of Python projects while preserving behavior.</li>
       <li><a href="/benchmarks/claire-radar-2609-29754/">SWE-PolyVision</a> · Measures visually grounded software engineering on real tasks, with limited harness details in Radar.</li>
       <li><a href="/records/xbsleepy/xbsleepy-2611.26311/">SWE-Recreation</a> · Recreates existing software by discovering and reproducing its behavior.</li>
@@ -413,7 +414,7 @@
     </ul>
   </section>
   <section aria-labelledby="ops">
-    <h2 id="ops">Terminal, infrastructure and operations (35)</h2>
+    <h2 id="ops">Terminal, infrastructure and operations (36)</h2>
     <ul class="links entries">
       <li><a href="/benchmarks/claire-radar-github-martin-beck-agent-systems-benchmark/">Agent Systems Benchmark (ASB)</a> · Measures task quality, resource use and latency when many coding-agent sessions run concurrently.</li>
       <li><a href="/records/hacker-news/49570089/">AWS-bench</a> · Completes real-world cloud engineering tasks on AWS.</li>
@@ -434,6 +435,7 @@
       <li><a href="/benchmarks/claire-radar-2605-28876/">LogDx-CI</a> · Tests how reduced CI logs help models diagnose build failures.</li>
       <li><a href="/benchmarks/claire-radar-2607-08964/">Long-Horizon-Terminal-Bench</a> · Completes extended terminal workflows scored with hidden verifiers.</li>
       <li><a href="/benchmarks/claire-radar-2608-23179/">NetConfArena</a> · Configures networks and validates the configuration in a closed loop.</li>
+      <li><a href="/benchmarks/llm-stats-openrca/">OpenRCA</a> · Identifies the root causes of software system failures, scoring a case only when every element matches.</li>
       <li><a href="/benchmarks/claire-radar-2607-28545/">ORCA-bench</a> · Diagnoses root causes of realistic on-call incidents.</li>
       <li><a href="/benchmarks/claire-radar-2608-13547/">QuoteBench</a> · Executes Bash command tasks and checks the resulting state under quoting-sensitive conditions.</li>
       <li><a href="/benchmarks/llm-stats-repo-env/">Repo Env</a> · Sets up dependencies and runs unfamiliar repositories.</li>
@@ -453,7 +455,7 @@
     </ul>
   </section>
   <section aria-labelledby="program">
-    <h2 id="program">Executable programming and optimization (153)</h2>
+    <h2 id="program">Executable programming and optimization (156)</h2>
     <ul class="links entries">
       <li><a href="/records/kaggle-dataset/mohitnehete2005/verified-python-problems/">136K Python Problems</a> · Solves synthetic Python exercises with pass/fail judgments.</li>
       <li><a href="/benchmarks/accelerate_bench/">Accelerate Bench</a> · Speeds up scientific computing programs while preserving correctness.</li>
@@ -541,6 +543,8 @@
       <li><a href="/benchmarks/llm-stats-mbpp-2/">MBPP+</a> · Checks MBPP solutions with EvalPlus&#x27;s expanded test suite.</li>
       <li><a href="/benchmarks/claire-radar-2608-02642/">MDArena</a> · Writes and runs code for molecular dynamics research workflows.</li>
       <li><a href="/benchmarks/claire-radar-2610-03080/">MintEval</a> · Implements trading strategies and checks their behavior in an evaluation environment.</li>
+      <li><a href="/benchmarks/mle_bench/">MLE-Bench</a> · Builds, trains and submits machine learning solutions to Kaggle competitions.</li>
+      <li><a href="/benchmarks/llm-stats-mle-bench-lite/">MLE-Bench Lite</a> · Runs a lighter set of the Kaggle-style machine learning engineering tasks from MLE-Bench.</li>
       <li><a href="/benchmarks/claire-radar-2610-04927/">MLE-InsightBench</a> · Measures machine learning engineering capabilities on practical agent tasks.</li>
       <li><a href="/records/datacite/10.5281/zenodo.24309674/">MLIRBench</a> · Solves compiler and hardware-aware tasks using the MLIR toolchain.</li>
       <li><a href="/benchmarks/claire-radar-2606-20517/">Multi-LCB</a> · Runs competitive programming tasks across 12 languages.</li>
@@ -585,6 +589,7 @@
       <li><a href="/benchmarks/claire-radar-2609-08155/">SciFigure2Code</a> · Generates editable plotting code that reproduces scientific figures.</li>
       <li><a href="/records/crossref/10.1145/3832131/">ScratchNet</a> · Completes Scratch programming tasks from multimodal inputs.</li>
       <li><a href="/benchmarks/claire-radar-2608-03983/">SeGaBench</a> · Implements semantic optimizations that preserve program behavior.</li>
+      <li><a href="/benchmarks/llm-stats-skillsbench/">SkillsBench</a> · Completes self-contained programming tasks drawn from varied software development scenarios.</li>
       <li><a href="/benchmarks/slopcodebench/">SlopCodeBench</a> · Extends its own earlier solution through a sequence of tested checkpoints.</li>
       <li><a href="/benchmarks/claire-radar-2606-11447/">SocSci-Repro-Bench</a> · Writes and runs code to reproduce published social-science results.</li>
       <li><a href="/benchmarks/claire-radar-2606-19988/">SolidityBench</a> · Generates Solidity code using repository context and smart contract requirements.</li>
