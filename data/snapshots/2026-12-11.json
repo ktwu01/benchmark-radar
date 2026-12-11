@@ -124656,5 +124656,151 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Lamarr Institute for Machine Learning and Artificial Intelligence",
+          "Bonn-Aachen International Center for Information Technology",
+          "Rheinische Friedrich-Wilhelms-Universität Bonn Polygl0t/EvidenceQuest"
+        ],
+        "authors": [
+          "Nicholas Kluge Corrêa",
+          "Anna Höpfner",
+          "Aniket Sen"
+        ],
+        "blurb": "EvidenceQuest is a new 120-task Brazilian Portuguese web-agent benchmark with typed deterministic grading and a frozen offline snapshot of source material.",
+        "blurb_zh": "EvidenceQuest 是一个新的巴西葡萄牙语网页智能体基准，包含 120 项任务，采用类型化的确定性评分，并提供源材料的冻结离线快照。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-11T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents",
+        "url": "https://arxiv.org/abs/2612.16826"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Ziting Wang",
+          "Mengying Xu",
+          "Zheng Wang",
+          "Yunyang Liu",
+          "Zuhao Yang",
+          "Yanyu Chen",
+          "Rui Lin",
+          "Xinghan Ren",
+          "Yichu Chen",
+          "Chengyi Zhang",
+          "Zhongyi Liu",
+          "Zili Wang",
+          "Keming Wu",
+          "Chuanjie Gong",
+          "Xiaoying Tan",
+          "Luning Wang",
+          "Cong Wang",
+          "Ran Bai",
+          "Zhenghai Zhang",
+          "Wei Liu",
+          "Yang Ren",
+          "Xun Xue",
+          "Gao Cong"
+        ],
+        "blurb": "FDABench2 is a new benchmark for whether data-analysis agents learn across a sustained workload rather than treating every query independently.",
+        "blurb_zh": "FDABench2 是一个新的基准，用于评估数据分析智能体能否在持续工作负载中学习，而不是将每次查询都作为彼此独立的任务处理。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-11T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents",
+        "url": "https://arxiv.org/abs/2612.16865"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Jianlyu Chen",
+          "Bingyu Yan",
+          "Haoran Jin",
+          "Niklas Muennighoff",
+          "Jianjin Zhang",
+          "Nan Wang",
+          "Jiahao Wang",
+          "Lei Xiong",
+          "Siqi Bao",
+          "Chaozhuo Li",
+          "Qiwei Ye",
+          "Defu Lian",
+          "Zheng Liu"
+        ],
+        "blurb": "Search-Engine Bench is a new suite of 47 tasks in which coding agents build and optimize search pipelines, train underlying models, and develop systems that retrieve documents before generating answers.",
+        "blurb_zh": "Search-Engine Bench 是一个新的套件，包含 47 项任务；在这些任务中，编码智能体需要构建和优化搜索流水线、训练底层模型，并开发先检索文档再生成答案的系统。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-11T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Can Coding Agents Build Search Engines?",
+        "url": "https://arxiv.org/abs/2612.16984"
+      },
+      {
+        "affiliations": [
+          "Shizuishan Vocational College of Industry and Trade"
+        ],
+        "authors": [
+          "Wang Hui"
+        ],
+        "blurb": "EDVA-Bench v1.0 is a new acceptance-stage dataset for testing whether a pixel-level evaluator can reliably judge conversion of engineering drawings from fixed PDF pages into editable drawing files.",
+        "blurb_zh": "EDVA-Bench v1.0 是一个新的验收阶段数据集，用于测试像素级评估器能否可靠判断将工程图纸从固定 PDF 页面转换为可编辑图纸文件的结果。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-11T08:41:43+00:00",
+        "source": "DataCite",
+        "title": "EDVA-Bench v1.0: A Benchmark Dataset for Evaluating Engineering-Drawing Vectorization Acceptance",
+        "url": "https://doi.org/10.57760/sciencedb.01dtj"
+      },
+      {
+        "affiliations": [
+          "Georgia Tech"
+        ],
+        "authors": [
+          "Jialuo Li",
+          "Chieh-Yun Chen",
+          "Jiannan Huang",
+          "Min Shi",
+          "Fengzhe Zhou",
+          "Humphrey Shi"
+        ],
+        "blurb": "Imago is a new reinforcement-learning recipe for compositional text-to-image generation that also introduces a length-stratified evaluation suite and an independent visual-appeal measure.",
+        "blurb_zh": "Imago 是一种用于组合式文生图的新强化学习方案，同时引入了按长度分层的评估套件和独立的视觉吸引力度量。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-11T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Unlocking Compositional Visual Generation via Reinforcement Learning",
+        "url": "https://arxiv.org/abs/2612.16496"
+      }
+    ],
+    "date": "2026-12-11",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.16826",
+      "https://arxiv.org/abs/2612.16865",
+      "https://arxiv.org/abs/2612.16984"
+    ]
+  },
   "since": "2026-12-09T20:08:34.413436+00:00"
 }
