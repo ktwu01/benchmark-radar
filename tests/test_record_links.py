@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from benchmark_radar import record_links
+from benchmark_radar import snapshots as snapshots_module
 from benchmark_radar.record_links import (
     DEFAULT_RECORD_LINKS_PATH,
     RecordLinksError,
@@ -16,7 +18,7 @@ from benchmark_radar.record_links import (
     load_record_links,
 )
 from benchmark_radar.record_pages import page_html
-from benchmark_radar.snapshots import load_snapshots
+from benchmark_radar.snapshots import load_snapshots, rebuild_dashboard
 
 ACL = "https://aclanthology.org/2026.emnlp-main.1078/"
 DATASET = "https://huggingface.co/datasets/yucheng-du/recognition-refusal-misalignment"
@@ -30,24 +32,57 @@ def test_the_committed_file_lists_the_authors_two_links():
     ]
 
 
-def test_the_record_gets_its_author_links_without_touching_its_identity(tmp_path):
+def test_the_rebuild_gives_the_record_its_author_links_without_touching_its_identity(
+    tmp_path, monkeypatch
+):
     # The record's last committed sighting, 2026-09-10. Its artifact_urls also
     # decide which records are the same work, so they must not change; the
     # committed file is not rewritten either.
     committed = Path(__file__).parents[1] / "data/snapshots/2026-09-10.json"
-    copy = tmp_path / committed.name
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    copy = snapshots / committed.name
     shutil.copyfile(committed, copy)
     before = copy.read_bytes()
     original = next(
         item for item in json.loads(before)["evidence_items"] if item["source_id"] == "2608.29109"
     )
-    [snapshot] = load_snapshots(tmp_path)
-    record = next(item for item in snapshot["evidence_items"] if item["source_id"] == "2608.29109")
+    built: list = []
+
+    class Stop(Exception):
+        pass
+
+    def capture(snapshots, **_):
+        built.extend(snapshots)
+        raise Stop
+
+    monkeypatch.setattr(snapshots_module, "dashboard_data", capture)
+    with pytest.raises(Stop):
+        rebuild_dashboard(snapshots, tmp_path / "radar.json")
+    items = built[0]["evidence_items"]
+    [record] = [item for item in items if item["source_id"] == "2608.29109"]
     assert [link["url"] for link in record["author_links"]] == [ACL, DATASET]
     assert record["artifact_urls"] == original["artifact_urls"]
-    others = [item for item in snapshot["evidence_items"] if item["source_id"] != "2608.29109"]
-    assert all("author_links" not in item for item in others)
+    assert all("author_links" not in item for item in items if item is not record)
     assert copy.read_bytes() == before
+
+
+def test_collection_never_reads_the_links_file(tmp_path, monkeypatch):
+    # The daily job loads snapshots before it writes the day's snapshot, so a
+    # broken record_links.yml must not stop that load.
+    broken = tmp_path / "record_links.yml"
+    broken.write_text("records: [{source: X}]", encoding="utf-8")
+    monkeypatch.setattr(record_links, "DEFAULT_RECORD_LINKS_PATH", broken)
+    record_links._default_links.cache_clear()
+    committed = Path(__file__).parents[1] / "data/snapshots/2026-09-10.json"
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    shutil.copyfile(committed, snapshots / committed.name)
+    try:
+        [snapshot] = load_snapshots(snapshots)
+    finally:
+        record_links._default_links.cache_clear()
+    assert all("author_links" not in item for item in snapshot["evidence_items"])
 
 
 def test_the_record_page_links_each_author_link():
@@ -71,10 +106,12 @@ def test_the_card_links_each_author_link():
     helpers = script[
         script.index("const ARTIFACT_LINK_KINDS") : script.index('// "AgentPhishing: A Benchmark')
     ]
+    # The ACL URL also sits in artifact_urls after another paper link, so the
+    # card suppresses it there as a second paper; the author's link still shows.
     item = {
         "source": "Hugging Face Papers",
         "url": "https://huggingface.co/papers/2608.29109",
-        "artifact_urls": ["https://arxiv.org/abs/2608.29109"],
+        "artifact_urls": ["https://arxiv.org/abs/2608.29109", ACL],
         "author_links": [{"label": "Paper", "url": ACL}, {"label": "Data", "url": DATASET}],
     }
     program = (
