@@ -32,6 +32,7 @@ from .kw_bench_tracks import classification_layer, derive_tracks
 from .model_cards import DEFAULT_REGISTRY_PATH, adoption_rank, load_registry
 from .models import RadarItem, RadarRun
 from .pipeline import match_phrase, match_proximity_rule, score_evidence_and_adoption
+from .record_links import add_author_links
 from .record_pages import write_record_pages
 from .release_leaderboard import (
     SIGNAL_SOURCES,
@@ -1080,7 +1081,11 @@ def load_snapshots(snapshot_dir: Path) -> list[dict[str, Any]]:
             snapshot = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as error:
             raise SnapshotError(f"{path}: invalid JSON: {error}") from error
-        snapshots.append(normalize_snapshot(snapshot, source=str(path)))
+        snapshot = normalize_snapshot(snapshot, source=str(path))
+        # Joined for this build only; the committed file is never rewritten.
+        for item in snapshot.get("evidence_items") or []:
+            add_author_links(item)
+        snapshots.append(snapshot)
     snapshots.sort(key=lambda value: (value["date"], value["generated_at"]))
     return snapshots
 
@@ -1863,6 +1868,8 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         # A Zenodo deposit is dated by when it was created; these say so.
         "published_basis",
         "published_source_value",
+        # Links the record's author asked to add (#1465), shown under their labels.
+        "author_links",
         "updated_at",
         "discovered_at",
         "observed_at",
