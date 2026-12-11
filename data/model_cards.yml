@@ -329,6 +329,17 @@ source_documents:
     published: 2025-11-21
     retrieved_at: 2026-12-05
 
+  # RoboClock's paper (#1503): the authors' runs on all 60 tasks, Table 2 for
+  # end-to-end policies and Table 5 for 12 VLM agents.
+  - id: roboclock_paper_2611_32233v1
+    name: "RoboClock: A Unified Benchmark for Time-Aware Robotic Intelligence (arXiv 2611.32233v1)"
+    publisher: UC San Diego
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2611.32233v1
+    benchmarks: [roboclock]
+    published: 2026-11-24
+    retrieved_at: 2026-12-10
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2588,6 +2599,31 @@ benchmarks:
       whose main source is from 2026 than on older ones. The earlier Hugging
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
+
+  # Requested in #1503, which had no source link. Facts from the paper,
+  # arXiv 2611.32233, "RoboClock: A Unified Benchmark for Time-Aware Robotic
+  # Intelligence" (UC San Diego), read on 2026-12-10. The paper says the task
+  # manifests, assets and code will be released but gives no link yet.
+  # Released is the arXiv submission date of 2611.32233v1 (2026-11-24), its
+  # only version as of 2026-12-10.
+  - id: roboclock
+    name: RoboClock
+    aliases: ["RoboClock", "Roboclock"]
+    domain: robotics
+    url: https://arxiv.org/pdf/2611.32233v1
+    released: 2026-11-24
+    caveat: >-
+      Scores robot manipulation on time, not only on getting the task right:
+      60 time-critical tasks in five domains (laboratory, household,
+      healthcare, sports and games, industry) at three difficulty levels,
+      each with a time window, an event to react to, or a throughput to meet.
+      Its Latency-Aligned protocol keeps environment time running while a
+      model thinks and while control commands are delayed, so a slow but
+      correct action fails. It reports progress, physical success, temporal
+      success and latency-aligned temporal success; main results are on the
+      easy level with 10 seeds per task. Over 30 methods (VLAs, world-action
+      models and VLM agents) were evaluated, and the best reaches 8.3%
+      latency-aligned temporal success.
 
 # Model cards, technical reports and release posts.
 #
