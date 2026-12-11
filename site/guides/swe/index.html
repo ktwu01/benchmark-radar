@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="554 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
+  <meta name="description" content="552 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
   <meta property="og:title" content="Software engineering benchmarks · Benchmark Radar">
-  <meta property="og:description" content="554 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
+  <meta property="og:description" content="552 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://benchmark-radar.org/guides/swe/">
   <link rel="canonical" href="https://benchmark-radar.org/guides/swe/">
@@ -33,13 +33,13 @@
   <header>
     <a href="/">Benchmark Radar</a>
     <h1>Software engineering benchmarks</h1>
-    <p class="lede"><strong>554 evaluations</strong> · December 10, 2026</p>
+    <p class="lede"><strong>552 evaluations</strong> · December 10, 2026</p>
     <p>Choose a benchmark by the work you want to test. Writing a function from scratch, fixing a bug in an unfamiliar repository, and building an application over several rounds are different tasks.</p>
   </header>
   <nav aria-label="Benchmark categories">
     <ul>
       <li><a href="#swe">SWE-bench family and derivatives (23)</a></li>
-      <li><a href="#change">Repository changes and bug fixes (87)</a></li>
+      <li><a href="#change">Repository changes and bug fixes (85)</a></li>
       <li><a href="#build">Apps, games and project building (97)</a></li>
       <li><a href="#assurance">Testing, review and secure development (55)</a></li>
       <li><a href="#understand">Code understanding, navigation and collaboration (73)</a></li>
@@ -54,6 +54,7 @@
     <p>The starting populations were 4,147 catalog benchmark records across seven sources and 37,127 discovery records, screened at <a href="https://github.com/ktwu01/benchmark-radar/tree/59398bcd85e7085869bcdb77798771e34209eb5f">Radar's December 10 checkout</a>. The screen used names, categories, descriptions and source identifiers. Discovery includes papers, datasets and repositories. An artifact counted when it identified a distinct software evaluation, including a named software track in a broader suite. Published scores were optional.</p>
     <p>Each entry uses one Radar link, with preference for a catalog benchmark page when available. Source aliases, copies of the same paper and harness-only score entries for the same task set are grouped. Named revisions, task subsets and independently reported tracks with distinct tasks or verification count separately when Radar has a corresponding record. Each entry appears once, under its main task.</p>
     <p>Discovery metadata varies in detail, and proprietary suites can disclose little about their tasks. Each linked record shows the evidence available in Radar.</p>
+    <p><a href="/benchmarks/llm-stats-qwenclawbench/">QwenClawBench</a> and <a href="/benchmarks/llm-stats-seedclawbench/">SeedClawBench</a> are broader agent suites that include technical tasks alongside other kinds of work. The count covers standalone software evaluations and separately identifiable software tracks.</p>
   </details>
   <section aria-labelledby="swe">
     <h2 id="swe">SWE-bench family and derivatives (23)</h2>
@@ -84,7 +85,7 @@
     </ul>
   </section>
   <section aria-labelledby="change">
-    <h2 id="change">Repository changes and bug fixes (87)</h2>
+    <h2 id="change">Repository changes and bug fixes (85)</h2>
     <ul class="links entries">
       <li><a href="/benchmarks/claire-radar-2608-04682/">Active-SWE</a> · Finds and fixes multiple upstream bugs without a supplied issue report.</li>
       <li><a href="/records/kaggle-dataset/gabrieldriaas/agriguardbench/">AgriGuardBench</a> · Repairs scientific programs under physics-based checks.</li>
@@ -137,7 +138,6 @@
       <li><a href="/benchmarks/llm-stats-pinchbench/">PinchBench</a> · Measures coding agents on practical, multi-step engineering tasks.</li>
       <li><a href="/records/crossref/10.1145/3817119/">ProjectEvalPlus</a> · Develops projects in multiple languages while interacting with a simulated user.</li>
       <li><a href="/records/datacite/10.13140/rg.2.2.35359.93603/2/">Protocol-Constrained Embedded Code Repair</a> · Repairs embedded protocol code under specification and behavioral checks.</li>
-      <li><a href="/benchmarks/llm-stats-qwenclawbench/">QwenClawBench</a> · Measures Qwen agents on development tasks drawn from real user workflows.</li>
       <li><a href="/benchmarks/llm-stats-qwen-qoder-bench/">QwenQoderBench</a> · Measures coding-agent performance in Qwen&#x27;s internal development suite.</li>
       <li><a href="/benchmarks/llm-stats-qwen-swe-bench/">QwenSWEBench</a> · Measures repository issue resolution in Qwen&#x27;s internal suite.</li>
       <li><a href="/records/crossref/10.1145/3832783.3837426/">RACE-Bench</a> · Adds features to existing repositories using project context.</li>
@@ -148,7 +148,6 @@
       <li><a href="/records/arxiv/2611.16116/">Robo-SWE</a> · Resolves real issues from robotics software repositories with executable tests.</li>
       <li><a href="/benchmarks/claire-radar-github-inserloft-rockman/">Rockman Benchmark v0.2</a> · Measures coding and software engineering on tasks with executable checks.</li>
       <li><a href="/benchmarks/claire-radar-2607-06411/">RuBench</a> · Solves Russian-language repository tasks mined from real fixes.</li>
-      <li><a href="/benchmarks/llm-stats-seedclawbench/">SeedClawBench</a> · Measures tool-using coding agents on real-world software tasks.</li>
       <li><a href="/benchmarks/claire-radar-github-json604-silentbug-bench/">SilentBug</a> · Detects and repairs hard-to-spot machine learning training defects in PyTorch code.</li>
       <li><a href="/benchmarks/llm-stats-swe-atlas/">SWE Atlas – Debugging</a> · Locates and fixes defects in real codebases.</li>
       <li><a href="/benchmarks/swe_atlas/">SWE Atlas – Refactoring</a> · Measures whether agents restructure a real codebase while preserving its behavior.</li>
