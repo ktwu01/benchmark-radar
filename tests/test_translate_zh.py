@@ -417,3 +417,59 @@ def test_answers_translation_omits_zh_fields_for_empty_english_fields(monkeypatc
 
     assert "signal_zh" not in zh[0]
     assert zh[0]["plain_chinese"] == "一个。"
+
+
+def test_briefing_translation_retries_one_ungrounded_rendering(monkeypatch):
+    # Issue #1538: one digit slip used to drop the whole day's Chinese briefing.
+    en = "Coverage rose to 26%. Evidence: E001. High confidence."
+    responses = [
+        {
+            "bullets_zh": ["覆盖率升至 25%。Evidence: E001. High confidence."],
+            "caveat_zh": "仅一天。",
+        },
+        {
+            "bullets_zh": ["覆盖率升至 26%。Evidence: E001. High confidence."],
+            "caveat_zh": "仅一天。",
+        },
+    ]
+    calls = 0
+
+    def fake_post(url, body, **kwargs):
+        nonlocal calls
+        response = _fake_response(json.dumps(responses[calls]))
+        response["id"] = f"resp_zh_{calls + 1}"
+        calls += 1
+        return response
+
+    monkeypatch.setattr("benchmark_radar.translate_zh.post_json", fake_post)
+
+    result = translate_briefing_to_zh([en], "One day only.", "k")
+
+    assert calls == 2
+    assert result["bullets_zh"] == [responses[1]["bullets_zh"][0]]
+    assert result["caveat_zh"] == "仅一天。"
+    assert result["response_id"] == "resp_zh_2"
+    assert result["validation_retries"] == 1
+    # The rejected call's tokens are part of the day's cost.
+    assert result["usage"]["total_tokens"] == 300
+
+
+def test_briefing_translation_gives_up_after_the_last_attempt(monkeypatch):
+    calls = 0
+
+    def fake_post(url, body, **kwargs):
+        nonlocal calls
+        calls += 1
+        return _fake_response(json.dumps({"bullets_zh": ["没有标记。"], "caveat_zh": "注意。"}))
+
+    monkeypatch.setattr("benchmark_radar.translate_zh.post_json", fake_post)
+
+    with pytest.raises(BriefingError, match="marker"):
+        translate_briefing_to_zh([_EN_BULLET], "caveat", "k")
+    assert calls == 2
+
+
+def test_a_first_try_success_records_no_retry(monkeypatch):
+    _run(monkeypatch, {"bullets_zh": [_ZH_BULLET], "caveat_zh": "注意。"})
+    result = translate_briefing_to_zh([_EN_BULLET], "caveat", "k")
+    assert "validation_retries" not in result
