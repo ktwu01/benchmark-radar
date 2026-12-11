@@ -140683,6 +140683,77 @@
         "source": "arXiv",
         "title": "Unlocking Compositional Visual Generation via Reinforcement Learning",
         "url": "https://arxiv.org/abs/2612.16496"
+      },
+      {
+        "affiliations": [
+          "1 Johns Hopkins University, 2 Apple"
+        ],
+        "authors": [
+          "Kartik Narayan",
+          "Lun-Bo Xu",
+          "Peng Zhou",
+          "Tian Cao",
+          "Vishal M. Patel",
+          "Xiao-Hui Tao",
+          "Zhe Gan",
+          "Zhen Yang"
+        ],
+        "blurb": "MI-MMSearch is a new benchmark for search agents that must aggregate and disambiguate evidence distributed across multiple images.",
+        "blurb_zh": "MI-MMSearch 是一个面向搜索智能体的新基准，要求智能体聚合并消除分布在多幅图像中的证据歧义。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-11T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+        "url": "https://arxiv.org/abs/2612.17347"
+      },
+      {
+        "affiliations": [
+          "Stanford University",
+          "Princeton University",
+          "University of Washington"
+        ],
+        "authors": [
+          "Andy Su",
+          "Chao Zhou",
+          "Chen Liang",
+          "Ding-Huai Zhang",
+          "Fred Zhang",
+          "J. X. Lin",
+          "Jia-Cheng Zhu",
+          "John Yang",
+          "Joseph E. Gonzalez",
+          "Kilian Adriano Lieret",
+          "Luke S. Zettlemoyer",
+          "Madian Khabsa",
+          "Matei A. Zaharia",
+          "Naila Murray",
+          "Peng-Cheng Yin",
+          "Rui Hou",
+          "Si-Qi Zuo",
+          "Tian-He Yu",
+          "Tri Dao",
+          "Yi Zhang",
+          "Yi-Chuan Wang",
+          "Yi-Ning Yang",
+          "Yu-Xiang Wei",
+          "Zhi-Fei Li",
+          "Zhi-Qing Sun"
+        ],
+        "blurb": "Mini-Frontier-Lab is a newly discovered benchmark with 29 long-running research tasks involving realistic language-model training stacks and an eight-graphics-processing-unit node.",
+        "blurb_zh": "Mini-Frontier-Lab 是一个新发现的基准，包含 29 项长时间运行的研究任务，涉及真实的语言模型训练栈和一个配备八块图形处理器的节点。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-10T18:59:30+00:00",
+        "source": "XBsleepy",
+        "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+        "url": "https://arxiv.org/abs/2612.17333v1"
       }
     ],
     "date": "2026-12-11",
