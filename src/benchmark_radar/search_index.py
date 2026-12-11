@@ -105,7 +105,20 @@ def record_key(item: dict[str, Any]) -> str:
             item.get("observation_id") or f"{_field(item, 'source')}\0{_field(item, 'source_id')}"
         )
         return f"attention\0{js_string(identity)}"
+    if item.get("record_identity"):
+        # Versions of one Zenodo deposit share it (#1367).
+        return f"evidence\0{js_string(item['record_identity'])}"
     return f"evidence\0{_field(item, 'source')}\0{_field(item, 'source_id')}"
+
+
+def source_record_key(item: dict[str, Any]) -> str:
+    """One record as its source published it, ignoring search grouping.
+
+    Record pages keep one page per source record: each version of a Zenodo
+    deposit keeps its own permalink, though search shows the deposit as one
+    result (#1367).
+    """
+    return record_key({key: value for key, value in item.items() if key != "record_identity"})
 
 
 def _tie_text(item: dict[str, Any]) -> str:

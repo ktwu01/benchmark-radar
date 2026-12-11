@@ -28,7 +28,7 @@ from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
 from .feed import SITE_URL
-from .search_index import record_key
+from .search_index import source_record_key
 from .site_seo import SITEMAP_NAMESPACE
 from .site_shell import website_reference
 
@@ -70,7 +70,7 @@ def base_slug(item: dict[str, Any]) -> str:
     parts = [_slug_segment(part) for part in raw_id.split("/")]
     parts = [part for part in parts if part]
     if not parts:
-        parts = [hashlib.sha256(record_key(item).encode("utf-8")).hexdigest()[:12]]
+        parts = [hashlib.sha256(source_record_key(item).encode("utf-8")).hexdigest()[:12]]
     return "/".join([source, *parts])
 
 
@@ -83,7 +83,7 @@ def newest_per_record(observations: Iterable[dict[str, Any]]) -> list[dict[str, 
     """
     newest: dict[str, dict[str, Any]] = {}
     for item in observations:
-        key = record_key(item)
+        key = source_record_key(item)
         rank = (str(item.get("snapshot_date") or ""), json.dumps(item, sort_keys=True, default=str))
         current = newest.get(key)
         if current is None or rank > (
@@ -105,7 +105,7 @@ def assign_slugs(observations: Iterable[dict[str, Any]]) -> list[tuple[str, dict
         newest_per_record(observations),
         key=lambda item: (
             str(item.get("discovered_at") or item.get("snapshot_date") or ""),
-            record_key(item),
+            source_record_key(item),
         ),
     )
     taken: set[str] = set()
@@ -113,7 +113,7 @@ def assign_slugs(observations: Iterable[dict[str, Any]]) -> list[tuple[str, dict
     for item in ordered:
         slug = base_slug(item)
         if slug in taken:
-            digest = hashlib.sha256(record_key(item).encode("utf-8")).hexdigest()[:8]
+            digest = hashlib.sha256(source_record_key(item).encode("utf-8")).hexdigest()[:8]
             slug = f"{slug}-{digest}"
         taken.add(slug)
         assigned.append((slug, item))
@@ -524,13 +524,21 @@ def write_record_pages(
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(page, encoding="utf-8")
     # Imported here because record_aliases builds on this module's page frame.
-    from .record_aliases import alias_html, alias_targets
+    from .record_aliases import absorbed_targets, alias_html, alias_targets
 
-    aliases = alias_targets(assigned, {slug for slug, _ in assigned} | dict(directories).keys())
+    written = {slug for slug, _ in assigned} | dict(directories).keys()
+    aliases = alias_targets(assigned, written)
     for alias, records in aliases.items():
         page_dir = staging / alias
         page_dir.mkdir(parents=True, exist_ok=True)
         (page_dir / "index.html").write_text(alias_html(alias, records), encoding="utf-8")
+    absorbed = absorbed_targets(assigned, written | aliases.keys())
+    for alias, (label, records) in absorbed.items():
+        page_dir = staging / alias
+        page_dir.mkdir(parents=True, exist_ok=True)
+        (page_dir / "index.html").write_text(
+            alias_html(alias, records, label=label), encoding="utf-8"
+        )
     (staging / CHROME_SCRIPT.removeprefix(RECORDS_PATH)).write_text(
         chrome_script(site_source_dir), encoding="utf-8"
     )
@@ -547,7 +555,7 @@ def write_record_pages(
     )
     return {
         "page_count": len(assigned),
-        "alias_count": len(aliases),
+        "alias_count": len(aliases) + len(absorbed),
         "output_dir": output_dir,
         "sitemap": sitemap,
     }

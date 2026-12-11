@@ -31,6 +31,7 @@ from benchmark_radar.query import REQUIRED_CATALOG_SOURCES as PUBLISHED_REQUIRED
 from benchmark_radar.query import QueryPaths, QueryService
 from benchmark_radar.query_cli import run_query_cli
 from benchmark_radar.snapshots import write_snapshot
+from benchmark_radar.zenodo_versions import load_version_map, write_zenodo_versions
 
 
 class _Response(io.BytesIO):
@@ -146,7 +147,9 @@ def _source_tree(tmp_path: Path, *, name: str = "Agent Workbench", day: int = 29
         ),
         snapshots,
     )
-    return QueryPaths(index=index, shards=shards, snapshots=snapshots)
+    versions = tmp_path / "source" / "zenodo_versions.yml"
+    write_zenodo_versions(versions, {"24538325": "23912714"}, ["23912715"])
+    return QueryPaths(index=index, shards=shards, snapshots=snapshots, zenodo_versions=versions)
 
 
 def _release(tmp_path: Path, *, name: str = "Agent Workbench", day: int = 29):
@@ -196,6 +199,7 @@ def test_release_bundle_is_complete_deterministic_and_self_describing(tmp_path: 
             "benchmark-index.json",
             "benchmarks/agent-workbench.json",
             "snapshots/2026-08-29.json",
+            "zenodo_versions.yml",
         ]
 
 
@@ -862,3 +866,17 @@ def test_sync_rejects_a_partial_catalog_and_keeps_the_active_dataset(
     assert [path.name for path in (store.root / "versions").iterdir()] == [
         first_manifest["data_version"]
     ]
+
+
+def test_an_installed_dataset_groups_with_the_map_it_shipped(tmp_path: Path) -> None:
+    # #1367: an installed CLI reads the Zenodo version map from its active
+    # data version, not from whatever directory it runs in.
+    manifest, bundle, manifest_url = _release(tmp_path)
+    remote = _Remote(manifest_url, manifest, bundle)
+    store = DataStore(root=tmp_path / "home", manifest_url=manifest_url, urlopen=remote.urlopen)
+    store.initialize()
+    paths = store.query_paths()
+    assert paths.zenodo_versions.is_file()
+    version_map = load_version_map(paths.zenodo_versions)
+    assert version_map.versions == {"24538325": "23912714"}
+    assert version_map.unresolved == {"23912715"}

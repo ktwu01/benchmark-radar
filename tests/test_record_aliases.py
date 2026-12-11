@@ -100,3 +100,52 @@ def test_several_papers_citing_one_repo_share_a_listing(tmp_path):
     assert 'href="/records/hugging-face-papers/2611.00001/"' in listing
     assert 'href="/records/hugging-face-papers/2611.00002/"' in listing
     assert not list((tmp_path / "records" / "github" / "lab").glob("shared-*"))
+
+
+def test_a_version_folded_into_another_keeps_its_address(tmp_path):
+    # #1367: two same-day passes saw two versions of one Zenodo deposit and
+    # merged them into the newer one. The older version's page address still
+    # leads to the record, without a second page in the sitemap.
+    newer = {
+        "observation_kind": "evidence",
+        "source": "DataCite",
+        "source_id": "10.5281/zenodo.23882695",
+        "title": "SigNest benchmark dataset",
+        "url": "https://doi.org/10.5281/zenodo.23882695",
+        "absorbed_source_ids": ["10.5281/zenodo.20965124"],
+        "snapshot_date": "2026-11-10",
+        "discovered_at": "2026-11-10T13:00:00+00:00",
+    }
+    report = write_record_pages([newer], tmp_path)
+    assert report["page_count"] == 1
+    old = _page(tmp_path, "datacite/10.5281/zenodo.20965124")
+    assert 'url=/records/datacite/10.5281/zenodo.23882695/"' in old
+    assert "noindex" in old
+    assert "10.5281/zenodo.20965124" in old
+    locs = _sitemap_locs(tmp_path)
+    assert f"{SITE_URL}/records/datacite/10.5281/zenodo.20965124/" not in locs
+
+
+def test_a_folded_version_seen_on_its_own_keeps_its_own_page(tmp_path):
+    older = {
+        "observation_kind": "evidence",
+        "source": "DataCite",
+        "source_id": "10.5281/zenodo.20965124",
+        "title": "SigNest, first version",
+        "url": "https://doi.org/10.5281/zenodo.20965124",
+        "snapshot_date": "2026-11-03",
+        "discovered_at": "2026-11-03T13:00:00+00:00",
+    }
+    newer = {
+        **older,
+        "source_id": "10.5281/zenodo.23882695",
+        "title": "SigNest, second version",
+        "url": "https://doi.org/10.5281/zenodo.23882695",
+        "absorbed_source_ids": ["10.5281/zenodo.20965124"],
+        "snapshot_date": "2026-11-10",
+        "discovered_at": "2026-11-10T13:00:00+00:00",
+    }
+    write_record_pages([older, newer], tmp_path)
+    page = _page(tmp_path, "datacite/10.5281/zenodo.20965124")
+    assert "SigNest, first version" in page
+    assert "noindex" not in page

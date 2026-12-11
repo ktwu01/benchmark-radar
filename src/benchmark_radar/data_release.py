@@ -67,6 +67,10 @@ def build_data_release(
     members.extend(
         (f"snapshots/{path.name}", path) for path in sorted(paths.snapshots.glob("*.json"))
     )
+    # The Zenodo version map groups an installed dataset's search results as
+    # the site's are (#1367).
+    if paths.zenodo_versions.exists():
+        members.append(("zenodo_versions.yml", paths.zenodo_versions))
     temporary = output_dir / ".benchmark-radar-data.zip.tmp"
     try:
         with zipfile.ZipFile(temporary, "w") as archive:

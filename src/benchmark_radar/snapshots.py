@@ -58,11 +58,12 @@ from .search_index import write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
 from .site_not_found import write_not_found
-from .site_pages import DEFAULT_SHARD_DIR, benchmark_sitemap_entries
+from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_showcase import write_showcase
 from .site_talks import write_talks
 from .sources import github_release_title
+from .zenodo_versions import annotate_deposits
 
 SCHEMA_VERSION = 2
 SUPPORTED_SCHEMA_VERSIONS = {1, SCHEMA_VERSION}
@@ -727,6 +728,22 @@ def _combined_metrics(by_source: dict[str, dict[str, float]]) -> dict[str, float
     return combined
 
 
+def _absorbed_source_ids(previous: dict[str, Any], item: dict[str, Any]) -> list[str]:
+    """Source ids of the same source that ``item`` stands for after a merge.
+
+    Both rows' earlier absorptions carry over, and ``previous`` joins them when
+    it is another record of the same source. The id ``item`` itself carries is
+    never listed: its own page exists.
+    """
+    ids = set(item.get("absorbed_source_ids") or [])
+    if previous.get("source") == item.get("source"):
+        ids |= set(previous.get("absorbed_source_ids") or [])
+        if previous.get("source_id"):
+            ids.add(str(previous["source_id"]))
+    ids.discard(str(item.get("source_id") or ""))
+    return sorted(ids)
+
+
 def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
     """Union two passes over the same UTC day into one snapshot.
 
@@ -792,6 +809,16 @@ def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[
                     }
                 ),
             }
+        if previous is not None:
+            # A same-source row folded into another, such as an earlier
+            # version of one Zenodo deposit seen in the same day (#1367),
+            # leaves no row of its own, so its record page would vanish. Keep
+            # its source id so the page builder can leave its address in place.
+            absorbed = _absorbed_source_ids(previous, item)
+            if absorbed or item.get("absorbed_source_ids"):
+                item = {**item, "absorbed_source_ids": absorbed}
+                if not absorbed:
+                    item.pop("absorbed_source_ids")
         if previous is not None and (
             previous["source"] != item["source"] or len(item.get("contributing_sources") or []) > 1
         ):
@@ -844,6 +871,16 @@ def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[
             }
             for field in ("authors", "organizations", "artifact_urls"):
                 merged[field] = sorted(set(selected.get(field) or []) | set(other.get(field) or []))
+            if selected.get("version_of") or other.get("version_of"):
+                # Each entry stays keyed by the record it describes (#1367).
+                merged["version_of"] = dict(
+                    sorted(
+                        {
+                            **(other.get("version_of") or {}),
+                            **(selected.get("version_of") or {}),
+                        }.items()
+                    )
+                )
             if other["url"] != selected["url"] and other["url"] not in merged["artifact_urls"]:
                 merged["artifact_urls"].append(other["url"])
             merged["rationale"] = list(selected.get("rationale") or [])
@@ -872,6 +909,28 @@ def merge_snapshots(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[
                 for field in ("evidence_score", "adoption_score", "total_score"):
                     merged[field] = getattr(scored, field)
             item = merged
+        elif previous is not None:
+            # Two rows of one source joined by a shared identifier, such as
+            # two versions of one Zenodo deposit carrying its concept DOI
+            # (#1367). The newer row wins, but versions the earlier row held
+            # are collected evidence: their DOIs and version_of entries are
+            # kept, whether the earlier row was another record or this one
+            # holding versions an earlier merge folded into it.
+            own = {str(item.get("url") or ""), *(item.get("artifact_urls") or [])}
+            carried = dict(previous.get("version_of") or {})
+            if previous.get("source_id") != item.get("source_id"):
+                kept = [previous.get("url"), *(previous.get("artifact_urls") or [])]
+            else:
+                kept = list(carried)
+            links = [*(item.get("artifact_urls") or [])]
+            for url in kept:
+                if url and url not in own and url not in links:
+                    links.append(url)
+            version_of = {**carried, **(item.get("version_of") or {})}
+            if links != list(item.get("artifact_urls") or []) or version_of:
+                item = {**item, "artifact_urls": links}
+                if version_of:
+                    item["version_of"] = dict(sorted(version_of.items()))
         merged_items[key] = item
     evidence_items = list(merged_items.values())
 
@@ -1765,6 +1824,9 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
                     observation["recommended"] = threshold is not None and float(
                         item.get("total_score") or 0
                     ) >= float(threshold)
+                # Each Zenodo version keeps its own row, and so its own record
+                # page; search shows a deposit as one result by grouping rows
+                # on record_identity (search_index.record_key, #1367).
                 key = ("evidence", f"{item.get('source')}\0{item.get('source_id')}")
             filter_key = json.dumps(
                 [
@@ -1833,6 +1895,8 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         "parser_version",
         "supporting_observations",
         "watchlist_note",
+        "record_identity",
+        "deposit_records",
     }
     observations = [
         {key: item[key] for key in searchable_fields if key in item}
@@ -1907,6 +1971,19 @@ def attach_catalog_cards(dashboard: dict[str, Any], index_path: Path) -> int:
     return tagged
 
 
+def mark_zenodo_deposits(dashboard: dict[str, Any]) -> int:
+    """Give each Zenodo version a ``record_identity`` naming its deposit (#1367).
+
+    Archive search keeps one result per record. A record is otherwise keyed by
+    source and source ID, so each version of one deposit was its own result.
+    Records sharing a ``record_identity`` are one result, on the archive and
+    search-index paths alike; `QueryService` groups by the same annotation.
+    """
+    return annotate_deposits(
+        item for day in dashboard.get("days") or [] for item in day.get("evidence_items") or []
+    )
+
+
 def rebuild_dashboard(
     snapshot_dir: Path,
     output: Path,
@@ -1929,6 +2006,7 @@ def rebuild_dashboard(
     )
     # normalize-catalog writes the index beside the shard directory.
     attach_catalog_cards(value, benchmark_shard_dir.parent / "benchmark-index.json")
+    mark_zenodo_deposits(value)
     _write_json(output, value)
     # The browser starts here.  Historical views lazily upgrade: Trends reads
     # the chart payload, Today-all-dates and Explore's canvas still use the
@@ -1979,6 +2057,8 @@ def rebuild_dashboard(
         site_updated = site_lastmod(snapshots)
         about = write_about(sitemap_output.parent)
         page_entries = [(path, site_updated) for path in about["paths"]]
+        if (sitemap_output.parent / SWE_GUIDE_PATH.strip("/") / "index.html").is_file():
+            page_entries.append((SWE_GUIDE_PATH, None))
         # /talks/ is written before the sitemap looks for it on disk.
         write_talks(sitemap_output.parent)
         page_entries.extend(talk_page_entries(sitemap_output.parent))

@@ -4405,6 +4405,121 @@ def test_release_budget_reaches_every_allowlisted_repository():
     assert releases["max_requests"] >= len(releases["repositories"]) * pages
 
 
+def test_zenodo_carries_the_concept_doi_every_version_shares(monkeypatch):
+    # #1367: each version of a deposit has its own record and DOI, and all of
+    # them share Zenodo's concept DOI. Carrying it lets the exact-identifier
+    # join merge versions seen on different days.
+    payload = {
+        "hits": {
+            "hits": [
+                {
+                    "recid": "24538325",
+                    "conceptdoi": "10.5281/zenodo.23912714",
+                    "doi_url": "https://doi.org/10.5281/zenodo.24538325",
+                    "updated": "2026-07-27T12:00:00Z",
+                    "links": {"self_html": "https://zenodo.org/records/24538325"},
+                    "metadata": {
+                        "title": "SigNest benchmark dataset",
+                        "publication_date": "2026-07-27",
+                        "description": "Raw measurements.",
+                        "creators": [{"name": "Minh Hoang Pham"}],
+                    },
+                }
+            ]
+        }
+    }
+    monkeypatch.setattr("benchmark_radar.sources.get_json", lambda url, **kwargs: payload)
+
+    (item,) = fetch_zenodo_records(
+        {"searches": ["benchmark"], "max_requests": 1},
+        datetime(2026, 7, 26, tzinfo=UTC),
+        10,
+    )
+
+    assert item.artifact_urls == [
+        "https://doi.org/10.5281/zenodo.24538325",
+        "https://doi.org/10.5281/zenodo.23912714",
+    ]
+
+
+def test_datacite_carries_only_the_doi_a_version_is_a_version_of(monkeypatch):
+    # #1367: IsVersionOf names the canonical all-versions DOI, an identity.
+    # A cited or containing work is a different artifact and is not carried.
+    payload = _datacite_payload(
+        relatedIdentifiers=[
+            {
+                "relatedIdentifier": "10.5281/ZENODO.99000",
+                "relatedIdentifierType": "DOI",
+                "relationType": "IsVersionOf",
+            },
+            {
+                "relatedIdentifier": "10.1234/cited-paper",
+                "relatedIdentifierType": "DOI",
+                "relationType": "Cites",
+            },
+            {
+                "relatedIdentifier": "https://github.com/lab/code",
+                "relatedIdentifierType": "URL",
+                "relationType": "IsSupplementTo",
+            },
+        ]
+    )
+    monkeypatch.setattr("benchmark_radar.sources.get_json", lambda url, **kwargs: payload)
+
+    (item,) = fetch_datacite(
+        {
+            "searches": ["agent benchmark"],
+            "max_requests": 1,
+            "_collection_now": datetime(2026, 7, 28, tzinfo=UTC),
+        },
+        datetime(2026, 7, 26, 12, tzinfo=UTC),
+        10,
+    )
+
+    assert item.artifact_urls == [
+        "https://doi.org/10.5281/zenodo.99001",
+        "https://zenodo.org/records/99001",
+        "https://doi.org/10.5281/zenodo.99000",
+    ]
+
+
+def test_versions_seen_on_different_days_join_through_their_concept_doi():
+    # #1367: the SigNest case. Version 23912715 was seen on Nov 3 and version
+    # 24538325 on Nov 26; both carry concept DOI 23912714, so the history-wide
+    # exact-identifier join gives them one identity.
+    from benchmark_radar.corpus import artifact_alias_map, exact_artifact_key
+
+    first = {
+        "source": "DataCite",
+        "source_id": "10.5281/zenodo.23912715",
+        "url": "https://doi.org/10.5281/zenodo.23912715",
+        "artifact_urls": [
+            "https://doi.org/10.5281/zenodo.23912715",
+            "https://doi.org/10.5281/zenodo.23912714",
+        ],
+    }
+    later = {
+        "source": "DataCite",
+        "source_id": "10.5281/zenodo.24538325",
+        "url": "https://doi.org/10.5281/zenodo.24538325",
+        "artifact_urls": [
+            "https://doi.org/10.5281/zenodo.24538325",
+            "https://doi.org/10.5281/zenodo.23912714",
+        ],
+    }
+    unrelated = {
+        "source": "DataCite",
+        "source_id": "10.5281/zenodo.30000001",
+        "url": "https://doi.org/10.5281/zenodo.30000001",
+        "artifact_urls": ["https://doi.org/10.5281/zenodo.30000001"],
+    }
+
+    aliases = artifact_alias_map([first, later, unrelated])
+
+    assert aliases[exact_artifact_key(first)] == aliases[exact_artifact_key(later)]
+    assert aliases[exact_artifact_key(unrelated)] != aliases[exact_artifact_key(first)]
+
+
 def test_search_budgets_cover_every_configured_search():
     """Every search connector with an explicit request budget must reach all
     configured queries so newly added domain searches are not starved (#1515).

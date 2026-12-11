@@ -21,6 +21,12 @@ from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
 from .snapshots import REQUIRED_SOURCES, load_snapshots
 from .url_hosts import url_on_host
+from .zenodo_versions import (
+    DEFAULT_ZENODO_VERSIONS_PATH,
+    VersionMap,
+    annotate_deposits,
+    load_version_map,
+)
 
 if TYPE_CHECKING:
     from .related_work import ManuscriptContext
@@ -117,6 +123,8 @@ class QueryPaths:
     index: Path = DEFAULT_INDEX_PATH
     shards: Path = DEFAULT_SHARD_DIR
     snapshots: Path = DEFAULT_SNAPSHOT_DIR
+    # Zenodo versions -> deposit (#1367); shipped in each data release.
+    zenodo_versions: Path = DEFAULT_ZENODO_VERSIONS_PATH
     data_version: str | None = None
     generated_at: str | None = None
     synced_at: str | None = None
@@ -1432,6 +1440,7 @@ class QueryService:
         self._index: dict[str, Any] | None = None
         self._snapshots: list[dict[str, Any]] | None = None
         self._validated_shards: int | None = None
+        self._zenodo_version_map: VersionMap | None = None
 
     def _load_index(self) -> dict[str, Any]:
         if self._index is None:
@@ -1514,11 +1523,28 @@ class QueryService:
         self._validate_detail_shards()
         return index
 
+    def _version_map(self) -> VersionMap:
+        if self._zenodo_version_map is None:
+            self._zenodo_version_map = load_version_map(self.paths.zenodo_versions)
+        return self._zenodo_version_map
+
     def _radar_candidates(self) -> list[dict[str, Any]]:
         latest_by_identity: dict[tuple[str, str], dict[str, Any]] = {}
         # Same filter as the site build (#1232), so a declared copy the web
         # search leaves out is not returned by CLI or HTTP search either.
         snapshots, _ = hide_copies_of_present_originals(self._load_snapshots())
+        # Versions of one Zenodo deposit are one result here as on the site
+        # (#1367): each row carries the same annotation, on copies so cached
+        # snapshots stay as they were loaded, and search() keeps one row per
+        # deposit after its filters, as the site does.
+        snapshots = [
+            {**snapshot, "evidence_items": [dict(item) for item in snapshot["evidence_items"]]}
+            for snapshot in snapshots
+        ]
+        annotate_deposits(
+            (item for snapshot in snapshots for item in snapshot["evidence_items"]),
+            self._version_map(),
+        )
         for snapshot in snapshots:
             for item in snapshot["evidence_items"]:
                 source = str(item.get("source") or "")
@@ -1567,6 +1593,14 @@ class QueryService:
                     ),
                     "has_size": False,
                     "snapshot_date": snapshot["date"],
+                    **(
+                        {
+                            "record_identity": item["record_identity"],
+                            "deposit_records": list(item["deposit_records"]),
+                        }
+                        if item.get("record_identity")
+                        else {}
+                    ),
                 }
         return list(latest_by_identity.values())
 
@@ -1683,6 +1717,29 @@ class QueryService:
             candidate_count += 1
             sort_key, explanation = match
             scored.append((sort_key, {**record, "match": explanation}))
+
+        # A Zenodo deposit is one result (#1367): among its versions that pass
+        # the filters and match the query, the one that matches the most query
+        # tokens stands for it, and the latest observation breaks a tie. A
+        # newer version that matches only part of the query must not hide an
+        # older version that matches all of it. A filter on one provider, or
+        # an older version's own title, still finds that version.
+        def _deposit_rank(record: dict[str, Any]) -> tuple[int, str]:
+            missing = len(record["match"].get("missing_tokens") or [])
+            return (-missing, str(record.get("snapshot_date") or ""))
+
+        newest: dict[str, dict[str, Any]] = {}
+        for _, record in scored:
+            identity = record.get("record_identity")
+            current = newest.get(identity) if identity else None
+            if identity and (current is None or _deposit_rank(record) >= _deposit_rank(current)):
+                newest[identity] = record
+        scored = [
+            (key, record)
+            for key, record in scored
+            if not record.get("record_identity") or newest[record["record_identity"]] is record
+        ]
+        candidate_count = len(scored)
         scored.sort(key=lambda value: value[0])
         full_match_count = sum(not record["match"]["missing_tokens"] for _, record in scored)
         partial_match_count = len(scored) - full_match_count
