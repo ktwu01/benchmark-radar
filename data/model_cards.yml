@@ -2589,6 +2589,26 @@ benchmarks:
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
 
+  # Requested in #1504. Facts from the ALE Physics home page,
+  # https://ale-physics.org/, read on 2026-12-10. The site shows no model
+  # scores yet, so there are no score rows, and no release date, so there is
+  # no `released`. It is a track of Agents' Last Exam (agents-last-exam.org)
+  # but a separate problem set, so it is its own record.
+  - id: ale_physics
+    name: ALE Physics
+    aliases: ["ALE Physics", "ALE-Physics", "Agents' Last Exam Physics"]
+    domain: science
+    url: https://ale-physics.org/
+    caveat: >-
+      The physics track of Agents' Last Exam: complex, unsolved physics
+      problems that scientists propose and the ALE Physics team reviews. An
+      accepted problem is built into a full definition that sets what the
+      solver may use, what it must deliver and how the answer is judged, and
+      is published as a problem package with its designers' names and a DOI.
+      Current focus is questions testable today with calculations,
+      simulations or public data, and questions that lead to a new
+      experiment. No model results are published yet.
+
 # Model cards, technical reports and release posts.
 #
 # `organization` is the publisher of the document. `benchmarks` is the set of
