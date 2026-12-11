@@ -81,11 +81,28 @@ def test_bounded_error_seed_uses_the_minimums_value_and_citation():
         "unit": "score",
         "metric": "error",
         "score_direction": "lower_is_better",
+        "declared_min": 0,
         "declared_max": 1,
     }
     display = _browser_score_summary(record)
     assert display["display_max"] == 80
     assert display["source_reference"]["source_id"] == "best"
+
+
+def test_nonzero_or_unknown_score_floor_keeps_the_seed_in_source_units():
+    from benchmark_radar.app_seeds import _browser_score_summary
+
+    summary = score_summary([{"value": 60}], unit="score", declared_max=100)
+    for floor in (None, 50):
+        record = {
+            "score_summary": summary,
+            "unit": "score",
+            "metric": "error",
+            "score_direction": "lower_is_better",
+            "declared_min": floor,
+            "declared_max": 100,
+        }
+        assert _browser_score_summary(record)["display_max"] == 60
 
 
 def test_summary_ties_choose_a_stable_source_reference():
@@ -153,7 +170,8 @@ def test_generated_catalog_index_and_shards_share_summary():
         series = payload["series"]
         expected = score_summary(
             payload["rows"],
-            fractional_display=series.get("unit") is None or series["declared_max"] == 1,
+            fractional_display=series.get("unit") is None
+            or (series.get("declared_min") == 0 and series["declared_max"] == 1),
             unit=series.get("unit"),
             declared_max=series["declared_max"],
             max_score_contradicted=series["max_score_contradicted"],
@@ -177,7 +195,7 @@ def test_generated_curated_summary_counts_all_observations():
             record["observations"],
             unit=record["unit"],
             declared_max=bound,
-            fractional_display=bound == 1,
+            fractional_display=bound == 1 and (record.get("bounds") or {}).get("min") == 0,
         )
         assert record["score_summary"]["model_count"] == len(
             {(row["organization"], row["model"]) for row in record["observations"]}

@@ -59,7 +59,7 @@ export function scoreBrowserSummary(record) {
   if (!summary) return null;
   const direction = record.score_direction || record.direction;
   const multiplier = summary.display_multiplier || 1;
-  const bounded = record.metric && record.unit && Number.isFinite(record.declared_max) && record.declared_max * multiplier === 100;
+  const bounded = record.metric && record.unit && record.declared_min === 0 && Number.isFinite(record.declared_max) && record.declared_max * multiplier === 100;
   if ((record.unit === "percent" || bounded) && direction === "lower_is_better"
     && Number.isFinite(summary.raw_min) && summary.raw_min >= 0 && summary.raw_max * multiplier <= 100) {
     return { ...summary, display_max: 100 - summary.raw_min * multiplier, normalized_from_lower: true,
@@ -106,7 +106,7 @@ export function skylineModel(catalog = [], cutoff = 70, matchingIds = null, heig
     const direction = record.score_direction;
     const unit = record.unit || summary?.unit;
     const multiplier = summary?.display_multiplier || 1;
-    const bounded = record.metric && unit && Number.isFinite(record.declared_max) && record.declared_max * multiplier === 100;
+    const bounded = record.metric && unit && record.declared_min === 0 && Number.isFinite(record.declared_max) && record.declared_max * multiplier === 100;
     const percent = (unit === "percent" || bounded) && ["higher_is_better", "lower_is_better"].includes(direction);
     const inverted = percent && direction === "lower_is_better";
     const rawScore = (inverted ? summary?.raw_min : summary?.raw_max) ?? summary?.display_max ?? null;

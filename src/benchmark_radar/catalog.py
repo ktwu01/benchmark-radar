@@ -828,6 +828,7 @@ def build_benchmark_index(
                 "score_direction": series.get("direction"),
                 "unit": series.get("unit"),
                 "declared_max": series.get("declared_max"),
+                "declared_min": series.get("declared_min", (series.get("bounds") or {}).get("min")),
                 "metric": series.get("metric"),
                 "evidence_summary": record.get("evidence_summary"),
                 "has_paper": any(item["kind"] == "paper" for item in artifacts),

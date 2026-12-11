@@ -190,14 +190,26 @@ def _score_findings(
         headroom = saturation["headroom"]
 
         bound = saturation.get("bound")
-        if headroom is not None and bound and headroom * 100 <= _HEADROOM_POINTS * bound:
+        score_range = saturation.get("score_range", bound)
+        measured_headroom = saturation.get("headroom_unrounded", headroom)
+        cohort = saturation.get("best_cohort")
+        label = (
+            f"For {name} on {cohort}, the best recorded score"
+            if cohort
+            else f"{name}'s best recorded score"
+        )
+        if (
+            measured_headroom is not None
+            and score_range
+            and measured_headroom * 100 <= _HEADROOM_POINTS * score_range
+        ):
             findings.append(
                 _finding(
                     "closing_headroom",
                     benchmark_id=benchmark_id,
                     name=name,
                     headline=(
-                        f"{name}'s best recorded score leaves {headroom:g} points of "
+                        f"{label} leaves {headroom:g} points of "
                         f"headroom on a {saturation['bound']:g}-point metric."
                     ),
                     detail=(

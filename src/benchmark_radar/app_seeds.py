@@ -562,6 +562,7 @@ def _browser_score_summary(record: dict[str, Any]) -> dict[str, Any] | None:
     bounded = (
         record.get("metric")
         and record.get("unit")
+        and record.get("declared_min") == 0
         and isinstance(bound, (int, float))
         and bound * multiplier == 100
     )

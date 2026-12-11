@@ -97,7 +97,7 @@ def test_reported_score_bound_preserves_raw_value_and_display_scale(
     tmp_path, bound, value, display
 ):
     document = minimal_scores(results=[result(value=value)])
-    document["benchmarks"][0].update(unit="score", max_score=bound)
+    document["benchmarks"][0].update(unit="score", min_score=0, max_score=bound)
     scores = load_scores(write_scores(tmp_path, document))
     track = score_progression(scores)["benchmarks"]["alpha"]
     assert track["observations"][0]["value"] == value
@@ -127,16 +127,33 @@ def test_reported_score_bound_must_be_positive_and_finite(tmp_path, bound):
 
 def test_reported_score_cannot_exceed_its_declared_bound(tmp_path):
     document = minimal_scores(results=[result(value=1.1)])
-    document["benchmarks"][0].update(unit="score", max_score=1)
+    document["benchmarks"][0].update(unit="score", min_score=0, max_score=1)
     with pytest.raises(BenchmarkScoreError, match="max_score"):
         load_scores(write_scores(tmp_path, document))
 
 
 def test_fractional_headroom_is_not_rounded_across_the_five_percent_threshold(tmp_path):
     document = minimal_scores(results=[result(value=0.946)])
-    document["benchmarks"][0].update(unit="score", max_score=1)
+    document["benchmarks"][0].update(unit="score", min_score=0, max_score=1)
     track = score_progression(load_scores(write_scores(tmp_path, document)))["benchmarks"]["alpha"]
     assert track["saturation"]["headroom"] == pytest.approx(0.054)
+    assert track["saturation"]["headroom_unrounded"] == 0.054
+
+
+def test_a_ceiling_alone_cannot_establish_fractional_headroom(tmp_path):
+    document = minimal_scores(results=[result(value=0.768)])
+    document["benchmarks"][0].update(unit="score", max_score=1)
+    track = score_progression(load_scores(write_scores(tmp_path, document)))["benchmarks"]["alpha"]
+    assert track["saturation"]["headroom"] is None
+    assert track["score_summary"]["display_max"] == 0.768
+
+
+@pytest.mark.parametrize("floor", [True, float("nan"), float("inf"), 100, 101])
+def test_score_floor_must_be_finite_and_below_the_ceiling(tmp_path, floor):
+    document = minimal_scores()
+    document["benchmarks"][0].update(min_score=floor, max_score=100)
+    with pytest.raises(BenchmarkScoreError, match="min_score"):
+        load_scores(write_scores(tmp_path, document))
 
 
 def test_load_scores_rejects_a_non_finite_value(tmp_path):

@@ -89,6 +89,7 @@ def score_summary(
                 "crawled_at",
                 "instrument",
                 "protocol",
+                "cohort",
             )
             if key in row
         }
