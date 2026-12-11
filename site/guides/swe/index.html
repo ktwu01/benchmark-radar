@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="550 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
+  <meta name="description" content="551 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
   <meta property="og:title" content="Software engineering benchmarks · Benchmark Radar">
-  <meta property="og:description" content="550 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
+  <meta property="og:description" content="551 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://benchmark-radar.org/guides/swe/">
   <link rel="canonical" href="https://benchmark-radar.org/guides/swe/">
@@ -33,18 +33,18 @@
   <header>
     <a href="/">Benchmark Radar</a>
     <h1>Software engineering benchmarks</h1>
-    <p class="lede"><strong>550 evaluations</strong> · December 10, 2026</p>
+    <p class="lede"><strong>551 evaluations</strong> · December 10, 2026</p>
     <p>Choose a benchmark by the work you want to test. Writing a function from scratch, fixing a bug in an unfamiliar repository, and building an application over several rounds are different tasks.</p>
   </header>
   <nav aria-label="Benchmark categories">
     <ul>
       <li><a href="#swe">SWE-bench family and derivatives (23)</a></li>
-      <li><a href="#change">Repository changes and bug fixes (84)</a></li>
-      <li><a href="#build">Apps, games and project building (96)</a></li>
+      <li><a href="#change">Repository changes and bug fixes (85)</a></li>
+      <li><a href="#build">Apps, games and project building (97)</a></li>
       <li><a href="#assurance">Testing, review and secure development (55)</a></li>
       <li><a href="#understand">Code understanding, navigation and collaboration (73)</a></li>
       <li><a href="#ops">Terminal, infrastructure and operations (36)</a></li>
-      <li><a href="#program">Executable programming and optimization (153)</a></li>
+      <li><a href="#program">Executable programming and optimization (152)</a></li>
       <li><a href="#data">Database programming and query generation (30)</a></li>
     </ul>
   </nav>
@@ -84,10 +84,11 @@
     </ul>
   </section>
   <section aria-labelledby="change">
-    <h2 id="change">Repository changes and bug fixes (84)</h2>
+    <h2 id="change">Repository changes and bug fixes (85)</h2>
     <ul class="links entries">
       <li><a href="/benchmarks/claire-radar-2608-04682/">Active-SWE</a> · Finds and fixes multiple upstream bugs without a supplied issue report.</li>
       <li><a href="/records/kaggle-dataset/gabrieldriaas/agriguardbench/">AgriGuardBench</a> · Repairs scientific programs under physics-based checks.</li>
+      <li><a href="/benchmarks/aider-refactor/">Aider Refactoring</a> · Refactors large Python methods drawn from existing projects.</li>
       <li><a href="/benchmarks/llm-stats-apex-swe/">APEX-SWE</a> · Completes multi-step software tasks that combine implementation, debugging and verification.</li>
       <li><a href="/records/openalex/w7128530402/">ArkEval</a> · Repairs programs written in ArkTS.</li>
       <li><a href="/benchmarks/claire-radar-2607-03523/">BugSourceBench</a> · Repairs bugs in code written by people, models or a mix of the two.</li>
@@ -173,7 +174,7 @@
     </ul>
   </section>
   <section aria-labelledby="build">
-    <h2 id="build">Apps, games and project building (96)</h2>
+    <h2 id="build">Apps, games and project building (97)</h2>
     <ul class="links entries">
       <li><a href="/records/xbsleepy/xbsleepy-2611.24073/">3D GameDev Arena</a> · Plans, builds and playtests long-horizon 3D browser games.</li>
       <li><a href="/benchmarks/claire-radar-2606-01057/">3DCodeBench</a> · Generates executable Blender Python to reconstruct 3D objects from references.</li>
@@ -253,13 +254,14 @@
       <li><a href="/records/arxiv/2611.30226/">VeriWorld</a> · Uses code to solve verifiable spatial problems in 3D environments.</li>
       <li><a href="/benchmarks/llm-stats-vibe-android/">VIBE Android</a> · Generates Android apps in the VIBE suite.</li>
       <li><a href="/benchmarks/llm-stats-vibe-backend/">VIBE Backend</a> · Generates backend services in the VIBE suite.</li>
+      <li><a href="/benchmarks/vibe_code_bench/">Vibe Code Bench</a> · Builds web applications from specifications and checks complete workflows in a browser.</li>
       <li><a href="/benchmarks/llm-stats-vibe-ios/">VIBE iOS</a> · Generates iOS apps in the VIBE suite.</li>
       <li><a href="/benchmarks/llm-stats-vibe-simulation/">VIBE Simulation</a> · Implements simulations in the VIBE suite.</li>
       <li><a href="/benchmarks/llm-stats-vibe-web/">VIBE Web</a> · Generates web apps in the VIBE suite.</li>
       <li><a href="/benchmarks/llm-stats-vibe-pro/">VIBE-Pro</a> · Builds professional-grade full-stack applications.</li>
       <li><a href="/benchmarks/llm-stats-vibe-v2/">VIBE-V2</a> · Builds front-end, full-stack and mobile apps from scratch in a revised internal suite.</li>
       <li><a href="/benchmarks/vibench/">ViBench</a> · Builds and refines web applications, graded against user-facing requirements.</li>
-      <li><a href="/records/arxiv/2611.05620/">ViBench 2.0</a> · Builds and iterates on full software products over long sessions.</li>
+      <li><a href="/benchmarks/vibench_2/">ViBench 2.0</a> · Builds and iterates on full software products over long sessions.</li>
       <li><a href="/benchmarks/llm-stats-vision2web/">Vision2Web</a> · Turns visual designs or screenshots into functional web pages.</li>
       <li><a href="/benchmarks/claire-radar-2605-26144/">VISTA</a> · Builds functioning web applications from visual specifications.</li>
       <li><a href="/benchmarks/llm-stats-web-bench/">Web Bench</a> · Implements realistic web development tasks in browser-based workflows.</li>
@@ -388,7 +390,7 @@
       <li><a href="/records/arxiv/2506.10833/">SELU</a> · Measures comprehension of language used in software engineering.</li>
       <li><a href="/records/arxiv/2611.05512/">SlackBench</a> · Measures collaboration and code changes in projects grounded in real repositories.</li>
       <li><a href="/benchmarks/claire-radar-2606-19613/">StaminaBench</a> · Measures coding-agent performance over a sequence of many change requests.</li>
-      <li><a href="/records/arxiv/2611.30517/">sudo L7</a> · Measures engineering judgment on tasks that require going beyond a well-specified ticket.</li>
+      <li><a href="/benchmarks/sudo_l7/">Sudo L7</a> · Measures engineering judgment on tasks that require going beyond a well-specified ticket.</li>
       <li><a href="/benchmarks/llm-stats-swe-atlas-codebase-qna/">SWE Atlas – Codebase Q&amp;A</a> · Answers questions about the structure and behavior of real codebases.</li>
       <li><a href="/records/hugging-face-papers/2611.20218/">SWE-CoWork</a> · Measures how coding agents establish requirements and collaborate in a software organization.</li>
       <li><a href="/records/arxiv/2610.30047/">SWE-DIVE</a> · Evaluates interactive coding with a simulated user who responds dynamically.</li>
@@ -453,7 +455,7 @@
     </ul>
   </section>
   <section aria-labelledby="program">
-    <h2 id="program">Executable programming and optimization (153)</h2>
+    <h2 id="program">Executable programming and optimization (152)</h2>
     <ul class="links entries">
       <li><a href="/records/kaggle-dataset/mohitnehete2005/verified-python-problems/">136K Python Problems</a> · Solves synthetic Python exercises with pass/fail judgments.</li>
       <li><a href="/benchmarks/accelerate_bench/">Accelerate Bench</a> · Speeds up scientific computing programs while preserving correctness.</li>
@@ -468,7 +470,6 @@
       <li><a href="/benchmarks/claire-radar-2607-14541/">Atrex-Bench</a> · Writes GPU kernels matching reference operators on shapes drawn from production inference.</li>
       <li><a href="/benchmarks/claire-radar-2608-11216/">AutoWorldModel-Bench</a> · Improves a baseline world model with code changes under a fixed compute budget.</li>
       <li><a href="/benchmarks/llm-stats-benchcad/">BenchCAD</a> · Generates and reasons about executable CadQuery programs for mechanical parts.</li>
-      <li><a href="/benchmarks/llm-stats-benchcad-with-python-tool/">BenchCAD (with Python tool)</a> · Solves BenchCAD tasks with a Python tool available.</li>
       <li><a href="/records/arxiv/2611.09933/">BIBIMBAP</a> · Writes code for building-information modeling tasks.</li>
       <li><a href="/benchmarks/llm-stats-bigcodebench-full/">BigCodeBench Full</a> · Solves practical programming tasks that require using multiple libraries.</li>
       <li><a href="/benchmarks/llm-stats-bigcodebench-hard/">BigCodeBench-Hard</a> · Solves the harder subset of practical library-using tasks from BigCodeBench.</li>
