@@ -10650,12 +10650,11 @@ results:
   # roboclock: Table 5 of arXiv 2611.32233v1, the Overall LTSR column (the
   # paper recomputes Overall from the A/B/C means with 19/24/17 task
   # weights; each value below matches that recomputation to one decimal).
-  # Every model ran through the Tool-augmented EEF interface. Not recorded:
-  # GLM-5.3, a text-only reference that receives no images, and the
-  # end-to-end policies (pi0.5, X-VLA, OpenWAM-alpha, InternW0-Delta), which
-  # are the authors' fine-tuned checkpoints rather than released models.
-  # The paper writes "DeepSeek V4.1 Flash"; the row uses the registry's
-  # "DeepSeek-V4.1-Flash".
+  # Every model ran through the Tool-augmented EEF interface. GLM-5.3 is the
+  # paper's text-only reference and receives no images, so its row has its
+  # own instrument. The paper writes "DeepSeek V4.1 Flash"; the row uses the
+  # registry's "DeepSeek-V4.1-Flash". The end-to-end policies follow, from
+  # Table 2.
   - benchmark_id: roboclock
     instrument: roboclock_easy_60
     protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
@@ -10761,6 +10760,145 @@ results:
     protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
     model: DeepSeek-V4.1-Flash
     organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_text_only
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface, text-only reference that receives no images; LTSR; Overall column of Table 5"
+    model: GLM-5.3
+    organization: Z.ai
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  # roboclock end-to-end policies: Table 2 of arXiv 2611.32233v1, the Overall
+  # LTSR column, macro-averaged over the 60 tasks, latency on eight A100s.
+  # "RoboDojo checkpoint" rows are the released checkpoints with no
+  # fine-tuning. "Fine-tuned on RoboClock" rows are the authors' fine-tunes of
+  # those checkpoints: three epochs on 610 oracle demonstrations from 45 tasks,
+  # with 15 tasks held out and evaluation seeds disjoint from demonstration
+  # seeds (Sec. 5). They are configurations, not released models, so their
+  # names say so. The paper's references give authors rather than an
+  # organization for most of these, so the row names the first author.
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_finetuned
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "π0.5 (fine-tuned on RoboClock)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 8.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_finetuned
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "X-VLA (fine-tuned on RoboClock)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 4.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_finetuned
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "OpenWAM-α (fine-tuned on RoboClock)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 3.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_finetuned
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "InternW0-Δ (fine-tuned on RoboClock)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_released
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "π0.5 (RoboDojo checkpoint)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_released
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "X-VLA (RoboDojo checkpoint)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_released
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "OpenWAM-α (RoboDojo checkpoint)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_released
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "InternW0-Δ (RoboDojo checkpoint)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_released
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "WALL-OSS-1.0-lite (RoboDojo checkpoint)"
+    organization: Andy Zhai et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_released
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "Galaxea G0.5 (RoboDojo checkpoint)"
+    organization: Yicheng Liu et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_released
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "VPP2 (RoboDojo checkpoint)"
+    organization: Yanjiang Guo et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60_policy_released
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Overall column of Table 2"
+    model: "Awomo-0.5 (RoboDojo checkpoint)"
+    organization: Westlake University
     source_id: roboclock_paper_2611_32233v1
     reported_at: 2026-11-24
     value: 0.0

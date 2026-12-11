@@ -329,8 +329,8 @@ source_documents:
     published: 2025-11-21
     retrieved_at: 2026-12-05
 
-  # RoboClock's paper (#1503): Table 5 gives the authors' runs of 12 VLM
-  # agents through the Tool-augmented EEF interface on all 60 tasks.
+  # RoboClock's paper (#1503): the authors' runs on all 60 tasks, Table 2 for
+  # end-to-end policies and Table 5 for 12 VLM agents.
   - id: roboclock_paper_2611_32233v1
     name: "RoboClock: A Unified Benchmark for Time-Aware Robotic Intelligence (arXiv 2611.32233v1)"
     publisher: UC San Diego
