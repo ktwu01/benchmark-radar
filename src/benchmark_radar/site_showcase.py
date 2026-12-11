@@ -322,6 +322,12 @@ PEER_REVIEW_TEXT = (
 # assets/researchers-logos/ next to the page.
 READERS_LABEL = "Viewed or used by researchers from"
 READERS_LOGO_DIR = Path(__file__).resolve().parents[2] / "assets" / "researchers-logos"
+# Showcase-only crops of an official logo, published in place of the original.
+# hunyuan.svg keeps the Hunyuan icon and the 混元 glyphs and drops 腾讯, so the
+# wall features Hunyuan without naming its parent company. The README strip
+# keeps the full official wordmark.
+SHOWCASE_LOGO_DIR = READERS_LOGO_DIR.parent / "showcase-logos"
+SHOWCASE_LOGO_CROPS: frozenset[str] = frozenset({"hunyuan.svg"})
 READERS: tuple[tuple[str, str], ...] = (
     ("openai.svg", "OpenAI"),
     ("anthropic.svg", "Anthropic"),
@@ -1003,5 +1009,6 @@ def write_showcase(
     logos = output.parent / "logos"
     logos.mkdir(exist_ok=True)
     for file, _ in READERS:
-        shutil.copyfile(READERS_LOGO_DIR / file, logos / file)
+        source = SHOWCASE_LOGO_DIR if file in SHOWCASE_LOGO_CROPS else READERS_LOGO_DIR
+        shutil.copyfile(source / file, logos / file)
     return output
