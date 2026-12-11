@@ -7,10 +7,12 @@ drives the day's cards. Nothing here writes new copy beyond fixed framing
 lines, and no count is hard-coded: the item count and source list come from
 the snapshot, the corpus total from the live records badge.
 
-No workflow calls this script any more: daily posting moved to a manual
-routine, and the post-x-en/post-x-zh workflows were deleted (#1415). It can
-still be run by hand with ``--lang en`` or ``--lang zh``; the Chinese post
-reads ``briefing.bullets_zh`` for the latest committed snapshot.
+The post-x-en and post-x-zh workflows run it once a day each (restored in
+#1538 after #1415 removed them). It can also be run by hand with ``--lang en``
+or ``--lang zh``. The Chinese post reads each card's ``blurb_zh`` (or
+``briefing.bullets_zh``) and attaches ``top3-zh.png`` when the cards site has
+it. A day without a Chinese briefing is skipped rather than posted with
+English blurbs under a Chinese heading, and the ledger does not record it.
 
 The post body never carries a link; the maintainer adds benchmark-radar.org
 as the first reply himself. Posting uses the official X API with OAuth 1.0a
@@ -50,7 +52,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT_DIR = ROOT / "data" / "snapshots"
 LEDGER_PATH = ROOT / "data" / "x-posts.json"
-CARDS_IMAGE_URL = "https://cards.benchmark-radar.org/daily/{date}/top3.png"
+CARDS_IMAGE_URL = "https://cards.benchmark-radar.org/daily/{date}/{name}"
 BADGE_URL = "https://benchmark-radar.org/data/records-badge.json"
 MEDIA_UPLOAD_URL = "https://api.x.com/2/media/upload"
 TWEETS_URL = "https://api.x.com/2/tweets"
@@ -93,6 +95,19 @@ def first_sentence_zh(text: str) -> str:
     cleaned = _clean(text)
     match = re.match(r"^(.+?[。！？])", cleaned)
     return match.group(1) if match else first_sentence_en(cleaned)
+
+
+def has_chinese_copy(snapshot: dict[str, Any]) -> bool:
+    """True when the day has Chinese text for its cards.
+
+    Without it a Chinese post would fall back to English blurbs; issue #1538
+    skips that day instead.
+    """
+    briefing = snapshot.get("briefing") or {}
+    if any(str(bullet or "").strip() for bullet in briefing.get("bullets_zh") or []):
+        return True
+    cards = (snapshot.get("share") or {}).get("cards") or []
+    return any(str(card.get("blurb_zh") or "").strip() for card in cards)
 
 
 def list_snapshots() -> list[str]:
@@ -188,11 +203,15 @@ def build_post(snapshot: dict[str, Any], lang: str, total_records: int | None) -
         for index, card in enumerate(top_cards):
             day = _format_day_zh(str(card.get("published_at") or ""))
             lines.append(f"{index + 1}. {card.get('title')}（{card.get('source')}，{day}）")
-            blurb = (
-                first_sentence_zh(bullets_zh[index])
-                if index < len(bullets_zh)
-                else first_sentence_en(str(card.get("blurb") or ""))
-            )
+            # The card's own zh blurb names the right bullet even when the
+            # briefing cited one benchmark twice; older snapshots without it
+            # fall back to the bullet at the card's position, never English.
+            if card.get("blurb_zh"):
+                blurb = _clean(str(card["blurb_zh"]))
+            elif index < len(bullets_zh):
+                blurb = first_sentence_zh(bullets_zh[index])
+            else:
+                blurb = ""
             if blurb:
                 lines.append(blurb)
             creators = _creators_line(card, lang)
@@ -250,15 +269,21 @@ def fetch_total_records() -> int | None:
         return None
 
 
-def fetch_image(date: str) -> bytes | None:
+def image_names(lang: str) -> tuple[str, ...]:
+    """Top image names to try, in order: Chinese first for a Chinese post."""
+    return ("top3-zh.png", "top3.png") if lang == "zh" else ("top3.png",)
+
+
+def fetch_image(date: str, lang: str = "en") -> bytes | None:
     """The day's top3 card image; None when the cards site has not served it."""
-    url = CARDS_IMAGE_URL.format(date=date)
-    try:
-        with urllib.request.urlopen(url, timeout=30) as response:
-            return response.read()
-    except OSError as error:
-        print(f"warning: share image unavailable ({url}): {error}", file=sys.stderr)
-        return None
+    for name in image_names(lang):
+        url = CARDS_IMAGE_URL.format(date=date, name=name)
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                return response.read()
+        except OSError as error:
+            print(f"warning: share image unavailable ({url}): {error}", file=sys.stderr)
+    return None
 
 
 def load_ledger() -> dict[str, Any]:
@@ -483,6 +508,14 @@ def main(argv: list[str] | None = None) -> int:
         print("::error::No snapshot found to post.", file=sys.stderr)
         return 1
     snapshot = load_snapshot(date)
+    if args.lang == "zh" and not has_chinese_copy(snapshot):
+        print(
+            f"::warning::{date} has no Chinese briefing (briefing.bullets_zh is empty "
+            "and no card has blurb_zh); skipping the Chinese post rather than "
+            "posting English blurbs. The ledger is unchanged."
+        )
+        _emit_output(posted="false", snapshot_date=date)
+        return 0
     text = build_post(snapshot, args.lang, fetch_total_records())
     if len(text) > MAX_POST_CHARS:
         print(
@@ -526,7 +559,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"::error::{error}", file=sys.stderr)
         return 1
     print(f"Authenticated as @{username}.")
-    image = fetch_image(date)
+    image = fetch_image(date, args.lang)
     if image is None:
         print(
             "::warning::Card image unavailable; posting text only. "
