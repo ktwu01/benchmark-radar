@@ -29,6 +29,10 @@ on:
       # would have changed are ignored now, so there is no companion `site/**`
       # edit left to trigger the build on its behalf.
       - "data/leaderboard_snapshots.yml"
+      # Archive search and the CLI data bundle group Zenodo versions with this
+      # map (#1367). A refresh that only changes the map must still deploy, or
+      # consumers keep the old grouping.
+      - "data/zenodo_versions.yml"
       - "data/catalog/identity.yml"
       - "data/catalog/benchmark_dates.yml"
       - "data/catalog/benchmark_authors.yml"

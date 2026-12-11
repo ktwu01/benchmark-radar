@@ -3325,3 +3325,78 @@ def test_cli_and_http_search_hide_only_copies_of_present_originals(tmp_path: Pat
         "HYUKI5/acme__cvdp-solo",
         "nvidia/cvdp-benchmark-dataset",
     ]
+
+
+def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path) -> None:
+    # #1367: CLI and HTTP search group versions of one deposit as the site
+    # does, from the same annotation and the map shipped with the data.
+    from dataclasses import replace
+
+    from benchmark_radar.zenodo_versions import write_zenodo_versions
+
+    paths = _catalog(tmp_path)
+    version_map = tmp_path / "installed" / "zenodo_versions.yml"
+    version_map.parent.mkdir()
+    write_zenodo_versions(version_map, {"24538325": "23912714"})
+    paths = replace(paths, zenodo_versions=version_map)
+    observations = (
+        (3, "DataCite", "10.5281/zenodo.23912714"),
+        (20, "Zenodo", "23912714"),
+        (26, "DataCite", "10.5281/zenodo.24538325"),
+    )
+    summaries = {26: "Signal benchmark, second release."}
+    for day, source, source_id in observations:
+        generated_at = datetime(2026, 11, day, 8, tzinfo=UTC)
+        record = source_id.rsplit(".", 1)[-1]
+        doi = f"https://doi.org/10.5281/zenodo.{record}"
+        write_snapshot(
+            RadarRun(
+                generated_at=generated_at,
+                since=generated_at - timedelta(days=1),
+                items=[
+                    RadarItem(
+                        source=source,
+                        source_id=source_id,
+                        title="SigNest benchmark dataset",
+                        url=doi,
+                        published_at=generated_at - timedelta(hours=1),
+                        summary=summaries.get(day, "Signal nesting benchmark."),
+                        categories=["benchmark"],
+                        artifact_urls=[doi],
+                    )
+                ],
+                health=[SourceHealth(source=source.casefold(), ok=True, item_count=1)],
+            ),
+            paths.snapshots,
+        )
+
+    service = QueryService(paths)
+    searched = service.search("signest", scope="radar", limit=10)
+    [row] = [record for record in searched["results"] if record["kind"] == "radar"]
+    assert row["source_id"] == "10.5281/zenodo.24538325"
+    assert row["record_identity"] == "zenodo-deposit:23912714"
+    assert row["deposit_records"] == ["23912714", "24538325"]
+    # A source filter picks that source's version before the deposit is
+    # collapsed, so another provider's newer copy does not hide it.
+    [zenodo] = service.search("signest", scope="radar", limit=10, source="Zenodo")["results"]
+    assert zenodo["source_id"] == "23912714"
+    # An older version's own wording still finds the deposit, through that
+    # version, when the newer one no longer matches it.
+    [older] = service.search("nesting", scope="radar", limit=10)["results"]
+    assert older["record_identity"] == "zenodo-deposit:23912714"
+    # A newer version that matches only part of the query does not stand in
+    # for an older one that matches all of it: the deposit is a full match.
+    both = service.search("nesting benchmark", scope="radar", limit=10)
+    assert both["full_match_count"] == 1
+    assert both["decision"] == "matches"
+    [best] = [
+        record
+        for record in both["results"]
+        if record.get("record_identity") == "zenodo-deposit:23912714"
+    ]
+    assert best["match"]["missing_tokens"] == []
+    assert best["source_id"] != "10.5281/zenodo.24538325"
+    assert best["deposit_records"] == ["23912714", "24538325"]
+    # Without the shipped map nothing is grouped: versions stay apart.
+    alone = replace(paths, zenodo_versions=tmp_path / "missing.yml")
+    assert QueryService(alone).search("signest", scope="radar", limit=10)["total_matches"] == 3

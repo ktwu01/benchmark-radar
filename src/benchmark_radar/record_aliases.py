@@ -1,4 +1,4 @@
-"""GitHub repository addresses for records found on another source (#1462).
+"""Addresses that lead to a record's page without being its own (#1462, #1367).
 
 An author knows their work by its repository, so ``/records/github/owner/repo/``
 is the address they try, even when the radar found the work through a paper
@@ -9,6 +9,10 @@ Aliases are built only from written pages and never enter search or the
 sitemap: a synthetic GitHub record would show each paper twice in search and
 inflate GitHub counts. Each alias is ``noindex`` with a canonical link to the
 real page, so search engines still see one page per record.
+
+A record folded into another of the same source keeps its old address the
+same way: an earlier version of a Zenodo deposit, merged into a later one on
+the same day, sends its readers to the page of the version that absorbed it.
 """
 
 from __future__ import annotations
@@ -17,7 +21,7 @@ from collections.abc import Iterable
 from typing import Any
 from urllib.parse import urlsplit
 
-from .record_pages import RECORDS_PATH, _esc, _shell, _slug_segment, canonical_url
+from .record_pages import RECORDS_PATH, _esc, _shell, _slug_segment, base_slug, canonical_url
 
 # First path segments of github.com pages that are not repositories.
 _NOT_OWNERS = frozenset(
@@ -97,13 +101,38 @@ def alias_targets(
     return targets
 
 
+def absorbed_targets(
+    assigned: Iterable[tuple[str, dict[str, Any]]], taken: set[str]
+) -> dict[str, tuple[str, list[tuple[str, dict[str, Any]]]]]:
+    """Old slug of a folded-in record -> (its source id, the pages that hold it).
+
+    A slug already written keeps its page, so a record seen again on its own
+    is never replaced by a redirect.
+    """
+    targets: dict[str, tuple[str, list[tuple[str, dict[str, Any]]]]] = {}
+    for slug, item in assigned:
+        for source_id in item.get("absorbed_source_ids") or []:
+            alias = base_slug({"source": item.get("source"), "source_id": source_id})
+            if alias in taken:
+                continue
+            _, holders = targets.setdefault(alias, (str(source_id), []))
+            if all(existing != slug for existing, _ in holders):
+                holders.append((slug, item))
+    return targets
+
+
 def _title(slug: str, item: dict[str, Any]) -> str:
     return str(item.get("title") or item.get("source_id") or slug)
 
 
-def alias_html(alias: str, records: list[tuple[str, dict[str, Any]]]) -> str:
-    """A redirect to the one record citing the repository, or a list of all."""
-    repo = alias.removeprefix("github/")
+def alias_html(
+    alias: str, records: list[tuple[str, dict[str, Any]]], *, label: str | None = None
+) -> str:
+    """A redirect to the one record citing the repository, or a list of all.
+
+    ``label`` names what the address stands for; by default the repository.
+    """
+    repo = label or alias.removeprefix("github/")
     if len(records) == 1:
         slug, item = records[0]
         title = _title(slug, item)

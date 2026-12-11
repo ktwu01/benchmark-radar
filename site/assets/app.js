@@ -615,6 +615,8 @@ const I18N = {
     "Switch to English": "切换到英文",
     "Get in touch · Email, WeChat, Discord": "联系我 · 邮件、微信、Discord",
     Data: "数据",
+    "All versions": "全部版本",
+    "Version {id}": "版本 {id}",
     "Privacy notice": "隐私声明",
     "Change analytics choice": "更改分析设置",
     Accept: "接受",
@@ -4713,6 +4715,8 @@ function observationRecordKey(item) {
   if (item.observation_kind === "attention") {
     return `attention\u0000${item.observation_id || `${item.source}\u0000${item.source_id}`}`;
   }
+  // Versions of one Zenodo deposit share a record_identity (#1367).
+  if (item.record_identity) return `evidence\u0000${item.record_identity}`;
   return `evidence\u0000${item.source}\u0000${item.source_id}`;
 }
 
@@ -12067,14 +12071,54 @@ function linkHost(href) {
   }
 }
 
+// One result stands for every version of a Zenodo deposit (#1367), so each
+// verified version and the deposit's "all versions" record get a link of
+// their own rather than collapsing into a single "Data" link. Only records
+// listed in deposit_records count; any other Zenodo DOI stays an ordinary link.
+// A record removed at its author's request is left out of deposit_records by
+// the build (#1438), so no link to it is made here, not even "All versions".
+const ZENODO_DOI = /^https?:\/\/(?:doi\.org|zenodo\.org\/doi)\/10\.5281\/zenodo\.(\d+)$/i;
+
+function depositMembers(item) {
+  const deposit = String(item.record_identity || "").match(/^zenodo-deposit:(\d+)$/)?.[1];
+  if (!deposit) return { deposit: "", members: new Set() };
+  return { deposit, members: new Set((item.deposit_records || []).map(String)) };
+}
+
+function depositVersionLinks(item) {
+  const { deposit, members } = depositMembers(item);
+  if (!deposit) return [];
+  const others = [...members].filter((record) => record !== deposit);
+  const ordered = [
+    ...(members.has(deposit) ? [deposit] : []),
+    ...others.sort((a, b) => Number(a) - Number(b)),
+  ];
+  return ordered.map((record) =>
+    element("a", {
+      text: `${record === deposit ? t("All versions") : t("Version {id}", { id: record })} ↗`,
+      attrs: {
+        // Zenodo's own record page: a record whose DOI another registry
+        // assigned has no 10.5281/zenodo DOI to link.
+        href: `https://zenodo.org/records/${record}`,
+        target: "_blank",
+        rel: "noopener noreferrer",
+      },
+    }),
+  );
+}
+
 function artifactLinks(item) {
   const primary = safeHttpUrl(item.url);
   const seen = new Set([primary]);
   const kinds = new Set();
+  const versions = depositVersionLinks(item);
+  const { members } = depositMembers(item);
   const links = [];
   for (const url of item.artifact_urls || []) {
     const href = safeHttpUrl(url);
     if (!href || seen.has(href)) continue;
+    // Listed one by one below.
+    if (members.has(href.match(ZENODO_DOI)?.[1])) continue;
     seen.add(href);
     const kind = ARTIFACT_LINK_KINDS.find(([pattern]) => pattern.test(href))?.[1] || "Link";
     const railCovers = kind === SOURCE_LINK_KIND[item.source] && linkHost(href) === linkHost(primary);
@@ -12087,6 +12131,7 @@ function artifactLinks(item) {
       }),
     );
   }
+  links.push(...versions);
   return links.length ? element("div", { className: "radar-links" }, links) : null;
 }
 

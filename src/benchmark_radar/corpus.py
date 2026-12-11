@@ -12,6 +12,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
 from . import rubric
+from .zenodo_versions import ZENODO_DOI_PREFIX, concept_record, zenodo_record_id
 
 CORPUS_SCHEMA_VERSION = 1
 AGGREGATE_WINDOW_DAYS = 7
@@ -59,8 +60,13 @@ def _arxiv_id(path: str) -> str | None:
     return re.sub(r"v\d+$", "", identifier, flags=re.IGNORECASE).lower()
 
 
-def _exact_candidates(item: dict[str, Any]) -> list[tuple[int, str]]:
-    """Return every exact identifier this record carries with its priority."""
+def _exact_candidates(item: dict[str, Any], *, versions: bool = True) -> list[tuple[int, str]]:
+    """Return every exact identifier this record carries with its priority.
+
+    With ``versions``, a Zenodo version DOI listed in data/zenodo_versions.yml
+    also yields its deposit's concept DOI, so a version joins the deposit's
+    other versions even when its stored record never named them (#1367).
+    """
     urls = [str(item.get("url") or ""), *map(str, item.get("artifact_urls") or [])]
     candidates: set[tuple[int, str]] = set()
     for url in urls:
@@ -68,7 +74,12 @@ def _exact_candidates(item: dict[str, Any]) -> list[tuple[int, str]]:
         host = parsed.netloc.casefold().removeprefix("www.")
         segments = [segment for segment in parsed.path.split("/") if segment]
         if host in {"doi.org", "dx.doi.org"} and segments:
-            candidates.add((1, f"artifact:doi:{'/'.join(segments).casefold()}"))
+            doi = "/".join(segments).casefold()
+            candidates.add((1, f"artifact:doi:{doi}"))
+            if versions and doi.startswith(ZENODO_DOI_PREFIX):
+                concept = concept_record(zenodo_record_id(doi) or "")
+                if concept:
+                    candidates.add((1, f"artifact:doi:{ZENODO_DOI_PREFIX}{concept}"))
         arxiv = (
             _arxiv_id(parsed.path) if host == "arxiv.org" or host.endswith(".arxiv.org") else None
         )
@@ -118,7 +129,7 @@ def _exact_candidates(item: dict[str, Any]) -> list[tuple[int, str]]:
     return [(9, _stable_id("artifact:url", str(item.get("url") or source_id).casefold()))]
 
 
-def exact_artifact_keys(item: dict[str, Any]) -> list[str]:
+def exact_artifact_keys(item: dict[str, Any], *, versions: bool = True) -> list[str]:
     """Every exact public identifier this record carries, strongest first.
 
     :func:`exact_artifact_key` collapses these to one so a corpus entity has a
@@ -127,7 +138,7 @@ def exact_artifact_keys(item: dict[str, Any]) -> list[str]:
     identifier is compared, because the paper resolves to its arXiv id and the
     repository to its owner/repo.
     """
-    return [key for _, key in _exact_candidates(item)]
+    return [key for _, key in _exact_candidates(item, versions=versions)]
 
 
 def exact_artifact_key(item: dict[str, Any]) -> str:

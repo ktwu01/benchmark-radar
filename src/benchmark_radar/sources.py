@@ -1102,6 +1102,14 @@ def fetch_zenodo_records(
                 raise ConnectorPayloadError("Zenodo metadata creators must be an array")
             doi = str(row.get("doi_url") or links.get("doi") or "").strip()
             artifact_urls = [doi] if doi.startswith(("https://", "http://")) else []
+            # Every version of a deposit shares Zenodo's concept DOI. Carrying
+            # it lets the exact-identifier join merge a version with the
+            # records of its other versions, across days (#1367).
+            concept = _concept_doi_url(row.get("conceptdoi"))
+            if concept and concept not in artifact_urls:
+                artifact_urls.append(concept)
+            own = _concept_doi_url(doi)
+            version_of = {own: concept} if own and concept and concept != own else {}
             stats = row.get("stats") or {}
             if not isinstance(stats, dict):
                 raise ConnectorPayloadError("Zenodo stats must be an object")
@@ -1122,6 +1130,7 @@ def fetch_zenodo_records(
                     if isinstance(creator, dict) and str(creator.get("name") or "").strip()
                 ],
                 artifact_urls=artifact_urls,
+                version_of=version_of,
                 metrics=_reported_metrics(stats, downloads="downloads", views="views"),
                 raw=row,
                 parser_version="zenodo-records/2",
@@ -1131,6 +1140,15 @@ def fetch_zenodo_records(
         key=lambda item: item.updated_at or item.published_at,
         reverse=True,
     )[:limit]
+
+
+def _concept_doi_url(value: Any) -> str | None:
+    """A bare DOI such as "10.5281/zenodo.123" as its doi.org URL, else None."""
+    doi = str(value or "").strip().casefold()
+    for prefix in ("https://doi.org/", "http://doi.org/", "doi:"):
+        if doi.startswith(prefix):
+            doi = doi[len(prefix) :]
+    return f"https://doi.org/{doi}" if doi.startswith("10.") and "/" in doi else None
 
 
 def collapse_batch_deposits(items: Iterable[RadarItem]) -> list[RadarItem]:
@@ -1787,6 +1805,22 @@ def fetch_datacite(
                 # place on the deposits whose landing page is the GitHub or
                 # Hugging Face URL that `dedupe_keys` resolves exactly.
                 artifact_urls.append(landing_page)
+            # A version names its canonical, all-versions DOI with an
+            # IsVersionOf relation. Carrying it lets the exact-identifier join
+            # merge every version of one deposit, across days (#1367). Other
+            # relations (cites, is part of, ...) name different works and
+            # are not identities.
+            version_of: dict[str, str] = {}
+            for related in _datacite_array(attributes, "relatedIdentifiers"):
+                if (
+                    str(related.get("relationType") or "") == "IsVersionOf"
+                    and str(related.get("relatedIdentifierType") or "") == "DOI"
+                ):
+                    parent = _concept_doi_url(related.get("relatedIdentifier"))
+                    if parent and parent not in artifact_urls:
+                        artifact_urls.append(parent)
+                    if parent and parent != doi_url and doi_url not in version_of:
+                        version_of[doi_url] = parent
             found[doi] = RadarItem(
                 source="DataCite",
                 source_id=doi,
@@ -1813,6 +1847,7 @@ def fetch_datacite(
                 authors=authors,
                 organizations=list(dict.fromkeys(organizations)),
                 artifact_urls=artifact_urls,
+                version_of=version_of,
                 metrics=_reported_metrics(
                     attributes,
                     citations="citationCount",

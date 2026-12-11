@@ -31,6 +31,12 @@ class RadarItem:
     authors: list[str] = field(default_factory=list)
     organizations: list[str] = field(default_factory=list)
     artifact_urls: list[str] = field(default_factory=list)
+    # A version's deposit as its source states it: the record's own DOI URL ->
+    # its "all versions" concept DOI URL (Zenodo's conceptdoi, DataCite's
+    # IsVersionOf). Keyed by the record it describes, so a same-day merge that
+    # absorbs another record keeps that record's entry under its own DOI and
+    # never reads it as the survivor's deposit (#1367).
+    version_of: dict[str, str] = field(default_factory=dict)
     metrics: dict[str, float] = field(default_factory=dict)
     raw: dict[str, Any] = field(default_factory=dict, repr=False)
     parser_version: str = "radar-item/1"
@@ -107,6 +113,9 @@ class RadarItem:
         value.pop("raw", None)
         if not value["metrics_by_source"]:
             value.pop("metrics_by_source")
+        # Only Zenodo versions carry it; other records keep their shape.
+        if not value["version_of"]:
+            value.pop("version_of")
         return value
 
 

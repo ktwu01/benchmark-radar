@@ -2491,3 +2491,73 @@ def test_bootstrap_carries_every_held_back_release():
     boot = dashboard_bootstrap(dashboard)["latest_releases_leaderboard"]["windows"]["30d"]
     assert boot["held_back"] == held
     assert boot["held_back_count"] == 25
+
+
+def test_same_day_merge_keeps_both_versions_of_one_deposit():
+    # #1367: two passes on one day return different versions of one Zenodo
+    # deposit. Both carry its concept DOI, so they merge; the earlier
+    # version's DOI and version_of entry are collected evidence and stay.
+    def version(record: str, hour: int) -> dict:
+        run = radar_run()
+        run.generated_at += timedelta(hours=hour)
+        doi = f"https://doi.org/10.5281/zenodo.{record}"
+        concept = "https://doi.org/10.5281/zenodo.20965123"
+        run.items[0] = replace(
+            run.items[0],
+            source="DataCite",
+            source_id=f"10.5281/zenodo.{record}",
+            url=doi,
+            artifact_urls=[doi, concept],
+            version_of={doi: concept},
+        )
+        return snapshot_for_run(run)
+
+    merged = merge_snapshots(version("20965124", 0), version("23882695", 1))
+    [item] = merged["evidence_items"]
+    assert item["source_id"] == "10.5281/zenodo.23882695"
+    assert "https://doi.org/10.5281/zenodo.20965124" in item["artifact_urls"]
+    assert set(item["version_of"]) == {
+        "https://doi.org/10.5281/zenodo.20965124",
+        "https://doi.org/10.5281/zenodo.23882695",
+    }
+    # The folded-in version keeps its record page address through this id.
+    assert item["absorbed_source_ids"] == ["10.5281/zenodo.20965124"]
+    # A later pass that sees only the newer version keeps it, and one that
+    # sees the older version again on its own does not list it as absorbed.
+    again = merge_snapshots(merged, version("23882695", 2))
+    [item] = again["evidence_items"]
+    assert item["absorbed_source_ids"] == ["10.5281/zenodo.20965124"]
+    back = merge_snapshots(merged, version("20965124", 2))
+    [item] = back["evidence_items"]
+    assert item["source_id"] == "10.5281/zenodo.20965124"
+    assert item["absorbed_source_ids"] == ["10.5281/zenodo.23882695"]
+
+
+def test_a_refresh_of_the_same_record_keeps_versions_folded_into_it():
+    # #1367: the first pass folded version 30000002 into 30000003; the next
+    # pass sees 30000003 alone. 30000002's DOI and entry stay collected.
+    def version(record: str, hour: int, *, absorbed: str | None = None) -> dict:
+        run = radar_run()
+        run.generated_at += timedelta(hours=hour)
+        doi = f"https://doi.org/10.5281/zenodo.{record}"
+        concept = "https://doi.org/10.5281/zenodo.30000001"
+        links = [doi, concept]
+        version_of = {doi: concept}
+        if absorbed:
+            other = f"https://doi.org/10.5281/zenodo.{absorbed}"
+            links.append(other)
+            version_of[other] = concept
+        run.items[0] = replace(
+            run.items[0],
+            source="DataCite",
+            source_id=f"10.5281/zenodo.{record}",
+            url=doi,
+            artifact_urls=links,
+            version_of=version_of,
+        )
+        return snapshot_for_run(run)
+
+    merged = merge_snapshots(version("30000003", 0, absorbed="30000002"), version("30000003", 1))
+    [item] = merged["evidence_items"]
+    assert "https://doi.org/10.5281/zenodo.30000002" in item["artifact_urls"]
+    assert "https://doi.org/10.5281/zenodo.30000002" in item["version_of"]
