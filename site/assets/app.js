@@ -2877,10 +2877,15 @@ function recordFactEntries(item) {
 // uploader's publication_date was in the future or unreadable (#1016). The
 // source value is shown as given; a record dated by its own publication
 // date carries no note.
+// A sighting committed before #1151 has its basis read from the date itself
+// at rebuild (#1166); the depositor's value was not stored, so none is named.
 function publishedDateNote(item) {
   if (item.published_basis !== "created") return "";
-  return item.published_source_value
-    ? ` (dated by deposition created; source publication_date was ${item.published_source_value})`
+  if (item.published_source_value) {
+    return ` (dated by deposition created; source publication_date was ${item.published_source_value})`;
+  }
+  return item.published_basis_inferred
+    ? " (dated by deposition created; source publication_date not recorded)"
     : " (dated by deposition created; no publication_date supplied)";
 }
 

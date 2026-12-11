@@ -1,5 +1,6 @@
 import gzip
 import json
+import shutil
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -2561,3 +2562,28 @@ def test_a_refresh_of_the_same_record_keeps_versions_folded_into_it():
     [item] = merged["evidence_items"]
     assert "https://doi.org/10.5281/zenodo.30000002" in item["artifact_urls"]
     assert "https://doi.org/10.5281/zenodo.30000002" in item["version_of"]
+
+
+def test_a_committed_zenodo_record_dated_by_created_gets_its_basis(tmp_path):
+    # #1166: Zenodo 23978453 in the committed 2026-11-05 snapshot was dated by
+    # its deposition's created time before #1151 stored a basis. Loading the
+    # committed file labels it; a record dated by its publication_date (a bare
+    # date, so midnight) is left alone; the file itself is not rewritten.
+    committed = Path(__file__).parents[1] / "data/snapshots/2026-11-05.json"
+    copy = tmp_path / committed.name
+    shutil.copyfile(committed, copy)
+    before = copy.read_bytes()
+    [snapshot] = load_snapshots(tmp_path)
+    zenodo = {
+        item["source_id"]: item for item in snapshot["evidence_items"] if item["source"] == "Zenodo"
+    }
+    record = zenodo["23978453"]
+    assert record["published_basis"] == "created"
+    assert record["published_basis_inferred"] is True
+    assert "published_source_value" not in record
+    midnight = [
+        item for item in zenodo.values() if item["published_at"].endswith("T00:00:00+00:00")
+    ]
+    assert midnight
+    assert all("published_basis_inferred" not in item for item in midnight)
+    assert copy.read_bytes() == before

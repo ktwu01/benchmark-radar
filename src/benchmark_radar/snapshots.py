@@ -1072,6 +1072,29 @@ def write_snapshot(run: RadarRun, snapshot_dir: Path) -> Path:
     return path
 
 
+def infer_zenodo_date_basis(item: dict[str, Any]) -> None:
+    """Label a committed Zenodo sighting dated by its deposition's created time (#1166).
+
+    Records fetched since #1151 carry ``published_basis``; older committed
+    sightings do not, and their snapshots are not rewritten. Their date says
+    which it was: a ``publication_date`` is a bare date and parses to exactly
+    midnight, while the ``created`` fallback is a full timestamp. A Zenodo
+    sighting with no basis and a time of day was therefore dated by
+    ``created``. The depositor's value was not stored, so none is claimed;
+    ``published_basis_inferred`` tells the renderers to say so.
+    """
+    if item.get("source") != "Zenodo" or item.get("published_basis"):
+        return
+    try:
+        published = datetime.fromisoformat(str(item.get("published_at") or ""))
+    except ValueError:
+        return
+    if (published.hour, published.minute, published.second, published.microsecond) == (0, 0, 0, 0):
+        return
+    item["published_basis"] = "created"
+    item["published_basis_inferred"] = True
+
+
 def load_snapshots(snapshot_dir: Path) -> list[dict[str, Any]]:
     snapshots: list[dict[str, Any]] = []
     for path in sorted(snapshot_dir.glob("*.json")):
@@ -1079,7 +1102,11 @@ def load_snapshots(snapshot_dir: Path) -> list[dict[str, Any]]:
             snapshot = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as error:
             raise SnapshotError(f"{path}: invalid JSON: {error}") from error
-        snapshots.append(normalize_snapshot(snapshot, source=str(path)))
+        snapshot = normalize_snapshot(snapshot, source=str(path))
+        # Derived for this build only; the committed file is never rewritten.
+        for item in snapshot.get("evidence_items") or []:
+            infer_zenodo_date_basis(item)
+        snapshots.append(snapshot)
     snapshots.sort(key=lambda value: (value["date"], value["generated_at"]))
     return snapshots
 
@@ -1862,6 +1889,7 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         # A Zenodo deposit is dated by when it was created; these say so.
         "published_basis",
         "published_source_value",
+        "published_basis_inferred",
         "updated_at",
         "discovered_at",
         "observed_at",

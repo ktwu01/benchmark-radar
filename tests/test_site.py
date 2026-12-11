@@ -1148,6 +1148,7 @@ def test_evidence_cards_show_fetched_source_metadata_without_inventing_zeroes():
         "replaced": " (dated by deposition created; source publication_date was 2026-10-31)",
         "replacedBareYear": " (dated by deposition created; source publication_date was 2027)",
         "noSourceValue": " (dated by deposition created; no publication_date supplied)",
+        "inferred": " (dated by deposition created; source publication_date not recorded)",
         "normal": "",
         "unknown": "",
     }
