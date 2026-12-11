@@ -284,59 +284,6 @@
   line-height: 1.55;
 }
 
-.sc-result {
-  margin: 0 0 var(--space-3);
-  font-size: 1.1rem;
-}
-
-.sc-result strong {
-  font-family: var(--utility);
-  font-size: 1.6rem;
-  color: var(--orange);
-}
-
-.sc-trials {
-  width: 100%;
-  /* styles.css gives every table a 1100px floor for the wide catalog tables;
-     this one has three short columns. */
-  min-width: 0;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-.sc-trials th,
-.sc-trials td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-}
-
-.sc-trials thead th {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.sc-trials tbody th span {
-  display: block;
-  color: var(--muted);
-  font-family: var(--utility);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.sc-pass {
-  color: #1d7a4a;
-  font-weight: 700;
-}
-
-.sc-fail {
-  color: var(--danger);
-  font-weight: 700;
-}
-
-
 /* ---- Shared bits ---- */
 .sc-links {
   display: flex;
@@ -740,6 +687,55 @@
   margin: 0;
 }
 
+/* ---- Hero byline ---- */
+.sc-byline {
+  max-width: 64ch;
+  margin: var(--space-3) 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgb(243 251 250 / 80%);
+}
+
+.sc .sc-byline a {
+  color: #ffffff;
+}
+
+/* ---- Grader QA ---- */
+.sc-grader-spec {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sc-grader-spec dt {
+  color: var(--ink);
+}
+
+/* ---- Who builds it ---- */
+.sc-experience {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.sc-experience h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.sc-experience > p {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+}
+
+.sc-experience ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+
 /* ---- Sticky buy bar (showcase only) ---- */
 .sc-buybar {
   position: fixed;
@@ -887,6 +883,7 @@
 }
 
 @media (max-width: 960px) {
+  .sc-grader-spec,
   .sc-spec {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
