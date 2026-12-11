@@ -11430,7 +11430,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Customer Service score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)
     model: GPT-6 Astra
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11450,7 +11450,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Customer Service component is a score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)'
     model: GPT-6 Astra
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11500,7 +11500,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Customer Service score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)
     model: GPT-6 Sol
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11520,7 +11520,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Customer Service component is a score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)'
     model: GPT-6 Sol
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11570,7 +11570,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Customer Service score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)
     model: GPT-5.6 Sol
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11590,7 +11590,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Customer Service component is a score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)'
     model: GPT-5.6 Sol
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11710,7 +11710,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort high; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; Customer Service supporting roles not all GPT-6 Luna medium; GPT-5.6 Sol high for some or all roles (Table 18 dagger); assistant effort high; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
     model: Claude Opus 5.5
     organization: Anthropic
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11730,7 +11730,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-5.6 Sol high simulator and needs judge in Finance and Travel; GPT-6 Luna medium in other domains; assistant effort medium in Math, high in the other five domains; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-5.6 Sol high simulator and needs judge in Finance and Travel; GPT-6 Luna medium in other domains; assistant effort medium in Math, high in the other five domains; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Customer Service supporting roles also differ: GPT-5.6 Sol high for some or all roles (Table 18 dagger)'
     model: Claude Opus 5.5
     organization: Anthropic
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11780,7 +11780,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Customer Service score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)
     model: GPT-5.5
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11800,7 +11800,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Customer Service component is a score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)'
     model: GPT-5.5
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11850,7 +11850,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Customer Service score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)
     model: GPT-5.6 Terra
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -11870,7 +11870,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Customer Service component is a score-only package without full dialogue evidence, registry status unverified (Table 18 double dagger)'
     model: GPT-5.6 Terra
     organization: OpenAI
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12410,7 +12410,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Customer Service package raw-judge decision update after format validation rejection (Appendix G.6); retain this table-specific reported population
     model: Gemini 3.8 Flash
     organization: Google
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12430,7 +12430,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Travel uses the package raw-judge score update rather than original validated outputs (Table 23 caption)'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Travel uses the package raw-judge score update rather than original validated outputs (Table 23 caption); Customer Service package uses the raw-judge decision update after format validation rejection (Appendix G.6)'
     model: Gemini 3.8 Flash
     organization: Google
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12480,7 +12480,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Customer Service package raw-judge decision update after format validation rejection (Appendix G.6); retain this table-specific reported population
     model: Gemini 3.7 Flash
     organization: Google
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12500,7 +12500,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Travel uses the package raw-judge score update rather than original validated outputs (Table 23 caption)'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Travel uses the package raw-judge score update rather than original validated outputs (Table 23 caption); Customer Service package uses the raw-judge decision update after format validation rejection (Appendix G.6)'
     model: Gemini 3.7 Flash
     organization: Google
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12550,7 +12550,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Customer Service output cap 65536 tokens for tested assistant, simulator and judges (Appendix G.6)
     model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12570,7 +12570,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Customer Service component uses 65536-token output caps for assistant and supporting roles (Appendix G.6)'
     model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12760,7 +12760,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service
-    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs
+    protocol: Table 2; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Customer Service output cap 65536 tokens for tested assistant, simulator and judges (Appendix G.6)
     model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -12780,7 +12780,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_six_domain_mean
-    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios'
+    protocol: 'Table 2; persona-needs satisfaction (0-100); six_domain_mean; expressed needs with response opportunity only, partial credit 0.5; available numeric episodes, no simulator-validity filter; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; Table 2 Travel component: 67 official tasks only, excludes five authored revision scenarios; Customer Service component uses 65536-token output caps for assistant and supporting roles (Appendix G.6)'
     model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -20180,7 +20180,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service_appendix
-    protocol: Table 18; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; simulator-valid completed persona episodes only; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; appendix Table 18 scoreable persona cohort; values as reported, differs from main-text Table 2; Table 18 score population, not the main-text all-numeric population
+    protocol: Table 18; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; simulator-valid completed persona episodes only; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; appendix Table 18 scoreable persona cohort; values as reported, differs from main-text Table 2; Table 18 score population, not the main-text all-numeric population; Customer Service output cap 65536 tokens for tested assistant, simulator and judges (Appendix G.6)
     model: Qwen3.8-27B
     organization: Qwen
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -20190,7 +20190,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service_appendix
-    protocol: Table 18; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; simulator-valid completed persona episodes only; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; appendix Table 18 scoreable persona cohort; values as reported, differs from main-text Table 2; Table 18 score population, not the main-text all-numeric population
+    protocol: Table 18; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; simulator-valid completed persona episodes only; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; appendix Table 18 scoreable persona cohort; values as reported, differs from main-text Table 2; Table 18 score population, not the main-text all-numeric population; Customer Service output cap 65536 tokens for tested assistant, simulator and judges (Appendix G.6)
     model: Muse Glimmer-30B
     organization: Meta
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -20210,7 +20210,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service_appendix
-    protocol: Table 18; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; simulator-valid completed persona episodes only; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; appendix Table 18 scoreable persona cohort; values as reported, differs from main-text Table 2; Table 18 score population, not the main-text all-numeric population
+    protocol: Table 18; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; simulator-valid completed persona episodes only; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; appendix Table 18 scoreable persona cohort; values as reported, differs from main-text Table 2; Table 18 score population, not the main-text all-numeric population; Customer Service package raw-judge decision update after format validation rejection (Appendix G.6); retain this table-specific reported population
     model: Gemini 3.7 Flash
     organization: Google
     source_id: persona_chat_bench_paper_2610_42060v1
@@ -20220,7 +20220,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: persona_chat_bench
     instrument: persona_chat_bench_customer_service_appendix
-    protocol: Table 18; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; simulator-valid completed persona episodes only; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; appendix Table 18 scoreable persona cohort; values as reported, differs from main-text Table 2; Table 18 score population, not the main-text all-numeric population
+    protocol: Table 18; persona-needs satisfaction (0-100); customer_service; expressed needs with response opportunity only, partial credit 0.5; simulator-valid completed persona episodes only; GPT-6 Luna medium primary judge; GPT-6 Luna medium primary user simulator; assistant effort medium; domain-specific exceptions per Appendix B; six-domain mean is equally weighted, coverage differs across runs; appendix Table 18 scoreable persona cohort; values as reported, differs from main-text Table 2; Table 18 score population, not the main-text all-numeric population; Customer Service package raw-judge decision update after format validation rejection (Appendix G.6); retain this table-specific reported population
     model: Gemini 3.8 Flash
     organization: Google
     source_id: persona_chat_bench_paper_2610_42060v1
