@@ -32,6 +32,7 @@ from urllib.parse import urlparse
 
 from .blog_lead import _lead_picks, _lead_titles, dated_title, lead_description
 from .blog_shell import BlogPost
+from .blog_zh import zh_description
 from .site_shell import esc
 
 _DESCRIPTION_LIMIT = 155
@@ -492,4 +493,5 @@ def build_post(
         body_en=body("en"),
         body_zh=body("zh") if translated else None,
         title_zh=title_zh if translated else None,
+        description_zh=zh_description(snapshot) if translated else None,
     )

@@ -20,8 +20,13 @@
 // the preference the reader set somewhere else.
 const LANG_STORAGE_KEY = "benchmark-radar:lang";
 const LANGS = ["en", "zh"];
+// A /blog/zh/ page is written in one language (#1538). It always opens in
+// that language, and its toggle goes to the hreflang page in the other one.
+const PAGE_LANG = document.documentElement.dataset.pageLang;
+const HREFLANG = { en: "en", zh: "zh-Hans" };
 
 function savedLanguage() {
+  if (LANGS.includes(PAGE_LANG)) return PAGE_LANG;
   const param = new URLSearchParams(window.location.search).get("lang");
   if (LANGS.includes(param)) return param;
   try {
@@ -192,7 +197,23 @@ function showLanguage(language, { remember = false } = {}) {
 
 function flipLanguage() {
   const current = document.documentElement.lang === "zh-CN" ? "zh" : "en";
-  showLanguage(current === "zh" ? "en" : "zh", { remember: true });
+  const next = current === "zh" ? "en" : "zh";
+  const alternate = LANGS.includes(PAGE_LANG)
+    ? document.querySelector(`link[rel="alternate"][hreflang="${HREFLANG[next]}"]`)
+    : null;
+  if (alternate?.href) {
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, next);
+    } catch (_) {
+      // Navigation still happens when preference storage is unavailable.
+    }
+    // The hreflang link is the absolute production URL; its path keeps a
+    // preview or mirror host on its own copy.
+    const target = new URL(alternate.href, window.location.href);
+    window.location.assign(target.pathname + target.search + target.hash);
+    return;
+  }
+  showLanguage(next, { remember: true });
 }
 
 const langToggle = document.getElementById("lang-toggle");

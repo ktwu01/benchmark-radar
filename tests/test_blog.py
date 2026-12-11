@@ -22,6 +22,8 @@ from benchmark_radar.blog_shell import (
     BLOG_ARCHIVE_PATH,
     BLOG_FEED_PATH,
     BLOG_PATH,
+    BLOG_ZH_FEED_PATH,
+    BLOG_ZH_PATH,
     extract_site_chrome,
     parse_zh_table,
 )
@@ -385,10 +387,16 @@ def test_each_page_carries_a_breadcrumb_back_to_the_blog(tmp_path):
 
 def test_sitemap_entries_cover_the_blog_and_date_each_brief_individually(tmp_path):
     snapshots = [_snapshot(day) for day in _snapshot_days()]
-    entries = write_blog_with_chrome(snapshots, tmp_path)["sitemap_entries"]
+    report = write_blog_with_chrome(snapshots, tmp_path)
+    entries = report["sitemap_entries"]
     paths = [path for path, _ in entries]
     assert paths[:2] == [BLOG_PATH, BLOG_ARCHIVE_PATH]
-    assert len(paths) == len(snapshots) + 2
+    english = [path for path in paths if not path.startswith(BLOG_ZH_PATH)]
+    chinese = [path for path in paths if path.startswith(BLOG_ZH_PATH)]
+    assert len(english) == len(snapshots) + 2
+    # Every translated day also has its /blog/zh/ page, plus the zh index pair.
+    assert report["zh_post_count"] > 0
+    assert len(chinese) == report["zh_post_count"] + 2
     by_path = dict(entries)
     assert by_path["/blog/2026-07-23/"] == "2026-07-23"
     assert by_path["/blog/2026-09-01/"] == "2026-09-01"
@@ -992,3 +1000,88 @@ def test_the_headline_benchmark_appears_in_the_post_body():
     assert "TopBench: a benchmark release" in body
     assert body.index("Featured on this day") < body.index("What the radar collected")
     assert 'href="/benchmarks/topbench/"' in post.body_en
+
+
+# --- Chinese pages and feed (issue #1538) -----------------------------------
+
+
+def _meta(page: str, prop: str) -> str:
+    match = re.search(rf'<meta (?:property|name)="{re.escape(prop)}" content="([^"]*)"', page)
+    assert match, prop
+    return match.group(1)
+
+
+def test_a_translated_day_gets_its_own_chinese_page(tmp_path):
+    write_blog_with_chrome([_briefed(status="insight"), _legacy()], tmp_path)
+    post = build_post(_briefed(status="insight"))
+    page = (tmp_path / "blog" / "zh" / "2026-08-30" / "index.html").read_text(encoding="utf-8")
+    assert '<html lang="zh-Hans"' in page
+    assert f"<title>{esc(post.title_zh)} | Benchmark Radar</title>" in page
+    assert _meta(page, "og:title").startswith(esc(post.title_zh))
+    assert "智能体成果占捕获信息流的 26%" in _meta(page, "og:description")
+    assert f'rel="canonical" href="{post.zh_canonical}"' in page
+    assert f'hreflang="en" href="{post.canonical}"' in page
+    assert f'hreflang="zh-Hans" href="{post.zh_canonical}"' in page
+    # The Chinese page shows the Chinese body only, as its one h1.
+    assert 'data-lang-content="en"' not in page
+    assert page.count("<h1") == 1
+    # An untranslated day gets no Chinese page.
+    assert not (tmp_path / "blog" / "zh" / "2026-07-23").exists()
+
+
+def test_the_english_page_links_its_chinese_page_and_stays_bilingual(tmp_path):
+    write_blog_with_chrome([_briefed(status="insight"), _legacy()], tmp_path)
+    post = build_post(_briefed(status="insight"))
+    page = (tmp_path / "blog" / "2026-08-30" / "index.html").read_text(encoding="utf-8")
+    assert '<html lang="en">' in page
+    assert f'hreflang="zh-Hans" href="{post.zh_canonical}"' in page
+    assert 'data-lang-content="zh"' in page and 'data-lang-content="en"' in page
+    legacy = (tmp_path / "blog" / "2026-07-23" / "index.html").read_text(encoding="utf-8")
+    assert "hreflang" not in legacy
+
+
+def test_the_chinese_index_lists_only_translated_days(tmp_path):
+    report = write_blog_with_chrome([_briefed(status="insight"), _legacy()], tmp_path)
+    index = (tmp_path / "blog" / "zh" / "index.html").read_text(encoding="utf-8")
+    archive = (tmp_path / "blog" / "zh" / "archive" / "index.html").read_text(encoding="utf-8")
+    assert '<html lang="zh-Hans"' in index
+    for page in (index, archive):
+        assert "/blog/zh/2026-08-30/" in page
+        assert "/blog/zh/2026-07-23/" not in page
+    assert report["zh_post_count"] == 1
+    paths = [path for path, _ in report["sitemap_entries"]]
+    assert {BLOG_ZH_PATH, "/blog/zh/archive/", "/blog/zh/2026-08-30/"} <= set(paths)
+    english_index = (tmp_path / "blog" / "index.html").read_text(encoding="utf-8")
+    assert f'href="{BLOG_ZH_PATH}"' in english_index
+
+
+def test_the_chinese_feed_carries_chinese_titles_and_links(tmp_path):
+    write_blog_with_chrome([_briefed(status="insight"), _legacy()], tmp_path)
+    post = build_post(_briefed(status="insight"))
+    channel = ET.parse(tmp_path / "blog" / "feed-zh.xml").getroot().find("channel")
+    assert channel.find("language").text == "zh-CN"
+    self_link = channel.find("{http://www.w3.org/2005/Atom}link")
+    assert self_link.get("href") == SITE_URL + BLOG_ZH_FEED_PATH
+    items = channel.findall("item")
+    assert [item.find("link").text for item in items] == [post.zh_canonical]
+    assert items[0].find("title").text == post.title_zh
+    assert "26%" in items[0].find("description").text
+    # The English feed is unchanged: every day, English links.
+    english = ET.parse(tmp_path / "blog" / "feed.xml").getroot().find("channel")
+    assert len(english.findall("item")) == 2
+    assert english.find("language").text == "en"
+
+
+def test_a_history_without_translations_writes_no_chinese_blog(tmp_path):
+    report = write_blog_with_chrome([_legacy()], tmp_path)
+    assert not (tmp_path / "blog" / "zh").exists()
+    assert not (tmp_path / "blog" / "feed-zh.xml").exists()
+    assert report["zh_post_count"] == 0
+
+
+def test_a_chinese_page_opens_in_chinese_and_its_toggle_goes_to_english():
+    res = _run_blog_language_harness("zh-page", "en")
+    assert res["htmlLang"] == "zh-CN"
+    assert res["enHidden"] is False  # the page's only (Chinese) block stays visible
+    assert res["navigations"] == ["/blog/test/"]
+    assert res["storedLang"] == "en"
