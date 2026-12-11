@@ -351,7 +351,7 @@ READERS: tuple[tuple[str, str], ...] = (
     ("zhihu.svg", "Zhihu"),
     ("tsinghua.svg", "Tsinghua"),
     ("sjtu.png", "SJTU"),
-    ("tencent.svg", "Tencent"),
+    ("hunyuan.svg", "Hunyuan"),
     ("hebrew-university.svg", "Hebrew University of Jerusalem"),
     ("fudan.svg", "Fudan"),
     ("chungnam.png", "Chungnam National University"),
@@ -363,9 +363,12 @@ READERS_URL = SHOWCASE_PATH + "logos/"
 # (merged logo, merged name, kept parent name)
 READERS_MERGED: tuple[tuple[str, str, str], ...] = (
     ("aws.svg", "AWS", "Amazon"),
-    ("hunyuan.svg", "Tencent Hunyuan", "Tencent"),
+    ("tencent.svg", "Tencent", "Hunyuan"),
     ("qwen.svg", "Qwen", "Alibaba"),
 )
+# Wall names that the README strip spells out in full. The showcase features
+# Hunyuan without naming its parent company.
+READERS_README_NAMES: dict[str, str] = {"Hunyuan": "Tencent Hunyuan"}
 
 # The grader QA spec for the sample task: what the verifier is checked
 # against before anyone trusts its reward. Each line is from the task's
@@ -412,14 +415,15 @@ GRADER_QA_LINKS: tuple[tuple[str, str], ...] = (
     ("Accepted alternatives", "VARIANTS"),
 )
 
-# Evaluation experience behind the offer. The vendor-evaluation line is an
-# independent collaboration, described without naming the team.
+# Evaluation experience behind the offer. The buyer-side line names Hunyuan,
+# not its parent company.
 EXPERIENCE: tuple[tuple[str, str, str], ...] = (
     (
         "Buyer side",
-        "As an independent collaborator with a major foundation-model team, I evaluated "
-        "vendor data samples against STEM quality requirements and built a reusable "
-        "pipeline for those evaluations.",
+        "Offered a Hunyuan AI for Science data and evaluation internship through "
+        "Qingyun Talent. As an independent collaborator with the Hunyuan team, I "
+        "checked vendor data samples against STEM quality requirements and built a "
+        "reusable pipeline for those evaluations.",
         "",
     ),
     (

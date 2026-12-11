@@ -18,6 +18,7 @@ from benchmark_radar.site_showcase import (
     READERS,
     READERS_LABEL,
     READERS_MERGED,
+    READERS_README_NAMES,
     TRACK_RECORD,
     mailto,
     write_showcase,
@@ -121,7 +122,8 @@ def test_readers_strip_shows_every_institution_once(tmp_path: Path):
     readme = Path("README.md").read_text(encoding="utf-8")
     readme_alt = re.search(r'alt="Institutions whose researchers[^:]*: ([^"]+)"', readme).group(1)
     merged_names = {name for _, name, _ in READERS_MERGED}
-    assert set(names) == set(readme_alt.split(", ")) - merged_names
+    wall_names = {READERS_README_NAMES.get(name, name) for name in names}
+    assert wall_names == set(readme_alt.split(", ")) - merged_names
 
     output = write_showcase(_site(tmp_path))
     page = output.read_text(encoding="utf-8")
