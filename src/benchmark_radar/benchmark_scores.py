@@ -57,6 +57,7 @@ import math
 import re
 from collections import defaultdict
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -184,6 +185,31 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
             "direction": direction,
             "unit": str(benchmark["unit"]),
         }
+        if "max_score" in benchmark:
+            bound = benchmark["max_score"]
+            if (
+                not isinstance(bound, (int, float))
+                or isinstance(bound, bool)
+                or not math.isfinite(bound)
+                or bound <= 0
+            ):
+                raise BenchmarkScoreError(
+                    f"{path}: {benchmark_id!r} max_score must be positive and finite"
+                )
+            metrics[benchmark_id]["max_score"] = float(bound)
+        if "min_score" in benchmark:
+            floor = benchmark["min_score"]
+            if (
+                not isinstance(floor, (int, float))
+                or isinstance(floor, bool)
+                or not math.isfinite(floor)
+                or "max_score" not in metrics[benchmark_id]
+                or floor >= metrics[benchmark_id]["max_score"]
+            ):
+                raise BenchmarkScoreError(
+                    f"{path}: {benchmark_id!r} min_score must be finite and below max_score"
+                )
+            metrics[benchmark_id]["min_score"] = float(floor)
 
     if "sources" in document:
         raise BenchmarkScoreError(
@@ -216,6 +242,12 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
         # chart and make every real value look flat.
         if unit == "percent" and not 0.0 <= value <= 100.0:
             raise BenchmarkScoreError(f"{label} value {value} is outside 0-100 for a percent")
+        bound = metrics[benchmark_id].get("max_score")
+        if bound is not None and value > bound:
+            raise BenchmarkScoreError(f"{label} value {value} exceeds max_score {bound}")
+        floor = metrics[benchmark_id].get("min_score")
+        if floor is not None and value < floor:
+            raise BenchmarkScoreError(f"{label} value {value} is below min_score {floor}")
         read_from = str(result["read_from"])
         if read_from not in _READ_FROM:
             raise BenchmarkScoreError(f"{label} read_from must be one of {', '.join(_READ_FROM)}")
@@ -251,6 +283,8 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
             # marks it rather than mixing it in.
             "reported_by": str(result["reported_by"]) if result.get("reported_by") else None,
         }
+        if result.get("cohort"):
+            row["cohort"] = str(result["cohort"])
         if row["measurement_kind"] not in _MEASUREMENT_KINDS:
             raise BenchmarkScoreError(
                 f"{label} measurement_kind must be one of {', '.join(_MEASUREMENT_KINDS)}"
@@ -535,12 +569,16 @@ def _saturation(
     """
     direction = metric["direction"]
     best = _best_row(rows, direction)
-    bound = _BOUNDED_UNITS.get(metric["unit"])
+    bound = metric.get("max_score", _BOUNDED_UNITS.get(metric["unit"]))
+    floor = metric.get("min_score", 0 if metric["unit"] == "percent" else None)
     headroom = None
-    if bound is not None:
-        headroom = round(
-            bound - best["value"] if direction == "higher_is_better" else best["value"],
-            0 if float(bound).is_integer() and float(best["value"]).is_integer() else 2,
+    score_range = None
+    if bound is not None and floor is not None:
+        score_range = float(Decimal(str(bound)) - Decimal(str(floor)))
+        headroom = float(
+            Decimal(str(bound)) - Decimal(str(best["value"]))
+            if direction == "higher_is_better"
+            else Decimal(str(best["value"])) - Decimal(str(floor))
         )
 
     gain = None
@@ -596,7 +634,12 @@ def _saturation(
         "best_source_id": best["source_id"],
         "best_is_third_party": best["reported_by"] is not None,
         "bound": bound,
-        "headroom": headroom,
+        "score_range": score_range,
+        "headroom": round(headroom, max(2, 4 - math.floor(math.log10(score_range))))
+        if headroom is not None
+        else None,
+        "headroom_unrounded": headroom,
+        "best_cohort": best.get("cohort"),
         "best_gain": gain,
     }
 
@@ -696,7 +739,23 @@ def score_progression(
             "metric": metric["metric"],
             "direction": metric["direction"],
             "unit": metric["unit"],
-            "score_summary": score_summary(rows, unit=metric["unit"]),
+            "score_summary": score_summary(
+                rows,
+                unit=metric["unit"],
+                declared_max=metric.get("max_score"),
+                fractional_display=metric.get("min_score") == 0 and metric.get("max_score") == 1,
+            ),
+            **(
+                {
+                    "bounds": {
+                        "min": metric.get("min_score"),
+                        "max": metric["max_score"],
+                        "basis": "reported_metric",
+                    }
+                }
+                if "max_score" in metric
+                else {}
+            ),
             "observation_count": len(rows),
             "dated_observation_count": len(dates),
             "organization_count": len({row["organization"] for row in rows}),

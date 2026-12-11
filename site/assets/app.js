@@ -6264,7 +6264,7 @@ function skylineChart(model, cutoff) {
           { label: t("Score scale"), value: t("Not verified for comparison") },
           { label: t("Original score"), value: String(row.rawScore) },
         ] : []),
-        ...(row.inverted ? [{ label: t("Original score"), value: `${row.rawScore}% · ${t("lower is better")}` }] : []),
+        ...(row.inverted ? [{ label: t("Original score"), value: `${row.rawScore}${row.rawUnit === "percent" ? "%" : ` ${row.rawUnit || ""}`} · ${t("lower is better")}` }] : []),
         ...countRows(row),
         ...dateRows(row),
         { label: t("Domain"), value: t(row.domain) },
@@ -7037,7 +7037,8 @@ function modelSeriesScale(series) {
   const multiplier = summary.display_multiplier || 1;
   const unit = summary.unit || series?.unit;
   const declared = series?.declared_max;
-  let percent = unit === "percent" || (declared !== null && declared !== undefined && declared * multiplier === 100);
+  const floor = series?.declared_min === undefined ? 0 : series.declared_min;
+  let percent = unit === "percent" || (floor === 0 && declared !== null && declared !== undefined && declared * multiplier === 100);
   if (summary.raw_min !== null && summary.raw_min !== undefined && summary.raw_min * multiplier < 0) percent = false;
   if (summary.raw_max !== null && summary.raw_max !== undefined && summary.raw_max * multiplier > 100) percent = false;
   return {

@@ -141,6 +141,12 @@ Required: `benchmark_id`, `metric`, `direction`, `unit`. `direction` is
 improves upward. An edit-distance metric inverts the axis, and a chart that
 assumed higher-is-better would draw the progression upside down.
 
+For a bounded score whose unit is not percent, record the source's `min_score`
+and `max_score`. Keep values on their printed scale: a stated 0–1 score uses
+`min_score: 0` and `max_score: 1`. The catalog retains both endpoints so display
+scaling, headroom and score cutoffs agree; a ceiling alone does not verify a floor.
+Use `cohort` on a result to name its task/persona subset in headroom findings.
+
 **One row per number reported in the declared metric**, in the `results:` block.
 Rows carry no metric or unit of their own, so every row inherits the pair
 declared above. A benchmark holds exactly one metric, and a second entry for the

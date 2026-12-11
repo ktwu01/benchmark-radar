@@ -68,6 +68,32 @@ def score_summary(
         ),
         default=None,
     )
+    lowest = min(
+        numeric,
+        key=lambda row: (row["value"], str(row.get("observation_id") or row.get("obs_id") or "")),
+        default=None,
+    )
+
+    def reference(row: dict[str, Any] | None) -> dict[str, Any] | None:
+        if row is None:
+            return None
+        return {
+            key: row[key]
+            for key in (
+                "observation_id",
+                "obs_id",
+                "source_id",
+                "source_url",
+                "reported_at",
+                "reported_date",
+                "crawled_at",
+                "instrument",
+                "protocol",
+                "cohort",
+            )
+            if key in row
+        }
+
     return {
         "numeric_count": len(numeric),
         "model_count": len(set(model_keys)) if complete_models else None,
@@ -79,21 +105,6 @@ def score_summary(
         "display_multiplier": multiplier,
         "display_max": highest["value"] * multiplier if highest else None,
         "unit": unit,
-        "source_reference": (
-            {
-                key: highest[key]
-                for key in (
-                    "observation_id",
-                    "obs_id",
-                    "source_id",
-                    "source_url",
-                    "reported_at",
-                    "reported_date",
-                    "crawled_at",
-                )
-                if key in highest
-            }
-            if highest
-            else None
-        ),
+        "source_reference": reference(highest),
+        "minimum_source_reference": reference(lowest),
     }

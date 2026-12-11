@@ -557,14 +557,30 @@ def _browser_score_summary(record: dict[str, Any]) -> dict[str, Any] | None:
         return None
     minimum = summary.get("raw_min")
     maximum = summary.get("raw_max")
+    multiplier = summary.get("display_multiplier") or 1
+    bound = record.get("declared_max")
+    bounded = (
+        record.get("metric")
+        and record.get("unit")
+        and record.get("declared_min") == 0
+        and isinstance(bound, (int, float))
+        and bound * multiplier == 100
+    )
     if (
-        record.get("unit") == "percent"
+        (record.get("unit") == "percent" or bounded)
         and (record.get("score_direction") or record.get("direction")) == "lower_is_better"
         and isinstance(minimum, (int, float))
         and isinstance(maximum, (int, float))
-        and 0 <= minimum <= maximum <= 100
+        and 0 <= minimum <= maximum
+        and maximum * multiplier <= 100
     ):
-        return {**summary, "display_max": 100 - minimum, "normalized_from_lower": True}
+        return {
+            **summary,
+            "display_max": 100 - minimum * multiplier,
+            "normalized_from_lower": True,
+            "source_reference": summary.get("minimum_source_reference")
+            or (summary.get("source_reference") if minimum == maximum else None),
+        }
     return summary
 
 

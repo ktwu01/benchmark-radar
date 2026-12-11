@@ -108,6 +108,31 @@ def test_closing_headroom_is_reported_without_a_trend_claim():
     assert "not about a trend" in finding["detail"]
 
 
+def test_fractional_headroom_is_judged_relative_to_the_bound():
+    for headroom, expected in [(0.232, False), (0.02, True)]:
+        saturation = record()["saturation"] | {"bound": 1, "headroom": headroom}
+        result = build_insights(
+            leaderboard(), progression({"alpha": record(saturation=saturation)})
+        )
+        assert any(item["kind"] == "closing_headroom" for item in result["findings"]) is expected
+
+
+def test_headroom_threshold_uses_the_unrounded_measurement_and_names_its_cohort():
+    saturation = record()["saturation"] | {
+        "bound": 1,
+        "score_range": 1,
+        "headroom": 0.05,
+        "headroom_unrounded": 0.05004,
+        "best_cohort": "three-task Art slice",
+    }
+    result = build_insights(leaderboard(), progression({"alpha": record(saturation=saturation)}))
+    assert not any(item["kind"] == "closing_headroom" for item in result["findings"])
+    saturation.update(headroom=0, headroom_unrounded=0)
+    result = build_insights(leaderboard(), progression({"alpha": record(saturation=saturation)}))
+    finding = next(item for item in result["findings"] if item["kind"] == "closing_headroom")
+    assert saturation["best_cohort"] in finding["headline"]
+
+
 def test_a_single_vendor_gain_names_the_vendor_in_the_headline():
     # "AIME moved 40 points" reads as a fact about the field. A two-point
     # single-vendor pair supports only the narrower sentence.

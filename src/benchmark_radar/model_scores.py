@@ -51,7 +51,10 @@ def score_scale(series: dict[str, Any]) -> tuple[float, bool]:
     multiplier = summary.get("display_multiplier") or 1
     unit = summary.get("unit") or series.get("unit")
     declared = series.get("declared_max")
-    percent = unit == "percent" or (declared is not None and declared * multiplier == 100)
+    floor = series.get("declared_min", 0)
+    percent = unit == "percent" or (
+        floor == 0 and declared is not None and declared * multiplier == 100
+    )
     raw_min, raw_max = summary.get("raw_min"), summary.get("raw_max")
     if raw_min is not None and raw_min * multiplier < 0:
         percent = False
