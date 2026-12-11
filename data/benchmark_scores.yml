@@ -656,6 +656,11 @@ benchmarks:
     direction: lower_is_better
     unit: score
 
+  - benchmark_id: roboclock
+    metric: latency_aligned_temporal_success_rate
+    direction: higher_is_better
+    unit: percent
+
 results:
   # Brain-to-Text '24's official challenge summary names the top three final
   # submissions and the PyTorch baseline. The challenge used 1,200 held-out
@@ -10641,4 +10646,123 @@ results:
     reported_at: 2025-11-21
     value: 11.82
     read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  # roboclock: Table 5 of arXiv 2611.32233v1, the Overall LTSR column (the
+  # paper recomputes Overall from the A/B/C means with 19/24/17 task
+  # weights; each value below matches that recomputation to one decimal).
+  # Every model ran through the Tool-augmented EEF interface. Not recorded:
+  # GLM-5.3, a text-only reference that receives no images, and the
+  # end-to-end policies (pi0.5, X-VLA, OpenWAM-alpha, InternW0-Delta), which
+  # are the authors' fine-tuned checkpoints rather than released models.
+  # The paper writes "DeepSeek V4.1 Flash"; the row uses the registry's
+  # "DeepSeek-V4.1-Flash".
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: Gemini 4 Argon
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 8.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 3.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 1.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 1.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: Gemma 4 26B-A4B
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: Qwen3.5-4B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: Muse Glimmer 30B
+    organization: Meta
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; Overall column of Table 5"
+    model: DeepSeek-V4.1-Flash
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
     measurement_kind: benchmark_publisher_run
