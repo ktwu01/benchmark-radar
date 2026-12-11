@@ -102,6 +102,7 @@ catalog. Each record keeps its scores, test conditions and citations.
 ## Use it
 
 - **[Open the dashboard](https://benchmark-radar.org/)** — today's findings, benchmark trends, scores and model coverage
+- **[Browse software engineering benchmarks](https://benchmark-radar.org/guides/swe/)** — compare what coding and software engineering evaluations measure
 - **[Query it locally](https://benchmark-radar.org/cli/)** — install and use the offline CLI
 - **[Subscribe via RSS](https://benchmark-radar.org/feed.xml)** — get new benchmark signals every day
 - **[Hugging Face Data](https://huggingface.co/datasets/ktwu01/benchmark-radar)** — the benchmark catalog, scores and daily discovery records
