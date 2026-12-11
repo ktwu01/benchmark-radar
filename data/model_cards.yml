@@ -2589,6 +2589,30 @@ benchmarks:
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
 
+  # Requested in #1503, which had no source link. Facts from the paper,
+  # arXiv 2611.32233, "RoboClock: A Unified Benchmark for Time-Aware Robotic
+  # Intelligence" (UC San Diego), read on 2026-12-10. The paper says the task
+  # manifests, assets and code will be released but gives no link yet. No
+  # `released`: arXiv's submission date was not read from arXiv itself. No
+  # score rows in this change.
+  - id: roboclock
+    name: RoboClock
+    aliases: ["RoboClock", "Roboclock"]
+    domain: robotics
+    url: https://arxiv.org/pdf/2611.32233
+    caveat: >-
+      Scores robot manipulation on time, not only on getting the task right:
+      60 time-critical tasks in five domains (laboratory, household,
+      healthcare, sports and games, industry) at three difficulty levels,
+      each with a time window, an event to react to, or a throughput to meet.
+      Its Latency-Aligned protocol keeps environment time running while a
+      model thinks and while control commands are delayed, so a slow but
+      correct action fails. It reports progress, physical success, temporal
+      success and latency-aligned temporal success; main results are on the
+      easy level with 10 seeds per task. Over 30 methods (VLAs, world-action
+      models and VLM agents) were evaluated, and the best reaches 8.3%
+      latency-aligned temporal success.
+
 # Model cards, technical reports and release posts.
 #
 # `organization` is the publisher of the document. `benchmarks` is the set of
