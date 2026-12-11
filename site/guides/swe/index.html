@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="551 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
+  <meta name="description" content="554 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
   <meta property="og:title" content="Software engineering benchmarks · Benchmark Radar">
-  <meta property="og:description" content="551 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
+  <meta property="og:description" content="554 evaluations in Benchmark Radar, from function-level programming to maintaining real repositories.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://benchmark-radar.org/guides/swe/">
   <link rel="canonical" href="https://benchmark-radar.org/guides/swe/">
@@ -33,7 +33,7 @@
   <header>
     <a href="/">Benchmark Radar</a>
     <h1>Software engineering benchmarks</h1>
-    <p class="lede"><strong>551 evaluations</strong> · December 10, 2026</p>
+    <p class="lede"><strong>554 evaluations</strong> · December 10, 2026</p>
     <p>Choose a benchmark by the work you want to test. Writing a function from scratch, fixing a bug in an unfamiliar repository, and building an application over several rounds are different tasks.</p>
   </header>
   <nav aria-label="Benchmark categories">
@@ -44,7 +44,7 @@
       <li><a href="#assurance">Testing, review and secure development (55)</a></li>
       <li><a href="#understand">Code understanding, navigation and collaboration (73)</a></li>
       <li><a href="#ops">Terminal, infrastructure and operations (36)</a></li>
-      <li><a href="#program">Executable programming and optimization (152)</a></li>
+      <li><a href="#program">Executable programming and optimization (155)</a></li>
       <li><a href="#data">Database programming and query generation (30)</a></li>
     </ul>
   </nav>
@@ -66,7 +66,7 @@
       <li><a href="/benchmarks/claire-radar-2605-26177/">RepoMirage</a> · Measures how repository transformations affect issue resolution on SWE-bench Verified tasks.</li>
       <li><a href="/records/hugging-face/swe-arena/leaderboard_data/">SWE-Arena</a> · Compares coding agents on software engineering tasks through arena results.</li>
       <li><a href="/benchmarks/benchmark-saturation-15/">SWE-bench</a> · Resolves real GitHub issues in Python repositories and checks patches against repository tests.</li>
-      <li><a href="/benchmarks/benchmark-saturation-15/">SWE-bench Lite</a> · Resolves the smaller, 300-issue subset of the original SWE-bench. The link opens the parent Radar record.</li>
+      <li><a href="/benchmarks/benchmark-saturation-15/">SWE-bench Lite</a> · Resolves the smaller, 300-issue subset of the original SWE-bench. The link opens the parent Radar record. <a href="https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite">Official Lite dataset</a></li>
       <li><a href="/benchmarks/swe_bench_multilingual/">SWE-bench Multilingual</a> · Resolves curated issues in repositories written in languages beyond Python.</li>
       <li><a href="/benchmarks/llm-stats-swe-bench-multimodal/">SWE-bench Multimodal</a> · Resolves software issues whose reports can include visual evidence such as screenshots.</li>
       <li><a href="/benchmarks/llm-stats-swe-bench-pro/">SWE-bench Pro</a> · Resolves longer, more complex repository issues across multiple languages.</li>
@@ -197,6 +197,7 @@
       <li><a href="/benchmarks/llm-stats-cc-bench-v2-frontend/">CC-Bench-V2 Frontend</a> · Implements interface components, styling and client-side behavior.</li>
       <li><a href="/benchmarks/claire-radar-2609-36777/">Code4Scene</a> · Builds 3D environments with executable scene-authoring code.</li>
       <li><a href="/records/openalex/w7133870822/">CONCUR</a> · Writes concurrent programs and checks the resulting code.</li>
+      <li><a href="/benchmarks/llm-stats-design2code/">Design2Code</a> · Converts visual designs into HTML, CSS and JavaScript for rendered web pages.</li>
       <li><a href="/benchmarks/llm-stats-dsbench-fullstack/">DSBench-FullStack</a> · Measures end-to-end development in DeepSeek&#x27;s internal full-stack suite.</li>
       <li><a href="/records/crossref/10.1145/3767308.3834912/">DynoGen</a> · Produces executable front ends with dynamic behavior.</li>
       <li><a href="/benchmarks/claire-radar-2609-38335/">E2E-SWE</a> · Develops complete software projects beyond localized code changes.</li>
@@ -244,7 +245,6 @@
       <li><a href="/benchmarks/llm-stats-svg-bench/">SVG-Bench</a> · Builds or edits SVG graphics from textual and visual inputs.</li>
       <li><a href="/benchmarks/claire-radar-2609-33678/">SWE-Game</a> · Builds playable Godot games that match requirements inferred from reference games.</li>
       <li><a href="/benchmarks/claire-radar-2606-07682/">SWE-Marathon</a> · Completes extended projects such as implementing compilers and optimizing kernels.</li>
-      <li><a href="/benchmarks/llm-stats-swe-mm/">SWE-MM</a> · Uses visual evidence and source code together to complete repository changes.</li>
       <li><a href="/benchmarks/claire-radar-2609-04611/">Tau-Tau-Bench</a> · Builds a customer-service agent from requirements, records, an API and an inherited codebase.</li>
       <li><a href="/benchmarks/llm-stats-trae-code-gen/">Trae Code Gen</a> · Implements new functionality in containerized tasks across several languages.</li>
       <li><a href="/benchmarks/claire-radar-2607-06306/">UI2App</a> · Builds executable web apps from screenshots and checks navigation and interaction.</li>
@@ -455,7 +455,7 @@
     </ul>
   </section>
   <section aria-labelledby="program">
-    <h2 id="program">Executable programming and optimization (152)</h2>
+    <h2 id="program">Executable programming and optimization (155)</h2>
     <ul class="links entries">
       <li><a href="/records/kaggle-dataset/mohitnehete2005/verified-python-problems/">136K Python Problems</a> · Solves synthetic Python exercises with pass/fail judgments.</li>
       <li><a href="/benchmarks/accelerate_bench/">Accelerate Bench</a> · Speeds up scientific computing programs while preserving correctness.</li>
@@ -468,6 +468,7 @@
       <li><a href="/benchmarks/opencompass-1093-apps/">APPS</a> · Writes programs for natural-language programming problems and runs them against tests.</li>
       <li><a href="/benchmarks/claire-radar-2608-18726/">AtmosCoder-Bench</a> · Implements atmospheric-science computations checked by execution.</li>
       <li><a href="/benchmarks/claire-radar-2607-14541/">Atrex-Bench</a> · Writes GPU kernels matching reference operators on shapes drawn from production inference.</li>
+      <li><a href="/benchmarks/claire-radar-2606-05080/">AutoLab</a> · Runs extended optimization workloads spanning systems, GPU kernels and related technical tasks.</li>
       <li><a href="/benchmarks/claire-radar-2608-11216/">AutoWorldModel-Bench</a> · Improves a baseline world model with code changes under a fixed compute budget.</li>
       <li><a href="/benchmarks/llm-stats-benchcad/">BenchCAD</a> · Generates and reasons about executable CadQuery programs for mechanical parts.</li>
       <li><a href="/records/arxiv/2611.09933/">BIBIMBAP</a> · Writes code for building-information modeling tasks.</li>
@@ -492,6 +493,7 @@
       <li><a href="/benchmarks/opencompass-1972-cpret/">CPRet</a> · Retrieves material that supports solutions to competitive programming problems.</li>
       <li><a href="/benchmarks/opencompass-1985-cvdp/">CVDP</a> · Measures hardware design, verification and debugging on HDL tasks.</li>
       <li><a href="/benchmarks/claire-radar-2608-25061/">DataKernelBench</a> · Evaluates generation of data-processing kernels against reference behaviors.</li>
+      <li><a href="/benchmarks/claire-radar-2608-19653/">DeltaML-Bench</a> · Changes code in research repositories to improve published machine learning baselines.</li>
       <li><a href="/benchmarks/claire-radar-2608-12262/">Diagram-MMU</a> · Generates and edits TikZ code from technical diagrams.</li>
       <li><a href="/benchmarks/opencompass-544-ds-1000/">DS-1000</a> · Writes code using common Python data-science libraries and checks it against tests.</li>
       <li><a href="/benchmarks/llm-stats-ds-arena-code/">DS-Arena-Code</a> · Generates code for practical data-science tasks.</li>
@@ -528,6 +530,7 @@
       <li><a href="/benchmarks/llm-stats-kernel-bench-l3/">KernelBench Level 3</a> · Optimizes GPU kernel workloads and measures both correctness and speed.</li>
       <li><a href="/benchmarks/kernelbenchinternal/">KernelBenchInternal</a> · Measures GPU kernel programming in an internal evaluation with limited public task details in Radar.</li>
       <li><a href="/benchmarks/llm-stats-kernelgen-1p/">KernelGen 1P</a> · Implements and optimizes compute kernels.</li>
+      <li><a href="/benchmarks/claire-radar-2607-27231/">KernelGenBench</a> · Generates and verifies Triton kernels corresponding to 210 operators.</li>
       <li><a href="/benchmarks/llm-stats-lbpp-v2/">LBPP v2</a> · Solves Python programming tasks in the revised Less Basic Python Problems suite.</li>
       <li><a href="/benchmarks/claire-radar-2606-08722/">LilyBench</a> · Generates symbolic music in compilable LilyPond notation.</li>
       <li><a href="/benchmarks/llm-stats-livecodebench/">LiveCodeBench</a> · Evaluates coding tasks from a continuously refreshed set of programming contests.</li>
