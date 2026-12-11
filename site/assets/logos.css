@@ -1,7 +1,7 @@
 /* The logo audit page. Deliberately plain: the marks are the content, so the
    page around them stays out of the way and never tints or filters a glyph in
    a way that could hide the defect being looked for. */
-.logos-page main {
+.blog-page .logos-view {
   max-width: 1180px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 5rem;
