@@ -896,6 +896,40 @@ def _cta() -> str:
 </section>"""
 
 
+ABOUT_INTRO = (
+    "Koutian Wu builds benchmarks that test AI agents on real scientific work. He spent "
+    "two years on the PhD track in Geological Sciences at UT Austin before switching to "
+    "the M.A. (finishing December 2026; B.S. in Space Physics, USTC) to take his research "
+    "into industry. He is seeking an evaluation-focused research engineering role "
+    "starting February 2027."
+)
+ABOUT_POINTS = (
+    "Core author of ScienceIDE, an RL environment for post-training scientific agents. "
+    "Submitted nine tasks to Terminal-Bench Science, and co-author of ASI-Bench with three "
+    "contributed tasks, both open benchmarks. He also builds private scientific-code agent "
+    "tasks in the same distribution, the kind of data labs buy for training and held-out "
+    "evaluation.",
+    "Co-author of MatrAIx, covered by Forbes and under review at Nature.",
+    "Leads Benchmark Radar (benchmark-radar.org), 65,000+ AI benchmark records from 41 "
+    "sources, 433 GitHub stars, 300+ users, viewed or used by researchers at OpenAI, "
+    "Anthropic, Google, and NVIDIA; Hugging Face #1 Paper of the Day.",
+    "ESM-Bench: 60 private agent tasks built from real developer commits across 6 "
+    "earth-system model codebases, growing out of his M.A. thesis research on "
+    "earth-system modeling.",
+)
+ABOUT_CONTACT = "ktwu@utexas.edu"
+
+
+def _about() -> str:
+    items = "".join(f"<li>{esc(point)}</li>" for point in ABOUT_POINTS)
+    return f"""<section class="sc-about" id="about" aria-labelledby="about-heading">
+  <h2 id="about-heading">About Koutian Wu</h2>
+  <p>{esc(ABOUT_INTRO)}</p>
+  <ul>{items}</ul>
+  <p class="sc-about-contact">Contact: <a href="mailto:{ABOUT_CONTACT}">{ABOUT_CONTACT}</a></p>
+</section>"""
+
+
 def _fine_print() -> str:
     rows = "".join(
         f"<li><strong>{esc(work.name)}</strong> · {esc(work.role)}. {esc(work.scope)} "
@@ -966,6 +1000,8 @@ def showcase_body() -> str:
 {_track_record()}
 
 {_cta()}
+
+{_about()}
 
 {_fine_print()}
 {_buy_bar()}
