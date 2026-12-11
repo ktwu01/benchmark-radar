@@ -537,7 +537,7 @@ def test_every_generated_route_ships_a_dataset_without_a_website_parent(tmp_path
 
 def test_utility_schema_names_the_clean_route(tmp_path):
     _write(tmp_path, _dashboard())
-    for utility, label in (("cli", "CLI"), ("cite", "Publications"), ("rubric", "Scoring rubric")):
+    for utility, label in (("cli", "CLI"), ("cite", "Cite"), ("rubric", "Scoring rubric")):
         page = (tmp_path / utility / "index.html").read_text(encoding="utf-8")
         blocks = [
             json.loads(block)

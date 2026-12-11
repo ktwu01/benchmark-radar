@@ -9,6 +9,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+from .citation import citation_txt, export_citation
 from .query import QueryPaths, QueryService
 from .snapshots import load_snapshots
 
@@ -71,9 +72,13 @@ def build_data_release(
     # the site's are (#1367).
     if paths.zenodo_versions.exists():
         members.append(("zenodo_versions.yml", paths.zenodo_versions))
+    # Data that leaves the site says how to cite it (#1548).
+    snapshot = generated_at[:10]
+    citation = citation_txt(snapshot).encode("utf-8")
     temporary = output_dir / ".benchmark-radar-data.zip.tmp"
     try:
         with zipfile.ZipFile(temporary, "w") as archive:
+            _write_zip_member(archive, "CITATION.txt", citation)
             for archive_name, source in members:
                 _write_zip_member(archive, archive_name, source.read_bytes())
         payload = temporary.read_bytes()
@@ -91,13 +96,14 @@ def build_data_release(
         "generated_at": generated_at,
         "benchmark_count": status["catalog"]["count"],
         "snapshot_count": status["radar"]["snapshot_count"],
+        "citation": export_citation(snapshot),
         "artifact": {
             "filename": filename,
             "url": f"{base_url.rstrip('/')}/{filename}",
             "sha256": digest,
             "size": len(payload),
-            "uncompressed_size": sum(path.stat().st_size for _, path in members),
-            "file_count": len(members),
+            "uncompressed_size": len(citation) + sum(path.stat().st_size for _, path in members),
+            "file_count": len(members) + 1,
             "format": "zip",
         },
     }

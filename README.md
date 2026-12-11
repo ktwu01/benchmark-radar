@@ -109,7 +109,7 @@ catalog. Each record keeps its scores, test conditions and citations.
 - **[BFE levels](https://benchmark-radar.org/bfe/)**: where the benchmarks in AI model cards sit on the 13 levels of [Benchmarks' First Exam](https://benchmarkfirstexam.com) ([paper](https://arxiv.org/abs/2612.02337), [code](https://github.com/ktwu01/benchmark-first-exam), [labels on Hugging Face](https://huggingface.co/datasets/ktwu01/benchmark-radar/tree/main/bfe-1.0))
 - **[Contribute](CONTRIBUTING.md)** — add benchmarks, model cards, sources, or fixes
 
-If Benchmark Radar saves you research time, **[star the repository](https://github.com/ktwu01/benchmark-radar)**. It helps other eval builders find it.
+If Benchmark Radar helps your paper, **[cite it](https://benchmark-radar.org/cite/)**. It is free, and citations keep it maintained. A [star](https://github.com/ktwu01/benchmark-radar) helps other eval builders find it.
 
 ## Query it locally (CLI version)
 

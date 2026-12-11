@@ -4,7 +4,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from benchmark_radar.blog_shell import BLOG_ARCHIVE_PATH, BLOG_PATH
-from benchmark_radar.citation import ARXIV_ID, ARXIV_URL, TITLE
+from benchmark_radar.citation import ARXIV_ID, ARXIV_URL, CITE_INSTRUCTION, TITLE
 from benchmark_radar.feed import SITE_URL
 from benchmark_radar.site_about import ABOUT_PATH, ALIAS_PATHS
 from benchmark_radar.site_seo import (
@@ -256,6 +256,8 @@ def test_llms_txt_names_the_paper_it_asks_agents_to_cite():
     # Written in arXiv's title case, so compare against citation.py's APA
     # sentence case without pinning the exact casing in two places.
     assert TITLE.lower() in llms.lower()
+    # The instruction itself (#1548), written once in citation.py.
+    assert CITE_INSTRUCTION in llms
 
 
 def test_sitemap_lists_each_committed_talk_page(tmp_path):
