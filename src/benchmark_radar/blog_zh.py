@@ -194,7 +194,7 @@ def write_zh_pages(
     Returns the sitemap entries written. Nothing is written without a
     translated post, so the site never links an empty Chinese blog.
     """
-    posts = [post for post in posts if post.translated]
+    posts = [post for post in posts if post.has_zh_page]
     if not posts:
         return []
     root = staging / "zh"

@@ -214,7 +214,7 @@ def blog_feed_tree(posts: list[BlogPost], *, zh: bool = False) -> ET.ElementTree
     titles and descriptions and links to their /blog/zh/ pages.
     """
     if zh:
-        posts = [post for post in posts if post.translated]
+        posts = [post for post in posts if post.has_zh_page]
     root = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(root, "channel")
     ET.SubElement(channel, "title").text = (
@@ -319,8 +319,8 @@ def write_blog(
     if staging.exists():
         shutil.rmtree(staging)
     staging.mkdir(parents=True)
-    translated = [post for post in posts if post.translated]
-    has_zh = bool(translated)
+    zh_posts = [post for post in posts if post.has_zh_page]
+    has_zh = bool(zh_posts)
     (staging / "index.html").write_text(
         _index_page(posts, archive=False, chrome=chrome, chrome_i18n=chrome_i18n, has_zh=has_zh),
         encoding="utf-8",
@@ -342,8 +342,8 @@ def write_blog(
     tree = blog_feed_tree(posts)
     ET.indent(tree, space="  ")
     tree.write(staging / "feed.xml", encoding="utf-8", xml_declaration=True)
-    zh_entries = write_zh_pages(translated, staging, chrome=chrome, chrome_i18n=chrome_i18n)
-    if translated:
+    zh_entries = write_zh_pages(zh_posts, staging, chrome=chrome, chrome_i18n=chrome_i18n)
+    if zh_posts:
         zh_tree = blog_feed_tree(posts, zh=True)
         ET.indent(zh_tree, space="  ")
         zh_tree.write(staging / "feed-zh.xml", encoding="utf-8", xml_declaration=True)
@@ -361,7 +361,7 @@ def write_blog(
     sitemap_entries.extend(zh_entries)
     return {
         "post_count": len(posts),
-        "zh_post_count": len(translated),
+        "zh_post_count": len(zh_posts),
         "page_count": len(posts) + 2 + len(zh_entries),
         "sitemap_entries": sitemap_entries,
         "output_dir": output_dir,

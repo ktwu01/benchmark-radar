@@ -77,6 +77,10 @@ class BlogPost:
     title_zh: str | None
     # The Chinese meta description; None falls back to the English one.
     description_zh: str | None = None
+    # True when the main prose (not only Q&A answers) is translated, so a
+    # standalone /blog/zh/ page will not show an English briefing under
+    # Chinese headings.
+    zh_page_ready: bool = True
 
     @property
     def path(self) -> str:
@@ -97,6 +101,10 @@ class BlogPost:
     @property
     def translated(self) -> bool:
         return self.body_zh is not None
+
+    @property
+    def has_zh_page(self) -> bool:
+        return self.body_zh is not None and self.zh_page_ready
 
 
 @dataclass(frozen=True)
@@ -370,7 +378,7 @@ def language_body(post: BlogPost, language: str, content: str, *, hidden: bool) 
 
 def language_alternates(post: BlogPost) -> tuple[tuple[str, str], ...]:
     """hreflang links between a brief and its Chinese page, when it has one."""
-    if not post.translated:
+    if not post.has_zh_page:
         return ()
     return (
         ("en", post.canonical),

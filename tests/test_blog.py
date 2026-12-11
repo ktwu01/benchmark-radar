@@ -1085,3 +1085,19 @@ def test_a_chinese_page_opens_in_chinese_and_its_toggle_goes_to_english():
     assert res["enHidden"] is False  # the page's only (Chinese) block stays visible
     assert res["navigations"] == ["/blog/test/"]
     assert res["storedLang"] == "en"
+
+
+def test_a_day_with_only_chinese_qa_gets_no_standalone_chinese_page(tmp_path):
+    """A day whose briefing translation failed but whose Q&A succeeded must not
+    publish a /blog/zh/ page full of English briefing bullets."""
+    qa_only = _briefed(status="insight")
+    qa_only["briefing"].pop("bullets_zh", None)
+    qa_only["briefing"].pop("caveat_zh", None)
+    report = write_blog_with_chrome([qa_only], tmp_path)
+    assert report["zh_post_count"] == 0
+    assert not (tmp_path / "blog" / "zh").exists()
+    assert not (tmp_path / "blog" / "feed-zh.xml").exists()
+    english = (tmp_path / "blog" / "2026-08-30" / "index.html").read_text(encoding="utf-8")
+    # The inline toggle still exposes the translated Q&A, with no dangling hreflang.
+    assert 'data-lang-content="zh"' in english
+    assert "hreflang" not in english
