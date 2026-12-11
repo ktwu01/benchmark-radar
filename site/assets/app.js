@@ -649,6 +649,7 @@ const I18N = {
     "Source code": "源代码",
     Project: "项目",
     Contribute: "参与贡献",
+    "Submit or backfill a benchmark": "提交或补录 Benchmark",
     "Suggest a benchmark or source": "推荐 benchmark 或数据源",
     "Report a mistake": "报告错误",
     "Share how you use it": "分享你的使用场景",
