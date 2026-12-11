@@ -73,7 +73,7 @@ VIEW_LABELS = {
 }
 UTILITY_LABELS = {
     "cli": "CLI",
-    "cite": "Publications",
+    "cite": "Cite",
     "rubric": "Scoring rubric",
 }
 

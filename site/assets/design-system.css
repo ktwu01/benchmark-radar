@@ -681,3 +681,64 @@ a.benchmark-resource-link::after {
 .latest-releases-about .info-tip-body {
   max-width: min(46ch, calc(100vw - 32px));
 }
+
+/* Cite box (#1548): under guide titles and on record pages. Quiet enough to
+   sit under a headline, plain enough to read as an instruction, not an ad. */
+.cite-box {
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--ink);
+}
+
+.cite-box .cite-box-lead,
+.cite-box .cite-box-actions {
+  max-width: none;
+  margin: 0;
+}
+
+.cite-box .cite-box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.cite-box .cite-box-copy {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cite-box .cite-box-copy[hidden] {
+  display: none;
+}
+
+.cite-box .cite-box-copy:hover,
+.cite-box .cite-box-copy:focus-visible {
+  border-color: var(--blue);
+}
+
+.cite-box a {
+  color: var(--blue-deep);
+}
+
+.cite-box .cite-box-snapshot,
+.cite-box .cite-box-status {
+  color: var(--muted);
+  font-size: 13px;
+}

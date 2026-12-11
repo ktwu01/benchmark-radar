@@ -27,6 +27,7 @@ from typing import Any
 from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
+from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
 from .feed import SITE_URL
 from .search_index import source_record_key
 from .site_seo import SITEMAP_NAMESPACE
@@ -221,6 +222,16 @@ def _correction_url(slug: str, title: str) -> str:
     return f"{REPORT_ISSUE_URL}?{query}"
 
 
+def _record_cite_box(title: str, canonical: str, snapshot: str | None) -> str:
+    """Cite this record (#1548). The BibTeX and APA come from /records/chrome.js."""
+    return cite_box(
+        RECORD_CITE_LEAD,
+        snapshot,
+        heading="Cite this record:",
+        sentence=record_sentence(title, canonical, snapshot),
+    )
+
+
 def page_html(slug: str, item: dict[str, Any]) -> str:
     title = str(item.get("title") or item.get("source_id") or slug)
     summary = str(item.get("summary") or "").strip()
@@ -245,6 +256,7 @@ def page_html(slug: str, item: dict[str, Any]) -> str:
     body = f"""<div class="record-heading"><h1>{_esc(title)}</h1></div>
 {lede}
 <dl>{facts}</dl>
+{_record_cite_box(title, canonical, _day(item.get("snapshot_date")))}
 <section class="correct">
 <strong>Is this record right?</strong>
 If you made this work and something here is wrong or missing,
@@ -314,6 +326,8 @@ def chrome_script(site_source_dir: Path) -> str:
         + '<script id="chrome-i18n" type="application/json">'
         + json.dumps(translations, ensure_ascii=False).replace("<", "\\u003c")
         + "</script>"
+        # Once here rather than on each of the tens of thousands of pages.
+        + citation_json_script()
     )
 
     def literal(value: str) -> str:

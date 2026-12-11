@@ -1173,8 +1173,9 @@ const I18N = {
     Email: "邮件",
     WeChat: "微信",
     Discord: "Discord",
-    "The complete dataset is free to download. If it saves you research time, star the repository so other eval builders can find it.":
-      "完整数据集可以免费下载。如果它帮你节省了研究时间，请给仓库点个 Star，让更多评测开发者找到它。",
+    "The complete dataset is free to download. If you use these records, scores, or trends in a paper or report, please cite Benchmark Radar (arXiv:2609.11115).":
+      "完整数据集可以免费下载。如果你在论文或报告中使用了这些记录、分数或趋势，请引用 Benchmark Radar（arXiv:2609.11115）。",
+    "How to cite": "如何引用",
     "Hugging Face Data": "Hugging Face 数据",
     "Star the repository": "给仓库点 Star",
     "If this saved you research time, cite the work, star the repo and help other eval builders find it.":
@@ -1183,7 +1184,7 @@ const I18N = {
     About: "关于",
     "About this site": "关于本站",
     "About this benchmark": "关于这个 benchmark",
-    Publications: "论文与引用",
+    Cite: "引用",
     "Search AI, LLM, agent, multimodal, and AI-for-science benchmarks":
       "搜索 AI、大模型、智能体、多模态与科学智能 benchmark",
     "Cite this work": "引用这项工作",
@@ -12493,7 +12494,7 @@ function openContact(updateUrl = true) {
     element("div", { className: "contact-dataset" }, [
       element("p", {
         className: "detail-summary",
-        text: t("The complete dataset is free to download. If it saves you research time, star the repository so other eval builders can find it."),
+        text: t("The complete dataset is free to download. If you use these records, scores, or trends in a paper or report, please cite Benchmark Radar (arXiv:2609.11115)."),
       }),
       element("a", {
         className: "primary-link",
@@ -12503,6 +12504,12 @@ function openContact(updateUrl = true) {
           target: "_blank",
           rel: "noopener noreferrer",
         },
+      }),
+      // Citing is the ask (#1548); the star stays, after it.
+      element("a", {
+        className: "secondary-link",
+        text: t("How to cite"),
+        attrs: { href: "/cite/" },
       }),
       element("a", {
         className: "secondary-link",

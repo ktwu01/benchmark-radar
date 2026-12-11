@@ -36,7 +36,7 @@ INDEXABLE_VIEWS: tuple[tuple[str, str], ...] = (
     ("Landscape", "/leaderboard/"),
     ("Explore", "/explore/"),
     ("CLI", "/cli/"),
-    ("Publications", "/cite/"),
+    ("Cite", "/cite/"),
     ("Scoring rubric", "/rubric/"),
 )
 

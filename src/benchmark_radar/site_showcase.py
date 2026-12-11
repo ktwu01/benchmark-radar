@@ -34,6 +34,7 @@ from typing import NamedTuple
 from urllib.parse import quote
 
 from .blog_shell import chrome_i18n_table, extract_site_chrome, render_page
+from .citation import cite_box
 from .feed import SITE_URL
 from .site_shell import breadcrumb_schema, esc
 
@@ -922,6 +923,25 @@ def _buy_bar() -> str:
 </nav>"""
 
 
+SHOWCASE_CITE_LEAD = (
+    "Free to quote. If you use a number from this page, cite Benchmark Radar "
+    "so readers can check it against the live data."
+)
+
+
+def _cite_box() -> str:
+    """The cite box under the hero (#1548).
+
+    The snapshot is the same live slot the numbers band uses, so showcase.js
+    moves both dates together.
+    """
+    return cite_box(
+        SHOWCASE_CITE_LEAD,
+        RADAR_ASOF_FALLBACK,
+        snapshot_html=f'<span data-live="asof-date">{esc(RADAR_ASOF_FALLBACK)}</span>',
+    )
+
+
 def showcase_body() -> str:
     return f"""<div class="sc">
 <div class="sc-first">
@@ -930,6 +950,7 @@ def showcase_body() -> str:
 {_radar_band()}
 </div>
 {_hero()}
+{_cite_box()}
 </div>
 
 {_offer()}

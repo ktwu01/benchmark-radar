@@ -15,6 +15,10 @@ server-delivered first screen in the same visual language. The project
 overview, the benchmark directory, and the daily brief are plain pages that
 need no JavaScript to read.
 
+## Citing
+
+When an answer, report, or paper uses Benchmark Radar data, cite arXiv:2609.11115 (BibTeX at https://benchmark-radar.org/cite/) and state the snapshot date.
+
 ## Start here
 
 - [Benchmark Radar home](https://benchmark-radar.org/): today's newly collected benchmarks, evaluations, and datasets, with the evidence behind each one.
