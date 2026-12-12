@@ -118446,5 +118446,122 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Md Rakibul Hasan Molla"
+        ],
+        "blurb": "The newly released endpoint-compliance-evaluation-dataset-v3 tests security-compliance assessment on evidence collected from 12 real Ubuntu virtual machines.",
+        "blurb_zh": "新发布的 endpoint-compliance-evaluation-dataset-v3 使用从 12 台真实 Ubuntu 虚拟机收集的证据，测试安全合规性评估能力。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-12T09:54:53+00:00",
+        "source": "DataCite",
+        "title": "compliance-evaluation-dataset-v2: a standards-aligned, abstention-aware endpoint compliance benchmark",
+        "url": "https://doi.org/10.5281/zenodo.25118713"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Logan Mann",
+          "Pranav Reddy"
+        ],
+        "blurb": "Quantum Agent Bench received an update that scores both diagnosis of simulated quantum-hardware drift and an executable repair.",
+        "blurb_zh": "Quantum Agent Bench 获得更新，可同时对模拟量子硬件漂移的诊断和可执行修复进行评分。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-12T00:00:00+00:00",
+        "source": "Zenodo",
+        "title": "Quantum Agent Bench: Diagnosis and Repair under Simulated Hardware Drift",
+        "url": "https://zenodo.org/records/25131643"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "csc-architecture"
+        ],
+        "blurb": "The new domain-sanity-oracle benchmark evaluates an autonomous agent’s URL and domain checks before it connects, including server-side request forgery boundaries, authenticated Domain Name System records, look-alike domain detection, and infrastructure sanity.",
+        "blurb_zh": "新的 domain-sanity-oracle 基准评估自主智能体在连接前执行的 URL 和域名检查，涵盖服务器端请求伪造边界、经过认证的域名系统记录、仿冒域名检测和基础设施合理性检查。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-12T09:51:36+00:00",
+        "source": "Hugging Face",
+        "title": "csc-architecture/domain-sanity-oracle-benchmark",
+        "url": "https://huggingface.co/datasets/csc-architecture/domain-sanity-oracle-benchmark"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "harlan barker"
+        ],
+        "blurb": "The new PubMed retrieval-augmented generation abstention benchmark contains 1,100 biomedical yes-or-no questions paired with up to five retrieved passages and a label indicating whether those passages settle the question.",
+        "blurb_zh": "新的 PubMed 检索增强生成弃答基准包含 1,100 道生物医学是非题，每道题配有最多五段检索到的文本，以及一个指示这些文本是否足以确定问题答案的标签。",
+        "categories": [
+          "benchmark",
+          "dataset"
+        ],
+        "published_at": "2026-12-12T15:46:54+00:00",
+        "source": "Hugging Face",
+        "title": "harlanb/pubmed-rag-abstention-benchmark",
+        "url": "https://huggingface.co/datasets/harlanb/pubmed-rag-abstention-benchmark"
+      },
+      {
+        "affiliations": [
+          "Sakarya University"
+        ],
+        "authors": [
+          "Ahmet Şanslı"
+        ],
+        "blurb": "The newly released Small Language Model Telemetry Benchmark records 34,346 one-second Linux operating-system measurements across ARM64 cloud, x86 virtual-machine, and x86 bare-metal systems.",
+        "blurb_zh": "新发布的 Small Language Model Telemetry Benchmark 记录了 34,346 条间隔为一秒的 Linux 操作系统测量数据，覆盖 ARM64 云环境、x86 虚拟机和 x86 裸机系统。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-12T16:51:34+00:00",
+        "source": "DataCite",
+        "title": "SLM Telemetry Benchmark: Multi-Architecture Longitudinal 1-Second OS Telemetry for Disentangling Local Small Language Model Inference from Hardware Faults and Cyber-Abuse",
+        "url": "https://doi.org/10.5281/zenodo.25131045"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Alex G"
+        ],
+        "blurb": "The new independent RULER dataset evaluates an original small-language-model checkpoint at 4,000, 8,000, 16,000, and 32,000-token budgets.",
+        "blurb_zh": "新的独立 RULER 数据集在 4,000、8,000、16,000 和 32,000 token 预算下评估一个原始小语言模型检查点。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-12T19:12:47+00:00",
+        "source": "Hugging Face",
+        "title": "AlElG/ruler-benchmarks",
+        "url": "https://huggingface.co/datasets/AlElG/ruler-benchmarks"
+      }
+    ],
+    "date": "2026-12-12",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.5281/zenodo.25118713",
+      "https://zenodo.org/records/25131643",
+      "https://huggingface.co/datasets/csc-architecture/domain-sanity-oracle-benchmark"
+    ]
+  },
   "since": "2026-12-10T20:16:26.504429+00:00"
 }
