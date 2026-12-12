@@ -201,6 +201,22 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
                 ),
             )
         )
+    # Links the record's author asked to add (#1465), under their own labels.
+    author_links = [
+        (str(link.get("label") or ""), _http_url(link.get("url")))
+        for link in item.get("author_links") or []
+    ]
+    author_links = [(text, link) for text, link in author_links if text and link]
+    if author_links:
+        facts.append(
+            (
+                "Links from the author",
+                "<br>".join(
+                    f'<a href="{_esc(link)}" rel="nofollow">{_esc(text)}</a>'
+                    for text, link in author_links
+                ),
+            )
+        )
     return facts
 
 

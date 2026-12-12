@@ -33,6 +33,8 @@ on:
       # map (#1367). A refresh that only changes the map must still deploy, or
       # consumers keep the old grouping.
       - "data/zenodo_versions.yml"
+      # Author-requested record links are joined at rebuild (#1465).
+      - "data/record_links.yml"
       - "data/catalog/identity.yml"
       - "data/catalog/benchmark_dates.yml"
       - "data/catalog/benchmark_authors.yml"

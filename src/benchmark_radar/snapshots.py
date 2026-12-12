@@ -32,6 +32,7 @@ from .kw_bench_tracks import classification_layer, derive_tracks
 from .model_cards import DEFAULT_REGISTRY_PATH, adoption_rank, load_registry
 from .models import RadarItem, RadarRun
 from .pipeline import match_phrase, match_proximity_rule, score_evidence_and_adoption
+from .record_links import add_author_links
 from .record_pages import write_record_pages
 from .release_leaderboard import (
     SIGNAL_SOURCES,
@@ -1863,6 +1864,8 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         # A Zenodo deposit is dated by when it was created; these say so.
         "published_basis",
         "published_source_value",
+        # Links the record's author asked to add (#1465), shown under their labels.
+        "author_links",
         "updated_at",
         "discovered_at",
         "observed_at",
@@ -1998,6 +2001,13 @@ def rebuild_dashboard(
     release_signals: ReleaseSignals | None = None,
 ) -> dict[str, Any]:
     snapshots = load_snapshots(snapshot_dir)
+    # Author-requested links (#1465) are joined here, not in load_snapshots:
+    # the daily job loads snapshots before it collects and writes the day's
+    # snapshot, and calls this only after, so a bad record_links.yml can stop
+    # a rebuild but never the day's evidence. Committed files are not changed.
+    for snapshot in snapshots:
+        for item in snapshot.get("evidence_items") or []:
+            add_author_links(item)
     value = dashboard_data(
         snapshots,
         registry_path=registry_path,
