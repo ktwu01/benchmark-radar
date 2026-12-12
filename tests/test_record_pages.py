@@ -106,6 +106,18 @@ def test_a_deposit_date_is_not_shown_as_a_plain_publication_date():
     assert "source publication_date was 2020-12" in page_html("github/o/r", item)
 
 
+def test_an_inferred_deposit_date_claims_no_source_value():
+    # #1166: a sighting committed before #1151 has its basis read from the
+    # date, and the depositor's value was never stored.
+    plain = _github("o/r", published_at="2026-11-05T12:14:02.254619+00:00")
+    unsupplied = {**plain, "published_basis": "created"}
+    inferred = {**unsupplied, "published_basis_inferred": True}
+    # The inferred page carries a note, and not the one that says the
+    # depositor supplied no date.
+    assert page_html("github/o/r", inferred) != page_html("github/o/r", plain)
+    assert page_html("github/o/r", inferred) != page_html("github/o/r", unsupplied)
+
+
 def test_every_page_loads_the_shared_site_chrome(tmp_path):
     write_record_pages([_github("o/r")], tmp_path)
     script = (tmp_path / "records/chrome.js").read_text(encoding="utf-8")

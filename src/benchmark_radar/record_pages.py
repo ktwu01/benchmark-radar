@@ -164,11 +164,16 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
         # date is not the date the work was published.
         if item.get("published_basis") == "created":
             source_value = item.get("published_source_value")
-            published += (
-                f" (dated by deposition created; source publication_date was {source_value})"
-                if source_value
-                else " (dated by deposition created; no publication_date supplied)"
-            )
+            if source_value:
+                published += (
+                    f" (dated by deposition created; source publication_date was {source_value})"
+                )
+            elif item.get("published_basis_inferred"):
+                # A sighting committed before #1151: the basis is read from
+                # the date itself, and the depositor's value was not stored.
+                published += " (dated by deposition created; source publication_date not recorded)"
+            else:
+                published += " (dated by deposition created; no publication_date supplied)"
         facts.append(("Published", _esc(published)))
     seen = _day(item.get("snapshot_date"))
     if seen:
