@@ -58,6 +58,8 @@ def test_showcase_is_not_in_the_menu(showcase: str):
 
 def test_showcase_has_one_contact_address(showcase: str):
     body = re.search(r'<main id="main-content".*?</main>', showcase, re.S).group(0)
+    # The bio's contact line is its own address, as written; every offer uses the site one.
+    body = re.sub(r'<section class="sc-about".*?</section>', "", body, flags=re.S)
     addresses = set(re.findall(r'href="mailto:([^"?]+)', body))
     assert addresses == {"k@benchmark-radar.org"}
 
@@ -75,7 +77,7 @@ def test_mail_templates_round_trip_through_the_url():
 def test_showcase_links_each_template_and_no_other_address(showcase: str):
     for mail in (LICENSE_MAIL, PILOT_MAIL):
         assert mailto(mail).replace("&", "&amp;") in showcase
-    assert "utexas" not in showcase
+    assert "utexas" not in showcase.replace("ktwu@utexas.edu", "")
 
 
 def test_every_claim_links_its_proof():
@@ -146,3 +148,11 @@ def test_buy_bar_starts_hidden_and_offers_both_asks(showcase: str):
     assert " hidden " in bar.split(">")[0] + " "
     for mail in (LICENSE_MAIL, PILOT_MAIL):
         assert mailto(mail).replace("&", "&amp;") in bar
+
+
+def test_about_bio_is_on_the_page_with_its_own_contact(showcase: str):
+    about = re.search(r'<section class="sc-about".*?</section>', showcase, re.S).group(0)
+    assert "About Koutian Wu" in about
+    assert "65,000+ AI benchmark records from 41 sources, 433 GitHub stars, 300+ users" in about
+    assert 'href="mailto:ktwu@utexas.edu"' in about
+    assert "k@benchmark-radar.org" not in about
