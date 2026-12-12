@@ -1,0 +1,10 @@
+{
+  "title": "Deep dive: the business behind the “Big Bench Theory”",
+  "title_zh": "深度丨起底「大 Bench 理论」生意经",
+  "description": "Why building benchmarks became the new power position in AI, how data vendors turn a public benchmark into a data business, why benchmarks now lose half their headroom in under four months, and a four-step method for turning agent trajectories into a Terminal-Bench-level question. Translated from Aaron Shen's article for Z Finance.",
+  "published": "2026-12-12",
+  "tags": ["AI benchmarks", "evaluation", "benchmark economics", "Z Finance"],
+  "sources": [
+    {"title": "Aaron Shen, Z Finance (WeChat), 深度丨起底「大 Bench 理论」生意经, 2026-12-12", "url": "https://mp.weixin.qq.com/s/A1sYVGNpi9MKu_48XVF4og"}
+  ]
+}
