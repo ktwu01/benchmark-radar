@@ -343,6 +343,11 @@ def write_blog(
     ET.indent(tree, space="  ")
     tree.write(staging / "feed.xml", encoding="utf-8", xml_declaration=True)
     zh_entries = write_zh_pages(zh_posts, staging, chrome=chrome, chrome_i18n=chrome_i18n)
+    # The Chinese page of a written post sits at /blog/zh/<slug>/, so the
+    # relative image paths in its body need the assets beside it too.
+    for post in zh_posts:
+        for asset in assets.get(post.slug, ()):
+            shutil.copyfile(asset, staging / "zh" / post.slug / asset.name)
     if zh_posts:
         zh_tree = blog_feed_tree(posts, zh=True)
         ET.indent(zh_tree, space="  ")
