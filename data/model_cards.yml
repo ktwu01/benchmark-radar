@@ -1124,12 +1124,15 @@ benchmarks:
       and documents; the agent harness, financial-data tools, and rubric-grader
       configuration are part of the score.
 
+  # Agents' Last Exam is UC Berkeley RDI's benchmark (arXiv 2606.05405, v1
+  # submitted 2026-06-03), not Humanity's Last Exam: the link and date it
+  # carried before were the `hle` entry's.
   - id: agents_last_exam
     name: Agents' Last Exam
     aliases: ["Agents' Last Exam", "ALE", "Agent's Last Exam", "ALE-CLI"]
     domain: coding_agent
-    url: https://lastexam.ai/
-    released: 2025-01-23
+    url: https://agents-last-exam.org/
+    released: 2026-06-03
     caveat: >-
       Multi-step agentic benchmark using Claude Code harness. Tool Search
       disabled. Scores depend on harness, reasoning effort, context length, and
