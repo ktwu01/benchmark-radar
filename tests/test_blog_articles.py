@@ -44,6 +44,17 @@ def test_a_written_post_is_published_beside_the_briefs_with_its_assets(tmp_path)
     assert (f"{BLOG_PATH}levels/", "2026-11-23") in report["sitemap_entries"]
 
 
+def test_a_translated_post_has_its_assets_beside_its_chinese_page(tmp_path):
+    folder = _post(tmp_path / "posts", "levels", title_zh="中文标题")
+    (folder / "body.zh.html").write_text(
+        '<p>正文。</p><img src="chart.png" alt="图">', encoding="utf-8"
+    )
+    _write(tmp_path / "site", tmp_path / "posts", [_briefed()])
+    zh_page = tmp_path / "site" / "blog" / "zh" / "levels"
+    assert '<img src="chart.png"' in (zh_page / "index.html").read_text(encoding="utf-8")
+    assert (zh_page / "chart.png").read_bytes() == b"png"
+
+
 def test_posts_are_ordered_by_publish_day_not_slug(tmp_path):
     _post(tmp_path / "posts", "zebra", published="2020-01-01")
     _write(tmp_path / "site", tmp_path / "posts", [_briefed()])
