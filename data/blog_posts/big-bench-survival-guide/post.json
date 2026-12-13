@@ -1,0 +1,10 @@
+{
+  "title": "A survival guide for the big bench era",
+  "title_zh": "大bench时代生存指南",
+  "description": "How to turn your own Claude Code or Codex trajectories into one Terminal-Bench-level benchmark question: find, cut, build the environment, run, then write the verifier and read trajectories until the question is airtight. Translated from James Zhu's X Article.",
+  "published": "2026-11-27",
+  "tags": ["AI benchmarks", "evaluation", "Terminal-Bench", "benchmark construction"],
+  "sources": [
+    {"title": "James Zhu (@JamesZhu1102), 大bench时代生存指南, X Article, 2026-11-27", "url": "https://x.com/JamesZhu1102/status/2126350662892138733"}
+  ]
+}
