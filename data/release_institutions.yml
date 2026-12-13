@@ -34,12 +34,6 @@ papers:
     institutions:
     - King Abdullah University of Science and Technology
     - Miami University
-  '2609.12078':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7212956589
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of Illinois Urbana-Champaign
   '2609.13498':
     basis: null
     source_url: null
@@ -66,29 +60,12 @@ papers:
     retrieved_at: '2026-11-05'
     institutions:
     - Renmin University of China
-  '2609.15938':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7213224631
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of California San Diego
-    - Texas A&M University
-    - Mohamed bin Zayed University of Artificial Intelligence
-    - Carnegie Mellon University
   '2609.15982':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7213274378
     retrieved_at: '2026-11-05'
     institutions:
     - Tsinghua University
-  '2609.16372':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7213432216
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of Wisconsin–Madison
-    - Microsoft (United States)
-    - University of California San Diego
   '2609.16816':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7213473554
@@ -1524,7 +1501,7 @@ papers:
   '2611.13843':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-10'
+    retrieved_at: '2026-12-13'
     institutions: []
   '2611.15348':
     basis: openalex_linked_institutions
@@ -1601,7 +1578,7 @@ papers:
   '2611.18553':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.18553
-    retrieved_at: '2026-12-10'
+    retrieved_at: '2026-12-13'
     institutions:
     - The University of Southern Mississippi, Hattiesburg, MS 39401, USA
   '2611.18639':
@@ -1691,7 +1668,7 @@ papers:
   '2611.26358':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.26358
-    retrieved_at: '2026-12-10'
+    retrieved_at: '2026-12-13'
     institutions:
     - Reflection Team
   '2611.26408':
@@ -1805,7 +1782,7 @@ papers:
   '2611.32649':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.32649
-    retrieved_at: '2026-12-10'
+    retrieved_at: '2026-12-13'
     institutions:
     - Tsinghua University
     - 'Dataset: huggingface.co/datasets/Aoraku/ICLWorld'
@@ -1930,7 +1907,7 @@ papers:
   '2611.38972':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-10'
+    retrieved_at: '2026-12-13'
     institutions: []
   '2611.39488':
     basis: null
@@ -1996,7 +1973,7 @@ papers:
   '2611.41874':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.41874
-    retrieved_at: '2026-12-10'
+    retrieved_at: '2026-12-13'
     institutions:
     - LLMs For All
   '2612.00485':
@@ -2062,7 +2039,7 @@ papers:
   '2612.04464':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-10'
+    retrieved_at: '2026-12-13'
     institutions: []
   '2612.04778':
     basis: openalex_linked_institutions
@@ -2225,13 +2202,11 @@ papers:
     retrieved_at: '2026-12-11'
     institutions: []
   '2612.14961':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.14961
-    retrieved_at: '2026-12-10'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7250222835
+    retrieved_at: '2026-12-13'
     institutions:
     - Nanyang Technological University
-    - Hyundai-NTU-A*STAR Corporate Lab
-    - Hyundai Motor Group Innovation Center Singapore
   '2612.16984':
     basis: null
     source_url: null
