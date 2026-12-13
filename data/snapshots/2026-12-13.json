@@ -116272,5 +116272,124 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Morgan Linton"
+        ],
+        "blurb": "The newly released Glimmer code-repair evaluation tests whether an agent is justified in saying a task is finished.",
+        "blurb_zh": "新发布的 Glimmer 代码修复评测用于检验智能体声称任务已完成是否有充分依据。",
+        "categories": [
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-13T18:02:51+00:00",
+        "source": "Hugging Face",
+        "title": "morganlinton/glimmer-code-repair-evaluation",
+        "url": "https://huggingface.co/datasets/morganlinton/glimmer-code-repair-evaluation"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Lukáš Raszka",
+          "Ondřej Grycz",
+          "Yared Abera Ergu"
+        ],
+        "blurb": "An updated intrusion-detector benchmark now separates a commonly used evaluation protocol from deduplicated and artifact-free versions, where “artifacts” are accidental dataset clues that a model can exploit without learning the intended security task.",
+        "blurb_zh": "更新后的入侵检测器基准现在将一种常用评测协议与去重版本和无伪迹版本区分开来；其中，“伪迹”是指模型无需学习预期的安全任务即可利用的意外数据集线索。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-13T00:00:00+00:00",
+        "source": "Zenodo",
+        "title": "Code and results for: Rethinking Adversarial Robustness of Private 5G and IIoT Intrusion Detectors: A Leakage-Aware, Domain-Constrained Benchmark",
+        "url": "https://zenodo.org/records/25162604"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Noam H. Rotenberg",
+          "Robert Leaman",
+          "Rezarta Islamaj",
+          "Helena Kuivaniemi",
+          "Gerard Tromp",
+          "Brian Fluharty",
+          "Savannah Richardson",
+          "Caroline Eastwood",
+          "Matthew Diller",
+          "Bingfang Xu",
+          "Ajith V. Pankajam",
+          "David Osumi-Sutherland",
+          "Zhiyong Lu",
+          "Richard H. Scheuermann"
+        ],
+        "blurb": "CellLink is a new manually annotated benchmark for finding and linking cell-population mentions in biomedical papers.",
+        "blurb_zh": "CellLink 是一个新的人工标注基准，用于查找生物医学论文中的细胞群体提及并将其链接到相应标识符。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-13T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "A text mining benchmark for identifying cells in the biomedical literature",
+        "url": "https://doi.org/10.1038/s41597-026-09067-1"
+      },
+      {
+        "affiliations": [
+          "Nanyang Normal University",
+          "Northwest A&F University",
+          "Nanyang Medical College"
+        ],
+        "authors": [
+          "Bolin Liu",
+          "Ahui Wang",
+          "Yubo Tian",
+          "Shulin Dai",
+          "Lunguang Yao"
+        ],
+        "blurb": "A new cross-species single-cell model evaluation package releases scoring code, per-cell predictions, and results under two definitions of cell identity across five mammalian species.",
+        "blurb_zh": "一个新的跨物种单细胞模型评测包发布了评分代码、逐细胞预测结果，以及基于两种细胞身份定义在五种哺乳动物物种上得到的结果。",
+        "categories": [
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-13T19:16:32+00:00",
+        "source": "DataCite",
+        "title": "Cross-species evaluation of single-cell foundation models: analysis code and per-dataset results",
+        "url": "https://doi.org/10.5281/zenodo.25164703"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Rifat Kurban",
+          "Özlem Kevseroğlu"
+        ],
+        "blurb": "The new pre-registration for the TCH-10K cultural-heritage image benchmark freezes its code and configuration at a named commit, records cryptographic hashes for every cited file, and commits to logging later deviations.",
+        "blurb_zh": "TCH-10K 文化遗产图像基准的新预注册将其代码和配置冻结在一个具名提交上，记录每个引用文件的加密哈希，并承诺记录后续偏离情况。",
+        "categories": [
+          "benchmark",
+          "dataset"
+        ],
+        "published_at": "2026-12-13T15:27:45+00:00",
+        "source": "DataCite",
+        "title": "TCH-10K: A Türkiye-wide cultural heritage image dataset and benchmark — pre-registration v1.1",
+        "url": "https://doi.org/10.17605/osf.io/srb5z"
+      }
+    ],
+    "date": "2026-12-13",
+    "schema_version": 1,
+    "top": [
+      "https://huggingface.co/datasets/morganlinton/glimmer-code-repair-evaluation",
+      "https://zenodo.org/records/25162604",
+      "https://doi.org/10.1038/s41597-026-09067-1"
+    ]
+  },
   "since": "2026-12-11T19:37:27.478386+00:00"
 }
