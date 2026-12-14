@@ -44,6 +44,11 @@ on:
       # BFE labels and the frozen card census behind /bfe/ and the level block on
       # benchmark pages (site_bfe.py, site_pages.py).
       - "data/bfe/**"
+      # Written blog posts and their images are copied into site/blog/ by
+      # write_blog. Without this, a post-only merge never deploys and its
+      # routes stay missing or stale until someone dispatches the workflow
+      # by hand (#1571).
+      - "data/blog_posts/**"
       - "site/**"
       # The dashboard build imports the package transitively through
       # snapshots.py. Keep the trigger broad so a new scoring, insight, rubric,
@@ -153,6 +158,17 @@ jobs:
         run: >-
           npx --yes esbuild@0.28.2 site/assets/*.js site/assets/*.css
           --minify --outdir=site/assets --allow-overwrite --log-level=error
+      # A blank page or image on the live site is a zero-byte file, and it
+      # looks like a successful deploy (#1571). Fail the build, before
+      # anything is published, if the blog tree holds one.
+      - name: Check the blog tree for empty files
+        run: |
+          empty="$(find site/blog -type f -size 0)"
+          if [ -n "${empty}" ]; then
+            echo "Empty files under site/blog:" >&2
+            echo "${empty}" >&2
+            exit 1
+          fi
       - name: Upload CLI data release for publishing
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
