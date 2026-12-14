@@ -20,7 +20,7 @@
 <p><strong>AI Measurement Science（AIMS）</strong>是斯坦福 HAI 下属的一个中心，正在建设检验这一差距所需的方法和基础设施。它的工作包括针对评测本身的研究、CS321M 研究生课程、一本持续更新的教材、一个收录逐条评测观测的数据库，以及分析软件。我对 AIMS 感兴趣，是因为它把测量的质量本身当作一个研究问题。[2] <a href="https://aims.stanford.edu/">AI Measurement Science</a></p>
 <h2>Benchmark 可以指引研究，却不能替部署决策下结论</h2>
 <p><strong>Benchmark</strong> 是一组定义好的任务，加上实施和评分的流程。它能告诉我们各个系统在给定条件下的相对表现。部署决策还需要额外的判断：人们会交给它什么工作、出错的后果是什么、模型周围有哪些控制措施。</p>
-<p>Sanmi Koyejo 在他的 AIMS 文章“Compass and certificate”（指南针与证书）中做了这个区分。Benchmark 在开发阶段可以提供有用的方向，但作为批准高风险用途的证据却不够。如何解读取决于要做的决策。选择下一个训练实验和批准一次自动化的客户交互，需要的证据不同，即使两个决策都从同一个分数出发。[3] <a href="https://aims.stanford.edu/blog/compass-and-certificate">AIMS</a></p>
+<p>Sanmi Koyejo 在他的 AIMS 文章“Compass and certificate”（指南针与证书）中做了这个区分。Benchmark 在开发阶段可以提供有用的方向，但作为批准有后果的用途的证据却不够。如何解读取决于要做的决策。选择下一个训练实验和批准一次自动化的客户交互，需要的证据不同，即使两个决策都从同一个分数出发。[3] <a href="https://aims.stanford.edu/blog/compass-and-certificate">AIMS</a></p>
 <p>保留 benchmark 这种较窄的价值，是有实证支持的。在 2019 年的研究“Do ImageNet Classifiers Generalize to ImageNet?”中，Benjamin Recht 和同事用接近原始数据集的流程构建了新的测试集。ImageNet 准确率下降了 11–14 个百分点，但在原测试集上的提升仍然能反映在新测试集上的提升。在这次泛化检验中，绝对准确率下降了，相对进步却保留了下来。[4] <a href="https://arxiv.org/abs/1902.10811">arxiv.org</a></p>
 <p>对企业买方来说，含义很具体。Benchmark 可以帮助拟定候选名单。证据表明一个模型比另一个好，并不能说明两者中任何一个达到了某个具体应用的门槛。所需的门槛可能关乎一种罕见错误，而它几乎不影响平均分；也可能取决于在有人据此行动之前，是否有人工审核输出。</p>
 <p>当“benchmark 失灵”这个说法指的是这些解读、构建或使用上的失败时，它站得住脚。把所有 benchmark 都当作毫无价值，则会丢掉仍能指引有用工作的证据。AIMS 的贡献在于把这些证据的适用范围讲清楚，并让它接受检验。</p>
@@ -45,7 +45,7 @@
 </figure>
 <p>这个区分改变了评测团队调查一个令人失望的结果的方式。问题可能出在系统、任务样本、评分流程或结论本身。这些可能性需要不同的纠正措施。买更多推理算力去重复一个定义不清的评测，可以让估计更精确，却不会让结论更有用。</p>
 <h2>Benchmark 的缺陷可以被直接调查</h2>
-<p>与 AIMS 社区相关的研究展示了检验测量工具本身的几种方式。在 NeurIPS 2025 论文“Fantastic Bugs and Where to Find Them in AI Benchmarks”中，Sang T. Truong 和同事利用模型作答中的模式，找出值得专家检查的题目。在九个 benchmark 上，他们在 50 道被选出的题目中报告的最高精确率是 84%：专家确认其中 42 道存在实质性问题。这个数字描述的是从一组刻意挑出的可疑题目中的检出率；要估计整个 benchmark 的错误率，需要另一种抽样。问题包括措辞含糊、答案错误和评分错误。[7] <a href="https://papers.nips.cc/paper_files/paper/2025/file/5b44b99d012922011f0be1031a98c4f9-Paper-Datasets_and_Benchmarks_Track.pdf">papers.nips.cc</a></p>
+<p>与 AIMS 社区相关的研究展示了检验测量工具本身的几种方式。在 NeurIPS 2025 论文“Fantastic Bugs and Where to Find Them in AI Benchmarks”中，Sang T. Truong 和同事利用模型作答中的模式，找出值得专家检查的题目。在九个 benchmark 上，他们在 50 道被选出的题目中报告的最高精确率是 84%：专家确认其中 42 道存在实质性问题。这个数字描述的是从一组刻意挑出的可疑题目中的检出率；要估计整个 benchmark 的错误率，需要另一种抽样。问题包括措辞含糊、标准答案错误和评分错误。[7] <a href="https://papers.nips.cc/paper_files/paper/2025/file/5b44b99d012922011f0be1031a98c4f9-Paper-Datasets_and_Benchmarks_Track.pdf">papers.nips.cc</a></p>
 <figure>
 <img src="fantastic-bugs.jpg" width="1600" height="1056" alt="一个 50 格的网格，标出 42 道经专家确认有缺陷的题目，以及 8 道在定向审查中未被确认的题目。">
 <figcaption>在该研究报告的最好结果中，专家在 50 道被选出的可疑题目里确认了 42 道有缺陷；这是一个定向样本。</figcaption>
@@ -62,7 +62,7 @@
 <figcaption>接触过评测材料可以提高分数，却不能证明在未见过的工作上的表现。AI 生成的概念插图。</figcaption>
 </figure>
 <p>即使题目本身没有问题，汇总结果也可能误导。在 ICML 2026 发表的“AI Cartography”中，Michael Hardy 和同事分析了 Open LLM Leaderboard 上的 4,000 多个模型。他们发现，题目之间的依赖以及 benchmark 之间的关系，比常见的报告结构所暗示的更强。因此，几列 benchmark 可能包含重叠的证据。他们的分析提供了一些方法，用来考察哪些差异属于共享的能力，哪些反映的是评测的其他特征。一个稳定的统计因子，仍然需要证据来说明它的含义。[10] <a href="https://proceedings.mlr.press/v306/hardy26a.html">proceedings.mlr.press</a></p>
-<p>这些研究指出了不同的修复工作。错误的答案需要修订。饱和的测试需要重新考虑它们能支持哪些比较。污染需要关注数据接触。相关的题目需要尊重其依赖关系的分析。一句“做一个更难的 benchmark”，让其中大部分工作都没有着落。</p>
+<p>这些研究指出了不同的修复工作。错误的标准答案需要修订。饱和的测试需要重新考虑它们能支持哪些比较。污染需要关注数据接触。相关的题目需要尊重其依赖关系的分析。一句“做一个更难的 benchmark”，让其中大部分工作都没有着落。</p>
 <h2>教材解释了一次测量可以意味着什么</h2>
 <p>Sang T. Truong 和 Sanmi Koyejo 合著的 <em>AI Measurement Science</em> 为这项工作提供了概念和数学基础。在线版日期为 2026 年 9 月 7 日；配套的 PDF 有 340 页。这是一本可免费获取、持续更新的教材，共 13 章，附有 Python 示例。它的核心前提是：评测是从观察到的行为推断系统属性的过程。[5] <a href="https://aims.stanford.edu/textbook/">AIMS</a></p>
 <p>章节顺序很重要。这本书先讲效度和评测数据，再展开统计模型。这把分数的含义放在了估计分数的工具之前。前几章追问：测量的是什么属性，有哪些观察可用，拟议的测量模型假设了哪些关系。</p>
