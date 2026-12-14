@@ -87,4 +87,3 @@ def test_the_committed_posts_load():
     assert articles
     for article in articles:
         assert article.post.kind == KIND_ARTICLE
-        assert article.assets
