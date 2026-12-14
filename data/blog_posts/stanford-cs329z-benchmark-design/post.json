@@ -1,0 +1,10 @@
+{
+  "title": "What makes an agent benchmark good? Notes from John Yang's Stanford CS329Z lecture",
+  "title_zh": "好的 Agent benchmark长什么样？John Yang 斯坦福 CS329Z 讲座笔记",
+  "description": "A summary of John Yang's Stanford CS329Z Lecture 12, \"How to Evaluate AI Agents: Benchmark Design\": why benchmarks are common ground, how agent benchmarks split into a task and an evaluation protocol, a tour from TextWorld to Terminal-Bench, and seven qualities of a good benchmark.",
+  "published": "2026-12-14",
+  "tags": ["AI benchmarks", "evaluation", "agent benchmarks", "benchmark design", "Stanford CS329Z"],
+  "sources": [
+    {"title": "John Yang, Stanford CS329Z Lecture 12: How to Evaluate AI Agents: Benchmark Design (Stanford Online, YouTube, 2026-11-26)", "url": "https://youtu.be/_iVIugwpiUI"}
+  ]
+}
