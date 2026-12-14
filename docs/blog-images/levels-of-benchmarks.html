@@ -9,7 +9,8 @@
       --screenshot=data/blog_posts/levels-of-benchmarks/levels-of-benchmarks.png \
       file://$PWD/docs/blog-images/levels-of-benchmarks.html
 
-  Every number matches the sourced slides 7 and 8 of site/talks/cohere-labs-2026/;
+  Every number matches the sourced slides 7 and 8 of site/talks/cohere-labs-2026/
+  or Benchmarks' First Exam (arXiv:2612.02337); the render height is 3880;
   the post body lists the same sources with links.
 -->
 <html lang="en">
@@ -49,10 +50,11 @@ h1 { font-size: 76px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.
 <div class="page">
   <div class="kicker">Benchmark Radar</div>
   <h1>Levels of benchmarks</h1>
-  <p class="lede">From quiz questions to Laplace’s demon: what today’s AI benchmarks measure, where the best AI stands, and how far measurement still has to go.</p>
+  <p class="lede">From retrieval to Laplace’s demon: what the 13 levels of Benchmarks’ First Exam measure, and how far measurement still has to go.</p>
 
-  <div class="band"><h2>Twelve levels</h2><span>Level · capability · benchmarks today</span></div>
+  <div class="band"><h2>Thirteen levels</h2><span>Level · capability · benchmarks today</span></div>
 
+  <div class="rung"><div class="lv">0</div><div class="nm">Retrieval</div><div class="task">Find and return information that already exists</div><div class="bench">SimpleQA, DocVQA, MRCR<small>8.7% of levelled new benchmarks</small></div></div>
   <div class="rung"><div class="lv">1</div><div class="nm">Quiz questions</div><div class="task">Answer one fact or one short problem</div><div class="bench">MMLU, GSM8K, HumanEval<small>top scores 87–97%: basically solved</small></div></div>
   <div class="rung"><div class="lv">2</div><div class="nm">Expert-level questions</div><div class="task">Questions written to stump PhDs</div><div class="bench">Humanity’s Last Exam, FrontierMath<small>under 10% at launch → about 50% today</small></div></div>
   <div class="rung"><div class="lv">3</div><div class="nm">Real coding work</div><div class="task">Fix and build code in real projects</div><div class="bench">SWE-bench<small>same models: 84–89% on toy code, 25–34% on real code</small></div></div>
@@ -66,13 +68,14 @@ h1 { font-size: 76px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.
     <div class="rung"><div class="lv">10</div><div class="nm">Hidden facts</div><div class="task">Infer what is not public from what is</div><div class="bench">ForecastBench<small>future events only</small></div></div>
     <div class="rung"><div class="lv">11</div><div class="nm">Chaotic systems</div><div class="task">Predict weather, turbulence, markets</div><div class="bench">WeatherBench 2<small>weather only, scored on past data</small></div></div>
     <div class="rung" style="border-bottom:0"><div class="lv">12</div><div class="nm">Laplace’s demon</div><div class="task">Predict everything</div><div class="bench none">none<small>cannot be benchmarked</small></div></div>
+    <div class="stat"><div class="n">1 of 4,631</div><p>levelled benchmark records asks a question nobody could answer when it was posed. 74.0% of the 2,555 levelled new benchmarks score a single known answer (Levels 0–2).</p></div>
     <div class="stat"><div class="n">32 of 361</div><p>AI-for-science benchmark listings ask a question nobody could answer when it was built.</p></div>
 
   <div class="foot">
-    <p><b>Sources:</b> Llama 3.1 405B model card (Meta, 2024); Phan et al. 2025 (HLE); Glazer et al. 2024 (FrontierMath); Scale/CAIS HLE leaderboard; Epoch AI; Rahman et al. 2025; METR Q4 2026 update; Mercor Benchmark Map; Desai et al. 2026; ResearchClawBench; PaperBench; RE-Bench; MLE-bench; Epoch AI FrontierMath: Open Problems; Google DeepMind Formal Conjectures; ForecastBench; WeatherBench 2; The AI4S Benchmark Index Tree (AItonomy Foundation). Links: benchmark-radar.org/blog/levels-of-benchmarks/</p>
+    <p><b>Sources:</b> Llama 3.1 405B model card (Meta, 2024); Phan et al. 2025 (HLE); Glazer et al. 2024 (FrontierMath); Scale/CAIS HLE leaderboard; Epoch AI; Rahman et al. 2025; METR Q4 2026 update; Mercor Benchmark Map; Desai et al. 2026; ResearchClawBench; PaperBench; RE-Bench; MLE-bench; Epoch AI FrontierMath: Open Problems; Google DeepMind Formal Conjectures; ForecastBench; WeatherBench 2; The AI4S Benchmark Index Tree (AItonomy Foundation); Wu and Shang 2026, Benchmarks’ First Exam (arXiv:2612.02337); Wu et al. 2026, Benchmark Radar (arXiv:2609.11115). Links: benchmark-radar.org/blog/levels-of-benchmarks/</p>
     <p class="credit">Inspired by Hejia Geng @ AItonomy Foundation, Jakub Pachocki @ OpenAI, and Brian Keating’s Artificial Einstein Test</p>
   </div>
-  <div class="brand"><span>benchmark-radar.org</span><span>Koutian Wu · November 2026</span></div>
+  <div class="brand"><span>benchmark-radar.org</span><span>Koutian Wu · updated December 2026</span></div>
 </div>
 </body>
 </html>
