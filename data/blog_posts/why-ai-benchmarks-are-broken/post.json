@@ -1,0 +1,10 @@
+{
+  "title": "Why AI Benchmarks Are Broken and What Stanford AIMS Is Doing About It",
+  "title_zh": "AI benchmark 为什么失灵，斯坦福 AIMS 在做什么",
+  "description": "Why a leaderboard score is not evidence for a deployment decision, what the studies on saturation (29 of 60 benchmarks), benchmark bugs (42 of 50 flagged items), and contamination show, and how Stanford AI Measurement Science (AIMS) connects its textbook, CS321M course, Measurement Data Bank, and torch_measure to that gap. Reposted from Adnan Masood's Medium article.",
+  "published": "2026-10-30",
+  "tags": ["AI benchmarks", "evaluation", "measurement science", "Stanford AIMS", "validity"],
+  "sources": [
+    {"title": "Adnan Masood, PhD., Why AI Benchmarks Are Broken and What Stanford AIMS Is Doing About It, Medium, 2026-10-30", "url": "https://medium.com/@adnanmasood/why-ai-benchmarks-are-broken-and-what-stanford-aims-is-doing-about-it-36bfa773eded"}
+  ]
+}
