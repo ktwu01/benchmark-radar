@@ -121433,5 +121433,132 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "University of Jyväskylä",
+          "University of Vaasa",
+          "University of Turku",
+          "Oulu University of Applied Sciences"
+        ],
+        "authors": [
+          "Juhani Merilehto"
+        ],
+        "blurb": "ARTEX Lite is a new security-agent evaluation dataset that enforces permitted targets in code and accepts a finding only when every cited quote appears verbatim in a recorded response.",
+        "blurb_zh": "ARTEX Lite 是一个新的安全智能体评估数据集，它在代码中强制限定许可目标，并且只有当引用的每段原文都逐字出现在记录的响应中时，才会接受相应发现。",
+        "categories": [
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-14T18:49:45+00:00",
+        "source": "DataCite",
+        "title": "ARTEX Lite evaluation dataset: quote-gated findings and in-code scope enforcement in an LLM security-testing agent",
+        "url": "https://doi.org/10.5281/zenodo.25205331"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Chenyu Wang",
+          "Junkai Chen",
+          "Zhongkai Xue",
+          "Zhetao Guo",
+          "Shu Wu"
+        ],
+        "blurb": "Beyond Recall is a new long-term agent-memory benchmark that distributes visual evidence across sessions rather than keeping it in one short interaction.",
+        "blurb_zh": "Beyond Recall 是一个新的长期智能体记忆基准，它将视觉证据分散在不同会话中，而不是将其集中在一次简短交互里。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-14T05:20:14+00:00",
+        "source": "DataCite",
+        "title": "Beyond Recall: A Fine-Grained Multimodal Benchmark for Agent Memory across Images, Videos, and Documents",
+        "url": "https://doi.org/10.48550/arxiv.2612.18117"
+      },
+      {
+        "affiliations": [
+          "Tsinghua University",
+          "Nanyang Technological University"
+        ],
+        "authors": [
+          "Yiyang Chen",
+          "Longfei Chen",
+          "Junjie Li",
+          "Zihan Wang",
+          "Keyun Luo",
+          "Jiaming Wang",
+          "Long Wang",
+          "XiaoFeng Wang",
+          "Chao Zhang"
+        ],
+        "blurb": "CyberPlayground is a new repository-level vulnerability-discovery benchmark with 178 audit tasks and 501 synthetic vulnerabilities.",
+        "blurb_zh": "CyberPlayground 是一个新的代码仓库级漏洞发现基准，包含 178 项审计任务和 501 个合成漏洞。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-14T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+        "url": "https://arxiv.org/abs/2612.18102"
+      },
+      {
+        "affiliations": [
+          "Carnegie Mellon University",
+          "Independent"
+        ],
+        "authors": [
+          "William Watson",
+          "Nicole Cho",
+          "Chip Huyen",
+          "Brian Jabarian",
+          "Niloofar Mireshghallah"
+        ],
+        "blurb": "SwingState is a new forecasting-agent benchmark that records each agent’s objective, search query, market quote, and forecast across 506 election races, then replays selected decision points with counterfactual information.",
+        "blurb_zh": "SwingState 是一个新的预测智能体基准，它记录每个智能体在 506 场选举竞赛中的目标、搜索查询、市场报价和预测，然后使用反事实信息重放选定的决策节点。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-14T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions",
+        "url": "https://arxiv.org/abs/2612.17741"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Margarita Sharkova",
+          "André Freitas"
+        ],
+        "blurb": "Axiomatic Bridge Worlds is a new synthetic benchmark for whether models can invent reusable concepts that connect formal axioms to hidden targets.",
+        "blurb_zh": "Axiomatic Bridge Worlds 是一个新的合成基准，用于评估模型能否创造可复用的概念，将形式公理与隐藏目标连接起来。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-14T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Axiomatic Bridge Worlds: A Resource for Evaluating Conceptual Bridge Formation in Large Language Models",
+        "url": "https://arxiv.org/abs/2612.18807"
+      }
+    ],
+    "date": "2026-12-14",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.5281/zenodo.25205331",
+      "https://doi.org/10.48550/arxiv.2612.18117",
+      "https://arxiv.org/abs/2612.18102"
+    ]
+  },
   "since": "2026-12-12T21:49:23.539514+00:00"
 }
