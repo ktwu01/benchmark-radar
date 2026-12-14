@@ -1,17 +1,17 @@
-<p><em>这是对讲座的总结与提炼，不是逐字稿。讲座是斯坦福 CS329Z 第 12 讲，John Yang 主讲，题为《如何评估 AI Agent：基准设计》（How to Evaluate AI Agents: Benchmark Design），由 Stanford Online 于 2026 年 11 月 26 日发布。<strong>原视频：<a href="https://youtu.be/_iVIugwpiUI">https://youtu.be/_iVIugwpiUI</a></strong>。以下是我们基于视频自动字幕的理解，若有错漏，责任在我们，不在讲者。</em></p>
-<p><strong>一句话版本。</strong>基准不只是一堆题。对 agent 而言，它是「任务」（问什么、在哪里跑、怎么评分）加上「协议」（所有人跑的时候必须固定什么）。Yang 给好基准的标准有七条，而且彼此拉扯：有挑战性、有区分度、自然真实、易运行、易验证、可解释、经得起时间。讲座里最有用的提醒是：基准分数只是代理指标，为某一个代理指标拼命调优的模型，可能在其他方面变差。</p>
-<h2>1. 为什么需要基准</h2>
-<p>Yang 给了三个理由，都围绕同一个词：<em>共同基础</em>。基准是一个领域<strong>衡量</strong>进展的方式，是选定<strong>方向</strong>的方式（大家围绕自己决定去爬的基准团结起来），也是各家实验室向客户<strong>沟通</strong>的方式，因为写满基准数字的模型卡就是发布会的语言。如果每个人跑的测试都不一样，就没人知道到底有没有进步。</p>
-<p>他同时给了一个警告。当新模型的数字越来越高，要保持「健康的怀疑」，提防 <em>benchmaxxing</em>：在某个基准上调得太狠，分数很高，真实使用时却表现怪异。他举的例子是：一个 SWE-bench Verified 分数很高的模型，你只对它说一句「hi」，它却去查 GitHub issue。另一个例子是编程模型几乎给每段代码都套上 try/except，很可能是训练中惩罚了可见的报错，于是代码「跑得很好」，其实是把失败藏了起来。把度量当作度量，不要当作目标。</p>
-<h2>2. 基准的简史</h2>
+<p><em>这是对讲座的总结与提炼，不是逐字稿。讲座是斯坦福 CS329Z 第 12 讲，John Yang 主讲，题为《如何评估 AI Agent：benchmark设计》（How to Evaluate AI Agents: Benchmark Design），由 Stanford Online 于 2026 年 11 月 26 日发布。<strong>原视频：<a href="https://youtu.be/_iVIugwpiUI">https://youtu.be/_iVIugwpiUI</a></strong>。以下是我们基于视频自动字幕的理解，若有错漏，责任在我们，不在讲者。</em></p>
+<p><strong>一句话版本。</strong>benchmark不只是一堆题。对 agent 而言，它是「任务」（问什么、在哪里跑、怎么评分）加上「协议」（所有人跑的时候必须固定什么）。Yang 给好benchmark的标准有七条，而且彼此拉扯：有挑战性、有区分度、自然真实、易运行、易验证、可解释、经得起时间。讲座里最有用的提醒是：benchmark分数只是代理指标，为某一个代理指标拼命调优的模型，可能在其他方面变差。</p>
+<h2>1. 为什么需要benchmark </h2>
+<p>Yang 给了三个理由，都围绕同一个词：<em>共同基础</em>。benchmark是一个领域<strong>衡量</strong>进展的方式，是选定<strong>方向</strong>的方式（大家围绕自己决定去爬的benchmark团结起来），也是各家实验室向客户<strong>沟通</strong>的方式，因为写满benchmark数字的模型卡就是发布会的语言。如果每个人跑的测试都不一样，就没人知道到底有没有进步。</p>
+<p>他同时给了一个警告。当新模型的数字越来越高，要保持「健康的怀疑」，提防 <em>benchmaxxing</em>：在某个benchmark上调得太狠，分数很高，真实使用时却表现怪异。他举的例子是：一个 SWE-bench Verified 分数很高的模型，你只对它说一句「hi」，它却去查 GitHub issue。另一个例子是编程模型几乎给每段代码都套上 try/except，很可能是训练中惩罚了可见的报错，于是代码「跑得很好」，其实是把失败藏了起来。把度量当作度量，不要当作目标。</p>
+<h2>2. benchmark的简史</h2>
 <ul>
 <li><strong>统一之前。</strong>语言理解是一堆零散的小任务集，每个都配一套定制系统。T5 论文的做法，是把它们全部改写成「给定提示，模型写出回答」。随后出现了各种综合套件：GLUE、SuperGLUE、MMLU、HELM。</li>
-<li><strong>考试型基准</strong>（MMLU、MATH、AMC/AIME 类题集、MMLU-Pro、GPQA、Humanity’s Last Exam）相当于模型的 SAT 或律师资格考试。早期的题可以直接从教科书里爬。题越出越难，网上就越稀缺，于是出题者得去找<em>人类专家</em>来写。连答题格式都有影响：选择题有 25% 的下限，自由作答没有；论文还应说明模型能否使用思维链的 token 预算。</li>
-<li><strong>对话型基准。</strong>Chatbot Arena 让人对两个回答做盲投，再把胜率换算成 Elo。因为模型的成绩取决于最强的对手，Elo 类基准比静态基准更难被刷满；静态基准一旦被模型刷穿，往往就退化成「回归测试」。AlpacaFarm 和 AlpacaEval 用模型当评委、配上评分细则，取代人类投票（下一讲的主题）。</li>
-<li><strong>安全型基准</strong>测的是行为而不是能力。问题不是模型<em>能不能</em>回答恶意提问，而是它<em>会不会拒绝</em>；难点在于构造一个分布，既包含明确该拒绝的、明确该回答的，也包含两者之间的灰色地带。</li>
+<li><strong>考试型benchmark </strong>（MMLU、MATH、AMC/AIME 类题集、MMLU-Pro、GPQA、Humanity’s Last Exam）相当于模型的 SAT 或律师资格考试。早期的题可以直接从教科书里爬。题越出越难，网上就越稀缺，于是出题者得去找<em>人类专家</em>来写。连答题格式都有影响：选择题有 25% 的下限，自由作答没有；论文还应说明模型能否使用思维链的 token 预算。</li>
+<li><strong>对话型benchmark。</strong>Chatbot Arena 让人对两个回答做盲投，再把胜率换算成 Elo。因为模型的成绩取决于最强的对手，Elo 类benchmark比静态benchmark更难被刷满；静态benchmark一旦被模型刷穿，往往就退化成「回归测试」。AlpacaFarm 和 AlpacaEval 用模型当评委、配上评分细则，取代人类投票（下一讲的主题）。</li>
+<li><strong>安全型benchmark </strong>测的是行为而不是能力。问题不是模型<em>能不能</em>回答恶意提问，而是它<em>会不会拒绝</em>；难点在于构造一个分布，既包含明确该拒绝的、明确该回答的，也包含两者之间的灰色地带。</li>
 </ul>
-<h2>3. 什么叫「agent 型」基准</h2>
-<p>考试型基准是一个提示、一个答案。agent 基准则需要多轮交互、工具调用，以及与环境的互动。Yang 建议把任何 agent 基准拆成两半来读。</p>
+<h2>3. 什么叫「agent 型」benchmark </h2>
+<p>考试型benchmark是一个提示、一个答案。agent benchmark则需要多轮交互、工具调用，以及与环境的互动。Yang 建议把任何 agent benchmark拆成两半来读。</p>
 <p><strong>任务设计</strong>有三部分：</p>
 <ul>
 <li><strong>问题陈述</strong>，覆盖一整条光谱：从规定得很死（WebShop：「30 美元以下的红色篮球鞋」），到不完全规定（SWE-bench 的 issue 只说哪里有问题，不说怎么修），再到开放而带竞争性的（CodeClash，或给每个模型 100 美元去炒股）。</li>
@@ -19,12 +19,12 @@
 <li><strong>验证</strong>：二元（0 或 1）还是连续（SWE-fficiency 按加速比打分，人类参考解提速 50 倍、模型提速 20 倍，得 0.4）；静态（对照固定参考）还是相对（互相对战、计算 Elo）。</li>
 </ul>
 <figure>
-<img src="verification-grid.jpg" width="1280" height="720" alt="讲座幻灯片「任务设计：验证」。二乘二表格，按二元或连续评分、对照固定参考或对手划分，并标出各基准的位置：BrowseComp、SWE-bench、Terminal-Bench、WebArena、OSWorld、τ-bench 属于静态二元；CodeClash 属于相对二元；WebShop、TextWorld、Vending-Bench 属于静态连续；AIRS-bench 属于相对连续。">
+<img src="verification-grid.jpg" width="1280" height="720" alt="讲座幻灯片「任务设计：验证」。二乘二表格，按二元或连续评分、对照固定参考或对手划分，并标出各benchmark的位置：BrowseComp、SWE-bench、Terminal-Bench、WebArena、OSWorld、τ-bench 属于静态二元；CodeClash 属于相对二元；WebShop、TextWorld、Vending-Bench 属于静态连续；AIRS-bench 属于相对连续。">
 <figcaption>agent 的输出如何评分：二元或连续，对照固定参考或对手。视频截图，约 44:00。来源：John Yang，斯坦福 CS329Z 第 12 讲，Stanford Online</figcaption>
 </figure>
-<p><strong>评测协议</strong>是让结果可比较的那套「记账」：采样温度；回合数上限还是美元预算（以及 token 价格天差地别的模型如何比较）；harness（脚手架）；允许几次尝试，报平均、最好还是最差；agent 如何宣告完成；等待训练任务的时间算不算在内。Yang 举的 SWE-bench 例子很有启发：它最初是固定的「检索、再编辑」流程，后来把模型放进终端，才变成 agent 基准。协议里没固定的东西，恰恰就是大家会去改动的东西，所以要写清楚。</p>
-<p>有同学问 harness 是否应该固定，Yang 的回答是由基准设计者决定。SWE-bench 和 Terminal-Bench 的榜单都接受多种 harness，同一个模型在不同 harness 下分数可能不同，所以 harness 也是结果的一部分。</p>
-<h2>4. agent 基准速览</h2>
+<p><strong>评测协议</strong>是让结果可比较的那套「记账」：采样温度；回合数上限还是美元预算（以及 token 价格天差地别的模型如何比较）；harness（脚手架）；允许几次尝试，报平均、最好还是最差；agent 如何宣告完成；等待训练任务的时间算不算在内。Yang 举的 SWE-bench 例子很有启发：它最初是固定的「检索、再编辑」流程，后来把模型放进终端，才变成 agent benchmark。协议里没固定的东西，恰恰就是大家会去改动的东西，所以要写清楚。</p>
+<p>有同学问 harness 是否应该固定，Yang 的回答是由benchmark设计者决定。SWE-bench 和 Terminal-Bench 的榜单都接受多种 harness，同一个模型在不同 harness 下分数可能不同，所以 harness 也是结果的一部分。</p>
+<h2>4. agent benchmark速览</h2>
 <ul>
 <li><strong>文字游戏</strong>（TextWorld、NetHack）是 agent 早期的试验场，因为不需要视觉。ReAct 论文用到的 ALFWorld，把文字世界映射到具身环境。</li>
 <li><strong>WebShop</strong> 是剥掉 HTML 杂质的模拟亚马逊。<strong>WebArena</strong> 搭了许多复刻网站，也说明每种网站的搭建方式差别很大。<strong>τ-bench</strong> 加入了模拟客户，并且评的是最终的<em>数据库状态</em>，而不是模型给出的答案。</li>
@@ -33,25 +33,25 @@
 <li><strong>CodeClash</strong>（Yang 自己的工作）让模型写机器人程序，连续多轮对战，分数来自对手而非单元测试。他自己的批评是：它的竞技场都是编程游戏，所以「我为什么要在乎」是个合理的追问。</li>
 <li><strong>长程与科研型任务</strong>：BrowseComp、Vending-Bench、AIRS-bench、PaperBench、MLE-bench。</li>
 </ul>
-<h2>5. 好基准的七个品质</h2>
+<h2>5. 好benchmark的七个品质</h2>
 <figure>
-<img src="good-benchmarks.jpg" width="1280" height="720" alt="讲座幻灯片「好的基准」，列出七个品质：挑战性、自然、区分度、易运行、易验证、可解释、经得起时间。雷达图对比了 2023 年发布时的 SWE-bench 和如今的 SWE-bench。旁注写道：这些属性之间存在天然张力；基准是「活」的软件，这些属性会随模型演进。">
-<figcaption>七个品质，以及 SWE-bench 发布时与现在的雷达图对比：模型变强，基准的轮廓也随之改变。视频截图，约 71:30。来源：John Yang，斯坦福 CS329Z 第 12 讲，Stanford Online</figcaption>
+<img src="good-benchmarks.jpg" width="1280" height="720" alt="讲座幻灯片「好的benchmark」，列出七个品质：挑战性、自然、区分度、易运行、易验证、可解释、经得起时间。雷达图对比了 2023 年发布时的 SWE-bench 和如今的 SWE-bench。旁注写道：这些属性之间存在天然张力；benchmark是「活」的软件，这些属性会随模型演进。">
+<figcaption>七个品质，以及 SWE-bench 发布时与现在的雷达图对比：模型变强，benchmark的轮廓也随之改变。视频截图，约 71:30。来源：John Yang，斯坦福 CS329Z 第 12 讲，Stanford Online</figcaption>
 </figure>
 <ol>
-<li><strong>有挑战性。</strong>一发布就是 90%，没人会去爬。静态基准的「荣光」很短暂：模型一到 70–90% 的区间，就需要下一个版本。</li>
-<li><strong>有区分度。</strong>如果所有人都是 0% 或都是 100%，你学不到什么。和强化学习一样，只有一部分尝试成功时，基准才有信息量，能力差距也才能暗示真实能力。</li>
+<li><strong>有挑战性。</strong>一发布就是 90%，没人会去爬。静态benchmark的「荣光」很短暂：模型一到 70–90% 的区间，就需要下一个版本。</li>
+<li><strong>有区分度。</strong>如果所有人都是 0% 或都是 100%，你学不到什么。和强化学习一样，只有一部分尝试成功时，benchmark才有信息量，能力差距也才能暗示真实能力。</li>
 <li><strong>自然真实。</strong>光难不够：把 200 个 GitHub issue 压成一个任务确实更难，但它真实吗？难度很高的益智游戏则引出另一个问题：这种能力能迁移吗？</li>
 <li><strong>易运行。</strong>如果配置要在两个终端里手动走六步，大家就不会去爬它。早期 SWE-bench 推广缓慢，部分原因就是验证太不方便。</li>
 <li><strong>易验证。</strong>验证要快、要可靠（LLM 评委留到下一讲）。</li>
 <li><strong>可解释。</strong>易读的论文、网站、代码仓库，最好还有轨迹查看器，让从业者能研究失败模式并加以改进。</li>
-<li><strong>经得起时间。</strong>威胁是数据污染。SWE-bench 家族给出三种应对：私有测试集（SWE-bench Pro）、全新的人工编写任务（DeepSWE）、持续刷新的新 issue 索引（SWE-rebench、SWE-bench Live、LiveCodeBench）。每一种都是权宜之计；任何基准被反复爬升，最终都会被污染。</li>
+<li><strong>经得起时间。</strong>威胁是数据污染。SWE-bench 家族给出三种应对：私有测试集（SWE-bench Pro）、全新的人工编写任务（DeepSWE）、持续刷新的新 issue 索引（SWE-rebench、SWE-bench Live、LiveCodeBench）。每一种都是权宜之计；任何benchmark被反复爬升，最终都会被污染。</li>
 </ol>
 <figure>
 <img src="useful-window.jpg" width="1280" height="720" alt="讲座教室照片：John Yang 站在投影幻灯片旁，幻灯片标题为「挑战性」。图中横轴为从发布到饱和，纵轴为 0% 到 100% 的最高分，中间一段被标为「有用窗口」。">
-<figcaption>基准的「有用窗口」：发布后最高分一路上升，一旦饱和，基准就无法再区分模型。视频截图，约 73:20。来源：John Yang，斯坦福 CS329Z 第 12 讲，Stanford Online</figcaption>
+<figcaption>benchmark的「有用窗口」：发布后最高分一路上升，一旦饱和，benchmark就无法再区分模型。视频截图，约 73:20。来源：John Yang，斯坦福 CS329Z 第 12 讲，Stanford Online</figcaption>
 </figure>
-<p>Yang 强调这七条彼此拉扯，也强调做基准是「一件非常人性的事」。他的收尾是一个良性循环：每一代新基准，都在问题陈述、环境或验证上往前推进一步。</p>
-<h2>读基准数字时，这意味着什么</h2>
-<p>给在 Benchmark Radar 上看榜单的读者两个实用结论。第一，先看<em>协议</em>，再看分数：harness、尝试次数或预算不同，数字就不是同一种测量。第二，要预期每个静态基准都会老去：我们的<a href="/blog/levels-of-benchmarks/">基准分级</a>（英文）和<a href="/blog/zh/big-bench-theory/">大 Bench 理论</a>两篇文章从商业角度讲了同一个生命周期，<a href="/blog/zh/big-bench-survival-guide/">James Zhu 的生存指南</a>则展示了自己造一道新题的一种方法。</p>
-<p><em>来源与署名：John Yang，斯坦福 CS329Z 第 12 讲《如何评估 AI Agent：基准设计》，Stanford Online。<a href="https://youtu.be/_iVIugwpiUI">在 YouTube 观看</a>。本文只转述讲座内容，不含我们自己的数据；基准和模型名称依据自动字幕，可能有拼写错误。</em></p>
+<p>Yang 强调这七条彼此拉扯，也强调做benchmark是「一件非常人性的事」。他的收尾是一个良性循环：每一代新benchmark，都在问题陈述、环境或验证上往前推进一步。</p>
+<h2>读benchmark数字时，这意味着什么</h2>
+<p>给在 Benchmark Radar 上看榜单的读者两个实用结论。第一，先看<em>协议</em>，再看分数：harness、尝试次数或预算不同，数字就不是同一种测量。第二，要预期每个静态benchmark都会老去：我们的<a href="/blog/levels-of-benchmarks/">benchmark分级</a>（英文）和<a href="/blog/zh/big-bench-theory/">大 Bench 理论</a>两篇文章从商业角度讲了同一个生命周期，<a href="/blog/zh/big-bench-survival-guide/">James Zhu 的生存指南</a>则展示了自己造一道新题的一种方法。</p>
+<p><em>来源与署名：John Yang，斯坦福 CS329Z 第 12 讲《如何评估 AI Agent：benchmark设计》，Stanford Online。<a href="https://youtu.be/_iVIugwpiUI">在 YouTube 观看</a>。本文只转述讲座内容，不含我们自己的数据；benchmark和模型名称依据自动字幕，可能有拼写错误。</em></p>
