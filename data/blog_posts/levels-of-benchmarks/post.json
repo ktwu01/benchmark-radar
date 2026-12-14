@@ -1,8 +1,9 @@
 {
   "title": "Levels of benchmarks: from quiz questions to Laplace's demon",
-  "description": "Twelve levels of AI benchmarks, what the best AI scores on each, and the levels no benchmark measures yet. Every number is sourced.",
+  "description": "The 13 levels of AI benchmarks, where 4,631 levelled benchmarks sit on them, and what to check before you trust a score. Every number is sourced.",
   "published": "2026-11-23",
-  "tags": ["AI benchmarks", "evaluation", "levels of benchmarks"],
+  "updated": "2026-12-14",
+  "tags": ["AI benchmarks", "evaluation", "levels of benchmarks", "Benchmarks' First Exam"],
   "sources": [
     {"title": "Meta, Llama 3.1 405B Instruct model card", "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md"},
     {"title": "Phan et al. (2025), Humanity's Last Exam, v1", "url": "https://arxiv.org/html/2501.14249v1"},
@@ -22,6 +23,8 @@
     {"title": "ForecastBench (Karger et al., 2024)", "url": "https://arxiv.org/abs/2409.19839"},
     {"title": "WeatherBench 2 (Rasp et al., 2023)", "url": "https://arxiv.org/abs/2308.15560"},
     {"title": "The AI4S Benchmark Index Tree, Hejia Geng, AItonomy Foundation", "url": "https://aitonomy.org/projects/benchmark"},
-    {"title": "Brian Keating, The Artificial Einstein Test", "url": "https://keating.ai/einstein-test/"}
+    {"title": "Brian Keating, The Artificial Einstein Test", "url": "https://keating.ai/einstein-test/"},
+    {"title": "Wu and Shang (2026), Benchmarks' First Exam: 13 Levels of AI Benchmarks", "url": "https://arxiv.org/abs/2612.02337"},
+    {"title": "Wu et al. (2026), Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation", "url": "https://arxiv.org/abs/2609.11115"}
   ]
 }
