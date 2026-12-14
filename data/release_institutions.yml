@@ -34,48 +34,6 @@ papers:
     institutions:
     - King Abdullah University of Science and Technology
     - Miami University
-  '2609.13498':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-12-12'
-    institutions: []
-  '2609.14302':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7213292079
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Jinan University
-    - Tsinghua University
-  '2609.14857':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7213359549
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of Manchester
-    - Hohai University
-    - Beihang University
-  '2609.15779':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7213329272
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Renmin University of China
-  '2609.15982':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7213274378
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Tsinghua University
-  '2609.16816':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7213473554
-    retrieved_at: '2026-11-20'
-    institutions:
-    - National University of Singapore
-    - Peking University
-    - Chinese Academy of Sciences
-    - Institute of Automation
-    - Jingdong (China)
   '2609.16900':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7213402830
@@ -2199,7 +2157,7 @@ papers:
   '2612.14240':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-11'
+    retrieved_at: '2026-12-14'
     institutions: []
   '2612.14961':
     basis: openalex_linked_institutions
@@ -2207,8 +2165,42 @@ papers:
     retrieved_at: '2026-12-13'
     institutions:
     - Nanyang Technological University
+  '2612.15773':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7250277423
+    retrieved_at: '2026-12-14'
+    institutions:
+    - University of North Carolina at Charlotte
+    - Stevens Institute of Technology
+  '2612.16826':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7250376615
+    retrieved_at: '2026-12-14'
+    institutions:
+    - University of Bonn
+    - Bonn Aachen International Center for Information Technology
   '2612.16984':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7250337900
+    retrieved_at: '2026-12-14'
+    institutions:
+    - Beijing Academy of Artificial Intelligence
+    - Stanford University
+    - Chinese Academy of Sciences
+    - Institute of Automation
+    - Renmin University of China
+    - Hong Kong University of Science and Technology
+    - University of Science and Technology of China
+    - Hong Kong Polytechnic University
+  '2612.17741':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.17741
+    retrieved_at: '2026-12-14'
+    institutions:
+    - Carnegie Mellon University
+    - Independent
+  '2612.18769':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-11'
+    retrieved_at: '2026-12-14'
     institutions: []
