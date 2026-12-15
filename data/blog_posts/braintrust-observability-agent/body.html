@@ -1,0 +1,111 @@
+<p>Public benchmarks answer a clean question: which frontier model is smarter on a shared exam? Production AI teams hit a messier question the morning after launch: why did our agent loop six times on a customer ticket, burn 50,000 tokens, and silently return the wrong answer? <strong>Braintrust</strong> has grown into an <strong>$800 million</strong> company by betting that solving the second question is neither a prompt-testing library nor a traditional APM dashboard—it is a database and an autonomous investigation loop.</p>
+
+<h2>What to take away first</h2>
+<ul>
+<li><strong>Braintrust stopped selling an “eval framework” and started selling a Trace Lake plus an agent.</strong> Between its $36M Series A (October 2024) and its $80M Series B led by ICONIQ (February 2026, $800M valuation), the company moved from prompt playgrounds and CI evals to positioning itself as <em>“the observability agent”</em>—using Topics, Patterns, and Loop to read production traces automatically and turn recurring failures into regression evals.</li>
+<li><strong>Its biggest moat is a custom database, not an SDK.</strong> Multi-step agent traces average ~50 KB per span and ~10 MB per trace (with p90 traces reaching tens of GB and production pipelines hitting 100,000 spans/second). Braintrust replaced its Postgres + open-source warehouse + browser DuckDB stack with <strong>Brainstore</strong>, a Rust engine storing all data on object storage. In Braintrust’s own benchmarks, Brainstore runs full-text search 23.9× faster than a competing warehouse on 3.9M traces, and its December 2026 <em>trace packing</em> compresses 2,941 MB of coding-agent traces down to 13.52 MB (217×).</li>
+<li><strong>Offline benchmarks and production evals are converging around trajectories.</strong> In August 2026, Braintrust shipped a native plugin for <strong>Harbor</strong> (the sandboxed Docker agent benchmark runner from the Terminal-Bench team), and its public MCP server lets coding agents like Claude Code, Codex, and Cursor query production traces directly—mirroring how PostHog doubled from $50M to $100M ARR in seven months via MCP.</li>
+<li><strong>Key uncertainties remain open.</strong> Unlike PostHog’s public $100M ARR disclosure, Braintrust has not published revenue; its headline database benchmarks are vendor-reported without independent replication; its core server is closed source (unlike MIT-licensed Langfuse); and pushing into general application logs puts it on a collision course with Datadog (a Series A investor) and PostHog.</li>
+</ul>
+
+<h2>01 From internal eval pain at Figma to an $800M valuation</h2>
+<p>Ankur Goyal founded Braintrust in August 2023 after building internal evaluation tooling twice—first as founder of Impira, then as head of machine learning platform at Figma after Figma acquired Impira, following earlier database engineering work at SingleStore. His thesis was practical: once teams ship probabilistic LLM features, you cannot tell whether a prompt tweak or model upgrade helped or silently broke edge cases unless you test systematically against real examples.</p>
+<p>That narrow starting point compounded quickly as enterprise customers moved from single-turn chatbots to multi-step agents. By October 2024, Braintrust named Notion, Stripe, Vercel, Airtable, Instacart, Zapier, Coda, and The Browser Company as customers. By its February 2026 Series B, it highlighted Notion, Replit, Cloudflare, Ramp, and Dropbox—and framed the company not as an eval tool, but as <em>“the observability layer for production AI.”</em></p>
+
+<table>
+<thead>
+<tr><th>Milestone</th><th>Date</th><th>Capital &amp; lead</th><th>Reported valuation</th><th>Product center of gravity</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Seed</strong></td><td>Late 2023</td><td>~$9M cumulative (Elad Gil, Greylock)</td><td>Undisclosed</td><td>Declarative <code>Eval()</code> SDK, experiment diffs, <code>autoevals</code></td></tr>
+<tr><td><strong>Series A</strong></td><td>Oct 8, 2024</td><td>$36M led by a16z (Martin Casado); Datadog, Databricks Ventures, founders of Vercel, Notion, Zapier, OpenAI, Mistral</td><td>~$150M</td><td>Eval infrastructure, Playgrounds, <code>braintrust push</code> functions</td></tr>
+<tr><td><strong>Series B</strong></td><td>Feb 17, 2026</td><td>$80M led by ICONIQ (Matt Jacobson); a16z, Greylock, Elad Gil, Basecase</td><td>$800M (5.3× Series A)</td><td>Brainstore database, Trace Lake, Topics, Patterns, Loop, CLI/MCP</td></tr>
+</tbody>
+</table>
+<p><em>Note: Series A ($36M, $45M total) and Series B ($80M) amounts come from Braintrust’s announcements; the $150M and $800M valuations come from Forbes and Axios reporting.</em></p>
+
+<h2>02 Why “eval framework” was the wrong category—and how evals replace the PRD</h2>
+<p>In July 2025, Goyal published a blunt essay titled <a href="https://www.braintrust.dev/blog/braintrust-not-eval-framework">Braintrust is not an eval framework</a>. Many senior engineers were arguing—rightly—that you do not need a heavy framework to run a Python loop over test cases. Goyal agreed: the framework part of Braintrust is tiny (a declarative <code>Eval(name, { data, task, scores })</code> API whose core files barely changed). What breaks in real teams is everything around the loop: capturing traces from production, versioning datasets, running sandboxed LLM/code scorers in parallel, slicing experiment diffs across thousands of rows, and letting non-engineers inspect failures.</p>
+<p>One line from that post explains Braintrust’s product design better than any marketing page: <em>“most of our users don’t write eval code anymore. They create playgrounds to define and run evaluations interactively.”</em> When product managers and domain experts can open a real production failure, tweak a prompt or rubric in a playground, and replay it across 500 historical cases without opening an IDE, evaluation stops being a bottleneck owned by two ML engineers.</p>
+<p>Braintrust later codified this workflow in <a href="https://www.braintrust.dev/blog/evals-are-the-new-prd">Evals are the new PRD</a> (March 2026). Traditional software follows <strong>Problem → Spec → Design → Engineering → Ship</strong> because deterministic systems can be specified upfront. Non-deterministic AI products replace that with <strong>Problem → Eval → Hillclimb → Ship</strong> across four maturity stages:</p>
+<ul>
+<li><strong>Stage 0 (Vibes):</strong> manual spot-checks and user complaints.</li>
+<li><strong>Stage 1 (On-demand tests):</strong> static test sets run before major launches.</li>
+<li><strong>Stage 2 (CI/CD gates):</strong> automated evals blocking regressions on every commit.</li>
+<li><strong>Stage 3 (Production flywheel):</strong> live failures continuously flow back into datasets and scorers, compounding weekly.</li>
+</ul>
+<p>For readers following Benchmark Radar’s coverage of public leaderboards and <a href="/blog/big-bench-theory/">the “Big Bench Theory”</a>, the most revealing bridge arrived in August 2026: <a href="https://www.braintrust.dev/blog/harbor-agent-evals">native Braintrust integration with Harbor</a>, the Docker-sandboxed agent evaluation framework built by the <strong>Terminal-Bench</strong> team. Harbor runs each task in an isolated container and writes local job directories; Braintrust’s plugin syncs datasets, trial rows, verifier rewards, and ATIF agent trajectories straight into a shared project (keeping the API key in the host process outside the container). That connects the two worlds of AI evaluation—sandboxed capability benchmarks and live production evals—inside the same trajectory viewer.</p>
+
+<h2>03 The database bet: Brainstore, the Trace Lake, and the “bitter lesson” of trace storage</h2>
+<p>If Braintrust had stopped at eval UIs, it would have looked like a dozen other prompt-ops startups. Its real architectural fork came when multi-turn agents broke its original storage stack.</p>
+<p>Before Brainstore, Braintrust ran a pragmatic three-tier stack: an open-source data warehouse for bulk storage, PostgreSQL for fast reads right after ingest, and DuckDB inside the user’s browser for interactive slicing. In his April 2026 post <a href="https://www.braintrust.dev/blog/brainstore-architecture">How Brainstore works</a>, Goyal explained why all three failed at once as agent traffic exploded:</p>
+<ul>
+<li><strong>Scale and shape mismatch:</strong> Production AI pipelines reach ~100,000 spans/second. A typical span is ~50 KB and a typical trace ~10 MB—rising at p90 to tens of MB per span and tens of GB per trace (two to three orders of magnitude larger than microservice APM spans).</li>
+<li><strong>Long-running, mutable traces:</strong> Agent runs last hours or days, and user feedback or async scorers arrive out of order long after a parent span started. Postgres GIN indexes choked on write amplification; the open-source warehouse lagged by minutes on updates; browser DuckDB burned gigabytes of RAM; and compiling Braintrust’s query language (BTQL) into three SQL dialects became brittle.</li>
+</ul>
+<p>Braintrust’s response was a concentrated bet: build a custom Rust engine, <strong>Brainstore</strong>, designed around three strict rules:</p>
+<ol>
+<li><strong>All data on object storage (S3/GCS):</strong> Every write appends to a write-ahead log (WAL) on object storage, sequenced via Redis transaction IDs, with stateless compute containers and zero persistent disks—making Bring-Your-Own-Cloud (BYOC) enterprise deployments radically simpler to operate.</li>
+<li><strong>Per-customer partitions and trace locality:</strong> Instead of putting every tenant into one giant warehouse table, each organization gets its own partition, and background <em>Processing</em> + <em>Compacting</em> jobs guarantee that all spans of a trace land in the same time-ordered segment, indexed simultaneously as a Tantivy inverted index, columnstore, row store, vector index, and bloom filters.</li>
+<li><strong>Real-time reads across three tiers:</strong> Queries merge unprocessed WAL files, processed segments, and compacted indexes on the fly, using an async execution engine called <strong>Nitro</strong> (which Braintrust reported sped up full-text search by more than 2× across over one million production A/B queries).</li>
+</ol>
+
+<figure>
+<img src="brainstore-benchmarks.svg" width="1080" height="560" alt="Two-panel chart of Braintrust vendor-reported Brainstore benchmarks: on 3.9M traces, full-text search drops from 9,587 ms to 401 ms (23.9x faster), span load from 1,290 ms to 346 ms (3.7x faster), and write latency from 17,775 ms to 6,984 ms (2.6x faster); on 2,940.96 MB of coding-agent traces, trace packing compresses disk footprint to 13.52 MB (217x smaller) versus 637.91 MB on Langfuse + ClickHouse and 279.78 MB with message deduplication on ClickHouse.">
+<figcaption>Braintrust’s published Brainstore query latency (Dec 2025) and coding-agent trace-packing benchmarks (Dec 14, 2026). All figures are vendor-reported.</figcaption>
+</figure>
+
+<p>The sharpest engineering finding came on December 14, 2026, in <a href="https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage">The bitter lesson of trace storage</a>. Every multi-turn LLM call resends the entire prior conversation, so by turn 100 the first message has been logged 100 times (O(n²) bloat). The obvious fix is explicit message deduplication. Braintrust tested that—and discovered it left massive compression on the table while breaking replay for forked/compacted subagent threads and complicating full-text search.</p>
+<p>Keeping raw spans intact and applying span-aware <strong>trace packing</strong> beat both standard ClickHouse storage and explicit message deduplication by an order of magnitude: 2,940.96 MB of coding-agent traces (88.2% message reuse, 281.4 spans/trace) shrank to 637.91 MB in Langfuse + ClickHouse, 279.78 MB with message deduplication in ClickHouse, and <strong>13.52 MB</strong> with Brainstore trace packing (~217× compression). Equally telling for anyone designing agent benchmarks: Braintrust disclosed that its own internal agent (Loop) produces traces that are <strong>96.7% tool calls and only 3.3% LLM calls</strong>—meaning agent storage and evaluation are overwhelmingly about tool I/O and state, not just chat completions.</p>
+
+<h2>04 Active observability: Topics, Patterns, Loop, and the MCP convergence</h2>
+<p>In November 2026, Goyal named the storage category <a href="https://www.braintrust.dev/blog/trace-lake">The Trace Lake</a>: SQL-first analytics (using concise <code>ANY_SPAN()</code> filters instead of 40-line multi-CTE joins) over complete, unsampled agent history. Once you hold that Trace Lake, a new product layer becomes possible—what Braintrust calls <strong>active observability</strong>, turning Braintrust from a passive dashboard into <em>“the observability agent”</em>:</p>
+<ul>
+<li><strong>Topics:</strong> embeds and summarizes incoming traces with cheap models, clustering production traffic into SQL-queryable tasks, failure modes, and sentiment shifts using Brainstore’s vector index.</li>
+<li><strong>Patterns (Sept 2026):</strong> a scheduled background Loop automation that autonomously investigates traces, surfaces recurring failures (e.g., stalled tool-retry loops) or unexpected customer workflows, posts Slack digests with quoted trace evidence, and learns from human <code>Useful</code> / <code>Noise</code> feedback.</li>
+<li><strong>Loop + CLI + public MCP:</strong> investigates across traces, experiments, and datasets via SQL/code and—with human approval—drafts prompts, scorers, regression datasets, and monitors. Crucially, Braintrust exposed the exact same primitives through its terminal CLI and public <strong>MCP server</strong>, so teams working in Claude Code, Codex, or Cursor can query live failures right next to their source code.</li>
+</ul>
+<p>Compare this side-by-side with PostHog’s seven-month sprint from $50M to $100M ARR, and an unmistakable industry convergence jumps out. PostHog started from product analytics, session replays, and feature flags, then discovered that wiring coding agents into its data via MCP triggered 5× higher paid conversion—and pushed forward into AI observability, PR-opening inbox agents, and small-model post-training (Gradiated). Braintrust started from the opposite end—AI evals and playgrounds—built a purpose-built Trace Lake, exposed it to coding agents via MCP, and in November 2026 began expanding into general <strong>application logs</strong>. Both companies arrived at the same conclusion: UI dashboards alone can be commoditized, but the system that holds complete, queryable production context—and hands it cleanly to both human teams and coding agents—becomes sticky infrastructure.</p>
+
+<h2>05 Competitive landscape, pricing, and what remains uncertain</h2>
+<p>Braintrust sits in one of the most contested layers of the AI stack, competing with framework-coupled tracers, open-source self-hostable platforms, and OpenTelemetry-native observability suites:</p>
+
+<table>
+<thead>
+<tr><th>Platform</th><th>Primary wedge</th><th>Open source / self-host</th><th>Storage &amp; query posture</th><th>Public pricing model</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Braintrust</strong></td><td>Eval-first workflow, playgrounds, active observability agent (Loop/Patterns)</td><td>Closed-source server; MIT <code>autoevals</code> &amp; Apache-2.0 SDKs; Enterprise BYOC</td><td>Custom Rust <strong>Brainstore</strong> on object storage; SQL + BTQL</td><td>$0 Starter (1 GB, 10k scores, 10 credits); $249/mo Pro (5 GB, 50k scores, 100 credits) + overages; Enterprise</td></tr>
+<tr><td><strong>LangSmith</strong></td><td>Deep LangChain / LangGraph agent graph tracing &amp; deployment</td><td>Closed-source cloud; Enterprise BYOC</td><td>Managed trace store tightly integrated with LangGraph</td><td>Per-seat + base/extended trace volume</td></tr>
+<tr><td><strong>Langfuse</strong></td><td>Framework-agnostic open-source tracing, prompt management &amp; evals</td><td><strong>MIT-licensed core</strong>; free Docker/K8s self-hosting</td><td>ClickHouse + Postgres + S3</td><td>Free self-host or metered cloud units</td></tr>
+<tr><td><strong>Arize Phoenix / AX</strong></td><td>OpenTelemetry / OpenInference local-first tracing, RAG &amp; ML/LLM observability</td><td>Elastic License 2.0 (Phoenix OSS); commercial Arize AX</td><td>OTel-native; bridges classical ML and LLM monitoring</td><td>Free OSS / Pro tiers; Enterprise Arize AX</td></tr>
+</tbody>
+</table>
+
+<h3>What remains uncertain</h3>
+<p>A credible research note has to name what public evidence does <em>not</em> prove yet:</p>
+<ol>
+<li><strong>Private revenue behind an $800M valuation:</strong> Unlike PostHog’s transparent $100M ARR disclosure, Braintrust has not published revenue, net retention, or customer count. An $800M post-money valuation (up 5.3× in 16 months) implies steep enterprise growth, but outsiders cannot verify its multiple or gross margin under heavy trace-storage and LLM-agent workloads.</li>
+<li><strong>Self-reported database benchmarks:</strong> Both the 23.9× Brainstore search speedup (Dec 2025) and the 217× trace-packing compression vs. Langfuse + ClickHouse (Dec 2026) come from Braintrust’s own benchmarks, and Braintrust explicitly withheld the exact trace-packing algorithm to deter competitors. Independent third-party benchmarks across diverse customer schemas and query patterns do not yet exist.</li>
+<li><strong>Closed-source lock-in and multi-meter pricing:</strong> Braintrust’s Starter and Pro plans meter <em>four</em> dimensions—platform fee, processed GB ($3–$4/GB overage), scored rows ($1.50–$2.50 per 1k), retention ($0.50/GB/mo), and Braintrust credits ($1/credit, consumed by Loop, Patterns, and Topics even when using your own LLM API key). Cost-sensitive or compliance-strict teams still gravitate toward MIT-licensed Langfuse or OpenTelemetry-native Phoenix to avoid vendor lock-in and unpredictable bill multipliers.</li>
+<li><strong>The collision with broader observability incumbents:</strong> Expanding Brainstore from agent traces into general application logs directly challenges Datadog (which invested in Braintrust’s Series A), Grafana, and PostHog—all of which already sit in production stacks and are aggressively adding AI tracing and agent features of their own.</li>
+</ol>
+<p>Still, Braintrust’s trajectory offers one clear lesson for everyone building or evaluating AI systems: <strong>public benchmarks tell you which model enters the room, but continuous, trajectory-level production evals decide whether the product survives contact with real users.</strong> Whether Braintrust wins the entire observability category or shares it with open-source rivals, its architectural bet—that agent traces deserve their own storage engine and their own investigation agent—has already reset what “eval infrastructure” means.</p>
+
+<h2>Sources</h2>
+<ol>
+<li><a href="https://www.braintrust.dev/blog/announcing-series-a">Ankur Goyal, Announcing our $36 million Series A, Braintrust Blog (Oct 8, 2024)</a></li>
+<li><a href="https://www.braintrust.dev/blog/after-evals">Albert Zhang &amp; Ornella Altunyan, I ran an eval. Now what?, Braintrust Blog (Oct 17, 2024)</a></li>
+<li><a href="https://www.braintrust.dev/blog/braintrust-not-eval-framework">Ankur Goyal, Braintrust is not an eval framework, Braintrust Blog (Jul 14, 2025)</a></li>
+<li><a href="https://www.braintrust.dev/blog/brainstore-benchmarks">Ornella Altunyan, Brainstore makes AI observability at scale possible, Braintrust Blog (Dec 18, 2025)</a></li>
+<li><a href="https://www.braintrust.dev/blog/announcing-series-b">Ankur Goyal, Braintrust's series B: building the infrastructure for production AI, Braintrust Blog (Feb 17, 2026)</a></li>
+<li><a href="https://www.braintrust.dev/blog/trace-keynote">Ornella Altunyan, Trace keynote recap: See it, improve it, optimize it, Braintrust Blog (Feb 25, 2026)</a></li>
+<li><a href="https://www.braintrust.dev/blog/evals-are-the-new-prd">Ameya Bhatawdekar, Evals are the new PRD, Braintrust Blog (Mar 27, 2026)</a></li>
+<li><a href="https://www.braintrust.dev/blog/brainstore-architecture">Ankur Goyal, How Brainstore works: architecture for AI observability at scale, Braintrust Blog (Apr 6, 2026)</a></li>
+<li><a href="https://www.braintrust.dev/blog/harbor-agent-evals">Ornella Altunyan, Sandboxed agent evals with Harbor, Braintrust Blog (Aug 24, 2026)</a></li>
+<li><a href="https://www.braintrust.dev/blog/active-observability-loop-patterns">Ornella Altunyan, One connected system for agent observability, Braintrust Blog (Sep 3, 2026)</a></li>
+<li><a href="https://www.braintrust.dev/blog/trace-lake">Ankur Goyal, The Trace Lake, Braintrust Blog (Nov 3, 2026)</a></li>
+<li><a href="https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage">Alex Steere &amp; Ankur Goyal, The bitter lesson of trace storage, Braintrust Blog (Dec 14, 2026)</a></li>
+<li><a href="https://www.braintrust.dev/pricing">Braintrust Pricing (accessed Dec 14, 2026)</a></li>
+<li><a href="https://github.com/braintrustdata/autoevals">Braintrust Data on GitHub: autoevals (MIT) and open-source SDKs</a></li>
+</ol>

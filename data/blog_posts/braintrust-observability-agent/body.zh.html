@@ -1,0 +1,111 @@
+<p>公开 benchmark 回答的是一个相对干净的问题：在同一张考卷上，哪个前沿模型更聪明？而真正把 AI 推上生产环境的团队，在上线第二天早上就会撞上一个混乱得多的问题：为什么我们的 agent 在处理一条客户工单时卡死了六轮循环、烧掉 50,000 个 token，最后还悄悄吐出一个错误答案？<strong>Braintrust</strong> 之所以能在成立不到三年内做到 <strong>8 亿美元估值</strong>，靠的是押中了一个判断——解决后一个问题靠的既不是一个 prompt 测试库，也不是传统的 APM 监控看板，而是一套专为 agent 轨迹重构的数据库，加上一个能主动查错的「可观测性 agent」。</p>
+
+<h2>先看核心结论</h2>
+<ul>
+<li><strong>Braintrust 早就不再只卖「eval 框架」，而是转向「Trace Lake + 可观测性 Agent」。</strong>从 2024 年 10 月 3,600 万美元 A 轮，到 2026 年 2 月由 ICONIQ 领投的 8,000 万美元 B 轮（估值 8 亿美元，16 个月翻了 5.3 倍），Braintrust 完成了三次定位跃迁，如今直接把自己定义为 <em>“The observability agent”</em>——通过 Topics、Patterns 与 Loop 自动扫描线上轨迹，把高频故障直接转化为回归 eval。</li>
+<li><strong>它最深的护城河不是 SDK，而是自研数据库 Brainstore。</strong>多步 agent 的线上轨迹平均每个 span 约 50 KB、每条 trace 约 10 MB（p90 场景下可达数十 GB，峰值写入 10 万 spans/秒）。Braintrust 推倒了早期的 Postgres + 开源数仓 + 浏览器 DuckDB 架构，用 Rust 在对象存储（S3）之上自建了 <strong>Brainstore</strong>。据其官方评测，在 390 万条 trace 上全文检索比主流开源数仓竞品快 23.9 倍；而在 2026 年 12 月 14 日刚发布的 <em>trace packing</em> 压缩实测中，2,941 MB 的 coding agent 轨迹被压到了 13.52 MB（压缩比 217 倍）。</li>
+<li><strong>离线 benchmark 与线上 eval 正在「轨迹（trajectory）」这一层合流。</strong>2026 年 8 月，Braintrust 发布了 <strong>Harbor</strong>（Terminal-Bench 团队打造的 Docker 沙盒 agent 评测框架）的原生插件；同时通过公开 MCP 服务器，让 Claude Code、Codex、Cursor 直接在代码仓库旁查询线上失败轨迹——这与 PostHog 借 MCP 在 7 个月内从 5,000 万冲到 1 亿美元 ARR 的底层逻辑如出一辙。</li>
+<li><strong>仍未完全验证的风险同样明确。</strong>不同于 PostHog 公开披露 1 亿美元 ARR，Braintrust 尚未披露营收数据；其数据库性能与压缩比均来自官方自测，尚缺独立第三方复现；核心服务端闭源（对照 MIT 开源的 Langfuse），多维度计费门槛较高；且向通用应用日志（application logs）扩张，正让它正面撞上 Datadog（恰是其 A 轮投资方）和 PostHog。</li>
+</ul>
+
+<h2>01 从 Figma 的内部痛点，到估值 8 亿美元的「可观测性 Agent」</h2>
+<p>Braintrust 成立于 2023 年 8 月，创始人 Ankur Goyal 曾任数据库公司 SingleStore 工程师，之后创办 Impira 并被 Figma 收购，随后担任 Figma 机器学习平台负责人。他创办 Braintrust 的起点非常朴素：在 Impira 和 Figma 两家公司，他都被迫从零搭建内部 eval 工具——一旦产品接入概率性的大模型，没有基于真实样本的系统化评测，团队根本不知道一次 prompt 改写或模型升级到底是变好了，还是在角落里悄悄弄坏了线上表现。</p>
+<p>随着企业客户从单轮对话转向复杂多步 agent，这条切口迅速放大。2024 年 10 月 A 轮时，Braintrust 公布的客户已包括 Notion、Stripe、Vercel、Airtable、Instacart、Zapier、Coda 和 The Browser Company；到 2026 年 2 月 B 轮时，公开标杆客户进一步扩展到 Notion、Replit、Cloudflare、Ramp 和 Dropbox，公司定位也正式升级为<em>「生产级 AI 的可观测性基础设施层」</em>。</p>
+
+<table>
+<thead>
+<tr><th>阶段</th><th>时间</th><th>融资金额与主要投资方</th><th>媒体披露估值</th><th>产品重心演进</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>种子轮</strong></td><td>2023 年底</td><td>累计约 900 万美元（Elad Gil、Greylock）</td><td>未披露</td><td>声明式 <code>Eval()</code> SDK、实验对比、开源 <code>autoevals</code></td></tr>
+<tr><td><strong>A 轮</strong></td><td>2024-10-08</td><td>3,600 万美元，a16z（Martin Casado）领投；Datadog、Databricks Ventures 及 Vercel、Notion、Zapier、OpenAI、Mistral 创始人参投</td><td>约 1.5 亿美元</td><td>Eval 基础设施、Playgrounds、<code>braintrust push</code> 函数原语</td></tr>
+<tr><td><strong>B 轮</strong></td><td>2026-02-17</td><td>8,000 万美元，ICONIQ（Matt Jacobson）领投；a16z、Greylock、Elad Gil、Basecase 跟投</td><td>8 亿美元（A 轮的 5.3 倍）</td><td>Brainstore 数据库、Trace Lake、Topics、Patterns、Loop、CLI / MCP</td></tr>
+</tbody>
+</table>
+<p><em>注：A 轮（3,600 万美元，累计 4,500 万美元）与 B 轮（8,000 万美元）融资额引自 Braintrust 官方公告；1.5 亿美元与 8 亿美元估值引自 Forbes 与 Axios 报道。</em></p>
+
+<h2>02 为什么「eval 框架」是个伪命题，以及 eval 如何取代 PRD</h2>
+<p>2025 年 7 月，Ankur Goyal 写了一篇态度鲜明的文章：<a href="https://www.braintrust.dev/blog/braintrust-not-eval-framework">《Braintrust 不是一个 eval 框架》</a>。当时不少资深工程师都在呼吁「你根本不需要笨重的 eval 框架，自己写个 Python 循环跑测试集就够了」。Goyal 直接表示赞同——Braintrust 自己的框架代码其实极薄（就是一个声明式的 <code>Eval(name, { data, task, scores })</code> 接口，核心源码几乎没怎么改过）。真正拖垮团队的从来不是写循环，而是循环之外的基础设施：如何从海量线上日志里捞出有价值的失败样本、如何给数据集做版本控制、如何并发且沙盒化地运行 LLM-as-a-judge 与代码评分器、以及如何让不懂代码的业务专家和产品经理也能参与看 case。</p>
+<p>文章里有一句细节极能说明 Braintrust 的产品哲学：<em>「我们的大多数用户现在已经不写 eval 代码了，他们直接在 Playground 里交互式地定义并运行评测。」</em>当产品经理和领域专家点开一条线上报错轨迹，在 Playground 里调整几句 prompt 或评分标准，一键在 500 条真实历史样本上重跑对比，eval 才真正从「两三个算法工程师的苦差事」变成了全团队的日常工具。</p>
+<p>2026 年 3 月，Braintrust 在 <a href="https://www.braintrust.dev/blog/evals-are-the-new-prd">《Evals are the new PRD》</a> 里把这套方法论总结得更透彻：传统确定性软件的研发闭环是<strong>问题 → 需求文档（PRD）→ 设计 → 开发 → 上线</strong>；而概率性的 AI 产品必须转向<strong>问题 → Eval → 爬坡优化（Hillclimb）→ 上线</strong>，团队成熟度大致分为四个阶段：</p>
+<ul>
+<li><strong>Stage 0（凭感觉 / Vibes）：</strong>靠人工抽看和用户投诉救火。</li>
+<li><strong>Stage 1（按需跑分）：</strong>发大版本前手动跑一次静态测试集。</li>
+<li><strong>Stage 2（CI/CD 门禁）：</strong>每次代码提交自动跑 eval，拦住退化。</li>
+<li><strong>Stage 3（生产飞轮）：</strong>线上失败自动沉淀为新测试集与评分器，每周滚动变强。</li>
+</ul>
+<p>对关注 Benchmark Radar 与<a href="/blog/zh/big-bench-theory/">「大 Bench 理论」</a>的读者来说，Braintrust 在 2026 年 8 月迈出了极具象征意义的一步：正式推出 <a href="https://www.braintrust.dev/blog/harbor-agent-evals">Harbor 原生插件</a>。Harbor 是由 <strong>Terminal-Bench</strong> 团队开发的 Docker 沙盒 agent benchmark 运行框架，过去每次跑完测试只会在本机生成一堆目录，难以跨周对比或团队共享；接入插件后，Harbor 的任务数据集、每轮试验结果、verifier 奖励分和 ATIF 轨迹可以直接同步进 Braintrust（且 API Key 留在宿主机，不会泄露进沙盒容器）。这一步把「离线沙盒 benchmark」和「线上生产 eval」两套世界真正打通进了同一个轨迹分析界面。</p>
+
+<h2>03 押注自研数据库：Brainstore、Trace Lake 与轨迹存储的「苦涩教训」</h2>
+<p>如果只做到 Playground 和 CI 门禁，Braintrust 顶多是一家体验不错的 prompt 工程工具。它真正拉开代差的技术赌注，是在多步 agent 把原有数据底座彻底压垮之后，下决心重写数据库。</p>
+<p>在 2026 年 4 月的架构深挖文章 <a href="https://www.braintrust.dev/blog/brainstore-architecture">《How Brainstore works》</a> 中，Goyal 复盘了 Braintrust 早期那套「看起来很合理」的三层拼装架构：开源数据仓库负责批量存储分析、PostgreSQL 负责写入后的低延迟读取、浏览器里的 DuckDB 负责交互式切片。但一旦客户把多步 agent 推上生产，三层同时失灵：</p>
+<ul>
+<li><strong>体量与形态错配：</strong>生产级 AI 系统写入峰值可达 10 万 spans/秒；单条 span 平均约 50 KB、整条 trace 约 10 MB，到 p90 分位会飙升到单 span 数十 MB、单 trace 数十 GB——比传统微服务 APM 链路大了两到三个数量级。</li>
+<li><strong>超长周期与乱序更新：</strong>一个 agent 任务可能跑几小时甚至几天，用户反馈和异步评分器更是经常滞后到达。Postgres 的 GIN 索引被写放大拖死；开源数仓的更新延迟动辄数分钟；浏览器里的 DuckDB 为了查几 MB 数据能吃掉几 GB 内存；而把自家查询语言 BTQL 分别编译成三种 SQL 方言，更是变成了维护噩梦。</li>
+</ul>
+<p>于是 Braintrust 用 Rust 从头写了 <strong>Brainstore</strong>，死守三条架构原则：</p>
+<ol>
+<li><strong>全量数据落在对象存储（S3/GCS）：</strong>写入直接追加为对象存储上的预写日志（WAL），仅靠 Redis 分配事务 ID，计算节点完全无状态、不依赖本地持久化磁盘——这让企业级私有化部署（BYOC）的运维复杂度大幅下降。</li>
+<li><strong>按客户隔离分区 + 轨迹局部性：</strong>摒弃「所有租户挤在一张超大数仓表」的做法，每个客户独立分区；后台 <em>Processing</em> 和 <em>Compacting</em> 流水线保证同一条 trace 的所有 span 落在同一个按时间排序的 segment 里，并同时构建 Tantivy 倒排索引、列存、行存、向量索引和布隆过滤器。</li>
+<li><strong>三层合并实时读取：</strong>查询时动态合并尚未处理的 WAL、已处理但未压缩的 segment 以及完成索引的数据，再叠加异步查询执行引擎 <strong>Nitro</strong>（Braintrust 在超 100 万次生产 A/B 查询中报告全文检索再提速 2 倍以上）。</li>
+</ol>
+
+<figure>
+<img src="brainstore-benchmarks.svg" width="1080" height="560" alt="双栏对比图展示 Braintrust 官方公布的 Brainstore 实测数据：左图在 390 万条 trace 上对比竞品开源数仓，全文检索从 9,587 ms 降至 401 ms（快 23.9 倍），span 加载从 1,290 ms 降至 346 ms（快 3.7 倍），写入延迟从 17,775 ms 降至 6,984 ms（快 2.6 倍）；右图在 2,940.96 MB 的 coding agent 轨迹上对比磁盘占用，Langfuse + ClickHouse 占 637.91 MB，消息去重 + ClickHouse 占 279.78 MB，Brainstore trace packing 压缩至 13.52 MB（缩小 217 倍）。">
+<figcaption>Braintrust 官方公布的 Brainstore 查询延迟（2025 年 12 月）与 coding agent 轨迹打包压缩实测（2026 年 12 月 14 日）。以上数据均为厂商自测结果。</figcaption>
+</figure>
+
+<p>最令人拍案叫绝的工程细节来自 2026 年 12 月 14 日刚发表的 <a href="https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage">《The bitter lesson of trace storage》</a>。多轮 agent 每调用一次大模型都会重发历史上下文，跑到第 100 轮时，第一条消息已经被存了 100 遍（O(n²) 膨胀）。工程上最直觉的优化是把重复消息抽出来做去重（message deduplication）。但 Braintrust 实测发现，消息去重既破坏了分叉/压缩子 agent 的精确回放、拖慢了全文检索，还浪费了巨大的压缩空间。</p>
+<p>保留原始 span 结构并做针对性的 <strong>trace packing</strong>，结果直接拉开了数量级差距：2,940.96 MB 的 coding agent 轨迹（消息复用率 88.2%，平均每条 trace 281.4 个 span），在 Langfuse + ClickHouse 下占 637.91 MB，在 ClickHouse 里加消息去重占 279.78 MB，而 Brainstore 的 trace packing 直接压到了 <strong>13.52 MB</strong>（约 217 倍压缩，比消息去重版还小 21 倍）。文章还顺手披露了一个对所有 agent benchmark 设计者都极有启发的数据：Braintrust 自家 Loop agent 的线上轨迹里，<strong>96.7% 都是工具调用（tool calls），真正的大模型调用只占 3.3%</strong>——换句话说，agent 时代的可观测性与评测，本质上是在和海量的工具输入输出与状态打交道，而不仅仅是聊天文本。</p>
+
+<h2>04 主动可观测性：Topics、Patterns、Loop，以及与 PostHog 的殊途同归</h2>
+<p>2026 年 11 月，Goyal 把这套底层能力正式命名为 <a href="https://www.braintrust.dev/blog/trace-lake">The Trace Lake（轨迹湖）</a>：不丢弃、不抽样，保留完整 agent 历史，并提供比传统 40 行多层 CTE SQL 简洁得多的 <code>ANY_SPAN()</code> 语法。有了 Trace Lake 底座，Braintrust 顺势长出了「主动可观测性（active observability）」产品矩阵，把自己变成一个主动干活的<strong>可观测性 agent</strong>：</p>
+<ul>
+<li><strong>Topics：</strong>用低成本模型总结每条 trace，结合向量嵌入与 Brainstore 向量索引，把海量生产流量自动聚类成可用 SQL 查询的任务类型、故障归因和情绪变化。</li>
+<li><strong>Patterns（2026 年 9 月）：</strong>基于 Loop 的定时自动巡检，持续在生产轨迹里挖掘高频故障（如反复无效重试的工具调用）或意料之外的高价值客户用法，把带证据引用的简报直接推送到 Slack，并根据团队标注的 <code>Useful</code> / <code>Noise</code> 反馈持续收敛。</li>
+<li><strong>Loop + CLI + 公开 MCP：</strong>既可以在 Braintrust 界面里写 SQL/代码深挖单条或批量 trace、在人工审批后自动生成新 prompt、评分器、回归数据集与监控面板；更关键的是，Braintrust 把完全相同的工具链通过终端 CLI 和公开 <strong>MCP 服务器</strong>开放给了 Claude Code、Codex 和 Cursor，让工程师在写代码的同时，直接让 coding agent 查线上日志、建回归评测。</li>
+</ul>
+<p>把 Braintrust 和 PostHog 七个月从 5,000 万冲到 1 亿美元 ARR 的路径放在一起看，会发现两条截然不同的路线正在高度合流。PostHog 从产品分析、会话回放和 feature flag 出发，发现把数据通过 MCP 交给 coding agent 后付费转化率飙升 5 倍，进而切入 AI 可观测性、自动提 PR 的收件箱 agent 和小模型后训练品牌 Gradiated；Braintrust 则从另一端——AI eval 与 Playground 出发，向下自建 Trace Lake，通过 MCP 接入 coding agent，并在 2026 年 11 月开始向通用<strong>应用日志（application logs）</strong>扩张。两家公司验证了同一个结论：纯看图表的界面很容易被 AI 绕过，但谁握住了完整、可实时检索的生产上下文，并能无缝喂给人类团队与 coding agent，谁就握住了 AI 时代最难替代的基础设施位置。</p>
+
+<h2>05 竞争格局、定价模式，以及尚未解答的疑问</h2>
+<p>Braintrust 所处的赛道强手林立，主要玩家在切入点、开源策略、存储底座和计费方式上分化非常清晰：</p>
+
+<table>
+<thead>
+<tr><th>平台</th><th>核心切入点</th><th>开源与自部署策略</th><th>底层存储与查询路线</th><th>公开定价模型</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Braintrust</strong></td><td>Eval 优先、Playgrounds、主动可观测性 agent（Loop / Patterns）</td><td>服务端闭源；<code>autoevals</code>（MIT）与 SDK（Apache-2.0）开源；企业版支持 BYOC</td><td>自研 Rust <strong>Brainstore</strong> + 对象存储；支持 SQL 与 BTQL</td><td>Starter $0/月（1 GB、1 万条评分、10 credits）；Pro $249/月（5 GB、5 万条评分、100 credits）+ 超量计费；企业定制</td></tr>
+<tr><td><strong>LangSmith</strong></td><td>深度绑定 LangChain / LangGraph 的复杂 agent 图追踪与部署</td><td>闭源云服务；企业版支持 BYOC</td><td>面向 LangGraph 状态机优化的托管轨迹存储</td><td>按席位 + 基础/扩展 trace 流量计费</td></tr>
+<tr><td><strong>Langfuse</strong></td><td>框架无关的开源追踪、Prompt 管理与评测</td><td><strong>核心代码 MIT 开源</strong>，可免费 Docker / K8s 自部署</td><td>ClickHouse + Postgres + S3</td><td>自部署免费；云版按用量计费</td></tr>
+<tr><td><strong>Arize Phoenix / AX</strong></td><td>OpenTelemetry / OpenInference 原生、本地优先、RAG 与传统 ML/LLM 融合监控</td><td>Phoenix OSS 采用 Elastic License 2.0；商业版为 Arize AX</td><td>OTel 原生，打通传统机器学习与大模型监控</td><td>开源免费 / Pro 阶梯；企业版 Arize AX</td></tr>
+</tbody>
+</table>
+
+<h3>仍待观察与尚未证实的问题</h3>
+<p>一篇负责任的研究文章，必须把公开证据<strong>还不能证明的部分</strong>摆在台面上：</p>
+<ol>
+<li><strong>8 亿美元估值背后的真实营收仍是黑盒：</strong>与 PostHog 公开披露 1 亿美元 ARR 不同，Braintrust 并未披露营收、净留存率或付费客户总数。16 个月内估值涨 5.3 倍固然反映出顶级机构对大客户渗透的认可，但外界无法核验其真实 ARR 倍数，也无法判断在高频轨迹存储与内置 agent 推理开销下的毛利水平。</li>
+<li><strong>数据库性能与压缩比均为厂商自测：</strong>无论是 2025 年 12 月快 23.9 倍的全文检索，还是 2026 年 12 月比 Langfuse + ClickHouse 小数十倍的 trace packing 压缩比，均出自 Braintrust 自己的测试集与测试框架；且 Braintrust 明确表示出于防抄袭考虑隐去了压缩算法细节。在独立第三方复现之前，这些数字应视为「厂商基准参考」而非行业定论。</li>
+<li><strong>闭源锁定与多维度计费阻力：</strong>Braintrust 公开定价同时按平台费、处理流量（超量 $3–$4/GB）、评分数（超量 $1.50–$2.50/千条）、留存费（$0.50/GB/月）以及 Braintrust credits（$1/credit，哪怕自带模型 API Key，使用 Loop、Patterns、Topics 仍会消耗 credits）多个维度计费。对于成本敏感或严控数据合规的团队，MIT 开源的 Langfuse 和 OpenTelemetry 原生的 Phoenix 依然有极强吸引力。</li>
+<li><strong>向通用应用日志扩张的正面碰撞：</strong>把 Trace Lake 延伸到通用应用日志，意味着 Braintrust 开始踏入 Datadog（极具戏剧性的是，Datadog 曾投资 Braintrust A 轮）、Grafana 和 PostHog 的腹地——这些老牌或高速增长的平台本就驻扎在企业生产栈里，也都在全力补齐 AI 追踪与 agent 能力。</li>
+</ol>
+<p>即便如此，Braintrust 的演进路径已经给所有做 AI 产品与评测的团队留下了一条清晰的启发：<strong>公开 benchmark 决定哪个模型拿到入场券，而基于完整生产轨迹的持续 eval，才决定一个 AI 产品能不能在真实用户手里活下来。</strong>无论最终这场可观测性之战由闭源专有数据库胜出，还是由开源生态分庭抗礼，Braintrust 押中的两个结构性判断——agent 轨迹需要专属存储引擎、海量日志需要可观测性 agent 主动消化——都已经改写了「eval 基础设施」的行业标准。</p>
+
+<h2>参考来源</h2>
+<ol>
+<li><a href="https://www.braintrust.dev/blog/announcing-series-a">Ankur Goyal, Announcing our $36 million Series A, Braintrust Blog (2024-10-08)</a></li>
+<li><a href="https://www.braintrust.dev/blog/after-evals">Albert Zhang &amp; Ornella Altunyan, I ran an eval. Now what?, Braintrust Blog (2024-10-17)</a></li>
+<li><a href="https://www.braintrust.dev/blog/braintrust-not-eval-framework">Ankur Goyal, Braintrust is not an eval framework, Braintrust Blog (2025-07-14)</a></li>
+<li><a href="https://www.braintrust.dev/blog/brainstore-benchmarks">Ornella Altunyan, Brainstore makes AI observability at scale possible, Braintrust Blog (2025-12-18)</a></li>
+<li><a href="https://www.braintrust.dev/blog/announcing-series-b">Ankur Goyal, Braintrust's series B: building the infrastructure for production AI, Braintrust Blog (2026-02-17)</a></li>
+<li><a href="https://www.braintrust.dev/blog/trace-keynote">Ornella Altunyan, Trace keynote recap: See it, improve it, optimize it, Braintrust Blog (2026-02-25)</a></li>
+<li><a href="https://www.braintrust.dev/blog/evals-are-the-new-prd">Ameya Bhatawdekar, Evals are the new PRD, Braintrust Blog (2026-03-27)</a></li>
+<li><a href="https://www.braintrust.dev/blog/brainstore-architecture">Ankur Goyal, How Brainstore works: architecture for AI observability at scale, Braintrust Blog (2026-04-06)</a></li>
+<li><a href="https://www.braintrust.dev/blog/harbor-agent-evals">Ornella Altunyan, Sandboxed agent evals with Harbor, Braintrust Blog (2026-08-24)</a></li>
+<li><a href="https://www.braintrust.dev/blog/active-observability-loop-patterns">Ornella Altunyan, One connected system for agent observability, Braintrust Blog (2026-09-03)</a></li>
+<li><a href="https://www.braintrust.dev/blog/trace-lake">Ankur Goyal, The Trace Lake, Braintrust Blog (2026-11-03)</a></li>
+<li><a href="https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage">Alex Steere &amp; Ankur Goyal, The bitter lesson of trace storage, Braintrust Blog (2026-12-14)</a></li>
+<li><a href="https://www.braintrust.dev/pricing">Braintrust Pricing（2026-12-14 访问）</a></li>
+<li><a href="https://github.com/braintrustdata/autoevals">Braintrust Data GitHub：autoevals（MIT）与开源 SDK</a></li>
+</ol>

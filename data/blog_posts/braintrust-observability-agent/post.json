@@ -1,0 +1,22 @@
+{
+  "title": "Why Braintrust rebuilt the database to become “the observability agent”",
+  "title_zh": "深度研究丨从 Eval 工具到「可观测性 Agent」，估值 8 亿美元的 Braintrust 做对了什么",
+  "description": "How an AI eval startup founded in 2023 reached an $800M valuation by rejecting the “eval framework” label, building a custom object-storage database (Brainstore), integrating Harbor/Terminal-Bench, and turning production traces into an active agent loop—plus the pricing, open-source, and competitive tradeoffs that remain open.",
+  "published": "2026-12-14",
+  "tags": ["Braintrust", "evals", "AI observability", "Brainstore", "AI agents", "MCP", "Harbor"],
+  "sources": [
+    {"title": "Ankur Goyal, Announcing our $36 million Series A, Braintrust Blog (2024-10-08)", "url": "https://www.braintrust.dev/blog/announcing-series-a"},
+    {"title": "Ankur Goyal, Braintrust is not an eval framework, Braintrust Blog (2025-07-14)", "url": "https://www.braintrust.dev/blog/braintrust-not-eval-framework"},
+    {"title": "Ornella Altunyan, Brainstore makes AI observability at scale possible, Braintrust Blog (2025-12-18)", "url": "https://www.braintrust.dev/blog/brainstore-benchmarks"},
+    {"title": "Ankur Goyal, Braintrust's series B: building the infrastructure for production AI, Braintrust Blog (2026-02-17)", "url": "https://www.braintrust.dev/blog/announcing-series-b"},
+    {"title": "Ornella Altunyan, Trace keynote recap: See it, improve it, optimize it, Braintrust Blog (2026-02-25)", "url": "https://www.braintrust.dev/blog/trace-keynote"},
+    {"title": "Ameya Bhatawdekar, Evals are the new PRD, Braintrust Blog (2026-03-27)", "url": "https://www.braintrust.dev/blog/evals-are-the-new-prd"},
+    {"title": "Ankur Goyal, How Brainstore works: architecture for AI observability at scale, Braintrust Blog (2026-04-06)", "url": "https://www.braintrust.dev/blog/brainstore-architecture"},
+    {"title": "Ornella Altunyan, Sandboxed agent evals with Harbor, Braintrust Blog (2026-08-24)", "url": "https://www.braintrust.dev/blog/harbor-agent-evals"},
+    {"title": "Ornella Altunyan, One connected system for agent observability, Braintrust Blog (2026-09-03)", "url": "https://www.braintrust.dev/blog/active-observability-loop-patterns"},
+    {"title": "Ankur Goyal, The Trace Lake, Braintrust Blog (2026-11-03)", "url": "https://www.braintrust.dev/blog/trace-lake"},
+    {"title": "Alex Steere & Ankur Goyal, The bitter lesson of trace storage, Braintrust Blog (2026-12-14)", "url": "https://www.braintrust.dev/blog/the-bitter-lesson-of-trace-storage"},
+    {"title": "Braintrust Pricing", "url": "https://www.braintrust.dev/pricing"},
+    {"title": "Braintrust Data on GitHub (autoevals & SDKs)", "url": "https://github.com/braintrustdata/autoevals"}
+  ]
+}
