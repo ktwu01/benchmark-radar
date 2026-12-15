@@ -1,0 +1,10 @@
+{
+  "title": "Preserving human understanding in the age of superintelligence",
+  "title_zh": "在超级智能时代保持人类的理解力",
+  "description": "OpenAI argues that human understanding should be an explicit goal as AI grows more capable: invest in research that keeps models legible, keep humans accountable for safety cases, and keep recursive self-improvement under human direction. It also calls for benchmarks that measure the gap between what AI produces and what humans can verify. Reposted from OpenAI.",
+  "published": "2026-12-14",
+  "tags": ["AI alignment", "OpenAI", "superintelligence", "oversight", "evals"],
+  "sources": [
+    {"title": "Kai Chen (Head of Alignment) and OpenAI, Preserving human understanding in the age of superintelligence, OpenAI, 2026-12-14", "url": "https://openai.com/index/preserving-human-understanding/"}
+  ]
+}
