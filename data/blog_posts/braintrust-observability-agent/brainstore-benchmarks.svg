@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">Brainstore published query speed and trace-packing compression benchmarks</title>
+  <desc id="desc">Two-panel chart showing Braintrust vendor-reported benchmarks: left panel compares Brainstore against a competing open-source data warehouse across 3.9M traces (full-text search 401 ms vs 9,587 ms, span load 346 ms vs 1,290 ms, write latency 6,984 ms vs 17,775 ms); right panel compares stored size of 2,940.96 MB of coding-agent traces across Langfuse+ClickHouse (637.91 MB), message dedup+ClickHouse (279.78 MB), and Brainstore trace packing (13.52 MB).</desc>
+  <defs>
+    <style>
+      .bg { fill: #FAF8F5; }
+      .card { fill: #FFFFFF; stroke: #E5E0D8; stroke-width: 1.5; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #18181B; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #52525B; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #18181B; }
+      .panel-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #71717A; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #27272A; }
+      .small-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #52525B; }
+      .val-dark { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 600; fill: #27272A; }
+      .val-accent { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #0F766E; }
+      .badge-bg { fill: #CCFBF1; }
+      .badge-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0F766E; }
+      .bar-comp { fill: #D4D4D8; }
+      .bar-mid { fill: #A1A1AA; }
+      .bar-bt { fill: #0D9488; }
+      .footer { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #71717A; }
+      .divider { stroke: #F0ECE4; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="560" rx="14" class="bg"/>
+
+  <!-- Header -->
+  <text x="36" y="44" class="title">Braintrust’s Database Bet: Query Speed and Trace Packing</text>
+  <text x="36" y="68" class="subtitle">Why an eval startup built Brainstore in Rust on object storage instead of staying on a general data warehouse</text>
+
+  <!-- Left Panel -->
+  <rect x="36" y="92" width="492" height="408" rx="10" class="card"/>
+  <text x="58" y="124" class="panel-title">Query &amp; Ingest Latency (3.9M traces)</text>
+  <text x="58" y="144" class="panel-sub">Lower is better · Brainstore vs. competing open-source warehouse (Dec 2025)</text>
+
+  <!-- Legend Left -->
+  <rect x="58" y="158" width="12" height="12" rx="2" class="bar-comp"/>
+  <text x="76" y="168" class="small-label">Competing warehouse</text>
+  <rect x="220" y="158" width="12" height="12" rx="2" class="bar-bt"/>
+  <text x="238" y="168" class="small-label">Brainstore</text>
+
+  <!-- Metric 1: Full-text search -->
+  <text x="58" y="206" class="label">Full-text search</text>
+  <rect x="394" y="191" width="110" height="20" rx="10" class="badge-bg"/>
+  <text x="449" y="205" text-anchor="middle" class="badge-txt">23.9× faster</text>
+
+  <rect x="58" y="218" width="330" height="20" rx="4" class="bar-comp"/>
+  <text x="396" y="232" class="val-dark">9,587 ms</text>
+  <rect x="58" y="244" width="14" height="20" rx="4" class="bar-bt"/>
+  <text x="80" y="258" class="val-accent">401 ms</text>
+
+  <line x1="58" y1="282" x2="504" y2="282" class="divider"/>
+
+  <!-- Metric 2: Span load time -->
+  <text x="58" y="310" class="label">Span load time</text>
+  <rect x="394" y="295" width="110" height="20" rx="10" class="badge-bg"/>
+  <text x="449" y="309" text-anchor="middle" class="badge-txt">3.7× faster</text>
+
+  <rect x="58" y="322" width="330" height="20" rx="4" class="bar-comp"/>
+  <text x="396" y="336" class="val-dark">1,290 ms</text>
+  <rect x="58" y="348" width="88" height="20" rx="4" class="bar-bt"/>
+  <text x="154" y="362" class="val-accent">346 ms</text>
+
+  <line x1="58" y1="386" x2="504" y2="386" class="divider"/>
+
+  <!-- Metric 3: Write latency -->
+  <text x="58" y="414" class="label">Write latency</text>
+  <rect x="394" y="399" width="110" height="20" rx="10" class="badge-bg"/>
+  <text x="449" y="413" text-anchor="middle" class="badge-txt">2.6× faster</text>
+
+  <rect x="58" y="426" width="330" height="20" rx="4" class="bar-comp"/>
+  <text x="396" y="440" class="val-dark">17,775 ms</text>
+  <rect x="58" y="452" width="130" height="20" rx="4" class="bar-bt"/>
+  <text x="196" y="466" class="val-accent">6,984 ms</text>
+
+  <!-- Right Panel -->
+  <rect x="552" y="92" width="492" height="408" rx="10" class="card"/>
+  <text x="574" y="124" class="panel-title">Coding-Agent Trace Footprint on Disk</text>
+  <text x="574" y="144" class="panel-sub">281.4 spans/trace · 88.2% message reuse · 2,940.96 MB raw (Dec 14, 2026)</text>
+
+  <!-- Row 1: Uncompressed -->
+  <text x="574" y="190" class="label">Uncompressed spans</text>
+  <text x="1020" y="190" text-anchor="end" class="val-dark">2,940.96 MB (1.0×)</text>
+  <rect x="574" y="200" width="446" height="24" rx="4" class="bar-comp"/>
+
+  <!-- Row 2: Langfuse + ClickHouse -->
+  <text x="574" y="256" class="label">Langfuse + ClickHouse</text>
+  <text x="1020" y="256" text-anchor="end" class="val-dark">637.91 MB (4.6×)</text>
+  <rect x="574" y="266" width="97" height="24" rx="4" class="bar-mid"/>
+
+  <!-- Row 3: Message dedup + ClickHouse -->
+  <text x="574" y="322" class="label">Message dedup + ClickHouse (prototype)</text>
+  <text x="1020" y="322" text-anchor="end" class="val-dark">279.78 MB (10.5×)</text>
+  <rect x="574" y="332" width="42" height="24" rx="4" class="bar-mid"/>
+
+  <!-- Row 4: Trace packing -->
+  <text x="574" y="388" class="label">Brainstore trace packing</text>
+  <rect x="910" y="372" width="110" height="20" rx="10" class="badge-bg"/>
+  <text x="965" y="386" text-anchor="middle" class="badge-txt">217× smaller</text>
+  <rect x="574" y="398" width="4" height="24" rx="2" class="bar-bt"/>
+  <text x="588" y="415" class="val-accent">13.52 MB (21× smaller than dedup + ClickHouse)</text>
+
+  <!-- Callout box in right panel -->
+  <rect x="574" y="440" width="446" height="44" rx="6" fill="#F4F4F5"/>
+  <text x="588" y="458" class="small-label">Production agents (552.8 spans/trace): 1,499.03 MB raw → 16.95 MB (88×).</text>
+  <text x="588" y="475" class="small-label">Braintrust’s own Loop agent traces are 96.7% tool calls, only 3.3% LLM calls.</text>
+
+  <!-- Footer -->
+  <text x="36" y="530" class="footer">Source: Braintrust engineering blog (brainstore-benchmarks, Dec 18, 2025; the-bitter-lesson-of-trace-storage, Dec 14, 2026).</text>
+  <text x="36" y="546" class="footer">Note: All measurements above are vendor-reported from Braintrust’s own benchmarks; independent third-party replication has not yet been published.</text>
+</svg>
