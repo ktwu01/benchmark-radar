@@ -683,6 +683,12 @@ benchmarks:
     metric: stage2_rule_a_strict_success_rate
     direction: higher_is_better
     unit: percent
+  - benchmark_id: frontierai4s
+    metric: mean_normalized_score
+    direction: higher_is_better
+    unit: score
+    min_score: 0
+    max_score: 1
 
 results:
   # Brain-to-Text '24's official challenge summary names the top three final
@@ -21651,3 +21657,33 @@ results:
     read_from: html_text
     measurement_kind: benchmark_publisher_run
     cohort: Stage 2, 100 tasks and 217 personas, persona-macro
+  # frontierai4s: OpenSSI v0.1 release report and leaderboard
+  # (openssi.dev/frontier-ai4s/blog/introducing-frontierai4s/, data/ssi.js
+  # snapshot 2026-11-18T0026Z, Last-Modified 2026-12-02), read on 2026-12-16.
+  # The site formats final 20-task mean normalized scores to three decimals
+  # (0.423 for Claude Fable 5.2 in Claude Code and 0.356 for GPT-6 Astra in
+  # Codex, both at xhigh reasoning effort with 48 hours and 1x H100 per task;
+  # starting-recipe baseline mean is 0.233, frontier reference is 0.5). The
+  # NeurIPS poster summary in #1569 rounded these to 0.42 and 0.36.
+  - benchmark_id: frontierai4s
+    instrument: frontierai4s_v0_1_20_tasks
+    protocol: "20 Harbor research environments across 5 scientific domains; 48h and 1x H100 GPU per task in an offline container; independent verifier on private held-out test sets; per-task scores linearly normalized (0 trivial control, 0.5 frontier reference, 1 metric maximum) and averaged across all 20 tasks; Claude Code harness, xhigh reasoning effort"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    source_id: frontierai4s_v0_1_release_blog
+    reported_at: 2026-12-02
+    value: 0.423
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: all 20 v0.1 tasks, 48h 1xH100
+  - benchmark_id: frontierai4s
+    instrument: frontierai4s_v0_1_20_tasks
+    protocol: "20 Harbor research environments across 5 scientific domains; 48h and 1x H100 GPU per task in an offline container; independent verifier on private held-out test sets; per-task scores linearly normalized (0 trivial control, 0.5 frontier reference, 1 metric maximum) and averaged across all 20 tasks; Codex harness, xhigh reasoning effort"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: frontierai4s_v0_1_release_blog
+    reported_at: 2026-12-02
+    value: 0.356
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: all 20 v0.1 tasks, 48h 1xH100

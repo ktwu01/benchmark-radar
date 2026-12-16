@@ -377,6 +377,19 @@ source_documents:
     published: '2026-12-01'
     retrieved_at: '2026-12-10'
 
+  # FrontierAI4S v0.1 release report (#1569), hosted at openssi.dev/frontier-ai4s/
+  # (blog/ redirects to blog/introducing-frontierai4s/). The release blog and
+  # leaderboard share data/ssi.js (snapshot 2026-11-18T0026Z, Last-Modified
+  # 2026-12-02) alongside the v0.1 repo commit cc680be on 2026-12-02.
+  - id: frontierai4s_v0_1_release_blog
+    name: "Introducing FrontierAI4S: Towards Automated AI Research for Science (v0.1 release report)"
+    publisher: OpenSSI
+    document_type: benchmark_leaderboard
+    url: https://openssi.dev/frontier-ai4s/blog/introducing-frontierai4s/
+    benchmarks: [frontierai4s]
+    published: 2026-12-02
+    retrieved_at: 2026-12-16
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2743,6 +2756,36 @@ benchmarks:
       and persona-macro averages have separate protocols. Stage 1
       inference, Rule B process success and persona gaps are different
       metrics and cannot share this benchmark's one metric identity.
+
+  # Requested in #1569. Facts from https://openssi.dev/frontier-ai4s/,
+  # https://openssi.dev/frontier-ai4s/blog/introducing-frontierai4s/, and
+  # github.com/openssi-dev/FrontierAI4S (v0.1 commit cc680be, 2026-12-02;
+  # data/ssi.js snapshot 2026-11-18T0026Z), read on 2026-12-16. Contributors
+  # span CMU, NIH, Duke, USC, UW, Virginia Tech, NUS, UIUC, Ai2, Yale, and
+  # The University of Osaka.
+  - id: frontierai4s
+    name: FrontierAI4S
+    aliases: ["FrontierAI4S", "Frontier AI4S", "OpenSSI FrontierAI4S"]
+    domain: scientific_agent
+    url: https://openssi.dev/frontier-ai4s/
+    # Public v0.1 release commit cc680be and release report Last-Modified date.
+    released: 2026-12-02
+    caveat: >-
+      OpenSSI's autoresearch benchmark of 20 executable Harbor research
+      environments across five scientific domains (proteins and genomes, cells
+      and medicine, molecules and materials, physics, and earth and
+      forecasting). Each agent works autonomously for 48 hours on one H100 GPU
+      per task in an offline container with a starting recipe and development
+      evaluator, and submissions are scored by an independent verifier on
+      private held-out test sets. Per-task scores are linearly normalized so
+      0 is a trivial control, 0.5 is the frontier human reference (median
+      9,200 H100-hours training lineage), and 1 is the metric maximum, then
+      averaged across all 20 tasks (starting-recipe baseline mean: 0.233).
+      Results depend on the agent scaffold (Claude Code vs. Codex), reasoning
+      effort (xhigh), and hardware/time budget (1x H100, 48 hours; different
+      GPU types are not comparable). Single 48-hour runs per task have no
+      multi-seed variance intervals, and three tasks require gated or
+      credentialed data access (MIMIC-IV, FACED/TUEV, facebook/UMA).
 
 # Model cards, technical reports and release posts.
 #
