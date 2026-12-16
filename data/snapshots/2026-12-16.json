@@ -164302,6 +164302,134 @@
         "source": "arXiv",
         "title": "Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus",
         "url": "https://arxiv.org/abs/2612.19608"
+      },
+      {
+        "affiliations": [
+          "Warsaw University of Technology"
+        ],
+        "authors": [
+          "Piotr Pałka"
+        ],
+        "blurb": "The new MAS-Benchmark evaluates multi-agent software platforms rather than only agent answers.",
+        "blurb_zh": "新的 MAS-Benchmark 评估多智能体软件平台，而非仅评估智能体答案。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-16T13:12:54+00:00",
+        "source": "DataCite",
+        "title": "MAS-Benchmark: A FIPA-Inspired Benchmark Dataset for Multi-Agent Platform Evaluation",
+        "url": "https://doi.org/10.5281/zenodo.25292358"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Xiangyang Wang",
+          "Deyao Hong",
+          "Yizhe Chi",
+          "Bingxiang He",
+          "Cheng Qian",
+          "Shulin Tian",
+          "Junxiao Yang",
+          "Erle Zhu",
+          "Bo Zhang",
+          "Jiayu Liu",
+          "Yixuan Shi",
+          "Bo Peng",
+          "Fangzhou Xiong",
+          "Zheng Jiang",
+          "Mingju Gao",
+          "Qiran Liu",
+          "Kaisen Yang",
+          "Calvin Xiao",
+          "Chun Yu",
+          "Huan-ang Gao",
+          "Xiangyang Wang, Deyao Hong, Yizhe Chi, Bingxiang He, Cheng Qian, Shulin Tian, Junxiao Yang, Erle Zhu, Bo Zhang, Jiayu Liu, Yixuan Shi, Bo Peng, Fangzhou Xiong, Zheng Jiang, Mingju Gao, Qiran Liu, Kaisen Yang, Calvin Xiao, Chun Yu, Huan-ang Gao"
+        ],
+        "blurb": "The new SWE-sweep-GUI benchmark tests whether coding agents can autonomously inspect and test real graphical user interface applications.",
+        "blurb_zh": "新的 SWE-sweep-GUI 基准测试编码智能体能否自主检查和测试真实的图形用户界面应用。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-16T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents",
+        "url": "https://arxiv.org/abs/2612.23840"
+      },
+      {
+        "affiliations": [
+          "Department of Information Technology, National Open University of Nigeria, Lagos, Nigeria",
+          "Department of Computer Science, Olusegun Agagu University of Science and Technology (OAUSTECH), Okitipupa, Ondo State, Nigeria",
+          "Department of Cell and Molecular Biology, University of Rhode Island, Kingston, RI, USA"
+        ],
+        "authors": [
+          "Michael Pelumi Asefon",
+          "Emmanuel Oluwafemi Omololu",
+          "Gift Rebecca Oluwasegun"
+        ],
+        "blurb": "The new AgentSecBench v0.2.0 package tests a runtime security layer for tool-using large language model agents.",
+        "blurb_zh": "新的 AgentSecBench v0.2.0 软件包测试用于工具型大语言模型智能体的运行时安全层。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-16T12:42:30+00:00",
+        "source": "DataCite",
+        "title": "Self-Defending LLM Agents (RASL) and AgentSecBench: runtime security layer, benchmark and evaluation harnesses",
+        "url": "https://doi.org/10.5281/zenodo.25291565"
+      },
+      {
+        "affiliations": [
+          "Pipeline Lab",
+          "The University of Hong Kong",
+          "The Chinese University of Hong Kong"
+        ],
+        "authors": [
+          "Tianrun Gou",
+          "Qingyao Yang",
+          "Vincent Xu",
+          "Charles Chen",
+          "Kevin Li",
+          "Bei Yu",
+          "Ngai Wong",
+          "Elvis Zhang",
+          "Tianrun Gou, Qingyao Yang, Vincent Xu, Charles Chen, Kevin Li, Bei Yu, Ngai Wong, Elvis Zhang"
+        ],
+        "blurb": "The new AMS-LayoutBench replaces all-or-nothing circuit-layout scoring with graded physical checks.",
+        "blurb_zh": "新的 AMS-LayoutBench 以分级物理检查取代全有或全无的电路布局评分。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-16T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "AMS-LayoutBench: Graded Physical Verification and Mismatch-Aware Evaluation of LLM Agents for Analog and Mixed-Signal Circuit Layout",
+        "url": "https://arxiv.org/abs/2612.24915"
+      },
+      {
+        "affiliations": [
+          "University of the Federal District (UnDF)"
+        ],
+        "authors": [
+          "João Victor Rikio Enomoto"
+        ],
+        "blurb": "A new benchmark design for public-administration workflows controls the agent harness—the surrounding code that builds prompts, dispatches tools, handles errors, and stops execution.",
+        "blurb_zh": "一种面向公共行政工作流的新基准设计对智能体测试框架进行控制——即负责构建提示词、调度工具、处理错误和终止执行的外围代码。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-16T04:28:49+00:00",
+        "source": "DataCite",
+        "title": "Toward a Fair Comparison of LLM Agent Harnesses: A Benchmark Design for Public Administration Workflows",
+        "url": "https://doi.org/10.5281/zenodo.25267652"
       }
     ],
     "date": "2026-12-16",
