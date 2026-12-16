@@ -85,3 +85,6 @@ repositories:
   - full_name: ktwu01/benchmark-first-exam
     issue: https://github.com/ktwu01/benchmark-radar/issues/1383
     requested_at: 2026-11-29
+  - full_name: Itsxuchen/RefEval
+    issue: https://github.com/ktwu01/benchmark-radar/issues/1461
+    requested_at: 2026-12-04

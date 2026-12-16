@@ -12,6 +12,16 @@
 # Fields: `url` is the record's page; `requested_by` is who asked; `issue` is
 # where the request is recorded; `removed_on` is the date of the change.
 records:
+  # The repository has since moved from jy01294776 to Itsxuchen. GitHub redirects
+  # the old address, but a crawl would report the new one, so both are listed.
+  - url: https://github.com/jy01294776/apex-decision-resolution
+    requested_by: the repository's contact (Chen Xu)
+    issue: 1461
+    removed_on: 2026-12-16
+  - url: https://github.com/Itsxuchen/apex-decision-resolution
+    requested_by: the repository's contact (Chen Xu)
+    issue: 1461
+    removed_on: 2026-12-16
   - url: https://huggingface.co/datasets/lanhe6613/D4RT-Evaluation-Table5-Table6-48Frames
     requested_by: the dataset's author (Hugging Face user lanhe6613)
     issue: 1438
