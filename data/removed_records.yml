@@ -16,3 +16,7 @@ records:
     requested_by: the dataset's author (Hugging Face user lanhe6613)
     issue: 1438
     removed_on: 2026-12-02
+  - url: https://github.com/simonpf/speed
+    requested_by: the repository's author (Simon Pfreundschuh, GitHub user simonpf)
+    issue: 1460
+    removed_on: 2026-12-16
