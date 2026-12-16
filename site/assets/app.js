@@ -9776,11 +9776,14 @@ function positionFrontierTooltip(tooltip, group) {
 
   const above = pointBox.top - tooltip.offsetHeight - gap;
   const below = pointBox.bottom + gap;
-  const viewportMaxTop = Math.max(8, window.innerHeight - tooltip.offsetHeight - 8);
+  // The page reserves this strip for the consent bar on a phone (#1475).
+  const reserved = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0;
+  const viewportBottom = window.innerHeight - reserved;
+  const viewportMaxTop = Math.max(8, viewportBottom - tooltip.offsetHeight - 8);
   let top =
     above >= 8
       ? above
-      : below + tooltip.offsetHeight <= window.innerHeight - 8
+      : below + tooltip.offsetHeight <= viewportBottom - 8
         ? below
         : Math.max(8, Math.min(pointBox.top - tooltip.offsetHeight / 2, viewportMaxTop));
   // The skyline scrolls horizontally on narrow screens; its tooltip must stay

@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from benchmark_radar.blog_shell import extract_site_chrome, render_page
+from benchmark_radar.site_bfe import write_bfe
 from benchmark_radar.site_not_found import not_found_page
 from benchmark_radar.site_pages import write_benchmark_pages
 from benchmark_radar.site_standalone import write_standalone_pages
@@ -128,8 +129,8 @@ parent.document.title = JSON.stringify(seen);
 """
 
 
-def test_phone_consent_bar_keeps_its_own_strip_of_the_screen(tmp_path):
-    """#1475: the banner hid a fifth of the screen, the footer, links and open panels.
+def _measure_on_phone(tmp_path, page, styles, scripts):
+    """Open a page with the consent bar in a phone-sized Chrome frame; return what it reports.
 
     Measured in a real browser, so the styles stay free to change.
     """
@@ -137,18 +138,12 @@ def test_phone_consent_bar_keeps_its_own_strip_of_the_screen(tmp_path):
     chrome = next(filter(None, map(shutil.which, names)), None)
     if chrome is None:
         pytest.skip("Chrome is not installed")
-    site = Path("site")
-    page = re.sub(
-        r"<script\b.*?</script>|<link\b[^>]*>",
-        "",
-        (site / "index.html").read_text(encoding="utf-8"),
-        flags=re.DOTALL,
-    )
-    styles = (site / "assets/styles.css").read_text(encoding="utf-8")
+    page = re.sub(r"<script\b.*?</script>|<link\b[^>]*>", "", page, flags=re.DOTALL)
     # The loader runs only on the live host; the frame has none.
-    loader = (site / "assets/clarity.js").read_text(encoding="utf-8")
+    loader = Path("site/assets/clarity.js").read_text(encoding="utf-8")
     loader = loader.replace("window.location.hostname", '"benchmark-radar.org"')
-    page += f"<style>{styles}</style><script>{loader}</script><script>{PHONE_PROBE}</script>"
+    page += f"<style>{styles}</style><script>{loader}</script>"
+    page += f'<script type="module">{scripts}</script>'
     # A frame gives the page a true phone width; a Chrome window has a minimum.
     outer = tmp_path / "phone.html"
     outer.write_text(
@@ -161,7 +156,9 @@ def test_phone_consent_bar_keeps_its_own_strip_of_the_screen(tmp_path):
             "--headless",
             "--no-sandbox",
             f"--user-data-dir={tmp_path / 'profile'}",
-            "--virtual-time-budget=5000",
+            # Headless Chrome draws no frames here, so a smooth scroll would never arrive.
+            "--disable-smooth-scrolling",
+            "--virtual-time-budget=20000",
             "--dump-dom",
             outer.as_uri(),
         ],
@@ -172,7 +169,17 @@ def test_phone_consent_bar_keeps_its_own_strip_of_the_screen(tmp_path):
     )
     title = re.search(r"<title>(.*?)</title>", result.stdout)
     assert title, result.stderr
-    seen = json.loads(html.unescape(title[1]))
+    return json.loads(html.unescape(title[1]))
+
+
+def _asset(name):
+    return Path("site/assets", name).read_text(encoding="utf-8")
+
+
+def test_phone_consent_bar_keeps_its_own_strip_of_the_screen(tmp_path):
+    """#1475: the banner hid a fifth of the screen, the footer, links and open panels."""
+    page = Path("site/index.html").read_text(encoding="utf-8")
+    seen = _measure_on_phone(tmp_path, page, _asset("styles.css"), PHONE_PROBE)
     # A strip along the bottom edge at every scroll position, well under the old fifth.
     assert seen["strip"] == [True, True, True]
     assert seen["share"] < 0.15
@@ -183,3 +190,47 @@ def test_phone_consent_bar_keeps_its_own_strip_of_the_screen(tmp_path):
     assert seen["unseenChoices"] == 0
     # design.md: every button is at least 44px high.
     assert len(seen["buttons"]) == 2 and min(seen["buttons"]) >= 44
+
+
+# Tap a chart point with the detail panel's place at several heights on the screen.
+BFE_PROBE = """
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+await pause(500);
+document.documentElement.style.scrollBehavior = "auto";
+const point = document.querySelector("[data-bfe-point]");
+const tap = () => point.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+const panelTop = () => document.getElementById("bfe-panel").getBoundingClientRect().top;
+const barTop = document.getElementById("analytics-consent").getBoundingClientRect().top;
+tap();
+await pause(1500);
+const place = panelTop() + scrollY;
+tap();
+const seen = {};
+for (const y of [barTop - 100, barTop - 40, barTop, barTop + 15, innerHeight]) {
+  scrollTo(0, place - y);
+  tap();
+  await pause(1500);
+  seen[Math.round(y - barTop)] = Math.round(barTop - panelTop());
+  tap();
+}
+parent.document.title = JSON.stringify(seen);
+"""
+
+
+def test_a_bfe_panel_never_opens_behind_the_phone_consent_bar(tmp_path):
+    """#1475: a tap on a chart point could open its details where nobody saw them."""
+    site = tmp_path / "site"
+    (site / "assets").mkdir(parents=True)
+    for name in ("index.html", "assets/app.js", "assets/bfe.js"):
+        shutil.copy(Path("site", name), site / name)
+    data = write_bfe(site, page_exists=lambda _: False)["data"].read_text(encoding="utf-8")
+    page = (site / "bfe/index.html").read_text(encoding="utf-8")
+    chart = re.sub(r"^import .*$", "", _asset("bfe.js"), flags=re.MULTILINE)
+    scripts = (
+        f"window.fetch = async () => new Response({json.dumps(data)});\n"
+        + _asset("touch-targets.js").replace("export function", "function")
+        + chart
+        + BFE_PROBE
+    )
+    shown = _measure_on_phone(tmp_path, page, _asset("styles.css") + _asset("bfe.css"), scripts)
+    assert len(shown) == 5 and min(shown.values()) >= 79, shown
