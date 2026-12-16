@@ -1167,7 +1167,7 @@ def test_a_malformed_openness_block_is_rejected(tmp_path, openness, message):
 
 def test_shipped_registry_changes_openness_for_reviewed_benchmarks_only():
     # The issue's count: on the shipped corpus, exactly the benchmarks with a
-    # reviewed block leave `unknown`, and today that is AI Professions alone.
+    # reviewed block leave `unknown`.
     from benchmark_radar.benchmark_scores import load_scores
     from benchmark_radar.catalog_reports import normalize_reports
 
@@ -1179,7 +1179,7 @@ def test_shipped_registry_changes_openness_for_reviewed_benchmarks_only():
         for record in records
         if record["openness"]["status"] != "unknown"
     }
-    assert changed == reviewed == {"ai_professions_prompt_benchmark"}
+    assert changed == reviewed == {"ai_professions_prompt_benchmark", "frontierai4s"}
 
 
 @pytest.mark.parametrize("placeholder", ["unknown", "none", "none_found", "other", "NOASSERTION"])
