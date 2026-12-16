@@ -14,6 +14,7 @@ from benchmark_radar.sources import (
     ConnectorPayloadError,
     collapse_batch_deposits,
     collection_method,
+    fetch_agent_studies,
     fetch_arxiv,
     fetch_brave,
     fetch_crossref,
@@ -129,6 +130,58 @@ def test_first_party_feeds_resolve_relative_entry_links(monkeypatch):
     # The entry's own id still identifies the item, so resolving the link does
     # not renumber records already recorded under the relative URL.
     assert items[0].source_id == "Relative Lab:/model-release"
+
+
+def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeypatch):
+    homepage = """
+    <a href="/studies/benchmarks/">Benchmarks</a>
+    <a href="/studies/companies/">Companies</a>
+    <a href="/studies/benchmarks/">duplicate</a>
+    """
+    payloads = {
+        "https://agentstudies.org/studies/benchmarks.json": {
+            "title": "Agent benchmarks",
+            "records": [
+                {
+                    "id": "alpha",
+                    "name": "AlphaBench",
+                    "summary": "An agent benchmark.",
+                    "publishDate": "2026-07-03",
+                    "updated": "2026-07-04",
+                    "sources": [{"title": "Paper", "url": "https://arxiv.org/abs/2607.00001"}],
+                    "authors": [{"name": "A. Researcher", "affiliations": ["Example U"]}],
+                }
+            ],
+        },
+        "https://agentstudies.org/studies/companies.json": {
+            "title": "AI evaluation companies",
+            "organizations": [{"id": "company"}],
+        },
+    }
+
+    monkeypatch.setattr("benchmark_radar.sources.get_text", lambda url, **_kwargs: homepage)
+    monkeypatch.setattr("benchmark_radar.sources.get_json", lambda url, **_kwargs: payloads[url])
+
+    items = fetch_agent_studies(
+        {
+            "index_url": "https://agentstudies.org/",
+            "study_title_keywords": ["benchmark"],
+            "_collection_now": datetime(2026, 7, 5, tzinfo=UTC),
+        },
+        datetime(2026, 7, 1, tzinfo=UTC),
+        1,
+    )
+
+    assert len(items) == 1
+    item = items[0]
+    assert item.source == "Agent Studies"
+    assert item.source_id == "benchmarks:alpha"
+    assert item.url == "https://agentstudies.org/studies/benchmarks/"
+    assert item.artifact_urls == ["https://arxiv.org/abs/2607.00001"]
+    assert item.authors == ["A. Researcher"]
+    assert item.organizations == ["Example U"]
+    assert item.source_tags == ["agent-studies:benchmarks"]
+    assert item.parser_version == "agent-studies-json/1"
 
 
 def test_first_party_feeds_require_any_narrows_broad_publishers(monkeypatch):
