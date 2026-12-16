@@ -75,33 +75,54 @@ def test_generated_reading_pages_share_consent_and_withdrawal(tmp_path):
         assert "Nothing loads until you accept" in " ".join(page.split())
 
 
-# Runs inside the phone-sized frame, at the end of the page.
+# Runs inside the phone-sized frame.
 PHONE_PROBE = """
-scrollTo({top: document.documentElement.scrollHeight, behavior: "instant"});
+const root = document.documentElement;
+root.style.scrollBehavior = "auto";
 const bar = document.getElementById("analytics-consent");
-const box = bar.getBoundingClientRect();
-const onTop = (cls) => {
-  const panel = document.body.appendChild(document.createElement("dialog"));
-  panel.className = cls;
-  panel.style.height = "100%";
-  panel.open = true;
-  const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-  panel.remove();
-  return hit === panel;
+const box = () => bar.getBoundingClientRect();
+const under = (el) => {
+  const r = el.getBoundingClientRect();
+  return r.bottom > box().top + 1 && r.top < box().bottom;
 };
-parent.document.title = JSON.stringify({
-  inView: box.top >= 0 && box.bottom <= innerHeight + 1,
-  footerCovered: document.querySelector("footer").getBoundingClientRect().bottom > box.top + 1,
-  buttons: [...bar.querySelectorAll("button")].map((b) => b.getBoundingClientRect().height),
-  panelsCovered: ["models-panel", "direction-focus is-open", "share-queue"].filter(
-    (cls) => !onTop(cls),
-  ),
-});
+const seen = { strip: [], focusUnderBar: 0, focused: 0 };
+for (const part of [0, 0.5, 1]) {
+  scrollTo(0, part * root.scrollHeight);
+  const { left, right, bottom } = box();
+  const gaps = [left, root.clientWidth - right, innerHeight - bottom];
+  seen.strip.push(gaps.every((gap) => Math.abs(gap) < 1));
+}
+seen.share = box().height / innerHeight;
+seen.footerCovered = under(document.querySelector("footer"));
+scrollTo(0, 0);
+for (const el of document.querySelectorAll("a[href], button")) {
+  if (bar.contains(el) || !el.checkVisibility()) continue;
+  el.focus();
+  seen.focused += 1;
+  if (under(el)) seen.focusUnderBar += 1;
+}
+const queue = document.createElement("dialog");
+queue.className = "share-queue";
+queue.open = true;
+const panels = [...document.querySelectorAll("#models-panel, #direction-focus"), queue];
+seen.panels = panels.length;
+seen.panelsCovered = panels.filter((el) => {
+  el.hidden = false;
+  el.classList.add("is-open");
+  el.style.height = "100%";
+  document.body.prepend(el);
+  const { x, y, width, height } = box();
+  const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+  el.remove();
+  return hit !== el;
+}).length;
+seen.buttons = [...bar.querySelectorAll("button")].map((b) => b.getBoundingClientRect().height);
+parent.document.title = JSON.stringify(seen);
 """
 
 
-def test_phone_consent_bar_covers_neither_the_footer_nor_an_opened_panel(tmp_path):
-    """#1475: the banner hid the end of every page and the last row of open panels.
+def test_phone_consent_bar_keeps_its_own_strip_of_the_screen(tmp_path):
+    """#1475: the banner hid a fifth of the screen, the footer, links and open panels.
 
     Measured in a real browser, so the styles stay free to change.
     """
@@ -145,8 +166,11 @@ def test_phone_consent_bar_covers_neither_the_footer_nor_an_opened_panel(tmp_pat
     title = re.search(r"<title>(.*?)</title>", result.stdout)
     assert title, result.stderr
     seen = json.loads(html.unescape(title[1]))
-    assert seen["inView"]
+    # A strip along the bottom edge at every scroll position, well under the old fifth.
+    assert seen["strip"] == [True, True, True]
+    assert seen["share"] < 0.15
     assert not seen["footerCovered"]
-    assert not seen["panelsCovered"]
+    assert seen["focused"] > 20 and seen["focusUnderBar"] == 0
+    assert seen["panels"] == 3 and seen["panelsCovered"] == 0
     # design.md: every button is at least 44px high.
     assert len(seen["buttons"]) == 2 and min(seen["buttons"]) >= 44

@@ -270,6 +270,12 @@ th {
    so the footer ends above it instead of under it. It stacks below the panels
    a reader opens (30 and up), or it would hide their last row. */
 @media (max-width: 600px) {
+  /* Keep that strip free while scrolling too, as the top padding does for the
+     header: a link reached with Tab must not stop under the bar. */
+  html:has(.analytics-consent) {
+    scroll-padding-bottom: 7rem;
+  }
+
   .analytics-consent {
     position: sticky;
     bottom: 0;
