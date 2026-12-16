@@ -377,6 +377,19 @@ source_documents:
     published: '2026-12-01'
     retrieved_at: '2026-12-10'
 
+  # Workgrade Wave 1 results report (#1568), immutable GitHub release v1.0.0
+  # (commit 2bd8e2b, published 2026-12-13), backed by the signed catalog at
+  # results/catalog.json and detailed on page 4 of Technical Report 1.0
+  # (report-2026-12-v1.0, 2026-12-13).
+  - id: workgrade_wave_1_v1_0_0_report
+    name: "Workgrade Wave 1 Results Report (v1.0.0, Utlyze)"
+    publisher: Utlyze
+    document_type: benchmark_leaderboard
+    url: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/v1.0.0/REPORT.md
+    benchmarks: [workgrade_wave_1]
+    published: 2026-12-13
+    retrieved_at: 2026-12-16
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2743,6 +2756,39 @@ benchmarks:
       and persona-macro averages have separate protocols. Stage 1
       inference, Rule B process success and persona gaps are different
       metrics and cannot share this benchmark's one metric identity.
+
+  # Requested in #1568 on behalf of Utlyze. Facts from https://workgrade.org/,
+  # https://workgrade.org/results/?study=core#scores,
+  # WorkgradeAI/workgrade-benchmarks tag v1.0.0 (REPORT.md and
+  # results/catalog.json, published 2026-12-13), and Technical Report 1.0
+  # (tag report-2026-12-v1.0, 2026-12-13, page 4), read on 2026-12-16.
+  - id: workgrade_wave_1
+    name: Workgrade Wave 1
+    aliases: ["Workgrade Wave 1", "Workgrade", "Workgrade Core Wave 1"]
+    domain: professional
+    url: https://workgrade.org/
+    # GitHub release v1.0.0 (2bd8e2b) and Technical Report 1.0 publication date.
+    released: 2026-12-13
+    caveat: >-
+      Utlyze's everyday-work benchmark covering 12 simulated scenarios, three
+      each across four suites (Finance & AR, Hospitality EQ, Construction, and
+      Dynamic Ops), drawn from 72 public development cases (the other 60 public
+      cases and 168 rotating private holdout cases are outside the Wave 1
+      table). Each score is the unweighted mean of the four suite scores in
+      points out of 100, not a percentage of jobs completed. The runner pairs
+      automated checks (arithmetic, required fields, recorded actions, final
+      state) with two blind judges from outside the tested model family per
+      response (350 runs, 700 blind judgments); approval or privacy violations
+      can force a zero. Results without tools (12 setups) and with tools (11
+      setups; Gemini 4 Carbon has no tools result) are kept under separate
+      protocols and cohorts and do not isolate a causal effect of tools because
+      model settings differ (Gemini 4 Neon ran at xhigh effort without tools
+      and high effort with tools). Qwen3.8-27B ran locally with MLX, and the
+      local Qwen 3.8 Flash Next (UD-Q4_K_XL) run used modified abliterated
+      Unsloth GGUF weights with thinking disabled despite the recorded high
+      effort tier. There is no human expert baseline, the simulated sample is
+      small with shared prompts, and results are author-published without
+      independent peer review.
 
 # Model cards, technical reports and release posts.
 #
