@@ -103,8 +103,11 @@ for (const el of document.querySelectorAll("a[href], button")) {
 }
 const queue = document.createElement("dialog");
 queue.className = "share-queue";
-queue.open = true;
-const panels = [...document.querySelectorAll("#models-panel, #direction-focus"), queue];
+// /cite/, /cli/ and /rubric/ ship their dialog open; it is no modal until app.js runs.
+const seeded = document.getElementById("rubric-dialog");
+seeded.dataset.seed = "";
+queue.open = seeded.open = true;
+const panels = [...document.querySelectorAll("#models-panel, #direction-focus"), queue, seeded];
 seen.panels = panels.length;
 seen.panelsCovered = panels.filter((el) => {
   el.hidden = false;
@@ -175,7 +178,7 @@ def test_phone_consent_bar_keeps_its_own_strip_of_the_screen(tmp_path):
     assert seen["share"] < 0.15
     assert not seen["footerCovered"]
     assert seen["focused"] > 20 and seen["focusUnderBar"] == 0
-    assert seen["panels"] == 3 and seen["panelsCovered"] == 0
+    assert seen["panels"] == 4 and seen["panelsCovered"] == 0
     # Behind a panel, a focused Accept or Decline must come into view.
     assert seen["unseenChoices"] == 0
     # design.md: every button is at least 44px high.
