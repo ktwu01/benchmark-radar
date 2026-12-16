@@ -264,6 +264,48 @@ th {
   cursor: pointer;
 }
 
+/* On a phone the floating card hid a fifth of the first screen and the end of
+   every page (#1475). Here it is a bottom bar. `sticky` keeps it in view, and
+   because it is the last element of the body it also takes up its own height,
+   so the footer ends above it instead of under it. It stacks below dialogs and
+   panels (20 and up), or it would hide their last row. */
+@media (max-width: 600px) {
+  /* Keep that strip free while scrolling too, as the top padding does for the
+     header: a link reached with Tab must not stop under the bar. */
+  html:has(.analytics-consent) {
+    scroll-padding-bottom: 7rem;
+  }
+
+  .analytics-consent {
+    position: sticky;
+    bottom: 0;
+    z-index: 19;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    max-width: none;
+    padding: 4px var(--space-3);
+    border-width: 1px 0 0;
+    border-radius: 0;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  /* Tab can still reach the bar behind an open panel. Nobody should accept or
+     decline unseen, so the bar comes to the front while it has the focus. */
+  .analytics-consent:focus-within {
+    z-index: 70;
+  }
+
+  .analytics-consent-actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .analytics-consent-actions button {
+    min-height: var(--control-height);
+  }
+}
+
 .brand-mark {
   position: relative;
   width: 42px;
