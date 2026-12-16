@@ -290,6 +290,12 @@ th {
     line-height: 1.35;
   }
 
+  /* Tab can still reach the bar behind an open panel. Nobody should accept or
+     decline unseen, so the bar comes to the front while it has the focus. */
+  .analytics-consent:focus-within {
+    z-index: 70;
+  }
+
   .analytics-consent-actions {
     flex-direction: column;
     gap: 4px;

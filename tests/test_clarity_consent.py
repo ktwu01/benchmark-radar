@@ -85,7 +85,7 @@ const under = (el) => {
   const r = el.getBoundingClientRect();
   return r.bottom > box().top + 1 && r.top < box().bottom;
 };
-const seen = { strip: [], focusUnderBar: 0, focused: 0 };
+const seen = { strip: [], focusUnderBar: 0, focused: 0, unseenChoices: 0 };
 for (const part of [0, 0.5, 1]) {
   scrollTo(0, part * root.scrollHeight);
   const { left, right, bottom } = box();
@@ -111,10 +111,14 @@ seen.panelsCovered = panels.filter((el) => {
   el.classList.add("is-open");
   el.style.height = "100%";
   document.body.prepend(el);
+  document.activeElement.blur();
   const { x, y, width, height } = box();
-  const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+  const top = () => document.elementFromPoint(x + width / 2, y + height / 2);
+  const covered = top() !== el;
+  bar.querySelector("button").focus();
+  if (!bar.contains(top())) seen.unseenChoices += 1;
   el.remove();
-  return hit !== el;
+  return covered;
 }).length;
 seen.buttons = [...bar.querySelectorAll("button")].map((b) => b.getBoundingClientRect().height);
 parent.document.title = JSON.stringify(seen);
@@ -172,5 +176,7 @@ def test_phone_consent_bar_keeps_its_own_strip_of_the_screen(tmp_path):
     assert not seen["footerCovered"]
     assert seen["focused"] > 20 and seen["focusUnderBar"] == 0
     assert seen["panels"] == 3 and seen["panelsCovered"] == 0
+    # Behind a panel, a focused Accept or Decline must come into view.
+    assert seen["unseenChoices"] == 0
     # design.md: every button is at least 44px high.
     assert len(seen["buttons"]) == 2 and min(seen["buttons"]) >= 44
