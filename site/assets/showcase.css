@@ -804,6 +804,15 @@
   }
 }
 
+/* The phone consent bar (styles.css) sits where the buy bar does. The hero and
+   the closing CTA have the same two buttons, so the buy bar waits for the
+   reader's answer instead of lying under the consent bar (#1475). */
+@media (max-width: 600px) {
+  body:has(> .analytics-consent) .sc-buybar {
+    display: none;
+  }
+}
+
 /* ---- CTA ---- */
 .sc-cta {
   display: grid;
