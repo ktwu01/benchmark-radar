@@ -139298,5 +139298,210 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Minghao Li",
+          "Ziqian Liu",
+          "Daqian Ding",
+          "Ziyu Mao",
+          "Xiangrui Yang",
+          "Si Qin",
+          "Tianyin Xu",
+          "Yiming Qiu"
+        ],
+        "blurb": "CloudGym is a new benchmark that tests cloud-management agents in live, shared infrastructure rather than isolated sandboxes.",
+        "blurb_zh": "CloudGym 是一个新的基准，用于在真实的共享基础设施而非隔离沙箱中测试云管理智能体。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-15T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "CloudGym: Can AI Agents Manage Shared Cloud Infrastructure?",
+        "url": "https://arxiv.org/abs/2612.19067"
+      },
+      {
+        "affiliations": [
+          "IBM Research"
+        ],
+        "authors": [
+          "Matan Orbach",
+          "Yoav Kantor",
+          "Ariel Gera",
+          "Assaf Toledo"
+        ],
+        "blurb": "SWE-KERNEL-BENCH is a new, periodically refreshed benchmark for graphics processing unit kernel optimization.",
+        "blurb_zh": "SWE-KERNEL-BENCH 是一个新的、定期刷新的图形处理器内核优化基准。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-15T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "SWE-KERNEL-BENCH: A Live Benchmark for GPU Kernel Generation",
+        "url": "https://arxiv.org/abs/2612.21630"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Anton Sokolov"
+        ],
+        "blurb": "Testing Context Compression for Long AI Agent Runs is a new benchmark that scores whether compression preserves the specific evidence an answer requires.",
+        "blurb_zh": "Testing Context Compression for Long AI Agent Runs 是一个新的基准，用于评估压缩是否保留了答案所需的特定证据。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-15T10:30:21+00:00",
+        "source": "DataCite",
+        "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+        "url": "https://doi.org/10.48550/arxiv.2612.22551"
+      },
+      {
+        "affiliations": [
+          "Biomedical Engineering Department, Faculty of Engineering, Capital University (Formerly Helwan University), Helwan, Egypt",
+          "College of Information Technology, Kingdom University, Riffa, Bahrain",
+          "Computer Science/Artificial Intelligence Programme, University of Hertfordshire Hosted by Global Academic Foundation, New Cairo, Egypt"
+        ],
+        "authors": [
+          "Lamees N. Mahmoud",
+          "Shafiq Ul Rehman",
+          "Bassam W. Aboshosha",
+          "Ibrahim Sadek"
+        ],
+        "blurb": "A new mpox skin-lesion benchmark groups related images before splitting and audits near-duplicates with perceptual hashes; it reports that a naive split left 33.3% of test-fold groups overlapping training.",
+        "blurb_zh": "一个新的 mpox 皮肤病变基准在划分数据前先对相关图像进行分组，并使用感知哈希审计近重复图像；其报告称，简单划分会导致测试折叠中 33.3% 的分组与训练数据重叠。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-15T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "A leakage-aware benchmark for monkeypox skin lesion classification",
+        "url": "https://doi.org/10.7717/peerj-cs.4177"
+      },
+      {
+        "affiliations": [
+          "Tsinghua University University of California, Berkeley The Hong Kong University of Science and Technology",
+          "Motphys Mohamed bin Zayed University of Artificial Intelligence"
+        ],
+        "authors": [
+          "Junzhe Wu",
+          "Mingrui Yu",
+          "Tiao Tan",
+          "Zheng Li",
+          "Jiaqi Sun",
+          "Bokui Chen",
+          "Xingxing Zuo",
+          "Hanqing Cui",
+          "Yufei Jia"
+        ],
+        "blurb": "EgoHOIR is a new system-level benchmark for recovering three-dimensional hand-object interactions from first-person video.",
+        "blurb_zh": "EgoHOIR 是一个新的系统级基准，用于从第一人称视频中恢复三维手物交互。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-15T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
+        "url": "https://arxiv.org/abs/2612.20864"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Kangjie Bao",
+          "Xiaojie Cai",
+          "Xintong Cai",
+          "Jiayi Chen",
+          "Junwei Chen",
+          "Yu Chen",
+          "Sikai Cheng",
+          "Yuhao Cheng",
+          "Jinquan Dai",
+          "Siyuan Feng",
+          "Bin Fu",
+          "Dayuan Fu",
+          "Qipeng Guo",
+          "Zhulin Hu",
+          "Yaxing Huang",
+          "Shuomeng Jia",
+          "Mohan Jiang",
+          "Yiming Jiang",
+          "Keyang Lei",
+          "Hongliang Li",
+          "Xuefeng Li",
+          "Zhaocheng Li",
+          "Yaling Liang",
+          "Dingyi Liu",
+          "Pengfei Liu",
+          "Xinghan Liu",
+          "Yixiu Liu",
+          "Pengrui Lu",
+          "Tiantian Mi",
+          "Yu Qiao",
+          "Yiwei Qin",
+          "Junhao Shi",
+          "Runzhou Shi",
+          "Jiadi Su",
+          "Ning Sun",
+          "Xiangchen Sun",
+          "Bohao Tang",
+          "Hanning Wang",
+          "Keqi Wang",
+          "Pan Wang",
+          "Shaojing Wang",
+          "Yishuo Wang",
+          "Zhixin Wang",
+          "Shenyu Wu",
+          "Muhang Xie",
+          "Tianze Xu",
+          "Lyumanshan Ye",
+          "Shun Ye",
+          "Hongche Yu",
+          "Junjie Yu",
+          "Ruisong Yuan",
+          "Jiashuo Zhang",
+          "Lantian Zhang",
+          "Ruihang Zhang",
+          "Bin Zhao",
+          "Chenyang Zhou",
+          "Wenhong Zhu",
+          "Zemu Zhu",
+          "Yumin Zhuang"
+        ],
+        "blurb": "The N3-266B-Base technical report describes a new pre-training data process in which researchers define quality standards for each pipeline and agents test and rebuild failing pipelines across more than 4,000 datasets, rather than relying only on filters and spot checks.",
+        "blurb_zh": "N3-266B-Base 技术报告介绍了一种新的预训练数据流程：研究人员为每条流水线定义质量标准，并由智能体在超过 4,000 个数据集中测试和重建未通过测试的流水线，而不是仅依赖过滤器和抽样检查。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-15T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus",
+        "url": "https://arxiv.org/abs/2612.19608"
+      }
+    ],
+    "date": "2026-12-16",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.19067",
+      "https://arxiv.org/abs/2612.21630",
+      "https://doi.org/10.48550/arxiv.2612.22551"
+    ]
+  },
   "since": "2026-12-14T00:49:59.881940+00:00"
 }
