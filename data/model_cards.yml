@@ -1141,12 +1141,15 @@ benchmarks:
       and documents; the agent harness, financial-data tools, and rubric-grader
       configuration are part of the score.
 
+  # Agents' Last Exam is UC Berkeley RDI's benchmark (arXiv 2606.05405, v1
+  # submitted 2026-06-03), not Humanity's Last Exam: the link and date it
+  # carried before were the `hle` entry's.
   - id: agents_last_exam
     name: Agents' Last Exam
     aliases: ["Agents' Last Exam", "ALE", "Agent's Last Exam", "ALE-CLI"]
     domain: coding_agent
-    url: https://lastexam.ai/
-    released: 2025-01-23
+    url: https://agents-last-exam.org/
+    released: 2026-06-03
     caveat: >-
       Multi-step agentic benchmark using Claude Code harness. Tool Search
       disabled. Scores depend on harness, reasoning effort, context length, and
@@ -2656,6 +2659,26 @@ benchmarks:
       whose main source is from 2026 than on older ones. The earlier Hugging
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
+
+  # Requested in #1504. Facts from the ALE Physics home page,
+  # https://ale-physics.org/, read on 2026-12-10. The site shows no model
+  # scores yet, so there are no score rows, and no release date, so there is
+  # no `released`. It is a track of Agents' Last Exam (agents-last-exam.org)
+  # but a separate problem set, so it is its own record.
+  - id: ale_physics
+    name: ALE Physics
+    aliases: ["ALE Physics", "ALE-Physics", "Agents' Last Exam Physics"]
+    domain: science
+    url: https://ale-physics.org/
+    caveat: >-
+      The physics track of Agents' Last Exam: complex, unsolved physics
+      problems that scientists propose and the ALE Physics team reviews. An
+      accepted problem is built into a full definition that sets what the
+      solver may use, what it must deliver and how the answer is judged, and
+      is published as a problem package with its designers' names and a DOI.
+      Current focus is questions testable today with calculations,
+      simulations or public data, and questions that lead to a new
+      experiment. No model results are published yet.
 
   # Requested in #1485: five Persona Bench siblings of AgentPersonaBench
   # (2610.04379, already in the catalog via claire-radar). Each keeps a source
