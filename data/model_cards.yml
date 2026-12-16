@@ -377,6 +377,23 @@ source_documents:
     published: '2026-12-01'
     retrieved_at: '2026-12-10'
 
+  # Workgrade Wave 1 results report (#1568), GitHub release tag v1.0.0
+  # (commit 2bd8e2b, published 2026-12-13; release is not GitHub-immutable
+  # and REPORT.md / scoring wording was later updated on main by Utlyze's
+  # 2026-12-14 correction in reports/2026-12/CORRECTION.md, commits 6018fc2f
+  # and 6c781567, while the original scores, Ed25519-signed catalog files at
+  # results/catalog.json and results/receipt-latest.json, and archived
+  # Technical Report 1.0 PDF at https://doi.org/10.5281/zenodo.25171141
+  # remain unchanged).
+  - id: workgrade_wave_1_v1_0_0_report
+    name: "Workgrade Wave 1 Results Report (v1.0.0, Utlyze)"
+    publisher: Utlyze
+    document_type: benchmark_leaderboard
+    url: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/v1.0.0/REPORT.md
+    benchmarks: [workgrade_wave_1]
+    published: 2026-12-13
+    retrieved_at: 2026-12-16
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2743,6 +2760,53 @@ benchmarks:
       and persona-macro averages have separate protocols. Stage 1
       inference, Rule B process success and persona gaps are different
       metrics and cannot share this benchmark's one metric identity.
+
+  # Requested in #1568 on behalf of Utlyze. Facts from https://workgrade.org/,
+  # https://workgrade.org/results/?study=core#scores,
+  # https://workgrade.org/methodology/, WorkgradeAI/workgrade-benchmarks tag
+  # v1.0.0 (REPORT.md, results/catalog.json, results/incidents.json,
+  # published 2026-12-13), Technical Report 1.0 (tag report-2026-12-v1.0,
+  # 2026-12-13, pages 4-5), and Utlyze's 2026-12-14 scoring correction
+  # (https://github.com/WorkgradeAI/workgrade-benchmarks/blob/main/reports/2026-12/CORRECTION.md,
+  # https://workgrade.org/reports/when-the-records-change/#correction, commits
+  # 6018fc2f and 6c781567), read on 2026-12-16.
+  - id: workgrade_wave_1
+    name: Workgrade Wave 1
+    aliases: ["Workgrade Wave 1", "Workgrade", "Workgrade Core Wave 1"]
+    domain: professional
+    url: https://workgrade.org/
+    # GitHub release v1.0.0 (2bd8e2b) and Technical Report 1.0 publication date.
+    released: 2026-12-13
+    caveat: >-
+      Utlyze's everyday-work benchmark covering 12 simulated scenarios, three
+      each across four suites (Finance & AR, Hospitality EQ, Construction, and
+      Dynamic Ops), drawn from 72 public development cases (the other 60 public
+      cases and 168 rotating private holdout cases are outside the Wave 1
+      table). Each score is the unweighted mean of the four suite scores in
+      points out of 100, not a percentage of jobs completed; points include
+      partial credit even on failed tasks (e.g., Qwen3.8-27B averaged 62.25
+      without tools while passing 1 of 12 first tries). The runner pairs
+      automated checks (arithmetic, required fields, recorded actions, final
+      state) with two blind judges from outside the tested model family per
+      response (350 runs, 700 blind judgments). Per Utlyze's 2026-12-14
+      scoring correction
+      (https://github.com/WorkgradeAI/workgrade-benchmarks/blob/main/reports/2026-12/CORRECTION.md;
+      https://workgrade.org/methodology/), a confirmed approval or privacy
+      (Lane C) breach in the reviewed Wave 1 runs fails the task and caps its
+      score at 49 out of 100 (a failed run can score lower, and a single
+      contested flag can incur a separate 10-point penalty); the automatic
+      zero-score rule applies only to the open practice invoice grader
+      (examples/invoice.mjs), not to the reviewed Wave 1 runs (correcting the
+      original v1.0.0/REPORT.md and Technical Report 1.0 pages 4-5 wording).
+      Results without tools (12 setups) and with tools (11 setups; Gemini 4
+      Carbon has no tools result) are kept under separate protocols and cohorts
+      and do not isolate a causal effect of tools because model settings differ
+      (Gemini 4 Neon ran at xhigh effort without tools and high effort with
+      tools). Qwen3.8-27B ran locally with MLX, and the local Qwen 3.8 Flash
+      Next (UD-Q4_K_XL) run used modified abliterated Unsloth GGUF weights with
+      thinking disabled despite the recorded high effort tier. There is no
+      human expert baseline, the simulated sample is small with shared prompts,
+      and results are author-published without independent peer review.
 
 # Model cards, technical reports and release posts.
 #
