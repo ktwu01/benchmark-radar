@@ -264,6 +264,29 @@ th {
   cursor: pointer;
 }
 
+/* On a phone the floating card hid a fifth of the first screen and the end of
+   every page (#1475). Here it is a bottom bar. `sticky` keeps it in view, and
+   because it is the last element of the body it also takes up its own height,
+   so the footer ends above it instead of under it. */
+@media (max-width: 600px) {
+  .analytics-consent {
+    position: sticky;
+    bottom: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    max-width: none;
+    padding: var(--space-2) var(--space-3);
+    border-width: 1px 0 0;
+    border-radius: 0;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .analytics-consent-actions {
+    flex-direction: column;
+  }
+}
+
 .brand-mark {
   position: relative;
   width: 42px;
