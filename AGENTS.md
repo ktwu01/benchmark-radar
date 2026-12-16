@@ -113,6 +113,8 @@ Applies to `README*`, `docs/**`, `.github/ISSUE_TEMPLATE/**`, `site/**`,
 
 ## Before opening a pull request
 
+- Before starting a PR, check open, closed, and merged pull requests to see
+  whether one already solves the issue. If so, do not open a duplicate.
 - A PR that adds a model card must also add every numeric score that card
   reports and that can be read with certainty to `data/benchmark_scores.yml`.
   Follow [`docs/sop-add-model-cards.md`](docs/sop-add-model-cards.md); a card
