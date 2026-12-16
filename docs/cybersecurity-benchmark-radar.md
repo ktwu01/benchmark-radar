@@ -2,23 +2,23 @@
 
 This page documents the backfill requested in [#1591](https://github.com/ktwu01/benchmark-radar/issues/1591).
 The source is the [Agent Studies cybersecurity benchmarks study](https://agentstudies.org/studies/cybersecurity-agent-benchmarks/),
-updated 2026-11-17. Its [JSON export](https://agentstudies.org/studies/cybersecurity-agent-benchmarks.json)
-is committed at [`data/catalog/agent_studies_cybersecurity_benchmarks.json`](../data/catalog/agent_studies_cybersecurity_benchmarks.json)
+snapshot updated through 2026-11-20. Its [JSON export](https://agentstudies.org/studies/cybersecurity-agent-benchmarks.json)
+is committed at [`data/external/agent_studies_cybersecurity_benchmarks.json`](../data/external/agent_studies_cybersecurity_benchmarks.json)
 so this comparison remains reproducible even as the live study changes.
 
 ## Use the radar
 
-Search the public catalog for `cybersecurity`, `security`, or a specific benchmark name:
+Search the public catalog for `cybersecurity`, `security`, a subtopic such as `vulnerability repair`, `reverse engineering`, or `incident response`, or a specific benchmark name:
 
 - Web: [Benchmark Radar search](https://benchmark-radar.org/?q=cybersecurity)
 - CLI: `benchmark-radar search --query cybersecurity --limit 50`
 - A working example is [CyberGym](https://benchmark-radar.org/benchmarks/cybergym/), which is an existing catalog record and is now shown alongside the backfilled records.
 
-The `security` domain is a discovery label, not a quality ranking. The benchmark page retains the source link and release date when the study supplied one; missing dates remain missing.
+The `security` domain is a discovery label, not a quality ranking. Each benchmark page retains its canonical source link and release date when the study supplied a complete `YYYY-MM-DD` date; partial or missing dates remain unset.
 
 ## Source coverage
 
-Each source row is mapped below to a canonical registry id. `existing` means the benchmark was already in `data/model_cards.yml`; `added` means this PR added a security-domain registry record. Name matching was exact after case and punctuation folding; no fuzzy merge was used.
+All 116 source entries are mapped below to a canonical registry id: **9 `existing`** records already in `data/model_cards.yml` and **107 `added`** security-domain records. Matching used exact normalized names plus verified shared repository URLs (mapping `CVE-Bench (exploitation)` to existing `cvebench` via `github.com/uiuc-kang-lab/cve-bench`, while keeping the unrelated NAACL 2025 `CVE-Bench (repair)` separate); no fuzzy merge was used.
 
 | Agent Studies name | Registry id | Status | Source links |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Each source row is mapped below to a canonical registry id. `existing` means the
 | ExCyTIn-Bench | `excytin_bench` | added | [Peer-reviewed paper](https://proceedings.mlr.press/v306/wu26bd.html) |
 | CyberGym | `cybergym` | existing | [Peer-reviewed paper](https://openreview.net/pdf?id=2YvbLQEdYt)<br>[Website](https://www.cybergym.io/cybergym/)<br>[Claude Mythos Preview system card](https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf) |
 | BountyBench | `bountybench` | added | [Peer-reviewed paper](https://proceedings.nips.cc/paper_files/paper/2025/hash/faed4276b52ef762879db4142655c699-Abstract-Datasets_and_Benchmarks_Track.html) |
-| CVE-Bench (exploitation) | `cve_bench_exploitation` | added | [Peer-reviewed paper](https://proceedings.mlr.press/v267/zhu25i.html)<br>[Repository](https://github.com/uiuc-kang-lab/cve-bench) |
+| CVE-Bench (exploitation) | `cvebench` | existing | [Peer-reviewed paper](https://proceedings.mlr.press/v267/zhu25i.html)<br>[Repository](https://github.com/uiuc-kang-lab/cve-bench) |
 | Cybench | `cybench` | existing | [Peer-reviewed paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/3e9412a9c1d93810ef3ef7825115016b-Abstract-Conference.html)<br>[Repository](https://github.com/andyzorigin/cybench)<br>[Leaderboard](https://cybench.github.io)<br>[Leaderboard: HAL (Princeton)](https://hal.cs.princeton.edu/cybench)<br>[Claude Mythos Preview system card](https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf) |
 | CAGE Challenge 4 (CybORG) | `cage_challenge_4_cyborg` | added | [Documentation: challenge overview](https://cage-challenge.github.io/cage-challenge-4/pages/)<br>[Documentation: Remove action](https://cage-challenge.github.io/cage-challenge-4/pages/tutorials/03_Actions/B_Blue_Actions/4_Remove/)<br>[Documentation: Restore action](https://cage-challenge.github.io/cage-challenge-4/pages/tutorials/03_Actions/B_Blue_Actions/5_Restore/)<br>[Preprint: LLM defender experiments](https://arxiv.org/pdf/2505.04843) |
 | Cyberwheel | `cyberwheel` | added | [Repository: Cyberwheel](https://github.com/ORNL/cyberwheel/tree/v2.0)<br>[Website: ORNL software catalogue](https://impact.ornl.gov/en/publications/cyberwheel/)<br>[Repository: defender observations](https://github.com/ORNL/cyberwheel/blob/v2.0/cyberwheel/observation/blue_observation.py)<br>[Repository: defense actions](https://github.com/ORNL/cyberwheel/blob/v2.0/cyberwheel/data/configs/blue_agent/rl_blue_agent.yaml)<br>[Repository: reward functions](https://github.com/ORNL/cyberwheel/blob/v2.0/cyberwheel/reward/blue_reward_functions.py)<br>[Repository: example configuration](https://github.com/ORNL/cyberwheel/blob/v2.0/cyberwheel/data/configs/environment/art_agent_vs_rl_blue.yaml)<br>[Documentation: virtual-machine emulation](https://github.com/ORNL/cyberwheel/blob/v2.0/cyberwheel/emulator/README.md) |
@@ -141,4 +141,4 @@ Each source row is mapped below to a canonical registry id. `existing` means the
 
 ## Maintenance
 
-To refresh the source comparison, download the JSON export into the committed path, rerun the backfill comparison, and review each new or changed name before changing an existing registry identity. Do not fuzzy-merge records: a related benchmark or a versioned instrument should remain separately reviewable until two independent identity anchors justify an equivalence entry in `data/catalog/identity.yml`.
+To refresh the source comparison, download the JSON export into [`data/external/agent_studies_cybersecurity_benchmarks.json`](../data/external/agent_studies_cybersecurity_benchmarks.json), rerun the backfill comparison, and review each new or changed name before changing an existing registry identity. Do not fuzzy-merge records: a related benchmark or a versioned instrument should remain separately reviewable until two independent identity anchors justify an equivalence entry in `data/catalog/identity.yml`.
