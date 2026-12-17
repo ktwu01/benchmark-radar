@@ -149,7 +149,6 @@ def _source_tree(tmp_path: Path, *, name: str = "Agent Workbench", day: int = 29
     )
     versions = tmp_path / "source" / "zenodo_versions.yml"
     write_zenodo_versions(versions, {"24538325": "23912714"}, ["23912715"])
-    links = tmp_path / "source" / "record_links.yml"
     request = {
         "source": "GitHub",
         "source_id": "example/agent-bench",
@@ -157,14 +156,10 @@ def _source_tree(tmp_path: Path, *, name: str = "Agent Workbench", day: int = 29
         "issue": 1497,
         "summary": "Evaluation for coding agents, as its author now describes it.",
     }
-    links.write_text(json.dumps({"records": [request]}), encoding="utf-8")
-    return QueryPaths(
-        index=index,
-        shards=shards,
-        snapshots=snapshots,
-        zenodo_versions=versions,
-        record_links=links,
+    (snapshots.parent / "record_links.yml").write_text(
+        json.dumps({"records": [request]}), encoding="utf-8"
     )
+    return QueryPaths(index=index, shards=shards, snapshots=snapshots, zenodo_versions=versions)
 
 
 def _release(tmp_path: Path, *, name: str = "Agent Workbench", day: int = 29):
@@ -902,19 +897,24 @@ def test_an_installed_dataset_groups_with_the_map_it_shipped(tmp_path: Path) -> 
     assert version_map.unresolved == {"23912715"}
 
 
-def test_an_installed_dataset_shows_the_description_an_author_asked_for(tmp_path: Path) -> None:
-    # #1497: the snapshot in the release keeps the source's text, so offline
-    # search needs the author's request shipped beside it.
+def test_offline_search_shows_the_description_an_author_asked_for(tmp_path: Path) -> None:
+    # #1497: snapshots keep the source's text, so search needs the author's
+    # request from beside them: in an installed release, and in a dataset named
+    # by its paths, whatever directory the command runs in.
     manifest, bundle, manifest_url = _release(tmp_path)
     remote = _Remote(manifest_url, manifest, bundle)
     store = DataStore(root=tmp_path / "home", manifest_url=manifest_url, urlopen=remote.urlopen)
     store.initialize()
-    paths = store.query_paths()
-    [snapshot] = paths.snapshots.glob("*.json")
+    installed = store.query_paths()
+    named = QueryPaths(
+        index=installed.index, shards=installed.shards, snapshots=installed.snapshots
+    )
+    [snapshot] = installed.snapshots.glob("*.json")
     assert "New evaluation for coding agents." in snapshot.read_text(encoding="utf-8")
-    service = QueryService(paths)
     wanted = "Evaluation for coding agents, as its author now describes it."
-    [found] = service.search("agent benchmark", scope="radar")["results"]
-    assert (found["description"], found["summary_issue"]) == (wanted, 1497)
-    [recent] = service.recent()["results"]
-    assert recent["summary"] == wanted
+    for paths in (installed, named):
+        service = QueryService(paths)
+        [found] = service.search("agent benchmark", scope="radar")["results"]
+        assert (found["description"], found["summary_issue"]) == (wanted, 1497)
+        [recent] = service.recent()["results"]
+        assert recent["summary"] == wanted

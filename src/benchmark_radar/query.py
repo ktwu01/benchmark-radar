@@ -126,11 +126,14 @@ class QueryPaths:
     snapshots: Path = DEFAULT_SNAPSHOT_DIR
     # Zenodo versions -> deposit (#1367); shipped in each data release.
     zenodo_versions: Path = DEFAULT_ZENODO_VERSIONS_PATH
-    # Descriptions authors asked for (#1497); shipped in each data release.
-    record_links: Path = DEFAULT_RECORD_LINKS_PATH
     data_version: str | None = None
     generated_at: str | None = None
     synced_at: str | None = None
+
+    @property
+    def record_links(self) -> Path:
+        """What authors asked to change (#1497): beside the snapshots, here and when installed."""
+        return self.snapshots.parent / DEFAULT_RECORD_LINKS_PATH.name
 
 
 def _read_object(path: Path, *, label: str) -> dict[str, Any]:

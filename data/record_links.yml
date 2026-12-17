@@ -52,9 +52,10 @@ records:
       Human-verified Arabic–Malay benchmark for evaluating RAG faithfulness across
       Quran and Wikipedia domains 1,140 QA pairs, retrieval + LLM-judge evaluation,
       and an AI-assisted second-pass consistency check, alongside human calibration on
-      a 120-item subset. Licensed per file: CC BY 4.0 (Arabic Quran), CC BY-NC 4.0
-      (Malay Quran, with no license granted over the Basmeih translation text), and
-      CC BY-SA 4.0 (Wikipedia).
+      a 120-item subset. Questions, answers and labels are licensed per file: CC BY
+      4.0 (Arabic Quran), CC BY-NC 4.0 (Malay Quran, with no license granted over the
+      Basmeih translation text), and CC BY-SA 4.0 (Wikipedia). The source texts keep
+      their own licenses.
     links:
       - label: "Per-file data license"
         url: https://github.com/Akramtaha98/AM-RAGBench-benchmark/blob/main/docs/DATA_LICENSE.md
