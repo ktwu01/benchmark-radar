@@ -2086,8 +2086,6 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         "watchlist_note",
         "record_identity",
         "deposit_records",
-        # Where the result card links the record's own page (#1450).
-        "record_path",
     }
     observations = [
         {key: item[key] for key in searchable_fields if key in item}
@@ -2175,14 +2173,15 @@ def mark_zenodo_deposits(dashboard: dict[str, Any]) -> int:
     )
 
 
-def link_record_pages(dashboard: dict[str, Any]) -> None:
-    """Give every item the address of its record's page (#1450).
+def link_record_pages(dashboard: dict[str, Any], rows: list[dict[str, Any]]) -> None:
+    """Give every item and search row the address of its record's page (#1450).
 
     An address can carry a hash that only the whole archive decides, so the
     browser reads it instead of working it out.
     """
-    rows = dashboard_search_index(dashboard)["observations"]
     paths = {source_record_key(row): f"{RECORDS_PATH}{slug}/" for slug, row in assign_slugs(rows)}
+    for row in rows:
+        row["record_path"] = paths[source_record_key(row)]
     for day in dashboard.get("days") or []:
         for item in day.get("evidence_items") or []:
             item["record_path"] = paths[source_record_key(item)]
@@ -2222,7 +2221,8 @@ def rebuild_dashboard(
     # normalize-catalog writes the index beside the shard directory.
     attach_catalog_cards(value, benchmark_shard_dir.parent / "benchmark-index.json")
     mark_zenodo_deposits(value)
-    link_record_pages(value)
+    search_rows = dashboard_search_index(value)["observations"]
+    link_record_pages(value, search_rows)
     # Compact JSON avoids ~150 MB of indentation whitespace on radar.json (#1608)
     # while preserving the complete schema for export-hf and external downloads.
     _write_json(output, value, indent=None)
@@ -2253,7 +2253,6 @@ def rebuild_dashboard(
     write_day_payloads(output, value, payload_revision=payload_revision)
     write_graph_payload(output, value, graph, payload_revision=payload_revision)
     search_path = output.with_name(f"{output.stem}-search{output.suffix}")
-    search_rows = dashboard_search_index(value)["observations"]
     write_search_index(search_path, value, search_rows, payload_revision=payload_revision)
     # The record-count badge lives beside radar.json so it deploys with the same
     # dashboard build and can never report a corpus newer than the page it sits

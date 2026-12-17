@@ -189,8 +189,8 @@ def test_every_item_names_the_page_written_for_its_record(tmp_path):
             ),
         ]
     }
-    link_record_pages(dashboard)
     rows = dashboard_search_index(dashboard)["observations"]
+    link_record_pages(dashboard, rows)
     assert len(rows) == 4
     write_record_pages(rows, tmp_path)
     # A search over one day or the past 30 days reads the days, not the index.
