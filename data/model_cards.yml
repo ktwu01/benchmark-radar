@@ -51,42 +51,42 @@ schema_version: 1
 
 # Source documents for score extraction (non-card sources)
 source_documents:
-      - id: mercor_harvey_lab_leaderboard_2026_12_17
-        name: Harvey LAB leaderboard (Mercor APEX partner benchmark)
-        publisher: Mercor
-        document_type: benchmark_leaderboard
-        url: https://www.mercor.com/apex/partner-benchmarks/harvey-lab-leaderboard/
-        benchmarks: [harvey_lab]
-        retrieved_at: 2026-12-17
-      - id: mercor_apex_accounting_leaderboard_2026_12_17
-        name: APEX-Accounting (AccountingBench) leaderboard (Mercor APEX, Ramp)
-        publisher: Mercor
-        document_type: benchmark_leaderboard
-        url: https://www.mercor.com/apex/apex-accounting-leaderboard/
-        benchmarks: [apex_accounting]
-        retrieved_at: 2026-12-17
-      - id: mercor_physical_engineering_last_exam_leaderboard_2026_12_17
-        name: Physical-Engineering's Last Exam leaderboard (Mercor APEX partner benchmark)
-        publisher: Mercor
-        document_type: benchmark_leaderboard
-        url: https://www.mercor.com/apex/physical-engineerings-last-exam-leaderboard/
-        benchmarks: [physical_engineering_s_last_exam]
-        retrieved_at: 2026-12-17
-      - id: mercor_frontiercode_1_1_leaderboard_2026_12_17
-        name: FrontierCode 1.1 leaderboard (Mercor APEX partner benchmark)
-        publisher: Mercor
-        document_type: benchmark_leaderboard
-        url: https://www.mercor.com/apex/frontiercode-11-leaderboard/
-        benchmarks: [frontiercode_1_1]
-        retrieved_at: 2026-12-17
-      - id: mercor_tau3_banking_leaderboard_2026_12_17
-        name: tau3-Banking leaderboard (Mercor APEX partner benchmark)
-        publisher: Mercor
-        document_type: benchmark_leaderboard
-        url: https://www.mercor.com/apex/tau3-banking-leaderboard/
-        benchmarks: [tau3_banking]
-        retrieved_at: 2026-12-17
-  - id: gobench_llm_results_2026_10_19
+- id: mercor_harvey_lab_leaderboard_2026_12_17
+  name: Harvey LAB leaderboard (Mercor APEX partner benchmark)
+  publisher: Mercor
+  document_type: benchmark_leaderboard
+  url: https://www.mercor.com/apex/partner-benchmarks/harvey-lab-leaderboard/
+  benchmarks: [harvey_lab]
+  retrieved_at: 2026-12-17
+- id: mercor_apex_accounting_leaderboard_2026_12_17
+  name: APEX-Accounting (AccountingBench) leaderboard (Mercor APEX, Ramp)
+  publisher: Mercor
+  document_type: benchmark_leaderboard
+  url: https://www.mercor.com/apex/apex-accounting-leaderboard/
+  benchmarks: [apex_accounting]
+  retrieved_at: 2026-12-17
+- id: mercor_physical_engineering_last_exam_leaderboard_2026_12_17
+  name: Physical-Engineering's Last Exam leaderboard (Mercor APEX partner benchmark)
+  publisher: Mercor
+  document_type: benchmark_leaderboard
+  url: https://www.mercor.com/apex/physical-engineerings-last-exam-leaderboard/
+  benchmarks: [physical_engineering_s_last_exam]
+  retrieved_at: 2026-12-17
+- id: mercor_frontiercode_1_1_leaderboard_2026_12_17
+  name: FrontierCode 1.1 leaderboard (Mercor APEX partner benchmark)
+  publisher: Mercor
+  document_type: benchmark_leaderboard
+  url: https://www.mercor.com/apex/frontiercode-11-leaderboard/
+  benchmarks: [frontiercode_1_1]
+  retrieved_at: 2026-12-17
+- id: mercor_tau3_banking_leaderboard_2026_12_17
+  name: tau3-Banking leaderboard (Mercor APEX partner benchmark)
+  publisher: Mercor
+  document_type: benchmark_leaderboard
+  url: https://www.mercor.com/apex/tau3-banking-leaderboard/
+  benchmarks: [tau3_banking]
+  retrieved_at: 2026-12-17
+- id: gobench_llm_results_2026_10_19
     name: GoBench Track 1-3 LLM comparison tables (2026-10-19)
     publisher: Roland Gao
     document_type: benchmark_leaderboard
