@@ -28,6 +28,7 @@ from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
 from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
+from .describe import decode_entities, plain_summary
 from .feed import SITE_URL
 from .search_index import source_record_key
 from .site_seo import SITEMAP_NAMESPACE
@@ -149,10 +150,15 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
         facts.append(("Link", f'<a href="{_esc(url)}" rel="nofollow">{_esc(url)}</a>'))
     if item.get("source"):
         facts.append(("Found by", _esc(item["source"])))
-    authors = [str(name) for name in item.get("authors") or [] if name]
+    # Names decoded as the card's compactNames decodes them (#1626).
+    authors = [decode_entities(name).strip() for name in item.get("authors") or [] if name]
+    authors = [name for name in authors if name]
     if authors:
         facts.append(("Authors", _esc(", ".join(authors))))
-    organizations = [str(name) for name in item.get("organizations") or [] if name]
+    organizations = [
+        decode_entities(name).strip() for name in item.get("organizations") or [] if name
+    ]
+    organizations = [name for name in organizations if name]
     if organizations:
         facts.append(("Organizations", _esc(", ".join(organizations))))
     categories = [str(name) for name in item.get("categories") or [] if name]
@@ -254,8 +260,9 @@ def _record_cite_box(title: str, canonical: str, snapshot: str | None) -> str:
 
 
 def page_html(slug: str, item: dict[str, Any]) -> str:
-    title = str(item.get("title") or item.get("source_id") or slug)
-    summary = str(item.get("summary") or "").strip()
+    # Decoded as the browser decodes the same record's card (#1626).
+    title = decode_entities(item.get("title") or item.get("source_id") or slug)
+    summary = plain_summary(item.get("summary"))
     source = str(item.get("source") or "a discovery source")
     description = _clip(summary or f"{title}, found by {source}. Indexed by Benchmark Radar.")
     canonical = canonical_url(slug)
@@ -400,7 +407,7 @@ def _directory_pages(assigned: list[tuple[str, dict[str, Any]]]) -> list[tuple[s
     for slug, item in assigned:
         source_slug = slug.split("/", 1)[0]
         names.setdefault(source_slug, str(item.get("source") or source_slug))
-        title = str(item.get("title") or item.get("source_id") or slug)
+        title = decode_entities(item.get("title") or item.get("source_id") or slug)
         by_source.setdefault(source_slug, []).append((title, f"{RECORDS_PATH}{slug}/"))
     pages: list[tuple[str, str]] = []
     sources = sorted(by_source, key=lambda key: (-len(by_source[key]), key))
@@ -470,7 +477,7 @@ def _prefix_pages(
     shown: dict[str, str] = {}
     for slug, item in assigned:
         parts = slug.split("/")
-        title = str(item.get("title") or item.get("source_id") or slug)
+        title = decode_entities(item.get("title") or item.get("source_id") or slug)
         source_id = str(item.get("source_id") or "")
         id_parts = [part for part in source_id.split("/") if part]
         feed_name, separator, _ = source_id.partition(":")
