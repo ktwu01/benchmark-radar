@@ -22055,6 +22055,755 @@ results:
     value: 0.0
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+  # roboclock Table 5 constraint groups: the A (Temporal Window, 19 tasks),
+  # B (Event-Reactive, 24) and C (Throughput, 17) LTSR columns behind the
+  # Overall rows above, same models and interface. Each model's Overall
+  # equals (19A + 24B + 17C) / 60 to one decimal.
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: Gemini 4 Argon
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 10.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: Gemini 4 Argon
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 12.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: Gemini 4 Argon
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 5.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 1.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 4.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: Gemma 4 26B-A4B
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: Gemma 4 26B-A4B
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: Gemma 4 26B-A4B
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: Qwen 3.8 Flash Next
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: Qwen 3.8 Flash Next
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: Qwen 3.8 Flash Next
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: Qwen3.5-4B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: Qwen3.5-4B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: Qwen3.5-4B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: Muse Glimmer-30B
+    organization: Meta
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: Muse Glimmer-30B
+    organization: Meta
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: Muse Glimmer-30B
+    organization: Meta
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; A LTSR column of Table 5"
+    model: DeepSeek-V4.1-Flash
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; B LTSR column of Table 5"
+    model: DeepSeek-V4.1-Flash
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR, latency charged at A100 speed with speculative decoding (open-weight) or API latency; C LTSR column of Table 5"
+    model: DeepSeek-V4.1-Flash
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_text_only
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface, text-only reference that receives no images; LTSR; A LTSR column of Table 5"
+    model: GLM-5.3
+    organization: Z.ai
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_text_only
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface, text-only reference that receives no images; LTSR; B LTSR column of Table 5"
+    model: GLM-5.3
+    organization: Z.ai
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_text_only
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface, text-only reference that receives no images; LTSR; C LTSR column of Table 5"
+    model: GLM-5.3
+    organization: Z.ai
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 5 group C: Throughput, 17 tasks"
+  # roboclock Table 4: Qwen3.8-27B through eight other agent frameworks or
+  # interfaces, with a shared budget of 100 model calls per episode. Its
+  # Tool-augmented EEF row equals Table 5's Qwen3.8-27B row in every
+  # column, so it is the same 60-task Easy setting and is not repeated. Every
+  # other framework scores 0.0 LTSR in A, B, C and Overall.
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; PyRUA-Lean agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; Overall LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; PyRUA-Lean agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; A LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; PyRUA-Lean agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; B LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; PyRUA-Lean agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; C LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; RPent agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; Overall LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; RPent agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; A LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; RPent agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; B LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; RPent agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; C LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; HexaShell agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; Overall LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; HexaShell agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; A LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; HexaShell agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; B LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; HexaShell agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; C LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; PhysicalRSI agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; Overall LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; PhysicalRSI agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; A LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; PhysicalRSI agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; B LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; PhysicalRSI agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; C LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; uni-robot-agent agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; Overall LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; uni-robot-agent agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; A LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; uni-robot-agent agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; B LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; uni-robot-agent agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; C LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; SenseNova-RoboRSI agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; Overall LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; SenseNova-RoboRSI agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; A LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; SenseNova-RoboRSI agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; B LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; SenseNova-RoboRSI agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; C LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; Agent-as-Policy agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; Overall LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Agent-as-Policy agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; A LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Agent-as-Policy agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; B LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Agent-as-Policy agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; C LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_60
+    protocol: "Easy level, all 60 tasks, 10 seeds per task; EEF agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; Overall LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; EEF agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; A LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; EEF agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; B LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; EEF agent framework/interface, 100 model calls per episode; LTSR, latency charged at A100 speed with speculative decoding; C LTSR column of Table 4"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 4 group C: Throughput, 17 tasks"
   # roboclock end-to-end policies: Table 2 of arXiv 2611.32233v1, the Overall
   # LTSR column, macro-averaged over the 60 tasks, latency on eight A100s.
   # "RoboDojo checkpoint" rows are the released checkpoints with no
@@ -22184,6 +22933,585 @@ results:
     value: 0.0
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+  # roboclock Table 2 constraint groups: the A (Temporal Window, 19 tasks),
+  # B (Event-Reactive, 24) and C (Throughput, 17) LTSR columns behind the
+  # end-to-end policies' Overall rows above. Each Overall matches
+  # (19A + 24B + 17C) / 60 within the rounding of the group means.
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_released
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "WALL-OSS-1.0-lite (RoboDojo checkpoint)"
+    organization: Andy Zhai et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_released
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "WALL-OSS-1.0-lite (RoboDojo checkpoint)"
+    organization: Andy Zhai et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_released
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "WALL-OSS-1.0-lite (RoboDojo checkpoint)"
+    organization: Andy Zhai et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_released
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "Galaxea G0.5 (RoboDojo checkpoint)"
+    organization: Yicheng Liu et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_released
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "Galaxea G0.5 (RoboDojo checkpoint)"
+    organization: Yicheng Liu et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_released
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "Galaxea G0.5 (RoboDojo checkpoint)"
+    organization: Yicheng Liu et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_released
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "VPP2 (RoboDojo checkpoint)"
+    organization: Yanjiang Guo et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_released
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "VPP2 (RoboDojo checkpoint)"
+    organization: Yanjiang Guo et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_released
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "VPP2 (RoboDojo checkpoint)"
+    organization: Yanjiang Guo et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_released
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "Awomo-0.5 (RoboDojo checkpoint)"
+    organization: Westlake University
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_released
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "Awomo-0.5 (RoboDojo checkpoint)"
+    organization: Westlake University
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_released
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "Awomo-0.5 (RoboDojo checkpoint)"
+    organization: Westlake University
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_released
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "π0.5 (RoboDojo checkpoint)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_released
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "π0.5 (RoboDojo checkpoint)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_released
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "π0.5 (RoboDojo checkpoint)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_finetuned
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "π0.5 (fine-tuned on RoboClock)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 5.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_finetuned
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "π0.5 (fine-tuned on RoboClock)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 16.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_finetuned
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "π0.5 (fine-tuned on RoboClock)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_released
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "X-VLA (RoboDojo checkpoint)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_released
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "X-VLA (RoboDojo checkpoint)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_released
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "X-VLA (RoboDojo checkpoint)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_finetuned
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "X-VLA (fine-tuned on RoboClock)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 6.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_finetuned
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "X-VLA (fine-tuned on RoboClock)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 6.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_finetuned
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "X-VLA (fine-tuned on RoboClock)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_released
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "InternW0-Δ (RoboDojo checkpoint)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_released
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "InternW0-Δ (RoboDojo checkpoint)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_released
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "InternW0-Δ (RoboDojo checkpoint)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_finetuned
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "InternW0-Δ (fine-tuned on RoboClock)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 1.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_finetuned
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "InternW0-Δ (fine-tuned on RoboClock)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 4.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_finetuned
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "InternW0-Δ (fine-tuned on RoboClock)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_released
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "OpenWAM-α (RoboDojo checkpoint)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_released
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "OpenWAM-α (RoboDojo checkpoint)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_released
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "OpenWAM-α (RoboDojo checkpoint)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19_policy_finetuned
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; A LTSR column of Table 2"
+    model: "OpenWAM-α (fine-tuned on RoboClock)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 1.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24_policy_finetuned
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; B LTSR column of Table 2"
+    model: "OpenWAM-α (fine-tuned on RoboClock)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 8.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17_policy_finetuned
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; C LTSR column of Table 2"
+    model: "OpenWAM-α (fine-tuned on RoboClock)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 group C: Throughput, 17 tasks"
+  # roboclock Table 3: the same eight policies on the 45 tasks used for
+  # fine-tuning (seen) and the 15 held out (unseen). Each Table 2 Overall
+  # matches (45 seen + 15 unseen) / 60.
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_seen_45_policy_released
+    protocol: "Easy level, 45 seen tasks (the 45 used for fine-tuning), 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Seen (45) LTSR column of Table 3"
+    model: "π0.5 (RoboDojo checkpoint)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 45 seen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_unseen_15_policy_released
+    protocol: "Easy level, 15 unseen tasks (the 15 held out from fine-tuning), 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Unseen (15) LTSR column of Table 3"
+    model: "π0.5 (RoboDojo checkpoint)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 15 unseen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_seen_45_policy_finetuned
+    protocol: "Easy level, 45 seen tasks (the 45 used for fine-tuning), 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Seen (45) LTSR column of Table 3"
+    model: "π0.5 (fine-tuned on RoboClock)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 11.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 45 seen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_unseen_15_policy_finetuned
+    protocol: "Easy level, 15 unseen tasks (the 15 held out from fine-tuning), 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Unseen (15) LTSR column of Table 3"
+    model: "π0.5 (fine-tuned on RoboClock)"
+    organization: Kevin Black et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 15 unseen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_seen_45_policy_released
+    protocol: "Easy level, 45 seen tasks (the 45 used for fine-tuning), 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Seen (45) LTSR column of Table 3"
+    model: "X-VLA (RoboDojo checkpoint)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 45 seen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_unseen_15_policy_released
+    protocol: "Easy level, 15 unseen tasks (the 15 held out from fine-tuning), 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Unseen (15) LTSR column of Table 3"
+    model: "X-VLA (RoboDojo checkpoint)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 15 unseen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_seen_45_policy_finetuned
+    protocol: "Easy level, 45 seen tasks (the 45 used for fine-tuning), 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Seen (45) LTSR column of Table 3"
+    model: "X-VLA (fine-tuned on RoboClock)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 6.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 45 seen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_unseen_15_policy_finetuned
+    protocol: "Easy level, 15 unseen tasks (the 15 held out from fine-tuning), 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Unseen (15) LTSR column of Table 3"
+    model: "X-VLA (fine-tuned on RoboClock)"
+    organization: Jinliang Zheng et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 1.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 15 unseen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_seen_45_policy_released
+    protocol: "Easy level, 45 seen tasks (the 45 used for fine-tuning), 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Seen (45) LTSR column of Table 3"
+    model: "InternW0-Δ (RoboDojo checkpoint)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 45 seen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_unseen_15_policy_released
+    protocol: "Easy level, 15 unseen tasks (the 15 held out from fine-tuning), 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Unseen (15) LTSR column of Table 3"
+    model: "InternW0-Δ (RoboDojo checkpoint)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 15 unseen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_seen_45_policy_finetuned
+    protocol: "Easy level, 45 seen tasks (the 45 used for fine-tuning), 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Seen (45) LTSR column of Table 3"
+    model: "InternW0-Δ (fine-tuned on RoboClock)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 45 seen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_unseen_15_policy_finetuned
+    protocol: "Easy level, 15 unseen tasks (the 15 held out from fine-tuning), 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Unseen (15) LTSR column of Table 3"
+    model: "InternW0-Δ (fine-tuned on RoboClock)"
+    organization: Xingyu Miao et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 15 unseen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_seen_45_policy_released
+    protocol: "Easy level, 45 seen tasks (the 45 used for fine-tuning), 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Seen (45) LTSR column of Table 3"
+    model: "OpenWAM-α (RoboDojo checkpoint)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 45 seen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_unseen_15_policy_released
+    protocol: "Easy level, 15 unseen tasks (the 15 held out from fine-tuning), 10 seeds per task; end-to-end policy, released RoboDojo checkpoint without fine-tuning; LTSR macro-averaged over tasks, latency on eight A100s; Unseen (15) LTSR column of Table 3"
+    model: "OpenWAM-α (RoboDojo checkpoint)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 15 unseen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_seen_45_policy_finetuned
+    protocol: "Easy level, 45 seen tasks (the 45 used for fine-tuning), 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Seen (45) LTSR column of Table 3"
+    model: "OpenWAM-α (fine-tuned on RoboClock)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 5.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 45 seen tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_unseen_15_policy_finetuned
+    protocol: "Easy level, 15 unseen tasks (the 15 held out from fine-tuning), 10 seeds per task; end-to-end policy fine-tuned by the RoboClock authors (3 epochs, 610 oracle demonstrations from 45 tasks, 15 held out); LTSR macro-averaged over tasks, latency on eight A100s; Unseen (15) LTSR column of Table 3"
+    model: "OpenWAM-α (fine-tuned on RoboClock)"
+    organization: Yuran Wang et al.
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3: 15 unseen tasks"
   # roboclock beyond the two main tables (review on #1528). The paper's
   # appendix reports more LTSR in the same metric, under conditions the main
   # rows do not cover; each condition has its own instrument or protocol.
