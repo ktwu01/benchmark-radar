@@ -67,6 +67,7 @@ const SOURCE_DISPLAY_NAMES = {
   semantic_scholar: "Semantic Scholar",
   github_releases: "GitHub Release",
   first_party_feeds: "First-party feed",
+  agent_studies: "Agent Studies",
   openalex: "OpenAlex",
   brave: "Brave Web",
   xbsleepy: "XBsleepy",

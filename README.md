@@ -39,7 +39,7 @@ Researchers and evaluation engineers from these institutions viewed/using it for
 
 I kept running into new benchmarks while doing benchmark research, so I built a
 crawler that continuously collects benchmark-related signals from across the
-web. It pulls evidence from 41 public sources every day, and keeps updating.
+web. It pulls evidence from 42 public sources every day, and keeps updating.
 
 **Find a benchmark in seconds, then see how model scores change over time. Click
 the GIF below to watch SWE-bench Verified move toward saturation.**
@@ -213,7 +213,7 @@ benchmark catalog, mentions in model cards and technical reports, and score
 histories. It retains source identities and citations so readers can inspect
 candidate benchmarks and their evaluation evidence.
 
-Daily discovery draws on 41 sources: 17 direct connectors and 24 first-party
+Daily discovery draws on 42 sources: 18 direct connectors and 24 first-party
 research and engineering feeds. The catalog collects source records from six
 benchmark catalogs, with numeric score observations on the records that carry
 them. The project publishes the web dashboard with a benchmark leaderboard, a

@@ -856,6 +856,7 @@ BACKFILL_SOURCES = {
     "crossref",
     "datacite",
     "openaire",
+    "agent_studies",
 }
 
 

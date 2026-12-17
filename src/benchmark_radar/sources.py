@@ -9,6 +9,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin, urlsplit
@@ -213,6 +214,140 @@ def fetch_first_party_feeds(config: dict[str, Any], since: datetime, limit: int)
         key=lambda item: (item.updated_at or item.published_at, item.source_id),
         reverse=True,
     )[:limit]
+
+
+class _AgentStudiesLinkParser(HTMLParser):
+    """Collect study links from Agent Studies' public index page."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.links: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag != "a":
+            return
+        href = dict(attrs).get("href") or ""
+        match = re.fullmatch(r"/studies/([^/]+)/", href)
+        if match and match.group(1) not in self.links:
+            self.links.append(match.group(1))
+
+
+def _agent_studies_date(value: Any) -> datetime | None:
+    """Parse Agent Studies' ISO dates, including its year-month result dates."""
+    text = str(value or "").strip()
+    if re.fullmatch(r"\d{4}-\d{2}", text):
+        text += "-01"
+    return _optional_date(text)
+
+
+def fetch_agent_studies(
+    config: dict[str, Any],
+    since: datetime,
+    limit: int,
+) -> list[RadarItem]:
+    """Import benchmark records from every benchmark study on Agent Studies."""
+    index_url = str(config.get("index_url") or "https://agentstudies.org/").strip()
+    study_terms = [
+        str(term).casefold()
+        for term in config.get("study_title_keywords", ["benchmark"])
+        if str(term).strip()
+    ]
+    html = get_text(index_url, **_request_options(config))
+    parser = _AgentStudiesLinkParser()
+    parser.feed(html)
+    if not parser.links:
+        raise ConnectorPayloadError("Agent Studies index contains no study links")
+
+    found: dict[str, RadarItem] = {}
+    for slug in parser.links:
+        study_url = urljoin(index_url, f"/studies/{slug}/")
+        payload = _payload_dict(
+            get_json(f"{study_url.rstrip('/')}.json", **_request_options(config)),
+            "Agent Studies",
+        )
+        title = str(payload.get("title") or "").strip()
+        if not title or (study_terms and not any(term in title.casefold() for term in study_terms)):
+            continue
+        records = payload.get("records")
+        if not isinstance(records, list) or not all(isinstance(row, dict) for row in records):
+            continue
+        for row in records:
+            record_id = str(row.get("id") or "").strip()
+            name = str(row.get("name") or "").strip()
+            if not record_id or not name:
+                continue
+            latest = row.get("latestResults")
+            latest = latest if isinstance(latest, dict) else {}
+            published = _agent_studies_date(row.get("publishDate"))
+            activity = max(
+                (
+                    value
+                    for value in (
+                        _agent_studies_date(row.get("updated")),
+                        _agent_studies_date(row.get("added")),
+                        _agent_studies_date(latest.get("date")),
+                        published,
+                    )
+                    if value is not None
+                ),
+                default=None,
+            )
+            published = published or activity
+            if published is None or activity is None:
+                continue
+            source_id = f"{slug}:{record_id}"
+            if activity < since or _reject_future(config, source_id, published, activity):
+                continue
+            sources = row.get("sources") or []
+            if not isinstance(sources, list) or not all(isinstance(item, dict) for item in sources):
+                raise ConnectorPayloadError(f"Agent Studies record {source_id} has invalid sources")
+            source_urls = [
+                str(source.get("url") or "").strip()
+                for source in sources
+                if str(source.get("url") or "").startswith(("https://", "http://"))
+            ]
+            authors = [
+                str(author.get("name") or "").strip()
+                for author in row.get("authors") or []
+                if isinstance(author, dict) and str(author.get("name") or "").strip()
+            ]
+            organizations = list(
+                dict.fromkeys(
+                    str(affiliation).strip()
+                    for author in row.get("authors") or []
+                    if isinstance(author, dict)
+                    for affiliation in author.get("affiliations") or []
+                    if str(affiliation).strip()
+                )
+            )
+            study_meta = {k: v for k, v in payload.items() if k != "records"}
+            primary_url = source_urls[0] if source_urls else f"{study_url}?record={record_id}"
+            # Keep secondary entries from row["sources"] in raw["record"]["sources"]
+            # rather than artifact_urls: studies list downstream evaluation papers
+            # and system cards alongside primary links (e.g. KernelBench citing
+            # AutoTuneBench), and copying them into artifact_urls would cause
+            # pipeline.deduplicate() to merge unrelated benchmarks.
+            found[source_id] = RadarItem(
+                source="Agent Studies",
+                source_id=source_id,
+                title=name,
+                url=primary_url,
+                published_at=published,
+                updated_at=activity,
+                summary=clean_card_text(str(row.get("summary") or "")),
+                event_kind="updated" if activity > published else "released",
+                authors=authors,
+                organizations=organizations,
+                artifact_urls=[],
+                source_tags=[f"agent-studies:{slug}"],
+                raw={"study": study_meta, "record": row, "study_url": study_url},
+                parser_version="agent-studies-json/1",
+            )
+    return sorted(
+        found.values(),
+        key=lambda item: (item.updated_at or item.published_at, item.source_id),
+        reverse=True,
+    )
 
 
 def _collection_clock(config: dict[str, Any]) -> datetime:
@@ -2631,6 +2766,7 @@ SOURCE_FETCHERS = {
     "semantic_scholar": fetch_semantic_scholar,
     "github_releases": fetch_github_releases,
     "first_party_feeds": fetch_first_party_feeds,
+    "agent_studies": fetch_agent_studies,
     "openalex": fetch_openalex,
     "brave": fetch_brave,
     "xbsleepy": fetch_xbsleepy,
@@ -2643,6 +2779,7 @@ _PARSER_VERSION_METHODS = {
     "arxiv-rss": "RSS",
     "arxiv-atom": "API",
     "first-party-rss-atom": "RSS/Atom",
+    "agent-studies-json": "Index JSON",
     "huggingface-hub": "API",
     "github-search": "API",
     "github-organizations": "API",
@@ -2679,6 +2816,7 @@ SOURCE_DEFAULT_METHODS = {
     "semantic_scholar": "API",
     "github_releases": "API",
     "first_party_feeds": "RSS/Atom",
+    "agent_studies": "Index JSON",
     "openalex": "API",
     "brave": "API",
     "xbsleepy": "Index JSON",

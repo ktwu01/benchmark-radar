@@ -14,6 +14,7 @@ from benchmark_radar.sources import (
     ConnectorPayloadError,
     collapse_batch_deposits,
     collection_method,
+    fetch_agent_studies,
     fetch_arxiv,
     fetch_brave,
     fetch_crossref,
@@ -129,6 +130,95 @@ def test_first_party_feeds_resolve_relative_entry_links(monkeypatch):
     # The entry's own id still identifies the item, so resolving the link does
     # not renumber records already recorded under the relative URL.
     assert items[0].source_id == "Relative Lab:/model-release"
+
+
+def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeypatch):
+    from benchmark_radar.pipeline import deduplicate
+
+    homepage = """
+    <a href="/studies/benchmarks/">Benchmarks</a>
+    <a href="/studies/companies/">Companies</a>
+    <a href="/studies/benchmarks/">duplicate</a>
+    """
+    payloads = {
+        "https://agentstudies.org/studies/benchmarks.json": {
+            "title": "Agent benchmarks",
+            "records": [
+                {
+                    "id": "alpha",
+                    "name": "AlphaBench",
+                    "summary": "An agent benchmark.",
+                    "publishDate": "2026-07-03",
+                    "updated": "2026-07-04",
+                    "sources": [
+                        {"title": "Paper", "url": "https://arxiv.org/abs/2607.00001"},
+                        {"title": "Downstream eval", "url": "https://arxiv.org/abs/2607.00002"},
+                    ],
+                    "authors": [{"name": "A. Researcher", "affiliations": ["Example U"]}],
+                },
+                {
+                    "id": "gamma",
+                    "name": "GammaBench",
+                    "summary": "Another benchmark whose paper AlphaBench cited as an eval.",
+                    "publishDate": "2026-07-03",
+                    "updated": "2026-07-04",
+                    "sources": [{"title": "Preprint", "url": "https://arxiv.org/abs/2607.00002"}],
+                    "authors": [{"name": "C. Researcher", "affiliations": ["Third U"]}],
+                },
+                {
+                    "id": "beta",
+                    "name": "BetaBench",
+                    "summary": "A second benchmark without external source URLs.",
+                    "publishDate": "2026-07-03",
+                    "updated": "2026-07-04",
+                    "sources": [],
+                    "authors": [{"name": "B. Researcher", "affiliations": ["Other U"]}],
+                },
+            ],
+        },
+        "https://agentstudies.org/studies/companies.json": {
+            "title": "AI evaluation companies",
+            "organizations": [{"id": "company"}],
+        },
+    }
+
+    monkeypatch.setattr("benchmark_radar.sources.get_text", lambda url, **_kwargs: homepage)
+    monkeypatch.setattr("benchmark_radar.sources.get_json", lambda url, **_kwargs: payloads[url])
+
+    items = fetch_agent_studies(
+        {
+            "index_url": "https://agentstudies.org/",
+            "study_title_keywords": ["benchmark"],
+            "_collection_now": datetime(2026, 7, 5, tzinfo=UTC),
+        },
+        datetime(2026, 7, 1, tzinfo=UTC),
+        10,
+    )
+
+    assert len(items) == 3
+    by_id = {item.source_id: item for item in items}
+    alpha = by_id["benchmarks:alpha"]
+    assert alpha.source == "Agent Studies"
+    assert alpha.url == "https://arxiv.org/abs/2607.00001"
+    assert alpha.artifact_urls == []
+    assert [s["url"] for s in alpha.raw["record"]["sources"]] == [
+        "https://arxiv.org/abs/2607.00001",
+        "https://arxiv.org/abs/2607.00002",
+    ]
+    assert alpha.authors == ["A. Researcher"]
+    assert alpha.organizations == ["Example U"]
+    assert alpha.source_tags == ["agent-studies:benchmarks"]
+    assert alpha.parser_version == "agent-studies-json/1"
+    assert alpha.raw["study_url"] == "https://agentstudies.org/studies/benchmarks/"
+    assert "records" not in alpha.raw["study"]
+
+    beta = by_id["benchmarks:beta"]
+    assert beta.url == "https://agentstudies.org/studies/benchmarks/?record=beta"
+    assert beta.artifact_urls == []
+
+    # Distinct primary URLs and keeping secondary citations out of artifact_urls
+    # ensure records from the same study or citing each other never collapse.
+    assert len(deduplicate(items)) == 3
 
 
 def test_first_party_feeds_require_any_narrows_broad_publishers(monkeypatch):

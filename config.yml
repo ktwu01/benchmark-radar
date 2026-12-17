@@ -628,6 +628,19 @@ sources:
     # The published index is cumulative, so `since` filtering happens locally
     # and an unchanged index legitimately yields zero new rows.
     index_url: https://xbsleepy.github.io/daily-agent-benchmarks/data/index.json
+
+  # Agent Studies publishes machine-readable JSON for each study and links all
+  # studies from its homepage. Discovering those links keeps new benchmark
+  # studies flowing without a per-study config change. The title gate excludes
+  # the site's company, harness and behavior indexes.
+  agent_studies:
+    enabled: true
+    required: false
+    allow_empty: true
+    attempts: 3
+    timeout_seconds: 30
+    index_url: https://agentstudies.org/
+    study_title_keywords: [benchmark]
   first_party_feeds:
     enabled: true
     required: false
