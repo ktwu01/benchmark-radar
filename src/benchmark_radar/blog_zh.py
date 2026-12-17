@@ -15,6 +15,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from .blog_related import related_section
 from .blog_shell import (
     BLOG_PATH,
     BLOG_ZH_ARCHIVE_PATH,
@@ -62,7 +63,12 @@ def zh_description(snapshot: dict[str, Any]) -> str:
     )
 
 
-def _zh_post_page(post: BlogPost, chrome: SiteChrome, chrome_i18n: dict[str, str]) -> str:
+def _zh_post_page(
+    post: BlogPost,
+    chrome: SiteChrome,
+    chrome_i18n: dict[str, str],
+    related: list[BlogPost],
+) -> str:
     title = post.title_zh or post.title
     description = post.description_zh or post.description
     canonical = post.zh_canonical
@@ -93,7 +99,9 @@ def _zh_post_page(post: BlogPost, chrome: SiteChrome, chrome_i18n: dict[str, str
         title=f"{title} | Benchmark Radar",
         description=description,
         canonical=canonical,
-        body=language_body(post, "zh", post.body_zh or "", hidden=False),
+        body=language_body(
+            post, "zh", (post.body_zh or "") + related_section(related, "zh"), hidden=False
+        ),
         chrome=chrome,
         chrome_i18n=chrome_i18n,
         schemas=(
@@ -188,6 +196,7 @@ def write_zh_pages(
     *,
     chrome: SiteChrome,
     chrome_i18n: dict[str, str],
+    related: dict[str, list[BlogPost]],
 ) -> list[tuple[str, str | None]]:
     """Write /blog/zh/ under ``staging`` for the translated ``posts``.
 
@@ -211,7 +220,7 @@ def write_zh_pages(
         page_dir = root / post.slug
         page_dir.mkdir()
         (page_dir / "index.html").write_text(
-            _zh_post_page(post, chrome, chrome_i18n), encoding="utf-8"
+            _zh_post_page(post, chrome, chrome_i18n, related[post.slug]), encoding="utf-8"
         )
     lastmod = max(post.updated for post in posts)
     return [
