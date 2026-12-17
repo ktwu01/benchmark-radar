@@ -66,7 +66,10 @@ def test_page_links_the_record_and_a_prefilled_correction():
     slug = "github/o/r"
     html = page_html(slug, _github("o/r", summary="A <b>bench</b>", total_score=26.66))
     assert f'<link rel="canonical" href="{SITE_URL}/records/{slug}/">' in html
-    assert "&lt;b&gt;bench&lt;/b&gt;" in html
+    # Markup in a summary never renders: the page shows it as the card does,
+    # with named tags removed (plainSummary, #1626), and escapes the rest.
+    assert '<p class="lede">A bench</p>' in html
+    assert "<b>" not in html
     correction = next(part.split('"')[0] for part in html.split('href="') if "issues/new" in part)
     query = parse_qs(urlsplit(correction.replace("&amp;", "&")).query)
     assert query["template"] == ["report.yml"]
