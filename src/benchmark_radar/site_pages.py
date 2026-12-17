@@ -41,6 +41,7 @@ from .bfe import (
     labels_by_record,
 )
 from .cards import benchmark_card_url
+from .catalog import ARTIFACT_KEYED_SOURCES, slugify
 from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
 from .feed import SITE_URL
 from .site_links import resource_link
@@ -226,6 +227,21 @@ def _source_label(record: dict[str, Any]) -> str | None:
     return SOURCE_LABELS.get(source, source.replace("_", " "))
 
 
+_ARTIFACT_ORIGINS = {"arxiv": "arXiv", "github": "GitHub", "huggingface": "Hugging Face"}
+
+
+def _artifact_origin(record: dict[str, Any]) -> str | None:
+    """Where a record named after its own link comes from (#1589).
+
+    A record keyed by its arXiv paper, GitHub repository or Hugging Face
+    dataset names that origin rather than the feed that found it.
+    """
+    if _text(record, "source") not in ARTIFACT_KEYED_SOURCES:
+        return None
+    kind = (_text(record, "key") or "").partition(":")[0]
+    return _ARTIFACT_ORIGINS.get(kind)
+
+
 def _category_words(record: dict[str, Any]) -> str:
     """Category slugs as words, because `coding_agent` is not a search term."""
     categories = [
@@ -397,6 +413,26 @@ def _canonical(slug: str) -> str:
     return f"{SITE_URL}/benchmarks/{slug}/"
 
 
+def _forward_html(slug: str, name: str) -> str:
+    """A page at a record's former address that sends the reader to the record."""
+    target = f"/benchmarks/{slug}/"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={html.escape(target)}">
+<link rel="canonical" href="{html.escape(_canonical(slug))}">
+<title>{html.escape(name)} · Benchmark Radar</title>
+</head>
+<body>
+<p>This record has moved to <a href="{html.escape(target)}">{html.escape(name)}</a>.</p>
+<script>window.location.replace({json.dumps(target)});</script>
+</body>
+</html>
+"""
+
+
 def _saturation_index_fact(record: dict[str, Any]) -> tuple[str, str] | None:
     """The Benchmark Saturation study's stated index, as stated (#1085).
 
@@ -443,8 +479,11 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     status = openness.get("status")
     if isinstance(status, str) and status:
         facts.append(("Openness", status))
+    origin = _artifact_origin(record)
     label = _source_label(record)
-    if label:
+    if origin:
+        facts.append(("Source", origin))
+    elif label:
         facts.append(("Importer", label))
     provenance = record.get("provenance") or {}
     review_state = provenance.get("review_state")
@@ -1148,6 +1187,20 @@ def write_benchmark_pages(
         )
         name = _text(shard.get("record") or {}, "name") or slug
         entries.append((name, _canonical(slug)))
+
+    # A record renamed from its importer's key (#1589) keeps its old address
+    # as a forward, so links and search results that used it still arrive.
+    live = {slug for slug, _ in loaded}
+    for slug, shard in loaded:
+        for former_key in (shard.get("record") or {}).get("former_keys") or []:
+            former = slugify(str(former_key))
+            if former in live or (staging / former).exists():
+                continue
+            (staging / former).mkdir(parents=True)
+            (staging / former / "index.html").write_text(
+                _forward_html(slug, _text(shard.get("record") or {}, "name") or slug),
+                encoding="utf-8",
+            )
 
     entries.sort(key=lambda item: (item[0].lower(), item[1]))
     (staging / "index.html").write_text(

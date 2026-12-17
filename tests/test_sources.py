@@ -482,7 +482,7 @@ def test_arxiv_config_keeps_forge_smart_contract_dataset(monkeypatch):
     """Issue #382: FORGE (arXiv:2506.18795) is primary cs.CR, which the
     configured feeds never fetched, and no keyword matched its title.
     A bare FORGE watchlist entry would misroute: the catalog already holds
-    a different FORGE (claire-radar:2606.13610), so the fix is the category
+    a different FORGE (arxiv:2606.13610), so the fix is the category
     plus a narrow keyword, not a name."""
     config = yaml.safe_load(Path("config.yml").read_text(encoding="utf-8"))["sources"]["arxiv"]
     requested = []

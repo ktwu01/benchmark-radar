@@ -82,10 +82,10 @@ queries:
       - "llm-stats:yc-bench"
       - "artificial-analysis:apex-agents-aa"
       - "model-reports:swe_marathon"
-      - "claire-radar:2607.02255"
-      - "claire-radar:2608.06346"
-      - "claire-radar:2607.16610"
-      - "claire-radar:2608.05573"
+      - "arxiv:2607.02255"
+      - "arxiv:2608.06346"
+      - "arxiv:2607.16610"
+      - "arxiv:2608.05573"
 
   - id: topic-coding-benchmark
     kind: topical
@@ -100,7 +100,7 @@ queries:
       - "llm-stats:scicode"
       - "llm-stats:aethercode"
       - "model-reports:vibench"
-      - "claire-radar:github:bagheri365/evallab"
+      - "github:bagheri365/evallab"
 
   - id: topic-medical-vqa
     kind: topical
@@ -119,11 +119,11 @@ queries:
     scope: catalog
     relevant_keys:
       - "llm-stats:robospatialhome"
-      - "claire-radar:2605.27886"
-      - "claire-radar:2607.22119"
-      - "claire-radar:2608.18701"
-      - "claire-radar:2606.10382"
-      - "claire-radar:2609.05178"
+      - "arxiv:2605.27886"
+      - "arxiv:2607.22119"
+      - "arxiv:2608.18701"
+      - "arxiv:2606.10382"
+      - "arxiv:2609.05178"
 
   - id: topic-scientific-chart-fact-checking
     kind: topical
@@ -166,9 +166,9 @@ queries:
     intent: Detect whether the Catalog gains a full lexical match for this missing task.
     scope: catalog
     relevant_keys: []
-    expected_partial_keys: ["opencompass:2082", "claire-radar:2606.00451"]
+    expected_partial_keys: ["opencompass:2082", "arxiv:2606.00451"]
 
-  # RESCAST-100K (claire-radar:2606.02852) was re-judged against its record in
+  # RESCAST-100K (arxiv:2606.02852) was re-judged against its record in
   # #710: it forecasts residential load and indoor temperature, with weather
   # only as an input covariate, so it is not a weather-forecasting benchmark.
   - id: topic-weather-forecasting
@@ -176,7 +176,7 @@ queries:
     query: weather forecasting
     intent: Retrieve benchmarks for weather forecasting tasks.
     scope: catalog
-    relevant_keys: ["claire-radar:2605.24945"]
+    relevant_keys: ["arxiv:2605.24945"]
 
   - id: gap-stock-prediction
     kind: catalog_gap
@@ -189,11 +189,11 @@ queries:
     # the noise tier the floor removes. Research Attention Prediction matches
     # "prediction" in its name, so it survives the floor as inspectable
     # partial evidence.
-    expected_partial_keys: ["claire-radar:2609.10092"]
+    expected_partial_keys: ["arxiv:2609.10092"]
 
   - id: topic-robot-grasp-planning
     kind: topical
     query: robot grasp planning
     intent: Retrieve benchmarks for robot grasp planning tasks.
     scope: catalog
-    relevant_keys: ["claire-radar:2606.21011"]
+    relevant_keys: ["arxiv:2606.21011"]
