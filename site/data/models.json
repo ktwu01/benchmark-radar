@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "model_count": 1143,
+  "model_count": 1179,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 368
+    "model_reports": 420
   },
-  "multiple_sources": 169,
+  "multiple_sources": 181,
   "organizations": [
     "AI21 Labs",
     "AI9Stars",
@@ -35,6 +35,7 @@
     "Deep Cogito",
     "DeepSeek",
     "EPFL-INL",
+    "Fireworks AI",
     "Google",
     "HuggingFaceTB",
     "HumanOmni",
@@ -43,6 +44,7 @@
     "InclusionAI",
     "Infera-Neuro",
     "Jinliang Zheng et al.",
+    "KT",
     "Kevin Black et al.",
     "Korea Telecom",
     "KwaiKAT",
@@ -73,6 +75,7 @@
     "OpenChat",
     "OpenGVLab",
     "OpenThoughts",
+    "Particle AI",
     "Perplexity",
     "Poolside",
     "Prime Intellect",
@@ -99,6 +102,8 @@
     "Tyler Benster et al.",
     "UC Davis Neuroprosthetics Lab",
     "URDFormer",
+    "Unattributed (stealth model)",
+    "Unbiased",
     "University of Rochester",
     "Upstage",
     "VITA",
@@ -110,6 +115,9 @@
     "Yuran Wang et al.",
     "Z.ai",
     "Zhipu AI",
+    "dots-studio",
+    "elorian",
+    "recursive",
     "xAI"
   ],
   "models": [
@@ -513,6 +521,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "amazon-ergo-1-0",
+      "model": "Ergo 1.0",
+      "organization": "Amazon",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -1061,7 +1080,7 @@
       ],
       "source_counts": {
         "llm_stats": 18,
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -1072,7 +1091,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 19
+        "model_reports": 23
       }
     },
     {
@@ -1094,7 +1113,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 5
+        "model_reports": 9
       }
     },
     {
@@ -1173,7 +1192,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 20
+        "model_reports": 24
       }
     },
     {
@@ -1236,7 +1255,7 @@
       ],
       "source_counts": {
         "llm_stats": 11,
-        "model_reports": 2
+        "model_reports": 7
       }
     },
     {
@@ -1363,7 +1382,7 @@
       ],
       "source_counts": {
         "llm_stats": 26,
-        "model_reports": 15
+        "model_reports": 19
       }
     },
     {
@@ -1398,7 +1417,7 @@
       ],
       "source_counts": {
         "llm_stats": 12,
-        "model_reports": 21
+        "model_reports": 25
       }
     },
     {
@@ -1409,7 +1428,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 124
+        "model_reports": 128
       }
     },
     {
@@ -1584,7 +1603,7 @@
       ],
       "source_counts": {
         "llm_stats": 22,
-        "model_reports": 13
+        "model_reports": 17
       }
     },
     {
@@ -1595,7 +1614,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 25
+        "model_reports": 29
       }
     },
     {
@@ -1830,6 +1849,28 @@
       }
     },
     {
+      "key": "baidu-ernie-5-5-flash-preview",
+      "model": "Ernie 5.5 Flash Preview",
+      "organization": "Baidu",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "baidu-ernie-light-dt-1-0-intl",
+      "model": "Ernie Light Dt 1.0 Intl",
+      "organization": "Baidu",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "bespoke-labs-bespoke-stratos-7b",
       "model": "Bespoke-Stratos-7B",
       "organization": "Bespoke Labs",
@@ -1860,6 +1901,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "bytedance-seed-2-0-code",
+      "model": "Seed 2.0 Code",
+      "organization": "ByteDance",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -1900,10 +1952,12 @@
       "model": "Seed 2.1 Turbo",
       "organization": "ByteDance",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 90
+        "llm_stats": 90,
+        "model_reports": 2
       }
     },
     {
@@ -2100,10 +2154,12 @@
       "model": "North Mini Code",
       "organization": "Cohere",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 15
+        "artificial_analysis": 15,
+        "model_reports": 1
       }
     },
     {
@@ -2618,7 +2674,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 114
+        "model_reports": 118
       }
     },
     {
@@ -2629,7 +2685,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 45
+        "model_reports": 49
       }
     },
     {
@@ -2686,7 +2742,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 6
       }
     },
     {
@@ -2776,7 +2832,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 45
+        "model_reports": 49
       }
     },
     {
@@ -2789,7 +2845,7 @@
       ],
       "source_counts": {
         "llm_stats": 12,
-        "model_reports": 6
+        "model_reports": 10
       }
     },
     {
@@ -2905,6 +2961,28 @@
       }
     },
     {
+      "key": "dots-studio-dots-3-note-preview",
+      "model": "Dots 3 Note Preview",
+      "organization": "dots-studio",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "elorian-glimpse",
+      "model": "Glimpse",
+      "organization": "elorian",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "epfl-inl-epfl-inl-submission",
       "model": "EPFL-INL submission",
       "organization": "EPFL-INL",
@@ -2913,6 +2991,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "fireworks-ai-ember-1",
+      "model": "Ember-1",
+      "organization": "Fireworks AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -3480,7 +3569,7 @@
       "source_counts": {
         "artificial_analysis": 22,
         "llm_stats": 11,
-        "model_reports": 1
+        "model_reports": 4
       }
     },
     {
@@ -3506,7 +3595,7 @@
       ],
       "source_counts": {
         "artificial_analysis": 23,
-        "model_reports": 5
+        "model_reports": 9
       }
     },
     {
@@ -3519,7 +3608,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 8
+        "model_reports": 13
       }
     },
     {
@@ -3556,7 +3645,7 @@
       "source_counts": {
         "artificial_analysis": 14,
         "llm_stats": 6,
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -3602,7 +3691,7 @@
       ],
       "source_counts": {
         "llm_stats": 7,
-        "model_reports": 2
+        "model_reports": 6
       }
     },
     {
@@ -3670,7 +3759,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 88
+        "model_reports": 92
       }
     },
     {
@@ -3815,7 +3904,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 39
+        "model_reports": 43
       }
     },
     {
@@ -3837,7 +3926,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 3
+        "model_reports": 7
       }
     },
     {
@@ -3848,7 +3937,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 6
       }
     },
     {
@@ -3859,7 +3948,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 3
+        "model_reports": 7
       }
     },
     {
@@ -4190,10 +4279,12 @@
       "model": "Gemma 4 31B",
       "organization": "Google",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 12
+        "llm_stats": 12,
+        "model_reports": 2
       }
     },
     {
@@ -4485,6 +4576,28 @@
       }
     },
     {
+      "key": "inception-mercury-2-5-preview",
+      "model": "Mercury 2.5 Preview",
+      "organization": "Inception",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "inception-mercury-3",
+      "model": "Mercury 3",
+      "organization": "Inception",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "inclusionai-ling-1t",
       "model": "Ling-1T",
       "organization": "InclusionAI",
@@ -4522,10 +4635,12 @@
       "model": "Ling 3.0 Flash",
       "organization": "InclusionAI",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 11
+        "artificial_analysis": 11,
+        "model_reports": 1
       }
     },
     {
@@ -4537,6 +4652,28 @@
       ],
       "source_counts": {
         "artificial_analysis": 11
+      }
+    },
+    {
+      "key": "inclusionai-ling-3-1-flash",
+      "model": "Ling 3.1 Flash",
+      "organization": "InclusionAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "inclusionai-ling-3-2-flash",
+      "model": "Ling 3.2 Flash",
+      "organization": "InclusionAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -4669,6 +4806,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "kt-midm-k-3-0-pro",
+      "model": "Midm K 3.0 Pro",
+      "organization": "KT",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -4942,10 +5090,12 @@
       "model": "LongCat 2.0",
       "organization": "LongCat",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 11
+        "artificial_analysis": 11,
+        "model_reports": 2
       }
     },
     {
@@ -5399,7 +5549,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -5412,7 +5562,7 @@
       ],
       "source_counts": {
         "llm_stats": 25,
-        "model_reports": 76
+        "model_reports": 80
       }
     },
     {
@@ -5475,7 +5625,7 @@
       ],
       "source_counts": {
         "llm_stats": 3,
-        "model_reports": 2
+        "model_reports": 6
       }
     },
     {
@@ -5497,7 +5647,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 6
       }
     },
     {
@@ -5519,7 +5669,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -5541,7 +5691,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -5925,7 +6075,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 10
+        "model_reports": 13
       }
     },
     {
@@ -5949,7 +6099,7 @@
       ],
       "source_counts": {
         "llm_stats": 35,
-        "model_reports": 70
+        "model_reports": 72
       }
     },
     {
@@ -6386,7 +6536,18 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 3
+      }
+    },
+    {
+      "key": "mistral-mistral-large-4-oct-29",
+      "model": "Mistral Large 4 (Oct 29)",
+      "organization": "Mistral",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -6428,11 +6589,13 @@
       "organization": "Mistral",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 21,
-        "llm_stats": 11
+        "llm_stats": 11,
+        "model_reports": 2
       }
     },
     {
@@ -6835,7 +6998,7 @@
       "source_counts": {
         "artificial_analysis": 18,
         "llm_stats": 9,
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {
@@ -6903,7 +7066,7 @@
       ],
       "source_counts": {
         "llm_stats": 31,
-        "model_reports": 110
+        "model_reports": 114
       }
     },
     {
@@ -6914,7 +7077,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 11
+        "model_reports": 15
       }
     },
     {
@@ -7025,6 +7188,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "nex-agi-nex-n2-6",
+      "model": "Nex N2.6",
+      "organization": "Nex AGI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -7301,7 +7475,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {
@@ -7364,10 +7538,12 @@
       "model": "Nemotron 3 Ultra (550B A55B)",
       "organization": "NVIDIA",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 26
+        "llm_stats": 26,
+        "model_reports": 3
       }
     },
     {
@@ -7570,7 +7746,7 @@
         "aider": 1,
         "artificial_analysis": 13,
         "llm_stats": 29,
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -7770,7 +7946,7 @@
       ],
       "source_counts": {
         "llm_stats": 34,
-        "model_reports": 2
+        "model_reports": 5
       }
     },
     {
@@ -8117,7 +8293,7 @@
       ],
       "source_counts": {
         "llm_stats": 23,
-        "model_reports": 11
+        "model_reports": 15
       }
     },
     {
@@ -8163,7 +8339,7 @@
       ],
       "source_counts": {
         "llm_stats": 15,
-        "model_reports": 1
+        "model_reports": 3
       }
     },
     {
@@ -8215,10 +8391,12 @@
       "model": "GPT-5.4 nano",
       "organization": "OpenAI",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 15
+        "llm_stats": 15,
+        "model_reports": 2
       }
     },
     {
@@ -8308,7 +8486,7 @@
       ],
       "source_counts": {
         "llm_stats": 28,
-        "model_reports": 30
+        "model_reports": 34
       }
     },
     {
@@ -8455,7 +8633,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 11
+        "model_reports": 15
       }
     },
     {
@@ -8534,7 +8712,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 26
+        "model_reports": 30
       }
     },
     {
@@ -8648,7 +8826,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 21
+        "model_reports": 25
       }
     },
     {
@@ -8946,12 +9124,34 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 40
+        "model_reports": 44
+      }
+    },
+    {
+      "key": "openai-gpt-6-1-sol-pro",
+      "model": "GPT-6.1 Sol Pro",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
       "key": "openai-gpt-6-1-terra",
       "model": "GPT-6.1 Terra",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 8
+      }
+    },
+    {
+      "key": "openai-gpt-6-1-terra-pro",
+      "model": "GPT-6.1 Terra Pro",
       "organization": "OpenAI",
       "provenance_sources": [
         "model_reports"
@@ -8968,7 +9168,18 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 6
+      }
+    },
+    {
+      "key": "openai-gpt-6-2-astra-pro",
+      "model": "GPT-6.2 Astra Pro",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -8979,7 +9190,18 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 6
+      }
+    },
+    {
+      "key": "openai-gpt-6-2-sol-pro",
+      "model": "GPT-6.2 Sol Pro",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -8990,7 +9212,18 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 211
+        "model_reports": 215
+      }
+    },
+    {
+      "key": "openai-gpt-6-astra-pro",
+      "model": "GPT-6 Astra Pro",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -9012,7 +9245,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 53
+        "model_reports": 57
       }
     },
     {
@@ -9023,7 +9256,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 20
+        "model_reports": 24
       }
     },
     {
@@ -9042,10 +9275,12 @@
       "model": "GPT OSS 120B",
       "organization": "OpenAI",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 7
+        "llm_stats": 7,
+        "model_reports": 4
       }
     },
     {
@@ -9221,7 +9456,7 @@
         "aider": 2,
         "artificial_analysis": 13,
         "llm_stats": 22,
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -9415,6 +9650,17 @@
       }
     },
     {
+      "key": "particle-ai-particle-1",
+      "model": "Particle-1",
+      "organization": "Particle AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "perplexity-sonar",
       "model": "Sonar",
       "organization": "Perplexity",
@@ -9452,10 +9698,12 @@
       "model": "Laguna S 2.1",
       "organization": "Poolside",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 6
+        "llm_stats": 6,
+        "model_reports": 2
       }
     },
     {
@@ -9499,7 +9747,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 9
+        "model_reports": 11
       }
     },
     {
@@ -10604,11 +10852,13 @@
       "organization": "Qwen",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 20,
-        "llm_stats": 42
+        "llm_stats": 42,
+        "model_reports": 2
       }
     },
     {
@@ -10640,10 +10890,12 @@
       "model": "Qwen3.7 Plus",
       "organization": "Qwen",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 20
+        "artificial_analysis": 20,
+        "model_reports": 2
       }
     },
     {
@@ -10651,10 +10903,12 @@
       "model": "Qwen3.8 2.4T A95B",
       "organization": "Qwen",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 11
+        "artificial_analysis": 11,
+        "model_reports": 4
       }
     },
     {
@@ -10667,7 +10921,7 @@
       ],
       "source_counts": {
         "llm_stats": 26,
-        "model_reports": 123
+        "model_reports": 125
       }
     },
     {
@@ -10731,11 +10985,13 @@
       "organization": "Qwen",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 14,
-        "llm_stats": 42
+        "llm_stats": 42,
+        "model_reports": 4
       }
     },
     {
@@ -10746,7 +11002,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -10758,6 +11014,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "qwen-qwen3-8-omni-flash",
+      "model": "Qwen3.8 Omni Flash",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -11169,6 +11436,17 @@
       }
     },
     {
+      "key": "qwen-qwen4-max",
+      "model": "Qwen4 Max",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "qwen-qwq-32b-8705a2f1ee9e7a95046487c46df3b07956b7ff474a9c04e1dcf55115201e944a",
       "model": "QwQ-32B",
       "organization": "Qwen",
@@ -11215,6 +11493,17 @@
       }
     },
     {
+      "key": "recursive-flint-v1-0",
+      "model": "Flint V1.0",
+      "organization": "recursive",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "reflection-ai-beam-beam-1-0-501b-a23b",
       "model": "Beam (Beam 1.0, 501B-A23B)",
       "organization": "Reflection AI",
@@ -11222,7 +11511,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -11483,10 +11772,34 @@
       "model": "Step 3.7 Flash",
       "organization": "StepFun",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 20
+        "artificial_analysis": 20,
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "stepfun-step-5",
+      "model": "Step 5",
+      "organization": "StepFun",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "stepfun-step-5-preview",
+      "model": "Step 5 Preview",
+      "organization": "StepFun",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -11545,7 +11858,7 @@
       "source_counts": {
         "artificial_analysis": 11,
         "llm_stats": 31,
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -11578,7 +11891,18 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 5
+      }
+    },
+    {
+      "key": "tencent-hy4-flash",
+      "model": "Hy4 Flash",
+      "organization": "Tencent",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -11589,7 +11913,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 39
+        "model_reports": 43
       }
     },
     {
@@ -11633,7 +11957,18 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 5
+      }
+    },
+    {
+      "key": "thinking-machines-lab-inkling-2-mini",
+      "model": "Inkling 2 Mini",
+      "organization": "Thinking Machines Lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -11644,7 +11979,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -11657,7 +11992,7 @@
       ],
       "source_counts": {
         "llm_stats": 24,
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -11719,6 +12054,50 @@
       "key": "uc-davis-neuroprosthetics-lab-ucd-npl-causal-rnn-5gram",
       "model": "UCD-NPL causal RNN + 5gram",
       "organization": "UC Davis Neuroprosthetics Lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "unattributed-stealth-model-ox-alpha",
+      "model": "Ox Alpha",
+      "organization": "Unattributed (stealth model)",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "unattributed-stealth-model-space-bunny-alpha",
+      "model": "Space Bunny Alpha",
+      "organization": "Unattributed (stealth model)",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "unbiased-pareto-26-10",
+      "model": "Pareto 26.10",
+      "organization": "Unbiased",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "unbiased-pareto-26-10-preview",
+      "model": "Pareto 26.10 Preview",
+      "organization": "Unbiased",
       "provenance_sources": [
         "model_reports"
       ],
@@ -12197,7 +12576,7 @@
       ],
       "source_counts": {
         "llm_stats": 14,
-        "model_reports": 4
+        "model_reports": 8
       }
     },
     {
@@ -12221,7 +12600,7 @@
       ],
       "source_counts": {
         "llm_stats": 10,
-        "model_reports": 87
+        "model_reports": 91
       }
     },
     {
@@ -12276,7 +12655,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 13
+        "model_reports": 17
       }
     },
     {
@@ -12374,6 +12753,17 @@
       }
     },
     {
+      "key": "xai-grok-build-0-1",
+      "model": "Grok Build 0.1",
+      "organization": "xAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "xai-grok-build-0-1-0616",
       "model": "Grok Build 0.1 0616",
       "organization": "xAI",
@@ -12425,11 +12815,13 @@
       "organization": "Xiaomi",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 15,
-        "llm_stats": 14
+        "llm_stats": 14,
+        "model_reports": 1
       }
     },
     {
@@ -12444,7 +12836,7 @@
       "source_counts": {
         "artificial_analysis": 21,
         "llm_stats": 31,
-        "model_reports": 2
+        "model_reports": 4
       }
     },
     {
@@ -12456,6 +12848,28 @@
       ],
       "source_counts": {
         "artificial_analysis": 10
+      }
+    },
+    {
+      "key": "xiaomi-mimo-v2-6-flash",
+      "model": "MiMo-V2.6-Flash",
+      "organization": "Xiaomi",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "xiaomi-mimo-v2-6-pro",
+      "model": "MiMo-V2.6-Pro",
+      "organization": "Xiaomi",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -12869,7 +13283,7 @@
       ],
       "source_counts": {
         "llm_stats": 19,
-        "model_reports": 14
+        "model_reports": 19
       }
     },
     {
@@ -12915,7 +13329,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 9
+        "model_reports": 13
       }
     },
     {
@@ -12926,7 +13340,18 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 64
+        "model_reports": 68
+      }
+    },
+    {
+      "key": "z-ai-glm-5-3-flashx",
+      "model": "GLM-5.3 FlashX",
+      "organization": "Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -12937,7 +13362,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -12949,6 +13374,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "z-ai-glm-5-4",
+      "model": "GLM-5.4",
+      "organization": "Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
