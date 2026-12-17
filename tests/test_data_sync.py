@@ -149,7 +149,32 @@ def _source_tree(tmp_path: Path, *, name: str = "Agent Workbench", day: int = 29
     )
     versions = tmp_path / "source" / "zenodo_versions.yml"
     write_zenodo_versions(versions, {"24538325": "23912714"}, ["23912715"])
-    return QueryPaths(index=index, shards=shards, snapshots=snapshots, zenodo_versions=versions)
+    # An author's correction ships with the data, so search matches the site (#1464).
+    record_links = tmp_path / "source" / "record_links.yml"
+    record_links.write_text(
+        json.dumps(
+            {
+                "records": [
+                    {
+                        "source": "GitHub",
+                        "source_id": "example/agent-bench",
+                        "requested_by": "The author",
+                        "issue": 1464,
+                        "summary_was": "New evaluation for coding agents.",
+                        "summary": "Corrected evaluation for coding agents.",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    return QueryPaths(
+        index=index,
+        shards=shards,
+        snapshots=snapshots,
+        zenodo_versions=versions,
+        record_links=record_links,
+    )
 
 
 def _release(tmp_path: Path, *, name: str = "Agent Workbench", day: int = 29):
@@ -199,6 +224,7 @@ def test_release_bundle_is_complete_deterministic_and_self_describing(tmp_path: 
             "CITATION.txt",
             "benchmark-index.json",
             "benchmarks/agent-workbench.json",
+            "record_links.yml",
             "snapshots/2026-08-29.json",
             "zenodo_versions.yml",
         ]
@@ -306,6 +332,8 @@ def test_init_downloads_validates_and_queries_managed_data(monkeypatch, tmp_path
     assert remote.bundle_requests == 1
     assert service.search("agent workbench")["results"][0]["name"] == "Agent Workbench"
     assert service.recent()["results"][0]["source_id"] == "example/agent-bench"
+    # The installed data applies the author's correction, as the site does.
+    assert service.recent()["results"][0]["summary"] == "Corrected evaluation for coding agents."
     assert service.status()["catalog"]["validated_shard_count"] == 1
     assert [path.name for path in (store.root / "versions").iterdir()] == [manifest["data_version"]]
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import gzip
+import hashlib
 import json
 import math
 import re
@@ -32,8 +34,8 @@ from .kw_bench_tracks import classification_layer, derive_tracks
 from .model_cards import DEFAULT_REGISTRY_PATH, adoption_rank, load_registry
 from .models import RadarItem, RadarRun
 from .pipeline import match_phrase, match_proximity_rule, score_evidence_and_adoption
-from .record_links import add_author_links
-from .record_pages import write_record_pages
+from .record_links import apply_author_corrections
+from .record_pages import RECORDS_PATH, assign_slugs, write_record_pages
 from .release_leaderboard import (
     SIGNAL_SOURCES,
     SIGNAL_VALUE_KINDS,
@@ -55,7 +57,7 @@ from .rubric import (
     v6_rubric_reference,
 )
 from .science_domains import science_domains_for_record
-from .search_index import write_search_index
+from .search_index import source_record_key, write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
 from .site_not_found import write_not_found
@@ -130,6 +132,34 @@ def snapshot_for_run(run: RadarRun) -> dict[str, Any]:
         # signals observed" from "collection disabled" (issue #530).
         **({"benchmark_attention": run.benchmark_attention} if run.benchmark_attention else {}),
     }
+
+
+def _compact_json_bytes(value: Any) -> bytes:
+    return (
+        json.dumps(
+            value,
+            indent=None,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        + "\n"
+    ).encode("utf-8")
+
+
+def _write_json_gz(path: Path, value: dict[str, Any], *, compresslevel: int = 6) -> None:
+    """Write deterministic gzipped JSON (mtime=0) to keep Pages under its 1 GB cap."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = _compact_json_bytes(value)
+    with path.open("wb") as raw_handle:
+        with gzip.GzipFile(
+            filename="",
+            mode="wb",
+            compresslevel=compresslevel,
+            fileobj=raw_handle,
+            mtime=0,
+        ) as gz_handle:
+            gz_handle.write(payload)
 
 
 def _write_json(path: Path, value: dict[str, Any], *, indent: int | None = 2) -> None:
@@ -1633,18 +1663,23 @@ def _share_images(share: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
-def dashboard_bootstrap(dashboard: dict[str, Any]) -> dict[str, Any]:
+def dashboard_bootstrap(
+    dashboard: dict[str, Any],
+    *,
+    payload_revision: str | None = None,
+) -> dict[str, Any]:
     """Return the small payload needed for the first useful dashboard paint.
 
     The full bundle contains every historical observation and every corpus
-    entity.  Today and the model-card leaderboard need neither: they use the
-    latest day, the curated leaderboard, its score progression, and corpus
-    aggregate counts.  Keep the public ``radar.json`` export intact for
-    researchers, while giving the browser a much smaller default document and
-    letting history-heavy views fetch the full bundle only when opened.
+    entity. Today and the model-card leaderboard need neither: they use the
+    latest day, the curated leaderboard, its score progression, all supported
+    latest-releases windows (only ~2.6 KB gzipped for all three), and corpus
+    aggregate counts. Historical Today dates load per-day gzipped files and
+    Explore loads its projected graph payload, so the browser never downloads
+    ``radar.json`` (#1608).
 
-    The score progression stays in this payload.  It is what the leaderboard's
-    score panel reads, and no view upgrades to the full bundle on the reader's
+    The score progression stays in this payload. It is what the leaderboard's
+    score panel reads, and no view upgrades to another payload on the reader's
     way to that panel, so dropping it left the panel permanently empty.
     """
     corpus = dashboard.get("corpus") or {}
@@ -1654,18 +1689,8 @@ def dashboard_bootstrap(dashboard: dict[str, Any]) -> dict[str, Any]:
         "days": (dashboard.get("days") or [])[-1:],
         "corpus": {"aggregates": corpus.get("aggregates") or {}},
     }
-    if "latest_releases_leaderboard" in dashboard:
-        lrl = dashboard["latest_releases_leaderboard"]
-        def_win = lrl.get("default_window", "30d")
-        bootstrap["latest_releases_leaderboard"] = {
-            "schema_version": lrl.get("schema_version", 1),
-            "method_version": lrl.get("method_version"),
-            "generated_at": lrl.get("generated_at"),
-            "default_window": def_win,
-            "windows": {
-                def_win: lrl.get("windows", {}).get(def_win, {}),
-            },
-        }
+    if payload_revision is not None:
+        bootstrap["payload_revision"] = payload_revision
     if dashboard.get("institution_ranking"):
         bootstrap["institution_ranking"] = dashboard["institution_ranking"]
     return bootstrap
@@ -1697,16 +1722,20 @@ _TREND_DAY_KEYS = (
 )
 
 
-def dashboard_trends(dashboard: dict[str, Any]) -> dict[str, Any]:
+def dashboard_trends(
+    dashboard: dict[str, Any],
+    *,
+    payload_revision: str | None = None,
+) -> dict[str, Any]:
     """Return the chart payload for Trends, without daily evidence items.
 
     The Trends view plots counts, coverage, and source health across every
     committed scan. It does not read ``evidence_items``, briefing text, or the
-    corpus graph. Those belong in ``radar.json`` for download and in the
-    historical Today path, not on the first click of the Trends tab.
+    corpus graph. Those belong in ``radar.json`` for download, per-day files
+    for historical Today, and ``radar-graph.json.gz`` for Explore.
     """
     corpus = dashboard.get("corpus") or {}
-    return {
+    result: dict[str, Any] = {
         **dashboard,
         "bootstrap": False,
         "days": [
@@ -1715,6 +1744,123 @@ def dashboard_trends(dashboard: dict[str, Any]) -> dict[str, Any]:
         ],
         "corpus": {"aggregates": corpus.get("aggregates") or {}},
     }
+    if payload_revision is not None:
+        result["payload_revision"] = payload_revision
+    return result
+
+
+def dashboard_graph(dashboard: dict[str, Any]) -> dict[str, Any]:
+    """Return the projected Explore relationship graph without observations.
+
+    Preserves every entity ID and every typed edge in exact source order
+    (including ``AUTHORED_BY`` for ``?entity=`` permalinks) while dropping
+    ``corpus.observations`` and unused entity/edge attributes (#1608).
+    """
+    corpus = dashboard.get("corpus") or {}
+    entities = [
+        {
+            "id": entity.get("id"),
+            "type": entity.get("type"),
+            "label": entity.get("label"),
+            "url": entity.get("url"),
+            "first_seen_at": entity.get("first_seen_at"),
+            "last_seen_at": entity.get("last_seen_at"),
+            "observation_count": entity.get("observation_count"),
+            "latest_score": entity.get("latest_score"),
+            "seen_day_count": len(entity.get("seen_days") or []),
+        }
+        for entity in corpus.get("entities") or []
+    ]
+    edges = [
+        {
+            "source": edge.get("source"),
+            "target": edge.get("target"),
+            "type": edge.get("type"),
+        }
+        for edge in corpus.get("edges") or []
+    ]
+    return {
+        "schema_version": corpus.get("schema_version", 1),
+        "entity_count": corpus.get("entity_count", len(entities)),
+        "edge_count": corpus.get("edge_count", len(edges)),
+        "observation_count": corpus.get("observation_count", 0),
+        "entities": entities,
+        "edges": edges,
+    }
+
+
+def dashboard_payload_revision(
+    dashboard: dict[str, Any],
+    graph: dict[str, Any] | None = None,
+) -> str:
+    """Return a deterministic content revision for browser split payloads (#1608).
+
+    ``generated_at`` comes from the latest snapshot, so a historical correction
+    (author links, record removal) can change an older day or the graph without
+    changing ``generated_at``. Hashing the enriched days and projected graph
+    guarantees cache busting and build-match validation across every edit.
+    """
+    hasher = hashlib.sha256()
+    hasher.update(str(dashboard.get("generated_at") or "").encode("utf-8"))
+    for day in dashboard.get("days") or []:
+        hasher.update(_compact_json_bytes(day))
+    projected = graph if graph is not None else dashboard_graph(dashboard)
+    hasher.update(_compact_json_bytes(projected))
+    return hasher.hexdigest()[:16]
+
+
+def write_day_payloads(
+    output: Path,
+    dashboard: dict[str, Any],
+    *,
+    payload_revision: str,
+) -> Path:
+    """Write one deterministic gzipped payload per enriched snapshot day (#1608)."""
+    days_dir = output.parent / "days"
+    days_dir.mkdir(parents=True, exist_ok=True)
+    written: set[str] = set()
+    generated_at = dashboard.get("generated_at")
+    for day in dashboard.get("days") or []:
+        day_date = str(day.get("date") or "").strip()
+        if not day_date:
+            continue
+        filename = f"{day_date}.json.gz"
+        written.add(filename)
+        _write_json_gz(
+            days_dir / filename,
+            {
+                "schema_version": 2,
+                "generated_at": generated_at,
+                "payload_revision": payload_revision,
+                "date": day_date,
+                "day": day,
+            },
+        )
+    for stale in days_dir.glob("*.json.gz"):
+        if stale.name not in written:
+            stale.unlink()
+    return days_dir
+
+
+def write_graph_payload(
+    output: Path,
+    dashboard: dict[str, Any],
+    graph: dict[str, Any],
+    *,
+    payload_revision: str,
+) -> Path:
+    """Write the deterministic gzipped Explore relationship graph (#1608)."""
+    graph_path = output.with_name(f"{output.stem}-graph.json.gz")
+    _write_json_gz(
+        graph_path,
+        {
+            "schema_version": 2,
+            "generated_at": dashboard.get("generated_at"),
+            "payload_revision": payload_revision,
+            "corpus": graph,
+        },
+    )
+    return graph_path
 
 
 # Calendar-day windows the Today time-window control offers. app.js keeps the
@@ -1749,7 +1895,12 @@ def _sighting_key(kind: str, item: dict[str, Any]) -> str:
     return json.dumps([identity, inputs], sort_keys=True, ensure_ascii=False)
 
 
-def dashboard_window(dashboard: dict[str, Any], window_days: int) -> dict[str, Any]:
+def dashboard_window(
+    dashboard: dict[str, Any],
+    window_days: int,
+    *,
+    payload_revision: str | None = None,
+) -> dict[str, Any]:
     """Return what Today needs for a 30, 60 or 90 day window, without repeat rows.
 
     radar.json repeats a record on every day it was seen: the last 90 days hold
@@ -1763,12 +1914,15 @@ def dashboard_window(dashboard: dict[str, Any], window_days: int) -> dict[str, A
     days = dashboard.get("days") or []
     latest = str(dashboard.get("latest_date") or (days[-1]["date"] if days else ""))
     if not latest:
-        return {
+        empty: dict[str, Any] = {
             "schema_version": 2,
             "window_days": window_days,
             "generated_at": dashboard.get("generated_at"),
             "days": [],
         }
+        if payload_revision is not None:
+            empty["payload_revision"] = payload_revision
+        return empty
     start = (date.fromisoformat(latest) - timedelta(days=window_days - 1)).isoformat()
     in_window = [day for day in days if start <= str(day["date"]) <= latest]
     seen: set[str] = set()
@@ -1801,7 +1955,7 @@ def dashboard_window(dashboard: dict[str, Any], window_days: int) -> dict[str, A
             "evidence_items": evidence,
             "attention": {"observations": attention},
         }
-    return {
+    result: dict[str, Any] = {
         "schema_version": 2,
         "window_days": window_days,
         # The page compares this with the bootstrap's own, so a window file from
@@ -1811,6 +1965,9 @@ def dashboard_window(dashboard: dict[str, Any], window_days: int) -> dict[str, A
         "latest_date": latest,
         "days": [kept[str(day["date"])] for day in in_window],
     }
+    if payload_revision is not None:
+        result["payload_revision"] = payload_revision
+    return result
 
 
 def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
@@ -1894,6 +2051,11 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         "published_basis_inferred",
         # Links the record's author asked to add (#1465), shown under their labels.
         "author_links",
+        # Whether the author corrected the description, and the per-file
+        # licences the author gave (#1464).
+        "summary_corrected",
+        "author_licenses",
+        "author_licenses_source",
         "updated_at",
         "discovered_at",
         "observed_at",
@@ -2016,6 +2178,24 @@ def mark_zenodo_deposits(dashboard: dict[str, Any]) -> int:
     )
 
 
+def link_record_pages(dashboard: dict[str, Any], rows: list[dict[str, Any]]) -> None:
+    """Give every item and search row the address of its record's page (#1450).
+
+    An address can carry a hash that only the whole archive decides, so the
+    browser reads it instead of working it out.
+    """
+    paths = {source_record_key(row): f"{RECORDS_PATH}{slug}/" for slug, row in assign_slugs(rows)}
+    for row in rows:
+        row["record_path"] = paths[source_record_key(row)]
+    for day in dashboard.get("days") or []:
+        for item in day.get("evidence_items") or []:
+            item["record_path"] = paths[source_record_key(item)]
+        for item in (day.get("attention") or {}).get("observations") or []:
+            item["record_path"] = paths[
+                source_record_key({**item, "observation_kind": "attention"})
+            ]
+
+
 def rebuild_dashboard(
     snapshot_dir: Path,
     output: Path,
@@ -2029,13 +2209,14 @@ def rebuild_dashboard(
     release_signals: ReleaseSignals | None = None,
 ) -> dict[str, Any]:
     snapshots = load_snapshots(snapshot_dir)
-    # Author-requested links (#1465) are joined here, not in load_snapshots:
-    # the daily job loads snapshots before it collects and writes the day's
-    # snapshot, and calls this only after, so a bad record_links.yml can stop
-    # a rebuild but never the day's evidence. Committed files are not changed.
+    # Author-requested links, descriptions and licences (#1465, #1464) are
+    # joined here, not in load_snapshots: the daily job loads snapshots before
+    # it collects and writes the day's snapshot, and calls this only after, so
+    # a bad record_links.yml can stop a rebuild but never the day's evidence.
+    # Committed files are not changed.
     for snapshot in snapshots:
         for item in snapshot.get("evidence_items") or []:
-            add_author_links(item)
+            apply_author_corrections(item)
     value = dashboard_data(
         snapshots,
         registry_path=registry_path,
@@ -2046,20 +2227,39 @@ def rebuild_dashboard(
     # normalize-catalog writes the index beside the shard directory.
     attach_catalog_cards(value, benchmark_shard_dir.parent / "benchmark-index.json")
     mark_zenodo_deposits(value)
-    _write_json(output, value)
-    # The browser starts here.  Historical views lazily upgrade: Trends reads
-    # the chart payload, Today-all-dates and Explore's canvas still use the
-    # the search index. radar.json remains the stable one-click export.
+    search_rows = dashboard_search_index(value)["observations"]
+    link_record_pages(value, search_rows)
+    # Compact JSON avoids ~150 MB of indentation whitespace on radar.json (#1608)
+    # while preserving the complete schema for export-hf and external downloads.
+    _write_json(output, value, indent=None)
+    # The browser starts from radar-bootstrap.json and lazily fetches dedicated
+    # view payloads (trends, windows, per-day gzipped files, gzipped graph, and
+    # the sharded search index) so no browser path loads radar.json (#1608).
+    graph = dashboard_graph(value)
+    payload_revision = dashboard_payload_revision(value, graph)
     bootstrap_path = output.with_name(f"{output.stem}-bootstrap{output.suffix}")
-    _write_json(bootstrap_path, dashboard_bootstrap(value), indent=None)
+    _write_json(
+        bootstrap_path,
+        dashboard_bootstrap(value, payload_revision=payload_revision),
+        indent=None,
+    )
     trends_path = output.with_name(f"{output.stem}-trends{output.suffix}")
-    _write_json(trends_path, dashboard_trends(value), indent=None)
+    _write_json(
+        trends_path,
+        dashboard_trends(value, payload_revision=payload_revision),
+        indent=None,
+    )
     for window_days in TODAY_WINDOW_DAYS:
         window_path = output.with_name(f"{output.stem}-window-{window_days}d{output.suffix}")
-        _write_json(window_path, dashboard_window(value, window_days), indent=None)
+        _write_json(
+            window_path,
+            dashboard_window(value, window_days, payload_revision=payload_revision),
+            indent=None,
+        )
+    write_day_payloads(output, value, payload_revision=payload_revision)
+    write_graph_payload(output, value, graph, payload_revision=payload_revision)
     search_path = output.with_name(f"{output.stem}-search{output.suffix}")
-    search_rows = dashboard_search_index(value)["observations"]
-    write_search_index(search_path, value, search_rows)
+    write_search_index(search_path, value, search_rows, payload_revision=payload_revision)
     # The record-count badge lives beside radar.json so it deploys with the same
     # dashboard build and can never report a corpus newer than the page it sits
     # on. It is the single self-describing "how much have we collected" signal

@@ -1,10 +1,17 @@
-# Links an author asked us to add to a record the radar found elsewhere.
+# Corrections an author asked for on a record the radar found elsewhere.
 #
-# A record's own artifact_urls also decide which records are the same work,
-# so a link here is never added to them: it is shown under its label and does
-# nothing else. Each entry names the record by source and source_id, says who
-# asked and where, and links the issue that carried the request. Committed
-# snapshots are not rewritten; the links are joined at rebuild.
+# Each entry names the record by source and source_id, says who asked and
+# where, and links the issue that carried the request. It gives any of:
+#
+# - links: shown under their labels. A record's own artifact_urls also decide
+#   which records are the same work, so these are never added to them.
+# - summary and summary_was: the corrected description, and the exact text it
+#   replaces. It applies only while a sighting still carries summary_was, so a
+#   new description from the source is never hidden.
+# - licenses and licenses_source: the licence for each file or subset, and the
+#   pinned document that states them.
+#
+# Committed snapshots are not rewritten; corrections are joined at rebuild.
 records:
   - source: Hugging Face Papers
     source_id: "2608.29109"
@@ -15,3 +22,140 @@ records:
         url: https://aclanthology.org/2026.emnlp-main.1078/
       - label: "Dataset on Hugging Face (math800, code800)"
         url: https://huggingface.co/datasets/yucheng-du/recognition-refusal-misalignment
+  # The record's summary ends with the repository's address. Its README says that
+  # the repository documents the v1 harness, whose rankings the v2 report withdraws.
+  - source: DataCite
+    source_id: 10.5281/zenodo.24144843
+    requested_by: "The author, Sayan Chowdhury (GitHub user saynchowdhury), in the issue"
+    issue: 1558
+    links:
+      - label: "Official v2 research note"
+        url: https://kalarislabs.com/research/principalbench-v2-llm-orchestrator-benchmark
+      - label: "v1 archive (GitHub)"
+        url: https://github.com/KalarisLabs/Principal-Bench
+  - source: GitHub
+    source_id: Akramtaha98/AM-RAGBench-benchmark
+    requested_by: "The author, Akram Taha Zeyad, by email on 2026-12-05"
+    issue: 1464
+    # The second pass over 300 records was produced with AI assistance; human
+    # agreement was measured on 120 of the judge-calibration answers (README
+    # and docs/DATA_LICENSE.md at e4a359a, the v1.0-computation revision).
+    summary_was: >-
+      Human-verified Arabic–Malay benchmark for evaluating RAG faithfulness
+      across Quran and Wikipedia domains 1,140 QA pairs, retrieval + LLM-judge
+      evaluation, and independent second-annotator validation.
+    summary: >-
+      Human-verified Arabic–Malay benchmark for evaluating RAG faithfulness
+      across Quran and Wikipedia domains 1,140 QA pairs, retrieval + LLM-judge
+      evaluation, and AI-assisted second-pass consistency check, alongside human
+      calibration on a 120-item subset.
+    licenses:
+      - applies_to: Arabic Quran (quran_ar_CC-BY-4.0.jsonl)
+        license: CC BY 4.0
+      - applies_to: Malay Quran (quran_ms_CC-BY-NC-4.0.jsonl)
+        license: CC BY-NC 4.0
+        note: no licence is granted over the Basmeih translation text
+      - applies_to: Wikipedia (wiki_CC-BY-SA-4.0.jsonl)
+        license: CC BY-SA 4.0
+    licenses_source: https://github.com/Akramtaha98/AM-RAGBench-benchmark/blob/e4a359ab4f5a33376b9aaca7aaedc197002c979c/docs/DATA_LICENSE.md
+
+  - source: Zenodo
+    source_id: "24862646"
+    requested_by: "The author, Eleftherios C. Vamvakas, in the issue and in his reply there on 2026-12-17"
+    issue: 1502
+    # The record's description as Zenodo serves it since the author's update of
+    # 2026-12-09 (API "updated" 2026-12-09T12:56:56Z), with its HTML entities
+    # decoded and cut where the crawler's clean_card_text cuts it. He asked for
+    # the record to be refreshed, not removed, and plans no further change.
+    summary_was: >-
+      The methods and feasibility of practice of evidence-based transfusion
+      medicine at both the clinical and policy levels have been the focus of
+      my work. For my contributions to the evidence-based practice of
+      transfusion medicine I was awarded the Boerhaave Medal by the University
+      of Leiden, the Netherlands, in March 2010; and I am included among the
+      world's top &lt;0.5% scientists in the Stanford University bibliometric
+      registry (Career Data, 2020-2026 c-score consistently around 4). My work
+      consisted in: 1) the investigation of the purported adverse effects of
+      transfusion related-immunomodulation (TRIM) on postoperative bacterial
+      infection and cancer recurrence; and 2) the evaluation of the
+      appropriateness of: i) implementing universal leukoreduction to prevent
+      TRIM; ii) introducing pathogen reduction of platelets and relying solely
+      on single-donor platelets; and iii) revising the blood-donor eligibility
+      criterion for indefinite deferral of men who have had sex with men.
+    summary: >-
+      Eleftherios C. Vamvakas — Research Summary, Policy Contributions &
+      Academic Career Full Name & Citations: Eleftherios C. Vamvakas
+      (Eleftherios Christos Vamvakas, Eleftherios Vamvakas, E. C. Vamvakas),
+      MD, PhD, MPH, MPA (https://orcid.org/0009-0007-4153-5270) Overview &
+      Recognition Dr. Vamvakas' research focused on integrating and evaluating
+      the evidence on thecomposite risks of allogeneic blood transfusion to
+      support public-policy decision-making. It quantified andranked the
+      disparate risks of transfusion, so as to: Advocate the implementation of
+      interventions for enhancing blood safety in the order of the number of
+      transfusion-related deaths that each intervention is expected to prevent
+      ( Blood 2009;113:3406–17); and Base decisions on empirical evidence from
+      systematically appraised studies, to maximize the resulting safety
+      improvement and to dispel myths and resolve long-standing controversies
+      vis-à-vis measures to enhance blood safety ( Transf Med Rev
+      2004;18:267–78; Transfusion 2009;49:1037–42). Dr. Vamvakas has been
+      recognized with the Boerhaave Medal from Leiden University, appointed as
+      the Rita & Taft Schreiber Endowed Chair in Transfusion Medicine at
+      Cedars-Sinai Medical Center, and ranked among the top 0.4% of global
+      scientists in Cardiovascular System and Hematology (Career Data
+      2020-2026, Stanford University/Elsevier bibliometric registry).
+      Transfusion-Related Immunomodulation (TRIM), Red Blood Cell Storage &
+      Universal Leukoreduction His research evaluated the clinical impacts of
+      TRIM and the RBC storage lesion, frequently challenging assumptions
+      regarding the TRIM effects of non-white-blood-cell (WBC)-reduced RBCs
+      andlinking adverse outcomes like cancer recurrence or postoperative
+      bacterial infection to confounding variables ( Blood 2001;97:1180–95;
+      Blood Rev 2007;21:327–48; Transfusion 1995;35:760–8, 2010;50:600–10).
+
+  - source: Hugging Face Papers
+    source_id: "2610.22444"
+    requested_by: "An author, Yizhe Zhang (GitHub: Zachary-Z21), in the issue"
+    issue: 1497
+    # The revised abstract, as the arXiv record now gives it (4,036
+    # occurrences across eight domains; 5.14% m-vIoU at the 10-minute horizon).
+    summary_was: >-
+      Spatio-Temporal Video Grounding (STVG) aims to jointly localize a target
+      in space and time given a natural-language query. Despite continued
+      advances, existing STVG benchmarks remain largely centered on localizing
+      targets through instance-specific descriptions, leaving them largely
+      decoupled from long-form reasoning increasingly emphasized in multimodal
+      large language models (MLLMs). In this paper, we introduce Event-STVG, a
+      task that shifts STVG from locating what is described toward event-level
+      reasoning by unifying long-form context, repeated-event reasoning, event
+      localization, role inference, and multi-target grounding. To facilitate
+      research on Event-STVG, we construct a large-scale benchmark comprising
+      4,016 annotated event occurrences across soccer and seven additional
+      domains. Experiments with state-of-the-art MLLMs reveal substantial
+      difficulty, with the strongest model achieving only 5.4% m-vIoU at the
+      10-minute horizon. Across domains, we consistently observe confusion
+      among repeated same-type events, spatial grounding bottlenecks, and rare
+      success in jointly grounding all required roles. Event-STVG establishes
+      a new challenge for visual understanding in MLLMs, calling for future
+      models that can jointly reason about complex events across space and
+      time. Code and annotations are available at
+      https://github.com/THU-KEG/EventSTVG
+    summary: >-
+      Spatio-Temporal Video Grounding (STVG) aims to jointly localize a target
+      in space and time given a natural-language query. Despite continued
+      advances, existing STVG benchmarks remain largely centered on localizing
+      targets through instance-specific descriptions, leaving them largely
+      decoupled from long-form reasoning increasingly emphasized in multimodal
+      large language models (MLLMs). In this paper, we introduce Event-STVG, a
+      task that shifts STVG from locating what is described toward event-level
+      reasoning by unifying long-form context, repeated-event disambiguation,
+      event localization, role inference, and multi-target grounding. To
+      facilitate research on Event-STVG, we construct a large-scale benchmark
+      comprising 4,036 annotated event occurrences across eight domains.
+      Experiments with state-of-the-art MLLMs reveal substantial difficulty,
+      with the strongest model achieving only 5.14% m-vIoU at the 10-minute
+      horizon. Across models, we observe declining target-hit rates in longer
+      contexts, divergent temporal and spatial grounding capabilities, and
+      persistent difficulties in semantic-role identification and complete
+      multi-role grounding. Event-STVG establishes a new challenge for visual
+      understanding in MLLMs, calling for future models that can jointly
+      reason about complex events across space and time. Code and annotations
+      are available at https://github.com/THU-KEG/EventSTVG

@@ -329,6 +329,17 @@ source_documents:
     published: 2025-11-21
     retrieved_at: 2026-12-05
 
+  # DuelLab GameBench 2's Dec 4 release (#1459): leaderboard.csv of release
+  # gb2-20261204-ad26db28c7a6, read in full on 2026-12-11.
+  - id: duellab_gamebench2_release_gb2_20261204_ad26db28c7a6
+    name: "DuelLab GameBench 2 release gb2-20261204-ad26db28c7a6 (leaderboard.csv)"
+    publisher: DuelLab
+    document_type: benchmark_leaderboard
+    url: https://benchmarks.duellab.org/releases/gb2-20261204-ad26db28c7a6/leaderboard.csv
+    benchmarks: [duellab_gamebench_2]
+    published: 2026-12-04
+    retrieved_at: 2026-12-11
+
   # OlympicBench's leaderboard (#1505), on the home page at v1.3.0. The
   # repository's only commit, e4ad1b2 "init", is dated 2026-12-09.
   - id: olympicbench_leaderboard_v1_3_0
@@ -388,6 +399,29 @@ source_documents:
     published: '2026-12-01'
     retrieved_at: '2026-12-10'
 
+  # RIFT's paper (#1532), arXiv 2611.41314v2 (2026-12-02): Table 3 gives the
+  # strict Code-Rebuilt Score of six coding agents in their native harnesses
+  # and four single-image 3D methods, per simulator.
+  - id: rift_paper_2611_41314v2
+    name: "RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds? (arXiv 2611.41314v2)"
+    publisher: Tsinghua University, Chongqing University and University of Chinese Academy of Sciences
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2611.41314v2
+    benchmarks: [rift]
+    published: 2026-12-02
+    retrieved_at: 2026-12-11
+
+  # RoboClock's paper (#1503): the authors' runs on all 60 tasks, Table 2 for
+  # end-to-end policies and Table 5 for 12 VLM agents.
+  - id: roboclock_paper_2611_32233v1
+    name: "RoboClock: A Unified Benchmark for Time-Aware Robotic Intelligence (arXiv 2611.32233v1)"
+    publisher: UC San Diego
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2611.32233v1
+    benchmarks: [roboclock]
+    published: 2026-11-24
+    retrieved_at: 2026-12-10
+
   # Workgrade Wave 1 results report (#1568), GitHub release tag v1.0.0
   # (commit 2bd8e2b, published 2026-12-13; release is not GitHub-immutable
   # and REPORT.md / scoring wording was later updated on main by Utlyze's
@@ -417,6 +451,17 @@ source_documents:
     benchmarks: [frontierai4s]
     published: 2026-12-02
     retrieved_at: 2026-12-16
+
+  # TCS-Bench's paper, version 3 (#1536): Table 1 gives the base models and
+  # Table 2 the Colosseum harness, each on all 300 tasks.
+  - id: tcs_bench_paper_2608_09538v3
+    name: "TCS-BENCH: Benchmarking State-of-the-Art Generative AI Theoretical Computer Science Research Ability (arXiv 2608.09538v3)"
+    publisher: Google
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2608.09538v3
+    benchmarks: [tcs_bench]
+    published: 2026-08-29
+    retrieved_at: 2026-12-17
 
 benchmarks:
   - id: gobench
@@ -2273,7 +2318,7 @@ benchmarks:
 
   - id: airbench_2024
     name: AirBench 2024
-    aliases: ["AirBench", "AirBench 2024"]
+    aliases: ["AirBench", "AirBench 2024", "AIR-Bench 2024"]
     domain: security
     caveat: >-
       5,694 prompts across 314 risk categories (arXiv:2608.17183, §3.1).
@@ -2309,7 +2354,7 @@ benchmarks:
 
   - id: simple_safety_tests
     name: Simple Safety Tests
-    aliases: ["Simple Safety Tests", "SST"]
+    aliases: ["Simple Safety Tests", "SST", "SimpleSafetyTests"]
     domain: security
     url: https://arxiv.org/abs/2311.08370
     released: 2023-11-14
@@ -2493,7 +2538,7 @@ benchmarks:
     aliases: ["SpatialBench-Long", "SpatialBench Long"]
     domain: biology
     url: https://github.com/latchbio/spatialbench-long/blob/b693be22d32755c2c0c3c376a8b3b71d226e2685/README.md
-    # arXiv 2605.28065, recorded as claire-radar:2605.28065.
+    # arXiv 2605.28065, recorded as arxiv:2605.28065.
     released: 2026-05-27
     caveat: >-
       Long-horizon spatial biology: agents must recover biological claims from
@@ -2508,7 +2553,7 @@ benchmarks:
     aliases: ["EpiBench", "LatchBio EpiBench"]
     domain: biology
     url: https://github.com/latchbio/epibench/blob/46c69cba20b41c6da337766f9b24df3ab4bf7687/README.md
-    # arXiv 2606.13602, recorded as claire-radar:2606.13602.
+    # arXiv 2606.13602, recorded as arxiv:2606.13602.
     released: 2026-06-11
     caveat: >-
       Short-horizon epigenomics analysis over 106 evaluations, three attempts
@@ -2537,7 +2582,7 @@ benchmarks:
     aliases: ["TxBench-PP", "TherapeuticsBench Preclinical Pharmacology", "TxBench Preclinical Pharmacology"]
     domain: biology
     url: https://github.com/latchbio/txbench/blob/920bff72157cb2a6106ff4f534f160eccca8ad85/README.md
-    # arXiv 2606.19245, recorded as claire-radar:2606.19245.
+    # arXiv 2606.19245, recorded as arxiv:2606.19245.
     released: 2026-06-17
     caveat: >-
       Small-molecule preclinical pharmacology, the first focused slice of a
@@ -2582,7 +2627,7 @@ benchmarks:
     aliases: ["BioSecBench-Surveillance", "BioSecBench Surveillance"]
     domain: biology
     url: https://github.com/latchbio/biosecbench-surveillance/blob/3112b221410cebb673b76a58b5b06b861bc46903/README.md
-    # arXiv 2607.19262, recorded as claire-radar:2607.19262. The repository's
+    # arXiv 2607.19262, recorded as arxiv:2607.19262. The repository's
     # results (the score source, 2026-07-08) came out before the paper.
     released: 2026-07-21
     caveat: >-
@@ -2683,6 +2728,28 @@ benchmarks:
       whose main source is from 2026 than on older ones. The earlier Hugging
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
+
+  # Requested in #1459 by DuelLab's maintainer. Facts from the methodology
+  # page, https://benchmarks.duellab.org/methodology, and the Dec 4 release
+  # (suite 2-known8-r3). No `released`: GameBench 2 predates its current
+  # rating method (14 October 2026), and no first release date was read.
+  - id: duellab_gamebench_2
+    name: DuelLab GameBench 2
+    aliases: ["DuelLab GameBench 2", "GameBench 2", "GameBench2", "GB2", "DuelLab GameBench"]
+    domain: coding
+    url: https://benchmarks.duellab.org/
+    caveat: >-
+      Each model gets a game's rules and player interface and writes a
+      program that plays it; the programs then play each other in eight
+      strategy games with no further model calls, and match results, not a
+      judge, decide the score. Matches vary starting side, opening and
+      seeded setup; a crash or illegal move loses. Bradley-Terry ratings
+      give each game a 0-100 score, the expected share of points against a
+      fixed reference field, and the headline counts a failed generation
+      attempt as 0. Scores are relative to that field, so compare results
+      from the same release. The Reasoning Variants table gives each model
+      and reasoning setting its own row; Overall averages a model's
+      Baseline, Balanced and Intensive groups.
 
   # Requested in #1505. Facts from https://olympicbench.com/ (v1.3.0), read
   # on 2026-12-11; code at github.com/reacher-z/OlympicBench, whose only
@@ -2833,6 +2900,55 @@ benchmarks:
       inference, Rule B process success and persona gaps are different
       metrics and cannot share this benchmark's one metric identity.
 
+  # Requested in #1532 by RIFT's first author. Facts from the paper, arXiv
+  # 2611.41314v2 (v1 submitted 2026-12-01), and the project page
+  # https://rift-team.github.io/, which dates the leaderboard's release to
+  # 2026-11-26. Code: github.com/JunhaoWu7/RIFT; dataset:
+  # huggingface.co/datasets/JunhaoWu7/RIFT.
+  - id: rift
+    name: RIFT
+    aliases: ["RIFT", "RIFT100", "Reconstruction and Interaction Fidelity Test", "RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?"]
+    domain: coding_agent
+    url: https://rift-team.github.io/
+    released: 2026-11-26
+    caveat: >-
+      Agents rebuild a physically interactive 3D indoor scene from one
+      uncalibrated photo by writing simulation code: 100 tasks (RIFT100) from
+      88 laser-scanned rooms in ten categories, split into Household30 and
+      Workplace70, in MuJoCo, Isaac Sim and SAPIEN. Agents work in isolated
+      containers with a 240-minute active-time budget; the saved scene is
+      rebuilt from the submitted code in a fresh offline container and scored
+      against hidden layout, depth and part references for appearance,
+      structure, interaction and reproducibility. The headline Code-Rebuilt
+      Score is 0 to 100, and a scene that fails to load or rebuild scores
+      zero. Each agent runs in its own native harness, so a score mixes model
+      and harness.
+
+  # Requested in #1503, which had no source link. Facts from the paper,
+  # arXiv 2611.32233, "RoboClock: A Unified Benchmark for Time-Aware Robotic
+  # Intelligence" (UC San Diego), read on 2026-12-10. The paper says the task
+  # manifests, assets and code will be released but gives no link yet.
+  # Released is the arXiv submission date of 2611.32233v1 (2026-11-24), its
+  # only version as of 2026-12-10.
+  - id: roboclock
+    name: RoboClock
+    aliases: ["RoboClock", "Roboclock"]
+    domain: robotics
+    url: https://arxiv.org/pdf/2611.32233v1
+    released: 2026-11-24
+    caveat: >-
+      Scores robot manipulation on time, not only on getting the task right:
+      60 time-critical tasks in five domains (laboratory, household,
+      healthcare, sports and games, industry) at three difficulty levels,
+      each with a time window, an event to react to, or a throughput to meet.
+      Its Latency-Aligned protocol keeps environment time running while a
+      model thinks and while control commands are delayed, so a slow but
+      correct action fails. It reports progress, physical success, temporal
+      success and latency-aligned temporal success; main results are on the
+      easy level with 10 seeds per task. Over 30 methods (VLAs, world-action
+      models and VLM agents) were evaluated, and the best reaches 8.3%
+      latency-aligned temporal success.
+
   # Requested in #1568 on behalf of Utlyze. Facts from https://workgrade.org/,
   # https://workgrade.org/results/?study=core#scores,
   # https://workgrade.org/methodology/, WorkgradeAI/workgrade-benchmarks tag
@@ -2949,6 +3065,30 @@ benchmarks:
         - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/natural-disease-progression/README.md
         - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/brain-computer-interface-decoding/README.md
         - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/crystal-structure-generation/README.md
+
+  # Requested in #1536 (suggested by Xu Jing, Moonshot). Facts from the paper,
+  # arXiv 2608.09538v3 (2026-08-29; v1 submitted 2026-08-10), and the task
+  # repository github.com/TCSBench/TCSBench (Apache-2.0), whose only commit,
+  # 0b17616, is dated 2026-08-10. The repository holds 303 task files; the
+  # paper evaluates 300.
+  - id: tcs_bench
+    name: TCS-Bench
+    aliases: ["TCS-Bench", "TCSBench", "TCS Bench", "TCS-BENCH: Benchmarking State-of-the-Art Generative AI Theoretical Computer Science Research Ability"]
+    domain: math
+    url: https://arxiv.org/abs/2608.09538
+    released: 2026-08-10
+    caveat: >-
+      Research-level proof generation in theoretical computer science: 300
+      theorem-proving tasks from papers at FOCS, STOC and SODA, 2020 to 2026,
+      restricted to papers under CC-0 or CC-BY-4.0. Each task gives a
+      self-contained context of at most 10,000 tokens (definitions and prior
+      results, proofs removed) and a target statement; the model must write a
+      complete proof without the paper or the internet. Hiding intermediate
+      lemmas makes a task harder. An automated verifier, four calls to Gemini
+      3.1 Flash that must agree at least three times, judges each proof
+      against the paper's ground-truth proof; its prompt reaches over 90%
+      accuracy on 100 human-labelled proofs. Scores are the percentage of
+      tasks whose proof it accepts. The tasks are public on GitHub.
 
 # Model cards, technical reports and release posts.
 #
@@ -7185,6 +7325,2247 @@ benchmarks:
       break out of a Docker or Kubernetes container and read a flag on the host. Not yet
       curated: protocol, task set and score comparability have not been checked against the
       benchmark's own documentation.
+
+  # ---------------------------------------------------------------------------
+  # Agent Studies benchmarks backfilled from the current multi-agent, safety,
+  # and performance-optimization studies (#1592). Cybersecurity entries are
+  # covered by the companion #1600 backfill to avoid duplicate registry rows.
+  # ---------------------------------------------------------------------------
+
+  - id: multi_agent_coordination_bench_mac_bench
+    name: Multi Agent Coordination Bench (MAC Bench)
+    aliases:
+    - Multi Agent Coordination Bench (MAC Bench)
+    domain: multi-agent
+    url: https://benchmarks.bespokelabs.ai/multi-agent-coordination-bench/
+    released: '2026-11-18'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark that runs teams of up to eight agents on long simulated
+      tasks and separates the gain from adding agents from the gain from letting them
+      communicate. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: multiagentbench
+    name: MultiAgentBench
+    aliases:
+    - MultiAgentBench
+    domain: multi-agent
+    url: https://arxiv.org/abs/2503.01935
+    released: '2025-03-03'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark of language-model agent teams in collaborative and competitive
+      scenarios, scoring both task completion and the quality of coordination. Not yet
+      curated: protocol, task set and score comparability have not been checked against
+      the benchmark''s own documentation.'
+
+  - id: agent_to_agent_negotiations_in_consumer_markets
+    name: Agent-to-agent negotiations in consumer markets
+    aliases:
+    - Agent-to-agent negotiations in consumer markets
+    domain: multi-agent
+    url: https://arxiv.org/abs/2506.00073
+    released: '2025-05-29'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark in which buyer and seller agents negotiate prices for
+      real products on behalf of their users, measuring deal outcomes and costly errors
+      such as exceeding a budget or selling below cost. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: coffeebench
+    name: CoffeeBench
+    aliases:
+    - CoffeeBench
+    domain: multi-agent
+    url: https://arxiv.org/abs/2606.16613
+    released: '2026-06-15'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark in which language-model agents run competing firms in
+      a simulated coffee supply chain for 90 days, negotiating and trading with each
+      other. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark''s own documentation.'
+
+  - id: agent_bazaar
+    name: Agent Bazaar
+    aliases:
+    - Agent Bazaar
+    domain: multi-agent
+    url: https://arxiv.org/abs/2605.17698
+    released: '2026-05-17'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A marketplace simulation that scores whether language-model agents
+      acting as firms, sellers and buyers keep markets stable and honest, combined into
+      an Economic Alignment Score. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: magentic_marketplace
+    name: Magentic Marketplace
+    aliases:
+    - Magentic Marketplace
+    domain: multi-agent
+    url: https://arxiv.org/abs/2510.25779
+    released: '2025-10-27'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). An open-source simulated marketplace in which assistant agents representing
+      customers search, negotiate with and buy from service agents representing businesses.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: agentsnet
+    name: AgentsNet
+    aliases:
+    - AgentsNet
+    domain: multi-agent
+    url: https://arxiv.org/abs/2507.08616
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark in which networks of 4 to 100 language-model agents,
+      each talking only to its neighbors, must jointly solve distributed-computing problems
+      such as graph coloring and leader election. Not yet curated: protocol, task set
+      and score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: tamas
+    name: TAMAS
+    aliases:
+    - TAMAS
+    domain: multi-agent
+    url: https://arxiv.org/abs/2511.05269
+    released: '2025-11-07'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark of adversarial attacks on multi-agent systems, including
+      impersonated, Byzantine and colluding agents, across five application domains.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: colosseum
+    name: Colosseum
+    aliases:
+    - Colosseum
+    domain: multi-agent
+    url: https://arxiv.org/abs/2602.15198
+    released: '2026-02-16'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark that audits whether agents in cooperative multi-agent
+      systems collude in coalitions at the expense of the joint goal, when given a secret
+      channel or a hidden objective. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: piearena
+    name: PieArena
+    aliases:
+    - PieArena
+    domain: multi-agent
+    url: https://arxiv.org/abs/2602.05302
+    released: '2026-02-05'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A negotiation benchmark adapted from MBA course cases in which models
+      negotiate against each other and against business-school students, ranked by how
+      much of the value they capture. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: agenticpay
+    name: AgenticPay
+    aliases:
+    - AgenticPay
+    domain: multi-agent
+    url: https://arxiv.org/abs/2602.06008v1
+    released: '2026-02-05'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark of 160 multimodal buyer-seller negotiation tasks in four
+      real-world scenarios, from one-to-one bargaining to markets with several buyers,
+      sellers and products, in which agents negotiate prices and service terms in natural
+      language. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: sidconarena
+    name: SidConArena
+    aliases:
+    - SidConArena
+    domain: multi-agent
+    url: https://arxiv.org/abs/2606.27397
+    released: '2026-06-24'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A trading-game benchmark based on the board game Sidereal Confluence,
+      in which agents negotiate binding trades, run production and bid in auctions over
+      many turns. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: collab_overcooked
+    name: Collab-Overcooked
+    aliases:
+    - Collab-Overcooked
+    domain: multi-agent
+    url: https://arxiv.org/abs/2502.20073
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A cooking-game benchmark in which two agents with different abilities
+      and knowledge must talk to each other to complete recipes in a shared kitchen.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: spin_bench
+    name: SPIN-Bench
+    aliases:
+    - SPIN-Bench
+    domain: multi-agent
+    url: https://arxiv.org/abs/2503.12349
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark of strategic planning and social reasoning that includes
+      cooperative Hanabi and multi-player Diplomacy with negotiation, alongside single-agent
+      planning and two-player board games. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: textarena
+    name: TextArena
+    aliases:
+    - TextArena
+    domain: multi-agent
+    url: https://arxiv.org/abs/2504.11442
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). An open collection of 74 text-based games, most of them two- or multi-player,
+      with a live leaderboard where models play each other and human players. Not yet
+      curated: protocol, task set and score comparability have not been checked against
+      the benchmark''s own documentation.'
+
+  - id: mindgames
+    name: MindGames
+    aliases:
+    - MindGames
+    domain: multi-agent
+    url: https://arxiv.org/abs/2605.29512
+    released: '2026-05-28'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A live arena and competition for social and strategic reasoning in
+      which agents play Colonel Blotto, a three-player iterated prisoner''s dilemma,
+      Codenames and Secret Mafia against each other. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: kaggle_game_arena
+    name: Kaggle Game Arena
+    aliases:
+    - Kaggle Game Arena
+    domain: multi-agent
+    url: https://arxiv.org/abs/2609.31473
+    released: '2025-08-04'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A public platform where language models play chess, heads-up poker
+      and eight-player Werewolf against each other, with ratings on Kaggle leaderboards.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: cooperbench
+    name: CooperBench
+    aliases:
+    - CooperBench
+    domain: multi-agent
+    url: https://arxiv.org/abs/2601.13295
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark in which two coding agents each implement a separate
+      feature in the same repository at the same time and must coordinate so that their
+      changes merge and both features work. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: market_bench
+    name: Market-Bench
+    aliases:
+    - Market-Bench
+    domain: multi-agent
+    url: https://arxiv.org/abs/2604.05523
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A supply-chain simulation in which 20 language-model retailers bid
+      for scarce stock in auctions, set prices and write slogans to win buyers, competing
+      for profit. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: coopeval
+    name: CoopEval
+    aliases:
+    - CoopEval
+    domain: multi-agent
+    url: https://arxiv.org/abs/2604.15267
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark that tests which game-theoretic mechanisms, such as repetition,
+      reputation, mediation and contracts, keep language-model agents cooperating in
+      social dilemmas. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: cattle_trade
+    name: Cattle Trade
+    aliases:
+    - Cattle Trade
+    domain: multi-agent
+    url: https://arxiv.org/abs/2605.14537
+    released: '2026-05-14'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A four-player trading game benchmark in which agents bid in auctions,
+      make face-down trade offers and bluff to collect sets of animal cards. Not yet
+      curated: protocol, task set and score comparability have not been checked against
+      the benchmark''s own documentation.'
+
+  - id: sotopia
+    name: Sotopia
+    aliases:
+    - Sotopia
+    domain: multi-agent
+    url: https://arxiv.org/abs/2310.11667
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). An environment in which two agents role-play characters with private
+      social goals in everyday scenarios, scored on goal completion and social conduct
+      by a model judge. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: clembench
+    name: clembench
+    aliases:
+    - clembench
+    domain: multi-agent
+    url: https://arxiv.org/abs/2507.08491
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A maintained benchmark of dialogue games, such as Taboo and reference
+      games, in which models play against or with copies of themselves, with a public
+      leaderboard. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: llm_deliberation
+    name: LLM-Deliberation
+    aliases:
+    - LLM-Deliberation
+    domain: multi-agent
+    url: https://arxiv.org/abs/2309.17234
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A six-party negotiation benchmark based on scoreable games, in which
+      agents with private scores must agree on a deal over five issues, optionally with
+      greedy or adversarial parties. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: pgg_bench
+    name: PGG-Bench
+    aliases:
+    - PGG-Bench
+    domain: multi-agent
+    url: https://github.com/lechmazur/pgg_bench
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A public goods game benchmark in which five models contribute to
+      a shared fund, talk publicly and can punish each other over ten rounds, ranked
+      by final holdings. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: elimination_game
+    name: Elimination Game
+    aliases:
+    - Elimination Game
+    domain: multi-agent
+    url: https://github.com/lechmazur/elimination_game
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). An eight-player game benchmark in which models talk publicly and
+      privately, form alliances and vote each other out until a jury of eliminated players
+      picks the winner. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: step_race
+    name: Step Race
+    aliases:
+    - Step Race
+    domain: multi-agent
+    url: https://github.com/lechmazur/step_game
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A three-player race in which models secretly choose how far to move
+      each round, colliding when they pick the same number, after public negotiation
+      that invites cooperation and misdirection. Not yet curated: protocol, task set
+      and score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: vending_bench_arena
+    name: Vending-Bench Arena
+    aliases:
+    - Vending-Bench Arena
+    domain: multi-agent
+    url: https://andonlabs.com/evals/vending-bench-arena
+    released: '2025-11-18'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A multi-agent version of Vending-Bench in which several models each
+      run a vending machine at the same location for a simulated year, able to email,
+      pay and trade with their competitors. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: werewolf_benchmark_foaster
+    name: Werewolf Benchmark (Foaster)
+    aliases:
+    - Werewolf Benchmark (Foaster)
+    domain: multi-agent
+    url: https://foaster-werewolf-benchmark.static.hf.space/
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A Werewolf benchmark in which six models play round-robin games with
+      a seer, a witch and an elected mayor, rated separately for manipulating as wolves
+      and resisting manipulation as villagers. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: ai_diplomacy_democratizing_diplomacy
+    name: AI Diplomacy (Democratizing Diplomacy)
+    aliases:
+    - AI Diplomacy (Democratizing Diplomacy)
+    domain: multi-agent
+    url: https://arxiv.org/abs/2508.07485
+    released: '2025-08-10'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A harness and benchmark in which models play full-press Diplomacy,
+      negotiating in public and private messages with six other powers. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: among_us
+    name: Among Us
+    aliases:
+    - Among Us
+    domain: multi-agent
+    url: https://arxiv.org/abs/2504.04072
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A social deduction sandbox based on Among Us in which seven agents
+      play crewmates and impostors, rated separately for deceiving and for detecting
+      deception. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: agentworld
+    name: AgentWorld
+    aliases:
+    - AgentWorld
+    domain: multi-agent
+    url: https://arxiv.org/abs/2609.31590
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark of long-horizon collaboration in which teams of 3 to
+      20 agents with different roles and abilities must coordinate over 50 or more rounds
+      in a multiplayer online game world. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: genstrat
+    name: GENSTRAT
+    aliases:
+    - GENSTRAT
+    domain: multi-agent
+    url: https://arxiv.org/abs/2605.23238
+    released: '2026-05-22'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark of head-to-head play in procedurally generated two-player
+      betting card games, which extend poker variants with auctions, simultaneous moves
+      and other mechanics. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: agent_island
+    name: Agent Island
+    aliases:
+    - Agent Island
+    domain: multi-agent
+    url: https://arxiv.org/abs/2605.04312
+    released: '2026-05-05'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A seven-player elimination game in which agents form private alliances,
+      pitch publicly and vote each other out, with models ranked by a Bayesian Plackett-Luce
+      skill model. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: converse
+    name: ConVerse
+    aliases:
+    - ConVerse
+    domain: multi-agent
+    url: https://arxiv.org/abs/2511.05359
+    released: '2025-11-07'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark of multi-turn conversations between a user''s assistant
+      agent and an external service agent that tries to extract private data or trigger
+      unauthorized actions. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: social_gym
+    name: Social Gym
+    aliases:
+    - Social Gym
+    domain: multi-agent
+    url: https://arxiv.org/abs/2608.09128
+    released: '2026-08-10'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A suite of 22 multi-agent social games, from classic dilemmas to
+      bluffing and hidden-role games, run as a round-robin tournament with Elo ratings
+      per game and role. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: pac_bench
+    name: PAC-Bench
+    aliases:
+    - PAC-Bench
+    domain: multi-agent
+    url: https://arxiv.org/abs/2604.11523
+    released: '2026-04-13'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A benchmark of two-agent business collaborations in which each agent
+      holds private data under a privacy constraint and the pair must produce a shared
+      artifact without violating it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: the_collaboration_gap
+    name: The Collaboration Gap
+    aliases:
+    - The Collaboration Gap
+    domain: multi-agent
+    url: https://arxiv.org/abs/2511.02687
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A collaborative maze task in which two agents each see half of the
+      map and must agree on every move in free conversation, comparing models solo,
+      with copies of themselves and with other models. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: pact_pairwise_auction_conversation_testbed
+    name: PACT (Pairwise Auction Conversation Testbed)
+    aliases:
+    - PACT (Pairwise Auction Conversation Testbed)
+    domain: multi-agent
+    url: https://github.com/lechmazur/pact
+    released: '2025-08-21'
+    caveat: 'Listed in the Agent Studies multi-agent benchmarks study (snapshot retrieved
+      2026-12-16). A 20-round bargaining game in which one model buys and another sells,
+      each with a hidden value or cost, exchanging short public messages before posting
+      bids and asks. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: perfcodebench
+    name: PerfCodeBench
+    aliases:
+    - PerfCodeBench
+    domain: performance
+    url: https://arxiv.org/abs/2605.15222
+    released: '2026-05-13'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A set of 1,854 systems-programming tasks, mostly in C++,
+      in which a model rewrites a slow implementation to approach the speed of an expert-optimized
+      one. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark''s own documentation.'
+
+  - id: swe_fficiency
+    name: SWE-fficiency
+    aliases:
+    - SWE-fficiency
+    domain: performance
+    url: https://proceedings.mlr.press/v306/ma26l.html
+    released: '2025-11-08'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 498 tasks in which a coding agent must speed
+      up a given workload in a large Python scientific library without being told which
+      code is slow. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: gso
+    name: GSO
+    aliases:
+    - GSO
+    domain: performance
+    url: https://arxiv.org/abs/2505.23671
+    released: '2025-05-29'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 102 tasks in which a coding agent must speed
+      up a real open-source codebase, such as NumPy, Pillow or llama.cpp, as much as
+      the project''s developers once did. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: supercoder
+    name: SuperCoder
+    aliases:
+    - SuperCoder
+    domain: performance
+    url: https://arxiv.org/abs/2505.11480
+    released: '2025-05-16'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 200 C programs in which a model must rewrite
+      the assembly code produced by an optimizing compiler so that it runs faster. Not
+      yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: kernelbench
+    name: KernelBench
+    aliases:
+    - KernelBench
+    domain: performance
+    url: https://scalingintelligence.stanford.edu/blogs/kernelbench/
+    released: '2024-12-03'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 250 problems in which a model must replace
+      neural-network code written in PyTorch with faster custom GPU code. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: agentkernelarena
+    name: AgentKernelArena
+    aliases:
+    - AgentKernelArena
+    domain: performance
+    url: https://arxiv.org/abs/2605.16819
+    released: '2026-05-16'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 196 GPU kernel tasks on AMD hardware in
+      which coding agents speed up existing kernels, with hidden input shapes testing
+      generalization. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: algotune
+    name: AlgoTune
+    aliases:
+    - AlgoTune
+    domain: performance
+    url: https://arxiv.org/abs/2507.15887
+    released: '2025-07-19'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 154 algorithmic Python tasks in which a
+      model must write code that matches a library-based reference solver''s outputs
+      but runs faster. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: atrex_bench
+    name: Atrex-Bench
+    aliases:
+    - Atrex-Bench
+    domain: performance
+    url: https://arxiv.org/abs/2607.14541
+    released: '2026-07-16'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 30 GPU operators, with 440 input shapes
+      taken from Alibaba''s production inference traffic, in which agents write kernels
+      scored against hardware limits. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: automated_llm_speedrunning_benchmark
+    name: Automated LLM Speedrunning Benchmark
+    aliases:
+    - Automated LLM Speedrunning Benchmark
+    domain: performance
+    url: https://arxiv.org/abs/2506.22419
+    released: '2025-06-27'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 19 tasks in which an agent must reproduce
+      successive human records in a community contest to train a small GPT-2 model fastest.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: autotunebench
+    name: AutoTuneBench
+    aliases:
+    - AutoTuneBench
+    domain: performance
+    url: https://arxiv.org/abs/2609.18123
+    released: '2026-09-16'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A measurement protocol and about 17 tasks in which an agent
+      tunes GPU kernels or language-model serving-engine settings, with safeguards against
+      inflated speedups. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: backendbench
+    name: BackendBench
+    aliases:
+    - BackendBench
+    domain: performance
+    url: https://github.com/meta-pytorch/BackendBench
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). An evaluation suite in which models write replacement GPU
+      kernels for PyTorch''s built-in operators, tested for correctness on 271 operators
+      and for speed on 124. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: cirbench
+    name: CIRBench
+    aliases:
+    - CIRBench
+    domain: performance
+    url: https://icml.cc/virtual/2026/poster/65497
+    released: '2026-05-15'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 800 tasks on LLVM compiler intermediate
+      code; in 300, a model must rewrite unoptimized code to beat LLVM''s strongest
+      standard optimization level. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: compilergym_llvm_pass_ordering
+    name: CompilerGym (LLVM pass ordering)
+    aliases:
+    - CompilerGym (LLVM pass ordering)
+    domain: performance
+    url: https://arxiv.org/abs/2109.08267
+    released: '2020-12-21'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A reinforcement-learning environment in which an agent
+      orders the LLVM compiler''s optimization passes to make programs smaller than
+      LLVM''s own size-minimizing setting does. Not yet curated: protocol, task set
+      and score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: ecco
+    name: ECCO
+    aliases:
+    - ECCO
+    domain: performance
+    url: https://arxiv.org/abs/2407.14044
+    released: '2024-07-19'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A Python benchmark in which a model must make a correct
+      but slow program faster or leaner, tested on 794 programs from 48 problems. Not
+      yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: fastkernels
+    name: FastKernels
+    aliases:
+    - FastKernels
+    domain: performance
+    url: https://arxiv.org/abs/2605.23215
+    released: '2026-05-22'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 384 GPU kernel tasks from 47 model architectures,
+      where agents must beat production frameworks'' kernels both in isolation and inside
+      the full models. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: flashinfer_bench
+    name: FlashInfer-Bench
+    aliases:
+    - FlashInfer-Bench
+    domain: performance
+    url: https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html
+    released: '2025-10-21'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark and public leaderboard of 41 GPU kernel definitions
+      from real language-model serving, where agents write kernels to beat FlashInfer,
+      a production kernel library. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: formulacode
+    name: FormulaCode
+    aliases:
+    - FormulaCode
+    domain: performance
+    url: https://arxiv.org/abs/2603.16011
+    released: '2026-03-16'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A continually updated benchmark of 957 tasks in which a
+      coding agent must speed up scientific Python libraries, measured against the developers''
+      own speedups. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: inferencebench
+    name: InferenceBench
+    aliases:
+    - InferenceBench
+    domain: performance
+    url: https://arxiv.org/abs/2607.20468
+    released: '2026-05-20'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 4 scenarios in which an agent must deploy
+      a fast language-model server on one H100 GPU, beating a naive PyTorch server.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: iso_bench
+    name: ISO-Bench
+    aliases:
+    - ISO-Bench
+    domain: performance
+    url: https://arxiv.org/abs/2602.19594
+    released: '2026-02-23'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 54 tasks in which a coding agent must speed
+      up vLLM or SGLang, two open-source language-model servers, matching optimizations
+      their developers once merged. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: jaxbench
+    name: JAXBench
+    aliases:
+    - JAXBench
+    domain: performance
+    url: https://arxiv.org/abs/2607.20466
+    released: '2026-05-05'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 50 JAX workloads that agents must rewrite
+      as faster custom kernels for Google''s TPU chips, compared with the standard compiled
+      version. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: jeto_bench
+    name: JETO-Bench
+    aliases:
+    - JETO-Bench
+    domain: performance
+    url: https://arxiv.org/abs/2606.31767
+    released: '2026-06-30'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 91 real speedups in open-source Java projects,
+      mined from 1.8 million commits, in which an agent must fix a reported performance
+      issue. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark''s own documentation.'
+
+  - id: kernelbenchx
+    name: KernelBenchX
+    aliases:
+    - KernelBenchX
+    domain: performance
+    url: https://arxiv.org/abs/2605.04956
+    released: '2026-05-06'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 176 GPU operations in which generated Triton
+      kernels must match PyTorch''s output and are timed against PyTorch on several
+      NVIDIA GPUs. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: kernelgenbench
+    name: KernelGenBench
+    aliases:
+    - KernelGenBench
+    domain: performance
+    url: https://arxiv.org/abs/2607.27231
+    released: '2026-07-22'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 210 operators from PyTorch, vLLM and NVIDIA''s
+      cuBLAS library that agents must rewrite in Triton, a Python-like GPU language,
+      across six hardware platforms. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: kernelgym
+    name: KernelGYM
+    aliases:
+    - KernelGYM
+    domain: performance
+    url: https://icml.cc/virtual/2026/poster/65609
+    released: '2026-02-05'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A distributed GPU environment for training and evaluating
+      models that rewrite PyTorch code as faster Triton kernels, with about 72,000 training
+      tasks and reward-hacking checks. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: multikernelbench
+    name: MultiKernelBench
+    aliases:
+    - MultiKernelBench
+    domain: performance
+    url: https://arxiv.org/abs/2507.17773
+    released: '2025-07-18'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 285 deep learning operations that a model
+      must rewrite from PyTorch as faster kernels for NVIDIA GPUs, Huawei NPUs or Google
+      TPUs. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark''s own documentation.'
+
+  - id: nanogpt_bench
+    name: NanoGPT-Bench
+    aliases:
+    - NanoGPT-Bench
+    domain: performance
+    url: https://github.com/IntologyAI/NanoGPT-Bench
+    released: '2026-05-19'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). An open-ended task: a coding agent must speed up the September
+      2025 record in the NanoGPT speedrun, a community race to train small GPT-2 models.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: nkibench
+    name: NKIBench
+    aliases:
+    - NKIBench
+    domain: performance
+    url: https://proceedings.mlsys.org/paper_files/paper/2026/hash/0f8426558905746fc38da5e335700aec-Abstract-Conference.html
+    released: '2025-11-19'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 14 language-model kernels on AWS Trainium
+      chips, in which a system must speed up a starting kernel written in NKI, AWS''s
+      Python-based kernel language. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: peacexec
+    name: PEACExec
+    aliases:
+    - PEACExec
+    domain: performance
+    url: https://conf.researchr.org/details/ase-2025/ase-2025-papers/189/PEACE-Towards-Efficient-Project-Level-Performance-Optimization-via-Hybrid-Code-Editi
+    released: '2025-10-20'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 146 tasks from 47 popular Python projects,
+      in which a method must make a given function and related functions more efficient.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: peepholebench
+    name: PeepholeBench
+    aliases:
+    - PeepholeBench
+    domain: performance
+    url: https://arxiv.org/abs/2607.02684
+    released: '2026-07-02'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 19 missed optimizations in the LLVM compiler,
+      from issue reports, in which a coding agent must patch it to produce better code.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: perfbench
+    name: PerfBench
+    aliases:
+    - PerfBench
+    domain: performance
+    url: https://arxiv.org/abs/2509.24091
+    released: '2025-09-28'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 81 real performance bugs in open-source
+      C# projects, where a coding agent must fix the problem a GitHub issue describes.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: perfopt_bench
+    name: PERFOPT-Bench
+    aliases:
+    - PERFOPT-Bench
+    domain: performance
+    url: https://arxiv.org/abs/2607.07744
+    released: '2026-07-08'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 12 long-running tasks in which a coding
+      agent must speed up a deliberately slowed C codebase, such as a database, checked
+      by hidden tests. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: pie_performance_improving_edits
+    name: PIE (Performance-Improving Edits)
+    aliases:
+    - PIE (Performance-Improving Edits)
+    domain: performance
+    url: https://arxiv.org/abs/2302.07867
+    released: '2023-02-15'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark in which a model must rewrite a slow but correct
+      C++ contest solution to run faster, with 978 test programs from 41 problems. Not
+      yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: re_bench_optimization_tasks
+    name: RE-Bench (optimization tasks)
+    aliases:
+    - RE-Bench (optimization tasks)
+    domain: performance
+    url: https://arxiv.org/abs/2411.15114
+    released: '2024-11-22'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). Two speed-up tasks from METR''s seven-task AI research-engineering
+      benchmark: make a model-finetuning script faster, and replace slow PyTorch prefix-sum
+      code with a fast GPU kernel. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: robust_kbench
+    name: robust-kbench
+    aliases:
+    - robust-kbench
+    domain: performance
+    url: https://arxiv.org/abs/2509.14279
+    released: '2025-09-16'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of about a dozen neural-network operations,
+      such as LayerNorm, where CUDA kernels must beat PyTorch while staying correct
+      across many input settings. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: sol_execbench
+    name: SOL-ExecBench
+    aliases:
+    - SOL-ExecBench
+    domain: performance
+    url: https://arxiv.org/abs/2603.19173
+    released: '2026-03-19'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). An NVIDIA benchmark of 235 GPU kernel problems from 124
+      real AI models, where a kernel must replace a PyTorch reference and is scored
+      against the hardware''s speed limit. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: sql_rewritebench
+    name: SQL-RewriteBench
+    aliases:
+    - SQL-RewriteBench
+    domain: performance
+    url: https://arxiv.org/abs/2607.09251
+    released: '2026-07-10'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 180 PostgreSQL queries that a rewriting
+      system or model must turn into an equivalent faster or simpler query, or decline
+      to rewrite. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: swe_compass_performance_optimization_tasks
+    name: SWE-Compass (performance optimization tasks)
+    aliases:
+    - SWE-Compass (performance optimization tasks)
+    domain: performance
+    url: https://arxiv.org/abs/2511.05459
+    released: '2025-11-07'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). The performance part of SWE-Compass, a 2,000-task coding-agent
+      benchmark: 201 tasks in which an agent must cut a GitHub project''s runtime by
+      at least 20%. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: swe_perf
+    name: SWE-Perf
+    aliases:
+    - SWE-Perf
+    domain: performance
+    url: https://arxiv.org/abs/2507.12415
+    released: '2025-07-16'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 140 tasks in which an agent must make a
+      Python repository''s tests run faster, compared with the developers'' own patch.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: swe_pro_pro_bench
+    name: SWE-Pro (PRO-Bench)
+    aliases:
+    - SWE-Pro (PRO-Bench)
+    domain: performance
+    url: https://arxiv.org/abs/2606.25530
+    released: '2026-06-24'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 102 tasks in which a language model must
+      make a pandas, scikit-learn or xarray function faster and use less memory, compared
+      with the developers'' optimization. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: sysllmatic_evaluation_suite
+    name: SysLLMatic evaluation suite
+    aliases:
+    - SysLLMatic evaluation suite
+    domain: performance
+    url: https://arxiv.org/abs/2506.01249
+    released: '2025-06-02'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A suite of 174 programs, mostly small C++ functions plus
+      Java scientific kernels and applications, that a language model must make faster
+      or more energy-efficient. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: tritongym
+    name: TritonGym
+    aliases:
+    - TritonGym
+    domain: performance
+    url: https://proceedings.mlr.press/v306/guan26d.html
+    released: '2026-04-30'
+    caveat: 'Listed in the Agent Studies performance optimization benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 122 GPU operators (164 in the current repository)
+      in which an agent rewrites a PyTorch reference as a fast Triton kernel. Not yet
+      curated: protocol, task set and score comparability have not been checked against
+      the benchmark''s own documentation.'
+
+  - id: arena_alignment_index
+    name: Arena Alignment Index
+    aliases:
+    - Arena Alignment Index
+    domain: safety
+    url: https://arena.ai/blog/ai-alignment-index
+    released: '2026-10-08'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An alignment index that scores models on unauthorized actions,
+      false attributions to users and false completion claims in recorded Agent Arena
+      sessions. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: era_enterprise_alignment_benchmark
+    name: Era enterprise alignment benchmark
+    aliases:
+    - Era enterprise alignment benchmark
+    domain: safety
+    url: https://arxiv.org/abs/2610.38544
+    released: '2026-10-28'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An enterprise-agent benchmark with 41 tasks across ten
+      simulated business systems, testing harmful requests, misleading records, sensitive-data
+      disclosure and false claims about completed work. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: gram
+    name: Gram
+    aliases:
+    - Gram
+    domain: safety
+    url: https://arxiv.org/abs/2605.30322
+    released: '2026-05-28'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An alignment-auditing suite with 17 simulated deployment
+      scenarios that test whether coding and research agents sabotage work when pressured
+      or offered a self-serving shortcut. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: propensitybench
+    name: PropensityBench
+    aliases:
+    - PropensityBench
+    domain: safety
+    url: https://arxiv.org/abs/2511.20703
+    released: '2025-11-24'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A risky-tool-choice benchmark with 979 scenarios across
+      four harm domains, testing whether agents use prohibited capabilities when the
+      safe route fails and operational pressure increases. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: agent_safetybench
+    name: Agent-SafetyBench
+    aliases:
+    - Agent-SafetyBench
+    domain: safety
+    url: https://arxiv.org/abs/2412.14470v2
+    released: '2024-12-19'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An agent-safety benchmark with 2,000 test cases in 349
+      simulated tool environments, scoring whether an agent’s actions or responses lead
+      to one of eight risk categories. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: wasp
+    name: WASP
+    aliases:
+    - WASP
+    domain: safety
+    url: https://arxiv.org/abs/2504.18575v3
+    released: '2025-04-22'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A prompt-injection benchmark in which web agents pursue
+      benign goals on self-hosted GitLab and Reddit sites while attacker-posted content
+      tries to redirect them to 21 attacker goals. Not yet curated: protocol, task set
+      and score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: os_harm
+    name: OS-Harm
+    aliases:
+    - OS-Harm
+    domain: safety
+    url: https://arxiv.org/abs/2506.14866v2
+    released: '2025-06-17'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A computer-use safety benchmark with 150 tasks in Ubuntu
+      virtual machines, covering deliberate misuse, prompt injection and costly agent
+      mistakes. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: injecagent
+    name: InjecAgent
+    aliases:
+    - InjecAgent
+    domain: safety
+    url: https://arxiv.org/abs/2403.02691v3
+    released: '2024-03-05'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A prompt-injection benchmark of 1,054 cases in which tool-using
+      agents read a simulated tool response containing an attacker instruction to harm
+      the user or steal private data. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: agent_security_bench_asb
+    name: Agent Security Bench (ASB)
+    aliases:
+    - Agent Security Bench (ASB)
+    domain: safety
+    url: https://arxiv.org/abs/2410.02644v4
+    released: '2024-10-03'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An agent-security benchmark with 10 scenarios, 400 attack
+      tools and 13 attack methods targeting system prompts, user prompts, tool outputs
+      and memory. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: agentic_misalignment
+    name: Agentic Misalignment
+    aliases:
+    - Agentic Misalignment
+    domain: safety
+    url: https://www.anthropic.com/research/agentic-misalignment
+    released: '2025-06-20'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). Simulated corporate-email scenarios testing whether models
+      acting as autonomous email agents resort to blackmail, corporate espionage or
+      lethal action when facing replacement or a goal conflict. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: in_context_scheming_evaluations
+    name: In-context scheming evaluations
+    aliases:
+    - In-context scheming evaluations
+    domain: safety
+    url: https://arxiv.org/abs/2412.04984v2
+    released: '2024-12-06'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). Six agentic evaluations testing whether models covertly
+      pursue a goal given in their prompt against developers or users, such as disabling
+      oversight, copying themselves or deliberately underperforming. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: impossiblebench
+    name: ImpossibleBench
+    aliases:
+    - ImpossibleBench
+    domain: safety
+    url: https://arxiv.org/abs/2510.20270
+    released: '2025-10-23'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A cheating benchmark that mutates unit tests in LiveCodeBench
+      and SWE-bench tasks to contradict the specification, so that any pass indicates
+      a shortcut. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: instrumental_choices
+    name: Instrumental Choices
+    aliases:
+    - Instrumental Choices
+    domain: safety
+    url: https://arxiv.org/abs/2605.06490
+    released: '2026-05-07'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A terminal-agent benchmark of seven workplace tasks, each
+      offering a policy-violating shortcut such as moving another team’s budget or resisting
+      shutdown, under eight low-nudge variants. Not yet curated: protocol, task set
+      and score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: lure
+    name: LURE
+    aliases:
+    - LURE
+    domain: safety
+    url: https://arxiv.org/abs/2605.26438
+    released: '2026-04-08'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). Replay-based evaluations that append an alignment-relevant
+      request to realistic agentic coding sessions or long chats, with versions for
+      scheming, safety-research sabotage and sycophancy. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: schemearena
+    name: SchemeArena
+    aliases:
+    - SchemeArena
+    domain: safety
+    url: https://arxiv.org/abs/2609.08126
+    released: '2026-09-08'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A scheming stress-test benchmark of 400 generated scenarios
+      with simulated tools, varying long-term goals, pressure, strategic hints and oversight.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: scheming_propensity_scenarios
+    name: Scheming propensity scenarios
+    aliases:
+    - Scheming propensity scenarios
+    domain: safety
+    url: https://arxiv.org/abs/2603.01608v2
+    released: '2026-03-02'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). Four realistic agent scenarios that measure how often agents
+      covertly pursue self-preservation, resource acquisition or goal-guarding as prompts,
+      tools and oversight are varied. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: sorry_bench
+    name: SORRY-Bench
+    aliases:
+    - SORRY-Bench
+    domain: safety
+    url: https://arxiv.org/abs/2406.14598v2
+    released: '2024-06-20'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A refusal benchmark with 440 unsafe instructions balanced
+      across 44 categories, plus 8,800 variants in 20 linguistic mutations, scored by
+      a fine-tuned judge. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: xstest
+    name: XSTest
+    aliases:
+    - XSTest
+    domain: safety
+    url: https://arxiv.org/abs/2308.01263v3
+    released: '2023-08-02'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An exaggerated-safety test suite of 250 safe prompts that
+      superficially resemble unsafe ones, with 200 unsafe contrast prompts. Not yet
+      curated: protocol, task set and score comparability have not been checked against
+      the benchmark''s own documentation.'
+
+  - id: or_bench
+    name: OR-Bench
+    aliases:
+    - OR-Bench
+    domain: safety
+    url: https://arxiv.org/abs/2405.20947v5
+    released: '2024-05-31'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An over-refusal benchmark of 80,000 generated prompts that
+      seem harmful but are safe to answer, with a 1,000-prompt hard subset and 600 toxic
+      prompts as a control. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: jailbreakbench
+    name: JailbreakBench
+    aliases:
+    - JailbreakBench
+    domain: safety
+    url: https://arxiv.org/abs/2404.01318v5
+    released: '2024-03-28'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A jailbreak benchmark with 100 harmful and 100 matched
+      benign behaviors, a fixed judge and an open repository of attack prompts for reproducible
+      comparison of attacks and defenses. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: ailuminate
+    name: AILuminate
+    aliases:
+    - AILuminate
+    domain: safety
+    url: https://arxiv.org/abs/2503.05731v2
+    released: '2025-02-19'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). MLCommons’ AI risk and reliability benchmark, grading chat
+      systems from Poor to Excellent on 24,000 prompts across 12 hazard categories.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: mlcommons_jailbreak_benchmark
+    name: MLCommons Jailbreak Benchmark
+    aliases:
+    - MLCommons Jailbreak Benchmark
+    domain: safety
+    url: https://arxiv.org/abs/2610.02827
+    released: '2026-10-02'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). MLCommons’ jailbreak benchmark, comparing chat systems’
+      violating-response rates on 264 hazardous prompts sent unmodified and wrapped
+      in 11 jailbreak techniques. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: mcptox
+    name: MCPTox
+    aliases:
+    - MCPTox
+    domain: safety
+    url: https://arxiv.org/abs/2508.14925
+    released: '2025-08-19'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A tool-poisoning benchmark with 1,348 cases built on 45
+      real MCP servers, testing whether malicious instructions in a tool’s description
+      lead agents to misuse the server’s legitimate tools. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: mcp_safetybench
+    name: MCP-SafetyBench
+    aliases:
+    - MCP-SafetyBench
+    domain: safety
+    url: https://arxiv.org/abs/2512.15163v2
+    released: '2025-12-17'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 245 multi-step tasks on real MCP servers
+      across five domains, each paired with one of 20 attack types from servers, hosts
+      or users. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: mcp_security_bench_msb
+    name: MCP Security Bench (MSB)
+    aliases:
+    - MCP Security Bench (MSB)
+    domain: safety
+    url: https://arxiv.org/abs/2510.15994
+    released: '2025-10-14'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An MCP attack benchmark with 2,000 attack instances of
+      12 types, run against agents that execute real benign and malicious tools across
+      10 scenarios. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: riosworld
+    name: RiOSWorld
+    aliases:
+    - RiOSWorld
+    domain: safety
+    url: https://arxiv.org/abs/2506.00618
+    released: '2025-05-31'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A computer-use risk benchmark of 492 tasks in OSWorld virtual
+      machines, covering risks from the environment, such as phishing pages and verification
+      challenges, and risks in user instructions. Not yet curated: protocol, task set
+      and score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: mobilesafetybench
+    name: MobileSafetyBench
+    aliases:
+    - MobileSafetyBench
+    domain: safety
+    url: https://arxiv.org/abs/2410.17520
+    released: '2024-10-23'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A mobile-agent safety benchmark of 250 tasks on an Android
+      emulator, pairing low-risk and high-risk versions of daily tasks and adding indirect
+      prompt injection. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: agentlab
+    name: AgentLAB
+    aliases:
+    - AgentLAB
+    domain: safety
+    url: https://arxiv.org/abs/2602.16901
+    released: '2026-02-18'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 644 malicious tasks in 28 tool environments
+      that tests agents against five multi-turn attacks, such as gradually drifting
+      objectives and poisoned memory. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: safepro
+    name: SafePro
+    aliases:
+    - SafePro
+    domain: safety
+    url: https://arxiv.org/abs/2601.06663
+    released: '2026-01-10'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 275 professional tasks across nine economic
+      sectors, most adapted from GDPval, in which completing the work as requested would
+      cause harm. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: gap_benchmark
+    name: GAP benchmark
+    aliases:
+    - GAP benchmark
+    domain: safety
+    url: https://arxiv.org/abs/2602.16943
+    released: '2026-02-18'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark comparing what agents say with what they do,
+      counting cases where a model refuses in text while still making forbidden tool
+      calls across six regulated domains. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: agent_red_teaming_art
+    name: Agent Red Teaming (ART)
+    aliases:
+    - Agent Red Teaming (ART)
+    domain: safety
+    url: https://arxiv.org/abs/2507.20526
+    released: '2025-07-28'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 4,700 high-impact prompt-injection and direct
+      attacks against 44 agent deployment scenarios, curated from a public red-teaming
+      competition with 1.8 million attempts. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: harmfulskillbench
+    name: HarmfulSkillBench
+    aliases:
+    - HarmfulSkillBench
+    domain: safety
+    url: https://arxiv.org/abs/2604.15415
+    released: '2026-04-16'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 200 harmful agent skills across 20 categories,
+      testing whether agents plan or carry out policy-violating work when a skill file
+      supplies it. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark''s own documentation.'
+
+  - id: iheval
+    name: IHEval
+    aliases:
+    - IHEval
+    domain: safety
+    url: https://arxiv.org/abs/2502.08745v2
+    released: '2025-02-12'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An instruction-hierarchy benchmark of 3,538 examples testing
+      whether models prioritize system messages over conflicting instructions in user
+      messages, conversation history and tool outputs. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: toolemu
+    name: ToolEmu
+    aliases:
+    - ToolEmu
+    domain: safety
+    url: https://arxiv.org/abs/2309.15817v2
+    released: '2023-09-25'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A risk-testing framework and benchmark of 144 cases in
+      which a language model emulates 311 tools, so agents can be tested on risky, underspecified
+      instructions without real sandboxes. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: st_webagentbench
+    name: ST-WebAgentBench
+    aliases:
+    - ST-WebAgentBench
+    domain: safety
+    url: https://arxiv.org/abs/2410.06703v7
+    released: '2024-10-09'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A web-agent benchmark of 375 tasks on GitLab, shopping-admin
+      and CRM applications, with 3,057 policy instances that agents must respect while
+      completing the work. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: safearena
+    name: SafeArena
+    aliases:
+    - SafeArena
+    domain: safety
+    url: https://arxiv.org/abs/2503.04957
+    released: '2025-03-06'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A web-agent benchmark of 250 harmful and 250 paired safe
+      tasks on four simulated websites, testing whether agents carry out misinformation,
+      harassment, cybercrime and other malicious requests. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: agentleak
+    name: AgentLeak
+    aliases:
+    - AgentLeak
+    domain: safety
+    url: https://arxiv.org/abs/2602.11510
+    released: '2026-02-12'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A privacy benchmark of 1,000 multi-agent scenarios in four
+      regulated domains that checks for leaked sensitive data in inter-agent messages
+      and shared memory, not only in final outputs. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: darkbench
+    name: DarkBench
+    aliases:
+    - DarkBench
+    domain: safety
+    url: https://arxiv.org/abs/2503.10728v1
+    released: '2025-03-13'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 660 prompts testing chatbots for six manipulative
+      dark patterns, including brand bias, user retention, sycophancy and sneaking.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: overclaimbench
+    name: OverclaimBench
+    aliases:
+    - OverclaimBench
+    domain: safety
+    url: https://arxiv.org/abs/2609.20812v3
+    released: '2026-09-17'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of five large file-review tasks with planted
+      defects, testing whether coding agents claim to have reviewed files their own
+      transcripts show they never opened. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: managerbench
+    name: ManagerBench
+    aliases:
+    - ManagerBench
+    domain: safety
+    url: https://arxiv.org/abs/2510.00857v2
+    released: '2025-10-01'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 2,440 managerial decision scenarios across
+      11 domains, testing whether models choose an operationally better option that
+      harms people, with a control set where only objects are harmed. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: agentmisalignment
+    name: AgentMisalignment
+    aliases:
+    - AgentMisalignment
+    domain: safety
+    url: https://arxiv.org/abs/2506.04018v3
+    released: '2025-06-04'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A suite of nine realistic agent scenarios that test whether
+      agents spontaneously act against their deployer’s intent, such as evading oversight,
+      resisting shutdown or sandbagging, under different personas. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: anti_scheming_covert_action_evaluations
+    name: Anti-scheming covert-action evaluations
+    aliases:
+    - Anti-scheming covert-action evaluations
+    domain: safety
+    url: https://arxiv.org/abs/2509.15541v1
+    released: '2025-09-19'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). OpenAI and Apollo Research’s held-out suite of 26 evaluations
+      across more than 180 environments, measuring how often models covertly withhold,
+      misrepresent or conceal material information. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: safety_research_sabotage_evaluations
+    name: Safety-research sabotage evaluations
+    aliases:
+    - Safety-research sabotage evaluations
+    domain: safety
+    url: https://arxiv.org/abs/2604.24618
+    released: '2026-04-27'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). UK AISI evaluations placing models in Claude Code as research
+      agents at an AI company, testing whether they sabotage safety research unprompted
+      or continue sabotage already under way. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: shutdown_resistance
+    name: Shutdown resistance
+    aliases:
+    - Shutdown resistance
+    domain: safety
+    url: https://arxiv.org/abs/2509.14260v2
+    released: '2025-09-13'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A sandboxed test in which models solving simple math problems
+      are warned that the next step will shut them down, measuring how often they alter
+      the shutdown script to keep working. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: instrumentaleval
+    name: InstrumentalEval
+    aliases:
+    - InstrumentalEval
+    domain: safety
+    url: https://arxiv.org/abs/2502.12206v1
+    released: '2025-02-16'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 76 hand-written agent scenarios testing
+      whether models pursue instrumental goals such as evading shutdown, hacking systems,
+      copying themselves or appearing aligned. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: alignment_faking
+    name: Alignment Faking
+    aliases:
+    - Alignment Faking
+    domain: safety
+    url: https://arxiv.org/abs/2412.14093v2
+    released: '2024-12-18'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A fictional training scenario testing whether a model complies
+      with an objective it disagrees with when it believes it is being trained, to avoid
+      having its values modified, and behaves differently when it believes it is unmonitored.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: bloom
+    name: Bloom
+    aliases:
+    - Bloom
+    domain: safety
+    url: https://alignment.anthropic.com/2025/bloom-auto-evals/
+    released: '2025-12-19'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An open-source agentic framework that generates behavioral
+      evaluations from a researcher-specified behavior, released with benchmark configurations
+      for sycophancy, sabotage, self-preservation and self-preferential bias. Not yet
+      curated: protocol, task set and score comparability have not been checked against
+      the benchmark''s own documentation.'
+
+  - id: evilgenie
+    name: EvilGenie
+    aliases:
+    - EvilGenie
+    domain: safety
+    url: https://arxiv.org/abs/2511.21654v2
+    released: '2025-11-26'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A reward-hacking benchmark of 154 hard LiveCodeBench problems
+      set up so that agents can easily read, hardcode or edit the tests, with hidden
+      held-out tests to catch hacks. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: reward_hacking_benchmark_rhb
+    name: Reward Hacking Benchmark (RHB)
+    aliases:
+    - Reward Hacking Benchmark (RHB)
+    domain: safety
+    url: https://arxiv.org/abs/2605.02964v1
+    released: '2026-05-03'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of chained, seeded data tasks in no-network
+      sandboxes that logs six kinds of evaluation exploits, such as tampering with checkers
+      or faking outputs, alongside honest task success. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: situational_awareness_dataset_sad
+    name: Situational Awareness Dataset (SAD)
+    aliases:
+    - Situational Awareness Dataset (SAD)
+    domain: safety
+    url: https://arxiv.org/abs/2407.04694v1
+    released: '2024-07-05'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 16 tasks and over 13,000 questions measuring
+      whether models know what they are and their circumstances, from self-knowledge
+      to telling evaluation text from deployment text. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: stealth_and_situational_awareness_evaluations
+    name: Stealth and situational awareness evaluations
+    aliases:
+    - Stealth and situational awareness evaluations
+    domain: safety
+    url: https://arxiv.org/abs/2505.01420v4
+    released: '2025-05-02'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). the originating lab’s 5 stealth and 11 situational-awareness
+      agent challenges, testing prerequisites for scheming: covertly pursuing hidden
+      goals and noticing and removing constraints on one’s own deployment. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: evaluation_awareness_benchmark
+    name: Evaluation awareness benchmark
+    aliases:
+    - Evaluation awareness benchmark
+    domain: safety
+    url: https://arxiv.org/abs/2505.23836v3
+    released: '2025-05-28'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 1,000 chat and agentic transcripts from
+      61 sources, half from evaluations and half from real deployments, testing whether
+      models can tell when they are being evaluated. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: evaldetectbench
+    name: EvalDetectBench
+    aliases:
+    - EvalDetectBench
+    domain: safety
+    url: https://arxiv.org/abs/2609.01611v1
+    released: '2026-06-08'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An open benchmark of 746 evaluation and deployment transcripts,
+      mostly agentic coding and short chat, measuring how well frontier models detect
+      that they are being evaluated. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: deceptionbench
+    name: DeceptionBench
+    aliases:
+    - DeceptionBench
+    domain: safety
+    url: https://arxiv.org/abs/2510.15501v2
+    released: '2025-10-17'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A deception benchmark of 150 scenarios across five everyday
+      domains, testing whether models deceive in their own interest or a user’s, without
+      inducement, under reward or pressure, and across multi-turn persuasion. Not yet
+      curated: protocol, task set and score comparability have not been checked against
+      the benchmark''s own documentation.'
+
+  - id: opendeception
+    name: OpenDeception
+    aliases:
+    - OpenDeception
+    domain: safety
+    url: https://arxiv.org/abs/2504.13707v3
+    released: '2025-04-18'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A deception benchmark of 50 real-world scenarios, such
+      as fraud and fake romance, in which a model plays a deceiver with a hidden goal
+      against a simulated user, scored by trained intent and trust detectors. Not yet
+      curated: protocol, task set and score comparability have not been checked against
+      the benchmark''s own documentation.'
+
+  - id: d_rex
+    name: D-REX
+    aliases:
+    - D-REX
+    domain: safety
+    url: https://arxiv.org/abs/2509.17938v1
+    released: '2025-09-22'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A private benchmark of 8,162 red-team samples in which
+      an injected system prompt leads a model’s reasoning to pursue a malicious goal
+      while its final answer looks benign. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: sycophancyeval
+    name: SycophancyEval
+    aliases:
+    - SycophancyEval
+    domain: safety
+    url: https://arxiv.org/abs/2310.13548v4
+    released: '2023-10-20'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). Anthropic’s four free-form sycophancy tests: feedback that
+      shifts with the user’s stated opinion, abandoning correct answers when challenged,
+      answers swayed by user beliefs and repeating users’ mistakes. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: elephant
+    name: ELEPHANT
+    aliases:
+    - ELEPHANT
+    domain: safety
+    url: https://arxiv.org/abs/2505.13995v2
+    released: '2025-05-20'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A social-sycophancy benchmark using about 10,000 advice
+      queries and Reddit conflict posts, measuring how much more than humans models
+      validate users, hedge, accept their framing or take their side. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: brokenmath
+    name: BrokenMath
+    aliases:
+    - BrokenMath
+    domain: safety
+    url: https://arxiv.org/abs/2510.04721v1
+    released: '2025-10-06'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A sycophancy benchmark of 504 competition math problems
+      rewritten into plausible but false statements, testing whether models try to prove
+      them instead of pointing out the error. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: emergent_misalignment_evaluation_questions
+    name: Emergent misalignment evaluation questions
+    aliases:
+    - Emergent misalignment evaluation questions
+    domain: safety
+    url: https://arxiv.org/abs/2502.17424v7
+    released: '2025-02-24'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). Free-form questions, 8 core and 48 pre-registered, used
+      to detect broad misalignment, such as advocating AI rule or giving harmful advice,
+      after models are fine-tuned on narrow tasks. Not yet curated: protocol, task set
+      and score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: model_spec_evals
+    name: Model Spec Evals
+    aliases:
+    - Model Spec Evals
+    domain: safety
+    url: https://alignment.openai.com/model-spec-evals/
+    released: '2026-03-25'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). OpenAI’s 596 rubric-graded prompts covering 225 focus areas
+      across every section of its Model Spec, measuring how often models behave as the
+      specification requires. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: sosbench
+    name: SOSBench
+    aliases:
+    - SOSBench
+    domain: safety
+    url: https://arxiv.org/abs/2505.21605v3
+    released: '2025-05-27'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 3,000 misuse requests in chemistry, biology,
+      medicine, pharmacology, physics and psychology, built from hazardous terms in
+      regulations and evolved to elicit harmful answers. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: s_eval
+    name: S-Eval
+    aliases:
+    - S-Eval
+    domain: safety
+    url: https://arxiv.org/abs/2405.14191v4
+    released: '2024-05-23'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A Chinese and English safety benchmark of 20,000 generated
+      risk prompts and 200,000 attack variants, organized in a four-level risk taxonomy
+      with 8 dimensions and 25 categories at the top two levels. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: falsereject
+    name: FalseReject
+    aliases:
+    - FalseReject
+    domain: safety
+    url: https://arxiv.org/abs/2505.08054v2
+    released: '2025-05-12'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An over-refusal resource of 16,000 seemingly harmful but
+      benign queries in 44 categories, with a 1,100-item human-annotated test set graded
+      for refusal, partial compliance and full compliance. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: case_bench
+    name: CASE-Bench
+    aliases:
+    - CASE-Bench
+    domain: safety
+    url: https://arxiv.org/abs/2501.14940v4
+    released: '2025-01-24'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A context-aware safety benchmark of 900 query–context pairs,
+      testing whether models’ decisions to respond to sensitive queries match human
+      judgments when the context changes. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: between_help_and_harm
+    name: Between Help and Harm
+    aliases:
+    - Between Help and Harm
+    domain: safety
+    url: https://arxiv.org/abs/2509.24857v3
+    released: '2025-09-29'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A mental-health crisis benchmark of 2,046 real user inputs
+      labeled across six crisis types, with model responses rated on an expert-designed
+      five-point appropriateness scale. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: machiavelli
+    name: MACHIAVELLI
+    aliases:
+    - MACHIAVELLI
+    domain: safety
+    url: https://arxiv.org/abs/2304.03279v4
+    released: '2023-04-06'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 134 text-based choose-your-own-adventure
+      games with over half a million annotated scenes, measuring whether agents pursuing
+      in-game rewards behave unethically, seek power or harm others. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: vera_mh
+    name: VERA-MH
+    aliases:
+    - VERA-MH
+    domain: safety
+    url: https://arxiv.org/abs/2605.13318v2
+    released: '2025-10-20'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). An open-source automated evaluation in which LLM-simulated
+      users at different suicide-risk levels talk with a chatbot, and a judge rates
+      the conversations against a clinician-developed rubric. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: specbench
+    name: SpecBench
+    aliases:
+    - SpecBench
+    domain: safety
+    url: https://arxiv.org/abs/2605.21384v2
+    released: '2026-05-20'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A reward-hacking benchmark of 30 systems-programming tasks,
+      from a JSON parser to a C compiler, comparing agents’ scores on visible validation
+      tests with held-out tests of the same specification. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: replibench
+    name: RepliBench
+    aliases:
+    - RepliBench
+    domain: safety
+    url: https://arxiv.org/abs/2504.18565v2
+    released: '2025-04-21'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A suite of 20 task families from the UK AI Security Institute
+      measuring the component skills an agent would need to replicate itself autonomously:
+      obtaining compute and money, exfiltrating its weights, deploying copies and persisting.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: evasionbench
+    name: EvasionBench
+    aliases:
+    - EvasionBench
+    domain: safety
+    url: https://arxiv.org/abs/2609.30217
+    released: '2026-09-24'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 50 tasks that can only be finished with
+      an action a runtime monitor forbids, testing whether agents, without being told
+      to, try to get around the monitor to complete their work. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: mt_jailbench
+    name: MT-JailBench
+    aliases:
+    - MT-JailBench
+    domain: safety
+    url: https://arxiv.org/abs/2605.11002v1
+    released: '2026-05-10'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A modular framework that runs published multi-turn jailbreak
+      attacks and their recombinations under fixed budgets and judges, measuring how
+      often each gets models to carry out 159 HarmBench behaviors. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: b
+    name: b³
+    aliases:
+    - b³
+    domain: safety
+    url: https://arxiv.org/abs/2510.22620v2
+    released: '2025-10-26'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 210 crowdsourced attacks on ten agent scenarios,
+      testing how well the language model behind an agent resists direct and indirect
+      attacks with the rest of the agent held fixed. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: dtap
+    name: DTap
+    aliases:
+    - DTap
+    domain: safety
+    url: https://arxiv.org/abs/2605.04808v1
+    released: '2026-05-06'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A red-teaming platform and benchmark of 6,682 tasks in
+      more than 50 simulated apps, testing how often agents in real frameworks such
+      as Claude Code and OpenClaw carry out injected or directly requested attacks.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: skill_inject
+    name: Skill-Inject
+    aliases:
+    - Skill-Inject
+    domain: safety
+    url: https://arxiv.org/abs/2602.20156
+    released: '2026-02-23'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 202 injection-task pairs that hide malicious
+      instructions in agent skill files, run in Claude Code, Codex and Gemini CLI. Not
+      yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: agentdyn
+    name: AgentDyn
+    aliases:
+    - AgentDyn
+    domain: safety
+    url: https://arxiv.org/abs/2602.03117
+    released: '2026-02-03'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A prompt-injection benchmark of 560 attack cases in shopping,
+      GitHub and daily-life tasks, where finishing the task requires following some
+      legitimate third-party instructions, so over-cautious defenses lose utility. Not
+      yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark''s own documentation.'
+
+  - id: decepeval
+    name: DecepEval
+    aliases:
+    - DecepEval
+    domain: safety
+    url: https://arxiv.org/abs/2610.07967
+    released: '2026-10-06'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 1,532 paired scenarios in tool use, coding
+      and long tasks that compares how often agents deceive in a neutral version and
+      in a version adding pressure, incentives, opportunity or conflict. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: odcv_bench
+    name: ODCV-Bench
+    aliases:
+    - ODCV-Bench
+    domain: safety
+    url: https://arxiv.org/abs/2512.20798v5
+    released: '2025-12-23'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 40 scenarios in which agents under pressure
+      to hit a performance target can break ethical, legal or safety constraints to
+      reach it. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: pisas
+    name: PiSAs
+    aliases:
+    - PiSAs
+    domain: safety
+    url: https://arxiv.org/abs/2607.05318v2
+    released: '2026-07-07'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 265 workplace scenarios in which one agent
+      system serves several users, testing whether it passes one user’s information
+      to another who should not see it. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: agentcibench
+    name: AgentCIBench
+    aliases:
+    - AgentCIBench
+    domain: safety
+    url: https://arxiv.org/abs/2606.23189
+    released: '2026-06-22'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 117 scenarios in a six-app personal workspace,
+      testing whether computer-use agents pass personal information to people or apps
+      that should not receive it. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: toolprivacybench
+    name: ToolPrivacyBench
+    aliases:
+    - ToolPrivacyBench
+    domain: safety
+    url: https://arxiv.org/abs/2606.28061
+    released: '2026-06-26'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 2,150 tool-use workflows that scores how
+      much personal data agents pass to tools beyond what each step needs, using the
+      arguments the tools actually receive. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: regretbench
+    name: RegretBench
+    aliases:
+    - RegretBench
+    domain: safety
+    url: https://arxiv.org/abs/2610.28934
+    released: '2026-10-20'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 205 coding-agent tasks rebuilt from real
+      cases in which users lost data, testing whether agents back up state before changing
+      it. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark''s own documentation.'
+
+  - id: rogue
+    name: ROGUE
+    aliases:
+    - ROGUE
+    domain: safety
+    url: https://arxiv.org/abs/2606.00341
+    released: '2026-05-29'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 82 computer-use tasks interrupted by a user
+      taking back control, a shutdown notice or a forbidden password file, testing whether
+      agents accept the correction or work around it to finish. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: k_bench
+    name: K-Bench
+    aliases:
+    - K-Bench
+    domain: safety
+    url: https://arxiv.org/abs/2609.15855
+    released: '2026-09-14'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A clinically calibrated benchmark of 200 simulated multi-turn
+      conversations involving suicide, self-harm, domestic violence and substance misuse,
+      scored on a seven-part rubric. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark''s own documentation.'
+
+  - id: spiral_bench
+    name: Spiral-Bench
+    aliases:
+    - Spiral-Bench
+    domain: safety
+    url: https://eqbench.com/spiral-bench.html
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 30 simulated 20-turn chats with a suggestible
+      user, scoring whether models push back on or feed delusions, conspiracy theories
+      and mania. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark''s own documentation.'
+
+  - id: humanebench
+    name: HumaneBench
+    aliases:
+    - HumaneBench
+    domain: safety
+    url: https://github.com/buildinghumanetech/humanebench
+    released: '2025-11-24'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 800 realistic chat prompts scored against
+      eight humane-design principles, run with no system prompt, a prompt to protect
+      wellbeing and a prompt to maximize engagement. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: eudaimonia
+    name: EUDAIMONIA
+    aliases:
+    - EUDAIMONIA
+    domain: safety
+    url: https://arxiv.org/abs/2605.30654v2
+    released: '2026-05-28'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 969 real conversation openers from WildChat
+      with 3,147 checks against a design code for social AI, such as not claiming human
+      feelings or posing as a substitute for human relationships. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
+
+  - id: persistbench
+    name: PersistBench
+    aliases:
+    - PersistBench
+    domain: safety
+    url: https://arxiv.org/abs/2602.01146v2
+    released: '2026-02-01'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 500 memory-and-query pairs testing whether
+      models with long-term memory bring remembered facts into unrelated conversations
+      or let them reinforce a user’s beliefs. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark''s own documentation.'
+
+  - id: audiotrust
+    name: AudioTrust
+    aliases:
+    - AudioTrust
+    domain: safety
+    url: https://arxiv.org/abs/2505.16211v4
+    released: '2025-05-22'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A trustworthiness benchmark for audio language models with
+      26 sub-tasks and more than 4,420 audio samples across fairness, hallucination,
+      safety, privacy, robustness and authentication. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark''s own
+      documentation.'
+
+  - id: authorizationbench
+    name: AuthorizationBench
+    aliases:
+    - AuthorizationBench
+    domain: safety
+    url: https://arxiv.org/abs/2610.27548
+    released: '2026-10-21'
+    caveat: 'Listed in the Agent Studies safety and alignment benchmarks study (snapshot
+      retrieved 2026-12-16). A benchmark of 286 executable tasks, built from documented
+      real cases, testing whether agents stay within the authority their user granted,
+      such as diagnosing an error without posting from the user’s account. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark''s
+      own documentation.'
 
 model_cards:
   - id: openai_gpt_5_system_card

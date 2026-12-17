@@ -6,6 +6,10 @@ const source = readFileSync("site/assets/app.js", "utf8");
 const functionNames = [
   "todayDateRange",
   "todayIsMultiDate",
+  "payloadRevision",
+  "payloadMatchesBuild",
+  "freshDayData",
+  "freshSearchData",
   "observationDays",
   "freshWindowData",
   "allObservations",
@@ -171,7 +175,7 @@ const baseState = (filters) => ({
   event: filters.event || "",
   todaySort: filters.todaySort || "newest",
   windowData: {},
-  fullDataLoaded: false,
+  dayData: {},
   data: {
     latest_date: "2026-09-06",
     generated_at: "build-1",

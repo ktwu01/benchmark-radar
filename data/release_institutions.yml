@@ -6,6 +6,13 @@
 # basis is counted in the institution ranking.
 schema_version: 1
 papers:
+  '2510.04721':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W4414972313
+    retrieved_at: '2026-12-17'
+    institutions:
+    - Sofia University "St. Kliment Ohridski"
+    - ETH Zurich
   '2510.22622':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7101725447
@@ -21,12 +28,28 @@ papers:
     institutions:
     - Tohoku University
     - Lappeenranta-Lahti University of Technology
+  '2605.23215':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7162325420
+    retrieved_at: '2026-12-17'
+    institutions:
+    - Snowflake Inc. (United States)
+    - Carnegie Mellon University
+    - University of California San Diego
   '2606.05405':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7163679042
     retrieved_at: '2026-11-05'
     institutions:
     - University of California, Berkeley
+  '2606.10281':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7164189916
+    retrieved_at: '2026-12-17'
+    institutions:
+    - University of Chicago
+    - University of California, Berkeley
+    - Google (United States)
   '2606.10953':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7164136778
@@ -54,6 +77,13 @@ papers:
     - National University of Singapore
     - Huazhong University of Science and Technology
     - Chinese University of Hong Kong
+  '2609.25591':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7214245999
+    retrieved_at: '2026-12-17'
+    institutions:
+    - University of Illinois Urbana-Champaign
+    - Ministry of National Defense
   '2609.26780':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7214094722
@@ -963,6 +993,14 @@ papers:
     institutions:
     - University of Oxford
     - University of California, Los Angeles
+  '2610.27548':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7223135949
+    retrieved_at: '2026-12-17'
+    institutions:
+    - University of North Carolina at Chapel Hill
+    - Northeastern University
+    - Carnegie Mellon University
   '2610.27592':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7223086168
@@ -1115,6 +1153,12 @@ papers:
     institutions:
     - Tsinghua University
     - Peking University
+  '2610.33509':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7224137982
+    retrieved_at: '2026-12-17'
+    institutions:
+    - University of Illinois Urbana-Champaign
   '2610.33966':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7223960248
@@ -1200,6 +1244,11 @@ papers:
     - Nanjing University
     - Imperial College London
     - Nanyang Technological University
+  '2610.38544':
+    basis: null
+    source_url: null
+    retrieved_at: '2026-12-17'
+    institutions: []
   '2610.38568':
     basis: null
     source_url: null
@@ -1690,6 +1739,12 @@ papers:
     - NJU
     - MediaStorm
     - UCAS
+  '2611.32233':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7239813878
+    retrieved_at: '2026-12-17'
+    institutions:
+    - University of California San Diego
   '2611.32445':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7239854539
@@ -2124,7 +2179,7 @@ papers:
   '2612.14240':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-17'
     institutions: []
   '2612.14961':
     basis: openalex_linked_institutions
@@ -2160,17 +2215,24 @@ papers:
     - University of Science and Technology of China
     - Hong Kong Polytechnic University
   '2612.17741':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.17741
-    retrieved_at: '2026-12-14'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7251523049
+    retrieved_at: '2026-12-17'
     institutions:
     - Carnegie Mellon University
-    - Independent
   '2612.18769':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-17'
     institutions: []
+  '2612.21936':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7252469511
+    retrieved_at: '2026-12-17'
+    institutions:
+    - Beijing Academy of Artificial Intelligence
+    - Beijing University of Posts and Telecommunications
+    - China Academy of Information and Communications Technology
   '2612.21970':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.21970

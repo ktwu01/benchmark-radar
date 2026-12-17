@@ -168,7 +168,7 @@ def test_write_and_apply_benchmark_slugs_round_trip(tmp_path: Path) -> None:
 
 def test_committed_registry_and_catalog_have_clean_unique_slugs() -> None:
     registry = load_benchmark_slugs(DEFAULT_SLUGS_PATH)
-    assert registry["claire-radar:2608.09538"] == "tcs-bench"
+    assert registry["arxiv:2608.09538"] == "tcs-bench"
     assert registry["model-reports:arc_agi_2"] == "arc-agi-2"
 
     index_path = Path("site/data/benchmark-index.json")

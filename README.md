@@ -16,9 +16,12 @@ repository, and the Best Practices badge until the project is registered. -->
 
 <!-- The record-count badge is data-driven: it is regenerated from the corpus on
 every collection, so it states what the project actually holds rather than a
-hand-edited number (issue #197). The source count in the intro below is
-manually maintained: update it when `config.yml` adds or removes a collection
-connector, a first-party feed, or the Hacker News attention source. -->
+hand-edited number (issue #197). The other counts in this file and
+README.zh-CN.md are checked against the data by tests/test_readme.py: the
+source counts against the connectors in sources.py and the feeds in
+config.yml, and the Benchmark Saturation and Aider counts against their import
+reports in data/catalog/. Update the prose when a test says it disagrees. The
+number of new releases changes daily, so the READMEs link to it instead (#1477). -->
 
 <p align="center">
   <a href="https://benchmark-radar.org/"><img alt="Benchmarks collected" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fbenchmark-radar.org%2Fdata%2Frecords-badge.json&amp;style=for-the-badge"></a>
@@ -39,7 +42,7 @@ Researchers and evaluation engineers from these institutions viewed/using it for
 
 I kept running into new benchmarks while doing benchmark research, so I built a
 crawler that continuously collects benchmark-related signals from across the
-web. It pulls evidence from 41 public sources every day, and keeps updating.
+web. It pulls evidence from 42 public sources every day, and keeps updating.
 
 **Find a benchmark in seconds, then see how model scores change over time. Click
 the GIF below to watch SWE-bench Verified move toward saturation.**
@@ -55,7 +58,7 @@ the same thing. The answers are scattered across arXiv, GitHub, dataset pages,
 model cards, technical reports and leaderboards, and a benchmark name only opens
 more questions: what does it measure, is the code still up, and who reported
 each score, under which prompt, tools and attempts? The pile keeps growing:
-2,940 new benchmark releases in 90 days (retrieved Nov 13, 2026).
+[see how many new benchmarks were released in the last 90 days](https://benchmark-radar.org/?date=90d).
 
 Benchmark Radar began as a tool for our own research. We wanted to follow
 benchmarks every day, and collecting them by hand was too repetitive. Lin Shi,
@@ -213,7 +216,7 @@ benchmark catalog, mentions in model cards and technical reports, and score
 histories. It retains source identities and citations so readers can inspect
 candidate benchmarks and their evaluation evidence.
 
-Daily discovery draws on 41 sources: 17 direct connectors and 24 first-party
+Daily discovery draws on 42 sources: 18 direct connectors and 24 first-party
 research and engineering feeds. The catalog collects source records from six
 benchmark catalogs, with numeric score observations on the records that carry
 them. The project publishes the web dashboard with a benchmark leaderboard, a

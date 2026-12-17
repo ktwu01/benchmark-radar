@@ -17,6 +17,12 @@ import yaml
 
 from .citation import citation_block, required_citations
 from .corpus import exact_artifact_key
+from .record_links import (
+    DEFAULT_RECORD_LINKS_PATH,
+    RecordLinksError,
+    apply_author_corrections,
+    load_record_corrections,
+)
 from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
 from .snapshots import REQUIRED_SOURCES, load_snapshots
@@ -125,6 +131,9 @@ class QueryPaths:
     snapshots: Path = DEFAULT_SNAPSHOT_DIR
     # Zenodo versions -> deposit (#1367); shipped in each data release.
     zenodo_versions: Path = DEFAULT_ZENODO_VERSIONS_PATH
+    # Author-requested corrections (#1465, #1464); shipped in each data
+    # release, so search shows a record as the site does.
+    record_links: Path = DEFAULT_RECORD_LINKS_PATH
     data_version: str | None = None
     generated_at: str | None = None
     synced_at: str | None = None
@@ -1495,6 +1504,15 @@ class QueryService:
                     code="data_unavailable",
                     status=503,
                 )
+            # The site joins these at rebuild (#1465, #1464); join them here
+            # too, so search does not show a description the author corrected.
+            try:
+                corrections = load_record_corrections(self.paths.record_links)
+            except RecordLinksError as error:
+                raise QueryError(str(error), code="invalid_data") from error
+            for snapshot in snapshots:
+                for item in snapshot.get("evidence_items") or []:
+                    apply_author_corrections(item, corrections)
             self._snapshots = snapshots
         return self._snapshots
 

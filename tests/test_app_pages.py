@@ -627,6 +627,54 @@ def test_cite_card_lists_the_media_coverage_in_both_renderers(tmp_path):
     assert "citeMedia()," in script
 
 
+def test_links_to_the_repository_tell_github_where_the_visit_came_from(tmp_path):
+    """GitHub counts a visit from this site only when the browser names the
+    site as the referrer, and `noreferrer` hides it (#1026). `noopener` stays.
+    """
+    repository = "https://github.com/ktwu01/benchmark-radar"
+    _write(tmp_path, _dashboard())
+    for path in ("index.html", "cli/index.html", "cite/index.html", "rubric/index.html"):
+        page = (tmp_path / path).read_text(encoding="utf-8")
+        links = [tag for tag in re.findall(r"<a\b[^>]*>", page) if f'href="{repository}' in tag]
+        assert links, path
+        for link in links:
+            assert "noreferrer" not in link
+            assert 'target="_blank"' not in link or "noopener" in link
+
+
+def test_the_browser_hides_the_referrer_from_other_sites_only():
+    """The same rule for the links app.js draws, run on a record of the
+    repository itself: its card links an address that comes from the data.
+    """
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    script = (SITE / "assets" / "app.js").read_text(encoding="utf-8")
+    drawing = [
+        re.search(rf"^function {name}\(.*?^}}\n", script, re.DOTALL | re.MULTILINE).group(0)
+        for name in ("element", "sourceChip", "radarTitleLink")
+    ]
+    repository = "https://github.com/ktwu01/benchmark-radar"
+    others = ["https://github.com/ktwu01/benchmark-radar-fork", "https://arxiv.org/abs/2609.11115"]
+    program = (
+        "const document = { createElement: () => ({ attrs: {}, append() {},"
+        " setAttribute(key, value) { this.attrs[key] = value; } }) };"
+        "const SOURCE_BRAND = {};"
+        + "".join(drawing)
+        + f"const urls = {json.dumps([repository, repository + '/issues/', *others])};"
+        "console.log(JSON.stringify(urls.map((url) =>"
+        " [sourceChip({ source: 'GitHub' }, url), radarTitleLink('Name', '', url)]"
+        ".map((link) => link.attrs.rel.split(' ')))));"
+    )
+    result = subprocess.run(
+        [node, "-e", program], capture_output=True, text=True, check=True, timeout=60
+    )
+    for rels in json.loads(result.stdout)[:2]:
+        assert rels == [["noopener"], ["noopener"]]
+    for rels in json.loads(result.stdout)[2:]:
+        assert all({"noopener", "noreferrer"} <= set(rel) for rel in rels)
+
+
 def test_no_page_ships_a_second_url_for_itself(tmp_path):
     _write(tmp_path, _dashboard())
     for path in ("leaderboard", "saturation", "trends", "explore", "cli", "cite", "rubric"):

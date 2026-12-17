@@ -263,3 +263,25 @@ def test_readmes_state_the_live_ingest_source_count() -> None:
         in english
     )
     assert f"覆盖 {total} 个来源：{connectors} 个直接 connector 和 {feeds} 个机构自有的" in chinese
+
+
+def test_readmes_state_the_imported_third_party_counts() -> None:
+    # The acknowledgements say how many benchmarks Benchmark Saturation
+    # annotated and how many runs Aider measured. Those numbers were typed
+    # into the prose too (#1477); hold them to the reports each import writes,
+    # so a re-import that changes them cannot leave the READMEs stale.
+    catalog = Path("data/catalog")
+    saturation = json.loads(
+        (catalog / "benchmark_saturation_normalization_validation.json").read_text(encoding="utf-8")
+    )["source_record_count"]
+    aider = json.loads(
+        (catalog / "aider_normalization_validation.json").read_text(encoding="utf-8")
+    )["score_observation_count"]
+
+    english = README.read_text(encoding="utf-8")
+    chinese = README_ZH.read_text(encoding="utf-8")
+
+    assert f"top five model scores for {saturation} benchmarks" in english
+    assert f"adds {aider} runs it measured itself" in english
+    assert f"人工标注了 {saturation} 个 benchmark" in chinese
+    assert f"亲自测量的 {aider} 次运行" in chinese

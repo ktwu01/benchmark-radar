@@ -756,16 +756,16 @@ def test_routes_degrade_to_static_pages_and_refresh_the_payload_the_route_needs(
     assert trends.count("const navigationSequence = ++viewNavigationSequence;") >= 1
     assert trends.count("navigationSequence !== viewNavigationSequence") >= 1
 
-    # A route that needs history selects radar.json before fetching, verifies
-    # again after assignment, and only then retires the visible error. Trends
-    # uses the chart payload instead of the full corpus.
-    assert "state.fullDataLoaded || stateNeedsFullData()" in refresh
+    # Refresh revalidates the route's dedicated payload (never /data/radar.json)
+    # and only clears the visible error banner after that payload succeeds.
+    assert '"/data/radar.json"' not in refresh
     assert '"/data/radar-trends.json"' in refresh
-    assert 'if (stateNeedsFullData()) await ensureFullData("reload");' in refresh
-    assert 'else if (stateNeedsTrendsData()) await ensureTrendsData("reload");' in refresh
-    assert refresh.index(
-        'if (stateNeedsFullData()) await ensureFullData("reload");'
-    ) < refresh.index('byId("error-state").hidden = true;')
+    assert 'await ensureDayData(state.todayDate, "reload");' in refresh
+    assert 'await ensureGraphData("reload");' in refresh
+    assert 'await ensureTrendsData("reload");' in refresh
+    assert refresh.index('await ensureDayData(state.todayDate, "reload");') < refresh.index(
+        'byId("error-state").hidden = true;'
+    )
     # A stale full-data failure from the route that initialized the document
     # cannot erase a newer view (or a successful Refresh) that the payload in
     # state already satisfies.
@@ -790,12 +790,10 @@ def test_newer_successful_data_requests_cannot_be_overwritten_by_late_responses(
     assert "const requestSequence = ++nextDashboardRequestSequence;" in refresh
     assert "if (!applyDashboardData(data, requestSequence" in refresh
     assert "const requestSequence = ++nextDashboardRequestSequence;" in initialize
-    assert "if (!applyDashboardData(data, requestSequence, false)) return;" in initialize
+    assert "if (!applyDashboardData(data, requestSequence))" in initialize
     fetch_payload = script.split("async function fetchDashboardPayload", 1)[1].split(
         "async function ensureTrendsData", 1
     )[0]
-    assert "if (!applied && fullPayload && !state.fullDataLoaded)" in fetch_payload
-    assert "Full data request was superseded by a bootstrap response" in fetch_payload
     assert "Trends data request was superseded by a bootstrap response" in fetch_payload
 
 
@@ -838,7 +836,7 @@ def test_initial_page_uses_small_bootstrap_and_lazy_loads_history():
     search_loader = script.split("async function ensureSearchData(", 1)[1].split(
         "\nasync function ", 1
     )[0]
-    assert 'fetchDashboardJson("/data/radar-search.json", cache)' in search_loader
+    assert "/data/radar-search.json" in search_loader
     search_state = script.split("function stateNeedsSearchData()", 1)[1].split(
         "function stateNeedsWindowData", 1
     )[0]
@@ -847,21 +845,18 @@ def test_initial_page_uses_small_bootstrap_and_lazy_loads_history():
         "\nasync function initialize()", 1
     )[0]
     assert 'await ensureSearchData("reload").catch' in refresh
-    # The full archive answers All dates once loaded, so the index is released
-    # rather than held beside it (#1182).
-    apply = script.split("function applyDashboardData(", 1)[1].split("\n}\n", 1)[0]
-    assert "if (state.fullDataLoaded && state.searchData) {" in apply
-    assert "state.searchData = null;" in apply
-    # An index that arrives after the full archive is not kept either.
-    loader = script.split("async function ensureSearchData(", 1)[1].split("\n}\n", 1)[0]
-    assert loader.index("if (state.fullDataLoaded) return null;") < loader.index(
-        "state.searchData = decodeSearchIndex(data);"
-    )
     assert "const previousSearchData = state.searchData;" in refresh
     assert "state.searchData = previousSearchData;" in refresh
     assert "await ensureDataForState();" in initialize
-    loader = script.split("async function ensureFullData(", 1)[1].split("\nasync function ", 1)[0]
-    assert 'fetchDashboardPayload("/data/radar.json", cache, requestSequence, true)' in loader
+    assert '"/data/radar.json"' not in script
+    day_loader = script.split("async function ensureDayData(", 1)[1].split("\nasync function ", 1)[
+        0
+    ]
+    assert "/data/days/${date}.json.gz" in day_loader
+    graph_loader = script.split("async function ensureGraphData(", 1)[1].split(
+        "\nasync function ", 1
+    )[0]
+    assert "/data/radar-graph.json.gz" in graph_loader
     trends_loader = script.split("async function ensureTrendsData(", 1)[1].split(
         "\nasync function ", 1
     )[0]
@@ -870,23 +865,20 @@ def test_initial_page_uses_small_bootstrap_and_lazy_loads_history():
         "// Reads every control rather than the event target", 1
     )[0]
     assert nav.index("setView(view);") < nav.index("await ensureTrendsData();")
-    assert 'if (view === "map") await ensureFullData();' not in nav
     assert "relationship-explorer" in script
     assert (
         "state.entity"
-        in script.split("function stateNeedsFullData", 1)[1].split(
-            "function stateNeedsTrendsData", 1
+        in script.split("function stateNeedsGraphData", 1)[1].split(
+            "function stateNeedsSearchData", 1
         )[0]
     )
     assert "function mergeDashboardData" in script
     assert 'state.todayDate === "all"' in script
-    # A Trends day has counts but no evidence_items. Mapping those days would
-    # throw and leave Today blank; listing an unloaded historical date would
-    # replace the latest-scan rows with an empty state.
+    # A Trends day has counts but no evidence_items; wait for ensureDayData
+    # without clobbering the requested historical date.
     assert "(day.evidence_items || []).map" in script
     today = script.split("function renderToday", 1)[1].split("function renderTrends", 1)[0]
     assert "!Array.isArray(day.evidence_items)" in today
-    assert "state.todayDate = state.data.latest_date;" in today
     nav_today = script.split('document.querySelectorAll("[data-view]")', 1)[1].split(
         "// Reads every control rather than the event target", 1
     )[0]
@@ -916,8 +908,8 @@ def test_returning_to_explore_after_trends_supersession_reloads_full_data():
     redraw = nav.index('if (view === "map") renderTrendMap();', await_map)
     assert await_map < redraw
     # The lazy gate is unchanged: entering Explore with the disclosure closed
-    # and no entity permalink still must not fetch the full corpus.
-    assert 'if (view === "map") await ensureFullData();' not in nav
+    # and no entity permalink still must not fetch the relationship graph.
+    assert 'if (view === "map") await ensureGraphData();' not in nav
 
 
 def test_refresh_on_today_after_trends_reloads_evidence():
@@ -938,7 +930,7 @@ def test_refresh_on_today_after_trends_reloads_evidence():
     refresh = script.split("async function refreshData()", 1)[1].split(
         "async function initialize()", 1
     )[0]
-    assert 'const needsTrendsPayload = !needsFullPayload && state.view === "trends";' in refresh
+    assert 'const needsTrendsPayload = state.view === "trends";' in refresh
 
     node = shutil.which("node")
     if not node:
@@ -969,10 +961,7 @@ def test_trends_day_load_does_not_override_newer_today_navigation():
     import subprocess
 
     script = Path("site/assets/app.js").read_text(encoding="utf-8")
-    assert (
-        'view === "today" && state.todayDate === "all" '
-        "&& !state.fullDataLoaded && !state.searchData"
-    ) in script
+    assert 'view === "today" && state.todayDate === "all" && !freshSearchData()' in script
 
     node = shutil.which("node")
     if not node:
@@ -1060,7 +1049,7 @@ def test_today_toolbar_keeps_secondary_filters_in_a_popover():
     assert "function updateFiltersCount()" in script
     assert "function closeFiltersDrawer()" in script
     assert "function refreshData()" in script
-    assert "state.fullDataLoaded || stateNeedsFullData()" in script
+    assert '"/data/radar.json"' not in script
     assert '"/data/radar-trends.json"' in script
     assert "safeHttpUrl(item.share_image)" in script
     assert '"/data/radar-bootstrap.json"' in script
@@ -3621,3 +3610,19 @@ def test_library_controls_meet_the_44px_touch_target():
     rule = styles.split(".library-sort,\n.library-saved-toggle {", 1)[1].split("}", 1)[0]
     assert "min-height: var(--control-height);" in rule
     assert "--control-height: 44px;" in styles
+
+
+def test_all_browser_routes_run_without_monolithic_radar_json():
+    """#1608 merge gate: no browser route ever fetches /data/radar.json."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    assert node, "Node.js is required for browser route tests"
+    subprocess.run(
+        [node, "tests/no_monolith_routes_harness.mjs"],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )

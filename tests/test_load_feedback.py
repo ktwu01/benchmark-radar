@@ -22,9 +22,11 @@ def test_every_site_data_fetch_goes_through_the_load_tracker():
         assert "trackLoad(" in preceding, f"untracked data fetch: {arg}"
 
 
-def test_the_full_archive_names_itself_while_it_downloads():
-    assert '"/data/radar.json": ["Loading the full archive…"' in APP
+def test_split_payloads_name_themselves_while_downloading():
+    assert '"/data/radar.json"' not in APP
     assert '"/data/radar-search.json": ["Loading search results…"' in APP
+    assert 'trackLoad("Loading this day…", ["today"]' in APP
+    assert 'trackLoad("Loading relationship graph…", ["map"]' in APP
 
 
 def test_loads_keep_the_browsers_own_json_reader():
@@ -42,7 +44,8 @@ def test_loads_keep_the_browsers_own_json_reader():
 def test_load_labels_have_chinese_translations():
     table = APP.split("const I18N = {", 1)[1].split("\nconst state = {", 1)[0]
     for key in (
-        "Loading the full archive…",
+        "Loading this day…",
+        "Loading relationship graph…",
         "Loading the benchmark catalog…",
         "Loading the latest scan…",
         "Loading trends…",

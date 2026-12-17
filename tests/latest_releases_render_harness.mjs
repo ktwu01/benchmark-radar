@@ -173,7 +173,7 @@ const modeControls = ["latest", "adoption"].map((key) => control("data-lmode", k
 // Bootstrapping runs on load and stalls on the never-settling fetch above.
 // The export follows the source so `const state` is initialised by then.
 new Function(
-  `${source}\nglobalThis.__render = { state, renderLatestReleases, syncLeaderboardMode, stateNeedsFullData, setLang, leaderboardModeFromParams, latestReleasesDefaultWindow, latestReleasesWindowKey, latestWindowLabel, latestSignalText, latestNormalizedText, latestReleasesMatches, latestReleasesEmptyState, latestReleasesWeights, latestReleasesMethodNote, readUrl, writeUrl, setLatestWindow, setLeaderboardMode };`,
+  `${source}\nglobalThis.__render = { state, renderLatestReleases, syncLeaderboardMode, setLang, leaderboardModeFromParams, latestReleasesDefaultWindow, latestReleasesWindowKey, latestWindowLabel, latestSignalText, latestNormalizedText, latestReleasesMatches, latestReleasesEmptyState, latestReleasesWeights, latestReleasesMethodNote, readUrl, writeUrl, setLatestWindow, setLeaderboardMode };`,
 )();
 const R = globalThis.__render;
 
@@ -227,7 +227,6 @@ const state = R.state;
 state.view = "leaderboard";
 state.lmode = "latest";
 state.lwindow = "";
-state.fullDataLoaded = false;
 state.data = { schema_version: 2, days: [{}], latest_releases_leaderboard: payload };
 const out = {};
 
@@ -251,58 +250,20 @@ state.lwindow = "7d";
 R.renderLatestReleases();
 out.empty7d = snapshot();
 
-// A window the bootstrap did not carry: the corpus is fetched; when that
-// fails the reader is told, when it has loaded without the window too.
-out.needsFullData = {};
+// All supported windows ship in bootstrap (#1608). An absent window reports
+// unavailability immediately without fetching /data/radar.json.
 state.lwindow = "90d";
-out.needsFullData.missingWindow = R.stateNeedsFullData();
-state.lmode = "adoption";
-out.needsFullData.adoption = R.stateNeedsFullData();
-state.lmode = "latest";
-state.lwindow = "30d";
-out.needsFullData.loadedWindow = R.stateNeedsFullData();
-state.lwindow = "90d";
-state.view = "today";
-out.needsFullData.otherView = R.stateNeedsFullData();
-state.view = "leaderboard";
-state.fullDataLoaded = true;
-out.needsFullData.fullLoaded = R.stateNeedsFullData();
-state.fullDataLoaded = false;
-
-fetchBehaviour = () => Promise.reject(new Error("HTTP 404"));
-R.renderLatestReleases();
-out.failed90d = { ...snapshot(), errorsBefore: errors.length };
-await tick();
-await tick();
-out.failed90d.after = snapshot().empty;
-out.failed90d.errors = errors.splice(0);
-
-state.fullDataLoaded = true;
+fetchBehaviour = () => Promise.reject(new Error("Unexpected fetch"));
 R.renderLatestReleases();
 out.missing90d = snapshot();
-state.fullDataLoaded = false;
 
-fetchBehaviour = () => new Promise(() => {});
-R.renderLatestReleases();
-out.loading90d = snapshot();
-await tick();
-out.loading90d.after = snapshot().empty;
-
-// Adoption mode reads no release window, and stateNeedsFullData skips the
-// corpus for it, so the renderer must not fetch it either to fill a section
-// syncLeaderboardMode has hidden.
+// Adoption mode reads no release window and triggers no fetch.
 state.lmode = "adoption";
 state.lwindow = "90d";
-state.fullDataLoaded = false;
-// The previous scenario left a never-settling corpus request in flight, and
-// ensureFullData dedupes on it. Clearing it is what makes a fetch here
-// observable, so this probe fails when the guard is removed.
-state.fullDataPromise = null;
-fetchBehaviour = () => new Promise(() => {});
 R.syncLeaderboardMode();
 snapshot();
 R.renderLatestReleases();
-out.adoption90d = { ...snapshot(), needsFullData: R.stateNeedsFullData() };
+out.adoption90d = snapshot();
 state.lmode = "latest";
 R.syncLeaderboardMode();
 
@@ -344,24 +305,17 @@ R.renderLatestReleases();
 out.searchCleared = { rows: byId("latest-releases-list").children.length };
 
 // A direct non-default-window address lands on a page the generator seeded
-// with the DEFAULT window's rows. Every failure probe above ran straight after
-// an empty render, so the list was already bare and "it clears" proved nothing.
-// Here the 30-day rows are really on the page first, as a reader arriving at a
-// 90-day URL would find them, and then the corpus fetch fails.
+// with the DEFAULT window's rows. If that window is absent from the build,
+// the 30-day rows must be cleared rather than left sitting under a 90-day URL.
 payload.windows["90d"] = stub90d;
-state.fullDataLoaded = false;
-state.fullDataPromise = null;
 state.lwindow = "30d";
 R.renderLatestReleases();
 const seededRows = byId("latest-releases-list").children.length;
 const seededNote = byId("latest-releases-note").textContent;
 delete payload.windows["90d"];
 state.lwindow = "90d";
-fetchBehaviour = () => Promise.reject(new Error("HTTP 404"));
 R.renderLatestReleases();
-await tick();
-await tick();
-out.seededThenFailed90d = {
+out.seededThenMissing90d = {
   seededRows,
   seededNote,
   rowsAfter: byId("latest-releases-list").children.length,
@@ -378,8 +332,6 @@ state.lmode = "latest";
 state.lwindow = "";
 state.lrq = "";
 state.view = "leaderboard";
-state.fullDataLoaded = false;
-state.fullDataPromise = null;
 payload.windows["90d"] = stub90d;
 
 const params = (query) => new URLSearchParams(query);
