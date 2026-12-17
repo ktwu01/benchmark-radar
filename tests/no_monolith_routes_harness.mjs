@@ -464,15 +464,21 @@ R.state.graphData = null;
 const explorer = getNode("relationship-explorer");
 explorer.open = false;
 R.renderTrendMap();
+const waitForGraph = async () => {
+  await Promise.allSettled([R.state.graphPromise].filter(Boolean));
+  // Flush the chained .then/.catch in loadExploreGraph() after ensureGraphData settles.
+  await Promise.resolve();
+  await Promise.resolve();
+};
 failGraph = true;
 explorer.open = true;
 await explorer.dispatch("toggle");
-await new Promise((r) => setTimeout(r, 0));
+await waitForGraph();
 const retryBtn = getNode("map-canvas").children.find((c) => c.tag === "button");
 assert.ok(retryBtn, "Explore failure renders an inline Retry button");
 failGraph = false;
 await retryBtn.dispatch("click");
-await new Promise((r) => setTimeout(r, 0));
+await waitForGraph();
 assert.ok(R.freshGraphData(), "Explore inline Retry recovers graph");
 
 // 10. Superseded Back onPopState failure must NOT reload a newer Forward destination (Codex P2 #5).
@@ -559,8 +565,7 @@ const directRetry = getNode("map-canvas").children.find((c) => c.tag === "button
 assert.ok(directRetry, "direct Explore failure shows inline Retry button");
 failGraph = false;
 await directRetry.dispatch("click");
-await R.state.graphPromise;
-await new Promise((r) => setTimeout(r, 10));
+await waitForGraph();
 assert.ok(R.freshGraphData(), "direct Explore inline Retry recovers graph");
 assert.equal(getNode("error-state").hidden, true, "error banner clears once direct Retry succeeds");
 document.querySelectorAll = origQSA;
