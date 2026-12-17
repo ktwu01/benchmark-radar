@@ -250,6 +250,27 @@ def test_a_half_given_summary_or_licence_is_refused(tmp_path, extra):
         load_record_corrections(path)
 
 
+def test_the_committed_file_gives_the_vamvakas_record_its_current_description():
+    # The author updated the Zenodo description on 2026-12-09 and asked for
+    # the record to be refreshed (#1502); the 2026-12-05 sighting has the first.
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / "data/snapshots/2026-12-05.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if (item["source"], str(item["source_id"])) == ("Zenodo", "24862646")
+    ]
+    assert sighting["summary"].startswith("The methods and feasibility of practice")
+    apply_author_corrections(sighting)
+    assert sighting["summary_corrected"] is True
+    assert sighting["summary"].startswith(
+        "Eleftherios C. Vamvakas — Research Summary, Policy Contributions & Academic Career"
+    )
+    assert "&" + "nbsp;" not in sighting["summary"]
+
+
 @pytest.mark.parametrize("day", ["2026-10-21", "2026-10-22"])
 def test_the_committed_file_gives_event_stvg_its_revised_abstract(day):
     # Both committed sightings carry the first abstract; the authors revised
