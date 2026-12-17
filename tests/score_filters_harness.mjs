@@ -553,7 +553,11 @@ for(const m of [byModels,byCards]) {
   assert(popular.details.rows.some(row=>row.label==='Source documents' && row.value==='1'));
 }
 // A complete rebuilt corpus exercises crowded labels and the production input contract.
-const corpus = JSON.parse(readFileSync('site/data/radar.json','utf8'));
+// Read radar-bootstrap.json (the same payload the browser loads for Benchmark
+// Frontier and score rankings, containing benchmark_score_progression and
+// model_card_leaderboard) rather than the 535+ MB radar.json archive, which
+// exceeds Node's string length limit (0x1fffffe8 bytes; #1602).
+const corpus = JSON.parse(readFileSync('site/data/radar-bootstrap.json','utf8'));
 const catalog = JSON.parse(readFileSync('site/data/benchmark-index.json','utf8')).benchmarks;
 const benchmarkRecords=corpus.benchmark_score_progression.benchmarks;
 const corpusEntries=corpus.model_card_leaderboard.entries;
