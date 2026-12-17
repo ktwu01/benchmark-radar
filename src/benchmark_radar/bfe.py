@@ -332,12 +332,18 @@ def headline(stats: dict[str, Any]) -> tuple[str, str, str]:
     return title, counts, unknown
 
 
-def site_payload(data: BfeData, page_exists: Callable[[str], bool]) -> dict[str, Any]:
+def site_payload(
+    data: BfeData,
+    page_exists: Callable[[str], bool],
+    *,
+    slug_for: Callable[[str], str] | None = None,
+) -> dict[str, Any]:
     """The JSON the /bfe/ chart reads: one row per census benchmark, no row dropped."""
     rows = data.census["benchmarks"]
     benchmarks = []
     for label in data.labels:
         bid = label["benchmark_id"]
+        slug = slug_for(bid) if slug_for is not None else bid
         row = rows[bid]
         benchmarks.append(
             {
@@ -349,7 +355,7 @@ def site_payload(data: BfeData, page_exists: Callable[[str], bool]) -> dict[str,
                 "rationale": label["rationale"],
                 "evidence_url": label["evidence_url"],
                 "evidence_title": label["evidence_title"],
-                "page": f"/benchmarks/{bid}/" if page_exists(bid) else None,
+                "page": f"/benchmarks/{slug}/" if page_exists(slug) else None,
             }
         )
     benchmarks.sort(key=lambda b: (-b["cards"], b["name"].lower()))

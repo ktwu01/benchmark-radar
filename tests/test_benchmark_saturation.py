@@ -70,15 +70,14 @@ def test_committed_snapshot_is_the_reshape_of_the_committed_upstream_file(tmp_pa
 
 def test_every_record_is_one_upstream_row_keyed_by_its_own_id():
     index = json.loads(Path("site/data/benchmark-index.json").read_text(encoding="utf-8"))
-    keys = sorted(
-        record["key"]
+    by_key = {
+        record["key"]: record
         for record in index["benchmarks"]
         if record["source"] == "benchmark_saturation"
-    )
-    assert keys == sorted(f"benchmark-saturation:{n}" for n in range(1, 61))
-    shard = json.loads(
-        Path("site/data/benchmarks/benchmark-saturation-53.json").read_text(encoding="utf-8")
-    )
+    }
+    assert sorted(by_key) == sorted(f"benchmark-saturation:{n}" for n in range(1, 61))
+    slug = by_key["benchmark-saturation:53"]["slug"]
+    shard = json.loads(Path(f"site/data/benchmarks/{slug}.json").read_text(encoding="utf-8"))
     rows = shard["scores_by_source"]["benchmark_saturation"]["rows"]
     # Names only: no model id, no organization, and no model count invented.
     assert [row["model_name"] for row in rows][:2] == [

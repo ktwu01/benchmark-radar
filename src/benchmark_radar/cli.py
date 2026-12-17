@@ -415,22 +415,15 @@ def main() -> None:
         date_facts = load_benchmark_dates(raw_records)
         author_facts = load_benchmark_authors(raw_records)
         institution_facts = load_benchmark_institutions(raw_records)
-        opencompass["source_records"] = apply_benchmark_dates(
-            opencompass["source_records"], date_facts
-        )
-        opencompass["source_records"] = attach_evidence(opencompass["source_records"], [], [])
-        (DEFAULT_OUTPUT_DIR / "opencompass_source_records.jsonl").write_text(
-            "".join(
-                json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
-                for row in opencompass["source_records"]
-            ),
-            encoding="utf-8",
-        )
-
         from .catalog_overrides import (
             apply_llm_stats_identity_overrides,
             load_llm_stats_identity_overrides,
             overridden_validation,
+        )
+        from .catalog_slugs import (
+            apply_benchmark_slugs,
+            load_benchmark_slugs,
+            resolve_benchmark_slugs,
         )
 
         # llm-stats itself carries no benchmark provenance. Its raw records
@@ -438,6 +431,9 @@ def main() -> None:
         # facts are applied before source records, the index, and shards are
         # written so the product actually receives them.
         overrides = load_llm_stats_identity_overrides(raw_records)
+        opencompass["source_records"] = apply_benchmark_dates(
+            opencompass["source_records"], date_facts
+        )
         enriched_normalized = []
         for result in normalized:
             enriched = dict(result)
@@ -457,10 +453,34 @@ def main() -> None:
             enriched["source_records"] = apply_benchmark_institutions(
                 enriched["source_records"], institution_facts
             )
-            enriched["source_records"] = attach_evidence(
-                enriched["source_records"], enriched["score_series"], enriched["score_observations"]
-            )
             enriched_normalized.append(enriched)
+
+        # Assign immutable SEO slugs across the combined enriched population
+        # before evidence attachment and disk writes so every artifact shares
+        # the exact same frozen slug (#1537).
+        persisted_slugs = load_benchmark_slugs(allow_missing=True)
+        slug_map = resolve_benchmark_slugs(
+            [item for result in enriched_normalized for item in result["source_records"]]
+            + opencompass["source_records"],
+            persisted_slugs,
+        )
+        opencompass["source_records"] = attach_evidence(
+            apply_benchmark_slugs(opencompass["source_records"], slug_map), [], []
+        )
+        DEFAULT_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        (DEFAULT_OUTPUT_DIR / "opencompass_source_records.jsonl").write_text(
+            "".join(
+                json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                for row in opencompass["source_records"]
+            ),
+            encoding="utf-8",
+        )
+        for enriched in enriched_normalized:
+            enriched["source_records"] = attach_evidence(
+                apply_benchmark_slugs(enriched["source_records"], slug_map),
+                enriched["score_series"],
+                enriched["score_observations"],
+            )
         normalized = enriched_normalized
         for result in normalized:
             write_catalog(result)

@@ -82,6 +82,8 @@ graphify-out/
 !/data/catalog/benchmark_authors.yml
 # So are the institutions OpenAlex links to that paper.
 !/data/catalog/benchmark_institutions.yml
+# Immutable benchmark URL slugs are frozen write-once source facts (#1537).
+!/data/catalog/benchmark_slugs.yml
 
 # Written by the same `benchmark-radar normalize-catalog` run as the ignored
 # catalog above, from the same committed crawl CSVs, and rebuilt by pages.yml on
