@@ -452,6 +452,17 @@ source_documents:
     published: 2026-12-02
     retrieved_at: 2026-12-16
 
+  # TCS-Bench's paper, version 3 (#1536): Table 1 gives the base models and
+  # Table 2 the Colosseum harness, each on all 300 tasks.
+  - id: tcs_bench_paper_2608_09538v3
+    name: "TCS-BENCH: Benchmarking State-of-the-Art Generative AI Theoretical Computer Science Research Ability (arXiv 2608.09538v3)"
+    publisher: Google
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2608.09538v3
+    benchmarks: [tcs_bench]
+    published: 2026-08-29
+    retrieved_at: 2026-12-17
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -3054,6 +3065,30 @@ benchmarks:
         - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/natural-disease-progression/README.md
         - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/brain-computer-interface-decoding/README.md
         - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/crystal-structure-generation/README.md
+
+  # Requested in #1536 (suggested by Xu Jing, Moonshot). Facts from the paper,
+  # arXiv 2608.09538v3 (2026-08-29; v1 submitted 2026-08-10), and the task
+  # repository github.com/TCSBench/TCSBench (Apache-2.0), whose only commit,
+  # 0b17616, is dated 2026-08-10. The repository holds 303 task files; the
+  # paper evaluates 300.
+  - id: tcs_bench
+    name: TCS-Bench
+    aliases: ["TCS-Bench", "TCSBench", "TCS Bench", "TCS-BENCH: Benchmarking State-of-the-Art Generative AI Theoretical Computer Science Research Ability"]
+    domain: math
+    url: https://arxiv.org/abs/2608.09538
+    released: 2026-08-10
+    caveat: >-
+      Research-level proof generation in theoretical computer science: 300
+      theorem-proving tasks from papers at FOCS, STOC and SODA, 2020 to 2026,
+      restricted to papers under CC-0 or CC-BY-4.0. Each task gives a
+      self-contained context of at most 10,000 tokens (definitions and prior
+      results, proofs removed) and a target statement; the model must write a
+      complete proof without the paper or the internet. Hiding intermediate
+      lemmas makes a task harder. An automated verifier, four calls to Gemini
+      3.1 Flash that must agree at least three times, judges each proof
+      against the paper's ground-truth proof; its prompt reaches over 90%
+      accuracy on 100 human-labelled proofs. Scores are the percentage of
+      tasks whose proof it accepts. The tasks are public on GitHub.
 
 # Model cards, technical reports and release posts.
 #

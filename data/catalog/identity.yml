@@ -337,6 +337,22 @@ equivalent:
     reviewed_at: 2026-09-12
     note: Both are VBench (Huang et al., 2023).
 
+  # The registry's TCS-Bench entry (#1536) and the Claire import are the same
+  # benchmark: both name it, both cite the introducing paper, arXiv:2608.09538,
+  # and both date it 2026-08-10. Left unlinked the catalog would publish two
+  # TCS-Bench rows whose detail shards do not name each other, with the seven
+  # Table 1 and Table 2 scores apart from the crawl's record. Siblings only:
+  # neither record inherits fields or scores from the other. Single shared
+  # anchor: the Claire record carries only the paper, and the reviewer
+  # supplies the second warrant.
+  - group_id: tcs-bench-2608-09538
+    basis: reviewer_asserted
+    members: [claire-radar:2608.09538, model-reports:tcs_bench]
+    anchors: [arxiv:2608.09538]
+    reviewed_by: jellyfishing2346
+    reviewed_at: 2026-12-17
+    note: Both are TCS-Bench (Cohen-Addad, Paparas, van Wijland et al., 2026).
+
   # LatchBio benchmarks from #1296 that Claire Radar already lists from
   # arXiv. Each pair was checked by author list and description, not by name:
   # claire-radar:2608.06022 is also called EpiBench but is a different,

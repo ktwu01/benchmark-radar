@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1179,
+  "model_count": 1182,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 420
+    "model_reports": 423
   },
   "multiple_sources": 181,
   "organizations": [
@@ -1417,7 +1417,7 @@
       ],
       "source_counts": {
         "llm_stats": 12,
-        "model_reports": 25
+        "model_reports": 26
       }
     },
     {
@@ -3005,6 +3005,17 @@
       }
     },
     {
+      "key": "google-colosseum-gemini-3-1-pro-gemini-3-7-flash",
+      "model": "Colosseum (Gemini 3.1 Pro + Gemini 3.7 Flash)",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "google-diffusiongemma-26b-a4b-52f66e1c96630be3d4175a9c5182a5da06b77ba2213d2480a74f53e7b3ceb274",
       "model": "DiffusionGemma 26B-A4B",
       "organization": "Google",
@@ -3547,6 +3558,17 @@
       }
     },
     {
+      "key": "google-gemini-3-1-deep-think",
+      "model": "Gemini 3.1 Deep Think",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "google-gemini-3-1-flash-image-preview",
       "model": "Gemini 3.1 Flash Image (Preview)",
       "organization": "Google",
@@ -3582,7 +3604,7 @@
       ],
       "source_counts": {
         "llm_stats": 20,
-        "model_reports": 22
+        "model_reports": 24
       }
     },
     {
@@ -3715,7 +3737,7 @@
       ],
       "source_counts": {
         "llm_stats": 18,
-        "model_reports": 17
+        "model_reports": 18
       }
     },
     {
@@ -8700,6 +8722,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 13
+      }
+    },
+    {
+      "key": "openai-gpt-5-6-pro",
+      "model": "GPT-5.6 Pro",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
