@@ -72,6 +72,9 @@ def build_data_release(
     # the site's are (#1367).
     if paths.zenodo_versions.exists():
         members.append(("zenodo_versions.yml", paths.zenodo_versions))
+    # So an installed dataset shows a record as the site does (#1464).
+    if paths.record_links.exists():
+        members.append(("record_links.yml", paths.record_links))
     # Data that leaves the site says how to cite it (#1548).
     snapshot = generated_at[:10]
     citation = citation_txt(snapshot).encode("utf-8")
