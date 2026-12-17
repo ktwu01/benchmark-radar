@@ -714,6 +714,21 @@ def test_client_language_switch_keeps_untranslated_body_visible_while_translatin
     assert res["contactText"] == "联系作者"
 
 
+def test_an_english_related_post_opens_in_english_for_a_reader_who_saved_chinese():
+    # The plain address would follow the saved choice and open in Chinese (#1590).
+    saved = _run_blog_language_harness("related-saved", "en")
+    assert saved["relatedHrefOnLoad"] == "/blog/other/?lang=en"
+
+    # Without that choice the address stays plain, so each post keeps one address.
+    plain = _run_blog_language_harness("untranslated", "zh")
+    assert plain["relatedHrefOnLoad"] == "/blog/other/"
+    # Choosing Chinese on a post without a translation leaves its English list shown.
+    assert plain["relatedHref"] == "/blog/other/?lang=en"
+    # The choice can also change in another tab, or before a reader comes back.
+    for event in ("storage", "pageshow"):
+        assert plain[f"relatedHrefOn_{event}"] == ["/blog/other/", "/blog/other/?lang=en"]
+
+
 def test_client_language_switch_toggles_translated_body_between_en_and_zh():
     # When a post has both en and zh translations, switching to Chinese shows zh and hides en;
     # switching to English shows en and hides zh.

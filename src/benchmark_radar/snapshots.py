@@ -35,7 +35,7 @@ from .model_cards import DEFAULT_REGISTRY_PATH, adoption_rank, load_registry
 from .models import RadarItem, RadarRun
 from .pipeline import match_phrase, match_proximity_rule, score_evidence_and_adoption
 from .record_links import add_author_links
-from .record_pages import write_record_pages
+from .record_pages import RECORDS_PATH, assign_slugs, write_record_pages
 from .release_leaderboard import (
     SIGNAL_SOURCES,
     SIGNAL_VALUE_KINDS,
@@ -57,7 +57,7 @@ from .rubric import (
     v6_rubric_reference,
 )
 from .science_domains import science_domains_for_record
-from .search_index import write_search_index
+from .search_index import source_record_key, write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
 from .site_not_found import write_not_found
@@ -2173,6 +2173,24 @@ def mark_zenodo_deposits(dashboard: dict[str, Any]) -> int:
     )
 
 
+def link_record_pages(dashboard: dict[str, Any], rows: list[dict[str, Any]]) -> None:
+    """Give every item and search row the address of its record's page (#1450).
+
+    An address can carry a hash that only the whole archive decides, so the
+    browser reads it instead of working it out.
+    """
+    paths = {source_record_key(row): f"{RECORDS_PATH}{slug}/" for slug, row in assign_slugs(rows)}
+    for row in rows:
+        row["record_path"] = paths[source_record_key(row)]
+    for day in dashboard.get("days") or []:
+        for item in day.get("evidence_items") or []:
+            item["record_path"] = paths[source_record_key(item)]
+        for item in (day.get("attention") or {}).get("observations") or []:
+            item["record_path"] = paths[
+                source_record_key({**item, "observation_kind": "attention"})
+            ]
+
+
 def rebuild_dashboard(
     snapshot_dir: Path,
     output: Path,
@@ -2203,6 +2221,8 @@ def rebuild_dashboard(
     # normalize-catalog writes the index beside the shard directory.
     attach_catalog_cards(value, benchmark_shard_dir.parent / "benchmark-index.json")
     mark_zenodo_deposits(value)
+    search_rows = dashboard_search_index(value)["observations"]
+    link_record_pages(value, search_rows)
     # Compact JSON avoids ~150 MB of indentation whitespace on radar.json (#1608)
     # while preserving the complete schema for export-hf and external downloads.
     _write_json(output, value, indent=None)
@@ -2233,7 +2253,6 @@ def rebuild_dashboard(
     write_day_payloads(output, value, payload_revision=payload_revision)
     write_graph_payload(output, value, graph, payload_revision=payload_revision)
     search_path = output.with_name(f"{output.stem}-search{output.suffix}")
-    search_rows = dashboard_search_index(value)["observations"]
     write_search_index(search_path, value, search_rows, payload_revision=payload_revision)
     # The record-count badge lives beside radar.json so it deploys with the same
     # dashboard build and can never report a corpus newer than the page it sits

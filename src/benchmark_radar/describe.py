@@ -44,6 +44,42 @@ _FRONT_MATTER = re.compile(r"\A\s*---.*?\n---\s*", re.DOTALL)
 MAX_SUMMARY_CHARS = 2_000
 
 
+# The browser's decodeEntities and plainSummary (site/assets/app.js), for the
+# server-rendered record pages, so a record reads the same on its page as on
+# its card (#1626). Sources such as Zenodo, Crossref and DataCite send
+# HTML-escaped text; decoding gives a plain string that the page then escapes,
+# so source text never reaches an HTML parser. Keep both sides in step.
+_ENTITY = re.compile(r"&(#\d+|#x[0-9a-f]+|[a-z]+);", re.IGNORECASE)
+_NAMED_ENTITIES = {"amp": "&", "lt": "<", "gt": ">", "quot": '"', "apos": "'", "nbsp": " "}
+_SUMMARY_TAG = re.compile(
+    r"</?(?:a|b|blockquote|br|code|div|em|h[1-6]|hr|i|img|li|ol|p|pre|span|strong|sub|sup"
+    r"|table|tbody|td|th|thead|tr|u|ul)\b[^<>]*/?>",
+    re.IGNORECASE,
+)
+
+
+def _decode_entity(match: re.Match[str]) -> str:
+    code = match.group(1)
+    if code[0] != "#":
+        return _NAMED_ENTITIES.get(code.lower(), match.group(0))
+    point = int(code[2:], 16) if code[1].lower() == "x" else int(code[1:])
+    # Surrogate code points cannot be written as UTF-8, so they stay escaped.
+    if 0 < point <= 0x10FFFF and not 0xD800 <= point <= 0xDFFF:
+        return chr(point)
+    return match.group(0)
+
+
+def decode_entities(text: Any) -> str:
+    """Decode the entities the browser decodes; leave any other entity as is."""
+    return _ENTITY.sub(_decode_entity, "" if text is None else str(text))
+
+
+def plain_summary(text: Any) -> str:
+    """A summary as the browser shows it: decoded twice, named tags removed."""
+    decoded = decode_entities(decode_entities(text))
+    return _WHITESPACE.sub(" ", _SUMMARY_TAG.sub(" ", decoded)).strip()
+
+
 def clean_card_text(text: str | None) -> str:
     """Reduce a dataset/model card to plain prose, or "" if nothing survives."""
     if not text:

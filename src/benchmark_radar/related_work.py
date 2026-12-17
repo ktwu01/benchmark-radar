@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
-from .citation import BIBTEX_KEY, bibtex_citation, required_citations
+from .citation import ARXIV_ID, BIBTEX_KEY, bibtex_citation, required_citations
 from .related_work_render import (
     latex_escape,
     latex_escape_plain,
@@ -711,6 +711,10 @@ def build_related_work(
         # scope order and each search's own ranking are kept.
         for scope, result in [*full, *(partial if include_partial else [])]:
             entry = _catalog_entry(service, result) if scope == "catalog" else _radar_entry(result)
+            # Benchmark Radar's own paper is already the required citation; as a
+            # result it would be cited a second time under another key (#702).
+            if entry["arxiv_id"] == ARXIV_ID:
+                continue
             identity = f"arxiv:{entry['arxiv_id']}" if entry["arxiv_id"] else entry["key"]
             target = by_identity.get(identity)
             if taken >= per_topic and not any(item is target for item in kept):

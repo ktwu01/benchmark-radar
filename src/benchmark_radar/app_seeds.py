@@ -1677,7 +1677,7 @@ def _cite_seed() -> dict[str, str]:
         "</p>"
         f'<div class="copy-blocks">{blocks}</div>'
         '<a class="secondary-link dialog-link" '
-        f'href="{esc(CITE_CFF_URL)}" target="_blank" rel="noopener noreferrer">'
+        f'href="{esc(CITE_CFF_URL)}" target="_blank" rel="noopener">'
         "View the citation file</a>"
         f'<p class="cite-credit">{_cite_credit()}</p>'
         f"{_cite_media()}"
@@ -1694,7 +1694,7 @@ def _cli_seed() -> dict[str, str]:
         f"{_copy_block(CLI_INSTALL_LABEL, CLI_SKILL_INSTALL, 'Click to copy', True)}"
         "</div>"
         '<a class="secondary-link dialog-link" '
-        f'href="{esc(CLI_SKILL_URL)}" target="_blank" rel="noopener noreferrer">'
+        f'href="{esc(CLI_SKILL_URL)}" target="_blank" rel="noopener">'
         "Read the setup guide</a>"
     )
     return {'<div id="cli-content"></div>': (f'<div id="cli-content" data-seed>{content}</div>')}
@@ -1765,7 +1765,7 @@ def _rubric_seed(dashboard: dict[str, Any]) -> dict[str, str]:
         header + "".join(component_sections) + limits + cutoff + '<div class="detail-links">'
         '<a class="secondary-link" '
         'href="https://github.com/ktwu01/benchmark-radar/blob/main/src/benchmark_radar/rubric.py" '
-        'target="_blank" rel="noopener noreferrer">Read the scoring code ↗</a>'
+        'target="_blank" rel="noopener">Read the scoring code ↗</a>'
         "</div>"
     )
     return {

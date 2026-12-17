@@ -17,6 +17,7 @@ import hashlib
 import json
 import math
 import re
+from collections import Counter
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -211,6 +212,43 @@ def value_kind(raw: str, parsed: float | None) -> str:
     return "number" if parsed is not None else "text"
 
 
+# Sources whose records are named after the record's own paper, repository or
+# dataset rather than after the importer (#1589). Claire Radar is a discovery
+# feed: the benchmark it found is the arXiv paper or the GitHub repository, so
+# that link names the record, as `arxiv:2610.07423` or `github:owner/repo`.
+ARTIFACT_KEYED_SOURCES = frozenset({"claire_radar"})
+_ARXIV_ID = re.compile(r"\d{4}\.\d{4,5}")
+# Spelled out in the key, the way the source itself spells its own ids.
+_ARTIFACT_KEY_PREFIXES = {"arxiv": "arxiv", "gh": "github", "hf": "huggingface"}
+
+
+def record_key(source: str, key_prefix: str, row: dict[str, Any]) -> str:
+    """The catalog key of one source row.
+
+    Most sources keep their own id under the source's prefix. For a source in
+    ARTIFACT_KEYED_SOURCES the key is the row's arXiv paper, GitHub repository
+    or Hugging Face dataset: the id when it already is one, otherwise the first
+    of the row's paper, repository and dataset links that is. A row with none
+    of these stops the build, so a new import is reviewed rather than being
+    published under the importer's name.
+    """
+    source_id = row["benchmark_id"].strip()
+    if source not in ARTIFACT_KEYED_SOURCES:
+        return f"{key_prefix}:{source_id}"
+    if _ARXIV_ID.fullmatch(source_id):
+        return f"arxiv:{source_id}"
+    if source_id.lower().startswith(("github:", "huggingface:")):
+        return source_id.lower()
+    for column in ("paper_url", "repo_url", "dataset_url"):
+        identifier = artifact_identifier(https_url((row.get(column) or "").strip()))
+        if identifier:
+            kind, _, value = identifier.partition(":")
+            return f"{_ARTIFACT_KEY_PREFIXES[kind]}:{value}"
+    raise CatalogError(
+        f"{source}:{source_id}: no arXiv, GitHub or Hugging Face link to name the record by"
+    )
+
+
 def https_url(url: str) -> str:
     """The https:// form of a link whose host only redirects http:// to it."""
     if url[:7].lower() == "http://" and urlsplit(url).hostname in _HTTPS_HOSTS:
@@ -322,8 +360,9 @@ def _source_record(
     aliases = json_list(row.get("aliases", ""))
     if name != source_name and source_name not in aliases:
         aliases = [source_name, *aliases]
-    return {
-        "key": f"{key_prefix}:{source_id}",
+    key = record_key(source, key_prefix, row)
+    record: dict[str, Any] = {
+        "key": key,
         "slug": slug,
         "schema_version": CATALOG_SCHEMA_VERSION,
         "source": source,
@@ -345,7 +384,7 @@ def _source_record(
         "released": released,
         "released_reference": (
             {
-                "source_key": f"{key_prefix}:{source_id}",
+                "source_key": key,
                 "source_url": released_source_url,
                 "basis": released_basis,
             }
@@ -362,6 +401,12 @@ def _source_record(
         "provenance": provenance,
         **({"source_metadata": {source: source_metadata}} if source_metadata else {}),
     }
+    # The key this record was published under before #1589, so the page at
+    # that address can forward to the record instead of going missing.
+    former_key = f"{key_prefix}:{source_id}"
+    if former_key != key:
+        record["former_keys"] = [former_key]
+    return record
 
 
 def _observation(
@@ -564,7 +609,10 @@ def normalize_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
         )
     crawled_at = snapshot["crawled_at"]
 
-    keys = [f"{key_prefix}:{row['benchmark_id'].strip()}" for row in benchmark_rows]
+    keys = [record_key(source, key_prefix, row) for row in benchmark_rows]
+    duplicates = sorted(key for key, count in Counter(keys).items() if count > 1)
+    if duplicates:
+        raise CatalogError(f"{snapshot_id}: rows share a record key: {', '.join(duplicates[:5])}")
     slugs = assign_slugs(keys)
 
     by_benchmark: dict[str, list[dict[str, str]]] = {}
@@ -577,7 +625,7 @@ def normalize_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
 
     for row in benchmark_rows:
         source_id = row["benchmark_id"].strip()
-        key = f"{key_prefix}:{source_id}"
+        key = record_key(source, key_prefix, row)
         records.append(
             _source_record(
                 row,

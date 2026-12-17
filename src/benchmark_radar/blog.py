@@ -33,6 +33,7 @@ from xml.etree import ElementTree as ET
 
 from .blog_articles import load_articles
 from .blog_content import build_post
+from .blog_related import rank_related, related_section
 from .blog_shell import (
     BLOG_ARCHIVE_PATH,
     BLOG_FEED_PATH,
@@ -67,7 +68,12 @@ _ARCHIVE_DESCRIPTION = (
 )
 
 
-def _post_page(post: BlogPost, chrome: SiteChrome, chrome_i18n: dict[str, str]) -> str:
+def _post_page(
+    post: BlogPost,
+    chrome: SiteChrome,
+    chrome_i18n: dict[str, str],
+    related: list[BlogPost],
+) -> str:
     """One brief, with the day's facts stated once each.
 
     The heading is the whole hero. What used to sit around it said the same
@@ -80,9 +86,11 @@ def _post_page(post: BlogPost, chrome: SiteChrome, chrome_i18n: dict[str, str]) 
     a reader who is here does not need a preview of the text in front of them.
     """
 
-    body = language_body(post, "en", post.body_en, hidden=False)
+    body = language_body(post, "en", post.body_en + related_section(related, "en"), hidden=False)
     if post.body_zh is not None:
-        body += language_body(post, "zh", post.body_zh, hidden=True)
+        body += language_body(
+            post, "zh", post.body_zh + related_section(related, "zh"), hidden=True
+        )
     posting = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -331,18 +339,21 @@ def write_blog(
         _index_page(posts, archive=True, chrome=chrome, chrome_i18n=chrome_i18n, has_zh=has_zh),
         encoding="utf-8",
     )
+    related = rank_related(posts)
     for post in posts:
         page_dir = staging / post.slug
         page_dir.mkdir()
         (page_dir / "index.html").write_text(
-            _post_page(post, chrome, chrome_i18n), encoding="utf-8"
+            _post_page(post, chrome, chrome_i18n, related[post.slug]), encoding="utf-8"
         )
         for asset in assets.get(post.slug, ()):
             shutil.copyfile(asset, page_dir / asset.name)
     tree = blog_feed_tree(posts)
     ET.indent(tree, space="  ")
     tree.write(staging / "feed.xml", encoding="utf-8", xml_declaration=True)
-    zh_entries = write_zh_pages(zh_posts, staging, chrome=chrome, chrome_i18n=chrome_i18n)
+    zh_entries = write_zh_pages(
+        zh_posts, staging, chrome=chrome, chrome_i18n=chrome_i18n, related=related
+    )
     # The Chinese page of a written post sits at /blog/zh/<slug>/, so the
     # relative image paths in its body need the assets beside it too.
     for post in zh_posts:
