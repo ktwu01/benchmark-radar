@@ -23626,3 +23626,537 @@ results:
     value: 0.0
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+  # Temporal Difficulty Study (Table 21), A/B/C LTSR behind the Medium and
+  # Hard Overall rows above; each Overall matches (19A + 24B + 17C) / 60.
+  - benchmark_id: roboclock
+    instrument: roboclock_medium_a_19
+    protocol: "Medium level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR under API latency; A LTSR, Temporal Difficulty Study (Table 21)"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 6.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 21 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_medium_b_24
+    protocol: "Medium level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR under API latency; B LTSR, Temporal Difficulty Study (Table 21)"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 3.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 21 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_medium_c_17
+    protocol: "Medium level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR under API latency; C LTSR, Temporal Difficulty Study (Table 21)"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 21 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_hard_a_19
+    protocol: "Hard level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR under API latency; A LTSR, Temporal Difficulty Study (Table 21)"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 1.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 21 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_hard_b_24
+    protocol: "Hard level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR under API latency; B LTSR, Temporal Difficulty Study (Table 21)"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 21 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_hard_c_17
+    protocol: "Hard level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR under API latency; C LTSR, Temporal Difficulty Study (Table 21)"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 21 group C: Throughput, 17 tasks"
+  # Serving-rate study (Table 23), A/B/C LTSR behind the slower-rate Overall
+  # rows above.
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR at a measured API serving rate of 18 tok/s (slower than the main table's); A LTSR, serving-rate study (Table 23)"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 23 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR at a measured API serving rate of 18 tok/s (slower than the main table's); B LTSR, serving-rate study (Table 23)"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 23 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR at a measured API serving rate of 18 tok/s (slower than the main table's); C LTSR, serving-rate study (Table 23)"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 23 group C: Throughput, 17 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_a_19
+    protocol: "Easy level, group A (Temporal Window), 19 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR at a measured API serving rate of 22 tok/s (slower than the main table's); A LTSR, serving-rate study (Table 23)"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 23 group A: Temporal Window, 19 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_b_24
+    protocol: "Easy level, group B (Event-Reactive), 24 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR at a measured API serving rate of 22 tok/s (slower than the main table's); B LTSR, serving-rate study (Table 23)"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 2.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 23 group B: Event-Reactive, 24 tasks"
+  - benchmark_id: roboclock
+    instrument: roboclock_easy_c_17
+    protocol: "Easy level, group C (Throughput), 17 tasks, 10 seeds per task; Tool-augmented EEF interface; LTSR at a measured API serving rate of 22 tok/s (slower than the main table's); C LTSR, serving-rate study (Table 23)"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 23 group C: Throughput, 17 tasks"
+  # Real-robot pilot (Table 28), LTSR on each of the six tasks (10 episodes
+  # each) behind the Mean rows above; each Mean is their unweighted mean.
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a1
+    protocol: "Real-robot pilot: task A1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A1 column of Table 28"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 20.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a2
+    protocol: "Real-robot pilot: task A2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A2 column of Table 28"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b1
+    protocol: "Real-robot pilot: task B1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B1 column of Table 28"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b2
+    protocol: "Real-robot pilot: task B2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B2 column of Table 28"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 50.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c1
+    protocol: "Real-robot pilot: task C1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C1 column of Table 28"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c2
+    protocol: "Real-robot pilot: task C2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C2 column of Table 28"
+    model: "Gemini 4 Argon"
+    organization: Google
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a1
+    protocol: "Real-robot pilot: task A1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A1 column of Table 28"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 30.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a2
+    protocol: "Real-robot pilot: task A2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A2 column of Table 28"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b1
+    protocol: "Real-robot pilot: task B1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B1 column of Table 28"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b2
+    protocol: "Real-robot pilot: task B2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B2 column of Table 28"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 30.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c1
+    protocol: "Real-robot pilot: task C1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C1 column of Table 28"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c2
+    protocol: "Real-robot pilot: task C2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C2 column of Table 28"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a1
+    protocol: "Real-robot pilot: task A1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A1 column of Table 28"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a2
+    protocol: "Real-robot pilot: task A2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A2 column of Table 28"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b1
+    protocol: "Real-robot pilot: task B1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B1 column of Table 28"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b2
+    protocol: "Real-robot pilot: task B2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B2 column of Table 28"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c1
+    protocol: "Real-robot pilot: task C1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C1 column of Table 28"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c2
+    protocol: "Real-robot pilot: task C2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C2 column of Table 28"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a1
+    protocol: "Real-robot pilot: task A1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A1 column of Table 28"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a2
+    protocol: "Real-robot pilot: task A2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A2 column of Table 28"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b1
+    protocol: "Real-robot pilot: task B1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B1 column of Table 28"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b2
+    protocol: "Real-robot pilot: task B2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B2 column of Table 28"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c1
+    protocol: "Real-robot pilot: task C1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C1 column of Table 28"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c2
+    protocol: "Real-robot pilot: task C2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C2 column of Table 28"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a1
+    protocol: "Real-robot pilot: task A1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A1 column of Table 28"
+    model: "Qwen3.8-27B"
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a2
+    protocol: "Real-robot pilot: task A2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A2 column of Table 28"
+    model: "Qwen3.8-27B"
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b1
+    protocol: "Real-robot pilot: task B1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B1 column of Table 28"
+    model: "Qwen3.8-27B"
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b2
+    protocol: "Real-robot pilot: task B2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B2 column of Table 28"
+    model: "Qwen3.8-27B"
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c1
+    protocol: "Real-robot pilot: task C1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C1 column of Table 28"
+    model: "Qwen3.8-27B"
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c2
+    protocol: "Real-robot pilot: task C2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C2 column of Table 28"
+    model: "Qwen3.8-27B"
+    organization: Qwen
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a1
+    protocol: "Real-robot pilot: task A1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A1 column of Table 28"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_a2
+    protocol: "Real-robot pilot: task A2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, A2 column of Table 28"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task A2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b1
+    protocol: "Real-robot pilot: task B1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B1 column of Table 28"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_b2
+    protocol: "Real-robot pilot: task B2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, B2 column of Table 28"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task B2"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c1
+    protocol: "Real-robot pilot: task C1 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C1 column of Table 28"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C1"
+  - benchmark_id: roboclock
+    instrument: roboclock_real_robot_c2
+    protocol: "Real-robot pilot: task C2 on a UFactory xArm 6, 10 episodes per task, single-arm Tool-augmented EEF interface, no paused clock; LTSR, C2 column of Table 28"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: roboclock_paper_2611_32233v1
+    reported_at: 2026-11-24
+    value: 0.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 28 task C2"
