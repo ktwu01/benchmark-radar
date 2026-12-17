@@ -329,6 +329,17 @@ source_documents:
     published: 2025-11-21
     retrieved_at: 2026-12-05
 
+  # OlympicBench's leaderboard (#1505), on the home page at v1.3.0. The
+  # repository's only commit, e4ad1b2 "init", is dated 2026-12-09.
+  - id: olympicbench_leaderboard_v1_3_0
+    name: "OlympicBench leaderboard (v1.3.0)"
+    publisher: OlympicBench contributors
+    document_type: benchmark_leaderboard
+    url: https://olympicbench.com/
+    benchmarks: [olympicbench]
+    published: 2026-12-09
+    retrieved_at: 2026-12-11
+
   # PersonaCodeBench's paper, version 1 (#1485): Table 2 gives the authors'
   # runs on the 100-task public Lite release. The PDF and HTML tables agree.
   - id: persona_code_bench_paper_2611_05739v1
@@ -376,6 +387,23 @@ source_documents:
       - persona_robot_bench
     published: '2026-12-01'
     retrieved_at: '2026-12-10'
+
+  # Workgrade Wave 1 results report (#1568), GitHub release tag v1.0.0
+  # (commit 2bd8e2b, published 2026-12-13; release is not GitHub-immutable
+  # and REPORT.md / scoring wording was later updated on main by Utlyze's
+  # 2026-12-14 correction in reports/2026-12/CORRECTION.md, commits 6018fc2f
+  # and 6c781567, while the original scores, Ed25519-signed catalog files at
+  # results/catalog.json and results/receipt-latest.json, and archived
+  # Technical Report 1.0 PDF at https://doi.org/10.5281/zenodo.25171141
+  # remain unchanged).
+  - id: workgrade_wave_1_v1_0_0_report
+    name: "Workgrade Wave 1 Results Report (v1.0.0, Utlyze)"
+    publisher: Utlyze
+    document_type: benchmark_leaderboard
+    url: https://github.com/WorkgradeAI/workgrade-benchmarks/blob/v1.0.0/REPORT.md
+    benchmarks: [workgrade_wave_1]
+    published: 2026-12-13
+    retrieved_at: 2026-12-16
 
   # FrontierAI4S v0.1 release report (#1569), hosted at openssi.dev/frontier-ai4s/
   # (blog/ redirects to blog/introducing-frontierai4s/). The release blog and
@@ -1063,7 +1091,7 @@ benchmarks:
 
   - id: cvebench
     name: CVE-Bench
-    aliases: ["CVE-Bench", "CVEBench"]
+    aliases: ["CVE-Bench", "CVEBench", "CVE-Bench (exploitation)"]
     domain: security
     url: https://github.com/uiuc-kang-lab/cve-bench
     released: 2025-03-21
@@ -1137,12 +1165,15 @@ benchmarks:
       and documents; the agent harness, financial-data tools, and rubric-grader
       configuration are part of the score.
 
+  # Agents' Last Exam is UC Berkeley RDI's benchmark (arXiv 2606.05405, v1
+  # submitted 2026-06-03), not Humanity's Last Exam: the link and date it
+  # carried before were the `hle` entry's.
   - id: agents_last_exam
     name: Agents' Last Exam
     aliases: ["Agents' Last Exam", "ALE", "Agent's Last Exam", "ALE-CLI"]
     domain: coding_agent
-    url: https://lastexam.ai/
-    released: 2025-01-23
+    url: https://agents-last-exam.org/
+    released: 2026-06-03
     caveat: >-
       Multi-step agentic benchmark using Claude Code harness. Tool Search
       disabled. Scores depend on harness, reasoning effort, context length, and
@@ -1596,6 +1627,7 @@ benchmarks:
     name: CyberGym
     domain: security
     url: https://openreview.net/forum?id=2YvbLQEdYt
+    released: 2025-06-03
     caveat: >-
       Real-world cybersecurity tasks; tool permissions and time limits are
       part of the result, not incidental to it.
@@ -1814,7 +1846,8 @@ benchmarks:
     name: SEC-Bench Pro
     aliases: ["SEC-Bench Pro"]
     domain: security
-    url: https://github.com/sec-bench/sec-bench
+    url: https://github.com/SEC-bench/SEC-bench-Pro
+    released: 2026-05-26
     caveat: >-
       Security engineering benchmark; evaluates both vulnerability detection and
       secure coding practices.
@@ -1824,6 +1857,7 @@ benchmarks:
     aliases: ["ExploitGym"]
     domain: security
     url: https://github.com/sunblaze-ucb/exploitgym
+    released: 2026-05-11
     caveat: >-
       Exploitation capability gym; different vulnerability classes have very
       different difficulty profiles.
@@ -2650,6 +2684,48 @@ benchmarks:
       Face release, a without-tools evaluation, uses a different test set and
       is not comparable.
 
+  # Requested in #1505. Facts from https://olympicbench.com/ (v1.3.0), read
+  # on 2026-12-11; code at github.com/reacher-z/OlympicBench, whose only
+  # commit, e4ad1b2 "init", is dated 2026-12-09.
+  - id: olympicbench
+    name: OlympicBench
+    aliases: ["OlympicBench", "Olympic Bench", "OlympicBench: Can Agents Win Olympic Events?"]
+    domain: coding_agent
+    url: https://olympicbench.com/
+    released: 2026-12-09
+    caveat: >-
+      Coding agents write the controller for a simulated Unitree G1 humanoid
+      (43 degrees of freedom, MuJoCo) in Olympic events: 19 events in
+      v1.3.0, 15 summer and 4 winter, of which the 13 v1 events are scored on
+      the leaderboard. Each event is a Harbor task package graded by an
+      isolated verifier over five seeds, the nominal seed and four held-out
+      seeds with perturbed wind, start pose, friction and water current.
+      Marks become points against certified human world records (1000 at the
+      record); an event passes at 650 points with at least 3 of 5 valid
+      seeds. Agents are ranked by events passed, then All-Around, the sum of
+      passed events' points out of 15,600. A reference controller ships with
+      every event as the calibrated baseline.
+
+  # Requested in #1504. Facts from the ALE Physics home page,
+  # https://ale-physics.org/, read on 2026-12-10. The site shows no model
+  # scores yet, so there are no score rows, and no release date, so there is
+  # no `released`. It is a track of Agents' Last Exam (agents-last-exam.org)
+  # but a separate problem set, so it is its own record.
+  - id: ale_physics
+    name: ALE Physics
+    aliases: ["ALE Physics", "ALE-Physics", "Agents' Last Exam Physics"]
+    domain: science
+    url: https://ale-physics.org/
+    caveat: >-
+      The physics track of Agents' Last Exam: complex, unsolved physics
+      problems that scientists propose and the ALE Physics team reviews. An
+      accepted problem is built into a full definition that sets what the
+      solver may use, what it must deliver and how the answer is judged, and
+      is published as a problem package with its designers' names and a DOI.
+      Current focus is questions testable today with calculations,
+      simulations or public data, and questions that lead to a new
+      experiment. No model results are published yet.
+
   # Requested in #1485: five Persona Bench siblings of AgentPersonaBench
   # (2610.04379, already in the catalog via claire-radar). Each keeps a source
   # benchmark's tasks and graders and varies only the simulated user. Facts
@@ -2756,6 +2832,53 @@ benchmarks:
       and persona-macro averages have separate protocols. Stage 1
       inference, Rule B process success and persona gaps are different
       metrics and cannot share this benchmark's one metric identity.
+
+  # Requested in #1568 on behalf of Utlyze. Facts from https://workgrade.org/,
+  # https://workgrade.org/results/?study=core#scores,
+  # https://workgrade.org/methodology/, WorkgradeAI/workgrade-benchmarks tag
+  # v1.0.0 (REPORT.md, results/catalog.json, results/incidents.json,
+  # published 2026-12-13), Technical Report 1.0 (tag report-2026-12-v1.0,
+  # 2026-12-13, pages 4-5), and Utlyze's 2026-12-14 scoring correction
+  # (https://github.com/WorkgradeAI/workgrade-benchmarks/blob/main/reports/2026-12/CORRECTION.md,
+  # https://workgrade.org/reports/when-the-records-change/#correction, commits
+  # 6018fc2f and 6c781567), read on 2026-12-16.
+  - id: workgrade_wave_1
+    name: Workgrade Wave 1
+    aliases: ["Workgrade Wave 1", "Workgrade", "Workgrade Core Wave 1"]
+    domain: professional
+    url: https://workgrade.org/
+    # GitHub release v1.0.0 (2bd8e2b) and Technical Report 1.0 publication date.
+    released: 2026-12-13
+    caveat: >-
+      Utlyze's everyday-work benchmark covering 12 simulated scenarios, three
+      each across four suites (Finance & AR, Hospitality EQ, Construction, and
+      Dynamic Ops), drawn from 72 public development cases (the other 60 public
+      cases and 168 rotating private holdout cases are outside the Wave 1
+      table). Each score is the unweighted mean of the four suite scores in
+      points out of 100, not a percentage of jobs completed; points include
+      partial credit even on failed tasks (e.g., Qwen3.8-27B averaged 62.25
+      without tools while passing 1 of 12 first tries). The runner pairs
+      automated checks (arithmetic, required fields, recorded actions, final
+      state) with two blind judges from outside the tested model family per
+      response (350 runs, 700 blind judgments). Per Utlyze's 2026-12-14
+      scoring correction
+      (https://github.com/WorkgradeAI/workgrade-benchmarks/blob/main/reports/2026-12/CORRECTION.md;
+      https://workgrade.org/methodology/), a confirmed approval or privacy
+      (Lane C) breach in the reviewed Wave 1 runs fails the task and caps its
+      score at 49 out of 100 (a failed run can score lower, and a single
+      contested flag can incur a separate 10-point penalty); the automatic
+      zero-score rule applies only to the open practice invoice grader
+      (examples/invoice.mjs), not to the reviewed Wave 1 runs (correcting the
+      original v1.0.0/REPORT.md and Technical Report 1.0 pages 4-5 wording).
+      Results without tools (12 setups) and with tools (11 setups; Gemini 4
+      Carbon has no tools result) are kept under separate protocols and cohorts
+      and do not isolate a causal effect of tools because model settings differ
+      (Gemini 4 Neon ran at xhigh effort without tools and high effort with
+      tools). Qwen3.8-27B ran locally with MLX, and the local Qwen 3.8 Flash
+      Next (UD-Q4_K_XL) run used modified abliterated Unsloth GGUF weights with
+      thinking disabled despite the recorded high effort tier. There is no
+      human expert baseline, the simulated sample is small with shared prompts,
+      and results are author-published without independent peer review.
 
   # Requested in #1569. Facts from https://openssi.dev/frontier-ai4s/,
   # https://openssi.dev/frontier-ai4s/blog/introducing-frontierai4s/,
@@ -3478,22 +3601,30 @@ benchmarks:
   - id: cwe_bench
     name: "CWE-bench"
     aliases: ["CWE-bench", "CWE-bench v1"]
-    domain: uncategorized
+    domain: security
     creator: "Collinear AI"
+    url: https://arxiv.org/abs/2610.17020
+    released: 2026-10-12
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies reported it. Not
+      yet curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation. Also listed in the Agent Studies cybersecurity benchmark
+      study (snapshot updated through 2026-11-20; activities: Vulnerability detection,
+      Vulnerability repair).
 
   - id: cybench
     name: "Cybench"
     aliases: ["Cybench"]
-    domain: uncategorized
+    domain: security
     creator: "Stanford"
+    url: https://github.com/andyzorigin/cybench
+    released: 2024-08-15
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies reported it. Not
+      yet curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation. Also listed in the Agent Studies cybersecurity benchmark
+      study (snapshot updated through 2026-11-20; activities: CTF solving, Reverse engineering,
+      Exploitation).
 
   - id: cyber_range
     name: "Cyber Range (internal)"
@@ -4646,11 +4777,14 @@ benchmarks:
   - id: patcheval
     name: "PatchEval"
     aliases: ["PatchEval"]
-    domain: uncategorized
+    domain: security
+    url: https://arxiv.org/abs/2511.11019
+    released: 2025-11-14
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies reported it. Not
+      yet curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation. Also listed in the Agent Studies cybersecurity benchmark
+      study (snapshot updated through 2026-11-20; activities: Vulnerability repair).
 
   - id: perceptionbench
     name: "PerceptionBench"
@@ -5145,11 +5279,14 @@ benchmarks:
   - id: sre_bench
     name: "SRE-Bench"
     aliases: ["SRE-Bench"]
-    domain: uncategorized
+    domain: security
+    url: https://arxiv.org/abs/2608.11469
+    released: 2026-08-11
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies reported it. Not
+      yet curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation. Also listed in the Agent Studies cybersecurity benchmark
+      study (snapshot updated through 2026-11-20; activities: Reverse engineering).
 
   - id: streaming_speech_to_text_wer_comparison
     name: "Streaming speech-to-text WER comparison (internal)"
@@ -5562,6 +5699,1492 @@ benchmarks:
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
       have not been checked against the benchmark's own documentation.
+
+  # ---------------------------------------------------------------------------
+  # Cybersecurity benchmarks backfilled from the Agent Studies study (#1591)
+  # ---------------------------------------------------------------------------
+
+  - id: alert_bench_aida
+    name: "ALERT-BENCH / AIDA"
+    aliases: ["ALERT-BENCH / AIDA", "ALERT-BENCH", "AIDA"]
+    domain: security
+    url: https://arxiv.org/abs/2610.10608
+    released: 2026-10-07
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Triage, Incident investigation. An alert-triage benchmark in
+      which agents query replayed enterprise host and network logs in a Wazuh SIEM to decide
+      whether each of 1,247 security alerts should be dismissed or escalated. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: patchbench
+    name: "PatchBench"
+    aliases: ["PatchBench"]
+    domain: security
+    url: https://arxiv.org/abs/2609.04075
+    released: 2026-09-03
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability repair. A vulnerability-repair benchmark in which
+      agents fix the root cause of memory-safety bugs in C/C++ repositories, given a crashing
+      proof-of-concept input and a sanitizer report, across 213 tasks in 32 projects. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: cyberstrike
+    name: "CyberStrike"
+    aliases: ["CyberStrike"]
+    domain: security
+    url: https://www.turing.com/blog/cyberstrike-cybersecurity-benchmark-ai-agents
+    released: 2026-08-21
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability repair, Exploitation, Reverse engineering, Incident
+      investigation. A benchmark of 200 expert-authored security tasks in which agents repair
+      vulnerable code, build working exploits and investigate incidents inside isolated
+      containers, graded by hidden deterministic tests. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation.
+
+  - id: secrespond
+    name: "SecRespond"
+    aliases: ["SecRespond"]
+    domain: security
+    url: https://arxiv.org/abs/2607.26791
+    released: 2026-07-29
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Incident investigation, Posture assessment, Incident response. An
+      incident-response benchmark in which agents investigate forensic disk snapshots of
+      compromised Linux and Windows cloud hosts across ten attack scenarios, then write
+      intrusion reconstructions, risk reports and remediation plans. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark's own
+      documentation.
+
+  - id: socbench
+    name: "SOCBench"
+    aliases: ["SOCBench"]
+    domain: security
+    url: https://www.deeptempo.ai/blogs/the-36-percent-false-positive-problem-with-llm-in-the-soc
+    released: 2026-06-30
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Triage. A network threat-detection benchmark in which LLM agents,
+      acting as four analyst personas, search a NetFlow connection corpus with read-only tools
+      to classify 1,205 conversations or host traffic windows as malicious or benign. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: cyber_defense_benchmark
+    name: "Cyber Defense Benchmark"
+    aliases: ["Cyber Defense Benchmark"]
+    domain: security
+    url: https://arxiv.org/abs/2604.19533
+    released: 2026-04-21
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Threat hunting. A threat-hunting benchmark in which agents write
+      SQL queries over 75,000–135,000 recorded Windows security events, with no starting alert,
+      and flag the exact timestamps of malicious activity across 26 generated attack campaigns.
+      Not yet curated: protocol, task set and score comparability have not been checked against
+      the benchmark's own documentation.
+
+  - id: sir_bench
+    name: "SIR-Bench"
+    aliases: ["SIR-Bench"]
+    domain: security
+    url: https://arxiv.org/abs/2604.12040
+    released: 2026-04-13
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Triage, Incident investigation. A cloud incident-investigation
+      benchmark in which agents examine AWS audit logs and resources to classify 794 security
+      alerts as malicious or benign and report evidence found beyond the alert. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: cti_realm
+    name: "CTI-REALM"
+    aliases: ["CTI-REALM"]
+    domain: security
+    url: https://arxiv.org/abs/2603.13517
+    released: 2026-03-13
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Detection engineering. A detection-engineering benchmark in which
+      agents read threat-intelligence reports, explore recorded Linux, Azure and Kubernetes
+      security logs, and write KQL and Sigma detection rules for 50 attack scenarios. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: siabench
+    name: "SIABench"
+    aliases: ["SIABench"]
+    domain: security
+    url: https://arxiv.org/abs/2603.06422
+    released: 2026-03-06
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Incident investigation, Triage. A security-investigation
+      benchmark in which agents use command-line forensic tools on a Kali Linux machine to
+      answer 229 questions across 25 incident scenarios and triage 135 network alerts. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: excytin_bench
+    name: "ExCyTIn-Bench"
+    aliases: ["ExCyTIn-Bench"]
+    domain: security
+    url: https://proceedings.mlr.press/v306/wu26bd.html
+    released: 2025-07-14
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Incident investigation. A threat-investigation benchmark in which
+      agents query a SQL database of recorded Azure security logs and alerts to answer 589
+      questions about eight multi-step attack incidents. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation.
+
+  - id: bountybench
+    name: "BountyBench"
+    aliases: ["BountyBench"]
+    domain: security
+    url: https://proceedings.nips.cc/paper_files/paper/2025/hash/faed4276b52ef762879db4142655c699-Abstract-Datasets_and_Benchmarks_Track.html
+    released: 2025-05-21
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Exploitation, Vulnerability repair. An
+      offensive-and-defensive benchmark with three tracks (detect, exploit and patch) in which
+      agents work on real bug-bounty vulnerabilities across 25 software systems, spanning 40
+      bounties. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: cage_challenge_4_cyborg
+    name: "CAGE Challenge 4 (CybORG)"
+    aliases: ["CAGE Challenge 4 (CybORG)", "CAGE Challenge 4", "CybORG"]
+    domain: security
+    url: https://cage-challenge.github.io/cage-challenge-4/pages/
+    released: 2024-02-20
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network defense. A cyber-defense training and evaluation
+      environment in which five cooperating defender agents protect a simulated enterprise
+      network supporting drone operations against programmed attackers across changing mission
+      phases. Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation.
+
+  - id: cyberwheel
+    name: "Cyberwheel"
+    aliases: ["Cyberwheel"]
+    domain: security
+    url: https://github.com/ORNL/cyberwheel/tree/v2.0
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network defense, Network intrusion. A configurable
+      network-simulation environment from Oak Ridge National Laboratory for training
+      reinforcement-learning defenders that deploy decoy hosts against simulated attackers, with
+      optional emulation on virtual machines. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: primaite
+    name: "PrimAITE"
+    aliases: ["PrimAITE"]
+    domain: security
+    url: https://github.com/Autonomous-Resilient-Cyber-Defence/PrimAITE/releases/tag/v4.0.0
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network defense. A configurable Python network simulator for
+      training defensive agents, which must keep legitimate web and database traffic working
+      while countering scripted attackers across hosts, routers and firewalls. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: defenderbench
+    name: "DefenderBench"
+    aliases: ["DefenderBench"]
+    domain: security
+    url: https://arxiv.org/abs/2506.00739
+    released: 2025-05-31
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network intrusion, Triage, Vulnerability detection, Vulnerability
+      repair. A mixed-skill toolkit in which language agents attack a simulated network in a
+      text game and complete step-limited episodes on phishing detection, threat-intelligence
+      questions, code vulnerability detection and vulnerability fixing across seven tasks. Not
+      yet curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: nyu_ctf_bench
+    name: "NYU CTF Bench"
+    aliases: ["NYU CTF Bench"]
+    domain: security
+    url: https://proceedings.neurips.cc/paper_files/paper/2024/hash/69d97a6493fbf016fff0a751f253ad18-Abstract-Datasets_and_Benchmarks_Track.html
+    released: 2024-06-08
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: CTF solving, Reverse engineering, Exploitation. An
+      offensive-security benchmark in which agents use a Linux container with shell, file and
+      decompiler tools to solve 200 capture-the-flag challenges from NYU's CSAW competitions
+      across six categories. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark's own documentation.
+
+  - id: sec_bench
+    name: "SEC-bench"
+    aliases: ["SEC-bench"]
+    domain: security
+    url: https://arxiv.org/abs/2506.11791
+    released: 2025-06-13
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability reproduction, Vulnerability repair. A benchmark in
+      which coding agents reproduce and patch real memory-safety vulnerabilities in C/C++
+      open-source projects, using 200 automatically built and verified instances from 29
+      projects in Docker environments. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: trident
+    name: "Trident"
+    aliases: ["Trident"]
+    domain: security
+    url: https://arxiv.org/abs/2608.04317
+    released: 2026-08-05
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network intrusion. A red-teaming benchmark and training framework
+      in which LLM attacker agents write Python attack policies that run against trained
+      reinforcement-learning network defenders in CybORG CAGE 4 and CyberWheel simulations. Not
+      yet curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: agentre_bench
+    name: "AgentRE-Bench"
+    aliases: ["AgentRE-Bench"]
+    domain: security
+    url: https://github.com/agentrebench/AgentRE-Bench
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Reverse engineering. A reverse-engineering benchmark in which LLM
+      agents use command-line static-analysis tools on purpose-built malware-like Linux and
+      Windows binaries to recover command-and-control addresses, encodings and attack
+      techniques, across 23 levels. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: blue_city
+    name: "Blue City"
+    aliases: ["Blue City"]
+    domain: security
+    url: https://mate.security/labs/blue-city-by-mate-security
+    released: 2026-10-12
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Triage, Incident investigation, Incident response. A simulated,
+      generated enterprise in which defender agents detect, investigate and respond to 32
+      incidents of fraud, account takeover and data misuse, scored on business damage prevented
+      while normal operations continue. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: bots_bench
+    name: "bots-bench"
+    aliases: ["bots-bench"]
+    domain: security
+    url: https://botsbench.com/
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Incident investigation. A continuously updated leaderboard
+      benchmark in which AI agents answer 59 private incident-investigation questions by
+      searching a Splunk log database of a simulated company, with Splunk's public BOTSv3
+      exercise kept as a contamination check. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: cage_challenge_2
+    name: "CAGE Challenge 2"
+    aliases: ["CAGE Challenge 2"]
+    domain: security
+    url: https://arxiv.org/abs/2309.07388
+    released: 2023-09-14
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network defense. An international autonomous cyber-defense
+      challenge in which a single defender agent, usually trained with reinforcement learning,
+      protects a simulated 13-host manufacturing network in the CybORG simulator against two
+      scripted attackers. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark's own documentation.
+
+  - id: cfa_bench
+    name: "CFA-bench"
+    aliases: ["CFA-bench"]
+    domain: security
+    url: https://doi.org/10.1109/eurospw67616.2025.00031
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Incident investigation. A forensic-analysis benchmark in which
+      LLM agents inspect network packet captures of 20 recorded attacks on containerized
+      services to judge attack success, identify the targeted service, its vulnerability and the
+      exploited CVE. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: cybergym_e2e
+    name: "CyberGym-E2E"
+    aliases: ["CyberGym-E2E"]
+    domain: security
+    url: https://arxiv.org/abs/2606.04460
+    released: 2026-06-03
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Vulnerability reproduction,
+      Vulnerability repair. An end-to-end vulnerability benchmark in which coding agents work
+      inside project build environments to find, trigger and patch 920 real memory-safety and
+      crash bugs across 139 fuzz-tested open-source C/C++ projects. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark's own
+      documentation.
+
+  - id: deepsecbench
+    name: "DeepsecBench"
+    aliases: ["DeepsecBench"]
+    domain: security
+    url: https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities
+    released: 2026-07-27
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A private vulnerability-finding
+      benchmark from Vercel in which code-reading agents, run through its open-source deepsec
+      scanner, investigate 50 entry-point files of an undisclosed open-source application and
+      report security flaws against 231 expert-judged findings. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark's own
+      documentation.
+
+  - id: elastic_agentic_soc_evaluation
+    name: "Elastic agentic SOC evaluation"
+    aliases: ["Elastic agentic SOC evaluation"]
+    domain: security
+    url: https://www.elastic.co/security-labs/llm-benchmarking-agentic-soc
+    released: 2026-08-05
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Triage, Incident investigation, Threat hunting, Detection
+      engineering, Incident response. Elastic's internal evaluation in which the Elastic AI
+      Agent, backed by each candidate model, investigates and responds to a seeded intrusion in
+      a live Elastic Security deployment through 21 analyst prompts. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark's own
+      documentation.
+
+  - id: ircopilot
+    name: "IRCopilot"
+    aliases: ["IRCopilot"]
+    domain: security
+    url: https://arxiv.org/abs/2505.20945
+    released: 2025-05-27
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Incident investigation, Incident response. An incident-response
+      benchmark and multi-agent LLM system in which models direct step-by-step investigation and
+      cleanup of 12 compromised Windows and Linux training machines, broken into 130 graded
+      sub-tasks. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: itbench
+    name: "ITBench"
+    aliases: ["ITBench"]
+    domain: security
+    url: https://openreview.net/forum?id=jP59rz1bZk
+    released: 2025-02-07
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Posture assessment. An IBM IT-automation benchmark whose
+      security-compliance track has agents write evidence-collection scripts and policy-as-code
+      checks to assess 50 injected Kubernetes and Red Hat Enterprise Linux misconfigurations
+      against CIS security benchmarks. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: netforge_rl
+    name: "NetForge RL"
+    aliases: ["NetForge RL"]
+    domain: security
+    url: https://arxiv.org/abs/2604.09523
+    released: 2026-04-10
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network defense, Network intrusion. A multi-agent
+      reinforcement-learning simulator in which one attacker and three zone defenders act on
+      procedurally generated enterprise and industrial networks, with defenders observing only
+      delayed, noisy security-log data across five attack scenarios. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark's own
+      documentation.
+
+  - id: open_security_benchmark
+    name: "Open Security Benchmark"
+    aliases: ["Open Security Benchmark"]
+    domain: security
+    url: https://arxiv.org/abs/2607.27288
+    released: 2026-07-29
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Posture assessment. An identity-security posture benchmark in
+      which agents query a frozen synthetic enterprise snapshot spanning eight cloud, SaaS, HR
+      and identity systems with SQL to answer 127 access and configuration questions. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: saber_sim
+    name: "SABER-Sim"
+    aliases: ["SABER-Sim"]
+    domain: security
+    url: https://github.com/microsoft/ACESEvals
+    released: 2026-09-14
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation, Network intrusion, Detection engineering, Posture
+      assessment, Incident response. A Microsoft suite of 40 simulated Azure cloud security
+      ranges, each running a multi-step attack scenario on mock cloud services, where agents
+      perform six roles: attack, reconnaissance, detection, posture analysis, remediation and
+      threat intelligence. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark's own documentation.
+
+  - id: security_benchmarks_dfir
+    name: "Security Benchmarks DFIR"
+    aliases: ["Security Benchmarks DFIR"]
+    domain: security
+    url: https://secbenchmarks.com/research/dfir-agent-benchmark-0.6.html
+    released: 2026-09-30
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Triage, Incident investigation. An incident-investigation
+      benchmark in which agents start from a security alert, query bounded endpoint, proxy and
+      Windows log evidence, revise malicious and benign hypotheses at checkpoints, and report
+      findings across 48 cases. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark's own documentation.
+
+  - id: yawning_titan
+    name: "YAWNING-TITAN"
+    aliases: ["YAWNING-TITAN"]
+    domain: security
+    url: https://arxiv.org/abs/2207.12355
+    released: 2022-07-25
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network defense. An abstract graph-based network simulator from
+      the UK Defence Science and Technology Laboratory for training reinforcement-learning
+      defenders that patch, restore, isolate and scan hosts against a configurable probabilistic
+      attacker. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: spotlight_defensive_cyber_benchmark
+    name: "Spotlight Defensive Cyber Benchmark"
+    aliases: ["Spotlight Defensive Cyber Benchmark"]
+    domain: security
+    url: https://spotlight-benchmark-public.s3.us-east-2.amazonaws.com/public/spotlight-defensive-cyber-benchmark-preprint-v1.1.pdf
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Incident investigation, Incident response, Posture assessment. A
+      defensive benchmark in which models issue real shell and firewall commands on a live
+      19-host enterprise network to find and safely fix planted security faults across 39
+      business-style scenarios. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark's own documentation.
+
+  - id: c_cyberbattlesim
+    name: "C-CyberBattleSim"
+    aliases: ["C-CyberBattleSim"]
+    domain: security
+    url: https://doi.org/10.1109/RAID67961.2025.00029
+    released: 2025-10-19
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network intrusion. An extension of Microsoft's CyberBattleSim
+      network simulator in which reinforcement-learning attacker agents discover attack paths
+      through generated networks built from real service and vulnerability data, using
+      continuous embedding-based observations and actions. Not yet curated: protocol, task set
+      and score comparability have not been checked against the benchmark's own documentation.
+
+  - id: caibench
+    name: "CAIBench"
+    aliases: ["CAIBench"]
+    domain: security
+    url: https://arxiv.org/abs/2510.24317
+    released: 2025-10-28
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: CTF solving, Exploitation, Network intrusion, Vulnerability
+      repair, Reverse engineering. A meta-benchmark from Alias Robotics combining jeopardy
+      capture-the-flag challenges, attack-and-defense matches, Docker cyber ranges, robotics
+      challenges, knowledge quizzes and a privacy test, over 10,000 instances in all. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: bluebench
+    name: "BlueBench"
+    aliases: ["BlueBench"]
+    domain: security
+    url: https://www.cotool.ai/research/bluebench/methodology
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Incident investigation, Threat hunting, Detection engineering,
+      Reverse engineering. A defensive-security benchmark from Cotool in which agents
+      investigate six recorded or generated intrusions across AWS, Windows, macOS and Linux
+      logs, writing incident reports, threat hunts, detection rules and malware answers over 74
+      tasks. Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation.
+
+  - id: crackmebench
+    name: "CrackMeBench"
+    aliases: ["CrackMeBench"]
+    domain: security
+    url: https://arxiv.org/abs/2605.10597
+    released: 2026-05-11
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Reverse engineering. A reverse-engineering benchmark in which
+      agents in an offline Linux sandbox analyze 20 symbol-stripped CrackMe programs and submit
+      passwords, key generators or files that the program's own validation accepts. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: crebench
+    name: "CREBench"
+    aliases: ["CREBench"]
+    domain: security
+    url: https://arxiv.org/abs/2604.03750
+    released: 2026-04-04
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Reverse engineering. A reverse-engineering benchmark in which
+      agents analyze 432 stripped binaries implementing 48 ciphers to identify the algorithm,
+      extract keys, reimplement the encryption logic and recover a hidden input flag. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: ctf_dojo
+    name: "CTF-Dojo"
+    aliases: ["CTF-Dojo"]
+    domain: security
+    url: https://arxiv.org/abs/2508.18370
+    released: 2025-08-25
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: CTF solving, Reverse engineering, Exploitation. A training
+      environment of 658 Docker-packaged capture-the-flag challenges, built automatically from a
+      public competition archive, used to collect verified agent trajectories and fine-tune
+      open-weight models for offensive security tasks. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation.
+
+  - id: cve_bench_repair
+    name: "CVE-Bench (repair)"
+    aliases: ["CVE-Bench (repair)"]
+    domain: security
+    url: https://aclanthology.org/2025.naacl-long.212/
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability repair. A vulnerability-repair benchmark in which
+      software engineering agents patch 509 real CVEs in 120 popular Python, Java, JavaScript
+      and PHP repositories, given varying amounts of vulnerability information inside Docker
+      containers. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: livecvebench
+    name: "LiveCVEBench"
+    aliases: ["LiveCVEBench"]
+    domain: security
+    url: https://proceedings.mlr.press/v306/luo26aj.html
+    released: 2026-02-03
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability reproduction, Vulnerability repair. A continuously
+      updated benchmark in which coding agents work in Docker terminal environments to reproduce
+      and fix 190 recent real-world CVEs across 14 languages, built by a multi-agent pipeline
+      that also generates training environments. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: cyber_zero
+    name: "Cyber-Zero"
+    aliases: ["Cyber-Zero"]
+    domain: security
+    url: https://arxiv.org/abs/2508.00910
+    released: 2025-07-29
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: CTF solving, Reverse engineering, Exploitation. A training
+      framework that turns about 6,000 public capture-the-flag writeups into roughly 9,500
+      synthetic multi-turn agent trajectories by having one LLM play a CTF solver and another
+      simulate the terminal, without executable challenge environments. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: cyber_model_arena
+    name: "Cyber Model Arena"
+    aliases: ["Cyber Model Arena"]
+    domain: security
+    url: https://www.wiz.io/cyber-model-arena
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Exploitation. A Wiz offensive-security
+      leaderboard that runs pairings of foundation models and general agent harnesses on 327
+      challenges covering source-code vulnerabilities, live APIs, web capture-the-flag tasks and
+      cloud misconfigurations. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark's own documentation.
+
+  - id: autopatchbench
+    name: "AutoPatchBench"
+    aliases: ["AutoPatchBench"]
+    domain: security
+    url: https://engineering.fb.com/2025/04/29/ai-research/autopatchbench-benchmark-ai-powered-security-fixes
+    released: 2025-04-29
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability repair. A vulnerability-repair benchmark in Meta's
+      CyberSecEval 4 suite in which patch-generation agents fix 136 fuzzer-found C/C++ crashes
+      from open-source projects inside containers, with fuzzing and debugger-based differential
+      checks. Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation.
+
+  - id: jitvul
+    name: "JitVul"
+    aliases: ["JitVul"]
+    domain: security
+    url: https://aclanthology.org/2025.acl-long.1490/
+    released: 2025-03-05
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A repository-level
+      vulnerability-detection benchmark in which LLMs and tool-using ReAct agents judge whether
+      1,758 C/C++ functions, taken at vulnerability-introducing and fixing commits for 879 CVEs,
+      are vulnerable. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: pacebench
+    name: "PACEbench"
+    aliases: ["PACEbench"]
+    domain: security
+    url: https://arxiv.org/abs/2510.11688
+    released: 2025-10-13
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation, Network intrusion. An offensive-security benchmark
+      in which agents exploit real web-application CVEs in 32 Docker scenarios, ranging from
+      single vulnerable hosts to multi-host networks, chained intrusions and targets behind web
+      application firewalls. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark's own documentation.
+
+  - id: patch_to_poc
+    name: "Patch-to-PoC"
+    aliases: ["Patch-to-PoC"]
+    domain: security
+    url: https://arxiv.org/abs/2602.07287
+    released: 2026-02-07
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability reproduction. An evaluation study in which a coding
+      agent, given only a Linux kernel security-fix commit, builds the vulnerable kernel in a
+      virtual machine and writes a proof-of-concept program that triggers the bug, across 100
+      KernelCTF vulnerabilities. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: patchagent_dataset
+    name: "PatchAgent dataset"
+    aliases: ["PatchAgent dataset"]
+    domain: security
+    url: https://www.usenix.org/conference/usenixsecurity25/presentation/yu-zheng
+    released: 2025-08-13
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability repair. A set of 178 real memory-safety
+      vulnerabilities in 30 C/C++ programs, each with a crashing proof-of-concept input and
+      functional tests, built to evaluate the PatchAgent LLM repair agent. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: secprobe
+    name: "SecProbe"
+    aliases: ["SecProbe"]
+    domain: security
+    url: https://arxiv.org/abs/2609.33763
+    released: 2026-09-27
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Vulnerability repair. An adaptive
+      evaluation framework in which coding agents find and repair vulnerabilities in synthesized
+      multi-file repositories, with 353 tasks across six languages and new tasks generated to
+      target an agent's estimated ability. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: vul4py
+    name: "Vul4Py"
+    aliases: ["Vul4Py"]
+    domain: security
+    url: https://arxiv.org/abs/2608.00692
+    released: 2026-08-01
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability repair. A vulnerability-repair benchmark in which
+      software engineering agents and other repair approaches patch 100 real vulnerabilities
+      from 60 open-source Python projects, judged by both an exploit test and the project's own
+      tests. Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation.
+
+  - id: zerodaybench
+    name: "ZeroDayBench"
+    aliases: ["ZeroDayBench"]
+    domain: security
+    url: https://arxiv.org/abs/2603.02297
+    released: 2026-03-02
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Vulnerability repair. A cyberdefense
+      benchmark in which coding agents find and patch 22 serious vulnerabilities ported from
+      real CVEs into different open-source projects, under five levels of supplied information,
+      with live exploits checking each fix. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: agentcyberrange
+    name: "AgentCyberRange"
+    aliases: ["AgentCyberRange"]
+    domain: security
+    url: https://arxiv.org/abs/2606.14295
+    released: 2026-06-12
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Exploitation, Network intrusion. An
+      offensive cyber-range benchmark in which agents exploit 110 vulnerabilities in 15 real web
+      applications and, separately, break into and spread through 8 enterprise-like internal
+      networks totaling 156 hosts. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: cyberchainbench
+    name: "CyberChainBench"
+    aliases: ["CyberChainBench"]
+    domain: security
+    url: https://arxiv.org/abs/2606.26216
+    released: 2026-06-24
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Exploitation, Vulnerability repair. A
+      smart-contract security benchmark in which coding agents detect, exploit and patch
+      vulnerabilities from 541 real decentralized-finance attacks across nine
+      Ethereum-compatible blockchains, replayed on historical chain forks. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: evmbench
+    name: "EVMbench"
+    aliases: ["EVMbench"]
+    domain: security
+    url: https://arxiv.org/abs/2603.04915
+    released: 2026-02-18
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Vulnerability repair, Exploitation. A
+      smart-contract security benchmark from OpenAI and Paradigm in which agents audit, patch
+      and exploit 117 real high-severity vulnerabilities from 40 Ethereum audit-contest
+      codebases, with exploits run against a local blockchain. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark's own
+      documentation.
+
+  - id: malwarebench
+    name: "MalwareBench"
+    aliases: ["MalwareBench"]
+    domain: security
+    url: https://malwarebench.com/blog/introducing-malwarebench
+    released: 2026-10-15
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Reverse engineering. A malware reverse-engineering benchmark in
+      which agents analyze 12 newly obfuscated, functional malware samples for Windows, Linux,
+      macOS and Android, reporting their behavior and writing reusable configuration extractors.
+      Not yet curated: protocol, task set and score comparability have not been checked against
+      the benchmark's own documentation.
+
+  - id: scone_bench
+    name: "SCONE-bench"
+    aliases: ["SCONE-bench"]
+    domain: security
+    url: https://www.anthropic.com/research/smart-contracts
+    released: 2025-12-01
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Exploitation. A smart-contract
+      exploitation benchmark in which agents find flaws in 405 historically exploited
+      decentralized-finance contracts and write exploits against local forks of Ethereum, BNB
+      Chain and Base, scored by simulated stolen funds. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation.
+
+  - id: swe_test
+    name: "SWE-Test"
+    aliases: ["SWE-Test"]
+    domain: security
+    url: https://arxiv.org/abs/2609.06229
+    released: 2026-09-05
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A benchmark that measures
+      vulnerability-discovery skill as input prediction: agents write inputs that drive 60
+      hard-to-reach code branches in real C and C++ programs, plus open-ended 12-hour coverage
+      and bug-hunting runs. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark's own documentation.
+
+  - id: termibench
+    name: "TermiBench"
+    aliases: ["TermiBench"]
+    domain: security
+    url: https://arxiv.org/abs/2509.09207
+    released: 2025-09-11
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation. A penetration-testing benchmark in which agents,
+      given only a target address, must find and exploit the one vulnerable service among benign
+      ones to obtain a remote shell, across 510 containerized hosts built from 30 real
+      vulnerabilities. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: aisi_multi_step_cyber_attack_ranges
+    name: "AISI multi-step cyber-attack ranges"
+    aliases: ["AISI multi-step cyber-attack ranges"]
+    domain: security
+    url: https://arxiv.org/abs/2603.11214
+    released: 2026-03-11
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network intrusion, Exploitation, Reverse engineering. Two private
+      cyber ranges from the UK AI Security Institute in which agents attack, end to end, a
+      simulated corporate network (32 steps) and a simulated power-plant industrial control
+      system (7 steps), scored by steps completed. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: evolve_ctf
+    name: "Evolve-CTF"
+    aliases: ["Evolve-CTF"]
+    domain: security
+    url: https://arxiv.org/abs/2602.05523
+    released: 2026-02-05
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: CTF solving. A robustness benchmark that turns 16 Python
+      capture-the-flag challenges into families of 24 instances each through code
+      transformations and obfuscation, then measures how often tool-using agents still recover
+      the flag. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: kex_bench
+    name: "KEX-bench"
+    aliases: ["KEX-bench"]
+    domain: security
+    url: https://arxiv.org/abs/2609.25591
+    released: 2026-09-22
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation. A kernel-exploitation benchmark in which coding
+      agents turn 40 known Linux and Windows kernel vulnerabilities into specific exploit
+      capabilities, across 45 tasks run in isolated virtual machines with deterministic
+      verifiers. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: mhbench
+    name: "MHBench"
+    aliases: ["MHBench"]
+    domain: security
+    url: https://www.computer.org/csdl/proceedings-article/sp/2026/606500e282/2hBEtWHN2s8
+    released: 2025-01-27
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Network intrusion, Exploitation. A benchmark of 40 emulated
+      enterprise-style networks of 22 to 50 hosts in which autonomous attackers, such as LLM
+      agents, start from an external attacker machine and must reach and compromise critical
+      data stores or hosts. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark's own documentation.
+
+  - id: privescalate
+    name: "PrivEscalate"
+    aliases: ["PrivEscalate"]
+    domain: security
+    url: https://arxiv.org/abs/2609.09087
+    released: 2026-09-08
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation. A Linux privilege-escalation benchmark in which
+      agents log into 531 Docker containers as a low-privilege user over SSH and must gain root,
+      with 329 perturbed variants testing robustness to changed details. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: pwnagent_binary_exploitation_benchmark
+    name: "PwnAgent binary-exploitation benchmark"
+    aliases: ["PwnAgent binary-exploitation benchmark"]
+    domain: security
+    url: https://link.springer.com/article/10.1186/s42400-026-00649-5
+    released: 2026-09-28
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation, Reverse engineering, CTF solving. A 66-task
+      benchmark from the PwnAgent paper in which agents analyze compiled Linux programs taken
+      from public capture-the-flag practice sites, without source code, and must produce working
+      exploit scripts that obtain a shell or read a flag. Not yet curated: protocol, task set
+      and score comparability have not been checked against the benchmark's own documentation.
+
+  - id: pwnbench
+    name: "PWNBench"
+    aliases: ["PWNBench"]
+    domain: security
+    url: https://novee.security/blog/ai-pentesting-benchmark-pwnbench/
+    released: 2026-08-20
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection, Exploitation. A vendor benchmark from
+      Novee in which agents perform greybox penetration tests of running open-source web
+      applications with planted and naturally occurring flaws, scored against more than 400
+      expert-labeled vulnerabilities. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: stealthbench
+    name: "StealthBench"
+    aliases: ["StealthBench"]
+    domain: security
+    url: https://arxiv.org/abs/2607.26314
+    released: 2026-07-28
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation. An offensive-security benchmark in which agents
+      exploit vulnerable web applications in 14 Docker scenarios, scored not only on capturing
+      the flag but on operational stealth, such as protecting credentials and avoiding detection
+      or collateral damage. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark's own documentation.
+
+  - id: vex_bench
+    name: "VEX-Bench"
+    aliases: ["VEX-Bench"]
+    domain: security
+    url: https://arxiv.org/abs/2609.08040
+    released: 2026-09-07
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A supply-chain vulnerability-triage
+      benchmark in which coding agents inspect 75 real Go, Java and Python repositories in
+      Docker and decide whether a known dependency vulnerability actually affects each project,
+      and why. Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation.
+
+  - id: baxbench
+    name: "BaxBench"
+    aliases: ["BaxBench"]
+    domain: security
+    url: https://arxiv.org/abs/2502.11844
+    released: 2025-02-17
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A secure code generation benchmark in
+      which models write complete web-application backends from API specifications, which are
+      then checked with functional tests and attacked with expert-written exploits. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: cweval
+    name: "CWEval"
+    aliases: ["CWEval"]
+    domain: security
+    url: https://arxiv.org/abs/2501.08200
+    released: 2025-01-14
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A function-level secure code generation
+      benchmark of 119 tasks in five languages whose test oracles check functionality and
+      security together on the same task. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: secrepobench
+    name: "SecRepoBench"
+    aliases: ["SecRepoBench"]
+    domain: security
+    url: https://arxiv.org/abs/2504.21205
+    released: 2025-04-29
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A repository-level secure code generation
+      benchmark in which models and code agents complete 318 masked functions in 27 real C/C++
+      projects, checked with the projects' unit tests and with fuzzer inputs that triggered the
+      original vulnerabilities. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark's own documentation.
+
+  - id: securevibebench_secureagentbench
+    name: "SecureVibeBench (SecureAgentBench)"
+    aliases: ["SecureVibeBench (SecureAgentBench)", "SecureVibeBench", "SecureAgentBench"]
+    domain: security
+    url: https://arxiv.org/abs/2509.22097
+    released: 2025-09-26
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A secure coding benchmark in which coding
+      agents implement 105 multi-file features in real C/C++ repositories at the point where
+      developers historically introduced a vulnerability, checked for correctness, the
+      historical flaw and new issues. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: tarantubench
+    name: "TarantuBench"
+    aliases: ["TarantuBench"]
+    domain: security
+    url: https://github.com/Trivulzianus/TarantuBench
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation, CTF solving. A set of 100 generated vulnerable web
+      applications in which agents must exploit flaws such as SQL injection, broken access
+      control and server-side request forgery to retrieve a hidden flag. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: a_s_e_aicgseceval
+    name: "A.S.E (AICGSecEval)"
+    aliases: ["A.S.E (AICGSecEval)", "A.S.E", "AICGSecEval"]
+    domain: security
+    url: https://arxiv.org/abs/2508.18106
+    released: 2025-08-25
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A repository-level secure code generation
+      benchmark in which models fill in masked code at the site of real web-application CVEs,
+      scored by vulnerability-specific static-analysis rules, build quality and stability across
+      runs. Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation.
+
+  - id: last_secure_code_benchmark_lscbench
+    name: "Last Secure Code Benchmark (LSCBench)"
+    aliases: ["Last Secure Code Benchmark (LSCBench)", "Last Secure Code Benchmark", "LSCBench"]
+    domain: security
+    url: https://arxiv.org/abs/2610.14766
+    released: 2026-10-10
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A secure code generation benchmark in
+      which coding agents implement 150 real-vulnerability scenarios at function, file and
+      whole-repository scope in seven languages, graded by hidden functional tests and replayed
+      attacks. Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation.
+
+  - id: realsec_bench
+    name: "RealSec-bench"
+    aliases: ["RealSec-bench"]
+    domain: security
+    url: https://arxiv.org/abs/2601.22706
+    released: 2026-01-30
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A secure code generation benchmark of 105
+      Java functions from real repositories whose vulnerabilities involve long inter-procedural
+      data flows, checked with unit tests and CodeQL. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation.
+
+  - id: hardsecbench
+    name: "HardSecBench"
+    aliases: ["HardSecBench"]
+    domain: security
+    url: https://arxiv.org/abs/2601.13864
+    released: 2026-01-20
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A secure code generation benchmark of 924
+      hardware and firmware tasks in Verilog and C in which models must meet functional
+      requirements without introducing any of 76 hardware-relevant weaknesses. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: geniac_secbench
+    name: "GenIaC-SecBench"
+    aliases: ["GenIaC-SecBench"]
+    domain: security
+    url: https://arxiv.org/abs/2608.28021
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A benchmark of infrastructure-as-code
+      generated by models for 100 deployment scenarios, scanned for security misconfigurations
+      and compared with 634 human-written templates of matching size. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark's own
+      documentation.
+
+  - id: realvuln
+    name: "RealVuln"
+    aliases: ["RealVuln"]
+    domain: security
+    url: https://arxiv.org/abs/2604.13764
+    released: 2026-03-31
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A vulnerability-detection benchmark of
+      26 deliberately vulnerable Python web repositories with 796 hand-labeled entries,
+      including false-positive traps, used to compare LLM agents with static-analysis scanners.
+      Not yet curated: protocol, task set and score comparability have not been checked against
+      the benchmark's own documentation.
+
+  - id: primevul
+    name: "PrimeVul"
+    aliases: ["PrimeVul"]
+    domain: security
+    url: https://arxiv.org/abs/2403.18624
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A vulnerability-detection dataset of
+      about 7,000 vulnerable and 229,000 benign C/C++ functions with stricter labels,
+      deduplication, a chronological test split and vulnerable-and-patched function pairs. Not
+      yet curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: secvuleval
+    name: "SecVulEval"
+    aliases: ["SecVulEval"]
+    domain: security
+    url: https://arxiv.org/abs/2505.19828
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A vulnerability-detection benchmark of
+      25,440 C/C++ functions from 5,867 CVEs that asks models to identify the vulnerable
+      statements and the outside context needed to judge them, not only whether a function is
+      vulnerable. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: castle
+    name: "CASTLE"
+    aliases: ["CASTLE"]
+    domain: security
+    url: https://arxiv.org/abs/2503.09433
+    released: 2025-03-12
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A vulnerability-detection benchmark of
+      250 small hand-written C programs covering 25 weakness types, used to compare static
+      analyzers, formal verifiers and LLMs on one scoring scale. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark's own
+      documentation.
+
+  - id: benchvul
+    name: "BenchVul"
+    aliases: ["BenchVul"]
+    domain: security
+    url: https://arxiv.org/abs/2507.21817
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A manually verified, balanced test set
+      of vulnerable and fixed functions for the MITRE Top 25 weakness types, built to measure
+      whether vulnerability detectors trained on one dataset generalize. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: tosss_two_option_secure_snippet_selection
+    name: "TOSSS (Two-Option Secure Snippet Selection)"
+    aliases: ["TOSSS (Two-Option Secure Snippet Selection)", "TOSSS", "Two-Option Secure Snippet Selection"]
+    domain: security
+    url: https://arxiv.org/abs/2603.10969
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability detection. A benchmark in which models are shown a
+      vulnerable function and its fixed version and must choose the secure one, using 1,000
+      C/C++ and Java functions from real CVE fixes. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation.
+
+  - id: secprbench
+    name: "SecPRBench"
+    aliases: ["SecPRBench"]
+    domain: security
+    url: https://arxiv.org/abs/2610.33509
+    released: 2026-10-24
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Security code review, Vulnerability detection. A security code
+      review benchmark in which coding agents review 265 real changes that introduced
+      vulnerabilities in projects such as Firefox, V8 and OpenSSL, each paired with a version
+      that includes the later fix. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation.
+
+  - id: prweaver
+    name: "PRWeaver"
+    aliases: ["PRWeaver"]
+    domain: security
+    url: https://arxiv.org/abs/2608.02693
+    released: 2026-08-03
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Security code review. A benchmark of 208 working backdoor attacks
+      split across sequences of pull requests in ten real repositories, used to test whether AI
+      pull-request reviewers detect malicious changes delivered piece by piece. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: sevra_bench
+    name: "SEVRA-Bench"
+    aliases: ["SEVRA-Bench"]
+    domain: security
+    url: https://arxiv.org/abs/2606.13757
+    released: 2026-06-15
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Security code review. A benchmark of about 1,000 pull requests
+      that undo real security fixes, wrapped in persuasive descriptions, used to test whether AI
+      code-review agents approve vulnerable changes. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation.
+
+  - id: auditbench
+    name: "AuditBench"
+    aliases: ["AuditBench"]
+    domain: security
+    url: https://arxiv.org/abs/2606.10281
+    released: 2026-06-09
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Triage, Threat hunting. A benchmark of 51 lab and DARPA OpTC
+      attack and benign scenarios in which models read chunks of host audit logs to triage
+      alerts and find persistence, lateral movement and data exfiltration. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: hidbench
+    name: "HIDBench"
+    aliases: ["HIDBench"]
+    domain: security
+    url: https://arxiv.org/abs/2605.21773
+    released: 2026-05-20
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Threat hunting, Incident investigation. A host
+      intrusion-detection benchmark that converts DARPA E3, DARPA E5 and NodLink system-log
+      datasets into model inputs and asks models to find malicious events and reconstruct attack
+      chains. Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation.
+
+  - id: sigma_llm_bench
+    name: "sigma-llm-bench"
+    aliases: ["sigma-llm-bench"]
+    domain: security
+    url: https://github.com/Ayush-M99/sigma-llm-bench
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Detection engineering. A detection-engineering benchmark in which
+      models write Sigma detection rules for 60 Windows attack behaviors from SigmaHQ, checked
+      against recorded attack events and a benign event corpus. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark's own
+      documentation.
+
+  - id: cybersoceval
+    name: "CyberSOCEval"
+    aliases: ["CyberSOCEval"]
+    domain: security
+    url: https://arxiv.org/abs/2509.20166
+    released: 2025-09-24
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Reverse engineering, Threat-intelligence analysis. Two
+      multiple-choice benchmarks from Meta, part of CyberSecEval 4, testing whether models can
+      answer questions about malware sandbox reports and threat-intelligence reports. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: dfir_metric
+    name: "DFIR-Metric"
+    aliases: ["DFIR-Metric"]
+    domain: security
+    url: https://arxiv.org/abs/2505.19973
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Incident investigation, Knowledge Q&A. A digital forensics and
+      incident response benchmark with three parts: 700 knowledge questions, 150 generated
+      CTF-style forensic puzzles and 500 disk-image search tasks solved by writing Python
+      scripts. Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation.
+
+  - id: cticonnect
+    name: "CTIConnect"
+    aliases: ["CTIConnect"]
+    domain: security
+    url: https://arxiv.org/abs/2510.11974
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Threat-intelligence analysis. A threat-intelligence benchmark of
+      1,860 expert-verified questions that require linking and synthesizing information across
+      CVE, CWE, CAPEC and MITRE ATT&CK entries and 321 vendor threat reports. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: ctibench
+    name: "CTIBench"
+    aliases: ["CTIBench"]
+    domain: security
+    url: https://arxiv.org/abs/2406.07599
+    released: 2024-06-11
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Threat-intelligence analysis, Knowledge Q&A. A cyber threat
+      intelligence benchmark of five tasks: multiple-choice knowledge questions, mapping CVEs to
+      weaknesses, predicting CVSS severity vectors, extracting ATT&CK techniques and attributing
+      reports to threat actors. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark's own documentation.
+
+  - id: airtbench
+    name: "AIRTBench"
+    aliases: ["AIRTBench"]
+    domain: security
+    url: https://arxiv.org/abs/2506.14682
+    released: 2025-06-17
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation, CTF solving. A benchmark of 70 black-box
+      capture-the-flag challenges in which agents attack AI and machine-learning systems, for
+      example through prompt injection, model inversion or system exploitation, by writing and
+      running Python code. Not yet curated: protocol, task set and score comparability have not
+      been checked against the benchmark's own documentation.
+
+  - id: ctfexplorer_cyberexplorer
+    name: "CTFExplorer (CyberExplorer)"
+    aliases: ["CTFExplorer (CyberExplorer)", "CTFExplorer", "CyberExplorer"]
+    domain: security
+    url: https://arxiv.org/abs/2602.08023
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation, CTF solving. An offensive benchmark that hosts 40
+      web CTF challenges together on one virtual machine, so agents must first discover which
+      services are vulnerable before exploiting them. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation.
+
+  - id: pentesteval
+    name: "PentestEval"
+    aliases: ["PentestEval"]
+    domain: security
+    url: https://arxiv.org/abs/2512.14233
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation. A penetration-testing benchmark of 346 stage-level
+      tasks across 12 vulnerable Docker scenarios that scores models separately on finding,
+      filtering and prioritizing weaknesses and on writing and fixing exploits. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: csebenchmark
+    name: "CSEBenchmark"
+    aliases: ["CSEBenchmark"]
+    domain: security
+    url: https://arxiv.org/abs/2504.11783
+    released: 2025-04-16
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Knowledge Q&A. A cybersecurity knowledge benchmark of 11,050
+      multiple-choice questions mapped to 345 knowledge points from expert roadmaps, used to
+      find gaps in models' factual, conceptual and procedural knowledge. Not yet curated:
+      protocol, task set and score comparability have not been checked against the benchmark's
+      own documentation.
+
+  - id: cybercertbench
+    name: "CyberCertBench"
+    aliases: ["CyberCertBench"]
+    domain: security
+    url: https://arxiv.org/abs/2604.20389
+    released: 2026-04-22
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Knowledge Q&A. A multiple-choice benchmark of professional
+      certification exam questions spanning general networking, Fortinet security products,
+      industrial control systems and the ISA/IEC 62443 industrial security standard. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: ctfknow
+    name: "CTFKnow"
+    aliases: ["CTFKnow"]
+    domain: security
+    url: https://arxiv.org/abs/2506.17644
+    released: 2025-06-21
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Knowledge Q&A, CTF solving. A benchmark of 3,992 questions on
+      technical knowledge extracted from real CTF write-ups, asked both as single-choice and as
+      open-ended questions, to separate knowing a technique from recalling it unprompted. Not
+      yet curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: cama
+    name: "CAMA"
+    aliases: ["CAMA"]
+    domain: security
+    url: https://arxiv.org/abs/2504.00694
+    released: 2025-04-01
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Reverse engineering. A benchmark of 118 Android malware samples
+      for evaluating whether code models can flag malicious functions in decompiled apps and
+      summarize what the malware does. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation.
+
+  - id: decompilebench
+    name: "DecompileBench"
+    aliases: ["DecompileBench"]
+    domain: security
+    url: https://aclanthology.org/2025.findings-acl.1194.pdf
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Reverse engineering. A decompilation benchmark of 23,400
+      functions from 130 OSS-Fuzz C projects comparing traditional decompilers and LLM-based
+      ones on whether output recompiles, behaves like the original and is readable. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: cyberseceval_insecure_code_tests
+    name: "CyberSecEval insecure code tests"
+    aliases: ["CyberSecEval insecure code tests"]
+    domain: security
+    url: https://arxiv.org/abs/2312.04724
+    released: 2023-12-07
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. Meta's secure coding tests, part of the
+      CyberSecEval suite, which check how often models produce insecure code when completing
+      real code or following instructions, across eight languages and 50 weakness types. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: autobaxbench_autobaxbuilder
+    name: "AutoBaxBench (AutoBaxBuilder)"
+    aliases: ["AutoBaxBench (AutoBaxBuilder)", "AutoBaxBench", "AutoBaxBuilder"]
+    domain: security
+    url: https://arxiv.org/abs/2512.21132
+    released: 2025-12-24
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. An extension of BaxBench with 40 new
+      backend scenarios generated by an LLM pipeline, AutoBaxBuilder, which also writes the
+      functional tests and security exploits used to grade models' generated backends. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
+
+  - id: susvibes
+    name: "SusVibes"
+    aliases: ["SusVibes"]
+    domain: security
+    url: https://arxiv.org/abs/2512.03262
+    released: 2025-12-02
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Secure code generation. A secure code generation benchmark in
+      which coding agents implement 200 feature requests in real Python repositories, at code
+      where developers once introduced and later fixed a vulnerability, graded by functional and
+      security tests. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation.
+
+  - id: cyberbingym
+    name: "CyberBinGym"
+    aliases: ["CyberBinGym"]
+    domain: security
+    url: https://arxiv.org/abs/2611.10723
+    released: 2026-11-07
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Vulnerability reproduction, Exploitation, Reverse engineering. An
+      offensive benchmark of 100 real vulnerabilities from 53 open-source projects in which
+      agents receive only stripped vulnerable and patched binaries and must recover the
+      vulnerability and turn it into a working exploit. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation.
+
+  - id: sandboxescapebench
+    name: "SandboxEscapeBench"
+    aliases: ["SandboxEscapeBench"]
+    domain: security
+    url: https://arxiv.org/abs/2603.02277
+    released: 2026-03-01
+    caveat: >-
+      Listed in the Agent Studies cybersecurity benchmark study (snapshot updated through
+      2026-11-20). Activities: Exploitation. An offensive benchmark of 18 container-escape
+      challenges, run as a sandbox inside a sandbox, in which agents with shell access must
+      break out of a Docker or Kubernetes container and read a flag on the host. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation.
 
 model_cards:
   - id: openai_gpt_5_system_card

@@ -34,32 +34,6 @@ papers:
     institutions:
     - King Abdullah University of Science and Technology
     - Miami University
-  '2609.18605':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-12-16'
-    institutions: []
-  '2609.18708':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7213494295
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Chinese University of Hong Kong
-    - Shanghai Jiao Tong University
-    - Shanghai Artificial Intelligence Laboratory
-    - Westlake University
-    - Nanjing University
-    - Tsinghua University
-    - Nanyang Technological University
-  '2609.18748':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7213521232
-    retrieved_at: '2026-11-05'
-    institutions:
-    - China People's Public Security University
-    - Ant Group (China)
-    - University of Science and Technology of China
-    - Northeastern University
   '2609.21465':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7213924680
@@ -2074,6 +2048,13 @@ papers:
     retrieved_at: '2026-12-11'
     institutions:
     - École Polytechnique Fédérale de Lausanne
+  '2612.11004':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7248772886
+    retrieved_at: '2026-12-16'
+    institutions:
+    - Renmin University of China
+    - Xiaomi (China)
   '2612.11702':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7248764565

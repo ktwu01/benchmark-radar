@@ -592,7 +592,9 @@ function select(id, { focusPanel = false, restoreFocus = false } = {}) {
   if (id) {
     const panel = document.getElementById("bfe-panel");
     const rect = panel?.getBoundingClientRect();
-    if (rect && (rect.top > window.innerHeight - 80 || rect.bottom < 0)) {
+    // The page reserves this strip for the consent bar on a phone (#1475).
+    const reserved = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0;
+    if (rect && (rect.top > window.innerHeight - reserved - 80 || rect.bottom < 0)) {
       panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
     if (focusPanel) document.getElementById("bfe-panel-title")?.focus();

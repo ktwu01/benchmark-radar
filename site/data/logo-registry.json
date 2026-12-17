@@ -2,7 +2,7 @@
   "note": "Frozen IDs for the logo audit page (site/logos.html). An ID is assigned once and never reused, so review feedback citing it stays valid across rebuilds. Which models and organizations exist is decided by models.json, not here.",
   "high_water": {
     "O": 97,
-    "M": 1335
+    "M": 1340
   },
   "organizations": {
     "AI21 Labs": "O-01",
@@ -452,7 +452,12 @@
     "Claude Fable 5.2␟Anthropic": "M-1332",
     "Qwen 3.8 Flash␟Qwen": "M-1334",
     "Qwen 3.8 Flash Next␟Qwen": "M-1335",
+    "Gemini 4 Hydrogen␟Google": "M-1336",
+    "Gemini 4 Neon␟Google": "M-1337",
+    "GPT-6.2 Astra␟OpenAI": "M-1338",
+    "GPT-6.2 Sol␟OpenAI": "M-1339",
     "IBM Granite 4.0 Tiny Preview␟IBM": "M-134",
+    "Qwen 3.8 Flash Next (UD-Q4_K_XL)␟Qwen": "M-1340",
     "Mercury 2␟Inception": "M-135",
     "K-EXAONE-236B-A23B␟LG AI Research": "M-136",
     "LFM2.5-2.6B␟Liquid AI": "M-137",

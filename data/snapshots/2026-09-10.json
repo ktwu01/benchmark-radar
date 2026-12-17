@@ -20671,47 +20671,6 @@
       "watchlist_note": ""
     },
     {
-      "adoption_score": 0.0,
-      "artifact_urls": [],
-      "authors": [],
-      "categories": [
-        "benchmark",
-        "agentic"
-      ],
-      "discovered_at": "2026-09-10T09:16:13.361348+00:00",
-      "event_kind": "updated",
-      "evidence_score": 40.0,
-      "metrics": {
-        "forks": 0.0,
-        "stars": 0.0
-      },
-      "organizations": [],
-      "parser_version": "github-search/1",
-      "published_at": "2026-09-04T20:22:37+00:00",
-      "rationale": [
-        "Matched: agent~benchmarks, benchmark",
-        "Recency discount: updated event ×0.5",
-        "Primary record: GitHub"
-      ],
-      "raw_payload_hash": "sha256:1e8eb429e0d804806dcadcaeeba0d9d3521830aa4745288fa5372706437757d5",
-      "recency_score": 48.72761535069444,
-      "recommended": false,
-      "relevance_score": 50.0,
-      "retrieved_at": "2026-09-10T09:16:13.361348+00:00",
-      "score_max": 100.0,
-      "score_version": 5,
-      "source": "GitHub",
-      "source_id": "jy01294776/apex-decision-resolution",
-      "summary": "Task-aligned decision resolution, partial identification, and expert-audit design for rubric-based agent benchmarks",
-      "suppression_reasons": [],
-      "title": "jy01294776/apex-decision-resolution",
-      "total_score": 35.25,
-      "updated_at": "2026-09-10T08:02:56+00:00",
-      "url": "https://github.com/jy01294776/apex-decision-resolution",
-      "watchlist": null,
-      "watchlist_note": ""
-    },
-    {
       "adoption_score": 6.020594683883672,
       "artifact_urls": [],
       "authors": [

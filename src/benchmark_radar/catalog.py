@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from .catalog_names import display_name
 from .catalog_snapshot_adapters import (
     SCORE_SERIES_POLICIES,
     CatalogSnapshotAdapterError,
@@ -314,14 +315,21 @@ def _source_record(
         normalized_publication_dates.append(
             {"date": date_value, "basis": basis, "source_url": evidence_url}
         )
+    # A LaTeX or slug name reads as broken data (#1476): the reader sees the
+    # readable form, and the source's string stays an alias search can find.
+    source_name = (row.get("name") or "").strip() or source_id
+    name = display_name(source_name, description)
+    aliases = json_list(row.get("aliases", ""))
+    if name != source_name and source_name not in aliases:
+        aliases = [source_name, *aliases]
     return {
         "key": f"{key_prefix}:{source_id}",
         "slug": slug,
         "schema_version": CATALOG_SCHEMA_VERSION,
         "source": source,
         "source_benchmark_id": source_id,
-        "name": (row.get("name") or "").strip() or source_id,
-        "aliases": json_list(row.get("aliases", "")),
+        "name": name,
+        "aliases": aliases,
         "description": {"en": description} if description else {},
         # Optional source fields stay optional; unknown values remain unknown.
         # See the module docstring: these are answers, not gaps.

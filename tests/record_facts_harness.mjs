@@ -62,6 +62,10 @@ const publishedNote = {
     published_source_value: "2027",
   }),
   noSourceValue: globalThis.__publishedDateNote({ published_basis: "created" }),
+  inferred: globalThis.__publishedDateNote({
+    published_basis: "created",
+    published_basis_inferred: true,
+  }),
   normal: globalThis.__publishedDateNote({
     published_basis: "publication_date",
     published_source_value: "2026-07-27",
