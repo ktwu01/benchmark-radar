@@ -681,6 +681,10 @@ benchmarks:
     metric: latency_aligned_temporal_success_rate
     direction: higher_is_better
     unit: percent
+  - benchmark_id: tcs_bench
+    metric: proof_accuracy
+    direction: higher_is_better
+    unit: percent
 
   - benchmark_id: persona_code_bench
     metric: joint_pass_rate
@@ -30679,6 +30683,86 @@ results:
     reported_at: 2026-12-04
     value: 10.837575
     read_from: html_text
+    measurement_kind: benchmark_publisher_run
+
+  # tcs_bench: arXiv 2608.09538v3. Table 1 gives the base models (the paper
+  # writes "Opus 5", "GPT 5.6 Pro (max)" and "Gemini 3.1 DeepThink"; the rows
+  # use the registry's "Claude Opus 5" and new "GPT-5.6 Pro" and "Gemini 3.1
+  # Deep Think"). Table 2 gives the Colosseum harness; its cross-model row is
+  # Table 1's "Colosseum Cross Model 71", recorded once with Table 2's
+  # precision. Table 2's oracle best-of-two (217 of 300, 72.3%) needs the
+  # answers to choose, an upper bound the paper calls not achievable, and is
+  # not filed. Google's blog post of 2026-08-27 cites 67.7% for Gemini 3.6
+  # Flash and 3.1 Pro from v1; v3 does not print it.
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; 128K-token budget, exhausted before an answer on 162 of 300 tasks; Table 1"
+    model: "Claude Opus 5"
+    organization: Anthropic
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 32.77
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Table 1"
+    model: "Gemini 3.1 Pro"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 30.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Table 1"
+    model: "Gemini 3.1 Deep Think"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 52.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; max reasoning, 204 of 300 tasks proved; Table 1"
+    model: "GPT-5.6 Pro"
+    organization: OpenAI
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 68.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Colosseum agentic proof-search harness on this base model, 162 of 300 tasks; Table 2"
+    model: "Gemini 3.1 Pro"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 54.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Colosseum agentic proof-search harness on this base model, 165 of 300 tasks; Table 2"
+    model: "Gemini 3.7 Flash"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 55.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Colosseum on both base models, each proof chosen by 8 cross-model critiques, 213 of 300 tasks; Table 2"
+    model: "Colosseum (Gemini 3.1 Pro + Gemini 3.7 Flash)"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 71.0
+    read_from: pdf_text
     measurement_kind: benchmark_publisher_run
 
   # clawbench Table 3 categories (#1224): the same eight runs scored on each of
