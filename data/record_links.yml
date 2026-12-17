@@ -1,0 +1,17 @@
+# Links an author asked us to add to a record the radar found elsewhere.
+#
+# A record's own artifact_urls also decide which records are the same work,
+# so a link here is never added to them: it is shown under its label and does
+# nothing else. Each entry names the record by source and source_id, says who
+# asked and where, and links the issue that carried the request. Committed
+# snapshots are not rewritten; the links are joined at rebuild.
+records:
+  - source: Hugging Face Papers
+    source_id: "2608.29109"
+    requested_by: "The author, Yucheng Du, by email on 2026-12-04"
+    issue: 1465
+    links:
+      - label: "Published paper (EMNLP 2026 Main)"
+        url: https://aclanthology.org/2026.emnlp-main.1078/
+      - label: "Dataset on Hugging Face (math800, code800)"
+        url: https://huggingface.co/datasets/yucheng-du/recognition-refusal-misalignment

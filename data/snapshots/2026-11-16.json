@@ -80872,52 +80872,6 @@
       "watchlist_note": ""
     },
     {
-      "adoption_score": 11.927901868917349,
-      "artifact_urls": [],
-      "authors": [],
-      "categories": [
-        "evaluation",
-        "dataset"
-      ],
-      "contributing_sources": [],
-      "digest_activity_at": null,
-      "discovered_at": "2026-11-16T13:13:48.315613+00:00",
-      "event_kind": "updated",
-      "evidence_score": 40.0,
-      "metrics": {
-        "forks": 0.0,
-        "stars": 2.0
-      },
-      "organizations": [],
-      "parser_version": "github-search/2",
-      "published_at": "2023-11-26T16:27:23+00:00",
-      "published_basis": null,
-      "published_source_value": null,
-      "rationale": [
-        "Matched: dataset, evaluat",
-        "Recency discount: updated event ×0.5",
-        "Primary record: GitHub"
-      ],
-      "raw_payload_hash": "sha256:a29c524bab6bfebb1da46c899a2a90b96e811ea5fc224816e354d2b8923f34aa",
-      "recency_score": 48.941170250868055,
-      "recommended": false,
-      "relevance_score": 50.0,
-      "retrieved_at": "2026-11-16T13:13:48.315613+00:00",
-      "score_max": 100.0,
-      "score_version": 6,
-      "source": "GitHub",
-      "source_id": "simonpf/speed",
-      "source_tags": [],
-      "summary": "The IPWG Satellite Precipitation Estimation Evaluation Dataset",
-      "suppression_reasons": [],
-      "title": "simonpf/speed",
-      "total_score": 38.27,
-      "updated_at": "2026-11-16T12:12:49+00:00",
-      "url": "https://github.com/simonpf/speed",
-      "watchlist": null,
-      "watchlist_note": ""
-    },
-    {
       "adoption_score": 0.0,
       "artifact_urls": [
         "https://doi.org/10.5281/zenodo.24228476",
