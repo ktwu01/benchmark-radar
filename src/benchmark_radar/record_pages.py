@@ -228,6 +228,25 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
                 ),
             )
         )
+    # Licences the record's author gave, one per file or subset (#1464).
+    licences = [
+        (str(entry.get("applies_to") or ""), str(entry.get("license") or ""), entry.get("note"))
+        for entry in item.get("author_licenses") or []
+    ]
+    licences = [(where, name, note) for where, name, note in licences if where and name]
+    if licences:
+        lines = [
+            f"{_esc(where)}: {_esc(name)}" + (f" ({_esc(note)})" if note else "")
+            for where, name, note in licences
+        ]
+        terms = _http_url(item.get("author_licenses_source"))
+        if terms:
+            lines.append(
+                f'<a href="{_esc(terms)}" rel="nofollow">Licence terms from the author</a>'
+            )
+        facts.append(("Data licences", "<br>".join(lines)))
+    if item.get("summary_corrected"):
+        facts.append(("Description", "Corrected at the author's request"))
     return facts
 
 
