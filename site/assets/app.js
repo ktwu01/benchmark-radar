@@ -997,6 +997,7 @@ const I18N = {
     "Open primary artifact ↗": "打开主要工件 ↗",
     "Why surfaced": "为什么出现",
     "Open primary source ↗": "打开主要来源 ↗",
+    "Record page": "记录页面",
     "View matching observations →": "查看匹配记录 →",
     "Selected node": "已选节点",
     "Connected to": "连接到",
@@ -5278,6 +5279,7 @@ function expandedRecord(item, teaser) {
           : t("Open primary source ↗"),
       attrs: { href: safeHttpUrl(item.url), target: "_blank", rel: "noopener noreferrer" },
     }),
+    recordPageLink(item, "secondary-link"),
   ]);
   const categoryLine = shownCategories(item.categories).map(titleCase).join(" · ");
   // The header already names the source, event, categories and date, and
@@ -12296,7 +12298,17 @@ function artifactLinks(item) {
       }),
     );
   }
+  const recordPage = recordPageLink(item);
+  if (recordPage) links.push(recordPage);
   return links.length ? element("div", { className: "radar-links" }, links) : null;
+}
+
+// Search results and the archive list link each record's own page (#1450).
+// Today's radar and its windows stay as they are until the reader searches.
+function recordPageLink(item, className = "") {
+  if (!String(item.record_path || "").startsWith("/records/")) return null;
+  if (!state.q.trim() && state.todayDate !== "all") return null;
+  return element("a", { className, text: t("Record page"), attrs: { href: item.record_path } });
 }
 
 // "AgentPhishing: A Benchmark of LLM Email Agents" leads with its name; the

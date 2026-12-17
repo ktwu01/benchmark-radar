@@ -1,5 +1,11 @@
+import json
+import shutil
+import subprocess
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree as ET
+
+import pytest
 
 from benchmark_radar.feed import SITE_URL
 from benchmark_radar.record_pages import (
@@ -8,6 +14,7 @@ from benchmark_radar.record_pages import (
     page_html,
     write_record_pages,
 )
+from benchmark_radar.snapshots import dashboard_search_index, link_record_pages
 
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
@@ -151,3 +158,87 @@ def test_feed_listing_uses_the_display_name_from_a_url_based_id(tmp_path):
         heading = listing.split("<h1>", 1)[1].split("</h1>", 1)[0]
         assert heading.split()[0] == name
         assert f'href="/records/{slug}/"' in listing
+
+
+def test_every_item_names_the_page_written_for_its_record(tmp_path):
+    # #1450. Two ids that differ only in case share a readable address, so one
+    # of them gets a hash; a record seen under two titles has two search rows.
+    def day(date, items, attention=()):
+        return {
+            "date": date,
+            "generated_at": f"{date}T13:00:00Z",
+            "evidence_items": items,
+            "attention": {"observations": list(attention)},
+        }
+
+    discussion = {
+        "observation_id": "hn-1",
+        "source": "Hacker News",
+        "source_id": "1",
+        "title": "Discussion",
+        "url": "https://news.ycombinator.com/item?id=1",
+        "published_at": "2026-11-10T10:00:00Z",
+    }
+    dashboard = {
+        "days": [
+            day("2026-11-01", [_github("Owner/Repo", "2026-11-01", title="Old title")]),
+            day(
+                "2026-11-10",
+                [_github("Owner/Repo", title="New title"), _github("owner/repo")],
+                [discussion],
+            ),
+        ]
+    }
+    rows = dashboard_search_index(dashboard)["observations"]
+    link_record_pages(dashboard, rows)
+    assert len(rows) == 4
+    write_record_pages(rows, tmp_path)
+    # A search over one day or the past 30 days reads the days, not the index.
+    items = [item for found in dashboard["days"] for item in found["evidence_items"]]
+    for row in [*rows, *items, discussion]:
+        page = (tmp_path / row["record_path"].strip("/") / "index.html").read_text(encoding="utf-8")
+        assert f'<link rel="canonical" href="{SITE_URL}{row["record_path"]}">' in page
+        assert f'href="{row["url"]}"' in page
+    assert len({row["record_path"] for row in rows}) == 3
+
+
+def test_a_search_result_links_its_record_page():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    script = Path("site/assets/app.js").read_text(encoding="utf-8")
+
+    def cut(start, end):
+        return script[script.index(start) : script.index(end, script.index(start))]
+
+    program = (
+        "const t = (v) => v; const titleCase = t; const safeHttpUrl = (v) => v || '';"
+        "const formatDate = t; const metricLabel = t; const eventVerb = t;"
+        "const summaryRemainder = t; const shownCategories = () => [];"
+        "const recordDateEntries = () => []; const state = { q: '', todayDate: 'all' };"
+        "const definition = () => ({ classList: { add() {} } });"
+        "const element = (tag, props = {}, children = []) => ({ tag, props, children });"
+        + cut("function expandedRecord(", "\nfunction ")
+        + cut("const ARTIFACT_LINK_KINDS", "\nfunction splitBenchmarkTitle(")
+        + "\nconst hrefs = (n) => n ? [n.props?.attrs?.href, ...(n.children || []).flatMap(hrefs)]"
+        ".filter(Boolean) : [];"
+        "const item = { source: 'GitHub', url: 'https://github.com/o/r' };"
+        "const found = { ...item, record_path: '/records/github/o/r/' };"
+        "const talk = { ...found, observation_kind: 'attention' };"
+        "const cards = () => [artifactLinks(found), expandedRecord(talk, '')].map(hrefs);"
+        "const archive = cards(); state.todayDate = '2026-11-10'; const today = cards();"
+        "state.q = 'bench'; const searched = cards();"
+        "console.log(JSON.stringify([archive, searched, today, hrefs(artifactLinks(item))]));"
+    )
+    archive, searched, today, without = json.loads(
+        subprocess.run(
+            [node, "-e", program], capture_output=True, text=True, check=True, timeout=60
+        ).stdout
+    )
+    page = "/records/github/o/r/"
+    for card, discussion in (archive, searched):
+        assert card == [page]
+        assert page in discussion
+    # Today's radar keeps its cards as they are, and no address draws no link.
+    assert all(page not in links for links in today)
+    assert without == []
