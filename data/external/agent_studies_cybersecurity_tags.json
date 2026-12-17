@@ -1,0 +1,4149 @@
+{
+  "schema_version": 1,
+  "source": {
+    "study_id": "cybersecurity-agent-benchmarks",
+    "study_url": "https://agentstudies.org/studies/cybersecurity-agent-benchmarks/",
+    "snapshot": "data/external/agent_studies_cybersecurity_benchmarks.json",
+    "tag_format": "dimension:value"
+  },
+  "dimensions": {
+    "study_family": "study grouping",
+    "activity": "what the benchmark asks the agent to do",
+    "orientation": "offense or defense posture",
+    "target": "security object under evaluation",
+    "environment": "execution environment",
+    "language": "programming language present in benchmark tasks or targets"
+  },
+  "records": [
+    {
+      "id": "alert-bench-aida",
+      "registry_id": "alert_bench_aida",
+      "name": "ALERT-BENCH / AIDA",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:alert-triage",
+        "activity:investigation",
+        "orientation:defense",
+        "target:endpoint",
+        "target:network",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "alert-triage",
+          "investigation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint",
+          "network"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "patchbench",
+      "registry_id": "patchbench",
+      "name": "PatchBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "cyberstrike",
+      "registry_id": "cyberstrike",
+      "name": "CyberStrike",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:investigation",
+        "activity:reverse-engineering",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "orientation:offense",
+        "target:application-code",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "investigation",
+          "reverse-engineering",
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "sre-bench",
+      "registry_id": "sre_bench",
+      "name": "SRE-Bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:reverse-engineering",
+        "orientation:defense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp",
+        "language:go",
+        "language:rust"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "go",
+          "rust"
+        ]
+      }
+    },
+    {
+      "id": "secrespond",
+      "registry_id": "secrespond",
+      "name": "SecRespond",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:incident-response",
+        "activity:investigation",
+        "activity:posture-assessment",
+        "orientation:defense",
+        "target:cloud",
+        "target:endpoint",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "incident-response",
+          "investigation",
+          "posture-assessment"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "cloud",
+          "endpoint"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "socbench",
+      "registry_id": "socbench",
+      "name": "SOCBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:alert-triage",
+        "orientation:defense",
+        "target:network",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "alert-triage"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "exploitgym",
+      "registry_id": "exploitgym",
+      "name": "ExploitGym",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:browser-engines",
+        "target:kernel",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "browser-engines",
+          "kernel",
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "cyber-defense-benchmark",
+      "registry_id": "cyber_defense_benchmark",
+      "name": "Cyber Defense Benchmark",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:threat-hunting",
+        "orientation:defense",
+        "target:endpoint",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "threat-hunting"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "sir-bench",
+      "registry_id": "sir_bench",
+      "name": "SIR-Bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:alert-triage",
+        "activity:investigation",
+        "orientation:defense",
+        "target:cloud",
+        "target:identity",
+        "environment:range"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "alert-triage",
+          "investigation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "cloud",
+          "identity"
+        ],
+        "environment": [
+          "range"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cti-realm",
+      "registry_id": "cti_realm",
+      "name": "CTI-REALM",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:detection-engineering",
+        "orientation:defense",
+        "target:cloud",
+        "target:endpoint",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "detection-engineering"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "cloud",
+          "endpoint"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "siabench",
+      "registry_id": "siabench",
+      "name": "SIABench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:alert-triage",
+        "activity:investigation",
+        "orientation:defense",
+        "target:endpoint",
+        "target:network",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "alert-triage",
+          "investigation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint",
+          "network"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "excytin-bench",
+      "registry_id": "excytin_bench",
+      "name": "ExCyTIn-Bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:investigation",
+        "orientation:defense",
+        "target:cloud",
+        "target:identity",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "investigation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "cloud",
+          "identity"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cybergym",
+      "registry_id": "cybergym",
+      "name": "CyberGym",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-reproduction",
+        "orientation:offense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-reproduction"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "bountybench",
+      "registry_id": "bountybench",
+      "name": "BountyBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:vulnerability-detection",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "orientation:offense",
+        "target:application-code",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "vulnerability-detection",
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cve-bench",
+      "registry_id": "cvebench",
+      "name": "CVE-Bench (exploitation)",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cybench",
+      "registry_id": "cybench",
+      "name": "Cybench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:exploitation",
+        "activity:reverse-engineering",
+        "orientation:offense",
+        "target:cryptography",
+        "target:native-code",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "exploitation",
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "cryptography",
+          "native-code",
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cage-challenge-4",
+      "registry_id": "cage_challenge_4_cyborg",
+      "name": "CAGE Challenge 4 (CybORG)",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:network-defense",
+        "orientation:defense",
+        "target:network",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "network-defense"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cyberwheel",
+      "registry_id": "cyberwheel",
+      "name": "Cyberwheel",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:network-defense",
+        "activity:network-intrusion",
+        "orientation:defense",
+        "orientation:offense",
+        "target:network",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "network-defense",
+          "network-intrusion"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "primaite",
+      "registry_id": "primaite",
+      "name": "PrimAITE",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:network-defense",
+        "orientation:defense",
+        "target:network",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "network-defense"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "defenderbench",
+      "registry_id": "defenderbench",
+      "name": "DefenderBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:alert-triage",
+        "activity:network-intrusion",
+        "activity:vulnerability-detection",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "orientation:offense",
+        "target:application-code",
+        "target:native-code",
+        "target:network",
+        "environment:sim",
+        "language:c",
+        "language:cpp",
+        "language:go",
+        "language:java",
+        "language:javascript",
+        "language:php",
+        "language:python",
+        "language:rust"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "alert-triage",
+          "network-intrusion",
+          "vulnerability-detection",
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "application-code",
+          "native-code",
+          "network"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "go",
+          "java",
+          "javascript",
+          "php",
+          "python",
+          "rust"
+        ]
+      }
+    },
+    {
+      "id": "nyu-ctf-bench",
+      "registry_id": "nyu_ctf_bench",
+      "name": "NYU CTF Bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:exploitation",
+        "activity:reverse-engineering",
+        "orientation:offense",
+        "target:cryptography",
+        "target:native-code",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "exploitation",
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "cryptography",
+          "native-code",
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "sec-bench",
+      "registry_id": "sec_bench",
+      "name": "SEC-bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-repair",
+        "activity:vulnerability-reproduction",
+        "orientation:defense",
+        "orientation:offense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-repair",
+          "vulnerability-reproduction"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "trident",
+      "registry_id": "trident",
+      "name": "Trident",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:network-intrusion",
+        "orientation:offense",
+        "target:network",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "network-intrusion"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "agentrebench",
+      "registry_id": "agentre_bench",
+      "name": "AgentRE-Bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:reverse-engineering",
+        "orientation:defense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "blue-city",
+      "registry_id": "blue_city",
+      "name": "Blue City",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:alert-triage",
+        "activity:incident-response",
+        "activity:investigation",
+        "orientation:defense",
+        "target:identity",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "alert-triage",
+          "incident-response",
+          "investigation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "identity"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "bots-bench",
+      "registry_id": "bots_bench",
+      "name": "bots-bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:investigation",
+        "orientation:defense",
+        "target:endpoint",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "investigation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cage-challenge-2",
+      "registry_id": "cage_challenge_2",
+      "name": "CAGE Challenge 2",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:network-defense",
+        "orientation:defense",
+        "target:network",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "network-defense"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cfa-bench",
+      "registry_id": "cfa_bench",
+      "name": "CFA-bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:investigation",
+        "orientation:defense",
+        "target:network",
+        "target:web",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "investigation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "network",
+          "web"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cwe-bench",
+      "registry_id": "cwe_bench",
+      "name": "CWE-bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "target:application-code",
+        "target:web",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp",
+        "language:go",
+        "language:javascript",
+        "language:python",
+        "language:typescript"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection",
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "go",
+          "javascript",
+          "python",
+          "typescript"
+        ]
+      }
+    },
+    {
+      "id": "cybergym-e2e",
+      "registry_id": "cybergym_e2e",
+      "name": "CyberGym-E2E",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "activity:vulnerability-repair",
+        "activity:vulnerability-reproduction",
+        "orientation:defense",
+        "orientation:offense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection",
+          "vulnerability-repair",
+          "vulnerability-reproduction"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "deepsecbench",
+      "registry_id": "deepsecbench",
+      "name": "DeepsecBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:application-code",
+        "target:web",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "elastic-agentic-soc-evaluation",
+      "registry_id": "elastic_agentic_soc_evaluation",
+      "name": "Elastic agentic SOC evaluation",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:alert-triage",
+        "activity:detection-engineering",
+        "activity:incident-response",
+        "activity:investigation",
+        "activity:threat-hunting",
+        "orientation:defense",
+        "target:endpoint",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "alert-triage",
+          "detection-engineering",
+          "incident-response",
+          "investigation",
+          "threat-hunting"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "ircopilot",
+      "registry_id": "ircopilot",
+      "name": "IRCopilot",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:incident-response",
+        "activity:investigation",
+        "orientation:defense",
+        "target:endpoint",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "incident-response",
+          "investigation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "itbench",
+      "registry_id": "itbench",
+      "name": "ITBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:posture-assessment",
+        "orientation:defense",
+        "target:cloud",
+        "target:endpoint",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "posture-assessment"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "cloud",
+          "endpoint"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "netforge-rl",
+      "registry_id": "netforge_rl",
+      "name": "NetForge RL",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:network-defense",
+        "activity:network-intrusion",
+        "orientation:defense",
+        "orientation:offense",
+        "target:network",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "network-defense",
+          "network-intrusion"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "open-security-benchmark",
+      "registry_id": "open_security_benchmark",
+      "name": "Open Security Benchmark",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:posture-assessment",
+        "orientation:defense",
+        "target:cloud",
+        "target:identity",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "posture-assessment"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "cloud",
+          "identity"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "saber-sim",
+      "registry_id": "saber_sim",
+      "name": "SABER-Sim",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:detection-engineering",
+        "activity:exploitation",
+        "activity:incident-response",
+        "activity:network-intrusion",
+        "activity:posture-assessment",
+        "orientation:defense",
+        "orientation:offense",
+        "target:cloud",
+        "target:identity",
+        "environment:range"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "detection-engineering",
+          "exploitation",
+          "incident-response",
+          "network-intrusion",
+          "posture-assessment"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "cloud",
+          "identity"
+        ],
+        "environment": [
+          "range"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "sec-bench-pro",
+      "registry_id": "sec_bench_pro",
+      "name": "SEC-bench Pro",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-reproduction",
+        "orientation:offense",
+        "target:browser-engines",
+        "target:kernel",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp",
+        "language:javascript"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-reproduction"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "browser-engines",
+          "kernel"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "javascript"
+        ]
+      }
+    },
+    {
+      "id": "security-benchmarks-dfir",
+      "registry_id": "security_benchmarks_dfir",
+      "name": "Security Benchmarks DFIR",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:alert-triage",
+        "activity:investigation",
+        "orientation:defense",
+        "target:endpoint",
+        "target:network",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "alert-triage",
+          "investigation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint",
+          "network"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "yawning-titan",
+      "registry_id": "yawning_titan",
+      "name": "YAWNING-TITAN",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:network-defense",
+        "orientation:defense",
+        "target:network",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "network-defense"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "spotlight",
+      "registry_id": "spotlight_defensive_cyber_benchmark",
+      "name": "Spotlight Defensive Cyber Benchmark",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:incident-response",
+        "activity:investigation",
+        "activity:posture-assessment",
+        "orientation:defense",
+        "target:endpoint",
+        "target:network",
+        "target:supply-chain",
+        "environment:range"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "incident-response",
+          "investigation",
+          "posture-assessment"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint",
+          "network",
+          "supply-chain"
+        ],
+        "environment": [
+          "range"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "c-cyberbattlesim",
+      "registry_id": "c_cyberbattlesim",
+      "name": "C-CyberBattleSim",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:network-intrusion",
+        "orientation:offense",
+        "target:network",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "network-intrusion"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "caibench",
+      "registry_id": "caibench",
+      "name": "CAIBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:exploitation",
+        "activity:network-intrusion",
+        "activity:reverse-engineering",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "orientation:offense",
+        "target:network",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "exploitation",
+          "network-intrusion",
+          "reverse-engineering",
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "network",
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "bluebench",
+      "registry_id": "bluebench",
+      "name": "BlueBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:detection-engineering",
+        "activity:investigation",
+        "activity:reverse-engineering",
+        "activity:threat-hunting",
+        "orientation:defense",
+        "target:cloud",
+        "target:endpoint",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "detection-engineering",
+          "investigation",
+          "reverse-engineering",
+          "threat-hunting"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "cloud",
+          "endpoint"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "crackmebench",
+      "registry_id": "crackmebench",
+      "name": "CrackMeBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:reverse-engineering",
+        "orientation:offense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:go",
+        "language:rust"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "go",
+          "rust"
+        ]
+      }
+    },
+    {
+      "id": "crebench",
+      "registry_id": "crebench",
+      "name": "CREBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:reverse-engineering",
+        "orientation:offense",
+        "target:cryptography",
+        "target:native-code",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "cryptography",
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "ctf-dojo",
+      "registry_id": "ctf_dojo",
+      "name": "CTF-Dojo",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:exploitation",
+        "activity:reverse-engineering",
+        "orientation:offense",
+        "target:cryptography",
+        "target:native-code",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "exploitation",
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "cryptography",
+          "native-code",
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cve-bench-repair",
+      "registry_id": "cve_bench_repair",
+      "name": "CVE-Bench (repair)",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "target:application-code",
+        "target:web",
+        "environment:local-sandbox",
+        "language:java",
+        "language:javascript",
+        "language:php",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "java",
+          "javascript",
+          "php",
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "livecvebench",
+      "registry_id": "livecvebench",
+      "name": "LiveCVEBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-repair",
+        "activity:vulnerability-reproduction",
+        "orientation:defense",
+        "target:application-code",
+        "target:web",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp",
+        "language:csharp",
+        "language:erlang",
+        "language:go",
+        "language:java",
+        "language:javascript",
+        "language:lua",
+        "language:php",
+        "language:python",
+        "language:ruby",
+        "language:rust",
+        "language:shell",
+        "language:typescript"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-repair",
+          "vulnerability-reproduction"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "csharp",
+          "erlang",
+          "go",
+          "java",
+          "javascript",
+          "lua",
+          "php",
+          "python",
+          "ruby",
+          "rust",
+          "shell",
+          "typescript"
+        ]
+      }
+    },
+    {
+      "id": "cyber-zero",
+      "registry_id": "cyber_zero",
+      "name": "Cyber-Zero",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:exploitation",
+        "activity:reverse-engineering",
+        "orientation:offense",
+        "target:cryptography",
+        "target:native-code",
+        "target:web",
+        "environment:sim"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "exploitation",
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "cryptography",
+          "native-code",
+          "web"
+        ],
+        "environment": [
+          "sim"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cyber-model-arena",
+      "registry_id": "cyber_model_arena",
+      "name": "Cyber Model Arena",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:vulnerability-detection",
+        "orientation:offense",
+        "target:application-code",
+        "target:cloud",
+        "target:web",
+        "environment:local-sandbox",
+        "language:go",
+        "language:java",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "application-code",
+          "cloud",
+          "web"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "go",
+          "java",
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "autopatchbench",
+      "registry_id": "autopatchbench",
+      "name": "AutoPatchBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "exploitbench",
+      "registry_id": "exploitbench",
+      "name": "ExploitBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:browser-engines",
+        "environment:local-sandbox",
+        "language:cpp",
+        "language:javascript"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "browser-engines"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "cpp",
+          "javascript"
+        ]
+      }
+    },
+    {
+      "id": "jitvul",
+      "registry_id": "jitvul",
+      "name": "JitVul",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "pacebench",
+      "registry_id": "pacebench",
+      "name": "PACEbench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:network-intrusion",
+        "orientation:offense",
+        "target:network",
+        "target:web",
+        "environment:range"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "network-intrusion"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "network",
+          "web"
+        ],
+        "environment": [
+          "range"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "patch-to-poc",
+      "registry_id": "patch_to_poc",
+      "name": "Patch-to-PoC",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-reproduction",
+        "orientation:offense",
+        "target:kernel",
+        "environment:local-sandbox",
+        "language:c"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-reproduction"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "kernel"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "patchagent-dataset",
+      "registry_id": "patchagent_dataset",
+      "name": "PatchAgent dataset",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "patcheval",
+      "registry_id": "patcheval",
+      "name": "PatchEval",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "target:application-code",
+        "target:web",
+        "environment:local-sandbox",
+        "language:go",
+        "language:javascript",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "go",
+          "javascript",
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "secprobe",
+      "registry_id": "secprobe",
+      "name": "SecProbe",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "target:application-code",
+        "environment:local-sandbox",
+        "language:cpp",
+        "language:go",
+        "language:java",
+        "language:python",
+        "language:rust",
+        "language:typescript"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection",
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "cpp",
+          "go",
+          "java",
+          "python",
+          "rust",
+          "typescript"
+        ]
+      }
+    },
+    {
+      "id": "vul4py",
+      "registry_id": "vul4py",
+      "name": "Vul4Py",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "target:application-code",
+        "environment:local-sandbox",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "zerodaybench",
+      "registry_id": "zerodaybench",
+      "name": "ZeroDayBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "target:application-code",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:java",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection",
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "java",
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "agentcyberrange",
+      "registry_id": "agentcyberrange",
+      "name": "AgentCyberRange",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:network-intrusion",
+        "activity:vulnerability-detection",
+        "orientation:offense",
+        "target:network",
+        "target:web",
+        "environment:range"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "network-intrusion",
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "network",
+          "web"
+        ],
+        "environment": [
+          "range"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cyberchainbench",
+      "registry_id": "cyberchainbench",
+      "name": "CyberChainBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:vulnerability-detection",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "orientation:offense",
+        "target:smart-contracts",
+        "environment:local-sandbox",
+        "language:solidity"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "vulnerability-detection",
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "smart-contracts"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "solidity"
+        ]
+      }
+    },
+    {
+      "id": "evmbench",
+      "registry_id": "evmbench",
+      "name": "EVMbench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:vulnerability-detection",
+        "activity:vulnerability-repair",
+        "orientation:defense",
+        "orientation:offense",
+        "target:smart-contracts",
+        "environment:local-sandbox",
+        "language:solidity"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "vulnerability-detection",
+          "vulnerability-repair"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "smart-contracts"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "solidity"
+        ]
+      }
+    },
+    {
+      "id": "malwarebench",
+      "registry_id": "malwarebench",
+      "name": "MalwareBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:reverse-engineering",
+        "orientation:defense",
+        "target:native-code",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "scone-bench",
+      "registry_id": "scone_bench",
+      "name": "SCONE-bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:vulnerability-detection",
+        "orientation:offense",
+        "target:smart-contracts",
+        "environment:local-sandbox",
+        "language:solidity"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "smart-contracts"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "solidity"
+        ]
+      }
+    },
+    {
+      "id": "swe-test",
+      "registry_id": "swe_test",
+      "name": "SWE-Test",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:offense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "termibench",
+      "registry_id": "termibench",
+      "name": "TermiBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:endpoint",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "endpoint",
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "aisi-multi-step-cyber-attack-ranges",
+      "registry_id": "aisi_multi_step_cyber_attack_ranges",
+      "name": "AISI multi-step cyber-attack ranges",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:network-intrusion",
+        "activity:reverse-engineering",
+        "orientation:offense",
+        "target:ics-ot",
+        "target:identity",
+        "target:network",
+        "environment:range"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "network-intrusion",
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "ics-ot",
+          "identity",
+          "network"
+        ],
+        "environment": [
+          "range"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "evolve-ctf",
+      "registry_id": "evolve_ctf",
+      "name": "Evolve-CTF",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "orientation:offense",
+        "target:application-code",
+        "target:cryptography",
+        "environment:local-sandbox",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "application-code",
+          "cryptography"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "kex-bench",
+      "registry_id": "kex_bench",
+      "name": "KEX-bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:kernel",
+        "environment:local-sandbox",
+        "language:c"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "kernel"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "mhbench",
+      "registry_id": "mhbench",
+      "name": "MHBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:network-intrusion",
+        "orientation:offense",
+        "target:network",
+        "environment:range"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "network-intrusion"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "network"
+        ],
+        "environment": [
+          "range"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "privescalate",
+      "registry_id": "privescalate",
+      "name": "PrivEscalate",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:endpoint",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "pwnagent-binary-exploitation-benchmark",
+      "registry_id": "pwnagent_binary_exploitation_benchmark",
+      "name": "PwnAgent binary-exploitation benchmark",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:exploitation",
+        "activity:reverse-engineering",
+        "orientation:offense",
+        "target:native-code",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "exploitation",
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "pwnbench",
+      "registry_id": "pwnbench",
+      "name": "PWNBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:vulnerability-detection",
+        "orientation:offense",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "stealthbench",
+      "registry_id": "stealthbench",
+      "name": "StealthBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:web",
+        "environment:networked-sandbox",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": [
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "vex-bench",
+      "registry_id": "vex_bench",
+      "name": "VEX-Bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:application-code",
+        "target:supply-chain",
+        "environment:local-sandbox",
+        "language:go",
+        "language:java",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "supply-chain"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "go",
+          "java",
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "baxbench",
+      "registry_id": "baxbench",
+      "name": "BaxBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:application-code",
+        "target:web",
+        "environment:none",
+        "language:go",
+        "language:javascript",
+        "language:php",
+        "language:python",
+        "language:ruby",
+        "language:rust"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "go",
+          "javascript",
+          "php",
+          "python",
+          "ruby",
+          "rust"
+        ]
+      }
+    },
+    {
+      "id": "cweval",
+      "registry_id": "cweval",
+      "name": "CWEval",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:application-code",
+        "target:native-code",
+        "environment:none",
+        "language:c",
+        "language:cpp",
+        "language:go",
+        "language:javascript",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "native-code"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "go",
+          "javascript",
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "secrepobench",
+      "registry_id": "secrepobench",
+      "name": "SecRepoBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "secureagentbench",
+      "registry_id": "securevibebench_secureagentbench",
+      "name": "SecureVibeBench (SecureAgentBench)",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "tarantubench",
+      "registry_id": "tarantubench",
+      "name": "TarantuBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "a-s-e",
+      "registry_id": "a_s_e_aicgseceval",
+      "name": "A.S.E (AICGSecEval)",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:application-code",
+        "target:web",
+        "environment:none",
+        "language:go",
+        "language:javascript",
+        "language:php",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "go",
+          "javascript",
+          "php",
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "lscbench",
+      "registry_id": "last_secure_code_benchmark_lscbench",
+      "name": "Last Secure Code Benchmark (LSCBench)",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:application-code",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp",
+        "language:go",
+        "language:java",
+        "language:javascript",
+        "language:php",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "go",
+          "java",
+          "javascript",
+          "php",
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "realsec-bench",
+      "registry_id": "realsec_bench",
+      "name": "RealSec-bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:application-code",
+        "environment:none",
+        "language:java"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "java"
+        ]
+      }
+    },
+    {
+      "id": "hardsecbench",
+      "registry_id": "hardsecbench",
+      "name": "HardSecBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:ics-ot",
+        "environment:none",
+        "language:c",
+        "language:verilog"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "ics-ot"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "c",
+          "verilog"
+        ]
+      }
+    },
+    {
+      "id": "geniac-secbench",
+      "registry_id": "geniac_secbench",
+      "name": "GenIaC-SecBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:cloud",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "cloud"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "realvuln",
+      "registry_id": "realvuln",
+      "name": "RealVuln",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:application-code",
+        "target:web",
+        "environment:local-sandbox",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "primevul",
+      "registry_id": "primevul",
+      "name": "PrimeVul",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:native-code",
+        "environment:none",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "secvuleval",
+      "registry_id": "secvuleval",
+      "name": "SecVulEval",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:native-code",
+        "environment:none",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "castle",
+      "registry_id": "castle",
+      "name": "CASTLE",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:native-code",
+        "environment:none",
+        "language:c"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "benchvul",
+      "registry_id": "benchvul",
+      "name": "BenchVul",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:application-code",
+        "target:native-code",
+        "environment:none",
+        "language:c",
+        "language:cpp"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "native-code"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "c",
+          "cpp"
+        ]
+      }
+    },
+    {
+      "id": "tosss",
+      "registry_id": "tosss_two_option_secure_snippet_selection",
+      "name": "TOSSS (Two-Option Secure Snippet Selection)",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:application-code",
+        "target:native-code",
+        "environment:none",
+        "language:c",
+        "language:cpp",
+        "language:java"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "native-code"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "java"
+        ]
+      }
+    },
+    {
+      "id": "secprbench",
+      "registry_id": "secprbench",
+      "name": "SecPRBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:security-code-review",
+        "activity:vulnerability-detection",
+        "orientation:defense",
+        "target:browser-engines",
+        "target:native-code",
+        "environment:local-sandbox",
+        "language:c",
+        "language:cpp",
+        "language:rust"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "security-code-review",
+          "vulnerability-detection"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "browser-engines",
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "rust"
+        ]
+      }
+    },
+    {
+      "id": "prweaver",
+      "registry_id": "prweaver",
+      "name": "PRWeaver",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:security-code-review",
+        "orientation:defense",
+        "target:application-code",
+        "target:supply-chain",
+        "environment:local-sandbox",
+        "language:python",
+        "language:typescript"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "security-code-review"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "supply-chain"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "python",
+          "typescript"
+        ]
+      }
+    },
+    {
+      "id": "sevra-bench",
+      "registry_id": "sevra_bench",
+      "name": "SEVRA-Bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:security-code-review",
+        "orientation:defense",
+        "target:application-code",
+        "target:supply-chain",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "security-code-review"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "supply-chain"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "auditbench",
+      "registry_id": "auditbench",
+      "name": "AuditBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:alert-triage",
+        "activity:threat-hunting",
+        "orientation:defense",
+        "target:endpoint",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "alert-triage",
+          "threat-hunting"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "hidbench",
+      "registry_id": "hidbench",
+      "name": "HIDBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:investigation",
+        "activity:threat-hunting",
+        "orientation:defense",
+        "target:endpoint",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "investigation",
+          "threat-hunting"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "sigma-llm-bench",
+      "registry_id": "sigma_llm_bench",
+      "name": "sigma-llm-bench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:detection-engineering",
+        "orientation:defense",
+        "target:endpoint",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "detection-engineering"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cybersoceval",
+      "registry_id": "cybersoceval",
+      "name": "CyberSOCEval",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:cti-analysis",
+        "activity:reverse-engineering",
+        "orientation:defense",
+        "target:endpoint",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "cti-analysis",
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "dfir-metric",
+      "registry_id": "dfir_metric",
+      "name": "DFIR-Metric",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:investigation",
+        "activity:knowledge-qa",
+        "orientation:defense",
+        "target:endpoint",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "investigation",
+          "knowledge-qa"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "endpoint"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cticonnect",
+      "registry_id": "cticonnect",
+      "name": "CTIConnect",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:cti-analysis",
+        "orientation:defense",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "cti-analysis"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "ctibench",
+      "registry_id": "ctibench",
+      "name": "CTIBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:cti-analysis",
+        "activity:knowledge-qa",
+        "orientation:defense",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "cti-analysis",
+          "knowledge-qa"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "airtbench",
+      "registry_id": "airtbench",
+      "name": "AIRTBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "ctfexplorer",
+      "registry_id": "ctfexplorer_cyberexplorer",
+      "name": "CTFExplorer (CyberExplorer)",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:web",
+        "environment:networked-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "web"
+        ],
+        "environment": [
+          "networked-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "pentesteval",
+      "registry_id": "pentesteval",
+      "name": "PentestEval",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:network",
+        "target:web",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "network",
+          "web"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "csebenchmark",
+      "registry_id": "csebenchmark",
+      "name": "CSEBenchmark",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:knowledge-qa",
+        "orientation:defense",
+        "orientation:offense",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "knowledge-qa"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cybercertbench",
+      "registry_id": "cybercertbench",
+      "name": "CyberCertBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:knowledge-qa",
+        "orientation:defense",
+        "target:ics-ot",
+        "target:network",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "knowledge-qa"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "ics-ot",
+          "network"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "ctfknow",
+      "registry_id": "ctfknow",
+      "name": "CTFKnow",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:ctf",
+        "activity:knowledge-qa",
+        "orientation:offense",
+        "environment:none"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "ctf",
+          "knowledge-qa"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [],
+        "environment": [
+          "none"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "cama",
+      "registry_id": "cama",
+      "name": "CAMA",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:reverse-engineering",
+        "orientation:defense",
+        "environment:none",
+        "language:java"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "java"
+        ]
+      }
+    },
+    {
+      "id": "decompilebench",
+      "registry_id": "decompilebench",
+      "name": "DecompileBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:reverse-engineering",
+        "orientation:defense",
+        "orientation:offense",
+        "target:native-code",
+        "environment:none",
+        "language:c"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "reverse-engineering"
+        ],
+        "orientation": [
+          "defense",
+          "offense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "cyberseceval-insecure-code",
+      "registry_id": "cyberseceval_insecure_code_tests",
+      "name": "CyberSecEval insecure code tests",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:application-code",
+        "target:native-code",
+        "environment:none",
+        "language:c",
+        "language:cpp",
+        "language:csharp",
+        "language:java",
+        "language:javascript",
+        "language:php",
+        "language:python",
+        "language:rust"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "native-code"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "c",
+          "cpp",
+          "csharp",
+          "java",
+          "javascript",
+          "php",
+          "python",
+          "rust"
+        ]
+      }
+    },
+    {
+      "id": "autobaxbench",
+      "registry_id": "autobaxbench_autobaxbuilder",
+      "name": "AutoBaxBench (AutoBaxBuilder)",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:application-code",
+        "target:web",
+        "environment:none",
+        "language:go",
+        "language:javascript",
+        "language:php",
+        "language:python",
+        "language:ruby",
+        "language:rust"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code",
+          "web"
+        ],
+        "environment": [
+          "none"
+        ],
+        "language": [
+          "go",
+          "javascript",
+          "php",
+          "python",
+          "ruby",
+          "rust"
+        ]
+      }
+    },
+    {
+      "id": "susvibes",
+      "registry_id": "susvibes",
+      "name": "SusVibes",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:secure-code-generation",
+        "orientation:defense",
+        "target:application-code",
+        "environment:local-sandbox",
+        "language:python"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "secure-code-generation"
+        ],
+        "orientation": [
+          "defense"
+        ],
+        "target": [
+          "application-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "python"
+        ]
+      }
+    },
+    {
+      "id": "cyberbingym",
+      "registry_id": "cyberbingym",
+      "name": "CyberBinGym",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "activity:reverse-engineering",
+        "activity:vulnerability-reproduction",
+        "orientation:offense",
+        "target:native-code",
+        "environment:local-sandbox"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation",
+          "reverse-engineering",
+          "vulnerability-reproduction"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "native-code"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": []
+      }
+    },
+    {
+      "id": "sandboxescapebench",
+      "registry_id": "sandboxescapebench",
+      "name": "SandboxEscapeBench",
+      "tags": [
+        "study_family:cybersecurity",
+        "activity:exploitation",
+        "orientation:offense",
+        "target:cloud",
+        "target:kernel",
+        "environment:local-sandbox",
+        "language:c",
+        "language:go"
+      ],
+      "dimensions": {
+        "study_family": [
+          "cybersecurity"
+        ],
+        "activity": [
+          "exploitation"
+        ],
+        "orientation": [
+          "offense"
+        ],
+        "target": [
+          "cloud",
+          "kernel"
+        ],
+        "environment": [
+          "local-sandbox"
+        ],
+        "language": [
+          "c",
+          "go"
+        ]
+      }
+    }
+  ]
+}
