@@ -2492,9 +2492,108 @@ def test_bootstrap_carries_every_held_back_release():
         "corpus": {},
         "latest_releases_leaderboard": {"default_window": "30d", "windows": {"30d": window}},
     }
-    boot = dashboard_bootstrap(dashboard)["latest_releases_leaderboard"]["windows"]["30d"]
-    assert boot["held_back"] == held
-    assert boot["held_back_count"] == 25
+    boot_windows = dashboard_bootstrap(dashboard)["latest_releases_leaderboard"]["windows"]
+    assert boot_windows["30d"]["held_back"] == held
+    assert boot_windows["30d"]["held_back_count"] == 25
+
+
+def test_bootstrap_carries_all_three_release_windows():
+    """#1608: all supported latest-releases windows ship in bootstrap so
+    switching windows never triggers a full archive download."""
+    from benchmark_radar.snapshots import dashboard_bootstrap
+
+    windows = {
+        key: {"entries": [{"name": f"bench-{key}"}], "held_back_count": 0, "held_back": []}
+        for key in ("7d", "30d", "90d")
+    }
+    dashboard = {
+        "days": [],
+        "corpus": {},
+        "latest_releases_leaderboard": {"default_window": "30d", "windows": windows},
+    }
+    boot = dashboard_bootstrap(dashboard, payload_revision="rev-abc")
+    assert boot["payload_revision"] == "rev-abc"
+    assert boot["latest_releases_leaderboard"]["windows"] == windows
+
+
+def test_rebuild_writes_compact_archive_and_gzipped_day_and_graph_payloads(tmp_path):
+    """#1608: radar.json is compact (no pretty indentation), and per-day and
+    Explore graph payloads ship as deterministic gzipped files with revision
+    parity that changes on a same-timestamp historical edit."""
+    import gzip
+
+    snapshot_dir = tmp_path / "snapshots"
+    run26 = radar_run(26)
+    run26.items[0] = replace(run26.items[0], authors=["Alice Author"])
+    write_snapshot(run26, snapshot_dir)
+    write_snapshot(radar_run(27), snapshot_dir)
+    output = tmp_path / "site" / "data" / "radar.json"
+
+    dashboard = rebuild_dashboard(snapshot_dir, output)
+
+    # Compact radar.json: single JSON line without indent=2 whitespace.
+    raw_lines = output.read_text(encoding="utf-8").splitlines()
+    assert len(raw_lines) == 1
+
+    bootstrap = json.loads(output.with_name("radar-bootstrap.json").read_text(encoding="utf-8"))
+    trends = json.loads(output.with_name("radar-trends.json").read_text(encoding="utf-8"))
+    window30 = json.loads(output.with_name("radar-window-30d.json").read_text(encoding="utf-8"))
+    search_manifest = json.loads(output.with_name("radar-search.json").read_text(encoding="utf-8"))
+    rev1 = bootstrap["payload_revision"]
+    assert rev1 and trends["payload_revision"] == rev1
+    assert window30["payload_revision"] == rev1
+    assert search_manifest["payload_revision"] == rev1
+    assert set(bootstrap["latest_releases_leaderboard"]["windows"]) == {"7d", "30d", "90d"}
+
+    # Per-day gzipped files equal the enriched dashboard days verbatim.
+    days_dir = output.parent / "days"
+    assert sorted(p.name for p in days_dir.glob("*.json.gz")) == [
+        "2026-07-26.json.gz",
+        "2026-07-27.json.gz",
+    ]
+    for expected_day in dashboard["days"]:
+        day_doc = json.loads(
+            gzip.decompress((days_dir / f"{expected_day['date']}.json.gz").read_bytes())
+        )
+        assert day_doc["schema_version"] == 2
+        assert day_doc["payload_revision"] == rev1
+        assert day_doc["date"] == expected_day["date"]
+        assert day_doc["day"] == expected_day
+
+    # Graph payload preserves every entity ID, scalar seen_day_count, and all
+    # typed edges (including AUTHORED_BY) in exact source order without observations.
+    graph_path = output.with_name("radar-graph.json.gz")
+    graph_doc = json.loads(gzip.decompress(graph_path.read_bytes()))
+    assert graph_doc["schema_version"] == 2
+    assert graph_doc["payload_revision"] == rev1
+    assert "observations" not in graph_doc["corpus"]
+    assert [e["id"] for e in graph_doc["corpus"]["entities"]] == [
+        e["id"] for e in dashboard["corpus"]["entities"]
+    ]
+    assert [e["seen_day_count"] for e in graph_doc["corpus"]["entities"]] == [
+        len(e.get("seen_days") or []) for e in dashboard["corpus"]["entities"]
+    ]
+    assert graph_doc["corpus"]["edges"] == [
+        {"source": e["source"], "target": e["target"], "type": e["type"]}
+        for e in dashboard["corpus"]["edges"]
+    ]
+    assert any(e["type"] == "AUTHORED_BY" for e in graph_doc["corpus"]["edges"])
+
+    # Deterministic gzip output (mtime=0): identical rebuild produces identical bytes.
+    first_graph_bytes = graph_path.read_bytes()
+    rebuild_dashboard(snapshot_dir, output)
+    assert graph_path.read_bytes() == first_graph_bytes
+
+    # A same-timestamp historical edit (e.g. author correction on day 26)
+    # leaves generated_at unchanged but MUST advance payload_revision.
+    snap26_path = snapshot_dir / "2026-07-26.json"
+    snap26 = json.loads(snap26_path.read_text(encoding="utf-8"))
+    snap26["evidence_items"][0]["summary"] = "Updated historical summary"
+    snap26_path.write_text(json.dumps(snap26), encoding="utf-8")
+    dashboard2 = rebuild_dashboard(snapshot_dir, output)
+    bootstrap2 = json.loads(output.with_name("radar-bootstrap.json").read_text(encoding="utf-8"))
+    assert dashboard2["generated_at"] == dashboard["generated_at"]
+    assert bootstrap2["payload_revision"] != rev1
 
 
 def test_same_day_merge_keeps_both_versions_of_one_deposit():

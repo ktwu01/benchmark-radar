@@ -13,6 +13,8 @@ out/
 /site/data/radar-bootstrap.json
 /site/data/radar-trends.json
 /site/data/radar-window-*.json
+/site/data/days/
+/site/data/radar-graph.json.gz
 /site/data/radar-search.json
 /site/data/search/
 /site/feed.xml

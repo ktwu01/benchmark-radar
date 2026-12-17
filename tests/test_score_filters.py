@@ -188,7 +188,7 @@ def test_generated_catalog_index_and_shards_share_summary():
 
 
 def test_generated_curated_summary_counts_all_observations():
-    data = json.loads(Path("site/data/radar.json").read_text())
+    data = json.loads(Path("site/data/radar-bootstrap.json").read_text())
     for record in data["benchmark_score_progression"]["benchmarks"].values():
         bound = (record.get("bounds") or {}).get("max")
         assert record["score_summary"] == score_summary(

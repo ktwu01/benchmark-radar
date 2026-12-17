@@ -528,31 +528,13 @@ def test_the_renderer_keeps_open_rows_loads_wider_windows_and_reports_failure():
         "adoptionHidden": False,
         "pressedModes": ["adoption"],
     }
-    # A window the bootstrap did not carry is a full-data route, like a
-    # historical Today URL: boot, Back and Refresh fetch the corpus for it.
-    assert drawn["needsFullData"] == {
-        "missingWindow": True,
-        "adoption": False,
-        "loadedWindow": False,
-        "otherView": False,
-        "fullLoaded": False,
-    }
-    # The renderer fetches it too, says so while waiting, and says what
-    # happened when the fetch fails instead of loading forever.
-    assert drawn["failed90d"]["empty"] == "Loading this window…"
-    assert drawn["failed90d"]["fetchCalls"] == ["/data/radar.json"]
-    assert drawn["failed90d"]["after"] == "This window could not be loaded. Refresh to try again."
-    assert drawn["failed90d"]["errors"] == ["HTTP 404"]
-    # A corpus that has loaded without the window is not going to bring it.
+    # All supported windows ship in bootstrap (#1608); an absent window
+    # reports unavailability immediately with zero extra network fetches.
     assert drawn["missing90d"]["empty"].startswith("The 90 days window is not in this build. ")
     assert drawn["missing90d"]["empty"].count("data-lwindow=") == 2
     assert drawn["missing90d"]["fetchCalls"] == []
-    assert drawn["loading90d"]["after"] == "Loading this window…"
-    # Adoption mode reads no release window and stateNeedsFullData skips the
-    # corpus for it, so the renderer must not fetch it either to fill a hidden
-    # section. The guard and the renderer have to agree or one of them is waste.
+    # Adoption mode reads no release window and performs no fetch.
     assert drawn["adoption90d"]["fetchCalls"] == []
-    assert drawn["adoption90d"]["needsFullData"] is False
     assert drawn["adoption90d"]["latestHidden"] is True
     # The empty stub the bootstrap keeps for an unpublished window has no
     # bounds to print a method note for; the empty state still shows its way out.
@@ -579,20 +561,15 @@ def test_the_renderer_keeps_open_rows_loads_wider_windows_and_reports_failure():
     assert drawn["searchCleared"]["rows"] == 2
 
     # A direct non-default-window address lands on a page the generator seeded
-    # with the DEFAULT window's rows, and the concern is that those rows stay
-    # put when the corpus fetch fails -- 30-day data sitting under a 90-day
-    # URL. Every other failure probe here runs straight after an empty render,
-    # so "the list is empty" proved nothing about clearing. This one puts the
-    # 30-day rows on the page first and then fails the fetch.
-    seeded = drawn["seededThenFailed90d"]
+    # with the DEFAULT window's rows. If that window is absent from the build,
+    # those rows must clear rather than sitting under a 90-day URL.
+    seeded = drawn["seededThenMissing90d"]
     assert seeded["seededRows"] == 2 and seeded["seededNote"]
     assert seeded["rowsAfter"] == 0 and seeded["list"] == ""
-    # The note and method disclosure describe the window that is gone, so they
-    # go with it rather than being left to describe rows nobody can see.
     assert seeded["note"] == "" and seeded["info"] == ""
-    # And the heading names the window actually requested, not the seeded one.
     assert seeded["window"] == "· 90 days"
-    assert seeded["empty"] == "This window could not be loaded. Refresh to try again."
+    assert seeded["empty"].startswith("The 90 days window is not in this build. ")
+    assert seeded["fetchCalls"] == []
 
     # The Chinese interface draws the same rows in its own words.
     assert drawn["zh"]["window"] == "· 30 天"

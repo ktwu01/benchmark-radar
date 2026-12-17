@@ -249,7 +249,10 @@ def _index_rows(haystacks: list[str]) -> _Postings:
 
 
 def search_index_files(
-    dashboard: dict[str, Any], observations: list[dict[str, Any]]
+    dashboard: dict[str, Any],
+    observations: list[dict[str, Any]],
+    *,
+    payload_revision: str | None = None,
 ) -> Iterator[tuple[str, Any]]:
     """Yield (relative path, JSON value) for the sharded search index.
 
@@ -264,20 +267,20 @@ def search_index_files(
         json.dumps([generated_at, rows], ensure_ascii=False, sort_keys=True).encode("utf-8")
     ).hexdigest()[:12]
     base = f"search/{digest}"
-    yield (
-        "radar-search.json",
-        {
-            "schema_version": SCHEMA_VERSION,
-            "generated_at": generated_at,
-            "latest_date": dashboard.get("latest_date"),
-            "row_count": len(rows),
-            "base": base,
-            "row_shard_size": ROW_SHARD_SIZE,
-            "gram_shards": GRAM_SHARDS,
-            "columns": _columns(rows),
-            "shared_records": _shared_records(keys),
-        },
-    )
+    manifest: dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "generated_at": generated_at,
+        "latest_date": dashboard.get("latest_date"),
+        "row_count": len(rows),
+        "base": base,
+        "row_shard_size": ROW_SHARD_SIZE,
+        "gram_shards": GRAM_SHARDS,
+        "columns": _columns(rows),
+        "shared_records": _shared_records(keys),
+    }
+    if payload_revision is not None:
+        manifest["payload_revision"] = payload_revision
+    yield ("radar-search.json", manifest)
     for start in range(0, len(rows), ROW_SHARD_SIZE):
         yield (
             f"{base}/r/{start // ROW_SHARD_SIZE}.json.gz",
@@ -297,13 +300,19 @@ def search_index_files(
 
 
 def write_search_index(
-    search_path: Path, dashboard: dict[str, Any], observations: list[dict[str, Any]]
+    search_path: Path,
+    dashboard: dict[str, Any],
+    observations: list[dict[str, Any]],
+    *,
+    payload_revision: str | None = None,
 ) -> None:
     """Write the search table at search_path and replace the shards beside it."""
     # Shards from an earlier build would only be dead weight in the Pages
     # artifact: the page reads the directory its radar-search.json names.
     shutil.rmtree(search_path.parent / "search", ignore_errors=True)
-    for relative, value in search_index_files(dashboard, observations):
+    for relative, value in search_index_files(
+        dashboard, observations, payload_revision=payload_revision
+    ):
         path = search_path if relative == "radar-search.json" else search_path.parent / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         # ASCII escapes keep lone surrogates, which a gram can split a
