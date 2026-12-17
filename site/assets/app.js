@@ -5968,7 +5968,7 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
     // llm-stats collected 239 numbers, not that the benchmark is better.
     element("span", {
       className: "benchmark-result-facts",
-      text: `${catalogSourceMeta(record.source).name} · ${facts}`,
+      text: `${catalogSourceName(record)} · ${facts}`,
     }),
   ]);
   if (inert) {
@@ -8494,6 +8494,21 @@ const CATALOG_SOURCE_META = {
   },
 };
 
+// A record named after its own arXiv paper, GitHub repository or Hugging Face
+// dataset (#1589) names that origin, not the feed that found it. Mirrors
+// site_pages._artifact_origin.
+const ARTIFACT_KEYED_SOURCES = new Set(["claire_radar"]);
+const ARTIFACT_ORIGINS = { arxiv: "arXiv", github: "GitHub", huggingface: "Hugging Face" };
+
+function catalogOrigin(record) {
+  if (!ARTIFACT_KEYED_SOURCES.has(record?.source)) return null;
+  return ARTIFACT_ORIGINS[String(record.key || "").split(":")[0]] || null;
+}
+
+function catalogSourceName(record) {
+  return catalogOrigin(record) || catalogSourceMeta(record?.source).name;
+}
+
 function catalogSourceMeta(source) {
   return (
     CATALOG_SOURCE_META[source] || {
@@ -8628,6 +8643,7 @@ function catalogIdentityBlock(detail) {
   const publisher = detail.publisher;
   const description = l10nProse(detail.description?.en, detail.description?.zh);
   const provenance = detail.provenance || {};
+  const origin = catalogOrigin(detail);
   const importer = catalogSourceMeta(detail.source).name;
   const resources = catalogResourceLinks(detail);
   const saturation = saturationIndexFact(detail);
@@ -8655,7 +8671,7 @@ function catalogIdentityBlock(detail) {
       ],
       ...(saturation ? [saturation] : []),
       [t("Modality"), detail.modality || t("modality not established")],
-      [t("Importer"), importer],
+      origin ? [t("Source"), origin] : [t("Importer"), importer],
       ...(provenance.review_state
         ? [[t("Review status"), provenance.review_state]]
         : []),
@@ -9482,14 +9498,13 @@ function benchmarkShareButton(record) {
 }
 
 function renderCatalogBenchmark(board, record) {
-  const meta = catalogSourceMeta(record.source);
   // One title, one metadata line. The eyebrow ("Catalog catalog record") and
   // the source badge both said what this line says, and the reader had to read
   // three elements to learn one fact (issue #298).
   renderCatalogShell(board, {
     eyebrow: "",
     heading: record.name,
-    subline: meta.name,
+    subline: catalogSourceName(record),
     message: t("Loading benchmark details…"),
   });
   const infoHost = byId("frontier-heading-info");
