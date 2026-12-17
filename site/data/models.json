@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1127,
+  "model_count": 1126,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 349
+    "model_reports": 348
   },
   "multiple_sources": 166,
   "organizations": [
@@ -63,7 +63,6 @@
     "Nex AGI",
     "Nous Research",
     "Okubo Lab at CIBR",
-    "OlympicBench contributors",
     "OmniVinci",
     "OpenAI",
     "OpenBMB",
@@ -7395,17 +7394,6 @@
       "key": "okubo-lab-at-cibr-teamcyber-submission",
       "model": "TeamCyber submission",
       "organization": "Okubo Lab at CIBR",
-      "provenance_sources": [
-        "model_reports"
-      ],
-      "source_counts": {
-        "model_reports": 1
-      }
-    },
-    {
-      "key": "olympicbench-contributors-olympicbench-reference-policy",
-      "model": "OlympicBench Reference policy",
-      "organization": "OlympicBench contributors",
       "provenance_sources": [
         "model_reports"
       ],

@@ -21933,8 +21933,8 @@ results:
   # column. Agents ran at high reasoning effort (their replay files are named
   # "..._reasoning_high"). The site writes "GPT 6.1 Sol" and "GPT 6 Astra";
   # the rows use the registry's "GPT-6.1 Sol" and "GPT-6 Astra". The
-  # Reference policy is the benchmark's own calibrated controller, not a
-  # model, so its name says whose it is.
+  # Reference policy row (11,512.5, 13/13 events) is the benchmark's own
+  # calibrated controller, not a model, and is not filed.
   - benchmark_id: olympicbench
     instrument: olympicbench_v1_13_events
     protocol: "13 v1 events, one controller per event, each graded by its Harbor package over 5 seeds (nominal seed 0 plus held-out 101, 202, 303, 404); All-Around sums the points of passed events (pass: 650 points with 3 of 5 valid seeds), maximum 15,600; coding agent at high reasoning effort"
@@ -21973,15 +21973,5 @@ results:
     source_id: olympicbench_leaderboard_v1_3_0
     reported_at: 2026-12-09
     value: 1663.8
-    read_from: html_text
-    measurement_kind: benchmark_publisher_run
-  - benchmark_id: olympicbench
-    instrument: olympicbench_v1_13_events
-    protocol: "13 v1 events, one controller per event, each graded by its Harbor package over 5 seeds (nominal seed 0 plus held-out 101, 202, 303, 404); All-Around sums the points of passed events (pass: 650 points with 3 of 5 valid seeds), maximum 15,600; the benchmark's reference controller"
-    model: "OlympicBench Reference policy"
-    organization: OlympicBench contributors
-    source_id: olympicbench_leaderboard_v1_3_0
-    reported_at: 2026-12-09
-    value: 11512.5
     read_from: html_text
     measurement_kind: benchmark_publisher_run

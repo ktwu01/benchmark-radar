@@ -1,8 +1,8 @@
 {
   "note": "Frozen IDs for the logo audit page (site/logos.html). An ID is assigned once and never reused, so review feedback citing it stays valid across rebuilds. Which models and organizations exist is decided by models.json, not here.",
   "high_water": {
-    "O": 98,
-    "M": 1341
+    "O": 97,
+    "M": 1340
   },
   "organizations": {
     "AI21 Labs": "O-01",
@@ -95,8 +95,7 @@
     "Aleph Alpha Research": "O-92",
     "HuggingFaceTB": "O-93",
     "LLaVA": "O-96",
-    "Reflection AI": "O-97",
-    "OlympicBench contributors": "O-98"
+    "Reflection AI": "O-97"
   },
   "models": {
     "Olmo 3 (7B and 32B)␟Ai2": "M-01",
@@ -459,7 +458,6 @@
     "GPT-6.2 Sol␟OpenAI": "M-1339",
     "IBM Granite 4.0 Tiny Preview␟IBM": "M-134",
     "Qwen 3.8 Flash Next (UD-Q4_K_XL)␟Qwen": "M-1340",
-    "OlympicBench Reference policy␟OlympicBench contributors": "M-1341",
     "Mercury 2␟Inception": "M-135",
     "K-EXAONE-236B-A23B␟LG AI Research": "M-136",
     "LFM2.5-2.6B␟Liquid AI": "M-137",
