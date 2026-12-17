@@ -322,6 +322,11 @@ def fetch_agent_studies(
             )
             study_meta = {k: v for k, v in payload.items() if k != "records"}
             primary_url = source_urls[0] if source_urls else f"{study_url}?record={record_id}"
+            # Keep secondary entries from row["sources"] in raw["record"]["sources"]
+            # rather than artifact_urls: studies list downstream evaluation papers
+            # and system cards alongside primary links (e.g. KernelBench citing
+            # AutoTuneBench), and copying them into artifact_urls would cause
+            # pipeline.deduplicate() to merge unrelated benchmarks.
             found[source_id] = RadarItem(
                 source="Agent Studies",
                 source_id=source_id,
@@ -333,7 +338,7 @@ def fetch_agent_studies(
                 event_kind="updated" if activity > published else "released",
                 authors=authors,
                 organizations=organizations,
-                artifact_urls=list(dict.fromkeys(source_urls)),
+                artifact_urls=[],
                 source_tags=[f"agent-studies:{slug}"],
                 raw={"study": study_meta, "record": row, "study_url": study_url},
                 parser_version="agent-studies-json/1",

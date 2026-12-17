@@ -150,8 +150,20 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
                     "summary": "An agent benchmark.",
                     "publishDate": "2026-07-03",
                     "updated": "2026-07-04",
-                    "sources": [{"title": "Paper", "url": "https://arxiv.org/abs/2607.00001"}],
+                    "sources": [
+                        {"title": "Paper", "url": "https://arxiv.org/abs/2607.00001"},
+                        {"title": "Downstream eval", "url": "https://arxiv.org/abs/2607.00002"},
+                    ],
                     "authors": [{"name": "A. Researcher", "affiliations": ["Example U"]}],
+                },
+                {
+                    "id": "gamma",
+                    "name": "GammaBench",
+                    "summary": "Another benchmark whose paper AlphaBench cited as an eval.",
+                    "publishDate": "2026-07-03",
+                    "updated": "2026-07-04",
+                    "sources": [{"title": "Preprint", "url": "https://arxiv.org/abs/2607.00002"}],
+                    "authors": [{"name": "C. Researcher", "affiliations": ["Third U"]}],
                 },
                 {
                     "id": "beta",
@@ -183,12 +195,16 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
         10,
     )
 
-    assert len(items) == 2
+    assert len(items) == 3
     by_id = {item.source_id: item for item in items}
     alpha = by_id["benchmarks:alpha"]
     assert alpha.source == "Agent Studies"
     assert alpha.url == "https://arxiv.org/abs/2607.00001"
-    assert alpha.artifact_urls == ["https://arxiv.org/abs/2607.00001"]
+    assert alpha.artifact_urls == []
+    assert [s["url"] for s in alpha.raw["record"]["sources"]] == [
+        "https://arxiv.org/abs/2607.00001",
+        "https://arxiv.org/abs/2607.00002",
+    ]
     assert alpha.authors == ["A. Researcher"]
     assert alpha.organizations == ["Example U"]
     assert alpha.source_tags == ["agent-studies:benchmarks"]
@@ -200,9 +216,9 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
     assert beta.url == "https://agentstudies.org/studies/benchmarks/?record=beta"
     assert beta.artifact_urls == []
 
-    # Distinct primary URLs ensure records from the same study are never collapsed
-    # into a single record during pipeline deduplication.
-    assert len(deduplicate(items)) == 2
+    # Distinct primary URLs and keeping secondary citations out of artifact_urls
+    # ensure records from the same study or citing each other never collapse.
+    assert len(deduplicate(items)) == 3
 
 
 def test_first_party_feeds_require_any_narrows_broad_publishers(monkeypatch):
