@@ -1886,6 +1886,12 @@ function element(tag, options = {}, children = []) {
     Object.entries(options.attrs).forEach(([key, value]) => {
       if (value !== undefined && value !== null) node.setAttribute(key, String(value));
     });
+    // GitHub counts a visit from this site only when it can see the referrer, so
+    // no link to our own repository hides it (#1026). Setting it here also covers
+    // the repository's own records, whose address comes from the data.
+    if (/^https:\/\/github\.com\/ktwu01\/benchmark-radar(?![\w.-])/i.test(options.attrs.href)) {
+      node.setAttribute("rel", "noopener");
+    }
   }
   children.filter(Boolean).forEach((child) => node.append(child));
   return node;
