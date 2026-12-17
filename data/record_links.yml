@@ -22,6 +22,17 @@ records:
         url: https://aclanthology.org/2026.emnlp-main.1078/
       - label: "Dataset on Hugging Face (math800, code800)"
         url: https://huggingface.co/datasets/yucheng-du/recognition-refusal-misalignment
+  # The record's summary ends with the repository's address. Its README says that
+  # the repository documents the v1 harness, whose rankings the v2 report withdraws.
+  - source: DataCite
+    source_id: 10.5281/zenodo.24144843
+    requested_by: "The author, Sayan Chowdhury (GitHub user saynchowdhury), in the issue"
+    issue: 1558
+    links:
+      - label: "Official v2 research note"
+        url: https://kalarislabs.com/research/principalbench-v2-llm-orchestrator-benchmark
+      - label: "v1 archive (GitHub)"
+        url: https://github.com/KalarisLabs/Principal-Bench
   - source: GitHub
     source_id: Akramtaha98/AM-RAGBench-benchmark
     requested_by: "The author, Akram Taha Zeyad, by email on 2026-12-05"

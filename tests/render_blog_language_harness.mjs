@@ -182,6 +182,10 @@ if (mode === "translated") {
   zhContent.hidden = true;
 }
 
+// One link of the English related-posts list (#1590).
+const relatedLink = new MockNode("a");
+relatedLink.setAttribute("href", "/blog/other/");
+
 const allNodes = [bakedI18n, langToggle, langToggleLabel, navContact, enContent];
 if (zhContent) allNodes.push(zhContent);
 
@@ -201,6 +205,7 @@ globalThis.document = {
     if (selector === "[data-lang-content]") {
       return zhContent ? [enContent, zhContent] : [enContent];
     }
+    if (selector === '[data-lang-content="en"] [data-related-posts] a') return [relatedLink];
     if (selector === "[data-i18n]") return [navContact, ...consentNodes];
     if (selector === "[data-i18n-title]") return [];
     if (selector === "[data-i18n-aria]") return [];
@@ -219,7 +224,9 @@ globalThis.document = {
 };
 
 const navigations = [];
+const windowListeners = {};
 globalThis.window = {
+  addEventListener: (name, handler) => { windowListeners[name] = handler; },
   location: {
     search: "",
     href: "http://localhost:8734/blog/test/",
@@ -233,10 +240,16 @@ globalThis.window = {
 globalThis.fetch = async () => ({ ok: false, json: async () => ({}) });
 
 if (mode === "consent-query" || mode === "consent-hostile") window.location.search = "?lang=zh";
+if (mode === "related-saved") {
+  // A reader who once chose Chinese opens an English address.
+  storage.set("benchmark-radar:lang", "zh");
+  window.location.search = "?lang=en";
+}
 if (mode === "consent-saved") storage.set("benchmark-radar:lang", "zh");
 
 // Evaluate blog.js in this sandbox
 new Function(blogJsSource)();
+const relatedHrefOnLoad = relatedLink.getAttribute("href");
 
 // Now perform the language switch
 if (targetLang && !mode.startsWith("consent-")) {
@@ -279,6 +292,18 @@ const result = {
   contactText: navContact.textContent,
   consoleErrors,
   navigations,
+  relatedHrefOnLoad,
+  relatedHref: relatedLink.getAttribute("href"),
 };
+
+// Last, so nothing above sees it: the choice changes to Chinese elsewhere.
+for (const name of ["storage", "pageshow"]) {
+  storage.set("benchmark-radar:lang", "en");
+  windowListeners[name]?.();
+  const before = relatedLink.getAttribute("href");
+  storage.set("benchmark-radar:lang", "zh");
+  windowListeners[name]?.();
+  result[`relatedHrefOn_${name}`] = [before, relatedLink.getAttribute("href")];
+}
 
 process.stdout.write(JSON.stringify(result));

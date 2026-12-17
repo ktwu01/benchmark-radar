@@ -421,7 +421,12 @@ def _related_work_printer(
         # The files are written by now, so a failed write never leaves this
         # warning ahead of the error JSON; the prompt still prints last.
         _warn_missing_sources(sources_warning)
-        print(prefix + "Pick where to cite it: 1 / 2 / 3", file=stream)
+        # Nothing reads an answer, so without a manuscript to point into the
+        # last line says how to get placements rather than asking for one (#702).
+        if any(placement["available"] for placement in payload["citation_placements"]):
+            print(prefix + "Pick where to cite it: 1 / 2 / 3", file=stream)
+        else:
+            print(prefix + "Run again with --main main.tex to choose a placement.", file=stream)
 
     return printer
 

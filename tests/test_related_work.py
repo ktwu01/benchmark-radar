@@ -13,7 +13,7 @@ import pytest
 from test_query_surfaces import _catalog
 
 from benchmark_radar import related_work
-from benchmark_radar.citation import BIBTEX_KEY, required_citations
+from benchmark_radar.citation import ARXIV_ID, BIBTEX_KEY, bibtex_citation, required_citations
 from benchmark_radar.models import RadarItem, RadarRun, SourceHealth
 from benchmark_radar.query import QueryError, QueryPaths, QueryService
 from benchmark_radar.query_cli import run_query_cli
@@ -487,9 +487,72 @@ def test_cli_bibtex_output_is_parseable_and_keeps_choice_prompt_on_stderr(
     captured = capsys.readouterr()
     assert exit_code == 0
     assert captured.out.startswith("@misc{")
-    assert "Pick where to cite it: 1 / 2 / 3" not in captured.out
-    assert captured.err.rstrip().endswith("Pick where to cite it: 1 / 2 / 3")
+    assert "Pick where to cite it" not in captured.out
+    # Without a manuscript there is nothing to pick from, and nothing reads a
+    # reply: the last line says how to get placements instead (#702).
+    assert "Pick where to cite it" not in captured.err
+    assert captured.err.rstrip().endswith("Run again with --main main.tex to choose a placement.")
     assert _bib_keys(captured.out)[-1] == BIBTEX_KEY
+
+
+def test_cli_offers_the_choice_once_a_manuscript_locates_placements(tmp_path: Path, capsys) -> None:
+    main = tmp_path / "main.tex"
+    main.write_text(
+        "\\begin{document}\n\\section{Related Work}\n\nExisting related paragraph.\n"
+        "\\section{Experimental Setup}\n\nExisting setup paragraph.\n\\end{document}\n",
+        encoding="utf-8",
+    )
+
+    exit_code = _run_related_work_cli(_paths(tmp_path), "--main", str(main), "--json")
+    captured = capsys.readouterr()
+
+    assert exit_code == 0
+    assert captured.err.rstrip().endswith("Pick where to cite it: 1 / 2 / 3")
+    assert "Run again with --main" not in captured.err
+
+
+def test_radar_paper_found_by_search_is_cited_once_as_the_required_citation(
+    tmp_path: Path,
+) -> None:
+    # The Benchmark Radar paper matched the topic as an arXiv lead and was
+    # also the required citation, so drafts cited it under two keys (#702).
+    paths = _paths(tmp_path)
+    generated_at = datetime(2026, 9, 20, 8, 0, tzinfo=UTC)
+    write_snapshot(
+        RadarRun(
+            generated_at=generated_at,
+            since=generated_at - timedelta(hours=48),
+            items=[
+                RadarItem(
+                    source="arXiv",
+                    source_id=ARXIV_ID,
+                    title="Benchmark Radar: A Living Database for Agent Workbench Search",
+                    url=f"https://arxiv.org/abs/{ARXIV_ID}",
+                    published_at=generated_at - timedelta(hours=2),
+                    summary="We introduce a living database of agent workbench benchmarks.",
+                    authors=["Koutian Wu"],
+                    categories=["benchmark"],
+                ),
+            ],
+            health=[
+                SourceHealth(source=source, ok=True, item_count=1, method="API")
+                for source in ("arxiv", "github", "huggingface")
+            ],
+        ),
+        paths.snapshots,
+    )
+
+    service = QueryService(paths)
+    assert any(
+        result["source_id"] == ARXIV_ID
+        for result in service.search("agent workbench", scope="radar", limit=50)["results"]
+    )
+    payload = service.related_work(["agent workbench"])
+
+    assert ARXIV_ID not in {entry["arxiv_id"] for entry in payload["entries"]}
+    assert payload["entries"]
+    assert payload["bibtex"].count(ARXIV_ID) == bibtex_citation().count(ARXIV_ID)
+    assert _bib_keys(payload["bibtex"]).count(BIBTEX_KEY) == 1
 
 
 @pytest.mark.parametrize(

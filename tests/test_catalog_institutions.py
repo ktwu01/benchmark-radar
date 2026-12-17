@@ -313,7 +313,7 @@ def test_committed_file_names_only_introducing_papers():
     payload = yaml.safe_load(DEFAULT_INSTITUTIONS_PATH.read_text(encoding="utf-8"))
     assert payload["schema_version"] == 1
     for key, fact in payload["benchmarks"].items():
-        assert key.startswith(("claire-radar:", "model-reports:")), key
+        assert key.startswith(("arxiv:", "model-reports:")), key
         assert fact["source_url"].startswith("https://openalex.org/W"), key
         assert fact["doi"].startswith("10.48550/arxiv."), key
         assert fact["institutions"], key

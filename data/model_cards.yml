@@ -452,6 +452,17 @@ source_documents:
     published: 2026-12-02
     retrieved_at: 2026-12-16
 
+  # TCS-Bench's paper, version 3 (#1536): Table 1 gives the base models and
+  # Table 2 the Colosseum harness, each on all 300 tasks.
+  - id: tcs_bench_paper_2608_09538v3
+    name: "TCS-BENCH: Benchmarking State-of-the-Art Generative AI Theoretical Computer Science Research Ability (arXiv 2608.09538v3)"
+    publisher: Google
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2608.09538v3
+    benchmarks: [tcs_bench]
+    published: 2026-08-29
+    retrieved_at: 2026-12-17
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2527,7 +2538,7 @@ benchmarks:
     aliases: ["SpatialBench-Long", "SpatialBench Long"]
     domain: biology
     url: https://github.com/latchbio/spatialbench-long/blob/b693be22d32755c2c0c3c376a8b3b71d226e2685/README.md
-    # arXiv 2605.28065, recorded as claire-radar:2605.28065.
+    # arXiv 2605.28065, recorded as arxiv:2605.28065.
     released: 2026-05-27
     caveat: >-
       Long-horizon spatial biology: agents must recover biological claims from
@@ -2542,7 +2553,7 @@ benchmarks:
     aliases: ["EpiBench", "LatchBio EpiBench"]
     domain: biology
     url: https://github.com/latchbio/epibench/blob/46c69cba20b41c6da337766f9b24df3ab4bf7687/README.md
-    # arXiv 2606.13602, recorded as claire-radar:2606.13602.
+    # arXiv 2606.13602, recorded as arxiv:2606.13602.
     released: 2026-06-11
     caveat: >-
       Short-horizon epigenomics analysis over 106 evaluations, three attempts
@@ -2571,7 +2582,7 @@ benchmarks:
     aliases: ["TxBench-PP", "TherapeuticsBench Preclinical Pharmacology", "TxBench Preclinical Pharmacology"]
     domain: biology
     url: https://github.com/latchbio/txbench/blob/920bff72157cb2a6106ff4f534f160eccca8ad85/README.md
-    # arXiv 2606.19245, recorded as claire-radar:2606.19245.
+    # arXiv 2606.19245, recorded as arxiv:2606.19245.
     released: 2026-06-17
     caveat: >-
       Small-molecule preclinical pharmacology, the first focused slice of a
@@ -2616,7 +2627,7 @@ benchmarks:
     aliases: ["BioSecBench-Surveillance", "BioSecBench Surveillance"]
     domain: biology
     url: https://github.com/latchbio/biosecbench-surveillance/blob/3112b221410cebb673b76a58b5b06b861bc46903/README.md
-    # arXiv 2607.19262, recorded as claire-radar:2607.19262. The repository's
+    # arXiv 2607.19262, recorded as arxiv:2607.19262. The repository's
     # results (the score source, 2026-07-08) came out before the paper.
     released: 2026-07-21
     caveat: >-
@@ -3054,6 +3065,30 @@ benchmarks:
         - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/natural-disease-progression/README.md
         - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/brain-computer-interface-decoding/README.md
         - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/crystal-structure-generation/README.md
+
+  # Requested in #1536 (suggested by Xu Jing, Moonshot). Facts from the paper,
+  # arXiv 2608.09538v3 (2026-08-29; v1 submitted 2026-08-10), and the task
+  # repository github.com/TCSBench/TCSBench (Apache-2.0), whose only commit,
+  # 0b17616, is dated 2026-08-10. The repository holds 303 task files; the
+  # paper evaluates 300.
+  - id: tcs_bench
+    name: TCS-Bench
+    aliases: ["TCS-Bench", "TCSBench", "TCS Bench", "TCS-BENCH: Benchmarking State-of-the-Art Generative AI Theoretical Computer Science Research Ability"]
+    domain: math
+    url: https://arxiv.org/abs/2608.09538
+    released: 2026-08-10
+    caveat: >-
+      Research-level proof generation in theoretical computer science: 300
+      theorem-proving tasks from papers at FOCS, STOC and SODA, 2020 to 2026,
+      restricted to papers under CC-0 or CC-BY-4.0. Each task gives a
+      self-contained context of at most 10,000 tokens (definitions and prior
+      results, proofs removed) and a target statement; the model must write a
+      complete proof without the paper or the internet. Hiding intermediate
+      lemmas makes a task harder. An automated verifier, four calls to Gemini
+      3.1 Flash that must agree at least three times, judges each proof
+      against the paper's ground-truth proof; its prompt reaches over 90%
+      accuracy on 100 human-labelled proofs. Scores are the percentage of
+      tasks whose proof it accepts. The tasks are public on GitHub.
 
 # Model cards, technical reports and release posts.
 #

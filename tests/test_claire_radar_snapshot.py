@@ -174,7 +174,7 @@ def test_registered_snapshot_preserves_review_provenance_and_links():
         for row in normalized["source_records"]
         if row["source_benchmark_id"] == "github:liningbest/apitest"
     )
-    assert record["key"] == "claire-radar:github:liningbest/apitest"
+    assert record["key"] == "github:liningbest/apitest"
     assert record["released"] == "2026-09-13"
     assert record["released_reference"]["source_url"] == "https://github.com/liningbest/apitest"
     # Upstream re-reviewed this record between the 2026-09-25 and 2026-10-14
@@ -390,3 +390,23 @@ def test_refresh_moves_returned_records_out_of_old_cohorts():
         {"from_snapshot": "s1", "crawled_at": "2026-09-25T00:00:00Z", "benchmark_ids": ["a"]},
         {"from_snapshot": "s2", "crawled_at": "2026-10-14T00:00:00Z", "benchmark_ids": ["c"]},
     ]
+
+
+def test_registered_snapshot_names_each_record_after_its_own_link():
+    # Issue #1589: every record is keyed by the arXiv paper, GitHub repository
+    # or Hugging Face dataset it links, and keeps its former key so its old
+    # address can forward to it.
+    snapshot = next(
+        row for row in load_snapshots()["snapshots"] if row["id"] == "claire_radar_2026-10-14"
+    )
+    records = normalize_snapshot(snapshot)["source_records"]
+    spelled = {"arxiv": "arxiv", "github": "gh", "huggingface": "hf"}
+    for record in records:
+        kind, _, value = record["key"].partition(":")
+        linked = {item.get("id") for item in record["artifacts"]}
+        assert f"{spelled[kind]}:{value}" in linked, record["key"]
+        assert record["former_keys"] == [f"claire-radar:{record['source_benchmark_id']}"]
+    kotlin = next(
+        r for r in records if r["source_benchmark_id"] == "jetbrains-kotlin-benchmark-2026"
+    )
+    assert kotlin["key"] == "github:kotlin/kotlin-swe-bench"

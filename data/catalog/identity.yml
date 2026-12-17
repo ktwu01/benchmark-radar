@@ -73,7 +73,7 @@ equivalent:
   # siblings only: neither record inherits fields or scores from the other.
   - group_id: claire-gauge-2608-05948
     basis: reviewer_asserted
-    members: [claire-radar:2608.05948, opencompass:2574]
+    members: [arxiv:2608.05948, opencompass:2574]
     anchors: [arxiv:2608.05948]
     reviewed_by: ktwu01
     reviewed_at: 2026-09-27
@@ -83,7 +83,7 @@ equivalent:
 
   - group_id: claire-elbench-2608-09548
     basis: reviewer_asserted
-    members: [claire-radar:2608.09548, opencompass:2571]
+    members: [arxiv:2608.09548, opencompass:2571]
     anchors: [hf:zeroloss-lab/elbench]
     reviewed_by: ktwu01
     reviewed_at: 2026-09-27
@@ -98,7 +98,7 @@ equivalent:
   # above: neither record inherits fields or scores from the other.
   - group_id: mirrorcode
     basis: reviewer_asserted
-    members: [claire-radar:2606.30182, model-reports:mirrorcode]
+    members: [arxiv:2606.30182, model-reports:mirrorcode]
     anchors: [arxiv:2606.30182, gh:epoch-research/mirrorcode]
     reviewed_by: ktwu01
     reviewed_at: 2026-11-04
@@ -116,7 +116,7 @@ equivalent:
   # second warrant.
   - group_id: swe-refactor-bench
     basis: reviewer_asserted
-    members: [claire-radar:2608.23564, model-reports:swe_refactor_bench]
+    members: [arxiv:2608.23564, model-reports:swe_refactor_bench]
     anchors: [arxiv:2608.23564]
     reviewed_by: ktwu01
     reviewed_at: 2026-11-06
@@ -337,14 +337,30 @@ equivalent:
     reviewed_at: 2026-09-12
     note: Both are VBench (Huang et al., 2023).
 
+  # The registry's TCS-Bench entry (#1536) and the Claire import are the same
+  # benchmark: both name it, both cite the introducing paper, arXiv:2608.09538,
+  # and both date it 2026-08-10. Left unlinked the catalog would publish two
+  # TCS-Bench rows whose detail shards do not name each other, with the seven
+  # Table 1 and Table 2 scores apart from the crawl's record. Siblings only:
+  # neither record inherits fields or scores from the other. Single shared
+  # anchor: the Claire record carries only the paper, and the reviewer
+  # supplies the second warrant.
+  - group_id: tcs-bench-2608-09538
+    basis: reviewer_asserted
+    members: [arxiv:2608.09538, model-reports:tcs_bench]
+    anchors: [arxiv:2608.09538]
+    reviewed_by: jellyfishing2346
+    reviewed_at: 2026-12-17
+    note: Both are TCS-Bench (Cohen-Addad, Paparas, van Wijland et al., 2026).
+
   # LatchBio benchmarks from #1296 that Claire Radar already lists from
   # arXiv. Each pair was checked by author list and description, not by name:
-  # claire-radar:2608.06022 is also called EpiBench but is a different,
+  # arxiv:2608.06022 is also called EpiBench but is a different,
   # epitope-reasoning benchmark (Zhejiang University) and is not linked.
   # Siblings only: neither record inherits fields or scores from the other.
   - group_id: latchbio-spatialbench-long-2605-28065
     basis: reviewer_asserted
-    members: [claire-radar:2605.28065, model-reports:latchbio_spatialbench_long]
+    members: [arxiv:2605.28065, model-reports:latchbio_spatialbench_long]
     anchors: [arxiv:2605.28065, gh:latchbio/spatialbench-long]
     reviewed_by: jellyfishing2346
     reviewed_at: 2026-11-26
@@ -355,7 +371,7 @@ equivalent:
 
   - group_id: latchbio-epibench-2606-13602
     basis: reviewer_asserted
-    members: [claire-radar:2606.13602, model-reports:latchbio_epibench]
+    members: [arxiv:2606.13602, model-reports:latchbio_epibench]
     anchors: [arxiv:2606.13602, gh:latchbio/epibench]
     reviewed_by: jellyfishing2346
     reviewed_at: 2026-11-26
@@ -366,7 +382,7 @@ equivalent:
 
   - group_id: latchbio-txbench-pp-2606-19245
     basis: reviewer_asserted
-    members: [claire-radar:2606.19245, model-reports:latchbio_txbench_pp]
+    members: [arxiv:2606.19245, model-reports:latchbio_txbench_pp]
     anchors: [arxiv:2606.19245, gh:latchbio/txbench]
     reviewed_by: jellyfishing2346
     reviewed_at: 2026-11-26
@@ -377,7 +393,7 @@ equivalent:
 
   - group_id: latchbio-biosecbench-surveillance-2607-19262
     basis: reviewer_asserted
-    members: [claire-radar:2607.19262, model-reports:latchbio_biosecbench_surveillance]
+    members: [arxiv:2607.19262, model-reports:latchbio_biosecbench_surveillance]
     anchors: [arxiv:2607.19262, gh:latchbio/biosecbench-surveillance]
     reviewed_by: jellyfishing2346
     reviewed_at: 2026-11-26
