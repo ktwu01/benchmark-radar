@@ -35,7 +35,8 @@ from .site_shell import website_reference
 
 RECORDS_PATH = "/records/"
 RECORDS_SITEMAP = "sitemap-records.xml"
-REPORT_ISSUE_URL = "https://github.com/ktwu01/benchmark-radar/issues/new"
+ISSUES_URL = "https://github.com/ktwu01/benchmark-radar/issues"
+REPORT_ISSUE_URL = f"{ISSUES_URL}/new"
 CHROME_SCRIPT = f"{RECORDS_PATH}chrome.js"
 SITE_SOURCE_DIR = Path(__file__).resolve().parents[2] / "site"
 # Below the 50,000-URL limit of one sitemap file.
@@ -204,6 +205,15 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
                     f'<a href="{_esc(link)}" rel="nofollow">{_esc(link)}</a>'
                     for link in other_links
                 ),
+            )
+        )
+    # The description above is the author's newer one, not the source's (#1497).
+    issue = item.get("summary_issue")
+    if isinstance(issue, int):
+        facts.append(
+            (
+                "Description",
+                f'Updated at the author\'s request (<a href="{ISSUES_URL}/{issue}">#{issue}</a>)',
             )
         )
     # Links the record's author asked to add (#1465), under their own labels.

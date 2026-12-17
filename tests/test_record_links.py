@@ -1,7 +1,9 @@
-"""Author-requested record links (#1465)."""
+"""Author-requested record links (#1465) and descriptions (#1497)."""
 
 from __future__ import annotations
 
+import gzip
+import html
 import json
 import shutil
 import subprocess
@@ -14,22 +16,26 @@ from benchmark_radar import snapshots as snapshots_module
 from benchmark_radar.record_links import (
     DEFAULT_RECORD_LINKS_PATH,
     RecordLinksError,
-    add_author_links,
+    apply_author_request,
     load_record_links,
 )
-from benchmark_radar.record_pages import page_html
-from benchmark_radar.snapshots import load_snapshots, rebuild_dashboard
+from benchmark_radar.record_pages import page_html, write_record_pages
+from benchmark_radar.release_signals import ReleaseSignals
+from benchmark_radar.snapshots import (
+    dashboard_search_index,
+    load_snapshots,
+    rebuild_dashboard,
+)
 
 ACL = "https://aclanthology.org/2026.emnlp-main.1078/"
 DATASET = "https://huggingface.co/datasets/yucheng-du/recognition-refusal-misalignment"
 
 
 def test_the_committed_file_lists_the_authors_two_links():
-    links = load_record_links(DEFAULT_RECORD_LINKS_PATH)
-    assert [link["url"] for link in links[("Hugging Face Papers", "2608.29109")]] == [
-        ACL,
-        DATASET,
-    ]
+    requests = load_record_links(DEFAULT_RECORD_LINKS_PATH)
+    request = requests[("Hugging Face Papers", "2608.29109")]
+    assert [link["url"] for link in request["author_links"]] == [ACL, DATASET]
+    assert "summary" not in request
 
 
 def test_the_rebuild_gives_the_record_its_author_links_without_touching_its_identity(
@@ -63,8 +69,64 @@ def test_the_rebuild_gives_the_record_its_author_links_without_touching_its_iden
     [record] = [item for item in items if item["source_id"] == "2608.29109"]
     assert [link["url"] for link in record["author_links"]] == [ACL, DATASET]
     assert record["artifact_urls"] == original["artifact_urls"]
+    assert record["summary"] == original["summary"]
+    assert "summary_issue" not in record
     assert all("author_links" not in item for item in items if item is not record)
     assert copy.read_bytes() == before
+
+
+def test_an_author_description_replaces_the_source_one_wherever_the_record_is_shown(tmp_path):
+    asked = [
+        ("Hugging Face Papers", "2610.22444", ["2026-10-21", "2026-10-22"], "4,016 annotated"),
+        (
+            "GitHub",
+            "Akramtaha98/AM-RAGBench-benchmark",
+            ["2026-11-23"],
+            "independent second-annotator validation",
+        ),
+    ]
+    # Cut the committed days down to the record itself and one other, so a real
+    # rebuild writes the full export, the day files and the search index.
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    for source, source_id, days, gone in asked:
+        for day in days:
+            committed = Path(__file__).parents[1] / f"data/snapshots/{day}.json"
+            snapshot = json.loads(committed.read_text(encoding="utf-8"))
+            items = snapshot["evidence_items"]
+            record = next(
+                item for item in items if (item["source"], item["source_id"]) == (source, source_id)
+            )
+            assert gone in record["summary"]
+            other = next(item for item in items if item is not record and item.get("summary"))
+            snapshot["evidence_items"] = [record, other]
+            (snapshots / committed.name).write_text(json.dumps(snapshot), encoding="utf-8")
+    site = tmp_path / "site"
+    radar = rebuild_dashboard(
+        snapshots,
+        site / "data/radar.json",
+        # The curated catalog plays no part here and is slow to read.
+        registry_path=tmp_path / "none",
+        benchmark_shard_dir=tmp_path / "none",
+        release_signals=ReleaseSignals(),
+    )
+    write_record_pages(dashboard_search_index(radar)["observations"], site)
+    # No file the build writes still carries the old wording.
+    written = {}
+    for path in site.rglob("*"):
+        if path.is_file():
+            raw = path.read_bytes()
+            raw = gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+            written[path.relative_to(site).as_posix()] = raw.decode("utf-8")
+    requests = load_record_links(DEFAULT_RECORD_LINKS_PATH)
+    for source, source_id, _, gone in asked:
+        assert [path for path, text in written.items() if gone in text] == []
+        request = requests[(source, source_id)]
+        slug = f"{source.lower().replace(' ', '-')}/{source_id.lower()}"
+        page = written[f"records/{slug}/index.html"]
+        assert html.escape(request["summary"]) in page
+        assert f'issues/{request["summary_issue"]}"' in page
+        assert json.dumps(request["summary"], ensure_ascii=False) in written["data/radar.json"]
 
 
 def test_collection_never_reads_the_links_file(tmp_path, monkeypatch):
@@ -92,7 +154,7 @@ def test_the_record_page_links_each_author_link():
         "title": "Recognition-Refusal Misalignment in LLMs",
         "url": "https://huggingface.co/papers/2608.29109",
     }
-    add_author_links(item)
+    apply_author_request(item)
     page = page_html("hugging-face-papers/2608.29109", item)
     assert f'href="{ACL}"' in page
     assert f'href="{DATASET}"' in page
