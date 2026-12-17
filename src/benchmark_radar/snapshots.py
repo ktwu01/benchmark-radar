@@ -1105,11 +1105,9 @@ def load_snapshots(snapshot_dir: Path) -> list[dict[str, Any]]:
         except json.JSONDecodeError as error:
             raise SnapshotError(f"{path}: invalid JSON: {error}") from error
         snapshot = normalize_snapshot(snapshot, source=str(path))
-        # Derived and joined for this build only; the committed file is never
-        # rewritten.
+        # Derived for this build only; the committed file is never rewritten.
         for item in snapshot.get("evidence_items") or []:
             infer_zenodo_date_basis(item)
-            add_author_links(item)
         snapshots.append(snapshot)
     snapshots.sort(key=lambda value: (value["date"], value["generated_at"]))
     return snapshots
@@ -2031,6 +2029,13 @@ def rebuild_dashboard(
     release_signals: ReleaseSignals | None = None,
 ) -> dict[str, Any]:
     snapshots = load_snapshots(snapshot_dir)
+    # Author-requested links (#1465) are joined here, not in load_snapshots:
+    # the daily job loads snapshots before it collects and writes the day's
+    # snapshot, and calls this only after, so a bad record_links.yml can stop
+    # a rebuild but never the day's evidence. Committed files are not changed.
+    for snapshot in snapshots:
+        for item in snapshot.get("evidence_items") or []:
+            add_author_links(item)
     value = dashboard_data(
         snapshots,
         registry_path=registry_path,

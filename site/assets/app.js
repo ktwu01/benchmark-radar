@@ -12122,6 +12122,9 @@ function depositVersionLinks(item) {
 function artifactLinks(item) {
   const primary = safeHttpUrl(item.url);
   const seen = new Set([primary]);
+  // URLs the card actually shows; an author link is skipped only when its URL
+  // is one of these, not merely one the loop below looked at and suppressed.
+  const shown = new Set([primary]);
   const kinds = new Set();
   const versions = depositVersionLinks(item);
   const { members } = depositMembers(item);
@@ -12136,6 +12139,7 @@ function artifactLinks(item) {
     const railCovers = kind === SOURCE_LINK_KIND[item.source] && linkHost(href) === linkHost(primary);
     if (railCovers || kinds.has(kind)) continue;
     kinds.add(kind);
+    shown.add(href);
     links.push(
       element("a", {
         text: `${t(kind)} ↗`,
@@ -12144,11 +12148,12 @@ function artifactLinks(item) {
     );
   }
   links.push(...versions);
+  for (const version of versions) shown.add(version.getAttribute?.("href") ?? version.props?.attrs?.href);
   // Links the record's author asked to add (#1465), under their own labels.
   for (const link of item.author_links || []) {
     const href = safeHttpUrl(link?.url);
-    if (!href || seen.has(href) || !link.label) continue;
-    seen.add(href);
+    if (!href || shown.has(href) || !link.label) continue;
+    shown.add(href);
     links.push(
       element("a", {
         text: `${link.label} ↗`,
