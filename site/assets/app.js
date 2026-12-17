@@ -11971,7 +11971,6 @@ function loadExploreGraph(cache = "default") {
   ensureGraphData(cache)
     .then(() => {
       if (state.view === "map" && payloadRevision() === requestRevision) {
-        byId("error-state").hidden = true;
         renderTrendMap();
       }
     })
@@ -14300,7 +14299,7 @@ async function initialize() {
     // button so the reader can recover in-page without leaving Explore (#1608).
     if (survivor?.id === "map-view" && compatibleDashboard(state.data) && stateNeedsGraphData()) {
       renderTrendMap();
-      renderExploreGraphError(byId("relationship-explorer"), loadExploreGraph);
+      renderExploreGraphError(byId("relationship-explorer"), () => refreshData());
     }
     const banner = byId("error-state");
     banner.hidden = false;
