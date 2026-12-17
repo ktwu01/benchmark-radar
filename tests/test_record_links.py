@@ -248,3 +248,22 @@ def test_a_half_given_summary_or_licence_is_refused(tmp_path, extra):
     path.write_text(json.dumps({"records": [entry]}), encoding="utf-8")
     with pytest.raises(RecordLinksError):
         load_record_corrections(path)
+
+
+@pytest.mark.parametrize("day", ["2026-10-21", "2026-10-22"])
+def test_the_committed_file_gives_event_stvg_its_revised_abstract(day):
+    # Both committed sightings carry the first abstract; the authors revised
+    # it (#1497), and the arXiv record now gives the new figures.
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / f"data/snapshots/{day}.json").read_text(encoding="utf-8")
+        )["evidence_items"]
+        if (item["source"], item["source_id"]) == ("Hugging Face Papers", "2610.22444")
+    ]
+    assert "4,016 annotated event occurrences" in sighting["summary"]
+    apply_author_corrections(sighting)
+    assert sighting["summary_corrected"] is True
+    assert "4,036 annotated event occurrences across eight domains" in sighting["summary"]
+    assert "5.14% m-vIoU at the 10-minute horizon" in sighting["summary"]
+    assert "4,016" not in sighting["summary"]
