@@ -652,13 +652,6 @@ def main() -> None:
             scores_path=args.benchmark_scores,
             kw_bench_store_path=args.kw_bench_store,
         )
-        from .benchmark_tags import write_tags
-
-        tag_result = write_tags(args.snapshot_dir, args.tags_output)
-        print(
-            f"benchmark tags: {tag_result['record_count']} deduplicated records "
-            f"-> {args.tags_output}"
-        )
         # One record per model from the shared catalog, with every reporting
         # source attached. Consumers never need to join source registries.
         from .catalog_shards import DEFAULT_SHARD_DIR

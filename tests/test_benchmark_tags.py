@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from benchmark_radar.benchmark_tags import export_tags, write_tags
@@ -22,4 +23,4 @@ def test_every_deduplicated_snapshot_record_has_tags(tmp_path):
     keys = {(row["source"], row["source_id"]) for row in result["records"]}
     assert len(keys) == result["record_count"]
     assert all(row["tags"] for row in result["records"])
-    assert output.exists()
+    assert json.loads(output.read_text(encoding="utf-8")) == expected

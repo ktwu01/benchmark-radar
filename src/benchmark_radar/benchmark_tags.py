@@ -46,7 +46,8 @@ def write_tags(snapshot_dir: Path, output: Path) -> dict[str, Any]:
     result = export_tags(snapshot_dir)
     output.parent.mkdir(parents=True, exist_ok=True)
     metadata = {key: value for key, value in result.items() if key != "records"}
-    lines = [json.dumps(metadata, ensure_ascii=False, indent=2)[:-1] + ',\n  "records": [']
+    header = json.dumps(metadata, ensure_ascii=False, indent=2)[:-1].rstrip()
+    lines = [header + ',\n  "records": [']
     lines.extend(
         "    "
         + json.dumps(record, ensure_ascii=False, separators=(",", ":"))
