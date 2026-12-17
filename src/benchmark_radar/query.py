@@ -17,6 +17,7 @@ import yaml
 
 from .citation import citation_block, required_citations
 from .corpus import exact_artifact_key
+from .record_links import DEFAULT_RECORD_LINKS_PATH, apply_author_request, load_record_links
 from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
 from .snapshots import REQUIRED_SOURCES, load_snapshots
@@ -125,6 +126,8 @@ class QueryPaths:
     snapshots: Path = DEFAULT_SNAPSHOT_DIR
     # Zenodo versions -> deposit (#1367); shipped in each data release.
     zenodo_versions: Path = DEFAULT_ZENODO_VERSIONS_PATH
+    # Descriptions authors asked for (#1497); shipped in each data release.
+    record_links: Path = DEFAULT_RECORD_LINKS_PATH
     data_version: str | None = None
     generated_at: str | None = None
     synced_at: str | None = None
@@ -1483,6 +1486,10 @@ class QueryService:
                 )
             try:
                 snapshots = load_snapshots(self.paths.snapshots)
+                requests = load_record_links(self.paths.record_links)
+                for snapshot in snapshots:
+                    for item in snapshot["evidence_items"]:
+                        apply_author_request(item, requests)
             except Exception as error:
                 raise QueryError(
                     f"cannot load snapshots from {self.paths.snapshots}: "
@@ -1599,6 +1606,11 @@ class QueryService:
                             "deposit_records": list(item["deposit_records"]),
                         }
                         if item.get("record_identity")
+                        else {}
+                    ),
+                    **(
+                        {"summary_issue": item["summary_issue"]}
+                        if item.get("summary_issue")
                         else {}
                     ),
                 }

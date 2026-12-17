@@ -149,7 +149,22 @@ def _source_tree(tmp_path: Path, *, name: str = "Agent Workbench", day: int = 29
     )
     versions = tmp_path / "source" / "zenodo_versions.yml"
     write_zenodo_versions(versions, {"24538325": "23912714"}, ["23912715"])
-    return QueryPaths(index=index, shards=shards, snapshots=snapshots, zenodo_versions=versions)
+    links = tmp_path / "source" / "record_links.yml"
+    request = {
+        "source": "GitHub",
+        "source_id": "example/agent-bench",
+        "requested_by": "The author, by email",
+        "issue": 1497,
+        "summary": "Evaluation for coding agents, as its author now describes it.",
+    }
+    links.write_text(json.dumps({"records": [request]}), encoding="utf-8")
+    return QueryPaths(
+        index=index,
+        shards=shards,
+        snapshots=snapshots,
+        zenodo_versions=versions,
+        record_links=links,
+    )
 
 
 def _release(tmp_path: Path, *, name: str = "Agent Workbench", day: int = 29):
@@ -199,6 +214,7 @@ def test_release_bundle_is_complete_deterministic_and_self_describing(tmp_path: 
             "CITATION.txt",
             "benchmark-index.json",
             "benchmarks/agent-workbench.json",
+            "record_links.yml",
             "snapshots/2026-08-29.json",
             "zenodo_versions.yml",
         ]
@@ -884,3 +900,21 @@ def test_an_installed_dataset_groups_with_the_map_it_shipped(tmp_path: Path) -> 
     version_map = load_version_map(paths.zenodo_versions)
     assert version_map.versions == {"24538325": "23912714"}
     assert version_map.unresolved == {"23912715"}
+
+
+def test_an_installed_dataset_shows_the_description_an_author_asked_for(tmp_path: Path) -> None:
+    # #1497: the snapshot in the release keeps the source's text, so offline
+    # search needs the author's request shipped beside it.
+    manifest, bundle, manifest_url = _release(tmp_path)
+    remote = _Remote(manifest_url, manifest, bundle)
+    store = DataStore(root=tmp_path / "home", manifest_url=manifest_url, urlopen=remote.urlopen)
+    store.initialize()
+    paths = store.query_paths()
+    [snapshot] = paths.snapshots.glob("*.json")
+    assert "New evaluation for coding agents." in snapshot.read_text(encoding="utf-8")
+    service = QueryService(paths)
+    wanted = "Evaluation for coding agents, as its author now describes it."
+    [found] = service.search("agent benchmark", scope="radar")["results"]
+    assert (found["description"], found["summary_issue"]) == (wanted, 1497)
+    [recent] = service.recent()["results"]
+    assert recent["summary"] == wanted

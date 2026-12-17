@@ -8,9 +8,8 @@ decide which records are the same work: an author's link is shown, never used
 to merge records. Committed snapshots are not rewritten.
 
 An author can also ask for a new description, when the source still serves the
-old one (#1497). It replaces ``summary`` on the same sightings, so every page,
-card and export shows one text, and ``summary_issue`` says which request it
-came from.
+old one (#1497). It replaces ``summary`` on the same sightings, on the site and
+in offline search alike, and ``summary_issue`` says which request it came from.
 """
 
 from __future__ import annotations
