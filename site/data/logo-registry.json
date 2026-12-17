@@ -1,8 +1,8 @@
 {
   "note": "Frozen IDs for the logo audit page (site/logos.html). An ID is assigned once and never reused, so review feedback citing it stays valid across rebuilds. Which models and organizations exist is decided by models.json, not here.",
   "high_water": {
-    "O": 105,
-    "M": 1352
+    "O": 108,
+    "M": 1357
   },
   "organizations": {
     "AI21 Labs": "O-01",
@@ -21,6 +21,9 @@
     "Yanjiang Guo et al.": "O-103",
     "Yicheng Liu et al.": "O-104",
     "Yuran Wang et al.": "O-105",
+    "MIDI": "O-106",
+    "SAM 3D": "O-107",
+    "URDFormer": "O-108",
     "Inception": "O-11",
     "LG AI Research": "O-12",
     "Liquid AI": "O-13",
@@ -479,6 +482,11 @@
     "Galaxea G0.5 (RoboDojo checkpoint)␟Yicheng Liu et al.": "M-1350",
     "OpenWAM-α (fine-tuned on RoboClock)␟Yuran Wang et al.": "M-1351",
     "OpenWAM-α (RoboDojo checkpoint)␟Yuran Wang et al.": "M-1352",
+    "MIDI␟MIDI": "M-1353",
+    "MiniMax M3.1-Flash␟MiniMax": "M-1354",
+    "SAM 3D Objects␟SAM 3D": "M-1355",
+    "SAM 3D Objects + Particulate␟SAM 3D": "M-1356",
+    "URDFormer␟URDFormer": "M-1357",
     "K-EXAONE-236B-A23B␟LG AI Research": "M-136",
     "LFM2.5-2.6B␟Liquid AI": "M-137",
     "LFM2.5-VL-3B␟Liquid AI": "M-138",
