@@ -1381,8 +1381,8 @@ const I18N = {
     "{value} · unverified": "{value} · 未经核验",
     "source ↗": "来源 ↗",
     "Coverage {coverage}": "覆盖率 {coverage}",
-    "Recently released benchmarks, ranked by the attention they are receiving now (GitHub stars, Hugging Face paper upvotes and Hugging Face dataset downloads over the last 30 days, together 80%) and by how often their institutions appear on benchmark papers in the corpus (20%). Repositories holding only a README, licence or images, and archived or deleted repositories, are listed but not ranked.":
-      "近期发布的benchmark，按当前获得的关注度（GitHub star、Hugging Face 论文点赞以及最近 30 天的 Hugging Face 数据集下载量，合计 80%）以及其机构在语料 benchmark 论文中出现的频次（20%）排序。只含 README、许可证或图片的仓库，以及已归档或已删除的仓库，仅列出，不参与排名。",
+    "Recently released benchmarks, ranked by the attention they are receiving now (GitHub stars, Hugging Face paper upvotes and Hugging Face dataset downloads over the last 30 days, together 80%) and by how often their institutions appear on benchmark papers we have collected (20%). Repositories holding only a README, licence or images, and archived or deleted repositories, are listed but not ranked.":
+      "近期发布的benchmark，按当前获得的关注度（GitHub star、Hugging Face 论文点赞以及最近 30 天的 Hugging Face 数据集下载量，合计 80%）以及其机构在我们收录的 benchmark 论文中出现的频次（20%）排序。只含 README、许可证或图片的仓库，以及已归档或已删除的仓库，仅列出，不参与排名。",
     "The number is the score, out of 100. The tag under it is a separate check: how much of the score is backed by observed data. A high tag means at least two signals were found and they cover 75% or more of the score; a low tag means fewer than two signals were found, or they cover less than 40% of the score. It says nothing about how good the benchmark is.":
       "数字是得分（满分 100）。下方的标签是另一回事：得分有多少来自实际观察到的数据。“高”表示至少找到两类信号，且合计覆盖得分的 75% 以上；“低”表示找到的信号少于两类，或合计覆盖不到得分的 40%。它不代表 benchmark 本身的好坏。",
     "latest.legend":
@@ -1403,12 +1403,12 @@ const I18N = {
     "limited signals: the repository is no longer available": "信号有限：仓库已不可访问",
     "as written in the paper": "按论文原文",
     "Institutions linked by OpenAlex": "OpenAlex 关联的机构",
-    "Plus {weight}% institution frequency: how many benchmark papers in the whole corpus list the release's best-known institution among its first three, normalized as log1p(count) / log1p(the most frequent institution's count), not by the window. A release with no institution on file gets no affiliation credit. A repository holding only a README, licence or images, or one that is archived or deleted, is listed but not ranked.":
-      "另加 {weight}% 的机构出现频次：在整个语料中，该发布前三个机构里最常出现者被多少篇 benchmark 论文列出，按 log1p(该数) / log1p(出现最多的机构的篇数) 归一化，而非按时间窗口。没有机构记录的发布不获得机构分。只含 README、许可证或图片的仓库，以及已归档或已删除的仓库，仅列出，不参与排名。",
+    "Plus {weight}% institution frequency: how many of the benchmark papers with institutions linked by OpenAlex list the release's best-known institution among its first three, normalized as log1p(count) / log1p(the most frequent institution's count), not by the window. A release with no institution on file gets no affiliation credit. A repository holding only a README, licence or images, or one that is archived or deleted, is listed but not ranked.":
+      "另加 {weight}% 的机构出现频次：在由 OpenAlex 关联了机构的 benchmark 论文中，有多少篇列出了该发布前三个机构里最常出现的那一个，按 log1p(该数) / log1p(出现最多的机构的篇数) 归一化，而非按时间窗口。没有机构记录的发布不获得机构分。只含 README、许可证或图片的仓库，以及已归档或已删除的仓库，仅列出，不参与排名。",
     "Top institutions": "机构排行",
     "{count} papers": "{count} 篇论文",
-    "Institutions ranked by how many benchmark papers in the corpus list them, from OpenAlex's linked institutions for {papers} arXiv papers. A count of papers, not a grade.":
-      "按语料中列出该机构的 benchmark 论文数量排序，数据来自 OpenAlex 为 {papers} 篇 arXiv 论文关联的机构。这是论文计数，不是评级。",
+    "Institutions ranked by how many of the benchmark papers we have collected list them, from OpenAlex's linked institutions for {papers} arXiv papers. A count of papers, not a grade.":
+      "按我们收录的 benchmark 论文中有多少篇列出该机构排序，数据来自 OpenAlex 为 {papers} 篇 arXiv 论文关联的机构。这是论文计数，不是评级。",
     Institutions: "机构",
     "No benchmark released in the last {days} days has a measurable attention signal yet.":
       "最近 {days} 天内发布的benchmark尚无可测量的关注度信号。",
@@ -11078,7 +11078,7 @@ function latestReleasesMethodNote(payload, windowData) {
   const affiliation =
     weights.affiliation === null || weights.affiliation === undefined
       ? ""
-      : ` ${t("Plus {weight}% institution frequency: how many benchmark papers in the whole corpus list the release's best-known institution among its first three, normalized as log1p(count) / log1p(the most frequent institution's count), not by the window. A release with no institution on file gets no affiliation credit. A repository holding only a README, licence or images, or one that is archived or deleted, is listed but not ranked.", { weight: Math.round(weights.affiliation * 100) })}`;
+      : ` ${t("Plus {weight}% institution frequency: how many of the benchmark papers with institutions linked by OpenAlex list the release's best-known institution among its first three, normalized as log1p(count) / log1p(the most frequent institution's count), not by the window. A release with no institution on file gets no affiliation credit. A repository holding only a README, licence or images, or one that is archived or deleted, is listed but not ranked.", { weight: Math.round(weights.affiliation * 100) })}`;
   return t(
     "Ranking {method}: {signals}, each normalized as log1p(value) / log1p(window maximum) and summed to a 0 to 100 score. A release is ranked only when enough of its weight comes from fresh, durable signals; the rest are listed with limited signals. Dataset downloads are a rolling 30-day figure, never a cumulative total. Stars come from the benchmark's own repository, never a parent framework. Window {start} to {end}, UTC.",
     {
@@ -11091,7 +11091,7 @@ function latestReleasesMethodNote(payload, windowData) {
 }
 
 const DECK_V2 =
-  "Recently released benchmarks, ranked by the attention they are receiving now (GitHub stars, Hugging Face paper upvotes and Hugging Face dataset downloads over the last 30 days, together 80%) and by how often their institutions appear on benchmark papers in the corpus (20%). Repositories holding only a README, licence or images, and archived or deleted repositories, are listed but not ranked.";
+  "Recently released benchmarks, ranked by the attention they are receiving now (GitHub stars, Hugging Face paper upvotes and Hugging Face dataset downloads over the last 30 days, together 80%) and by how often their institutions appear on benchmark papers we have collected (20%). Repositories holding only a README, licence or images, and archived or deleted repositories, are listed but not ranked.";
 const LEGEND_V2 =
   "The number is the score, out of 100. The tag under it is a separate check: how much of the score is backed by observed data. A high tag means at least two signals were found and they cover 75% or more of the score; a low tag means fewer than two signals were found, or they cover less than 40% of the score. It says nothing about how good the benchmark is.";
 
@@ -11154,7 +11154,7 @@ function renderInstitutionRanking() {
   const note = byId("institution-ranking-note");
   if (note) {
     note.textContent = t(
-      "Institutions ranked by how many benchmark papers in the corpus list them, from OpenAlex's linked institutions for {papers} arXiv papers. A count of papers, not a grade.",
+      "Institutions ranked by how many of the benchmark papers we have collected list them, from OpenAlex's linked institutions for {papers} arXiv papers. A count of papers, not a grade.",
       { papers: Number(ranking.paper_count || 0).toLocaleString() },
     );
   }
