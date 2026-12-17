@@ -142752,5 +142752,161 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Someple Inc"
+        ],
+        "authors": [
+          "Junha Jang"
+        ],
+        "blurb": "Red-Teaming the Grader introduces a mutation audit for benchmark scoring code.",
+        "blurb_zh": "Red-Teaming the Grader 为基准评分代码引入了突变审计。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-17T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Red-Teaming the Grader: Mutation-Validated Constraint Checking for Tool-Agent Benchmarks",
+        "url": "https://arxiv.org/abs/2612.25276"
+      },
+      {
+        "affiliations": [
+          "UTHealth Houston University of Pittsburgh Amazon",
+          "The University of Texas MD Anderson Cancer Center University of Alabama at Birmingham",
+          "University of Michigan University of California, San Diego ETH Zurich lanqz7766.github.io/BrainTRACE-v2"
+        ],
+        "authors": [
+          "Qizhen Lan",
+          "Hang Zhang",
+          "Xiangchen Guan",
+          "Jingwei Duan",
+          "Yao Zhao",
+          "Mengchen Fan",
+          "Ruiqi Chen",
+          "Shuheng Cao",
+          "Xi Xiao",
+          "Liang He",
+          "Yanshan Wang",
+          "Xiaoqian Jiang"
+        ],
+        "blurb": "BrainTRACE v2 introduces an end-to-end benchmark for reading longitudinal brain magnetic resonance imaging, covering triage, judgments across patient visits, and fact-scored written reports rather than isolated questions on selected two-dimensional slices.",
+        "blurb_zh": "BrainTRACE v2 引入了一个用于解读纵向脑部磁共振成像的端到端基准，涵盖分诊、跨患者就诊时点的判断，以及按事实评分的书面报告，而非仅针对选定二维切片提出孤立问题。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-17T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "BrainTRACE v2: Benchmarking Vision-Language Models and Tool-Using Agents on Multi-Disease, Longitudinal Brain MRI",
+        "url": "https://arxiv.org/abs/2612.27086"
+      },
+      {
+        "affiliations": [
+          "Shanghai Jiao Tong University",
+          "Lenovo Group Limited",
+          "Shanghai University"
+        ],
+        "authors": [
+          "Haowen Hu",
+          "Liuxin Zhang",
+          "Hui Li",
+          "Pengzhou Cheng",
+          "Zhuosheng Zhang"
+        ],
+        "blurb": "The captured feed shows a recurring pressure to evaluate agents while their environment and user intent continue changing.",
+        "blurb_zh": "采集到的信息流显示出一种反复出现的需求：在环境和用户意图持续变化的同时评测智能体。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-17T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents",
+        "url": "https://arxiv.org/abs/2612.26760"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Gaku Masuda"
+        ],
+        "blurb": "LLM Observatory Synthetic Benchmark Datasets releases five fully synthetic suites with seeded generators and deterministic scorers for repeated measurement of large language model performance drift.",
+        "blurb_zh": "LLM Observatory Synthetic Benchmark Datasets 发布了五套完全合成的评测套件，配有基于种子的生成器和确定性评分器，用于重复测量大型语言模型的性能漂移。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "data_quality"
+        ],
+        "published_at": "2026-12-17T07:09:27+00:00",
+        "source": "DataCite",
+        "title": "LLM Observatory Synthetic Benchmark Datasets",
+        "url": "https://doi.org/10.5281/zenodo.25318483"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Daniel Zhao",
+          "Jennifer Chen",
+          "Ziyu Li",
+          "Karim El-Refai",
+          "Sunho Kevin Chung",
+          "Maggie Tan",
+          "Bai Yang",
+          "William Elloway",
+          "Qianzhong Chen",
+          "Kangxin Yuan",
+          "Philipp Wu",
+          "Daniel Li"
+        ],
+        "blurb": "Quorum introduces a multi-reference benchmark for captioning first-person video.",
+        "blurb_zh": "Quorum 引入了一个用于第一人称视频字幕生成的多参考基准。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-17T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Quorum: A Multi-Reference Benchmark for Egocentric Video Captioning",
+        "url": "https://arxiv.org/abs/2612.25726"
+      },
+      {
+        "affiliations": [
+          "Technical University of Munich"
+        ],
+        "authors": [
+          "Maximilian Leutschafft",
+          "Angela Dai"
+        ],
+        "blurb": "WatchYourSTEP introduces 20 open-ended mechanical-design tasks that score whether generated assemblies can be built and operate under manufacturing tolerances, rather than judging only a perfect, already-assembled three-dimensional model.",
+        "blurb_zh": "WatchYourSTEP 引入了 20 项开放式机械设计任务，评估生成的装配体能否实际制造，并能否在制造公差下运行，而非仅评判一个完美且已完成装配的三维模型。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-17T06:08:38+00:00",
+        "source": "DataCite",
+        "title": "Can LLM Agents Design Real Machines? A Reference-Free Benchmark for Mechanical Assemblies",
+        "url": "https://doi.org/10.48550/arxiv.2612.26367"
+      }
+    ],
+    "date": "2026-12-17",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.25276",
+      "https://arxiv.org/abs/2612.27086",
+      "https://arxiv.org/abs/2612.26760"
+    ]
+  },
   "since": "2026-12-15T11:20:08.365172+00:00"
 }
