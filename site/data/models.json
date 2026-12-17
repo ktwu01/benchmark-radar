@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1121,
+  "model_count": 1126,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 343
+    "model_reports": 348
   },
   "multiple_sources": 166,
   "organizations": [
@@ -1072,7 +1072,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 4
       }
     },
     {
@@ -1151,7 +1151,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 18
+        "model_reports": 20
       }
     },
     {
@@ -1387,7 +1387,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 97
+        "model_reports": 99
       }
     },
     {
@@ -1573,7 +1573,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 23
+        "model_reports": 25
       }
     },
     {
@@ -3815,7 +3815,29 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 3
+      }
+    },
+    {
+      "key": "google-gemini-4-hydrogen",
+      "model": "Gemini 4 Hydrogen",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "google-gemini-4-neon",
+      "model": "Gemini 4 Neon",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 3
       }
     },
     {
@@ -8834,7 +8856,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 28
+        "model_reports": 29
       }
     },
     {
@@ -8849,6 +8871,28 @@
       }
     },
     {
+      "key": "openai-gpt-6-2-astra",
+      "model": "GPT-6.2 Astra",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "openai-gpt-6-2-sol",
+      "model": "GPT-6.2 Sol",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "openai-gpt-6-astra",
       "model": "GPT-6 Astra",
       "organization": "OpenAI",
@@ -8856,7 +8900,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 152
+        "model_reports": 153
       }
     },
     {
@@ -9377,6 +9421,17 @@
       ],
       "source_counts": {
         "model_reports": 6
+      }
+    },
+    {
+      "key": "qwen-qwen-3-8-flash-next-ud-q4-k-xl",
+      "model": "Qwen 3.8 Flash Next (UD-Q4_K_XL)",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -10518,7 +10573,7 @@
       ],
       "source_counts": {
         "llm_stats": 26,
-        "model_reports": 78
+        "model_reports": 80
       }
     },
     {
@@ -12083,7 +12138,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 11
+        "model_reports": 13
       }
     },
     {
