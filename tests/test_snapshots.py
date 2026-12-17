@@ -283,6 +283,19 @@ def test_rebuild_is_deterministic(tmp_path):
     assert first["days"][0]["attention"]["active_count"] == 1
 
 
+def test_rebuild_writes_the_archive_without_indentation(tmp_path):
+    """Indentation took radar.json to the longest string Chrome and Node hold (#1602)."""
+    snapshot_dir = tmp_path / "snapshots"
+    write_snapshot(radar_run(27), snapshot_dir)
+    output = tmp_path / "site" / "data" / "radar.json"
+
+    dashboard = rebuild_dashboard(snapshot_dir, output)
+
+    text = output.read_text(encoding="utf-8")
+    assert json.loads(text) == json.loads(json.dumps(dashboard))
+    assert text.count("\n") == 1  # the closing newline
+
+
 def test_rebuild_writes_a_small_latest_day_bootstrap(tmp_path):
     snapshot_dir = tmp_path / "snapshots"
     write_snapshot(radar_run(26), snapshot_dir)

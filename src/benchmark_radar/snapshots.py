@@ -2036,7 +2036,9 @@ def rebuild_dashboard(
     # normalize-catalog writes the index beside the shard directory.
     attach_catalog_cards(value, benchmark_shard_dir.parent / "benchmark-index.json")
     mark_zenodo_deposits(value)
-    _write_json(output, value)
+    # No indentation: it was over a quarter of the file, and Chrome cannot read a
+    # JSON file longer than 0x1fffffe8 characters (#1602).
+    _write_json(output, value, indent=None)
     # The browser starts here.  Historical views lazily upgrade: Trends reads
     # the chart payload, Today-all-dates and Explore's canvas still use the
     # the search index. radar.json remains the stable one-click export.
