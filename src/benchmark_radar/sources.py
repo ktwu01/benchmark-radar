@@ -320,20 +320,22 @@ def fetch_agent_studies(
                     if str(affiliation).strip()
                 )
             )
+            study_meta = {k: v for k, v in payload.items() if k != "records"}
+            primary_url = source_urls[0] if source_urls else f"{study_url}?record={record_id}"
             found[source_id] = RadarItem(
                 source="Agent Studies",
                 source_id=source_id,
                 title=name,
-                url=study_url,
+                url=primary_url,
                 published_at=published,
                 updated_at=activity,
                 summary=clean_card_text(str(row.get("summary") or "")),
                 event_kind="updated" if activity > published else "released",
                 authors=authors,
                 organizations=organizations,
-                artifact_urls=source_urls,
+                artifact_urls=list(dict.fromkeys(source_urls)),
                 source_tags=[f"agent-studies:{slug}"],
-                raw={"study": payload, "record": row, "study_url": study_url},
+                raw={"study": study_meta, "record": row, "study_url": study_url},
                 parser_version="agent-studies-json/1",
             )
     return sorted(

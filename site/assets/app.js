@@ -67,6 +67,7 @@ const SOURCE_DISPLAY_NAMES = {
   semantic_scholar: "Semantic Scholar",
   github_releases: "GitHub Release",
   first_party_feeds: "First-party feed",
+  agent_studies: "Agent Studies",
   openalex: "OpenAlex",
   brave: "Brave Web",
   xbsleepy: "XBsleepy",
@@ -2880,10 +2881,15 @@ function recordFactEntries(item) {
 // uploader's publication_date was in the future or unreadable (#1016). The
 // source value is shown as given; a record dated by its own publication
 // date carries no note.
+// A sighting committed before #1151 has its basis read from the date itself
+// at rebuild (#1166); the depositor's value was not stored, so none is named.
 function publishedDateNote(item) {
   if (item.published_basis !== "created") return "";
-  return item.published_source_value
-    ? ` (dated by deposition created; source publication_date was ${item.published_source_value})`
+  if (item.published_source_value) {
+    return ` (dated by deposition created; source publication_date was ${item.published_source_value})`;
+  }
+  return item.published_basis_inferred
+    ? " (dated by deposition created; source publication_date not recorded)"
     : " (dated by deposition created; no publication_date supplied)";
 }
 
@@ -12117,6 +12123,9 @@ function depositVersionLinks(item) {
 function artifactLinks(item) {
   const primary = safeHttpUrl(item.url);
   const seen = new Set([primary]);
+  // URLs the card actually shows; an author link is skipped only when its URL
+  // is one of these, not merely one the loop below looked at and suppressed.
+  const shown = new Set([primary]);
   const kinds = new Set();
   const versions = depositVersionLinks(item);
   const { members } = depositMembers(item);
@@ -12131,6 +12140,7 @@ function artifactLinks(item) {
     const railCovers = kind === SOURCE_LINK_KIND[item.source] && linkHost(href) === linkHost(primary);
     if (railCovers || kinds.has(kind)) continue;
     kinds.add(kind);
+    shown.add(href);
     links.push(
       element("a", {
         text: `${t(kind)} ↗`,
@@ -12139,6 +12149,19 @@ function artifactLinks(item) {
     );
   }
   links.push(...versions);
+  for (const version of versions) shown.add(version.getAttribute?.("href") ?? version.props?.attrs?.href);
+  // Links the record's author asked to add (#1465), under their own labels.
+  for (const link of item.author_links || []) {
+    const href = safeHttpUrl(link?.url);
+    if (!href || shown.has(href) || !link.label) continue;
+    shown.add(href);
+    links.push(
+      element("a", {
+        text: `${link.label} ↗`,
+        attrs: { href, target: "_blank", rel: "noopener noreferrer" },
+      }),
+    );
+  }
   return links.length ? element("div", { className: "radar-links" }, links) : null;
 }
 

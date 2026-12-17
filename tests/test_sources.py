@@ -133,6 +133,8 @@ def test_first_party_feeds_resolve_relative_entry_links(monkeypatch):
 
 
 def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeypatch):
+    from benchmark_radar.pipeline import deduplicate
+
     homepage = """
     <a href="/studies/benchmarks/">Benchmarks</a>
     <a href="/studies/companies/">Companies</a>
@@ -150,7 +152,16 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
                     "updated": "2026-07-04",
                     "sources": [{"title": "Paper", "url": "https://arxiv.org/abs/2607.00001"}],
                     "authors": [{"name": "A. Researcher", "affiliations": ["Example U"]}],
-                }
+                },
+                {
+                    "id": "beta",
+                    "name": "BetaBench",
+                    "summary": "A second benchmark without external source URLs.",
+                    "publishDate": "2026-07-03",
+                    "updated": "2026-07-04",
+                    "sources": [],
+                    "authors": [{"name": "B. Researcher", "affiliations": ["Other U"]}],
+                },
             ],
         },
         "https://agentstudies.org/studies/companies.json": {
@@ -169,19 +180,29 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
             "_collection_now": datetime(2026, 7, 5, tzinfo=UTC),
         },
         datetime(2026, 7, 1, tzinfo=UTC),
-        1,
+        10,
     )
 
-    assert len(items) == 1
-    item = items[0]
-    assert item.source == "Agent Studies"
-    assert item.source_id == "benchmarks:alpha"
-    assert item.url == "https://agentstudies.org/studies/benchmarks/"
-    assert item.artifact_urls == ["https://arxiv.org/abs/2607.00001"]
-    assert item.authors == ["A. Researcher"]
-    assert item.organizations == ["Example U"]
-    assert item.source_tags == ["agent-studies:benchmarks"]
-    assert item.parser_version == "agent-studies-json/1"
+    assert len(items) == 2
+    by_id = {item.source_id: item for item in items}
+    alpha = by_id["benchmarks:alpha"]
+    assert alpha.source == "Agent Studies"
+    assert alpha.url == "https://arxiv.org/abs/2607.00001"
+    assert alpha.artifact_urls == ["https://arxiv.org/abs/2607.00001"]
+    assert alpha.authors == ["A. Researcher"]
+    assert alpha.organizations == ["Example U"]
+    assert alpha.source_tags == ["agent-studies:benchmarks"]
+    assert alpha.parser_version == "agent-studies-json/1"
+    assert alpha.raw["study_url"] == "https://agentstudies.org/studies/benchmarks/"
+    assert "records" not in alpha.raw["study"]
+
+    beta = by_id["benchmarks:beta"]
+    assert beta.url == "https://agentstudies.org/studies/benchmarks/?record=beta"
+    assert beta.artifact_urls == []
+
+    # Distinct primary URLs ensure records from the same study are never collapsed
+    # into a single record during pipeline deduplication.
+    assert len(deduplicate(items)) == 2
 
 
 def test_first_party_feeds_require_any_narrows_broad_publishers(monkeypatch):
