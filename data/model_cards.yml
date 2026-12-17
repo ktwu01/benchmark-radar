@@ -405,6 +405,19 @@ source_documents:
     published: 2026-12-13
     retrieved_at: 2026-12-16
 
+  # FrontierAI4S v0.1 release report (#1569), hosted at openssi.dev/frontier-ai4s/
+  # (blog/ redirects to blog/introducing-frontierai4s/). The release blog and
+  # leaderboard share data/ssi.js (snapshot 2026-11-18T0026Z, Last-Modified
+  # 2026-12-02) alongside the v0.1 repo commit cc680be on 2026-12-02.
+  - id: frontierai4s_v0_1_release_blog
+    name: "Introducing FrontierAI4S: Towards Automated AI Research for Science (v0.1 release report)"
+    publisher: OpenSSI
+    document_type: benchmark_leaderboard
+    url: https://openssi.dev/frontier-ai4s/blog/introducing-frontierai4s/
+    benchmarks: [frontierai4s]
+    published: 2026-12-02
+    retrieved_at: 2026-12-16
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2866,6 +2879,76 @@ benchmarks:
       thinking disabled despite the recorded high effort tier. There is no
       human expert baseline, the simulated sample is small with shared prompts,
       and results are author-published without independent peer review.
+
+  # Requested in #1569. Facts from https://openssi.dev/frontier-ai4s/,
+  # https://openssi.dev/frontier-ai4s/blog/introducing-frontierai4s/,
+  # https://openssi.dev/frontier-ai4s/assets/core.js,
+  # https://openssi.dev/frontier-ai4s/data/ssi.js (snapshot 2026-11-18T0026Z),
+  # and github.com/openssi-dev/FrontierAI4S (v0.1 commit cc680be, 2026-12-02;
+  # EVALUATING.md, docs/TASKS.md, and task READMEs at commit 5de32a4b), read
+  # on 2026-12-16. Contributors span CMU, NIH, Duke, USC, UW, Virginia Tech,
+  # NUS, UIUC, Ai2, Yale, and The University of Osaka.
+  - id: frontierai4s
+    name: FrontierAI4S
+    aliases: ["FrontierAI4S", "Frontier AI4S", "OpenSSI FrontierAI4S"]
+    domain: scientific_agent
+    url: https://openssi.dev/frontier-ai4s/
+    # Public v0.1 release commit cc680be and release report Last-Modified date.
+    released: 2026-12-02
+    caveat: >-
+      OpenSSI's autoresearch benchmark of 20 executable Harbor research
+      environments across five scientific domains (proteins and genomes, cells
+      and medicine, molecules and materials, physics, and earth and
+      forecasting). Each agent works autonomously for 48 hours on one H100 GPU
+      per task in an offline container with a starting recipe and development
+      evaluator, and submissions are scored by an independent verifier on
+      private held-out test sets. Normalization qualification (per
+      https://openssi.dev/frontier-ai4s/assets/core.js and data/ssi.js):
+      per-task scores use a piecewise-linear scale with a kink at 0.5 =
+      max(frontier reference, trivial control), clamping scores below the floor
+      to 0, mapping [floor, top] to [0, 0.5], and mapping [top, 1] to [0.5, 1]
+      before averaging across all 20 tasks (starting-recipe baseline mean:
+      0.233; frontier references have a median 9,200 H100-hours training
+      lineage). Because 0.5 is anchored to a snapshot frontier reference and
+      1 to the metric ceiling, slopes below vs. above 0.5 vary sharply across
+      tasks (e.g., raw frontier 0.886 on Atomistic Materials vs. 0.147 on Fluid
+      Flow Control), stronger frontier models shift what 0.5 represents, and a
+      raw ceiling of 1 can be unattainable. Moreover, when a trivial baseline
+      outscores the frontier reference, core.js sets floor = 0 and assigns the
+      trivial control 0.5: on Neuron Reconstruction
+      (tasks/fruit-fly-neuron-reconstruction/README.md), the image-free
+      12-voxel grid trivial control (raw nERL 1.455e-3) outscores the published
+      frontier model BANIS+ (1.744e-5) because fragmentation avoids merge
+      penalties on short sparse-skeleton traces, so the Neuron trivial task
+      scores 0.5 (while BANIS+ scores 0.006 normalized), showing 0.5 does not
+      uniformly reflect strong human-frontier performance. Evidence status and
+      openness (per EVALUATING.md and docs/TASKS.md): all 20 Harbor task specs,
+      starting recipes, verifier code, runner, and leaderboard curves are
+      publicly verifiable, and 17 of 20 tasks have fully public prepared data
+      releases; 3 tasks are access-restricted rather than uniformly
+      unverifiable — natural-disease-progression (code/verifier public; data
+      requires PhysioNet MIMIC-IV credentialing and approval for
+      ScienceRSI/natural-disease-progression, non-redistributable),
+      brain-computer-interface-decoding (code/verifier and 3 cohorts — AD65,
+      OpenBMI, Longitudinal — public; TUEV/FACED split in
+      AI4Sci-BCI/AI4BCI_private_dataset requires TUH authorization and gated HF
+      approval), and crystal-structure-generation (code/verifier and MP-20 /
+      LeMat-Bulk datasets CC BY 4.0 public; verifier relaxation/energy scoring
+      requires accepting gated facebook/UMA terms under the FAIR Chemistry
+      License). Results also depend on the agent scaffold (Claude Code vs.
+      Codex), reasoning effort (xhigh), and hardware/time budget (1x H100, 48
+      hours; different GPU types are not comparable), and single 48-hour runs
+      per task carry no multi-seed variance intervals.
+    openness:
+      status: restricted
+      basis: reviewed_data_gated
+      data_located: gated
+      evidence:
+        - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/EVALUATING.md
+        - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/docs/TASKS.md
+        - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/natural-disease-progression/README.md
+        - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/brain-computer-interface-decoding/README.md
+        - https://github.com/openssi-dev/FrontierAI4S/blob/5de32a4b/tasks/crystal-structure-generation/README.md
 
 # Model cards, technical reports and release posts.
 #
