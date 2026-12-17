@@ -513,9 +513,13 @@ const I18N = {
     "Reasoning & Knowledge": "推理与知识",
     "Close": "关闭",
     "Loading scores…": "正在加载成绩…",
-    "Loading the full archive…": "正在加载完整档案…",
+    "Loading this day…": "正在加载该日快照…",
+    "Loading relationship graph…": "正在加载关系图…",
     "Loading search results…": "正在加载搜索结果…",
     "Search data could not be loaded. Refresh to retry.": "无法加载搜索数据，请刷新后重试。",
+    "Historical data could not be loaded. Refresh to retry.": "无法加载历史数据，请刷新后重试。",
+    "Relationship graph could not be loaded. Refresh to retry.": "无法加载关系图，请刷新后重试。",
+    "Retry": "重试",
     "Loading the benchmark catalog…": "正在加载 benchmark 目录…",
     "Loading the latest scan…": "正在加载最新扫描…",
     "Loading trends…": "正在加载趋势…",
@@ -1696,8 +1700,15 @@ const state = {
   observations: null,
   searchData: null,
   searchDataPromise: null,
-  fullDataLoaded: false,
-  fullDataPromise: null,
+  // One entry per historical Today date ("YYYY-MM-DD"), holding the gzipped
+  // per-day payload for that build (#1608).
+  dayData: {},
+  dayPromises: {},
+  // Projected Explore relationship graph from radar-graph.json.gz (#1608),
+  // kept separate from state.data.corpus so opening Explore never changes
+  // what Today or Refresh loads.
+  graphData: null,
+  graphPromise: null,
   // One entry per Today window ("30d"), holding the file for that window:
   // each record once, at its latest sighting (issue #1058).
   windowData: {},
@@ -1732,55 +1743,139 @@ function payloadHasObservations(data) {
 
 function mergeDashboardData(current, incoming) {
   if (!current) return incoming;
+  const sameBuild = payloadRevision(current) === payloadRevision(incoming);
   const currentDays = new Map((current.days || []).map((day) => [day.date, day]));
   const days = (incoming.days || []).map((day) => {
     const previous = currentDays.get(day.date);
-    if (dayHasEvidenceItems(day) || !dayHasEvidenceItems(previous)) return day;
+    // Only preserve evidence_items from current when both payloads belong to
+    // the exact same build revision; never carry older revision A evidence
+    // onto a newer revision B Trends payload (#1608).
+    if (!sameBuild || dayHasEvidenceItems(day) || !dayHasEvidenceItems(previous)) return day;
     return { ...day, ...previous, ...day, evidence_items: previous.evidence_items };
   });
-  for (const [date, previous] of currentDays) {
-    if (!days.some((day) => day.date === date)) days.push(previous);
+  if (sameBuild) {
+    for (const [date, previous] of currentDays) {
+      if (!days.some((day) => day.date === date)) days.push(previous);
+    }
   }
   days.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  const corpus = incoming.corpus?.entities
-    ? incoming.corpus
-    : {
-        ...(current.corpus || {}),
-        ...(incoming.corpus || {}),
-        aggregates: incoming.corpus?.aggregates || current.corpus?.aggregates || {},
-      };
+  const corpus = {
+    ...(current.corpus || {}),
+    ...(incoming.corpus || {}),
+    aggregates: incoming.corpus?.aggregates || current.corpus?.aggregates || {},
+  };
   return { ...current, ...incoming, days, corpus };
 }
 
-function applyDashboardData(data, requestSequence, fullPayload) {
+function applyDashboardData(data, requestSequence) {
   // Responses race, especially when a reader presses Refresh while the
   // bootstrap is still in flight. Request start order decides which successful
   // response is newer; a failed newer request does not discard an older useful
   // response, while an older late success cannot overwrite fresher data.
   if (requestSequence < latestAppliedDashboardRequestSequence) return false;
   latestAppliedDashboardRequestSequence = requestSequence;
+  const previousRevision = state.data ? payloadRevision(state.data) : "";
   state.data = mergeDashboardData(state.data, data);
-  // Bootstrap keeps the latest day's evidence_items so Today can paint. That
-  // is not the full archive: only radar.json carries every day's items.
-  // Trends has every day but strips those items, so it must not look full.
-  state.fullDataLoaded =
-    Boolean(fullPayload) ||
-    Boolean(!data.bootstrap && payloadHasEvidenceItems(data) && (data.days || []).length > 1);
+  const nextRevision = payloadRevision(state.data);
+  const isTrendsPayload = Boolean(
+    !data.bootstrap && Array.isArray(data.days) && data.days.length > 1,
+  );
+  // Reset trendsDataLoaded when a refresh advances the build revision so
+  // returning to Trends fetches the new revision's full day history (#1608).
   state.trendsDataLoaded =
-    state.fullDataLoaded ||
-    state.trendsDataLoaded ||
-    Boolean(!data.bootstrap && Array.isArray(data.days) && data.days.length > 1);
+    previousRevision === nextRevision
+      ? state.trendsDataLoaded || isTrendsPayload
+      : isTrendsPayload;
   if (payloadHasObservations(data)) {
     state.observations = null;
   }
-  // Once the full archive is installed it answers All dates searches itself.
-  // Holding the compact index next to it kept both parsed copies alive, which
-  // is the memory the index exists to save (#1182).
-  if (state.fullDataLoaded && state.searchData) {
-    state.searchData = null;
-    state.observations = null;
-  }
   return true;
+}
+
+// Deterministic revision for split browser payloads (#1608). generated_at
+// tracks the latest snapshot, so a historical correction changes payload_revision
+// even when generated_at is unchanged.
+function payloadRevision(data = state.data) {
+  return String(data?.payload_revision || data?.generated_at || "");
+}
+
+function revisionQuery(revision = payloadRevision()) {
+  return revision ? `?v=${encodeURIComponent(revision)}` : "";
+}
+
+function payloadMatchesBuild(payload, expectedRevision = payloadRevision()) {
+  if (!payload || !state.data) return false;
+  if (state.data.payload_revision) {
+    return payload.payload_revision === expectedRevision;
+  }
+  return payload.generated_at === state.data.generated_at;
+}
+
+function freshDayData(date) {
+  const entry = date ? state.dayData[date] : null;
+  return entry && entry.date === date && entry.day?.date === date && payloadMatchesBuild(entry)
+    ? entry
+    : null;
+}
+
+function freshGraphData() {
+  const graph = state.graphData;
+  return graph && Array.isArray(graph.corpus?.entities) && payloadMatchesBuild(graph)
+    ? graph
+    : null;
+}
+
+function freshSearchData() {
+  const search = state.searchData;
+  return search && payloadMatchesBuild(search) ? search : null;
+}
+
+const CANVAS_EDGE_TYPES = new Set(["HAS_TOPIC", "RELEASED_BY", "FOUND_VIA"]);
+
+function indexGraphPayload(data) {
+  const entities = data.corpus.entities || [];
+  const edges = data.corpus.edges || [];
+  const entityById = new Map(entities.map((entity) => [entity.id, entity]));
+  const artifactIds = new Set(
+    entities.filter((entity) => entity.type === "artifact").map((entity) => entity.id),
+  );
+  const visibleEdges = [];
+  const canvasRelatedById = new Map();
+  const allRelatedById = new Map();
+  const pushNeighbor = (index, id, neighbor) => {
+    if (!neighbor) return;
+    let list = index.get(id);
+    if (!list) {
+      list = [];
+      index.set(id, list);
+    }
+    list.push(neighbor);
+  };
+  // Build both adjacency lists once in source order: canvas clicks use only
+  // the three drawn edge types while ?entity= permalinks show all incident
+  // relationships (including AUTHORED_BY), eliminating the O(V*E) per-node scan.
+  for (const edge of edges) {
+    const sourceEntity = entityById.get(edge.source);
+    const targetEntity = entityById.get(edge.target);
+    pushNeighbor(allRelatedById, edge.source, targetEntity);
+    if (edge.target !== edge.source) pushNeighbor(allRelatedById, edge.target, sourceEntity);
+    if (artifactIds.has(edge.source) && CANVAS_EDGE_TYPES.has(edge.type)) {
+      visibleEdges.push(edge);
+      pushNeighbor(canvasRelatedById, edge.source, targetEntity);
+      if (edge.target !== edge.source) pushNeighbor(canvasRelatedById, edge.target, sourceEntity);
+    }
+  }
+  return {
+    schema_version: data.schema_version,
+    generated_at: data.generated_at,
+    payload_revision: data.payload_revision,
+    corpus: data.corpus,
+    entityById,
+    artifactIds,
+    visibleEdges,
+    canvasRelatedById,
+    allRelatedById,
+  };
 }
 
 function element(tag, options = {}, children = []) {
@@ -2281,7 +2376,7 @@ function writeUrl(mode = "replace") {
 // pushes above safe: the restored URL is read back into state and the view it
 // describes is drawn (issue #286).
 async function onPopState() {
-  viewNavigationSequence += 1;
+  const navigationSequence = ++viewNavigationSequence;
   // Before the payload lands, state is not yet drawable. Read the URL anyway:
   // initialize() renders from state once the fetch settles, and skipping the
   // read here would leave it rendering whatever the reader navigated away
@@ -2316,27 +2411,24 @@ async function onPopState() {
   // table may be live from its own catalog: restore the entry's focus there.
   if (!state.data && state.view === "trends") renderDirectionTrends();
   if (!state.data) return;
+  // Normalize an unlisted or empty date before fetching so a bogus ?date=
+  // permalink falls back to the latest scan instead of requesting a 404 day file.
+  if (!validTodayDate()) {
+    state.todayDate = state.data.latest_date;
+  }
   try {
     await ensureDataForState();
   } catch (error) {
-    // A restored history entry may require the full corpus even though the
-    // current document only loaded the bootstrap. Reloading its real path lets
-    // the generated page keep its seeded content visible when that fetch is
-    // unavailable, instead of leaving the previous view under the new URL.
+    // A superseded Back request must never reload a newer Forward destination.
+    if (navigationSequence !== viewNavigationSequence) return;
+    // A restored history entry may require a day, window, search, trends, or
+    // graph payload not yet loaded. Reloading its real path lets the generated
+    // page keep its seeded content visible when that fetch is unavailable.
     console.error(error);
     window.location.assign(window.location.href);
     return;
   }
-  // readUrl() restores a bare Today URL as an empty date, which only
-  // initialize() and refreshData() then default to the latest scan. A history
-  // restore skipped that step, so closing a utility sheet or pressing Back
-  // filtered every observation against snapshot_date === "" and Today rendered
-  // its empty state (issue #503). Normalize the restored date the same way.
-  if (
-    !validTodayDate()
-  ) {
-    state.todayDate = state.data.latest_date;
-  }
+  if (navigationSequence !== viewNavigationSequence) return;
   setView(state.view, false);
   // The renderers read their own controls back from state (the date picker at
   // renderToday, the leaderboard search at renderLeaderboardFilters), so this
@@ -2606,7 +2698,10 @@ function categoryColor(category, index = 0) {
 }
 
 function dailySnapshot(date = state.todayDate) {
+  const cached = freshDayData(date);
+  if (cached) return cached.day;
   return (
+    state.data.days.find((day) => day.date === date && dayHasEvidenceItems(day)) ||
     state.data.days.find((day) => day.date === date) ||
     state.data.days[state.data.days.length - 1]
   );
@@ -3756,18 +3851,11 @@ function renderToday({ resultsOnly = false } = {}) {
   const requestedDate = showingAllDates ? state.data.latest_date : state.todayDate;
   const day = dailySnapshot(requestedDate);
   if (!day) return;
-  // Trends days carry counts but not evidence_items. Rendering that date as
-  // Today would wipe the latest-scan list until radar.json arrives. Stay on
-  // the latest day we can actually list, then fill the requested date after
-  // ensureFullData() lands.
-  if (
-    !showingAllDates &&
-    requestedDate &&
-    requestedDate !== state.data.latest_date &&
-    !Array.isArray(day.evidence_items)
-  ) {
-    state.todayDate = state.data.latest_date;
-    return renderToday({ resultsOnly });
+  // Trends days carry counts but not evidence_items, and a listed date may
+  // still be fetching its per-day payload. Preserve the requested date/URL
+  // and avoid wiping the list until ensureDayData() resolves.
+  if (!showingAllDates && requestedDate && !Array.isArray(day.evidence_items)) {
+    return;
   }
   state.todayRenderedDate = state.todayDate;
   byId("today-date").value = state.todayDate;
@@ -4188,13 +4276,21 @@ function renderTrends() {
         setView("today");
         renderToday();
         window.scrollTo({ top: 0, behavior: "smooth" });
-        ensureFullData()
+        ensureDayData(day.date)
           .then(() => {
             if (navigationSequence !== viewNavigationSequence || state.view !== "today") return;
+            byId("today-load-error").hidden = true;
             state.todayDate = day.date;
             renderToday();
           })
-          .catch((error) => console.error(error));
+          .catch((error) => {
+            console.error(error);
+            if (navigationSequence !== viewNavigationSequence || state.view !== "today") return;
+            clearTodayResultsForLoadError();
+            const notice = byId("today-load-error");
+            notice.hidden = false;
+            notice.textContent = t("Historical data could not be loaded. Refresh to retry.");
+          });
       });
       return button;
     }),
@@ -4212,13 +4308,21 @@ function renderTrends() {
         state.todayDate = day.date;
         setView("today");
         renderToday();
-        ensureFullData()
+        ensureDayData(day.date)
           .then(() => {
             if (navigationSequence !== viewNavigationSequence || state.view !== "today") return;
+            byId("today-load-error").hidden = true;
             state.todayDate = day.date;
             renderToday();
           })
-          .catch((error) => console.error(error));
+          .catch((error) => {
+            console.error(error);
+            if (navigationSequence !== viewNavigationSequence || state.view !== "today") return;
+            clearTodayResultsForLoadError();
+            const notice = byId("today-load-error");
+            notice.hidden = false;
+            notice.textContent = t("Historical data could not be loaded. Refresh to retry.");
+          });
       });
       return element("tr", {}, [
         element("td", {}, [link]),
@@ -4607,29 +4711,35 @@ function isRelease(item) {
   return item.event_kind === "released";
 }
 
-// The days Today builds its rows from. A 30, 60 or 90 day window reads its own
-// file instead of the 324 MB full archive: the window shows each record once,
-// at its latest sighting, so the archive's repeat sightings and corpus graph are
-// never needed (issue #1058). Once the full archive is loaded it serves every
-// window, as before.
+// The days Today builds its rows from: a dedicated window file for 30/60/90d
+// (issue #1058), a per-day gzipped payload for a single historical date
+// (issue #1608), or the latest scan already in bootstrap.
 function observationDays() {
-  const windowData = freshWindowData(state.todayDate);
-  return !state.fullDataLoaded && windowData ? windowData.days : state.data.days;
+  if (TODAY_WINDOWS[state.todayDate]) {
+    const windowData = freshWindowData(state.todayDate);
+    return windowData ? windowData.days : state.data.days;
+  }
+  if (state.todayDate && state.todayDate !== "all") {
+    const dayData = freshDayData(state.todayDate);
+    if (dayData) return [dayData.day];
+  }
+  return state.data.days;
 }
 
-// A window file belongs to one build. The bootstrap and the file carry the same
-// generated_at, so a file kept from before a refresh, or one from another crawl
-// of the same day, is not used and is fetched again.
+// A window file belongs to one build. Compare payload_revision (or
+// generated_at when absent) so a historical edit with the same timestamp never
+// reuses a stale window file (#1608).
 function freshWindowData(key) {
   const windowData = TODAY_WINDOWS[key] ? state.windowData[key] : null;
-  return windowData && windowData.generated_at === state.data?.generated_at ? windowData : null;
+  return windowData && payloadMatchesBuild(windowData) ? windowData : null;
 }
 
 function allObservations() {
-  if (state.searchData && state.todayDate === "all" && !state.fullDataLoaded) {
-    if (state.observations && state.observationsSource === state.searchData) return state.observations;
-    state.observationsSource = state.searchData;
-    state.observations = sortObservations([...state.searchData.observations]);
+  const searchData = freshSearchData();
+  if (searchData && state.todayDate === "all") {
+    if (state.observations && state.observationsSource === searchData) return state.observations;
+    state.observationsSource = searchData;
+    state.observations = sortObservations([...searchData.observations]);
     return state.observations;
   }
   const days = observationDays();
@@ -5242,7 +5352,10 @@ function selectMapNode(entity, relatedEntities) {
     definition(t("Kind"), typeLabel),
     definition(t("First found"), formatDate(entity.first_seen_at, { dateStyle: "medium" })),
     definition(t("Last found"), formatDate(entity.last_seen_at, { dateStyle: "medium" })),
-    definition(t("Days it appeared"), Number(entity.seen_days?.length || 0).toLocaleString()),
+    definition(
+      t("Days it appeared"),
+      Number(entity.seen_day_count ?? entity.seen_days?.length ?? 0).toLocaleString(),
+    ),
     ...(entity.type === "artifact"
       ? [
           definition(t("Times found"), Number(entity.observation_count || 0).toLocaleString()),
@@ -5275,10 +5388,28 @@ function selectMapNode(entity, relatedEntities) {
     text: t("View matching observations →"),
     attrs: { type: "button" },
   });
-  viewResults.addEventListener("click", () => {
+  viewResults.addEventListener("click", async () => {
+    const navigationSequence = ++viewNavigationSequence;
     setView("today");
-    renderToday();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    try {
+      await ensureDataForState();
+    } catch (error) {
+      console.error(error);
+      if (navigationSequence !== viewNavigationSequence || state.view !== "today") return;
+      clearTodayResultsForLoadError();
+      const notice = byId("today-load-error");
+      notice.hidden = false;
+      notice.textContent = t(
+        state.todayDate === "all"
+          ? "Search data could not be loaded. Refresh to retry."
+          : "Historical data could not be loaded. Refresh to retry.",
+      );
+      return;
+    }
+    if (navigationSequence !== viewNavigationSequence || state.view !== "today") return;
+    byId("today-load-error").hidden = true;
+    renderToday();
   });
   replaceChildren(byId("map-detail"), [
     element("p", { className: "eyebrow", text: t("Selected") }),
@@ -11335,25 +11466,15 @@ function renderLatestReleases() {
   const windowData = payload?.windows?.[windowKey];
   if (!windowData) {
     renderLatestHeldBack(null);
-    // The bootstrap payload carries the default window only (snapshots.py);
-    // a wider one arrives with the full corpus. Once that has loaded, a window
-    // still missing is not coming, and the reader is told so rather than left
-    // on a loading line; a failed fetch says the same, since the refresh
-    // control re-requests the corpus for this address.
+    // All supported latest-releases windows ship in radar-bootstrap.json
+    // (#1608), so a window absent here is genuinely not in this build.
     replaceChildren(host, []);
     if (info) replaceChildren(info, []);
     if (note) note.textContent = "";
-    // Matches the stateNeedsFullData guard: the adoption view never reads a
-    // release window, so fetching the whole corpus to fill a hidden section
-    // is waste the guard exists to avoid.
-    const loading =
-      Boolean(payload) && !state.fullDataLoaded && state.lmode !== "adoption";
     if (empty) {
       empty.hidden = false;
       if (!payload) {
         empty.textContent = t("The latest releases ranking is not available in this build.");
-      } else if (loading) {
-        empty.textContent = t("Loading this window…");
       } else {
         replaceChildren(empty, [
           document.createTextNode(
@@ -11368,17 +11489,6 @@ function renderLatestReleases() {
           ),
         ]);
       }
-    }
-    if (loading) {
-      ensureFullData()
-        .then(() => {
-          if (state.view === "leaderboard") renderLatestReleases();
-        })
-        .catch((error) => {
-          console.error(error);
-          if (state.view !== "leaderboard" || latestReleasesWindowKey() !== windowKey) return;
-          if (empty) empty.textContent = t("This window could not be loaded. Refresh to try again.");
-        });
     }
     return;
   }
@@ -11838,19 +11948,57 @@ function modelCardRow(card) {
   ]);
 }
 
+function renderExploreGraphError(explorer, retryHandler) {
+  const retryButton = element("button", {
+    className: "primary-link",
+    text: t("Retry"),
+    attrs: { type: "button" },
+  });
+  retryButton.addEventListener("click", () => retryHandler("reload"));
+  replaceChildren(byId("map-canvas"), [
+    element("p", {
+      className: "discovery-note",
+      text: t("Relationship graph could not be loaded. Refresh to retry."),
+    }),
+    retryButton,
+  ]);
+  if (explorer) explorer.open = true;
+}
+
+function loadExploreGraph(cache = "default") {
+  const explorer = byId("relationship-explorer");
+  const requestRevision = payloadRevision();
+  ensureGraphData(cache)
+    .then(() => {
+      if (state.view === "map" && payloadRevision() === requestRevision) {
+        renderTrendMap();
+      }
+    })
+    .catch((error) => {
+      console.error(error);
+      if (
+        state.view === "map"
+        && (explorer?.open || state.entity)
+        && !freshGraphData()
+        && payloadRevision() === requestRevision
+      ) {
+        renderExploreGraphError(explorer, loadExploreGraph);
+      }
+    });
+}
+
 function renderTrendMap() {
   if (!state.data) return;
-  const corpus = state.data.corpus;
-  if (!corpus) return;
+  const aggregatesCorpus = state.data.corpus;
+  if (!aggregatesCorpus) return;
   const explorer = byId("relationship-explorer");
-  const entityTypes = corpus.aggregates?.entity_types || {};
-  const hasGraph = Array.isArray(corpus.entities);
-  const entityById = hasGraph
-    ? new Map(corpus.entities.map((entity) => [entity.id, entity]))
-    : new Map();
+  const entityTypes = aggregatesCorpus.aggregates?.entity_types || {};
+  const graph = freshGraphData();
+  const hasGraph = Boolean(graph);
+  const entityById = hasGraph ? graph.entityById : new Map();
   const selectedFromUrl = entityById.get(state.entity);
 
-  renderMapInsights(corpus);
+  renderMapInsights(aggregatesCorpus);
   byId("map-summary").textContent =
     `${Number(entityTypes.artifact || 0).toLocaleString()} ${t("items")} · ` +
     `${Number(entityTypes.organization || 0).toLocaleString()} ${t("organizations")} · ` +
@@ -11865,12 +12013,8 @@ function renderTrendMap() {
     explorer.dataset.renderBound = "true";
     explorer.addEventListener("toggle", () => {
       if (explorer.open) {
-        if (!state.fullDataLoaded) {
-          ensureFullData()
-            .then(() => {
-              if (state.view === "map") renderTrendMap();
-            })
-            .catch((error) => console.error(error));
+        if (!freshGraphData()) {
+          loadExploreGraph();
           return;
         }
         renderTrendMap();
@@ -11886,7 +12030,7 @@ function renderTrendMap() {
     return;
   }
 
-  const artifacts = corpus.entities
+  const artifacts = graph.corpus.entities
     .filter((entity) => entity.type === "artifact")
     .sort(
       (a, b) =>
@@ -11897,12 +12041,8 @@ function renderTrendMap() {
   const artifactOrder = new Map(
     artifacts.map((entity, index) => [entity.id, index]),
   );
-  const artifactIds = new Set(artifacts.map((entity) => entity.id));
-  const visibleEdges = corpus.edges.filter(
-    (edge) =>
-      artifactIds.has(edge.source) &&
-      ["HAS_TOPIC", "RELEASED_BY", "FOUND_VIA"].includes(edge.type),
-  );
+  const artifactIds = graph.artifactIds;
+  const visibleEdges = graph.visibleEdges;
   const visibleIds = new Set([
     ...artifactIds,
     ...visibleEdges.flatMap((edge) => [edge.source, edge.target]),
@@ -12010,10 +12150,7 @@ function renderTrendMap() {
         shorten(entity.label, entity.type === "artifact" ? 38 : 24),
       ),
     );
-    const related = visibleEdges
-      .filter((edge) => edge.source === entity.id || edge.target === entity.id)
-      .map((edge) => entityById.get(edge.source === entity.id ? edge.target : edge.source))
-      .filter(Boolean);
+    const related = graph.canvasRelatedById.get(entity.id) || [];
     const select = () => selectMapNode(entity, related);
     group.addEventListener("click", select);
     group.addEventListener("keydown", (event) => {
@@ -12026,16 +12163,7 @@ function renderTrendMap() {
   });
   replaceChildren(byId("map-canvas"), [svg]);
   if (selectedFromUrl) {
-    const related = corpus.edges
-      .filter(
-        (edge) => edge.source === selectedFromUrl.id || edge.target === selectedFromUrl.id,
-      )
-      .map((edge) =>
-        entityById.get(
-          edge.source === selectedFromUrl.id ? edge.target : edge.source,
-        ),
-      )
-      .filter(Boolean);
+    const related = graph.allRelatedById.get(selectedFromUrl.id) || [];
     selectMapNode(selectedFromUrl, related);
   }
 }
@@ -12934,21 +13062,21 @@ function bindEvents() {
       }
       setView(view);
       try {
-        if (view === "today" && state.todayDate === "all" && !state.fullDataLoaded && !state.searchData) {
+        if (view === "today" && state.todayDate === "all" && !freshSearchData()) {
           await ensureSearchData();
         }
+        else if (view === "today") await ensureDataForState();
         else if (view === "trends") await ensureTrendsData();
-        // A trends response can supersede an in-flight /data/radar.json fetch
-        // while the relationship explorer is open. The <details> element never
-        // closed, so no toggle event fires again and the explorer would stay
-        // empty on return. Re-run the state gate here: it re-requests the full
-        // corpus when the open disclosure still needs it and does nothing when
-        // Explore is entered with the canvas collapsed, keeping lazy loading.
+        // If the relationship explorer was left open on an earlier visit and
+        // its graph request failed or was superseded, no toggle event fires
+        // again on return. Re-run the state gate here: it loads radar-graph
+        // only when the open disclosure (or ?entity=) needs it and does
+        // nothing when Explore is entered with the canvas collapsed.
         else if (view === "map") await ensureDataForState();
       } catch (error) {
         console.error(error);
         if (navigationSequence !== viewNavigationSequence) return;
-        if (view === "today" && state.todayDate === "all" && !state.fullDataLoaded && !state.searchData) {
+        if (view === "today" && state.todayDate === "all" && !freshSearchData()) {
           clearTodayResultsForLoadError();
           const notice = byId("today-load-error");
           notice.hidden = false;
@@ -13082,25 +13210,34 @@ function bindEvents() {
   });
   byId("today-date").addEventListener("change", async (event) => {
     // A newer date or range must also supersede a pending Trends-day load.
-    viewNavigationSequence += 1;
-    const previousDate = state.todayRenderedDate || state.todayDate;
+    const pickerSequence = ++viewNavigationSequence;
+    const pickerRevision = payloadRevision();
+    const pickerRefreshSequence = successfulDataRefreshSequence;
     const selectedDate = event.target.value;
     state.todayDate = selectedDate;
     const notice = byId("today-load-error");
     notice.hidden = false;
     notice.textContent = t("Loading observations…");
+    const ownsRequest = () =>
+      pickerSequence === viewNavigationSequence
+      && pickerRevision === payloadRevision()
+      && pickerRefreshSequence === successfulDataRefreshSequence
+      && state.todayDate === selectedDate;
     try {
       await ensureDataForState();
     } catch (error) {
       console.error(error);
-      if (state.todayDate === selectedDate) {
-        state.todayDate = previousDate;
-        byId("today-date").value = previousDate;
-        notice.textContent = t("Historical data could not be loaded. Select the range again to retry.");
+      if (ownsRequest()) {
+        // Keep the failed date or window selected so Refresh retries it
+        // instead of silently clearing the error against Latest (#1608).
+        byId("today-date").value = selectedDate;
+        clearTodayResultsForLoadError();
+        notice.hidden = false;
+        notice.textContent = t("Historical data could not be loaded. Refresh to retry.");
       }
       return;
     }
-    if (state.todayDate !== selectedDate) return;
+    if (!ownsRequest()) return;
     notice.hidden = true;
     renderToday();
   });
@@ -13470,24 +13607,23 @@ function compatibleDashboard(data) {
   return data?.schema_version === 2 && Array.isArray(data.days) && data.days.length > 0;
 }
 
-function stateNeedsFullData() {
-  if (state.fullDataLoaded) return false;
-  if (state.view === "map" && (byId("relationship-explorer")?.open || state.entity)) return true;
-  // The bootstrap payload carries the default release window only
-  // (snapshots.py); a leaderboard address naming another one needs the corpus.
-  const latest = latestReleasesPayload();
-  if (
-    state.view === "leaderboard"
-    && state.lmode !== "adoption"
-    && latest
-    && state.lwindow
-    && !latest.windows?.[state.lwindow]
-  ) return true;
-  return state.view === "today" && Boolean(
-    (state.todayDate
-      && state.todayDate !== state.data?.latest_date
-      && state.todayDate !== "all"
-      && !TODAY_WINDOWS[state.todayDate])
+function stateNeedsDayData() {
+  const date = state.todayDate;
+  if (state.view !== "today" || !date || todayIsMultiDate()) return false;
+  if (!state.data?.facets?.dates?.includes(date)) return false;
+  if (freshDayData(date)) return false;
+  // A newer Trends response can advance latest_date without evidence_items;
+  // check whether the active day actually carries evidence rather than
+  // assuming latest_date always has it (#1608).
+  const loadedDay = state.data.days.find((entry) => entry.date === date);
+  return !dayHasEvidenceItems(loadedDay);
+}
+
+function stateNeedsGraphData() {
+  return Boolean(
+    state.view === "map"
+    && (byId("relationship-explorer")?.open || state.entity)
+    && !freshGraphData()
   );
 }
 
@@ -13495,67 +13631,135 @@ function stateNeedsSearchData() {
   return Boolean(
     state.view === "today"
     && state.todayDate === "all"
-    && !state.fullDataLoaded
-    && !state.searchData
+    && !freshSearchData()
   );
 }
 
-// A 30, 60 or 90 day window needs only its own file, not the full archive.
+// A 30, 60 or 90 day window needs only its own file, never the monolith.
 function stateNeedsWindowData() {
   return Boolean(
     state.view === "today"
-    && !state.fullDataLoaded
     && TODAY_WINDOWS[state.todayDate]
     && !freshWindowData(state.todayDate)
   );
 }
 
+async function ensureDayData(date = state.todayDate, cache = "default") {
+  if (!date || date === "all" || TODAY_WINDOWS[date]) return state.data;
+  if (cache === "default") {
+    if (freshDayData(date)) return state.data;
+    const loadedDay = state.data?.days?.find((entry) => entry.date === date);
+    if (dayHasEvidenceItems(loadedDay)) return state.data;
+  }
+  const revision = payloadRevision();
+  const promiseKey = `${date}\u0000${revision}`;
+  if (!state.dayPromises[promiseKey]) {
+    state.dayPromises[promiseKey] = (async () => {
+      try {
+        const data = await trackLoad("Loading this day…", ["today"], async () => {
+          const response = await fetch(`/data/days/${date}.json.gz${revisionQuery(revision)}`, { cache });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return readSearchShard(response);
+        });
+        if (
+          data?.schema_version !== 2
+          || !payloadMatchesBuild(data, revision)
+          || data.date !== date
+          || data.day?.date !== date
+          || !Array.isArray(data.day?.evidence_items)
+        ) {
+          throw new Error("Historical day file does not match the loaded build");
+        }
+        // Only write if this response still belongs to the active revision, so
+        // a late revision-A response cannot evict fresh revision-B data (#1608).
+        if (payloadRevision() === revision) {
+          state.dayData[date] = data;
+          state.observations = null;
+        }
+      } finally {
+        delete state.dayPromises[promiseKey];
+      }
+    })();
+  }
+  await state.dayPromises[promiseKey];
+  return state.data;
+}
+
+async function ensureGraphData(cache = "default") {
+  if (freshGraphData() && cache === "default") return state.graphData;
+  const revision = payloadRevision();
+  if (!state.graphPromise || state.graphPromise.revision !== revision) {
+    const promise = (async () => {
+      try {
+        const data = await trackLoad("Loading relationship graph…", ["map"], async () => {
+          const response = await fetch(`/data/radar-graph.json.gz${revisionQuery(revision)}`, { cache });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return readSearchShard(response);
+        });
+        if (
+          data?.schema_version !== 2
+          || !payloadMatchesBuild(data, revision)
+          || !Array.isArray(data.corpus?.entities)
+          || !Array.isArray(data.corpus?.edges)
+        ) {
+          throw new Error("Relationship graph file does not match the loaded build");
+        }
+        if (payloadRevision() === revision) {
+          state.graphData = indexGraphPayload(data);
+        }
+        return state.graphData;
+      } finally {
+        if (state.graphPromise === promise) state.graphPromise = null;
+      }
+    })();
+    promise.revision = revision;
+    state.graphPromise = promise;
+  }
+  return state.graphPromise;
+}
+
 async function ensureWindowData(cache = "default") {
   const key = state.todayDate;
-  if (!TODAY_WINDOWS[key] || state.fullDataLoaded) return state.data;
+  if (!TODAY_WINDOWS[key]) return state.data;
   if (freshWindowData(key) && cache === "default") return state.data;
-  if (!state.windowPromises[key]) {
-    state.windowPromises[key] = (async () => {
+  const revision = payloadRevision();
+  const promiseKey = `${key}\u0000${revision}`;
+  if (!state.windowPromises[promiseKey]) {
+    state.windowPromises[promiseKey] = (async () => {
       try {
         const data = await trackLoad("Loading this window…", ["today"], async () => {
-          const response = await fetch(`/data/radar-window-${key}.json`, { cache });
+          const response = await fetch(`/data/radar-window-${key}.json${revisionQuery(revision)}`, { cache });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           return response.json();
         });
-        // A window file from another build than the page's own would list a
-        // different range. Use the full archive rather than a mixed view.
         if (
-          data?.generated_at !== state.data.generated_at
+          !payloadMatchesBuild(data, revision)
           || data?.latest_date !== state.data.latest_date
           || !Array.isArray(data.days)
         ) {
           throw new Error("Window file does not match the loaded snapshot");
         }
-        state.windowData[key] = data;
-        state.observations = null;
-      } catch (error) {
-        // An older deploy has no window file; the full archive still answers.
-        console.warn(error);
-        await ensureFullData(cache);
+        if (payloadRevision() === revision) {
+          state.windowData[key] = data;
+          state.observations = null;
+        }
       } finally {
-        delete state.windowPromises[key];
+        delete state.windowPromises[promiseKey];
       }
     })();
   }
-  await state.windowPromises[key];
+  await state.windowPromises[promiseKey];
   return state.data;
 }
 
 function stateNeedsTrendsData() {
-  if (state.trendsDataLoaded || state.fullDataLoaded) return false;
+  if (state.trendsDataLoaded) return false;
   return state.view === "trends";
 }
 
 // What each dashboard payload is called while it downloads, and which views
-// wait on it. The full archive is the large one: a reader's first homepage
-// search or an All-dates pick waits on it (issue #1128).
+// wait on it (#1128, #1608). Every browser route uses its own bounded payload.
 const DASHBOARD_LOADS = {
-  "/data/radar.json": ["Loading the full archive…", ["today", "map", "leaderboard", "trends"]],
   "/data/radar-search.json": ["Loading search results…", ["today"]],
   "/data/radar-trends.json": ["Loading trends…", ["trends"]],
   "/data/radar-bootstrap.json": ["Loading the latest scan…", null],
@@ -13570,18 +13774,11 @@ function fetchDashboardJson(path, cache) {
   });
 }
 
-async function fetchDashboardPayload(path, cache, requestSequence, fullPayload) {
+async function fetchDashboardPayload(path, cache, requestSequence) {
   const data = await fetchDashboardJson(path, cache);
   if (!compatibleDashboard(data)) throw new Error("No compatible snapshots");
-  const applied = applyDashboardData(data, requestSequence, fullPayload);
-  if (!applied && fullPayload && !state.fullDataLoaded) {
-    // A later bootstrap refresh won the response race. It cannot satisfy the
-    // caller that requested history, so fail visibly and let route navigation
-    // load the generated page instead of rendering a full-data view from one
-    // bootstrap day.
-    throw new Error("Full data request was superseded by a bootstrap response");
-  }
-  if (!applied && !fullPayload && stateNeedsTrendsData() && !state.trendsDataLoaded) {
+  const applied = applyDashboardData(data, requestSequence);
+  if (!applied && stateNeedsTrendsData() && !state.trendsDataLoaded) {
     throw new Error("Trends data request was superseded by a bootstrap response");
   }
   if (applied) renderTodayDateOptions();
@@ -13589,11 +13786,11 @@ async function fetchDashboardPayload(path, cache, requestSequence, fullPayload) 
 }
 
 async function ensureTrendsData(cache = "default") {
-  if (state.fullDataLoaded || state.trendsDataLoaded) return state.data;
+  if (state.trendsDataLoaded) return state.data;
   if (state.trendsDataPromise) return state.trendsDataPromise;
   const requestSequence = ++nextDashboardRequestSequence;
   state.trendsDataPromise = (async () => {
-    return fetchDashboardPayload("/data/radar-trends.json", cache, requestSequence, false);
+    return fetchDashboardPayload("/data/radar-trends.json", cache, requestSequence);
   })();
   try {
     return await state.trendsDataPromise;
@@ -13602,45 +13799,38 @@ async function ensureTrendsData(cache = "default") {
   }
 }
 
-async function ensureFullData(cache = "default") {
-  if (state.fullDataLoaded) return state.data;
-  if (state.fullDataPromise) return state.fullDataPromise;
-  const requestSequence = ++nextDashboardRequestSequence;
-  state.fullDataPromise = (async () => {
-    return fetchDashboardPayload("/data/radar.json", cache, requestSequence, true);
-  })();
-  try {
-    return await state.fullDataPromise;
-  } finally {
-    state.fullDataPromise = null;
-  }
-}
-
 async function ensureSearchData(cache = "default") {
-  if (state.fullDataLoaded || state.searchData) return state.searchData;
-  if (state.searchDataPromise) return state.searchDataPromise;
-  state.searchDataPromise = (async () => {
-    const data = await fetchDashboardJson("/data/radar-search.json", cache);
-    if (
-      data?.schema_version !== 2
-      || data.generated_at !== state.data?.generated_at
-      || !Number.isInteger(data.row_count)
-    ) {
-      throw new Error("No compatible search index");
-    }
-    byId("today-load-error").hidden = true;
-    // The full archive may have landed while this request was in flight; it
-    // already answers All dates, so keeping the index too would hold both.
-    if (state.fullDataLoaded) return null;
-    state.searchData = decodeSearchIndex(data);
-    state.observations = null;
-    return state.searchData;
-  })();
-  try {
-    return await state.searchDataPromise;
-  } finally {
-    state.searchDataPromise = null;
+  if (freshSearchData() && cache === "default") return state.searchData;
+  const revision = payloadRevision();
+  if (!state.searchDataPromise || state.searchDataPromise.revision !== revision) {
+    const promise = (async () => {
+      try {
+        const data = await trackLoad("Loading search results…", ["today"], async () => {
+          const response = await fetch(`/data/radar-search.json${revisionQuery(revision)}`, { cache });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        });
+        if (
+          data?.schema_version !== 2
+          || !payloadMatchesBuild(data, revision)
+          || !Number.isInteger(data.row_count)
+        ) {
+          throw new Error("No compatible search index");
+        }
+        if (payloadRevision() === revision) {
+          byId("today-load-error").hidden = true;
+          state.searchData = decodeSearchIndex(data);
+          state.observations = null;
+        }
+        return state.searchData;
+      } finally {
+        if (state.searchDataPromise === promise) state.searchDataPromise = null;
+      }
+    })();
+    promise.revision = revision;
+    state.searchDataPromise = promise;
   }
+  return state.searchDataPromise;
 }
 
 // Archive-wide search reads a sharded index instead of one file holding every
@@ -13653,7 +13843,7 @@ const SEARCH_VERIFY_LIMIT = 24;
 const SEARCH_TYPING_PAUSE_MS = 150;
 
 function searchIndexActive() {
-  return Boolean(state.searchData && state.todayDate === "all" && !state.fullDataLoaded);
+  return Boolean(freshSearchData() && state.todayDate === "all");
 }
 
 function decodeSearchIndex(data) {
@@ -13678,6 +13868,7 @@ function decodeSearchIndex(data) {
   });
   return {
     generated_at: data.generated_at,
+    payload_revision: data.payload_revision,
     latest_date: data.latest_date,
     base: data.base,
     rowShardSize: data.row_shard_size,
@@ -13882,26 +14073,23 @@ function waitForSearchIndex(promise, options) {
 }
 
 async function ensureDataForState() {
-  if (stateNeedsFullData()) await ensureFullData();
+  if (stateNeedsDayData()) await ensureDayData();
+  else if (stateNeedsGraphData()) await ensureGraphData();
   else if (stateNeedsSearchData()) await ensureSearchData();
   else if (stateNeedsWindowData()) await ensureWindowData();
   else if (stateNeedsTrendsData()) await ensureTrendsData();
 }
 
-// The refresh control revalidates the payload the current route requires. A
-// failed first attempt at Trends, Explore, or a historical Today URL must retry
-// the full corpus; accepting a fresh bootstrap there would clear the warning
-// while leaving the route incomplete.
+// The refresh control revalidates the payload the current route requires
+// (#1608). A failed first attempt at Trends, Explore, or a historical Today
+// URL retries its dedicated bounded payload — never monolithic radar.json.
 async function refreshData() {
   const requestSequence = ++nextDashboardRequestSequence;
   try {
-    const needsFullPayload = state.fullDataLoaded || stateNeedsFullData();
-    const needsTrendsPayload = !needsFullPayload && state.view === "trends";
-    const path = needsFullPayload
-      ? "/data/radar.json"
-      : needsTrendsPayload
-        ? "/data/radar-trends.json"
-        : "/data/radar-bootstrap.json";
+    const needsTrendsPayload = state.view === "trends";
+    const path = needsTrendsPayload
+      ? "/data/radar-trends.json"
+      : "/data/radar-bootstrap.json";
     const [label, views] = DASHBOARD_LOADS[path];
     const data = await trackLoad(label, views, async () => {
       const response = await fetch(path, { cache: "reload" });
@@ -13909,15 +14097,24 @@ async function refreshData() {
       return response.json();
     });
     if (!compatibleDashboard(data)) throw new Error("No compatible snapshots");
-    if (!applyDashboardData(data, requestSequence, path === "/data/radar.json")) return;
-    if (state.searchData && state.searchData.generated_at !== state.data.generated_at) {
+    if (!applyDashboardData(data, requestSequence)) return;
+    if (state.searchData && !freshSearchData()) {
       state.searchData = null;
       state.observations = null;
+    }
+    if (state.graphData && !freshGraphData()) {
+      state.graphData = null;
+    }
+    for (const date of Object.keys(state.dayData)) {
+      if (!freshDayData(date)) delete state.dayData[date];
+    }
+    for (const key of Object.keys(state.windowData)) {
+      if (!freshWindowData(key)) delete state.windowData[key];
     }
     if (!validTodayDate()) {
       state.todayDate = state.data.latest_date;
     }
-    if (state.view === "today" && state.todayDate === "all" && !state.fullDataLoaded) {
+    if (state.view === "today" && state.todayDate === "all") {
       const previousSearchData = state.searchData;
       const previousObservations = state.observations;
       const previousObservationsSource = state.observationsSource;
@@ -13929,13 +14126,19 @@ async function refreshData() {
         state.observationsSource = previousObservationsSource;
         throw error;
       });
+    } else if (state.view === "today" && TODAY_WINDOWS[state.todayDate]) {
+      await ensureWindowData("reload");
+    } else if (
+      state.view === "today"
+      && state.todayDate
+      && state.todayDate !== state.data.latest_date
+    ) {
+      await ensureDayData(state.todayDate, "reload");
+    } else if (state.view === "map" && (byId("relationship-explorer")?.open || state.entity)) {
+      await ensureGraphData("reload");
+    } else if (stateNeedsTrendsData()) {
+      await ensureTrendsData("reload");
     }
-    // Re-evaluate against the payload just received. This is normally a no-op,
-    // but guarantees the error is not retired if a future bootstrap shape lacks
-    // data a URL-backed state needs.
-    if (stateNeedsFullData()) await ensureFullData("reload");
-    else if (state.view === "today" && TODAY_WINDOWS[state.todayDate]) await ensureWindowData("reload");
-    else if (stateNeedsTrendsData()) await ensureTrendsData("reload");
     // A catalog that failed, or arrived without what the Trends direction
     // table needs (taxonomy, crawl anchor), is fetched again on Refresh, so
     // the table can recover rather than keep the failure.
@@ -13959,6 +14162,7 @@ async function refreshData() {
     // between views built from the payload that failed, and a boot that threw
     // never settled the date filter, so a view can come up empty and look fine.
     successfulDataRefreshSequence += 1;
+    byId("today-load-error").hidden = true;
     byId("error-state").hidden = true;
   } catch (error) {
     console.error(error);
@@ -14020,11 +14224,11 @@ async function initialize() {
       return response.json();
     });
     if (!compatibleDashboard(data)) throw new Error("No compatible snapshots");
-    if (!applyDashboardData(data, requestSequence, false)) return;
-    await ensureDataForState();
+    if (!applyDashboardData(data, requestSequence)) return;
     if (!validTodayDate()) {
       state.todayDate = state.data.latest_date;
     }
+    await ensureDataForState();
     renderTodayDateOptions();
     syncLeaderboardNav();
     setView(state.view, false);
@@ -14057,7 +14261,8 @@ async function initialize() {
     if (
       initializationWasSuperseded
       && compatibleDashboard(state.data)
-      && !stateNeedsFullData()
+      && !stateNeedsDayData()
+      && !stateNeedsGraphData()
       && !stateNeedsSearchData()
       && !stateNeedsWindowData()
     ) {
@@ -14088,6 +14293,13 @@ async function initialize() {
       // The direction table needs only its catalog, so it is tried even when
       // the page's own data failed; if the catalog fails too, the seed stays.
       renderDirectionTrends();
+    }
+    // On a direct /explore/?entity=... permalink whose initial graph load failed
+    // after bootstrap succeeded, bind the disclosure and show an inline Retry
+    // button so the reader can recover in-page without leaving Explore (#1608).
+    if (survivor?.id === "map-view" && compatibleDashboard(state.data) && stateNeedsGraphData()) {
+      renderTrendMap();
+      renderExploreGraphError(byId("relationship-explorer"), () => refreshData());
     }
     const banner = byId("error-state");
     banner.hidden = false;

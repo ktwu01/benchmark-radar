@@ -18,7 +18,7 @@ const observation = (date, id = date) => ({
   title: 'agent benchmark', summary: '', categories: [],
 });
 let observations = [observation('2026-09-07'), observation('2026-09-06'), observation('2026-08-08', 'repeated'), observation('2026-08-09', 'repeated'), observation('2026-08-07'), observation('2026-07-09'), observation('2026-07-08')];
-const dateNames = ['todayDateRange', 'todayIsMultiDate', 'validTodayDate', 'filteredObservations', 'observationRecordKey', 'latestObservationsByRecord', 'observationAttention', 'eventTimestamp', 'isRelease', 'sortObservations', 'compareCodeUnits', 'searchIndexActive'];
+const dateNames = ['todayDateRange', 'todayIsMultiDate', 'validTodayDate', 'payloadRevision', 'payloadMatchesBuild', 'freshSearchData', 'filteredObservations', 'observationRecordKey', 'latestObservationsByRecord', 'observationAttention', 'eventTimestamp', 'isRelease', 'sortObservations', 'compareCodeUnits', 'searchIndexActive'];
 const dates = new Function('state', 'allObservations', `${source.match(/const TODAY_WINDOWS = .*;/)[0]}\n${dateNames.map(fn).join('\n')}\nreturn {${dateNames.join(',')}};`)(state, () => observations);
 assert.deepEqual(dates.todayDateRange(), {start:'2026-08-08',end:'2026-09-06'});
 assert.equal(dates.validTodayDate(), true);
@@ -94,11 +94,10 @@ observations = [
 ];
 assert.deepEqual(dates.filteredObservations().map(r=>r.source_id), ['utc','offset']);
 
-// Issue #1058: a 30, 60 or 90 day window reads its own file, which holds each
-// record once. It must list exactly the rows the full archive lists, in the
-// same order, and the archive takes over once it has loaded.
+// Issue #1058 / #1608: a 30, 60 or 90 day window reads its own file, which
+// holds each record once; single historical dates read per-day payloads.
 {
-  const names = ['todayDateRange', 'todayIsMultiDate', 'observationDays', 'allObservations', 'sortObservations', 'releaseAgeHours', 'releaseRank', 'isRelease', 'filteredObservations', 'observationRecordKey', 'latestObservationsByRecord', 'observationAttention', 'eventTimestamp', 'stateNeedsFullData', 'stateNeedsWindowData', 'freshWindowData', 'latestReleasesPayload', 'compareCodeUnits', 'searchIndexActive'];
+  const names = ['todayDateRange', 'todayIsMultiDate', 'dayHasEvidenceItems', 'observationDays', 'allObservations', 'sortObservations', 'releaseAgeHours', 'releaseRank', 'isRelease', 'filteredObservations', 'observationRecordKey', 'latestObservationsByRecord', 'observationAttention', 'eventTimestamp', 'payloadRevision', 'payloadMatchesBuild', 'freshDayData', 'freshSearchData', 'stateNeedsDayData', 'stateNeedsWindowData', 'freshWindowData', 'latestReleasesPayload', 'compareCodeUnits', 'searchIndexActive'];
   const consts = ['const TODAY_WINDOWS = .*;', 'const RELEASE_FRESH_HOURS = .*;', 'const RELEASE_RECENT_HOURS = .*;'].map((pattern) => source.match(new RegExp(pattern))[0]).join('\n');
   const row = (id, extra = {}) => ({source: 'Hugging Face', source_id: id, title: id, summary: '', categories: [], event_kind: 'released', total_score: 50, ...extra});
   const day = (date, evidence, attention = []) => ({date, generated_at: `${date}T06:00:00Z`, selection: {recommendation_score: 40, minimum_score: 20}, evidence_items: evidence, attention: {observations: attention}});
@@ -109,55 +108,57 @@ assert.deepEqual(dates.filteredObservations().map(r=>r.source_id), ['utc','offse
     day('2026-10-02', [row('seen-twice', {total_score: 61}), row('seen-twice', {total_score: 70}), row('fresh', {metrics: {downloads: 3}}), row('moved', {event_kind: 'updated'})], [{source: 'Hacker News', source_id: 'h1', observation_id: 'obs-1', title: 'h1', event_kind: 'discussed', metrics: {points: 9}}]),
   ];
   // What the build keeps: a record leaves every day older than its latest one.
-  const windowFile = {generated_at: 'build-1', latest_date: '2026-10-02', days: [
+  const windowFile = {generated_at: 'build-1', payload_revision: 'rev-1', latest_date: '2026-10-02', days: [
     day('2026-09-20', [row('only-old'), row('moved')]),
     day('2026-09-30', []),
     day('2026-10-02', [row('seen-twice', {total_score: 61}), row('seen-twice', {total_score: 70}), row('fresh', {metrics: {downloads: 3}}), row('moved', {event_kind: 'updated'})], [{source: 'Hacker News', source_id: 'h1', observation_id: 'obs-1', title: 'h1', event_kind: 'discussed', metrics: {points: 9}}]),
   ]};
-  const windowState = {view: 'today', todayDate: '30d', todaySort: 'attention', q: '', source: '', kind: '', category: '', organization: '', event: '', fullDataLoaded: false, observations: null, observationsSource: null, windowData: {}, data: {generated_at: 'build-1', latest_date: '2026-10-02', days: [archive[3]], facets: {dates: []}}};
+  const windowState = {view: 'today', todayDate: '30d', todaySort: 'attention', q: '', source: '', kind: '', category: '', organization: '', event: '', observations: null, observationsSource: null, dayData: {}, windowData: {}, data: {generated_at: 'build-1', payload_revision: 'rev-1', latest_date: '2026-10-02', days: [archive[3]], facets: {dates: ['2026-08-01', '2026-09-20', '2026-09-30', '2026-10-02']}}};
   const windowApi = new Function('state', `${consts}\n${names.map(fn).join('\n')}\nreturn {${names.join(',')}};`)(windowState);
   const listed = () => windowApi.filteredObservations().map((r) => `${r.source_id}:${r.snapshot_date}:${r.total_score ?? ''}`);
   for (const sort of ['attention', 'newest']) {
     windowState.todaySort = sort;
-    windowState.fullDataLoaded = true; windowState.data.days = archive; windowState.observations = null;
+    windowState.windowData = {}; windowState.data.days = archive; windowState.observations = null;
     const fromArchive = listed();
-    windowState.fullDataLoaded = false; windowState.data.days = [archive[3]]; windowState.windowData = {'30d': windowFile}; windowState.observations = null;
+    windowState.data.days = [archive[3]]; windowState.windowData = {'30d': windowFile}; windowState.observations = null;
     assert.deepEqual(listed(), fromArchive, `${sort}: the window file lists the archive's rows`);
   }
   assert.deepEqual(listed().filter((r) => r.startsWith('seen-twice')), ['seen-twice:2026-10-02:70'], 'the highest-ranked same-day row is the one shown');
   // A filter runs before the latest sighting is chosen, so a record released
   // earlier and updated since still lists under Released.
   windowState.event = 'released';
-  windowState.fullDataLoaded = true; windowState.data.days = archive; windowState.observations = null;
+  windowState.windowData = {}; windowState.data.days = archive; windowState.observations = null;
   const releasedFromArchive = listed();
-  windowState.fullDataLoaded = false; windowState.data.days = [archive[3]]; windowState.observations = null;
+  windowState.data.days = [archive[3]]; windowState.windowData = {'30d': windowFile}; windowState.observations = null;
   assert.deepEqual(listed(), releasedFromArchive, 'the Released filter lists the same rows from the window file');
   assert.equal(listed().some((r) => r.startsWith('moved:2026-09-20')), true, 'a record released then updated stays under Released');
   windowState.event = '';
   assert.equal(listed().some((r) => r.startsWith('outside')), false, 'a row outside the window stays out');
 
-  // A window needs its own file, not the archive; every other date still needs the archive.
+  // A window needs its own file; a listed historical date needs its per-day file.
   windowState.windowData = {};
-  assert.equal(windowApi.stateNeedsFullData(), false);
+  assert.equal(windowApi.stateNeedsDayData(), false);
   assert.equal(windowApi.stateNeedsWindowData(), true);
   windowState.windowData = {'30d': windowFile};
   assert.equal(windowApi.stateNeedsWindowData(), false);
-  // A file from another build is not used, and is fetched again: after a
-  // refresh brings a newer crawl of the same day, and after another window loads.
-  windowState.data.generated_at = 'build-2';
+  // A file from another build is not used, and is fetched again.
+  windowState.data.payload_revision = 'rev-2';
   assert.equal(windowApi.freshWindowData('30d'), null);
   assert.equal(windowApi.stateNeedsWindowData(), true);
   assert.equal(windowApi.observationDays(), windowState.data.days, 'a stale window file is not listed');
-  windowState.data.generated_at = 'build-1';
+  windowState.data.payload_revision = 'rev-1';
   windowState.todayDate = 'all';
-  assert.equal(windowApi.stateNeedsFullData(), false);
+  assert.equal(windowApi.stateNeedsDayData(), false);
   assert.equal(windowApi.stateNeedsWindowData(), false);
   windowState.todayDate = '2026-09-20';
-  assert.equal(windowApi.stateNeedsFullData(), true);
-  // Once the archive is loaded it serves the window, and the cached rows follow it.
-  windowState.todayDate = '30d'; windowState.fullDataLoaded = true; windowState.data.days = archive;
-  assert.equal(windowApi.stateNeedsWindowData(), false);
-  assert.equal(windowApi.observationDays(), archive);
+  assert.equal(windowApi.stateNeedsDayData(), true);
+  windowState.dayData = {'2026-09-20': {schema_version: 2, generated_at: 'build-1', payload_revision: 'rev-1', date: '2026-09-20', day: archive[1]}};
+  assert.equal(windowApi.stateNeedsDayData(), false);
+  assert.deepEqual(windowApi.observationDays(), [archive[1]]);
+  // A historical edit changes payload_revision even if generated_at is unchanged.
+  windowState.data.payload_revision = 'rev-2';
+  assert.equal(windowApi.freshDayData('2026-09-20'), null);
+  assert.equal(windowApi.stateNeedsDayData(), true);
 }
 
 const summary = (display_max, numeric_count=1) => ({display_max,numeric_count,display_multiplier:1,raw_min:display_max,raw_max:display_max});

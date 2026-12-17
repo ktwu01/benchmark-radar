@@ -104,15 +104,22 @@ globalThis.hideDayTooltip = () => {};
 globalThis.showDayTooltip = () => {};
 globalThis.toggleLang = () => {};
 
-let releaseFullResponse;
+let releaseDayResponse;
 let failSearch = false;
+const encodePayload = (obj) => {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  return { ok: true, status: 200, arrayBuffer: async () => bytes.buffer };
+};
 globalThis.fetch = (path) => {
+  if (path.startsWith("/data/radar.json")) {
+    throw new Error(`Monolithic archive must never be fetched: ${path}`);
+  }
   // Trends also reads the catalog index for its research-direction table
   // (#420); an empty catalog keeps that table out of this navigation test.
   if (path === "/data/benchmark-index.json") {
     return Promise.resolve({ ok: true, status: 200, json: async () => ({ benchmarks: [] }) });
   }
-  if (path === "/data/radar-search.json") {
+  if (path.startsWith("/data/radar-search.json")) {
     if (failSearch) return Promise.reject(new Error("offline"));
     return Promise.resolve({
       ok: true,
@@ -120,6 +127,7 @@ globalThis.fetch = (path) => {
       json: async () => ({
         schema_version: 2,
         generated_at: state.data?.generated_at,
+        payload_revision: state.data?.payload_revision,
         row_count: 0,
         base: "search/test",
         row_shard_size: 32,
@@ -129,24 +137,40 @@ globalThis.fetch = (path) => {
       }),
     });
   }
-  if (path !== "/data/radar.json") throw new Error(`Unexpected fetch path: ${path}`);
-  return new Promise((resolve) => {
-    releaseFullResponse = () => resolve({
+  if (path.startsWith("/data/radar-window-")) {
+    return Promise.resolve({
       ok: true,
       status: 200,
       json: async () => ({
         schema_version: 2,
+        generated_at: state.data?.generated_at,
+        payload_revision: state.data?.payload_revision,
         latest_date: "2026-09-05",
         days: [
-          { date: "2026-07-23", evidence_items: [], attention: { observations: [] } },
           { date: "2026-08-20", evidence_items: [], attention: { observations: [] } },
           { date: "2026-09-05", evidence_items: [], attention: { observations: [] } },
         ],
-        facets: { dates: ["2026-07-23", "2026-08-20", "2026-09-05"], categories: [] },
-        corpus: { entities: [], edges: [], aggregates: {} },
       }),
     });
-  });
+  }
+  const dayMatch = path.match(/^\/data\/days\/(\d{4}-\d{2}-\d{2})\.json\.gz/);
+  if (dayMatch) {
+    const requestedDate = dayMatch[1];
+    const body = {
+      schema_version: 2,
+      generated_at: state.data?.generated_at,
+      payload_revision: state.data?.payload_revision,
+      date: requestedDate,
+      day: { date: requestedDate, evidence_items: [], attention: { observations: [] } },
+    };
+    if (requestedDate === "2026-07-23") {
+      return new Promise((resolve) => {
+        releaseDayResponse = () => resolve(encodePayload(body));
+      });
+    }
+    return Promise.resolve(encodePayload(body));
+  }
+  throw new Error(`Unexpected fetch path: ${path}`);
 };
 
 const start = source.indexOf("const state = {");
@@ -164,19 +188,21 @@ globalThis.renderToday = () => {
 globalThis.__harness = {
   state,
   renderTrends,
-  ensureFullData,
+  ensureDayData,
   ensureSearchData,
   bindEvents,
 };
 `;
 new Function(harness)();
 
-const { state, renderTrends, ensureFullData, bindEvents } = globalThis.__harness;
+const { state, renderTrends, ensureDayData, bindEvents } = globalThis.__harness;
 // Use the production event handlers so the test also checks which user
 // actions invalidate a pending selection, without manually advancing a token.
 bindEvents();
 const initialData = {
   schema_version: 2,
+  generated_at: "2026-09-05T06:00:00Z",
+  payload_revision: "rev-test-1",
   latest_date: "2026-09-05",
   snapshot_count: 3,
   days: ["2026-07-23", "2026-08-20", "2026-09-05"].map((date) => (
@@ -200,16 +226,17 @@ for (const entry of ["column", "table"]) {
   for (const action of ["none", "today", "2026-08-20", "30d", "60d", "all", "search", "clear"]) {
     Object.assign(state, {
       data: structuredClone(initialData), view: "trends", todayDate: "2026-09-05",
-      todayRenderedDate: "2026-09-05", fullDataLoaded: false, trendsDataLoaded: true,
-      fullDataPromise: null, observations: null, q: "",
+      todayRenderedDate: "2026-09-05", dayData: {}, dayPromises: {},
+      windowData: {}, windowPromises: {}, searchData: null, searchDataPromise: null,
+      trendsDataLoaded: true, observations: null, q: "",
     });
-    releaseFullResponse = null;
+    releaseDayResponse = null;
     renderTrends();
     const trigger = entry === "column"
       ? getNode("trend-chart").children[0]
       : getNode("trend-table").children.at(-1).children[0].children[0];
     await trigger.dispatch("click", { preventDefault() {} });
-    if (!releaseFullResponse) throw new Error("Historical click did not start the full-data request");
+    if (!releaseDayResponse) throw new Error("Historical click did not start the per-day request");
 
     let selection;
     if (action === "today") {
@@ -226,8 +253,8 @@ for (const entry of ["column", "table"]) {
       selection = datePicker.dispatch("change", { target: datePicker });
     }
     const selectedBeforeResponse = state.todayDate;
-    releaseFullResponse();
-    await Promise.all([selection, ensureFullData()]);
+    releaseDayResponse();
+    await Promise.all([selection, ensureDayData("2026-07-23")]);
     await new Promise((resolve) => setTimeout(resolve, 0));
     scenarios.push({
       entry, action, selectedBeforeResponse, dateAfterResponse: state.todayDate,
@@ -242,7 +269,8 @@ Object.assign(state, {
   view: "today",
   todayDate: "all",
   todayRenderedDate: "sentinel",
-  fullDataLoaded: false,
+  dayData: {},
+  dayPromises: {},
   trendsDataLoaded: true,
   searchData: null,
   searchDataPromise: null,
