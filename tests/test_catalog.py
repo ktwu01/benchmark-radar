@@ -19,6 +19,7 @@ from benchmark_radar.catalog import (
     assign_slugs,
     https_url,
     normalize_snapshot,
+    record_key,
     slugify,
     write_catalog,
 )
@@ -1017,19 +1018,19 @@ def test_claire_exact_identity_links_are_reviewed_and_bidirectional(
     identity = load_identity(full_records, DEFAULT_IDENTITY_PATH)
 
     expected = {
-        "claire-radar:2608.05948": "opencompass:2574",
-        "claire-radar:2608.09548": "opencompass:2571",
+        "arxiv:2608.05948": "opencompass:2574",
+        "arxiv:2608.09548": "opencompass:2571",
         # Codex P2 on #1172: the registry's SWE Refactor Bench entry and the
         # Claire import are the same benchmark (arXiv:2608.23564).
-        "claire-radar:2608.23564": "model-reports:swe_refactor_bench",
+        "arxiv:2608.23564": "model-reports:swe_refactor_bench",
     }
     for left, right in expected.items():
         assert {row["key"] for row in identity.siblings_for(left)} == {right}
         assert {row["key"] for row in identity.siblings_for(right)} == {left}
         assert identity.siblings_for(left)[0]["relation"] == "equivalent"
-    assert identity.inheritance_for("claire-radar:2608.05948") is None
-    assert identity.inheritance_for("claire-radar:2608.09548") is None
-    assert identity.inheritance_for("claire-radar:2608.23564") is None
+    assert identity.inheritance_for("arxiv:2608.05948") is None
+    assert identity.inheritance_for("arxiv:2608.09548") is None
+    assert identity.inheritance_for("arxiv:2608.23564") is None
     assert identity.inheritance_for("model-reports:swe_refactor_bench") is None
 
 
@@ -1443,3 +1444,39 @@ def test_registry_audits_reach_the_catalog_record_index_and_shard() -> None:
     )
     assert shard["record"]["audits"] == record["audits"]
     json.dumps(shard)
+
+
+@pytest.mark.parametrize(
+    ("row", "expected"),
+    [
+        ({"benchmark_id": "2610.07423"}, "arxiv:2610.07423"),
+        ({"benchmark_id": "github:owner/repo"}, "github:owner/repo"),
+        ({"benchmark_id": "huggingface:org/data"}, "huggingface:org/data"),
+        (
+            {
+                "benchmark_id": "vendor-bench-2026",
+                "repo_url": "https://github.com/Kotlin/kotlin-swe-bench",
+            },
+            "github:kotlin/kotlin-swe-bench",
+        ),
+        (
+            {
+                "benchmark_id": "vendor-bench-2026",
+                "paper_url": "http://arxiv.org/abs/2605.00001v2",
+                "repo_url": "https://github.com/o/r",
+            },
+            "arxiv:2605.00001",
+        ),
+    ],
+)
+def test_claire_radar_records_are_named_after_their_own_link(row, expected):
+    # Issue #1589: the arXiv paper or GitHub repository names the record, not
+    # the importer that found it. Other sources keep their own prefix.
+    assert record_key("claire_radar", "claire-radar", row) == expected
+    assert record_key("llm_stats", "llm-stats", row) == f"llm-stats:{row['benchmark_id']}"
+
+
+def test_claire_radar_row_without_a_named_link_stops_the_build():
+    row = {"benchmark_id": "vendor-bench", "project_url": "https://example.org/bench"}
+    with pytest.raises(CatalogError, match="no arXiv, GitHub or Hugging Face link"):
+        record_key("claire_radar", "claire-radar", row)

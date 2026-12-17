@@ -22,6 +22,17 @@ records:
         url: https://aclanthology.org/2026.emnlp-main.1078/
       - label: "Dataset on Hugging Face (math800, code800)"
         url: https://huggingface.co/datasets/yucheng-du/recognition-refusal-misalignment
+  # The record's summary ends with the repository's address. Its README says that
+  # the repository documents the v1 harness, whose rankings the v2 report withdraws.
+  - source: DataCite
+    source_id: 10.5281/zenodo.24144843
+    requested_by: "The author, Sayan Chowdhury (GitHub user saynchowdhury), in the issue"
+    issue: 1558
+    links:
+      - label: "Official v2 research note"
+        url: https://kalarislabs.com/research/principalbench-v2-llm-orchestrator-benchmark
+      - label: "v1 archive (GitHub)"
+        url: https://github.com/KalarisLabs/Principal-Bench
   - source: GitHub
     source_id: Akramtaha98/AM-RAGBench-benchmark
     requested_by: "The author, Akram Taha Zeyad, by email on 2026-12-05"
@@ -99,3 +110,52 @@ records:
       andlinking adverse outcomes like cancer recurrence or postoperative
       bacterial infection to confounding variables ( Blood 2001;97:1180–95;
       Blood Rev 2007;21:327–48; Transfusion 1995;35:760–8, 2010;50:600–10).
+
+  - source: Hugging Face Papers
+    source_id: "2610.22444"
+    requested_by: "An author, Yizhe Zhang (GitHub: Zachary-Z21), in the issue"
+    issue: 1497
+    # The revised abstract, as the arXiv record now gives it (4,036
+    # occurrences across eight domains; 5.14% m-vIoU at the 10-minute horizon).
+    summary_was: >-
+      Spatio-Temporal Video Grounding (STVG) aims to jointly localize a target
+      in space and time given a natural-language query. Despite continued
+      advances, existing STVG benchmarks remain largely centered on localizing
+      targets through instance-specific descriptions, leaving them largely
+      decoupled from long-form reasoning increasingly emphasized in multimodal
+      large language models (MLLMs). In this paper, we introduce Event-STVG, a
+      task that shifts STVG from locating what is described toward event-level
+      reasoning by unifying long-form context, repeated-event reasoning, event
+      localization, role inference, and multi-target grounding. To facilitate
+      research on Event-STVG, we construct a large-scale benchmark comprising
+      4,016 annotated event occurrences across soccer and seven additional
+      domains. Experiments with state-of-the-art MLLMs reveal substantial
+      difficulty, with the strongest model achieving only 5.4% m-vIoU at the
+      10-minute horizon. Across domains, we consistently observe confusion
+      among repeated same-type events, spatial grounding bottlenecks, and rare
+      success in jointly grounding all required roles. Event-STVG establishes
+      a new challenge for visual understanding in MLLMs, calling for future
+      models that can jointly reason about complex events across space and
+      time. Code and annotations are available at
+      https://github.com/THU-KEG/EventSTVG
+    summary: >-
+      Spatio-Temporal Video Grounding (STVG) aims to jointly localize a target
+      in space and time given a natural-language query. Despite continued
+      advances, existing STVG benchmarks remain largely centered on localizing
+      targets through instance-specific descriptions, leaving them largely
+      decoupled from long-form reasoning increasingly emphasized in multimodal
+      large language models (MLLMs). In this paper, we introduce Event-STVG, a
+      task that shifts STVG from locating what is described toward event-level
+      reasoning by unifying long-form context, repeated-event disambiguation,
+      event localization, role inference, and multi-target grounding. To
+      facilitate research on Event-STVG, we construct a large-scale benchmark
+      comprising 4,036 annotated event occurrences across eight domains.
+      Experiments with state-of-the-art MLLMs reveal substantial difficulty,
+      with the strongest model achieving only 5.14% m-vIoU at the 10-minute
+      horizon. Across models, we observe declining target-hit rates in longer
+      contexts, divergent temporal and spatial grounding capabilities, and
+      persistent difficulties in semantic-role identification and complete
+      multi-role grounding. Event-STVG establishes a new challenge for visual
+      understanding in MLLMs, calling for future models that can jointly
+      reason about complex events across space and time. Code and annotations
+      are available at https://github.com/THU-KEG/EventSTVG

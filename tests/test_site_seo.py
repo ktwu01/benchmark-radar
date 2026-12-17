@@ -156,6 +156,29 @@ def test_structured_data_describes_a_searchable_site_and_a_dataset():
     assert dataset["includedInDataCatalog"]["@type"] == "DataCatalog"
 
 
+def test_homepage_links_the_project_to_its_paper_and_not_to_the_founders_profiles():
+    """Search engines read Organization.sameAs as other pages about the project (#1103)."""
+    html = Path("site/index.html").read_text(encoding="utf-8")
+    blocks = {
+        block["@type"]: block
+        for block in (
+            json.loads(chunk.split(">", 1)[1].split("</script>", 1)[0])
+            for chunk in html.split('type="application/ld+json"')[1:]
+        )
+    }
+    organization = blocks["Organization"]
+
+    # The arXiv number comes from citation.py, so it cannot drift from the paper
+    # the rest of the site asks readers to cite.
+    assert {ARXIV_URL, f"https://huggingface.co/papers/{ARXIV_ID}"} <= set(organization["sameAs"])
+    assert blocks["Dataset"]["citation"] == ARXIV_URL
+    # x.com, LinkedIn and Scholar describe a person, so none may name the project.
+    founder = organization["founder"]
+    assert founder["@type"] == "Person"
+    assert founder["sameAs"]
+    assert not {founder["url"], *founder["sameAs"]} & set(organization["sameAs"])
+
+
 def test_sitemap_lists_the_blog_with_a_per_brief_lastmod():
     """A brief from three weeks ago did not change when today's snapshot landed."""
     root = sitemap_tree(

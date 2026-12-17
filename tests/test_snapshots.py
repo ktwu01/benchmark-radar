@@ -516,6 +516,25 @@ def test_rebuild_can_publish_the_feed_from_the_same_snapshot_history(tmp_path, s
     ]
 
 
+def test_rebuild_names_a_written_record_page_in_every_file_search_reads(tmp_path, site_shell):
+    """A card links the address it is given, so the address must exist (#1450)."""
+    site = tmp_path / "site"
+    write_snapshot(radar_run(27), tmp_path / "snapshots")
+    site_shell(site)
+    rebuild_dashboard(
+        tmp_path / "snapshots", site / "data" / "radar.json", feed_output=site / "feed.xml"
+    )
+    data = site / "data"
+    window = json.loads((data / "radar-window-30d.json").read_text(encoding="utf-8"))
+    [day] = [json.loads(gzip.decompress(path.read_bytes())) for path in data.glob("days/*.gz")]
+    items = [item for found in [*window["days"], day["day"]] for item in found["evidence_items"]]
+    for path in data.glob("search/*/r/*.json.gz"):
+        items.extend(json.loads(gzip.decompress(path.read_bytes()))["rows"])
+    assert len(items) >= 3
+    for item in items:
+        assert (site / item["record_path"].strip("/") / "index.html").is_file()
+
+
 def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
     """The Pages build must publish the URL advertised by robots.txt."""
     snapshot_dir = tmp_path / "snapshots"
