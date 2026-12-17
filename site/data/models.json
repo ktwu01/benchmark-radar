@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1175,
+  "model_count": 1179,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 416
+    "model_reports": 420
   },
   "multiple_sources": 181,
   "organizations": [
@@ -53,6 +53,7 @@
     "Liquid AI",
     "LongCat",
     "MBZUAI Institute of Foundation Models",
+    "MIDI",
     "Meituan",
     "Meta",
     "Microsoft",
@@ -81,6 +82,7 @@
     "Qwen",
     "Reflection AI",
     "Reka AI",
+    "SAM 3D",
     "SK Telecom",
     "Sakana AI",
     "Sapiens AI",
@@ -99,6 +101,7 @@
     "Trillion Labs",
     "Tyler Benster et al.",
     "UC Davis Neuroprosthetics Lab",
+    "URDFormer",
     "Unattributed (stealth model)",
     "Unbiased",
     "University of Rochester",
@@ -1425,7 +1428,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 114
+        "model_reports": 128
       }
     },
     {
@@ -2682,7 +2685,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 7
+        "model_reports": 49
       }
     },
     {
@@ -5936,6 +5939,17 @@
       }
     },
     {
+      "key": "midi-midi",
+      "model": "MIDI",
+      "organization": "MIDI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
+      }
+    },
+    {
       "key": "minimax-minimax-m1-40k",
       "model": "MiniMax M1 40K",
       "organization": "MiniMax",
@@ -6061,7 +6075,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 3
+        "model_reports": 13
       }
     },
     {
@@ -7063,7 +7077,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 5
+        "model_reports": 15
       }
     },
     {
@@ -9198,7 +9212,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 173
+        "model_reports": 215
       }
     },
     {
@@ -11523,6 +11537,28 @@
       }
     },
     {
+      "key": "sam-3d-sam-3d-objects",
+      "model": "SAM 3D Objects",
+      "organization": "SAM 3D",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
+      }
+    },
+    {
+      "key": "sam-3d-sam-3d-objects-particulate",
+      "model": "SAM 3D Objects + Particulate",
+      "organization": "SAM 3D",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
+      }
+    },
+    {
       "key": "sapiens-ai-agnes-2-5-pro-alpha",
       "model": "Agnes 2.5 Pro Alpha",
       "organization": "Sapiens AI",
@@ -12179,6 +12215,17 @@
       "source_counts": {
         "artificial_analysis": 11,
         "llm_stats": 9
+      }
+    },
+    {
+      "key": "urdformer-urdformer",
+      "model": "URDFormer",
+      "organization": "URDFormer",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
       }
     },
     {
@@ -13293,7 +13340,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 38
+        "model_reports": 68
       }
     },
     {

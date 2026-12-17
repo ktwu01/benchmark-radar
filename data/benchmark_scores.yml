@@ -656,6 +656,12 @@ benchmarks:
     direction: lower_is_better
     unit: score
 
+  - benchmark_id: rift
+    metric: code_rebuilt_score
+    direction: higher_is_better
+    unit: score
+    min_score: 0
+    max_score: 100
   # The score is 100 times the expected share of points against the
   # release's reference field, so it is bounded 0-100: a percent.
   - benchmark_id: duellab_gamebench_2
@@ -24259,6 +24265,1932 @@ results:
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
     cohort: "Table 28 task C2"
+  # rift: Table 3 of arXiv 2611.41314v2, the Overall column for each
+  # simulator (all 100 tasks; Overall is the 30/70 task-weighted mean of
+  # Household30 and Workplace70, and every value below matches that). Coding
+  # agents run in their native harness and are scored by the strict
+  # Code-Rebuilt Score; the four single-image 3D methods have no harness and
+  # are scored on their compiled scenes. The paper writes "GLM 5.3 Flash";
+  # the row uses the registry's "GLM-5.3-Flash". The table names methods,
+  # not organizations, so a 3D method's row names its method family.
+  # The project page's live leaderboard has later, different numbers; these
+  # rows are the paper's.
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness Claude Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 56.62
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness Claude Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 51.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness Claude Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 50.72
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness Codex; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 39.52
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness Codex; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 41.57
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness Codex; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 37.62
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness Kimi Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 26.29
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness Kimi Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 23.55
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness Kimi Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 26.01
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness DSH; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.36
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness DSH; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 20.21
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness DSH; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.31
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness ZCode; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.55
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness ZCode; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 16.81
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness ZCode; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 17.23
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; native harness MiniMax Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 18.76
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; native harness MiniMax Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 11.43
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; native harness MiniMax Code; strict Code-Rebuilt Score, Overall column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 16.37
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.56
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.56
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.44
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 6.76
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 6.63
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 6.75
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 4.51
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 4.49
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 4.53
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_mujoco
+    protocol: "RIFT100, all 100 tasks, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 2.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_isaac_sim
+    protocol: "RIFT100, all 100 tasks, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 2.61
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift100_sapien
+    protocol: "RIFT100, all 100 tasks, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene, Overall column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 2.51
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  # rift beyond the Overall columns (review on #1534): every other
+  # Code-Rebuilt Score the paper prints, each condition kept apart.
+  # Table 3's Household30 and Workplace70 columns, the two task subsets behind
+  # each Overall (Overall = 0.3 x Household30 + 0.7 x Workplace70, checked).
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; native harness Claude Code; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 50.53
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; native harness Claude Code; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 59.23
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; native harness Claude Code; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 46.24
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; native harness Claude Code; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 53.18
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; native harness Claude Code; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 43.96
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; native harness Claude Code; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 53.61
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; native harness Codex; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 23.36
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; native harness Codex; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 46.45
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; native harness Codex; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 37.09
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; native harness Codex; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 43.49
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; native harness Codex; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 25.32
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; native harness Codex; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 42.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; native harness Kimi Code; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 21.98
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; native harness Kimi Code; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 28.14
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; native harness Kimi Code; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 18.76
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; native harness Kimi Code; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 25.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; native harness Kimi Code; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 21.51
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; native harness Kimi Code; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 27.94
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; native harness DSH; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 17.79
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; native harness DSH; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 24.31
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; native harness DSH; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 12.83
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; native harness DSH; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 23.37
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; native harness DSH; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 15.45
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; native harness DSH; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 25.25
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; native harness ZCode; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 18.76
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; native harness ZCode; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 24.17
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; native harness ZCode; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 13.71
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; native harness ZCode; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 18.14
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; native harness ZCode; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 13.57
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; native harness ZCode; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 18.79
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; native harness MiniMax Code; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 19.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; native harness MiniMax Code; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 18.62
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; native harness MiniMax Code; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.05
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; native harness MiniMax Code; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 12.03
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; native harness MiniMax Code; strict Code-Rebuilt Score; Household30 column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 17.39
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; native harness MiniMax Code; strict Code-Rebuilt Score; Workplace70 column of Table 3"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 15.94
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 11.44
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.19
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 11.43
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.18
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 11.12
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "SAM 3D Objects"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 10.14
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 5.37
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 7.35
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 5.06
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 7.31
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 5.39
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "SAM 3D Objects + Particulate"
+    organization: SAM 3D
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 7.33
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 3.18
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 5.09
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 3.17
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 5.06
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 3.19
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "MIDI"
+    organization: MIDI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 5.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_mujoco
+    protocol: "RIFT100 Household30 subset, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 1.32
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_mujoco
+    protocol: "RIFT100 Workplace70 subset, MuJoCo; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 3.14
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_isaac_sim
+    protocol: "RIFT100 Household30 subset, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 1.32
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_isaac_sim
+    protocol: "RIFT100 Workplace70 subset, Isaac Sim; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 3.17
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  - benchmark_id: rift
+    instrument: rift100_household30_sapien
+    protocol: "RIFT100 Household30 subset, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene; Household30 column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 1.16
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Household30"
+  - benchmark_id: rift
+    instrument: rift100_workplace70_sapien
+    protocol: "RIFT100 Workplace70 subset, SAPIEN; specialized single-image 3D method, no harness; score of the compiled scene; Workplace70 column of Table 3"
+    model: "URDFormer"
+    organization: URDFormer
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 3.09
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Workplace70"
+  # Ablation30, the paper's 30-task stratified subset. Table S5: each model's
+  # native harness at every supported reasoning effort, per simulator and the
+  # three-simulator mean (Mean = the average of the three, checked; Table 5
+  # prints the same means). Dashes in the source are unsupported levels and
+  # are absent here.
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness Codex, reasoning effort Low; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 35.42
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness Codex, reasoning effort Low; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 37.25
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness Codex, reasoning effort Low; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 38.91
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness Codex, reasoning effort Low; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 37.19
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness Codex, reasoning effort Medium; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 34.57
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness Codex, reasoning effort Medium; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 40.11
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness Codex, reasoning effort Medium; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 34.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness Codex, reasoning effort Medium; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 36.39
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness Codex, reasoning effort High; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 39.44
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness Codex, reasoning effort High; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 41.54
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness Codex, reasoning effort High; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 38.14
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness Codex, reasoning effort High; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 39.71
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness Codex, reasoning effort XHigh; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 44.51
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness Codex, reasoning effort XHigh; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 48.75
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness Codex, reasoning effort XHigh; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 46.11
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness Codex, reasoning effort XHigh; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 46.46
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness Codex, reasoning effort Max; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 50.51
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness Codex, reasoning effort Max; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 48.31
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness Codex, reasoning effort Max; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 44.51
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness Codex, reasoning effort Max; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 47.78
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness Codex, reasoning effort Ultra; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 48.87
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness Codex, reasoning effort Ultra; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 48.41
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness Codex, reasoning effort Ultra; strict Code-Rebuilt Score; Table S5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 49.43
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness Codex, reasoning effort Ultra; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 48.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness DSH, reasoning effort Minimal; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.99
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness DSH, reasoning effort Minimal; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 20.96
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness DSH, reasoning effort Minimal; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 20.93
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness DSH, reasoning effort Minimal; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 21.63
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness DSH, reasoning effort Low; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 25.04
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness DSH, reasoning effort Low; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 20.99
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness DSH, reasoning effort Low; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 23.27
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness DSH, reasoning effort Low; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 23.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness DSH, reasoning effort Medium; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.28
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness DSH, reasoning effort Medium; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.07
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness DSH, reasoning effort Medium; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.13
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness DSH, reasoning effort Medium; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.16
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness DSH, reasoning effort High; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 20.01
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness DSH, reasoning effort High; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 23.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness DSH, reasoning effort High; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 24.02
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness DSH, reasoning effort High; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.61
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness DSH, reasoning effort XHigh; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 21.75
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness DSH, reasoning effort XHigh; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.49
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness DSH, reasoning effort XHigh; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.72
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness DSH, reasoning effort XHigh; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.32
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness DSH, reasoning effort Max; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 26.77
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness DSH, reasoning effort Max; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 25.59
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness DSH, reasoning effort Max; strict Code-Rebuilt Score; Table S5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.38
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness DSH, reasoning effort Max; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 24.91
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness ZCode, reasoning effort Low; strict Code-Rebuilt Score; Table S5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 14.48
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness ZCode, reasoning effort Low; strict Code-Rebuilt Score; Table S5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 11.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness ZCode, reasoning effort Low; strict Code-Rebuilt Score; Table S5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 11.74
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness ZCode, reasoning effort Low; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 12.41
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness ZCode, reasoning effort High; strict Code-Rebuilt Score; Table S5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 23.43
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness ZCode, reasoning effort High; strict Code-Rebuilt Score; Table S5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 17.59
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness ZCode, reasoning effort High; strict Code-Rebuilt Score; Table S5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 19.58
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness ZCode, reasoning effort High; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 20.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness ZCode, reasoning effort Max; strict Code-Rebuilt Score; Table S5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 13.98
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness ZCode, reasoning effort Max; strict Code-Rebuilt Score; Table S5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 6.98
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness ZCode, reasoning effort Max; strict Code-Rebuilt Score; Table S5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 17.95
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness ZCode, reasoning effort Max; strict Code-Rebuilt Score; Table S5 and Table 5"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 12.97
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  # Table 4: harness ablation on Ablation30 at the default High effort. The
+  # native-harness rows of GPT-6 Astra, DeepSeek and GLM equal Table S5's
+  # High rows, recorded above, so only Claude Opus 5.5 (native Claude Code)
+  # and the swapped harnesses are new.
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; native harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 58.26
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; native harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 56.03
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; native harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 54.07
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; native harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 56.12
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 43.26
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 43.94
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 44.28
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 43.82
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 41.46
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 44.58
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 41.44
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 42.49
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 33.83
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 24.21
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 25.63
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 27.89
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 27.95
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 25.57
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.58
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 25.37
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 20.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 17.53
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 15.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; swapped harness Claude Code, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 17.97
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mujoco
+    protocol: "Ablation30, MuJoCo; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 26.31
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_isaac_sim
+    protocol: "Ablation30, Isaac Sim; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 26.74
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_sapien
+    protocol: "Ablation30, SAPIEN; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 14.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_ablation30_mean
+    protocol: "Ablation30, three-simulator mean; swapped harness mini-SWE-agent, default High reasoning effort; strict Code-Rebuilt Score; Table 4"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.42
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  # Table 6: mean Code-Rebuilt Score on the 60 submissions of the blind
+  # pairwise human study (10 MuJoCo tasks, each agent in its native harness).
+  # Only the RIFT column is this metric; the vote and win-rate columns are
+  # human judgments and are not recorded here.
+  - benchmark_id: rift
+    instrument: rift_human_study_mujoco10
+    protocol: "Human-study subset: the 60 submissions on 10 MuJoCo tasks rated in Table 6; native harness Claude Code; mean strict Code-Rebuilt Score; RIFT column of Table 6"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 66.22
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_human_study_mujoco10
+    protocol: "Human-study subset: the 60 submissions on 10 MuJoCo tasks rated in Table 6; native harness Codex; mean strict Code-Rebuilt Score; RIFT column of Table 6"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 42.01
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_human_study_mujoco10
+    protocol: "Human-study subset: the 60 submissions on 10 MuJoCo tasks rated in Table 6; native harness Kimi Code; mean strict Code-Rebuilt Score; RIFT column of Table 6"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 29.84
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_human_study_mujoco10
+    protocol: "Human-study subset: the 60 submissions on 10 MuJoCo tasks rated in Table 6; native harness DSH; mean strict Code-Rebuilt Score; RIFT column of Table 6"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 28.34
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_human_study_mujoco10
+    protocol: "Human-study subset: the 60 submissions on 10 MuJoCo tasks rated in Table 6; native harness ZCode; mean strict Code-Rebuilt Score; RIFT column of Table 6"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 22.35
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: rift
+    instrument: rift_human_study_mujoco10
+    protocol: "Human-study subset: the 60 submissions on 10 MuJoCo tasks rated in Table 6; native harness MiniMax Code; mean strict Code-Rebuilt Score; RIFT column of Table 6"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: rift_paper_2611_41314v2
+    reported_at: 2026-12-02
+    value: 12.81
+    read_from: pdf_text
   # duellab_gamebench_2: every row DuelLab ranks in the Overall Models and
   # Reasoning Variants tracks of release gb2-20261204-ad26db28c7a6, from its
   # leaderboard.csv. Not recorded: the Baseline, Balanced and Intensive
