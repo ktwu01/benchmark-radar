@@ -219,8 +219,8 @@ def test_a_search_result_links_its_record_page():
         "const definition = () => ({ classList: { add() {} } });"
         "const element = (tag, props = {}, children = []) => ({ tag, props, children });"
         + cut("function expandedRecord(", "\nfunction ")
-        + cut("const ARTIFACT_LINK_KINDS", '// "AgentPhishing: A Benchmark')
-        + "const hrefs = (n) => n ? [n.props?.attrs?.href, ...(n.children || []).flatMap(hrefs)]"
+        + cut("const ARTIFACT_LINK_KINDS", "\nfunction splitBenchmarkTitle(")
+        + "\nconst hrefs = (n) => n ? [n.props?.attrs?.href, ...(n.children || []).flatMap(hrefs)]"
         ".filter(Boolean) : [];"
         "const item = { source: 'GitHub', url: 'https://github.com/o/r' };"
         "const found = { ...item, record_path: '/records/github/o/r/' };"
