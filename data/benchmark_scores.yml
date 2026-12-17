@@ -93,6 +93,26 @@ schema_version: 1
 # improves upward: an edit-distance metric inverts the axis, and a chart that
 # assumed higher-is-better would draw its progression upside down.
 benchmarks:
+- benchmark_id: harvey_lab
+  metric: pass_rate
+  direction: higher_is_better
+  unit: percent
+- benchmark_id: apex_accounting
+  metric: accuracy
+  direction: higher_is_better
+  unit: percent
+- benchmark_id: physical_engineering_s_last_exam
+  metric: pass_rate
+  direction: higher_is_better
+  unit: percent
+- benchmark_id: frontiercode_1_1
+  metric: pass_rate
+  direction: higher_is_better
+  unit: percent
+- benchmark_id: tau3_banking
+  metric: pass_rate
+  direction: higher_is_better
+  unit: percent
   - benchmark_id: gobench
     metric: elo
     direction: higher_is_better
@@ -723,6 +743,56 @@ benchmarks:
     max_score: 1
 
 results:
+- benchmark_id: harvey_lab
+  metric: pass_rate
+  protocol: Mercor APEX partner leaderboard, 1,749 tasks; top row retrieved 2026-12-17
+  model: Gemini 4 Argon (High)
+  organization: Google
+  source_id: mercor_harvey_lab_leaderboard_2026_12_17
+  reported_at: 2026-12-17
+  value: 27.4
+  read_from: html_text
+  measurement_kind: benchmark_publisher_run
+- benchmark_id: apex_accounting
+  metric: accuracy
+  protocol: Mercor APEX AccountingBench leaderboard (Ramp), 100-task Mercor card separate from 160-task paper edition; top row retrieved 2026-12-17
+  model: GPT-6.3 Astra (Max)
+  organization: OpenAI
+  source_id: mercor_apex_accounting_leaderboard_2026_12_17
+  reported_at: 2026-12-17
+  value: 72.9
+  read_from: html_text
+  measurement_kind: benchmark_publisher_run
+- benchmark_id: physical_engineering_s_last_exam
+  metric: pass_rate
+  protocol: Mercor APEX partner leaderboard, 85 tasks; leaderboard ple-bench.com, paper arXiv:2610.30537, code google-research/ple; top row retrieved 2026-12-17
+  model: Gemini 4 Neon (Antigravity)
+  organization: Google
+  source_id: mercor_physical_engineering_last_exam_leaderboard_2026_12_17
+  reported_at: 2026-12-17
+  value: 50.7
+  read_from: html_text
+  measurement_kind: benchmark_publisher_run
+- benchmark_id: frontiercode_1_1
+  metric: pass_rate
+  protocol: Mercor APEX partner leaderboard, FrontierCode 1.1, 150 tasks; separate from unversioned FrontierCode and any 2.0; top row retrieved 2026-12-17
+  model: Claude Opus 5.5 (Medium)
+  organization: Anthropic
+  source_id: mercor_frontiercode_1_1_leaderboard_2026_12_17
+  reported_at: 2026-12-17
+  value: 54.6
+  read_from: html_text
+  measurement_kind: benchmark_publisher_run
+- benchmark_id: tau3_banking
+  metric: pass_rate
+  protocol: Mercor APEX partner leaderboard, 97 tasks; source-partitioned Mercor run, not merged with Sierra/Artificial Analysis rows; top row retrieved 2026-12-17
+  model: Kimi K3.1 Pro (Max)
+  organization: Moonshot AI
+  source_id: mercor_tau3_banking_leaderboard_2026_12_17
+  reported_at: 2026-12-17
+  value: 59.8
+  read_from: html_text
+  measurement_kind: benchmark_publisher_run
   # Brain-to-Text '24's official challenge summary names the top three final
   # submissions and the PyTorch baseline. The challenge used 1,200 held-out
   # sentences from participant T12 and prints word error rate as a percentage.
