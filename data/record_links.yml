@@ -1,10 +1,17 @@
-# Links an author asked us to add to a record the radar found elsewhere.
+# Corrections an author asked for on a record the radar found elsewhere.
 #
-# A record's own artifact_urls also decide which records are the same work,
-# so a link here is never added to them: it is shown under its label and does
-# nothing else. Each entry names the record by source and source_id, says who
-# asked and where, and links the issue that carried the request. Committed
-# snapshots are not rewritten; the links are joined at rebuild.
+# Each entry names the record by source and source_id, says who asked and
+# where, and links the issue that carried the request. It gives any of:
+#
+# - links: shown under their labels. A record's own artifact_urls also decide
+#   which records are the same work, so these are never added to them.
+# - summary and summary_was: the corrected description, and the exact text it
+#   replaces. It applies only while a sighting still carries summary_was, so a
+#   new description from the source is never hidden.
+# - licenses and licenses_source: the licence for each file or subset, and the
+#   pinned document that states them.
+#
+# Committed snapshots are not rewritten; corrections are joined at rebuild.
 records:
   - source: Hugging Face Papers
     source_id: "2608.29109"
@@ -15,3 +22,28 @@ records:
         url: https://aclanthology.org/2026.emnlp-main.1078/
       - label: "Dataset on Hugging Face (math800, code800)"
         url: https://huggingface.co/datasets/yucheng-du/recognition-refusal-misalignment
+  - source: GitHub
+    source_id: Akramtaha98/AM-RAGBench-benchmark
+    requested_by: "The author, Akram Taha Zeyad, by email on 2026-12-05"
+    issue: 1464
+    # The second pass over 300 records was produced with AI assistance; human
+    # agreement was measured on 120 of the judge-calibration answers (README
+    # and docs/DATA_LICENSE.md at e4a359a, the v1.0-computation revision).
+    summary_was: >-
+      Human-verified Arabic–Malay benchmark for evaluating RAG faithfulness
+      across Quran and Wikipedia domains 1,140 QA pairs, retrieval + LLM-judge
+      evaluation, and independent second-annotator validation.
+    summary: >-
+      Human-verified Arabic–Malay benchmark for evaluating RAG faithfulness
+      across Quran and Wikipedia domains 1,140 QA pairs, retrieval + LLM-judge
+      evaluation, and AI-assisted second-pass consistency check, alongside human
+      calibration on a 120-item subset.
+    licenses:
+      - applies_to: Arabic Quran (quran_ar_CC-BY-4.0.jsonl)
+        license: CC BY 4.0
+      - applies_to: Malay Quran (quran_ms_CC-BY-NC-4.0.jsonl)
+        license: CC BY-NC 4.0
+        note: no licence is granted over the Basmeih translation text
+      - applies_to: Wikipedia (wiki_CC-BY-SA-4.0.jsonl)
+        license: CC BY-SA 4.0
+    licenses_source: https://github.com/Akramtaha98/AM-RAGBench-benchmark/blob/e4a359ab4f5a33376b9aaca7aaedc197002c979c/docs/DATA_LICENSE.md
