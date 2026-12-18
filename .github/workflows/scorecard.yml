@@ -4,12 +4,13 @@ name: OpenSSF Scorecard
 # which the README badge planned in #553 reads. Publishing is accepted only
 # while this file keeps Scorecard's workflow restrictions
 # (https://github.com/ossf/scorecard-action#workflow-restrictions): no
-# top-level env or defaults, no workflow-level write permissions, and the
-# analysis job may use only the four actions below, with no run steps.
+# top-level env or defaults, no workflow-level write permissions, no job-level
+# env, defaults, containers or services, and the analysis job's steps must come
+# from Scorecard's approved list of actions, so it has no run steps.
 on:
-  # Re-scores the Branch-Protection check when a rule changes.
-  branch_protection_rule:
   # Weekly, so the Maintained check and the published result stay current.
+  # No branch_protection_rule trigger: main is guarded by a ruleset, and
+  # ruleset changes do not fire that event.
   schedule:
     - cron: "37 6 * * 1"
   # Run once by hand after merging to publish the first result.
