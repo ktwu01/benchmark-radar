@@ -27,7 +27,7 @@ def _record(key: str, source: str = "llm_stats", **signals) -> dict:
         },
         "evidence_summary": {
             "model_count": signals.get("models"),
-            "document_count": signals.get("documents"),
+            "report_count": signals.get("reports"),
         },
     }
 
@@ -42,9 +42,9 @@ def test_a_missing_signal_is_unknown_not_zero():
 
 
 def test_lab_reports_count_only_for_model_report_records():
-    # Every other source's document count is the page it was imported from.
+    # Every other source has only the page it was imported from.
     scores = impact_scores(
-        [_record("lab", source="model_reports", documents=12), _record("page", documents=1)]
+        [_record("lab", source="model_reports", reports=12), _record("page", reports=1)]
     )
     assert "lab_reports" in scores["lab"]["signals"]
     assert scores["page"]["signals"] == {}
@@ -125,3 +125,26 @@ def test_order_fields_ride_on_records_without_signals():
         "impact_signals": {},
         "primary_direction": None,
     }
+
+
+def test_a_benchmarks_own_leaderboard_is_not_a_lab_report():
+    # Codex review of #1632: GoBench's two documents are its own result pages,
+    # which the model-card registry keeps as non-adoption sources.
+    from benchmark_radar.catalog_evidence import attach_evidence
+
+    def document(kind: str, n: int) -> dict:
+        return {
+            "id": f"d{kind}{n}",
+            "source_url": f"https://x.test/{kind}/{n}",
+            "document_type": kind,
+        }
+
+    record = {
+        "key": "model-reports:gobench",
+        "source": "model_reports",
+        "documents": [document("benchmark_leaderboard", 1), document("benchmark_leaderboard", 2)],
+    }
+    adopted = {**record, "key": "model-reports:adopted", "documents": [document("system_card", 1)]}
+    rows = attach_evidence([record, adopted], [], [])
+    assert [row["evidence_summary"]["report_count"] for row in rows] == [0, 1]
+    assert impact_scores(rows)["model-reports:gobench"]["signals"]["lab_reports"]["value"] == 0.0

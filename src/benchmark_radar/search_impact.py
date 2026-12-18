@@ -12,8 +12,9 @@ the catalog records that disclose it:
   the record's attention signals;
 - ``scored_models``, the number of models with a reported score;
 - ``lab_reports``, the number of model cards and reports that list a
-  model-report benchmark. For every other source the document count is the one
-  page the record was imported from, so it says nothing and is not used.
+  model-report benchmark (``evidence_summary.report_count``), leaving out the
+  benchmark's own leaderboard pages. Other sources have only the one page the
+  record was imported from, so it says nothing and is not used.
 
 Coverage is partial, so a missing signal is unknown, not zero: the score is the
 mean of the disclosed percentiles, shrunk toward the middle (0.5) by one
@@ -69,7 +70,7 @@ def impact_signals(record: dict[str, Any]) -> dict[str, float]:
         "hf_dataset_downloads": attention.get("hf_dataset_downloads"),
         "scored_models": evidence.get("model_count"),
         "lab_reports": (
-            evidence.get("document_count") if record.get("source") == "model_reports" else None
+            evidence.get("report_count") if record.get("source") == "model_reports" else None
         ),
     }
     return {
