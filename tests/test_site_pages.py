@@ -646,8 +646,13 @@ def test_a_borrowed_date_with_its_own_evidence_links_that_evidence(tmp_path):
         },
     )
     shard["siblings"] = [{"key": "opencompass:1", "slug": "alpha", "name": "Alpha"}]
-    output = _generated_pages(tmp_path, shard)
+    own = json.loads(json.dumps(shard))
+    own["record"]["slug"] = "beta-bench"
+    del own["record"]["identity_inheritance"]
+    output = _generated_pages(tmp_path, shard, own)
     (released,) = _answers(_page_text(output, "alpha-bench"))
+    # The answer says the date is borrowed: it differs from the same record's own.
+    assert _answers(_page_text(output, "beta-bench")) != [released]
     assert 'href="https://example.org/date-evidence"' in released
     assert "benchmarks/alpha/" not in released
     assert SOURCE_LABELS["opencompass_hub"] not in released
@@ -664,6 +669,7 @@ def test_a_reviewed_override_gives_its_date_basis_and_the_source_of_that_kind(tm
         identity_override={
             "evidence": [
                 {"anchor_type": "paper", "url": "https://example.org/gamma-paper"},
+                {"anchor_type": "dataset_card", "url": "https://example.org/gamma-test.csv"},
                 {"anchor_type": "project_site", "url": "https://example.org/gamma-site"},
             ]
         },
@@ -690,9 +696,29 @@ def test_a_reviewed_override_gives_its_date_basis_and_the_source_of_that_kind(tm
     # The publisher rests on every source the review cited.
     assert 'href="https://example.org/repo"' in makers
     assert 'href="https://example.org/paper"' in makers
-    # A dataset's publication date falls back to its project site.
+    # A dataset's publication date links the project site that announced it,
+    # not a "dataset card" that can be the raw data file.
     (dataset_date,) = _answers(_page_text(output, "gamma-bench"))
     assert 'href="https://example.org/gamma-site"' in dataset_date
+    assert "gamma-test.csv" not in dataset_date
+
+
+def test_a_repository_creation_date_is_not_given_as_a_release(tmp_path):
+    shards = []
+    for slug, basis in (("alpha-bench", "benchmark_release"), ("beta-bench", "repo_created")):
+        shard = _shard(slug, "Alpha Bench", released="2025-01-17")
+        shard["record"]["released_reference"] = {
+            "basis": basis,
+            "source_url": "https://example.org/repo",
+        }
+        shards.append(shard)
+    output = _generated_pages(tmp_path, *shards)
+    (release,) = _answers(_page_text(output, "alpha-bench"))
+    (created,) = _answers(_page_text(output, "beta-bench"))
+    # Same date, same link: only what the answer says the date is can differ.
+    assert created != release
+    assert "2025-01-17" in created
+    assert 'href="https://example.org/repo"' in created
 
 
 def test_an_opencompass_date_links_the_hub_card_it_was_read_from(tmp_path):

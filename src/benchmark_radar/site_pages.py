@@ -889,8 +889,14 @@ def _release_answer(
     # The answer says whose date it is and links where it can be checked. It
     # draws no conclusion from the basis: the catalog gives "benchmark_release"
     # by default, and a paper's date can be a later version's or a successor's.
+    # A repository's creation is no release at all, and says so (#1108).
     given = f"gives {_esc(released)} as the release date of {_esc(name)}"
-    if _donor(record, "released"):
+    if basis == "repo_created":
+        answer = (
+            f"This record gives {_esc(released)} for {_esc(name)}: the date its "
+            "repository was created, not a release date."
+        )
+    elif _donor(record, "released"):
         answer = f"This record {given}, taken from the record of a reviewed equivalent."
     elif basis:
         answer = f"This record {given}."
@@ -904,7 +910,8 @@ def _release_answer(
 # the order they show it.
 _BASIS_ANCHORS = {
     "paper_first_version": ("paper",),
-    "dataset_published": ("dataset_card", "project_site"),
+    # A "dataset card" can be the raw data file; the project site dates it.
+    "dataset_published": ("project_site", "dataset_card"),
     "repo_created": ("repo_readme",),
 }
 
