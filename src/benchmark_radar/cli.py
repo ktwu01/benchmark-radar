@@ -128,6 +128,7 @@ def main() -> None:
             "rescore",
             "simulate-history",
             "export",
+            "export-tags",
             "classify",
             "authors",
             "social",
@@ -143,7 +144,8 @@ def main() -> None:
             "Collect a daily run, rebuild/backfill cumulative data from saved snapshots, "
             "migrate snapshot schemas, rescore stored taxonomy categories against the "
             "current config, simulate missing historical snapshots, export the "
-            "Model Card Adoption Rank as standalone citable files, classify canonical "
+            "Model Card Adoption Rank as standalone citable files, export full-corpus "
+            "taxonomy tags, classify canonical "
             "benchmark tracks against the KW-Bench L0-L5 capability rubric, survey "
             "the public profiles of authors behind popular benchmark repositories, "
             "render the daily social post section from the day's evidence and git history, "
@@ -299,6 +301,12 @@ def main() -> None:
             "export only: rows in the paste-ready Markdown table. 0 emits every "
             "tracked benchmark; the truncation is always stated in the output."
         ),
+    )
+    parser.add_argument(
+        "--tags-output",
+        type=Path,
+        default=Path("site/data/benchmark-tags.json"),
+        help="export-tags only: generated full-corpus taxonomy tag output.",
     )
     parser.add_argument(
         "--target-count",
@@ -587,6 +595,15 @@ def main() -> None:
             f"  - scores: {res.scores_count} score observations\n"
             f"  - radar_artifacts: {res.artifacts_count} artifacts\n"
             f"  - radar_observations: {res.observations_count} observations"
+        )
+        return
+
+    if args.command == "export-tags":
+        from .benchmark_tags import write_tags
+
+        result = write_tags(args.snapshot_dir, args.tags_output)
+        print(
+            f"Benchmark tags: {result['record_count']} deduplicated records -> {args.tags_output}"
         )
         return
 
