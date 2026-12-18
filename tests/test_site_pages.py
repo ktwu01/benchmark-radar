@@ -704,6 +704,8 @@ def test_a_reviewed_override_gives_its_date_basis_and_the_source_of_that_kind(tm
 
 
 def test_a_repository_creation_date_is_not_given_as_a_release(tmp_path):
+    """A repository's creation is no release, and the rest of the site still
+    shows such a date as one, so the question is not answered."""
     shards = []
     for slug, basis in (("alpha-bench", "benchmark_release"), ("beta-bench", "repo_created")):
         shard = _shard(slug, "Alpha Bench", released="2025-01-17")
@@ -713,18 +715,28 @@ def test_a_repository_creation_date_is_not_given_as_a_release(tmp_path):
         }
         shards.append(shard)
     output = _generated_pages(tmp_path, *shards)
-    (release,) = _answers(_page_text(output, "alpha-bench"))
-    (created,) = _answers(_page_text(output, "beta-bench"))
-    # Same date, same link: only what the answer says the date is can differ.
-    assert created != release
-    assert "2025-01-17" in created
-    assert 'href="https://example.org/repo"' in created
-    # The facts list and the structured data agree with the answer.
-    release_page = _page_text(output, "alpha-bench")
-    created_page = _page_text(output, "beta-bench")
-    assert _facts_block(created_page) != _facts_block(release_page)
-    assert _jsonld_blocks(release_page)[0]["about"]["datePublished"] == "2025-01-17"
-    assert "datePublished" not in _jsonld_blocks(created_page)[0]["about"]
+    assert len(_answers(_page_text(output, "alpha-bench"))) == 1
+    assert "record-questions" not in _page_text(output, "beta-bench")
+
+
+def test_a_model_card_registry_date_is_not_linked_as_evidence(tmp_path):
+    """The registry records a date with no source; the URL beside it is the
+    benchmark's own address, which is no evidence of the date."""
+    shards = []
+    for slug, key in (("alpha-bench", "model-reports:alpha"), ("beta-bench", "arxiv:2601.00001")):
+        shard = _shard(slug, "Alpha Bench", source="model_reports", released="2025-06-01")
+        shard["record"]["released_reference"] = {
+            "basis": "benchmark_release",
+            "source_key": key,
+            "source_url": "https://example.org/alpha",
+        }
+        shards.append(shard)
+    output = _generated_pages(tmp_path, *shards)
+    (registry,) = _answers(_page_text(output, "alpha-bench"))
+    (sourced,) = _answers(_page_text(output, "beta-bench"))
+    assert "2025-06-01" in registry
+    assert "example.org/alpha" not in registry
+    assert 'href="https://example.org/alpha"' in sourced
 
 
 def test_an_opencompass_date_links_the_hub_card_it_was_read_from(tmp_path):

@@ -480,19 +480,14 @@ def _donor(record: dict[str, Any], field_name: str) -> str:
     return SOURCE_LABELS.get(source, source.replace("_", " "))
 
 
-def _date_basis(record: dict[str, Any]) -> str | None:
-    """How the record's date was established, if it says.
+def _registry_date(record: dict[str, Any]) -> bool:
+    """The model-card registry records a benchmark's date with no source for it.
 
-    A reviewed override states its basis beside the date (`released_basis`);
-    other records keep it in the date's reference.
+    Its reference carries the benchmark's own `url`, which is no evidence of the
+    date and is sometimes a dead address, so it is not linked as such.
     """
-    return (record.get("released_reference") or {}).get("basis") or record.get("released_basis")
-
-
-def _is_repository_date(record: dict[str, Any]) -> bool:
-    """A repository's creation date stands in for some records' date. It is no
-    release, so it is labelled as what it is and not published as one (#1108)."""
-    return _date_basis(record) == "repo_created"
+    key = str((record.get("released_reference") or {}).get("source_key") or "")
+    return key.startswith("model-reports:")
 
 
 def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
@@ -502,9 +497,7 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
         facts.append(("Publisher", publisher))
     released = _text(record, "released")
     if released:
-        facts.append(
-            ("Repository created" if _is_repository_date(record) else "Released", released)
-        )
+        facts.append(("Released", released))
     saturation = _saturation_index_fact(record)
     if saturation:
         facts.append(saturation)
@@ -588,7 +581,7 @@ def _benchmark_entity(
     if publisher:
         entity["publisher"] = {"@type": "Organization", "name": publisher}
     released = _text(record, "released")
-    if released and _is_calendar_date(released) and not _is_repository_date(record):
+    if released and _is_calendar_date(released):
         entity["datePublished"] = released
     keywords = [word.strip() for word in _category_words(record).split(",") if word.strip()]
     if keywords:
@@ -900,19 +893,22 @@ def _release_answer(
     released = _text(record, "released")
     if not released:
         return None
-    basis = _date_basis(record)
+    reference = record.get("released_reference") or {}
+    # A reviewed override states its basis beside the date, not in a reference.
+    basis = reference.get("basis") or record.get("released_basis")
+    # A repository's creation is no release. The rest of the site still shows
+    # such a date as one, so the question is left unanswered rather than
+    # answered against the facts above it (#1108).
+    if basis == "repo_created":
+        return None
     # The answer says whose date it is and links where it can be checked. It
     # draws no conclusion from the basis: the catalog gives "benchmark_release"
     # by default, and a paper's date can be a later version's or a successor's.
-    # A repository's creation is no release at all, and says so (#1108).
     given = f"gives {_esc(released)} as the release date of {_esc(name)}"
-    if _is_repository_date(record):
-        answer = (
-            f"This record gives {_esc(released)} for {_esc(name)}: the date its "
-            "repository was created, not a release date."
-        )
-    elif _donor(record, "released"):
+    if _donor(record, "released"):
         answer = f"This record {given}, taken from the record of a reviewed equivalent."
+    elif _registry_date(record):
+        answer = f"Benchmark Radar's model-card registry {given}, with no source for the date."
     elif basis:
         answer = f"This record {given}."
     else:
@@ -927,7 +923,6 @@ _BASIS_ANCHORS = {
     "paper_first_version": ("paper",),
     # A "dataset card" can be the raw data file; the project site dates it.
     "dataset_published": ("project_site", "dataset_card"),
-    "repo_created": ("repo_readme",),
 }
 
 
@@ -936,11 +931,14 @@ def _release_evidence(
 ) -> tuple[str | None, str]:
     """Where the date can be checked, and what to call the link.
 
-    Its reference when the record holds one; for a date borrowed from a
+    None for the model-card registry's dates, which have no source. Else its
+    reference when the record holds one; for a date borrowed from a
     reviewed equivalent, that record's own page, which links the card the
     date came from; for a reviewed override, its source of the kind the basis
     names; for an OpenCompass record, the Hub card the date was read from.
     """
+    if _registry_date(record):
+        return None, ""
     url = _http_url((record.get("released_reference") or {}).get("source_url"))
     if url:
         return url, "Date evidence"
