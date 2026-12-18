@@ -3400,3 +3400,25 @@ def test_query_service_shows_a_zenodo_deposit_once(tmp_path: Path) -> None:
     # Without the shipped map nothing is grouped: versions stay apart.
     alone = replace(paths, zenodo_versions=tmp_path / "missing.yml")
     assert QueryService(alone).search("signest", scope="radar", limit=10)["total_matches"] == 3
+
+
+def test_show_accepts_a_slug_from_before_the_slug_migration(tmp_path: Path) -> None:
+    # Issue #1106: `show opencompass-agent-workbench` worked before the page
+    # was renamed after the benchmark, and must still find it.
+    paths = _catalog(tmp_path)
+    index = json.loads(paths.index.read_text(encoding="utf-8"))
+    record = next(r for r in index["benchmarks"] if r["key"] == "opencompass:agent-workbench")
+    (paths.shards / f"{record['slug']}.json").rename(paths.shards / "agent-workbench.json")
+    shard = json.loads((paths.shards / "agent-workbench.json").read_text(encoding="utf-8"))
+    shard["record"]["slug"] = record["slug"] = "agent-workbench"
+    record["former_slugs"] = ["opencompass-agent-workbench"]
+    (paths.shards / "agent-workbench.json").write_text(json.dumps(shard), encoding="utf-8")
+    paths.index.write_text(json.dumps(index), encoding="utf-8")
+
+    service = QueryService(paths)
+    assert service.show("opencompass-agent-workbench")["benchmark"]["record"]["key"] == (
+        "opencompass:agent-workbench"
+    )
+    with pytest.raises(QueryError) as error:
+        service.show("opencompass-nothing")
+    assert error.value.code == "not_found"
