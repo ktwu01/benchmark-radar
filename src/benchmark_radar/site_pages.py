@@ -100,6 +100,23 @@ _CONTAINER_MONOREPOS = frozenset(
     }
 )
 _DOCUMENT_LIMIT = 12
+# 95% of the records that carry authors list 16 or fewer; the longest lists 379.
+# Past the limit the fact names how many more the paper lists (#1108).
+_AUTHOR_LIMIT = 16
+# A dataset with many subsets records one size per subset and split: 15 of the
+# 240 records with sizes hold more than 12, and one holds 615. Past the limit
+# the page says how many more there are and links the record's data, which
+# lists every one.
+_SIZE_LIMIT = 12
+# How a release date was established, for the bases that say more than
+# "released" does. The answer links the evidence whatever the basis.
+_DATE_EVIDENCE_PHRASES = {
+    "paper_first_version": "the date of its paper's first version",
+    "paper_publication": "the date its introducing paper was published",
+    "release_announcement": "the date of its release announcement",
+    "dataset_published": "the date its dataset was published",
+    "first_public": "the date it first became public",
+}
 
 _DIR_DESCRIPTION = (
     "Every benchmark in the Benchmark Radar catalog, each with its own page "
@@ -453,8 +470,70 @@ def _saturation_index_fact(record: dict[str, Any]) -> tuple[str, str] | None:
     )
 
 
+def _names(record: dict[str, Any], key: str) -> list[str]:
+    return [str(item).strip() for item in record.get(key) or [] if str(item).strip()]
+
+
+def _other_names(record: dict[str, Any]) -> list[str]:
+    """The record's aliases, without repeats of its own name."""
+    seen = {(_text(record, "name") or "").casefold()}
+    others: list[str] = []
+    for alias in _names(record, "aliases"):
+        if alias.casefold() not in seen:
+            seen.add(alias.casefold())
+            others.append(alias)
+    return others
+
+
+def _name_list(names: list[str], limit: int) -> str:
+    """The first `limit` names, then how many more there are."""
+    shown = ", ".join(names[:limit])
+    rest = len(names) - limit
+    return f"{shown} and {rest} more" if rest > 0 else shown
+
+
+def _sizes(record: dict[str, Any]) -> list[tuple[str, str | None]]:
+    """(count, evidence URL) for each recorded size, worded as the dynamic site
+    words it (`catalogSizesBlock` in site/assets/app.js)."""
+    found: list[tuple[str, str | None]] = []
+    for size in record.get("sizes") or []:
+        if not isinstance(size, dict):
+            continue
+        value, unit = size.get("value"), _text(size, "unit")
+        if isinstance(value, bool) or not isinstance(value, int | float) or not unit:
+            continue
+        text = f"{value:,} {unit}"
+        split = _text(size, "split")
+        if split:
+            text += f" · {split} split"
+        measures = _text(size, "measures")
+        # A count with no idea what it counts is worse than no number, so
+        # `unclear` is printed rather than smoothed over.
+        if measures and measures != "unclear":
+            text += f" · counts the {measures.replace('_', ' ')}"
+        else:
+            text += " · what it counts is unclear"
+        found.append((text, _http_url(size.get("evidence_url"))))
+    return found
+
+
+def _licences(record: dict[str, Any]) -> list[tuple[str, str]]:
+    openness = record.get("openness") or {}
+    return [
+        (label, value)
+        for label, value in (
+            ("Code licence", _text(openness, "code_license")),
+            ("Data licence", _text(openness, "data_license")),
+        )
+        if value
+    ]
+
+
 def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     facts: list[tuple[str, str]] = []
+    other_names = _other_names(record)
+    if other_names:
+        facts.append(("Also known as", " · ".join(other_names)))
     publisher = _publisher_fact(record)
     if publisher:
         facts.append(("Publisher", publisher))
@@ -472,9 +551,18 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     institutions = [str(name) for name in record.get("institutions") or [] if str(name).strip()]
     if institutions:
         facts.append(("Institutions", " · ".join(institutions[:3])))
+    authors = _names(record, "authors")
+    if authors:
+        listed = _name_list(authors, _AUTHOR_LIMIT)
+        more = " (the paper lists them all)" if len(authors) > _AUTHOR_LIMIT else ""
+        facts.append(("Authors", f"{listed}{more}"))
     categories = _category_words(record)
     if categories:
         facts.append(("Evaluates", categories))
+    languages = _names(record, "languages")
+    if languages:
+        facts.append(("Languages", ", ".join(languages)))
+    facts.extend(_licences(record))
     openness = record.get("openness") or {}
     status = openness.get("status")
     if isinstance(status, str) and status:
@@ -833,6 +921,139 @@ def _curation_status(record: dict[str, Any], context: CatalogContext) -> str:
     )
 
 
+def _evidence_link(url: str | None, label: str) -> str:
+    if not url:
+        return ""
+    return f' <a href="{_esc(url)}" rel="nofollow noopener">{_esc(label)}</a>'
+
+
+def _counted(count: int, noun: str) -> str:
+    return f"{count:,} {noun}" if count == 1 else f"{count:,} {noun}s"
+
+
+def _release_answer(name: str, record: dict[str, Any]) -> str | None:
+    released = _text(record, "released")
+    if not released:
+        return None
+    reference = record.get("released_reference") or {}
+    phrase = _DATE_EVIDENCE_PHRASES.get(reference.get("basis"))
+    answer = f"{_esc(name)} was released on {_esc(released)}"
+    answer += f", {phrase}." if phrase else "."
+    # The reviewer's own note on the date, printed as written.
+    note = _text(reference, "note")
+    if note:
+        answer += f" {_esc(note)}"
+    return answer + _evidence_link(_http_url(reference.get("source_url")), "Date evidence")
+
+
+def _makers_answer(record: dict[str, Any]) -> str | None:
+    sentences: list[str] = []
+    authors = _names(record, "authors")
+    if authors:
+        on_arxiv = (record.get("authors_reference") or {}).get("basis") == "arxiv_metadata"
+        lead = "Its paper lists" if on_arxiv else "The record lists"
+        where = " on arXiv" if on_arxiv else ""
+        sentences.append(
+            f"{lead} {_counted(len(authors), 'author')}{where}: {_esc(_name_list(authors, 3))}."
+        )
+    institutions = _names(record, "institutions")
+    if institutions:
+        basis = (record.get("institutions_reference") or {}).get("basis")
+        listed = _esc(_name_list(institutions, 3))
+        if basis == "openalex_linked_institutions":
+            sentences.append(f"OpenAlex links the paper to {listed}.")
+        else:
+            sentences.append(f"Institutions on record: {listed}.")
+    # A hub card's publisher is often not the benchmark's creator (#982), so it
+    # stays in the facts with its role and does not answer "who made it".
+    if _creator_publisher(record):
+        sentences.append(f"Publisher on record: {_esc(_publisher_fact(record) or '')}.")
+    return " ".join(sentences) or None
+
+
+def _scores_answer(name: str, scores_by_source: dict[str, Any]) -> str | None:
+    """How much score evidence is on record, counted and dated, never ranked."""
+    sources = sorted(source for source in scores_by_source if scores_by_source[source].get("rows"))
+    rows = [row for source in sources for row in scores_by_source[source]["rows"]]
+    if not rows:
+        return None
+    models = {
+        str(row.get("model_name") or row.get("model_id") or "").strip().casefold() for row in rows
+    } - {""}
+    answer = f"Benchmark Radar has {_counted(len(rows), 'reported score')} for {_esc(name)}"
+    if models:
+        answer += f", for {_counted(len(models), 'model')}"
+    answer += f", from {_esc(_join_words([SOURCE_LABELS.get(s, s) for s in sources]))}."
+    dates = sorted(
+        day
+        for day in (str(row.get("reported_date") or "") for row in rows)
+        if _is_calendar_date(day)
+    )
+    if dates:
+        answer += f" The most recent is dated {dates[-1]}."
+    return f"{answer} Each one is listed above with a link to its evidence."
+
+
+def _licence_answer(record: dict[str, Any]) -> str | None:
+    licences = _licences(record)
+    if not licences:
+        return None
+    answer = " ".join(f"{label} on record: {_esc(value)}." for label, value in licences)
+    # Openness evidence also records where the data was found. Only an entry
+    # that carries a value states a licence, so only those are linked here.
+    evidence = [
+        url
+        for item in (record.get("openness") or {}).get("evidence") or []
+        if isinstance(item, dict)
+        and _text(item, "value")
+        and (url := _http_url(item.get("evidence_url")))
+    ]
+    return answer + "".join(_evidence_link(url, "Licence evidence") for url in evidence)
+
+
+def _size_answer(slug: str, record: dict[str, Any]) -> str | None:
+    sizes = _sizes(record)
+    if not sizes:
+        return None
+    items = "".join(
+        f"<li>{_esc(text)}{_evidence_link(url, 'evidence')}</li>"
+        for text, url in sizes[:_SIZE_LIMIT]
+    )
+    rest = len(sizes) - _SIZE_LIMIT
+    if rest > 0:
+        data = f"{SITE_URL}/data/benchmarks/{slug}.json"
+        items += f'<li>and {rest:,} more in <a href="{data}">this record\'s data</a></li>'
+    return f'<ul class="links">{items}</ul>'
+
+
+def _questions_section(
+    slug: str, name: str, record: dict[str, Any], scores_by_source: dict[str, Any]
+) -> str:
+    """The questions people search a benchmark for, answered from the record (#1108).
+
+    Every answer is a fact the shard holds, with the evidence link the shard
+    holds for it. A question the record cannot answer is left out, so a page
+    never says that something is unknown, and nothing here is written prose
+    about the benchmark. Where the paper, code and dataset are is already
+    answered by the links section, which lists each destination once.
+    """
+    candidates = (
+        (f"When was {name} released?", _release_answer(name, record)),
+        (f"Who made {name}?", _makers_answer(record)),
+        (f"How many models have reported {name} scores?", _scores_answer(name, scores_by_source)),
+        (f"What licence is {name} under?", _licence_answer(record)),
+        (f"How big is {name}?", _size_answer(slug, record)),
+    )
+    answered = "".join(
+        f"<h3>{_esc(question)}</h3>{answer if answer.startswith('<ul') else f'<p>{answer}</p>'}"
+        for question, answer in candidates
+        if answer
+    )
+    if not answered:
+        return ""
+    return f"<section><h2>Questions about {_esc(name)}</h2>{answered}</section>"
+
+
 def _related_section(slug: str, record: dict[str, Any], context: CatalogContext) -> str:
     """Neighbouring benchmarks, ranked by the evidence they share, as real links.
 
@@ -938,6 +1159,7 @@ def _page_html(
         f"{_benchmark_cite_box(name, canonical, snapshot)}"
         f"{_documents_section(name, record)}"
         f"{_audits_section(name, record)}"
+        f"{_questions_section(slug, name, record, scores_by_source)}"
         f"{_related_section(slug, record, context)}"
     )
     body = re.sub(
