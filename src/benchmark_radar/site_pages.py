@@ -480,6 +480,21 @@ def _donor(record: dict[str, Any], field_name: str) -> str:
     return SOURCE_LABELS.get(source, source.replace("_", " "))
 
 
+def _date_basis(record: dict[str, Any]) -> str | None:
+    """How the record's date was established, if it says.
+
+    A reviewed override states its basis beside the date (`released_basis`);
+    other records keep it in the date's reference.
+    """
+    return (record.get("released_reference") or {}).get("basis") or record.get("released_basis")
+
+
+def _is_repository_date(record: dict[str, Any]) -> bool:
+    """A repository's creation date stands in for some records' date. It is no
+    release, so it is labelled as what it is and not published as one (#1108)."""
+    return _date_basis(record) == "repo_created"
+
+
 def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     facts: list[tuple[str, str]] = []
     publisher = _publisher_fact(record)
@@ -487,7 +502,9 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
         facts.append(("Publisher", publisher))
     released = _text(record, "released")
     if released:
-        facts.append(("Released", released))
+        facts.append(
+            ("Repository created" if _is_repository_date(record) else "Released", released)
+        )
     saturation = _saturation_index_fact(record)
     if saturation:
         facts.append(saturation)
@@ -571,7 +588,7 @@ def _benchmark_entity(
     if publisher:
         entity["publisher"] = {"@type": "Organization", "name": publisher}
     released = _text(record, "released")
-    if released and _is_calendar_date(released):
+    if released and _is_calendar_date(released) and not _is_repository_date(record):
         entity["datePublished"] = released
     keywords = [word.strip() for word in _category_words(record).split(",") if word.strip()]
     if keywords:
@@ -883,15 +900,13 @@ def _release_answer(
     released = _text(record, "released")
     if not released:
         return None
-    reference = record.get("released_reference") or {}
-    # A reviewed override states its basis beside the date, not in a reference.
-    basis = reference.get("basis") or record.get("released_basis")
+    basis = _date_basis(record)
     # The answer says whose date it is and links where it can be checked. It
     # draws no conclusion from the basis: the catalog gives "benchmark_release"
     # by default, and a paper's date can be a later version's or a successor's.
     # A repository's creation is no release at all, and says so (#1108).
     given = f"gives {_esc(released)} as the release date of {_esc(name)}"
-    if basis == "repo_created":
+    if _is_repository_date(record):
         answer = (
             f"This record gives {_esc(released)} for {_esc(name)}: the date its "
             "repository was created, not a release date."

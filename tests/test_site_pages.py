@@ -719,6 +719,12 @@ def test_a_repository_creation_date_is_not_given_as_a_release(tmp_path):
     assert created != release
     assert "2025-01-17" in created
     assert 'href="https://example.org/repo"' in created
+    # The facts list and the structured data agree with the answer.
+    release_page = _page_text(output, "alpha-bench")
+    created_page = _page_text(output, "beta-bench")
+    assert _facts_block(created_page) != _facts_block(release_page)
+    assert _jsonld_blocks(release_page)[0]["about"]["datePublished"] == "2025-01-17"
+    assert "datePublished" not in _jsonld_blocks(created_page)[0]["about"]
 
 
 def test_an_opencompass_date_links_the_hub_card_it_was_read_from(tmp_path):
