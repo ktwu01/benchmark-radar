@@ -1,0 +1,57 @@
+name: OpenSSF Scorecard
+
+# Publishes the repository's OpenSSF Scorecard result to api.scorecard.dev,
+# which the README badge planned in #553 reads. Publishing is accepted only
+# while this file keeps Scorecard's workflow restrictions
+# (https://github.com/ossf/scorecard-action#workflow-restrictions): no
+# top-level env or defaults, no workflow-level write permissions, and the
+# analysis job may use only the four actions below, with no run steps.
+on:
+  # Re-scores the Branch-Protection check when a rule changes.
+  branch_protection_rule:
+  # Weekly, so the Maintained check and the published result stay current.
+  schedule:
+    - cron: "37 6 * * 1"
+  # Run once by hand after merging to publish the first result.
+  workflow_dispatch:
+
+concurrency:
+  group: openssf-scorecard
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  analysis:
+    name: Scorecard analysis
+    runs-on: ubuntu-latest
+    # Scorecard publishes results for the default branch only.
+    if: github.event.repository.default_branch == github.ref_name
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # upload SARIF to code scanning
+      id-token: write # sign the result published to api.scorecard.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run analysis
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+          fail_on_publish_error: true
+      - name: Upload SARIF artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scorecard-sarif
+          path: results.sarif
+          retention-days: 5
+      - name: Upload to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: results.sarif
