@@ -638,6 +638,33 @@ main {
   padding: var(--space-4) 0 3rem;
 }
 
+/* Saturation fills the screen before its data arrives. Shorter, it left the
+   footer on the first screen, and the data then pushed it off (#947). The
+   other views are taller than the screen before their data, or do not grow. */
+#saturation-view {
+  min-height: 100vh;
+}
+
+/* Today's list and briefing are empty until the day's data arrives. Holding a
+   screen for each keeps what follows them (the page buttons, the signup form,
+   the questions) below the first screen, where filling the list cannot move
+   anything a reader is looking at (#947). A failed load shows its notice
+   instead, with nothing held. A browser that will not run the script, or
+   one that could not fetch it (`data-app-failed`, set by the script tag's
+   error handler), holds nothing, because nothing would ever fill it. The list
+   is shown while it holds its place: an empty list is otherwise not drawn at
+   all. */
+@media (scripting: enabled) {
+  :root:not([data-app-failed]) #today-load-error[hidden] ~ #today-list:empty {
+    display: block;
+    min-height: 100vh;
+  }
+
+  :root:not([data-app-failed]) .content-grid:has(#today-load-error[hidden]) #daily-briefing-body:empty {
+    min-height: 100vh;
+  }
+}
+
 /* Primary page titles stay close to the shared masthead so switching sections
    does not make the heading jump down the page. */
 #library-view,

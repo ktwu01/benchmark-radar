@@ -224,7 +224,9 @@
     <link rel="alternate" type="application/rss+xml" title="Benchmark Radar RSS" href="/feed.xml">
     <link rel="stylesheet" href="/assets/styles.css">
     <script src="/assets/clarity.js" defer></script>
-    <script src="/assets/app.js" type="module"></script>
+    <!-- If the script or a module it imports cannot be fetched, nothing will
+         fill Today's list, so the page stops holding room for it (#947). -->
+    <script src="/assets/app.js" type="module" onerror="document.documentElement.dataset.appFailed = ''"></script>
     <link rel="stylesheet" href="/assets/design-system.css">
     <!-- Without script nothing sets aria-expanded, so each (i) note opens on
          hover or focus instead, and a tap focuses the button. The
