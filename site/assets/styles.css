@@ -638,10 +638,10 @@ main {
   padding: var(--space-4) 0 3rem;
 }
 
-/* A dashboard view (each has an id; the static 404 page's view has none)
-   fills the screen before its data arrives. A shorter one left the footer on
-   the first screen, and the data then pushed it off (#947). */
-.view[id] {
+/* Saturation fills the screen before its data arrives. Shorter, it left the
+   footer on the first screen, and the data then pushed it off (#947). The
+   other views are taller than the screen before their data, or do not grow. */
+#saturation-view {
   min-height: 100vh;
 }
 
