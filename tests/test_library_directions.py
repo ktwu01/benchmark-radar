@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from benchmark_radar.library_directions import (
     LibraryDirectionError,
@@ -194,6 +195,55 @@ def test_committed_inputs_load_and_reference_the_taxonomy():
         for entry in reviews["directions"].values()
     }
     assert primaries <= categories
+
+
+def test_all_agent_studies_cybersecurity_records_are_in_cybersecurity_direction():
+    """The complete imported study must not disappear from the Library facet."""
+    study = json.loads(
+        (ROOT / "data/external/agent_studies_cybersecurity_benchmarks.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    registry = yaml.safe_load((ROOT / "data/model_cards.yml").read_text(encoding="utf-8"))[
+        "benchmarks"
+    ]
+    by_id = {entry["id"]: entry for entry in registry}
+    by_name: dict[str, set[str]] = {}
+    for entry in registry:
+        for value in [entry.get("name"), *(entry.get("aliases") or [])]:
+            if value:
+                by_name.setdefault(str(value).casefold(), set()).add(entry["id"])
+
+    registry_ids = []
+    for record in study["records"]:
+        candidates = (
+            {record["id"]}
+            if record["id"] in by_id
+            else by_name.get(record["name"].casefold(), set())
+        )
+        assert len(candidates) == 1, f"unresolved Agent Studies record: {record['id']}"
+        registry_ids.extend(candidates)
+
+    assert len(registry_ids) == 116
+    catalog_records = [
+        {"key": f"model-reports:{registry_id}", "source": "model_reports"}
+        for registry_id in registry_ids
+    ]
+    catalog_keys = {record["key"] for record in catalog_records}
+    reviews = load_direction_reviews()
+    assert reviews is not None
+    reviews = {
+        **reviews,
+        "directions": {
+            key: value for key, value in reviews["directions"].items() if key in catalog_keys
+        },
+    }
+    directions = assign_library_directions(
+        catalog_records, load_library_directions(), reviews=reviews
+    )
+
+    assert len(directions) == 116
+    assert {entry["primary"] for entry in directions.values()} == {"cybersecurity"}
 
 
 def test_export_keeps_only_assigned_records_with_their_exact_anchors():
