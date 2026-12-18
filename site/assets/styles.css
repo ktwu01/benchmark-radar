@@ -4352,6 +4352,14 @@ h1:where(.detail-title) {
   text-decoration: none;
 }
 
+/* Buttons of an opened discussion share a row, each tall enough for a finger
+   (design.md, "Controls and theme"). */
+.record-detail .detail-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 /* Explicit pages keep a long day bounded without turning the footer into an
    invisible scroll trigger. */
 .today-pagination {

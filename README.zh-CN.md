@@ -45,8 +45,8 @@ SWE-bench Verified 的 saturation 过程。**
 在做一个新的 eval 之前，第一件事是确认有没有人已经测过同样的东西。答案散落在
 arXiv、GitHub、数据集页面、model card、技术报告和 leaderboard 里；而一个
 benchmark 名字只会带出更多问题：它到底测什么？代码还在不在？谁报告了分数，
-用的是什么 prompt、工具和尝试次数？新的 benchmark 还在不断出现：90 天内有
-2,940 个新的 benchmark 发布（2026 年 11 月 13 日统计）。
+用的是什么 prompt、工具和尝试次数？新的 benchmark 还在不断出现：
+[看看最近 90 天新发布了多少 benchmark](https://benchmark-radar.org/?date=90d)。
 
 Benchmark Radar 最初是我们自己做研究用的工具。我们想每天跟踪 benchmark，而手动
 收集实在太重复了。Lin Shi（harbor-framework 和 Terminal-Bench 的核心贡献者）

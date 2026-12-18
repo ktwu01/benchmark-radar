@@ -1,11 +1,23 @@
-"""Links an author asked to add to a record found by another source (#1465).
+"""Corrections an author asked for on a record found by another source.
 
 An author who reviews their record can point to a published version or a
-dataset the source never linked. Those links live in data/record_links.yml and
-are joined to the record's sightings when snapshots are loaded for a rebuild,
-as ``author_links``. They are kept apart from ``artifact_urls``, which also
-decide which records are the same work: an author's link is shown, never used
-to merge records. Committed snapshots are not rewritten.
+dataset the source never linked (#1465), correct the description the source
+gave (#1464), or say which licence covers which file (#1464). These live in
+data/record_links.yml and are joined to the record's sightings when snapshots
+are loaded for a rebuild. Committed snapshots are not rewritten.
+
+Links become ``author_links``. They are kept apart from ``artifact_urls``,
+which also decide which records are the same work: an author's link is shown,
+never used to merge records.
+
+A corrected description replaces ``summary`` only while the sighting still
+carries the text the author corrected (``summary_was``). If the source later
+publishes a new description, the correction stops applying instead of hiding
+it. A corrected sighting is marked ``summary_corrected``; the source's wording
+stays in the committed snapshot.
+
+Licences become ``author_licenses``, one entry per file or subset, with the
+pinned document they come from as ``author_licenses_source``.
 """
 
 from __future__ import annotations
@@ -24,12 +36,25 @@ class RecordLinksError(ValueError):
     pass
 
 
-def load_record_links(path: Path) -> dict[tuple[str, str], list[dict[str, str]]]:
-    """(source, source_id) -> the record's author links, in file order."""
+def _https(url: str) -> bool:
+    parsed = urlparse(url)
+    return parsed.scheme == "https" and bool(parsed.netloc)
+
+
+def _words(text: Any) -> str:
+    return " ".join(str(text or "").split())
+
+
+def load_record_corrections(path: Path) -> dict[tuple[str, str], dict[str, Any]]:
+    """(source, source_id) -> the corrections the record's author asked for.
+
+    Each value holds ``links`` (possibly empty) and, when the entry gives
+    them, ``summary``/``summary_was`` and ``licenses``/``licenses_source``.
+    """
     if not path.exists():
         return {}
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    links: dict[tuple[str, str], list[dict[str, str]]] = {}
+    corrections: dict[tuple[str, str], dict[str, Any]] = {}
     for index, entry in enumerate(data.get("records") or []):
         label = f"{path}: records[{index}]"
         source, source_id = str(entry.get("source") or ""), str(entry.get("source_id") or "")
@@ -37,24 +62,55 @@ def load_record_links(path: Path) -> dict[tuple[str, str], list[dict[str, str]]]
             raise RecordLinksError(f"{label} needs source and source_id")
         if not entry.get("requested_by") or not entry.get("issue"):
             raise RecordLinksError(f"{label} needs requested_by and issue")
-        if (source, source_id) in links:
+        if (source, source_id) in corrections:
             raise RecordLinksError(f"{label} repeats {source} {source_id}")
-        record_links = []
+        record: dict[str, Any] = {"links": []}
         for link in entry.get("links") or []:
             url, text = str(link.get("url") or ""), str(link.get("label") or "")
-            parsed = urlparse(url)
-            if parsed.scheme != "https" or not parsed.netloc or not text:
+            if not _https(url) or not text:
                 raise RecordLinksError(f"{label} has a link without an https url and a label")
-            record_links.append({"label": text, "url": url})
-        if not record_links:
-            raise RecordLinksError(f"{label} lists no links")
-        links[(source, source_id)] = record_links
-    return links
+            record["links"].append({"label": text, "url": url})
+        summary, summary_was = _words(entry.get("summary")), _words(entry.get("summary_was"))
+        if bool(summary) != bool(summary_was):
+            raise RecordLinksError(f"{label} needs both summary and summary_was")
+        if summary:
+            record["summary"], record["summary_was"] = summary, summary_was
+        licenses = []
+        for licence in entry.get("licenses") or []:
+            applies_to, name = _words(licence.get("applies_to")), _words(licence.get("license"))
+            if not applies_to or not name:
+                raise RecordLinksError(f"{label} has a licence without applies_to and license")
+            licenses.append(
+                {"applies_to": applies_to, "license": name}
+                | ({"note": _words(licence["note"])} if licence.get("note") else {})
+            )
+        source_url = str(entry.get("licenses_source") or "")
+        if licenses and not _https(source_url):
+            raise RecordLinksError(f"{label} needs an https licenses_source for its licences")
+        if licenses:
+            record["licenses"], record["licenses_source"] = licenses, source_url
+        if not record["links"] and "summary" not in record and "licenses" not in record:
+            raise RecordLinksError(f"{label} lists no links, summary or licences")
+        corrections[(source, source_id)] = record
+    return corrections
+
+
+def load_record_links(path: Path) -> dict[tuple[str, str], list[dict[str, str]]]:
+    """(source, source_id) -> the record's author links, in file order."""
+    return {
+        key: record["links"]
+        for key, record in load_record_corrections(path).items()
+        if record["links"]
+    }
 
 
 @cache
-def _default_links() -> dict[tuple[str, str], list[dict[str, str]]]:
-    return load_record_links(DEFAULT_RECORD_LINKS_PATH)
+def _default_corrections() -> dict[tuple[str, str], dict[str, Any]]:
+    return load_record_corrections(DEFAULT_RECORD_LINKS_PATH)
+
+
+def _key(item: dict[str, Any]) -> tuple[str, str]:
+    return (str(item.get("source") or ""), str(item.get("source_id") or ""))
 
 
 def add_author_links(
@@ -62,8 +118,27 @@ def add_author_links(
     links: dict[tuple[str, str], list[dict[str, str]]] | None = None,
 ) -> None:
     """Join a sighting's author links, if the file lists its record."""
-    found = (links if links is not None else _default_links()).get(
-        (str(item.get("source") or ""), str(item.get("source_id") or ""))
-    )
+    if links is None:
+        found = (_default_corrections().get(_key(item)) or {}).get("links")
+    else:
+        found = links.get(_key(item))
     if found:
         item["author_links"] = [dict(link) for link in found]
+
+
+def apply_author_corrections(
+    item: dict[str, Any],
+    corrections: dict[tuple[str, str], dict[str, Any]] | None = None,
+) -> None:
+    """Join a sighting's author links, corrected description and licences."""
+    record = (corrections if corrections is not None else _default_corrections()).get(_key(item))
+    if not record:
+        return
+    if record["links"]:
+        item["author_links"] = [dict(link) for link in record["links"]]
+    if "summary" in record and _words(item.get("summary")) == record["summary_was"]:
+        item["summary"] = record["summary"]
+        item["summary_corrected"] = True
+    if "licenses" in record:
+        item["author_licenses"] = [dict(licence) for licence in record["licenses"]]
+        item["author_licenses_source"] = record["licenses_source"]

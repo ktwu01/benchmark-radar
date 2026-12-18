@@ -1,0 +1,10 @@
+{
+  "title": "GPT-6.3's multimodal side channels: a tool-augmentation story, and who gets to make the data",
+  "title_zh": "GPT-6.3 的多模态侧信道：系统性的工具增强，以及谁有能力生产“数据”",
+  "description": "Yike Qiu's commentary on the community's GPT-6.3 Astra side-channel tests: the cases favor systematic tool augmentation of agentic multimodal analysis over an emergent end-to-end ability, and the new means of production is training data that only model vendors can currently make. Based on the awesome-astra-side-channel case list.",
+  "published": "2026-12-18",
+  "tags": ["GPT-6.3", "multimodal", "side channels", "CUA", "training data", "AI native"],
+  "sources": [
+    {"title": "Yike Qiu, GPT-6.3 side-channel commentary, in awesome-astra-side-channel (README.zh-CN.md)", "url": "https://github.com/sumleo/awesome-astra-side-channel/blob/main/README.zh-CN.md"}
+  ]
+}

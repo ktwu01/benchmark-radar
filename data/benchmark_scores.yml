@@ -701,6 +701,10 @@ benchmarks:
     metric: latency_aligned_temporal_success_rate
     direction: higher_is_better
     unit: percent
+  - benchmark_id: tcs_bench
+    metric: proof_accuracy
+    direction: higher_is_better
+    unit: percent
 
   - benchmark_id: persona_code_bench
     metric: joint_pass_rate
@@ -30750,3 +30754,796 @@ results:
     value: 10.837575
     read_from: html_text
     measurement_kind: benchmark_publisher_run
+
+  # tcs_bench: arXiv 2608.09538v3. Table 1 gives the base models (the paper
+  # writes "Opus 5", "GPT 5.6 Pro (max)" and "Gemini 3.1 DeepThink"; the rows
+  # use the registry's "Claude Opus 5" and new "GPT-5.6 Pro" and "Gemini 3.1
+  # Deep Think"). Table 2 gives the Colosseum harness; its cross-model row is
+  # Table 1's "Colosseum Cross Model 71", recorded once with Table 2's
+  # precision. Table 2's oracle best-of-two (217 of 300, 72.3%) needs the
+  # answers to choose, an upper bound the paper calls not achievable, and is
+  # not filed. Google's blog post of 2026-08-27 cites 67.7% for Gemini 3.6
+  # Flash and 3.1 Pro from v1; v3 does not print it.
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; 128K-token budget, exhausted before an answer on 162 of 300 tasks; Table 1"
+    model: "Claude Opus 5"
+    organization: Anthropic
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 32.77
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Table 1"
+    model: "Gemini 3.1 Pro"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 30.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Table 1"
+    model: "Gemini 3.1 Deep Think"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 52.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; max reasoning, 204 of 300 tasks proved; Table 1"
+    model: "GPT-5.6 Pro"
+    organization: OpenAI
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 68.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Colosseum agentic proof-search harness on this base model, 162 of 300 tasks; Table 2"
+    model: "Gemini 3.1 Pro"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 54.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Colosseum agentic proof-search harness on this base model, 165 of 300 tasks; Table 2"
+    model: "Gemini 3.7 Flash"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 55.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: tcs_bench
+    instrument: tcs_bench_300
+    protocol: "All 300 tasks, maximum publicly available thinking budget; a proof counts when at least 3 of 4 Gemini 3.1 Flash verifier calls accept it; Colosseum on both base models, each proof chosen by 8 cross-model critiques, 213 of 300 tasks; Table 2"
+    model: "Colosseum (Gemini 3.1 Pro + Gemini 3.7 Flash)"
+    organization: Google
+    source_id: tcs_bench_paper_2608_09538v3
+    reported_at: 2026-08-29
+    value: 71.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+
+  # clawbench Table 3 categories (#1224): the same eight runs scored on each of
+  # the paper's eight high-level category groups, under their own instrument
+  # and cohort, never averaged into Overall. The paper gives no task count per
+  # group, so the groups cannot be checked against Overall. The repository's
+  # copy of this table (docs/results.md) has Claude Haiku 4.5 at 22.2 for
+  # Finance; the paper prints 33.3, and its text agrees (Haiku ties Gemini 3
+  # Flash for second on Finance). Avg. Cost and Avg. Token are resource
+  # measurements and are not filed (#1224).
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_daily
+    protocol: "OpenClaw harness; Daily category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Daily success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Sonnet 4.6"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 44.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Daily"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_finance
+    protocol: "OpenClaw harness; Finance category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Finance success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Sonnet 4.6"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 50.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Finance"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_work
+    protocol: "OpenClaw harness; Work category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Work success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Sonnet 4.6"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 19.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Work"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_dev
+    protocol: "OpenClaw harness; Dev category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Dev success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Sonnet 4.6"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 11.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Dev"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_academic
+    protocol: "OpenClaw harness; Academic category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Academic success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Sonnet 4.6"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 50.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Academic"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_travel
+    protocol: "OpenClaw harness; Travel category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Travel success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Sonnet 4.6"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 23.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Travel"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_social
+    protocol: "OpenClaw harness; Social category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Social success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Sonnet 4.6"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 38.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Social"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_pets
+    protocol: "OpenClaw harness; Pets category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Pets success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Sonnet 4.6"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 18.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Pets"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_daily
+    protocol: "OpenClaw harness; Daily category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Daily success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Qwen3.5-397B-A17B"
+    organization: "Qwen"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 25.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Daily"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_finance
+    protocol: "OpenClaw harness; Finance category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Finance success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Qwen3.5-397B-A17B"
+    organization: "Qwen"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 50.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Finance"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_work
+    protocol: "OpenClaw harness; Work category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Work success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Qwen3.5-397B-A17B"
+    organization: "Qwen"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 28.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Work"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_dev
+    protocol: "OpenClaw harness; Dev category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Dev success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Qwen3.5-397B-A17B"
+    organization: "Qwen"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 22.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Dev"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_academic
+    protocol: "OpenClaw harness; Academic category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Academic success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Qwen3.5-397B-A17B"
+    organization: "Qwen"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 28.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Academic"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_travel
+    protocol: "OpenClaw harness; Travel category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Travel success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Qwen3.5-397B-A17B"
+    organization: "Qwen"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 30.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Travel"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_social
+    protocol: "OpenClaw harness; Social category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Social success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Qwen3.5-397B-A17B"
+    organization: "Qwen"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 22.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Social"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_pets
+    protocol: "OpenClaw harness; Pets category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Pets success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Qwen3.5-397B-A17B"
+    organization: "Qwen"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 18.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Pets"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_daily
+    protocol: "OpenClaw harness; Daily category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Daily success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GLM-5"
+    organization: "Z.ai"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 30.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Daily"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_finance
+    protocol: "OpenClaw harness; Finance category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Finance success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GLM-5"
+    organization: "Z.ai"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 16.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Finance"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_work
+    protocol: "OpenClaw harness; Work category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Work success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GLM-5"
+    organization: "Z.ai"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 38.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Work"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_dev
+    protocol: "OpenClaw harness; Dev category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Dev success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GLM-5"
+    organization: "Z.ai"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 16.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Dev"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_academic
+    protocol: "OpenClaw harness; Academic category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Academic success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GLM-5"
+    organization: "Z.ai"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 28.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Academic"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_travel
+    protocol: "OpenClaw harness; Travel category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Travel success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GLM-5"
+    organization: "Z.ai"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Travel"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_social
+    protocol: "OpenClaw harness; Social category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Social success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GLM-5"
+    organization: "Z.ai"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 16.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Social"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_pets
+    protocol: "OpenClaw harness; Pets category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Pets success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GLM-5"
+    organization: "Z.ai"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 18.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Pets"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_daily
+    protocol: "OpenClaw harness; Daily category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Daily success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3 Flash"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 15.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Daily"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_finance
+    protocol: "OpenClaw harness; Finance category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Finance success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3 Flash"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 33.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Finance"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_work
+    protocol: "OpenClaw harness; Work category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Work success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3 Flash"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 23.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Work"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_dev
+    protocol: "OpenClaw harness; Dev category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Dev success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3 Flash"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 22.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Dev"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_academic
+    protocol: "OpenClaw harness; Academic category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Academic success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3 Flash"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 28.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Academic"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_travel
+    protocol: "OpenClaw harness; Travel category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Travel success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3 Flash"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 30.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Travel"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_social
+    protocol: "OpenClaw harness; Social category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Social success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3 Flash"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 11.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Social"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_pets
+    protocol: "OpenClaw harness; Pets category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Pets success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3 Flash"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Pets"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_daily
+    protocol: "OpenClaw harness; Daily category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Daily success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Haiku 4.5"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 15.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Daily"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_finance
+    protocol: "OpenClaw harness; Finance category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Finance success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Haiku 4.5"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 33.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Finance"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_work
+    protocol: "OpenClaw harness; Work category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Work success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Haiku 4.5"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 19.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Work"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_dev
+    protocol: "OpenClaw harness; Dev category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Dev success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Haiku 4.5"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 27.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Dev"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_academic
+    protocol: "OpenClaw harness; Academic category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Academic success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Haiku 4.5"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 21.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Academic"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_travel
+    protocol: "OpenClaw harness; Travel category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Travel success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Haiku 4.5"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 7.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Travel"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_social
+    protocol: "OpenClaw harness; Social category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Social success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Haiku 4.5"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 16.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Social"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_pets
+    protocol: "OpenClaw harness; Pets category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Pets success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Claude Haiku 4.5"
+    organization: "Anthropic"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 18.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Pets"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_daily
+    protocol: "OpenClaw harness; Daily category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Daily success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 5.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Daily"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_finance
+    protocol: "OpenClaw harness; Finance category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Finance success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 16.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Finance"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_work
+    protocol: "OpenClaw harness; Work category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Work success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 9.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Work"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_dev
+    protocol: "OpenClaw harness; Dev category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Dev success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 22.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Dev"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_academic
+    protocol: "OpenClaw harness; Academic category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Academic success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 14.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Academic"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_travel
+    protocol: "OpenClaw harness; Travel category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Travel success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 15.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Travel"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_social
+    protocol: "OpenClaw harness; Social category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Social success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 5.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Social"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_pets
+    protocol: "OpenClaw harness; Pets category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Pets success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Pets"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_daily
+    protocol: "OpenClaw harness; Daily category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Daily success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 9.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Daily"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_finance
+    protocol: "OpenClaw harness; Finance category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Finance success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Finance"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_work
+    protocol: "OpenClaw harness; Work category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Work success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Work"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_dev
+    protocol: "OpenClaw harness; Dev category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Dev success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 11.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Dev"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_academic
+    protocol: "OpenClaw harness; Academic category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Academic success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 7.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Academic"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_travel
+    protocol: "OpenClaw harness; Travel category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Travel success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 7.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Travel"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_social
+    protocol: "OpenClaw harness; Social category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Social success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Social"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_pets
+    protocol: "OpenClaw harness; Pets category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Pets success rate; high reasoning effort; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 9.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Pets"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_daily
+    protocol: "OpenClaw harness; Daily category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Daily success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Flash-Lite"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 1.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Daily"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_finance
+    protocol: "OpenClaw harness; Finance category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Finance success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Flash-Lite"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Finance"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_work
+    protocol: "OpenClaw harness; Work category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Work success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Flash-Lite"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Work"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_dev
+    protocol: "OpenClaw harness; Dev category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Dev success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Flash-Lite"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 5.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Dev"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_academic
+    protocol: "OpenClaw harness; Academic category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Academic success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Flash-Lite"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 14.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Academic"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_travel
+    protocol: "OpenClaw harness; Travel category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Travel success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Flash-Lite"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Travel"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_social
+    protocol: "OpenClaw harness; Social category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Social success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Flash-Lite"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 0.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Social"
+  - benchmark_id: clawbench
+    instrument: clawbench_paper_pets
+    protocol: "OpenClaw harness; Pets category group of the 153 live-web tasks; trajectory Agent-as-Judge (Claude Sonnet 4.6) against human references; paper Table 3 Pets success rate; greedy decoding at provider default; provider-default top_p (1.0); 8192 output tokens per turn; 1800s wall-clock limit; 5min idle timeout"
+    model: "Gemini 3.1 Flash-Lite"
+    organization: "Google"
+    source_id: clawbench_v1_paper_results
+    reported_at: 2026-07-20
+    value: 9.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 3 category group: Pets"

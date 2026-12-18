@@ -1,4 +1,4 @@
-"""Author-requested record links (#1465)."""
+"""Author-requested record links (#1465), descriptions and licences (#1464)."""
 
 from __future__ import annotations
 
@@ -15,6 +15,8 @@ from benchmark_radar.record_links import (
     DEFAULT_RECORD_LINKS_PATH,
     RecordLinksError,
     add_author_links,
+    apply_author_corrections,
+    load_record_corrections,
     load_record_links,
 )
 from benchmark_radar.record_pages import page_html
@@ -73,7 +75,7 @@ def test_collection_never_reads_the_links_file(tmp_path, monkeypatch):
     broken = tmp_path / "record_links.yml"
     broken.write_text("records: [{source: X}]", encoding="utf-8")
     monkeypatch.setattr(record_links, "DEFAULT_RECORD_LINKS_PATH", broken)
-    record_links._default_links.cache_clear()
+    record_links._default_corrections.cache_clear()
     committed = Path(__file__).parents[1] / "data/snapshots/2026-09-10.json"
     snapshots = tmp_path / "snapshots"
     snapshots.mkdir()
@@ -81,7 +83,7 @@ def test_collection_never_reads_the_links_file(tmp_path, monkeypatch):
     try:
         [snapshot] = load_snapshots(snapshots)
     finally:
-        record_links._default_links.cache_clear()
+        record_links._default_corrections.cache_clear()
     assert all("author_links" not in item for item in snapshot["evidence_items"])
 
 
@@ -150,3 +152,139 @@ def test_an_entry_missing_its_provenance_or_a_safe_link_is_refused(tmp_path, ent
     path.write_text(json.dumps({"records": [entry]}), encoding="utf-8")
     with pytest.raises(RecordLinksError):
         load_record_links(path)
+
+
+AM_RAGBENCH = ("GitHub", "Akramtaha98/AM-RAGBench-benchmark")
+AM_RAGBENCH_SOURCE_SUMMARY = (
+    "Human-verified Arabic–Malay benchmark for evaluating RAG faithfulness across Quran and "
+    "Wikipedia domains 1,140 QA pairs, retrieval + LLM-judge evaluation, and independent "
+    "second-annotator validation."
+)
+
+
+def test_the_committed_file_corrects_am_ragbench_against_its_committed_sighting():
+    # summary_was must equal the committed sighting's summary, or the
+    # correction would never apply.
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / "data/snapshots/2026-11-23.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if (item["source"], item["source_id"]) == AM_RAGBENCH
+    ]
+    assert sighting["summary"] == AM_RAGBENCH_SOURCE_SUMMARY
+    apply_author_corrections(sighting)
+    assert sighting["summary_corrected"] is True
+    assert "AI-assisted second-pass consistency check" in sighting["summary"]
+    assert "independent second-annotator validation" not in sighting["summary"]
+    assert [entry["license"] for entry in sighting["author_licenses"]] == [
+        "CC BY 4.0",
+        "CC BY-NC 4.0",
+        "CC BY-SA 4.0",
+    ]
+    assert "/blob/e4a359ab4f5a33376b9aaca7aaedc197002c979c/" in sighting["author_licenses_source"]
+
+
+def test_a_correction_stops_applying_once_the_source_changes_its_description():
+    corrections = {
+        ("GitHub", "a/b"): {"links": [], "summary": "Corrected.", "summary_was": "Old text."}
+    }
+    item = {"source": "GitHub", "source_id": "a/b", "summary": "The author's new  text."}
+    apply_author_corrections(item, corrections)
+    assert item["summary"] == "The author's new  text."
+    assert "summary_corrected" not in item
+    item = {"source": "GitHub", "source_id": "a/b", "summary": "Old\ntext."}
+    apply_author_corrections(item, corrections)
+    assert item == {
+        "source": "GitHub",
+        "source_id": "a/b",
+        "summary": "Corrected.",
+        "summary_corrected": True,
+    }
+
+
+def test_the_record_page_shows_the_corrected_description_and_each_licence():
+    item = {
+        "source": "GitHub",
+        "source_id": AM_RAGBENCH[1],
+        "title": "Akramtaha98/AM-RAGBench-benchmark",
+        "url": "https://github.com/Akramtaha98/AM-RAGBench-benchmark",
+        "summary": AM_RAGBENCH_SOURCE_SUMMARY,
+    }
+    apply_author_corrections(item)
+    page = page_html("github/akramtaha98/am-ragbench-benchmark", item)
+    assert "AI-assisted second-pass consistency check" in page
+    assert "independent second-annotator validation" not in page
+    for name in (
+        "quran_ar_CC-BY-4.0.jsonl",
+        "quran_ms_CC-BY-NC-4.0.jsonl",
+        "wiki_CC-BY-SA-4.0.jsonl",
+    ):
+        assert name in page
+    assert "Corrected at the author" in page
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"summary": "New."},
+        {"summary_was": "Old."},
+        {"licenses": [{"applies_to": "a.jsonl", "license": "CC BY 4.0"}]},
+        {
+            "licenses": [{"applies_to": "a.jsonl"}],
+            "licenses_source": "https://example.org/LICENSE.md",
+        },
+        {
+            "licenses": [{"applies_to": "a.jsonl", "license": "CC BY 4.0"}],
+            "licenses_source": "http://example.org/LICENSE.md",
+        },
+    ],
+)
+def test_a_half_given_summary_or_licence_is_refused(tmp_path, extra):
+    entry = {"source": "X", "source_id": "1", "requested_by": "a", "issue": 1} | extra
+    path = tmp_path / "record_links.yml"
+    path.write_text(json.dumps({"records": [entry]}), encoding="utf-8")
+    with pytest.raises(RecordLinksError):
+        load_record_corrections(path)
+
+
+def test_the_committed_file_gives_the_vamvakas_record_its_current_description():
+    # The author updated the Zenodo description on 2026-12-09 and asked for
+    # the record to be refreshed (#1502); the 2026-12-05 sighting has the first.
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / "data/snapshots/2026-12-05.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if (item["source"], str(item["source_id"])) == ("Zenodo", "24862646")
+    ]
+    assert sighting["summary"].startswith("The methods and feasibility of practice")
+    apply_author_corrections(sighting)
+    assert sighting["summary_corrected"] is True
+    assert sighting["summary"].startswith(
+        "Eleftherios C. Vamvakas — Research Summary, Policy Contributions & Academic Career"
+    )
+    assert "&" + "nbsp;" not in sighting["summary"]
+
+
+@pytest.mark.parametrize("day", ["2026-10-21", "2026-10-22"])
+def test_the_committed_file_gives_event_stvg_its_revised_abstract(day):
+    # Both committed sightings carry the first abstract; the authors revised
+    # it (#1497), and the arXiv record now gives the new figures.
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / f"data/snapshots/{day}.json").read_text(encoding="utf-8")
+        )["evidence_items"]
+        if (item["source"], item["source_id"]) == ("Hugging Face Papers", "2610.22444")
+    ]
+    assert "4,016 annotated event occurrences" in sighting["summary"]
+    apply_author_corrections(sighting)
+    assert sighting["summary_corrected"] is True
+    assert "4,036 annotated event occurrences across eight domains" in sighting["summary"]
+    assert "5.14% m-vIoU at the 10-minute horizon" in sighting["summary"]
+    assert "4,016" not in sighting["summary"]

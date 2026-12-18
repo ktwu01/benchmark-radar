@@ -195,6 +195,25 @@ function showLanguage(language, { remember = false } = {}) {
   }
 }
 
+// A related post opens in the language of the list it was picked from (#1590).
+// Its page would otherwise follow a saved choice of Chinese, so only for those
+// readers the English links name their language. Everyone else, search engines
+// included, gets the plain address.
+function keepRelatedLanguage() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(LANG_STORAGE_KEY);
+  } catch (_) {
+    // Without storage no page has a saved choice to follow.
+  }
+  document
+    .querySelectorAll('[data-lang-content="en"] [data-related-posts] a')
+    .forEach((link) => {
+      const path = link.getAttribute("href").split("?")[0];
+      link.setAttribute("href", saved === "zh" ? `${path}?lang=en` : path);
+    });
+}
+
 function flipLanguage() {
   const current = document.documentElement.lang === "zh-CN" ? "zh" : "en";
   const next = current === "zh" ? "en" : "zh";
@@ -214,6 +233,7 @@ function flipLanguage() {
     return;
   }
   showLanguage(next, { remember: true });
+  keepRelatedLanguage();
 }
 
 const langToggle = document.getElementById("lang-toggle");
@@ -224,6 +244,10 @@ document.querySelectorAll("[data-lang-switch]").forEach((control) => {
 });
 document.addEventListener("analytics-consent-shown", applyChromeI18n);
 showLanguage(savedLanguage());
+keepRelatedLanguage();
+// The choice can also change in another tab, or before a reader comes back here.
+window.addEventListener("storage", keepRelatedLanguage);
+window.addEventListener("pageshow", keepRelatedLanguage);
 
 // Repository star count. Mirrors app.js's renderStarCount: a rate-limited API
 // must never surface as an error because the GitHub link still works blank.
