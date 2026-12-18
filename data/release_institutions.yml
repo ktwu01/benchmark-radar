@@ -626,13 +626,6 @@ papers:
     institutions:
     - Adobe Systems (United States)
     - University of Maryland, College Park
-  '2610.14766':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7221798944
-    retrieved_at: '2026-11-05'
-    institutions:
-    - National University of Singapore
-    - Alibaba Group (China)
   '2610.15228':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7221755775
@@ -2220,6 +2213,12 @@ papers:
     retrieved_at: '2026-12-17'
     institutions:
     - Carnegie Mellon University
+  '2612.17885':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7251523255
+    retrieved_at: '2026-12-18'
+    institutions:
+    - University of British Columbia
   '2612.18769':
     basis: null
     source_url: null
@@ -2245,3 +2244,24 @@ papers:
     source_url: null
     retrieved_at: '2026-12-16'
     institutions: []
+  '2612.24873':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7252595559
+    retrieved_at: '2026-12-18'
+    institutions:
+    - University of Oxford
+    - University College London
+    - University of Edinburgh
+    - University of Cambridge
+  '2612.29238':
+    basis: null
+    source_url: null
+    retrieved_at: '2026-12-18'
+    institutions: []
+  '2612.29327':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.29327
+    retrieved_at: '2026-12-18'
+    institutions:
+    - Mohamed Bin Zayed University of Artificial Intelligence
+    - Inception42, UAE
