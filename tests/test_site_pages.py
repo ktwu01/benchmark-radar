@@ -21,6 +21,7 @@ from benchmark_radar.site_pages import (
     write_benchmark_pages,
 )
 from benchmark_radar.site_seo import sitemap_tree
+from benchmark_radar.site_shell import SOURCE_LABELS
 
 
 def _shard(
@@ -484,6 +485,16 @@ def test_recorded_names_authors_languages_and_licences_reach_the_visible_facts(t
     assert "alpha bench" not in facts
 
 
+def test_an_alias_in_tex_is_kept_for_search_and_not_printed(tmp_path):
+    """The record's name is the readable form of a TeX source name (#1476)."""
+    shard = _shard("m3r-bench", "M³R-Bench")
+    shard["record"]["aliases"] = ["M$^3$R-Bench", "Metaphor Reasoning Bench"]
+    output = _generated_pages(tmp_path, shard)
+    facts = _facts_block(_page_text(output, "m3r-bench"))
+    assert "Metaphor Reasoning Bench" in facts
+    assert "$" not in facts
+
+
 def test_a_long_author_list_says_how_many_more_the_paper_lists(tmp_path):
     shard = _shard("alpha-bench", "Alpha Bench")
     shard["record"]["authors"] = [f"Author {index:03d}" for index in range(1, 41)]
@@ -563,7 +574,8 @@ def test_an_unknown_model_count_is_not_replaced_by_a_count_of_names(tmp_path):
     output = _generated_pages(tmp_path, shard)
     (scores,) = _answers(_page_text(output, "alpha-bench"))
     assert re.search(r"\b2\b", scores)
-    assert "model" not in scores.split("?", 1)[1].lower()
+    # No number of models is given, whatever the sentence around it says.
+    assert not re.search(r"\d\s+models?\b", scores)
 
 
 def test_a_record_with_nothing_to_answer_has_no_questions_section(tmp_path):
@@ -582,29 +594,96 @@ def test_a_hub_card_publisher_does_not_answer_who_made_the_benchmark(tmp_path):
     assert "Beta Lab" in _questions_block(_page_text(output, "beta-bench"))
 
 
-def test_the_licence_links_the_evidence_that_states_it_in_every_stored_shape(tmp_path):
-    """Openness evidence is a URL, or an object with or without a value or a locator."""
-    shard = _shard("alpha-bench", "Alpha Bench")
-    shard["record"]["openness"] = {
+def test_the_licence_links_only_evidence_of_that_licence(tmp_path):
+    """OpenCompass stores where the data was found and the data licence it read,
+    as objects; a reviewed override stores the URLs its reviewer read."""
+    both = _shard("alpha-bench", "Alpha Bench")
+    both["record"]["openness"] = {
         "status": "open",
         "code_license": "MIT",
         "data_license": "CC-BY-4.0",
         "evidence": [
-            "https://example.org/reviewed-repository",
-            {"evidence_url": "https://example.org/card", "locator": "license", "value": "mit"},
-            {"evidence_url": "https://example.org/list", "locator": "license", "value": ["mit"]},
-            {"evidence_url": "https://example.org/licence-file", "locator": None},
-            # Where the data was found, not what its licence is.
             {"evidence_url": "https://example.org/files", "locator": "file listing: a.json"},
+            {
+                "evidence_url": "https://example.org/card",
+                "locator": "license",
+                "value": "cc-by-4.0",
+            },
+            "https://example.org/reviewed-readme",
             "javascript:alert(1)",
         ],
     }
-    output = _generated_pages(tmp_path, shard)
+    # A code licence with a data card that states no usable licence: the card
+    # belongs to the data, so it is no evidence for the code licence.
+    code_only = _shard("beta-bench", "Beta Bench")
+    code_only["record"]["openness"] = {
+        "status": "open",
+        "code_license": "Apache-2.0",
+        "data_license": None,
+        "evidence": [
+            {
+                "evidence_url": "https://example.org/other-data",
+                "value": None,
+                "evidence_quote": "x",
+            },
+            {
+                "evidence_url": "https://example.org/other-card",
+                "locator": "license",
+                "value": "other",
+            },
+        ],
+    }
+    output = _generated_pages(tmp_path, both, code_only)
     (licence,) = _answers(_page_text(output, "alpha-bench"))
-    for path in ("reviewed-repository", "card", "list", "licence-file"):
-        assert f'href="https://example.org/{path}"' in licence
+    assert 'href="https://example.org/card"' in licence
+    assert 'href="https://example.org/reviewed-readme"' in licence
     assert "https://example.org/files" not in licence
     assert "javascript:" not in licence
+    (licence,) = _answers(_page_text(output, "beta-bench"))
+    assert "Apache-2.0" in licence
+    assert "href=" not in licence
+
+
+def test_a_value_taken_from_a_reviewed_equivalent_names_its_card(tmp_path):
+    """Inherited identity is never shown as the record's own (#262)."""
+    inherited = _shard("alpha-bench", "Alpha Bench", released="2026-03-04")
+    inherited["record"].update(
+        openness={"status": "open", "code_license": "MIT", "data_license": None},
+        sizes=[{"value": 500, "unit": "items", "split": "test", "measures": "eval_set"}],
+        identity_inheritance={
+            "donor_key": "opencompass:1",
+            "donor_source": "opencompass_hub",
+            "donor_name": "Alpha",
+            "fields": ["released", "openness", "sizes"],
+        },
+    )
+    own = _shard("beta-bench", "Beta Bench", released="2026-03-04")
+    own["record"].update(
+        openness={"status": "open", "code_license": "MIT", "data_license": None},
+        identity_inheritance={"donor_source": "opencompass_hub", "fields": ["artifacts"]},
+    )
+    output = _generated_pages(tmp_path, inherited, own)
+    donor = SOURCE_LABELS["opencompass_hub"]
+    page = _page_text(output, "alpha-bench")
+    released, licence, size = _answers(page)
+    for answer in (released, licence, size):
+        assert donor in answer
+    assert donor in _facts_block(page)
+    page = _page_text(output, "beta-bench")
+    assert donor not in _questions_block(page)
+    assert donor not in _facts_block(page)
+
+
+def test_a_reviewed_override_gives_its_date_basis(tmp_path):
+    """An override keeps its basis beside the date, as `released_basis`."""
+    plain = _shard("alpha-bench", "Alpha Bench", released="2025-09-25")
+    based = _shard("beta-bench", "Alpha Bench", released="2025-09-25")
+    based["record"]["released_basis"] = "repo_created"
+    output = _generated_pages(tmp_path, plain, based)
+    (without_basis,) = _answers(_page_text(output, "alpha-bench"))
+    (with_basis,) = _answers(_page_text(output, "beta-bench"))
+    assert "2025-09-25" in with_basis
+    assert with_basis != without_basis
 
 
 def test_each_recorded_size_is_listed_with_what_it_counts_and_its_evidence(tmp_path):
@@ -630,17 +709,24 @@ def test_each_recorded_size_is_listed_with_what_it_counts_and_its_evidence(tmp_p
     assert "unclear" in size
 
 
-def test_sizes_that_read_the_same_are_counted_and_linked_to_the_record_data(tmp_path):
-    """One size per subset, with the subset's name not in the record, is not a list."""
+def test_sizes_that_read_the_same_are_counted_and_the_rest_listed(tmp_path):
+    """Sizes no reader could tell apart are one counted line linked to the
+    record's data; a size that reads differently is still listed on its own."""
     shard = _shard("alpha-bench", "Alpha Bench")
     shard["record"]["sizes"] = [
-        {"value": 1000 + index, "unit": "items", "split": "test", "measures": "eval_set"}
-        for index in range(40)
+        {"value": 1000, "unit": "items", "split": "testmini", "measures": "eval_set"},
+        {"value": 5141, "unit": "items", "split": "test", "measures": "eval_set"},
+        *(
+            {"value": 200 + index, "unit": "items", "split": "dev", "measures": "eval_set"}
+            for index in range(40)
+        ),
     ]
     output = _generated_pages(tmp_path, shard)
     (size,) = _answers(_page_text(output, "alpha-bench"))
-    assert "<li>" not in size
-    assert "1,000 items" not in size
+    assert size.count("<li>") == 3
+    assert "1,000 items" in size
+    assert "5,141 items" in size
+    assert "200 items" not in size
     assert re.search(r"\b40\b", size)
     assert f'href="{SITE_URL}/data/benchmarks/alpha-bench.json"' in size
 

@@ -111,7 +111,13 @@ _DATE_EVIDENCE_PHRASES = {
     "release_announcement": "the date of its release announcement",
     "dataset_published": "the date its dataset was published",
     "first_public": "the date it first became public",
+    "repo_created": "the date its repository was created",
 }
+
+# Dates that stand for a release: the page says the benchmark was released
+# then. Any other basis (a paper, a dataset upload, a repository) is a date
+# the record gives for the benchmark, and the page says only that.
+_RELEASE_BASES = frozenset({"benchmark_release", "release_announcement", "first_public"})
 
 _DIR_DESCRIPTION = (
     "Every benchmark in the Benchmark Radar catalog, each with its own page "
@@ -470,10 +476,17 @@ def _names(record: dict[str, Any], key: str) -> list[str]:
 
 
 def _other_names(record: dict[str, Any]) -> list[str]:
-    """The record's aliases, without repeats of its own name."""
+    """The record's aliases, without repeats of its own name.
+
+    An alias written in TeX (`M$^3$R-Bench`) is the source's raw string, kept
+    in the record so search finds it (#1476). The page does not print it: the
+    record's name is its readable form.
+    """
     seen = {(_text(record, "name") or "").casefold()}
     others: list[str] = []
     for alias in _names(record, "aliases"):
+        if "$" in alias:
+            continue
         if alias.casefold() not in seen:
             seen.add(alias.casefold())
             others.append(alias)
@@ -525,6 +538,27 @@ def _licences(record: dict[str, Any]) -> list[tuple[str, str]]:
     ]
 
 
+def _donor(record: dict[str, Any], field_name: str) -> str:
+    """The source whose card gave this record `field_name`, or "".
+
+    A record with no identity of its own can take one from a reviewed
+    equivalent (`identity_inheritance`, #262). The page then names that card,
+    as the dashboard does, so a borrowed value never reads as this source's.
+    """
+    inheritance = record.get("identity_inheritance") or {}
+    if field_name not in (inheritance.get("fields") or []):
+        return ""
+    source = str(inheritance.get("donor_source") or "")
+    return SOURCE_LABELS.get(source, source.replace("_", " "))
+
+
+def _from_donor(record: dict[str, Any], field_name: str) -> str:
+    donor = _donor(record, field_name)
+    if not donor:
+        return ""
+    return f" This comes from the {_esc(donor)} card, which a review matched to this benchmark."
+
+
 def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     facts: list[tuple[str, str]] = []
     other_names = _other_names(record)
@@ -558,7 +592,11 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     languages = _names(record, "languages")
     if languages:
         facts.append(("Languages", ", ".join(languages)))
-    facts.extend(_licences(record))
+    licence_donor = _donor(record, "openness")
+    facts.extend(
+        (label, f"{value} (from the {licence_donor} card)" if licence_donor else value)
+        for label, value in _licences(record)
+    )
     openness = record.get("openness") or {}
     status = openness.get("status")
     if isinstance(status, str) and status:
@@ -932,13 +970,19 @@ def _release_answer(name: str, record: dict[str, Any]) -> str | None:
     if not released:
         return None
     reference = record.get("released_reference") or {}
-    phrase = _DATE_EVIDENCE_PHRASES.get(reference.get("basis"))
-    answer = f"{_esc(name)} was released on {_esc(released)}"
+    # A reviewed override states its basis beside the date, not in a reference.
+    basis = reference.get("basis") or record.get("released_basis")
+    phrase = _DATE_EVIDENCE_PHRASES.get(basis)
+    if basis and basis not in _RELEASE_BASES:
+        answer = f"The record dates {_esc(name)} to {_esc(released)}"
+    else:
+        answer = f"{_esc(name)} was released on {_esc(released)}"
     answer += f", {phrase}." if phrase else "."
     # The reviewer's own note on the date, printed as written.
     note = _text(reference, "note")
     if note:
         answer += f" {_esc(note)}"
+    answer += _from_donor(record, "released")
     return answer + _evidence_link(_http_url(reference.get("source_url")), "Date evidence")
 
 
@@ -994,56 +1038,84 @@ def _scores_answer(
     return f"{answer} Each one is listed above with a link to its evidence."
 
 
-def _licence_evidence(record: dict[str, Any]) -> list[str]:
-    """The openness evidence that states a licence, as URLs.
+def _licence_evidence(record: dict[str, Any]) -> tuple[list[str], list[str]]:
+    """(data licence evidence, reviewed evidence) as URLs.
 
-    An entry is a URL, or an object. An object that carries a locator and no
-    value says where the data was found ("gated", "file listing: ..."), not
-    what its licence is, so it is not linked from the licence.
+    Two builders fill `openness.evidence`. The OpenCompass one stores objects:
+    where the data was found, and the data licence it read, the only one that
+    carries a `value`. Neither is evidence of a code licence, and where the
+    data was found is not evidence of any licence. A reviewed override stores
+    plain URLs, the README or dataset card its reviewer read.
     """
-    urls: list[str] = []
-    for item in (record.get("openness") or {}).get("evidence") or []:
+    openness = record.get("openness") or {}
+    data: list[str] = []
+    reviewed: list[str] = []
+    for item in openness.get("evidence") or []:
         if isinstance(item, dict):
-            if _text(item, "locator") and not item.get("value"):
+            if not item.get("value") or not _text(openness, "data_license"):
                 continue
-            url = _http_url(item.get("evidence_url"))
+            url, bucket = _http_url(item.get("evidence_url")), data
         else:
-            url = _http_url(item)
-        if url and url not in urls:
-            urls.append(url)
-    return urls
+            url, bucket = _http_url(item), reviewed
+        if url and url not in data + reviewed:
+            bucket.append(url)
+    return data, reviewed
+
+
+def _host_link(url: str, label: str) -> str:
+    return _evidence_link(url, f"{label} ({(urlsplit(url).hostname or '').removeprefix('www.')})")
 
 
 def _licence_answer(record: dict[str, Any]) -> str | None:
     licences = _licences(record)
     if not licences:
         return None
-    answer = " ".join(f"{label} on record: {_esc(value)}." for label, value in licences)
-    return answer + "".join(
-        _evidence_link(url, f"Evidence ({(urlsplit(url).hostname or '').removeprefix('www.')})")
-        for url in _licence_evidence(record)
-    )
+    data_evidence, reviewed = _licence_evidence(record)
+    sentences = []
+    for label, value in licences:
+        sentence = f"{label} on record: {_esc(value)}."
+        if label == "Data licence":
+            sentence += "".join(_host_link(url, "Data licence evidence") for url in data_evidence)
+        sentences.append(sentence)
+    answer = " ".join(sentences) + _from_donor(record, "openness")
+    return answer + "".join(_host_link(url, "Reviewed evidence") for url in reviewed)
 
 
 def _size_answer(slug: str, record: dict[str, Any]) -> str | None:
     sizes = _sizes(record)
     if not sizes:
         return None
-    # A dataset with subsets records one size per subset and split, and the
-    # record does not keep the subset's name. Several sizes that read the same
-    # cannot be told apart in a list, so the page counts them and links the
-    # record's data, which holds every one.
+    # A dataset with subsets can record one size per subset and split without
+    # the subset's name, and a README can repeat a viewer count. Sizes that read
+    # the same cannot be told apart in a list, so each such group is one line
+    # that counts them and links the record's data, which holds every one. A
+    # size that reads differently from every other is listed with its evidence.
     counted = Counter(what for _, _, what in sizes)
-    if max(counted.values()) > 1:
-        data = f"{SITE_URL}/data/benchmarks/{slug}.json"
-        return (
-            f"The record holds {len(sizes):,} sizes and does not say which part of the "
-            f'benchmark each one counts. <a href="{data}">This record\'s data</a> lists them.'
+    data = f"{SITE_URL}/data/benchmarks/{slug}.json"
+    items: list[str] = []
+    grouped: set[tuple[str, ...]] = set()
+    for text, url, what in sizes:
+        if counted[what] == 1:
+            items.append(f"<li>{_esc(text)}{_evidence_link(url, 'evidence')}</li>")
+        elif what not in grouped:
+            grouped.add(what)
+            reads = text.split(" · ", 1)[1] if " · " in text else ""
+            items.append(
+                f"<li>{counted[what]:,} sizes in {_esc(what[0])}"
+                + (f" · {_esc(reads)}" if reads else "")
+                + "</li>"
+            )
+    notes: list[str] = []
+    if grouped:
+        notes.append(
+            "Where several sizes read the same, the record does not say how they differ. "
+            f'<a href="{_esc(data)}">This record\'s data</a> lists every one.'
         )
-    items = "".join(
-        f"<li>{_esc(text)}{_evidence_link(url, 'evidence')}</li>" for text, url, _ in sizes
-    )
-    return f'<ul class="links">{items}</ul>'
+    donor = _from_donor(record, "sizes")
+    if donor:
+        notes.append(donor.strip())
+    note = f"<p>{' '.join(notes)}</p>" if notes else ""
+    return f'<ul class="links">{"".join(items)}</ul>{note}'
 
 
 def _questions_section(
