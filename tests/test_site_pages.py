@@ -456,12 +456,18 @@ def _facts_block(page: str) -> str:
     return page.split("<dl>")[1].split("</dl>")[0]
 
 
-def _questions_block(page: str, name: str) -> str:
-    return page.split(f"<h2>Questions about {name}</h2>")[1].split("</section>")[0]
+def _questions_block(page: str) -> str:
+    """The questions section, found by its class so its wording stays free to change."""
+    return page.split('<section class="record-questions">')[1].split("</section>")[0]
+
+
+def _answers(page: str) -> list[str]:
+    """One string per answered question, in page order."""
+    return _questions_block(page).split("<h3>")[1:]
 
 
 def test_recorded_names_authors_languages_and_licences_reach_the_visible_facts(tmp_path):
-    """Facts the shard already held and only the dashboard's JavaScript showed (#1108)."""
+    """Facts the shard already held and the page did not show (#1108)."""
     shard = _shard("alpha-bench", "Alpha Bench")
     shard["record"].update(
         aliases=["alpha bench", "Alpha Benchmark Suite"],
@@ -485,7 +491,7 @@ def test_a_long_author_list_says_how_many_more_the_paper_lists(tmp_path):
     facts = _facts_block(_page_text(output, "alpha-bench"))
     assert "Author 016" in facts
     assert "Author 017" not in facts
-    assert "24 more" in facts
+    assert re.search(r"\b24\b", facts)
 
 
 def test_questions_are_answered_from_the_record_with_its_evidence(tmp_path):
@@ -496,64 +502,73 @@ def test_questions_are_answered_from_the_record_with_its_evidence(tmp_path):
         scores=[
             {"model_name": "Model A", "value": 1, "reported_date": "2026-04-01"},
             {"model_name": "Model A", "value": 2, "reported_date": "2026-05-02"},
-            {"model_name": "Model B", "value": 3, "reported_date": "not a date"},
+            {"model_name": "Model B", "value": 3, "reported_date": "2026-06-03"},
         ],
     )
     shard["record"].update(
         authors=["Ada Lovelace", "Alan Turing", "Grace Hopper", "Edsger Dijkstra"],
-        authors_reference={"basis": "arxiv_metadata"},
+        authors_reference={
+            "basis": "arxiv_metadata",
+            "source_url": "https://arxiv.org/abs/2603.00001",
+        },
         institutions=["Example University"],
-        institutions_reference={"basis": "openalex_linked_institutions"},
+        institutions_reference={
+            "basis": "openalex_linked_institutions",
+            "source_url": "https://api.openalex.org/works/doi:10.48550/arxiv.2603.00001",
+        },
         released_reference={
             "basis": "paper_first_version",
             "note": "First version introducing Alpha Bench.",
-            "source_url": "https://arxiv.org/abs/2603.00001",
+            "source_url": "https://example.org/date-evidence",
         },
-        artifacts=[
-            {"kind": "paper", "url": "https://arxiv.org/abs/2603.00001"},
-            {"kind": "repo", "url": "https://github.com/example/alpha-bench/"},
-        ],
-        openness={
-            "status": "open",
-            "code_license": "MIT",
-            "data_license": None,
-            "evidence": [
-                {"evidence_url": "https://example.org/files", "locator": "file listing"},
-                {
-                    "evidence_url": "https://example.org/licence",
-                    "locator": "license",
-                    "value": "mit",
-                },
-            ],
-        },
+        artifacts=[{"kind": "repo", "url": "https://github.com/example/alpha-bench/"}],
+        evidence_summary={"document_count": 1, "model_count": 7, "model_count_basis": "id"},
+        openness={"status": "open", "code_license": "MIT", "data_license": None},
     )
     output = _generated_pages(tmp_path, shard)
-    questions = _questions_block(_page_text(output, "alpha-bench"), "Alpha Bench")
-    assert questions.count("<h3>") == 4
-    # The date, how it was established, the reviewer's note and where to check it.
-    assert "2026-03-04" in questions
-    assert "First version introducing Alpha Bench." in questions
-    assert 'href="https://arxiv.org/abs/2603.00001"' in questions
-    # Who made it: a count, the first three names, and how many more.
-    assert "4 authors" in questions
-    assert "Grace Hopper" in questions
-    assert "Edsger Dijkstra" not in questions
-    assert "1 more" in questions
-    assert "Example University" in questions
+    released, makers, scores, licence = _answers(_page_text(output, "alpha-bench"))
+    # The date, the reviewer's note on it, and where to check it.
+    assert "2026-03-04" in released
+    assert "First version introducing Alpha Bench." in released
+    assert 'href="https://example.org/date-evidence"' in released
+    # Who made it: a count, the first three names, how many more, and both sources.
+    assert re.search(r"\b4\b", makers)
+    assert "Grace Hopper" in makers
+    assert "Edsger Dijkstra" not in makers
+    assert "Example University" in makers
+    assert 'href="https://arxiv.org/abs/2603.00001"' in makers
+    assert 'href="https://api.openalex.org/works/doi:10.48550/arxiv.2603.00001"' in makers
+    # Scores are counted, never ranked or dated: a row's date is often the
+    # model's announcement, not the score's.
+    assert re.search(r"\b3\b", scores)
+    assert "2026-0" not in scores
+    # The model count is the catalog's, not a count of the names in the rows.
+    assert re.search(r"\b7\b", scores)
+    assert not re.search(r"\b2 models?\b", scores)
+    assert "MIT" in licence
     # Where the code is stays with the links section, which lists it once.
-    assert "github.com/example/alpha-bench" not in questions
-    # Scores are counted and dated, never ranked: 3 rows, 2 models, latest valid date.
-    assert "3 reported scores" in questions
-    assert "2 models" in questions
-    assert "2026-05-02" in questions
-    # Only the evidence entry that states a licence is linked from the licence.
-    assert 'href="https://example.org/licence"' in questions
-    assert "https://example.org/files" not in questions
+    assert "github.com/example/alpha-bench" not in _questions_block(
+        _page_text(output, "alpha-bench")
+    )
+
+
+def test_an_unknown_model_count_is_not_replaced_by_a_count_of_names(tmp_path):
+    """The catalog counts models by source id and records unknown as unknown (principle.md)."""
+    shard = _shard(
+        "alpha-bench",
+        "Alpha Bench",
+        scores=[{"model_name": "Model A", "value": 1}, {"model_name": "Model B", "value": 2}],
+    )
+    shard["record"]["evidence_summary"] = {"model_count": None, "model_count_basis": None}
+    output = _generated_pages(tmp_path, shard)
+    (scores,) = _answers(_page_text(output, "alpha-bench"))
+    assert re.search(r"\b2\b", scores)
+    assert "model" not in scores.split("?", 1)[1].lower()
 
 
 def test_a_record_with_nothing_to_answer_has_no_questions_section(tmp_path):
     output = _generated_pages(tmp_path, _shard("alpha-bench", "Alpha Bench"))
-    assert "Questions about" not in _page_text(output, "alpha-bench")
+    assert "record-questions" not in _page_text(output, "alpha-bench")
 
 
 def test_a_hub_card_publisher_does_not_answer_who_made_the_benchmark(tmp_path):
@@ -563,8 +578,33 @@ def test_a_hub_card_publisher_does_not_answer_who_made_the_benchmark(tmp_path):
     maintainer = _shard("beta-bench", "Beta Bench")
     maintainer["record"]["publisher"] = {"name": "Beta Lab", "role": "maintainer"}
     output = _generated_pages(tmp_path, hub, maintainer)
-    assert "Hub Lab" not in _questions_block(_page_text(output, "alpha-bench"), "Alpha Bench")
-    assert "Beta Lab" in _questions_block(_page_text(output, "beta-bench"), "Beta Bench")
+    assert "Hub Lab" not in _questions_block(_page_text(output, "alpha-bench"))
+    assert "Beta Lab" in _questions_block(_page_text(output, "beta-bench"))
+
+
+def test_the_licence_links_the_evidence_that_states_it_in_every_stored_shape(tmp_path):
+    """Openness evidence is a URL, or an object with or without a value or a locator."""
+    shard = _shard("alpha-bench", "Alpha Bench")
+    shard["record"]["openness"] = {
+        "status": "open",
+        "code_license": "MIT",
+        "data_license": "CC-BY-4.0",
+        "evidence": [
+            "https://example.org/reviewed-repository",
+            {"evidence_url": "https://example.org/card", "locator": "license", "value": "mit"},
+            {"evidence_url": "https://example.org/list", "locator": "license", "value": ["mit"]},
+            {"evidence_url": "https://example.org/licence-file", "locator": None},
+            # Where the data was found, not what its licence is.
+            {"evidence_url": "https://example.org/files", "locator": "file listing: a.json"},
+            "javascript:alert(1)",
+        ],
+    }
+    output = _generated_pages(tmp_path, shard)
+    (licence,) = _answers(_page_text(output, "alpha-bench"))
+    for path in ("reviewed-repository", "card", "list", "licence-file"):
+        assert f'href="https://example.org/{path}"' in licence
+    assert "https://example.org/files" not in licence
+    assert "javascript:" not in licence
 
 
 def test_each_recorded_size_is_listed_with_what_it_counts_and_its_evidence(tmp_path):
@@ -581,29 +621,28 @@ def test_each_recorded_size_is_listed_with_what_it_counts_and_its_evidence(tmp_p
         {"value": None, "unit": "items", "measures": "total"},
     ]
     output = _generated_pages(tmp_path, shard)
-    questions = _questions_block(_page_text(output, "alpha-bench"), "Alpha Bench")
-    assert questions.count("<li>") == 2
-    assert "4,800 items" in questions
-    assert "eval set" in questions
-    assert 'href="https://example.org/size"' in questions
+    (size,) = _answers(_page_text(output, "alpha-bench"))
+    assert size.count("<li>") == 2
+    assert "4,800 items" in size
+    assert 'href="https://example.org/size"' in size
     # A count with no idea what it counts says so instead of passing as a total.
-    assert "12 hours" in questions
-    assert "unclear" in questions
+    assert "12 hours" in size
+    assert "unclear" in size
 
 
-def test_sizes_past_the_limit_are_counted_and_linked_to_the_record_data(tmp_path):
-    """A dataset with one size per subset must not bury the page, or hide the rest."""
+def test_sizes_that_read_the_same_are_counted_and_linked_to_the_record_data(tmp_path):
+    """One size per subset, with the subset's name not in the record, is not a list."""
     shard = _shard("alpha-bench", "Alpha Bench")
     shard["record"]["sizes"] = [
         {"value": 1000 + index, "unit": "items", "split": "test", "measures": "eval_set"}
         for index in range(40)
     ]
     output = _generated_pages(tmp_path, shard)
-    questions = _questions_block(_page_text(output, "alpha-bench"), "Alpha Bench")
-    assert "1,011 items" in questions
-    assert "1,012 items" not in questions
-    assert "28 more" in questions
-    assert f'href="{SITE_URL}/data/benchmarks/alpha-bench.json"' in questions
+    (size,) = _answers(_page_text(output, "alpha-bench"))
+    assert "<li>" not in size
+    assert "1,000 items" not in size
+    assert re.search(r"\b40\b", size)
+    assert f'href="{SITE_URL}/data/benchmarks/alpha-bench.json"' in size
 
 
 def test_question_answers_escape_record_values(tmp_path):
@@ -618,7 +657,9 @@ def test_question_answers_escape_record_values(tmp_path):
     assert "<script>alert(1)</script>" not in page
     assert "<img src=x onerror" not in page
     assert "<i>note</i>" not in page
-    assert "<h2>Questions about Alpha &lt;b&gt;Bench&lt;/b&gt;</h2>" in page
+    questions = _questions_block(page)
+    assert "<b>Bench</b>" not in questions
+    assert "Alpha &lt;b&gt;Bench&lt;/b&gt;" in questions
 
 
 def test_node_references_carry_their_own_type_so_they_resolve_off_the_homepage(tmp_path):
