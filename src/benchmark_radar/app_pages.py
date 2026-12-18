@@ -62,6 +62,12 @@ HOME_NAV_ACTIVE = (
 )
 HOME_NAV_INACTIVE = '<button type="button" data-view="today" aria-controls="today-view">'
 
+# The paper award strip belongs to Today. `syncNavState` in site/assets/app.js
+# hides it on every other route, but only once the script has run: until then
+# it took 45px above the page, and the whole page moved up when it went (#947).
+AWARD_BANNER = '<aside class="hf-upvote-banner">'
+AWARD_BANNER_HIDDEN = '<aside class="hf-upvote-banner" hidden>'
+
 # Breadcrumb names, matching the navigation labels a reader clicked to get here.
 VIEW_LABELS = {
     "library": "Library",
@@ -327,6 +333,11 @@ def _deactivate_home_navigation(document: str) -> str:
     )
 
 
+def _hide_award_banner(document: str) -> str:
+    """Ship every route but the homepage with the award strip already hidden."""
+    return _replace_once(document, AWARD_BANNER, AWARD_BANNER_HIDDEN, what="paper award banner")
+
+
 def _open_dialog(document: str, page: str) -> str:
     selector = re.compile(rf'<dialog\b(?=[^>]*\bid="{page}-dialog")[^>]*>')
     matches = list(selector.finditer(document))
@@ -360,6 +371,7 @@ def render_app_page(
     if view == "saturation":
         document = _saturation_card(document)
     document = _deactivate_home_navigation(document)
+    document = _hide_award_banner(document)
     if view not in UNLISTED_ROUTES:
         document = _activate_navigation(document, view)
     for anchor, replacement in seeds.items():
@@ -382,6 +394,7 @@ def render_utility_page(
         what="page JSON-LD marker",
     )
     document = _deactivate_home_navigation(document)
+    document = _hide_award_banner(document)
     if page not in UNLISTED_ROUTES:
         document = _activate_navigation(document, page, utility=True)
     document = _open_dialog(document, page)

@@ -635,7 +635,28 @@ main {
 }
 
 .view {
+  /* A view fills the screen before its data arrives. A shorter one left the
+     footer on the first screen, and the data then pushed it off (#947). */
+  min-height: 100vh;
   padding: var(--space-4) 0 3rem;
+}
+
+/* Today's list and briefing are empty until the day's data arrives. Holding a
+   screen for each keeps what follows them (the page buttons, the signup form,
+   the questions) below the first screen, where filling the list cannot move
+   anything a reader is looking at (#947). A failed load shows its notice
+   instead, with nothing held, and a browser that will not run the script
+   holds nothing, because nothing would ever fill it. The list is shown while
+   it holds its place: an empty list is otherwise not drawn at all. */
+@media (scripting: enabled) {
+  #today-load-error[hidden] ~ #today-list:empty {
+    display: block;
+    min-height: 100vh;
+  }
+
+  .content-grid:has(#today-load-error[hidden]) #daily-briefing-body:empty {
+    min-height: 100vh;
+  }
 }
 
 /* Primary page titles stay close to the shared masthead so switching sections
