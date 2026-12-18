@@ -1,4 +1,5 @@
 import { starPrompt } from "./star-prompt.js";
+import { HTML_ENTITIES } from "./html-entities.js";
 import { enableNearestTouchTargets } from "./touch-targets.js";
 import { briefingCaption, radarCaption, summaryCaption } from "./share-caption.js";
 import { searchCatalog, searchCatalogMatches } from "./catalog-search.js";
@@ -2882,12 +2883,21 @@ const TITLE_SMALL_WORDS = new Set(["a", "an", "and", "for", "in", "of", "on", "o
 
 // Some DataCite titles and creator names arrive HTML-escaped ("Schema &amp;
 // Academic"). Decoded as a plain string: source text never reaches an HTML
-// parser on this site.
+// parser on this site. These six read in any case; nbsp reads as a space.
 const NAMED_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
+// Any other name ("&ndash;", "&Delta;", "&sup2;") is an HTML5 named
+// reference, spelled exactly, from the table describe.decode_entities also
+// reads (#1626).
+function namedEntity(entity, name) {
+  const fixed = NAMED_ENTITIES[name.toLowerCase()];
+  if (fixed !== undefined) return fixed;
+  return Object.hasOwn(HTML_ENTITIES, name) ? HTML_ENTITIES[name] : entity;
+}
+
 function decodeEntities(text) {
-  return String(text ?? "").replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (entity, code) => {
-    if (code[0] !== "#") return NAMED_ENTITIES[code.toLowerCase()] ?? entity;
+  return String(text ?? "").replace(/&(#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi, (entity, code) => {
+    if (code[0] !== "#") return namedEntity(entity, code);
     const point = code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
     return Number.isInteger(point) && point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : entity;
   });
