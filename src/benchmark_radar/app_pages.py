@@ -15,6 +15,9 @@ this module writes copies of it that differ in four ways:
   title, summary, social card text, and canonical URL;
 * a ``WebPage`` and ``BreadcrumbList`` block lands at the ``br:page-jsonld``
   marker, so a result can show where the page sits;
+* the homepage's ``Organization``, ``WebSite`` and ``Dataset`` blocks, between
+  the ``br:site-jsonld`` markers, are left out: they describe the project, and
+  the page says what it is in its own ``WebPage`` block (#1109);
 * the named view starts visible and Today starts hidden, or the named utility
   dialog starts open over Today;
 * the named view's heading, or the open sheet's title, is the page's one h1,
@@ -56,6 +59,8 @@ UNLISTED_ROUTES = frozenset({"map", "rubric"})
 HEAD_SEO_OPEN = "<!-- br:head-seo -->"
 HEAD_SEO_CLOSE = "<!-- /br:head-seo -->"
 PAGE_JSONLD = "<!-- br:page-jsonld -->"
+SITE_JSONLD_OPEN = "<!-- br:site-jsonld -->"
+SITE_JSONLD_CLOSE = "<!-- /br:site-jsonld -->"
 HOME_NAV_ACTIVE = (
     '<button type="button" class="nav-active" data-view="today" '
     'aria-controls="today-view" aria-current="page">'
@@ -177,6 +182,22 @@ def _replace_between(document: str, open_marker: str, close_marker: str, body: s
     if start == -1 or end == -1:
         raise AppPageError(f"markers {open_marker} .. {close_marker} not found in site/index.html")
     return f"{document[: start + len(open_marker)]}\n{body}    {document[end:]}"
+
+
+def _drop_site_jsonld(document: str) -> str:
+    """Leave out the homepage's own structured data, markers included."""
+    for marker in (SITE_JSONLD_OPEN, SITE_JSONLD_CLOSE):
+        found = document.count(marker)
+        if found != 1:
+            raise AppPageError(f"expected exactly one {marker} in site/index.html, found {found}")
+    start = document.index(SITE_JSONLD_OPEN)
+    end = document.index(SITE_JSONLD_CLOSE) + len(SITE_JSONLD_CLOSE)
+    if end < start:
+        raise AppPageError("br:site-jsonld markers are out of order in site/index.html")
+    # The line the open marker sits on goes too, so no blank line is left.
+    start = document.rfind("\n", 0, start) + 1
+    end = document.find("\n", end) + 1 or len(document)
+    return document[:start] + document[end:]
 
 
 def _head_seo(seo: dict[str, str]) -> str:
@@ -349,6 +370,7 @@ def render_app_page(
 ) -> str:
     """Build one published page out of the dashboard document."""
     document = _replace_between(template, HEAD_SEO_OPEN, HEAD_SEO_CLOSE, _head_seo(seo))
+    document = _drop_site_jsonld(document)
     document = _replace_once(
         document,
         PAGE_JSONLD,
@@ -375,6 +397,7 @@ def render_utility_page(
 ) -> str:
     """Build a utility route as the original dashboard with its sheet open."""
     document = _replace_between(template, HEAD_SEO_OPEN, HEAD_SEO_CLOSE, _head_seo(seo))
+    document = _drop_site_jsonld(document)
     document = _replace_once(
         document,
         PAGE_JSONLD,
