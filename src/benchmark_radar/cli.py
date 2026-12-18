@@ -431,6 +431,7 @@ def main() -> None:
         from .catalog_slugs import (
             apply_benchmark_slugs,
             load_benchmark_slugs,
+            load_legacy_benchmark_slugs,
             resolve_benchmark_slugs,
         )
 
@@ -467,13 +468,14 @@ def main() -> None:
         # before evidence attachment and disk writes so every artifact shares
         # the exact same frozen slug (#1537).
         persisted_slugs = load_benchmark_slugs(allow_missing=True)
+        legacy_slugs = load_legacy_benchmark_slugs()
         slug_map = resolve_benchmark_slugs(
             [item for result in enriched_normalized for item in result["source_records"]]
             + opencompass["source_records"],
             persisted_slugs,
         )
         opencompass["source_records"] = attach_evidence(
-            apply_benchmark_slugs(opencompass["source_records"], slug_map), [], []
+            apply_benchmark_slugs(opencompass["source_records"], slug_map, legacy_slugs), [], []
         )
         DEFAULT_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         (DEFAULT_OUTPUT_DIR / "opencompass_source_records.jsonl").write_text(
@@ -485,7 +487,7 @@ def main() -> None:
         )
         for enriched in enriched_normalized:
             enriched["source_records"] = attach_evidence(
-                apply_benchmark_slugs(enriched["source_records"], slug_map),
+                apply_benchmark_slugs(enriched["source_records"], slug_map, legacy_slugs),
                 enriched["score_series"],
                 enriched["score_observations"],
             )
