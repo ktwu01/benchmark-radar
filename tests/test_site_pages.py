@@ -931,6 +931,8 @@ def test_renamed_record_forwards_its_former_address_and_names_its_origin(tmp_pat
     shard = _shard("arxiv-2610-07423", "2D FET Bench", source="claire_radar")
     shard["record"]["key"] = "arxiv:2610.07423"
     shard["record"]["former_keys"] = ["claire-radar:2610.07423"]
+    # As normalize-catalog writes it (catalog_slugs.former_slugs, #1106).
+    shard["record"]["former_slugs"] = ["claire-radar-2610-07423"]
     output = _generated_pages(tmp_path, shard, _shard("alpha-bench", "Alpha Bench"))
 
     forward = _page_text(output, "claire-radar-2610-07423")
@@ -946,3 +948,22 @@ def test_renamed_record_forwards_its_former_address_and_names_its_origin(tmp_pat
     assert "<dt>Source</dt><dd>arXiv</dd>" in page
     assert "Claire Radar" not in page.split("</header>", 1)[1]
     assert "<dt>Importer</dt>" in _page_text(output, "alpha-bench")
+
+
+def test_addresses_from_before_the_slug_migration_forward_to_the_record(tmp_path):
+    # Issue #1106: #1537 named pages after the benchmark, so the address a
+    # page had under its source key (/benchmarks/llm-stats-mmlu/) went
+    # missing. It now forwards, stays out of the sitemap, and never replaces
+    # a page that holds that slug today.
+    mmlu = _shard("mmlu-4", "MMLU", source="llm_stats")
+    mmlu["record"].update(key="llm-stats:mmlu", former_slugs=["llm-stats-mmlu"])
+    holder = _shard("llm-stats-gpqa", "Holder")
+    gpqa = _shard("gpqa", "GPQA", source="llm_stats")
+    gpqa["record"].update(key="llm-stats:gpqa", former_slugs=["llm-stats-gpqa"])
+    output = _generated_pages(tmp_path, mmlu, holder, gpqa)
+
+    forward = _page_text(output, "llm-stats-mmlu")
+    assert 'href="/benchmarks/mmlu-4/"' in forward
+    assert '<meta name="robots" content="noindex">' in forward
+    assert "Holder" in _page_text(output, "llm-stats-gpqa")
+    assert f"{SITE_URL}/benchmarks/llm-stats-mmlu/" not in benchmark_page_urls(tmp_path / "shards")

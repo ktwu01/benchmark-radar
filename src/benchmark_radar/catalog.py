@@ -827,6 +827,13 @@ def build_benchmark_index(
             {
                 "slug": record["slug"],
                 "key": record["key"],
+                # Addresses the record was published under before (#1106), so
+                # detail lookup finds it by them as its pages forward.
+                **(
+                    {"former_slugs": list(record["former_slugs"])}
+                    if record.get("former_slugs")
+                    else {}
+                ),
                 "name": record["name"],
                 "aliases": list(record.get("aliases") or []),
                 # Independent audits, where the source recorded any: the

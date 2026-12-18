@@ -41,7 +41,8 @@ from .bfe import (
     labels_by_record,
 )
 from .cards import benchmark_card_url
-from .catalog import ARTIFACT_KEYED_SOURCES, slugify
+from .catalog import ARTIFACT_KEYED_SOURCES
+from .catalog_slugs import legacy_benchmark_slugs
 from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
 from .feed import SITE_URL
 from .site_links import resource_link
@@ -1190,17 +1191,17 @@ def write_benchmark_pages(
 
     # A record renamed from its importer's key (#1589) keeps its old address
     # as a forward, so links and search results that used it still arrive.
-    live = {slug for slug, _ in loaded}
-    for slug, shard in loaded:
-        for former_key in (shard.get("record") or {}).get("former_keys") or []:
-            former = slugify(str(former_key))
-            if former in live or (staging / former).exists():
-                continue
-            (staging / former).mkdir(parents=True)
-            (staging / former / "index.html").write_text(
-                _forward_html(slug, _text(shard.get("record") or {}, "name") or slug),
-                encoding="utf-8",
-            )
+    pages = [{**(shard.get("record") or {}), "slug": slug} for slug, shard in loaded]
+    current = {str(page["key"]): (page["slug"], page) for page in pages if page.get("key")}
+    legacy = legacy_benchmark_slugs(pages)
+    for former, key in sorted(legacy.items()):
+        slug, record = current[key]
+        if (staging / former).exists():
+            continue
+        (staging / former).mkdir(parents=True)
+        (staging / former / "index.html").write_text(
+            _forward_html(slug, _text(record, "name") or slug), encoding="utf-8"
+        )
 
     entries.sort(key=lambda item: (item[0].lower(), item[1]))
     (staging / "index.html").write_text(
