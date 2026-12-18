@@ -401,6 +401,35 @@ equivalent:
       Both are LatchBio's BioSecBench-Surveillance, the pathogen genomic
       surveillance benchmark.
 
+  # #1622: Mercor APEX partner leaderboard records beside existing catalog
+  # records for the same benchmark. Siblings only: scores remain strictly
+  # source-partitioned and no record inherits fields or scores from another.
+  - group_id: frontiercode-1-1
+    basis: reviewer_asserted
+    members: [llm-stats:frontiercode-1.1, model-reports:frontiercode_1_1]
+    anchors: [url:https://www.mercor.com/apex/partner-benchmarks/frontiercode-leaderboard/]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-18
+    note: >-
+      Both records track Cognition's FrontierCode 1.1 (separate from unversioned
+      FrontierCode and FrontierCode 2.0). Siblings only: LLM Stats and Mercor
+      APEX runs remain source-partitioned.
+
+  - group_id: tau3-banking
+    basis: reviewer_asserted
+    members:
+      - artificial-analysis:tau3-banking
+      - llm-stats:tau3-banking
+      - model-reports:tau3_banking
+    anchors: [arxiv:2603.04370, gh:sierra-research/tau2-bench]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-18
+    note: >-
+      All three records track Sierra's τ³-Banking benchmark (97 banking
+      customer-support tasks over unstructured policy documents,
+      arXiv:2603.04370 / sierra-research/tau2-bench). Source-partitioned:
+      Artificial Analysis, LLM Stats, and Mercor APEX runs remain separate.
+
 # Related, cross-linked, never merged. Two kinds share this block:
 #
 # The first three are the OpenCompass-internal anchor-sharing pairs from
@@ -484,3 +513,23 @@ variants:
     note: LiveCodeBench-v6 is a dated release window of LiveCodeBench, not the whole.
     reviewed_by: ktwu01
     reviewed_at: 2026-08-22
+
+  # #1622: Mercor's 100-task APEX-Accounting (AccountingBench) leaderboard card
+  # is kept separate from the 160-task paper edition (arXiv:2607.27189).
+  - of: arxiv:2607.27189       # APEX-Accounting (160-task paper edition)
+    key: model-reports:apex_accounting
+    relation: split_sibling
+    anchors: [arxiv:2607.27189]
+    note: >-
+      The Mercor APEX AccountingBench leaderboard card evaluates a 100-task
+      edition, kept separate from the 160-task paper edition (arXiv:2607.27189).
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-18
+
+  # #1622: FrontierCode 1.1 is a revised version of unversioned FrontierCode.
+  - of: model-reports:frontiercode
+    key: model-reports:frontiercode_1_1
+    relation: version_refinement
+    note: FrontierCode 1.1 is Cognition's revised version, kept separate from unversioned FrontierCode.
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-18
