@@ -30,6 +30,7 @@ from .catalog_snapshot_adapters import (
     adapt_catalog_row,
 )
 from .score_summary import score_summary
+from .search_impact import impact_scores, search_order_fields
 
 CATALOG_SCHEMA_VERSION = 1
 
@@ -925,6 +926,9 @@ BENCHMARK_SEARCH_FIELDS = (
     "has_repo",
     "has_dataset",
     "score_count",
+    # Search order (#1545): the same values QueryService orders by.
+    "impact",
+    "primary_direction",
 )
 
 
@@ -937,12 +941,34 @@ def benchmark_search_payload(index: list[dict[str, Any]]) -> dict[str, Any]:
     the same order, as arrays under one field list, so the same ranking runs
     on the same inputs.
     """
+    rows = with_search_order(index)
     return {
         "schema_version": CATALOG_SCHEMA_VERSION,
         "count": len(index),
         "fields": list(BENCHMARK_SEARCH_FIELDS),
-        "records": [[record.get(field) for field in BENCHMARK_SEARCH_FIELDS] for record in index],
+        "records": [[row.get(field) for field in BENCHMARK_SEARCH_FIELDS] for row in rows],
     }
+
+
+def with_search_order(index: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Catalog records with the two fields site search orders by (#1545).
+
+    Home search reads benchmark-search.json and the Saturation, Library and
+    Models views read benchmark-index.json; both carry ``impact`` and
+    ``primary_direction`` so every site search orders as QueryService does.
+    """
+    impact = impact_scores(index)
+    rows = []
+    for record in index:
+        fields = search_order_fields(record, impact.get(str(record.get("key"))))
+        rows.append(
+            {
+                **record,
+                "impact": fields["impact"],
+                "primary_direction": fields["primary_direction"],
+            }
+        )
+    return rows
 
 
 def write_benchmark_index(
@@ -963,7 +989,7 @@ def write_benchmark_index(
             {
                 "schema_version": CATALOG_SCHEMA_VERSION,
                 "count": len(index),
-                "benchmarks": index,
+                "benchmarks": with_search_order(index),
                 **({"document_registry": documents} if documents is not None else {}),
                 **({"library_taxonomy": library_taxonomy} if library_taxonomy else {}),
             },

@@ -1,0 +1,121 @@
+"""Search orders matched records by disclosed impact (issue #1545)."""
+
+from __future__ import annotations
+
+import json
+import threading
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import pytest
+from test_query_surfaces import _catalog
+
+from benchmark_radar.query import QueryError, QueryService, search_order_key
+from benchmark_radar.query_cli import run_query_cli
+from benchmark_radar.query_http import create_query_server
+from benchmark_radar.search_impact import UNKNOWN_IMPACT, impact_scores, search_order_fields
+
+
+def _record(key: str, source: str = "llm_stats", **signals) -> dict:
+    return {
+        "key": key,
+        "source": source,
+        "attention_signals": {
+            "github_stars": signals.get("stars"),
+            "hf_paper_upvotes": signals.get("upvotes"),
+        },
+        "evidence_summary": {
+            "model_count": signals.get("models"),
+            "document_count": signals.get("documents"),
+        },
+    }
+
+
+def test_a_missing_signal_is_unknown_not_zero():
+    scores = impact_scores([_record("none"), _record("low", stars=0), _record("high", stars=1000)])
+    assert scores["none"] == {"score": UNKNOWN_IMPACT, "signals": {}}
+    assert scores["low"]["score"] < UNKNOWN_IMPACT < scores["high"]["score"]
+    # Mid-rank percentiles, shrunk toward the middle by one pseudo-signal.
+    assert scores["low"]["signals"]["github_stars"] == {"value": 0.0, "percentile": 0.25}
+    assert scores["low"]["score"] == (0.25 + 0.5) / 2
+
+
+def test_lab_reports_count_only_for_model_report_records():
+    # Every other source's document count is the page it was imported from.
+    scores = impact_scores(
+        [_record("lab", source="model_reports", documents=12), _record("page", documents=1)]
+    )
+    assert "lab_reports" in scores["lab"]["signals"]
+    assert scores["page"]["signals"] == {}
+
+
+def _key(name_tier: int, retrieval: float, impact: float, direction: str | None = None):
+    record = {"impact": impact, "primary_direction": direction}
+    relevance = (0, -retrieval, -1.0, name_tier, 0, 4, "x", "x")
+    return search_order_key("impact", relevance, record, ("finance",))[0]
+
+
+def test_impact_lifts_records_without_overriding_name_or_topic():
+    exact_obscure = _key(0, 9.0, 0.3)
+    named_famous = _key(1, 9.0, 0.9)
+    topic_by_direction = _key(3, 8.0, 0.4, "finance-legal")
+    famous_off_topic = _key(3, 12.0, 0.95, "factuality")
+    assert sorted([famous_off_topic, topic_by_direction, named_famous, exact_obscure]) == [
+        exact_obscure,
+        named_famous,
+        topic_by_direction,
+        famous_off_topic,
+    ]
+    # Within a group, impact moves the retrieval score by at most 25% either
+    # way, so a match more than 5/3 as strong always wins.
+    assert _key(3, 10.0, 0.9) < _key(3, 10.0, 0.5) < _key(3, 10.0, 0.1)
+    assert _key(3, 16.8, 0.0) < _key(3, 10.0, 1.0)
+
+
+def test_search_defaults_to_impact_and_keeps_relevance_and_recent(tmp_path: Path):
+    service = QueryService(_catalog(tmp_path))
+    default = service.search("agent")
+    assert default["matching_policy"]["order"] == "impact"
+    assert all("impact" in result["match"] for result in default["results"])
+    relevance = service.search("agent", sort="relevance")
+    assert relevance["matching_policy"]["order"] == "relevance"
+    assert all("impact" not in result["match"] for result in relevance["results"])
+    assert {r["key"] for r in default["results"]} == {r["key"] for r in relevance["results"]}
+    recent = service.search("agent", sort="recent")
+    dates = [r.get("released") or "" for r in recent["results"] if r.get("released")]
+    assert dates == sorted(dates, reverse=True)
+    with pytest.raises(QueryError) as error:
+        service.search("agent", sort="stars")
+    assert error.value.code == "invalid_sort"
+
+
+def test_cli_and_http_take_the_sort(tmp_path: Path, capsys):
+    paths = _catalog(tmp_path)
+    data = ["--index", str(paths.index), "--shards", str(paths.shards)]
+    data += ["--snapshots", str(paths.snapshots)]
+    assert run_query_cli(["search", "agent", "--sort", "relevance", "--json", *data]) == 0
+    assert json.loads(capsys.readouterr().out)["matching_policy"]["order"] == "relevance"
+
+    server = create_query_server(QueryService(paths), host="127.0.0.1", port=0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_port}/api/v1/search?q=agent"
+    try:
+        with urllib.request.urlopen(f"{base}&sort=recent", timeout=5) as response:
+            assert json.load(response)["matching_policy"]["order"] == "recent"
+        with pytest.raises(urllib.error.HTTPError) as error:
+            urllib.request.urlopen(f"{base}&sort=stars", timeout=5)
+        assert error.value.code == 400
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def test_order_fields_ride_on_records_without_signals():
+    assert search_order_fields({"key": "x"}, None) == {
+        "impact": UNKNOWN_IMPACT,
+        "impact_signals": {},
+        "primary_direction": None,
+    }

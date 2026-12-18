@@ -25,6 +25,7 @@ from .record_links import (
 )
 from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
+from .search_impact import UNKNOWN_IMPACT, impact_scores, impact_weighted, search_order_fields
 from .snapshots import REQUIRED_SOURCES, load_snapshots
 from .url_hosts import url_on_host
 from .zenodo_versions import (
@@ -57,6 +58,18 @@ REQUIRED_CATALOG_SOURCES = frozenset(
     }
 )
 SEARCH_SCOPES = ("catalog", "radar", "all")
+# How matched records are ordered (#1545). Matching decides which records are
+# results and full matches stay above partial ones in every order.
+SEARCH_SORTS = ("impact", "relevance", "recent")
+SEARCH_SORT_DESCRIPTIONS = {
+    "impact": (
+        "exact name matches first, then records matched by name or primary direction, "
+        "then retrieval score weighted by impact (disclosed signals as percentiles; "
+        "unknown counts as average)"
+    ),
+    "relevance": "BM25F retrieval score, then IDF coverage and name tier",
+    "recent": "newest release or publication date first, then relevance",
+}
 
 _FIELD_ORDER = (
     "name",
@@ -1237,6 +1250,59 @@ def _contains_tokens(haystack: tuple[str, ...], needle: tuple[str, ...]) -> bool
     )
 
 
+def _date_rank(record: dict[str, Any]) -> int | None:
+    """YYYYMMDD of a record's release or publication date, for newest first."""
+    for field in ("released", "published_at", "snapshot_date"):
+        digits = re.findall(r"\d+", str(record.get(field) or ""))
+        if digits and len(digits[0]) == 4:
+            parts = [int(part) for part in digits[:3]] + [0, 0]
+            return parts[0] * 10000 + parts[1] * 100 + parts[2]
+    return None
+
+
+def search_order_key(
+    sort: str,
+    relevance_key: tuple[Any, ...],
+    record: dict[str, Any],
+    query_tokens: tuple[str, ...],
+) -> tuple[tuple[Any, ...], dict[str, Any]]:
+    """Sort key for one matched record, and what it adds to the explanation.
+
+    Every order keeps the relevance key's first element, the number of missing
+    query tokens, first: full matches stay above partial ones (#1457).
+
+    ``impact`` (#1545) keeps an exact name match first, so a reader typing a
+    benchmark's name still gets it. Next come records on the query's topic:
+    matched by name (prefix or token sequence) or with every query word in their
+    primary direction, so a famous benchmark that lists "finance" among five
+    categories does not outrank finance benchmarks. Within each group the
+    retrieval score is weighted by the impact score (``impact_weighted``,
+    between 0.75x and 1.25x), so impact lifts established benchmarks without
+    overriding how well a record matches. Ordering by impact alone put "MATH"
+    sixth for the query "MATH" and pushed better-matching records out of
+    multi-word topic results.
+    """
+    missing, rest = relevance_key[0], relevance_key[1:]
+    if sort == "relevance":
+        return relevance_key, {}
+    if sort == "recent":
+        rank = _date_rank(record)
+        return (missing, rank is None, -(rank or 0), *rest), {}
+    retrieval_score, name_tier = -relevance_key[1], relevance_key[3]
+    direction = set(_tokens(record.get("primary_direction")))
+    on_topic = name_tier <= 2 or (bool(direction) and set(query_tokens) <= direction)
+    impact = record.get("impact")
+    impact = UNKNOWN_IMPACT if impact is None else float(impact)
+    weighted = impact_weighted(retrieval_score, impact)
+    explanation = {
+        "on_topic": on_topic,
+        "impact": impact,
+        "impact_weighted_score": round(weighted, 6),
+        "impact_signals": record.get("impact_signals") or {},
+    }
+    return (missing, name_tier != 0, not on_topic, -weighted, *rest), explanation
+
+
 def _unique_query_tokens(query: str) -> tuple[str, ...]:
     """Unique query words in first-seen order, except that the word the user typed
     last stays last, since it is the one treated as still being typed."""
@@ -1447,6 +1513,7 @@ class QueryService:
     def __init__(self, paths: QueryPaths | None = None):
         self.paths = paths or QueryPaths()
         self._index: dict[str, Any] | None = None
+        self._impact: dict[str, dict[str, Any]] | None = None
         self._snapshots: list[dict[str, Any]] | None = None
         self._validated_shards: int | None = None
         self._zenodo_version_map: VersionMap | None = None
@@ -1517,7 +1584,17 @@ class QueryService:
         return self._snapshots
 
     def _catalog_candidates(self) -> list[dict[str, Any]]:
-        return [{"kind": "catalog", **record} for record in self._load_index()["benchmarks"]]
+        records = self._load_index()["benchmarks"]
+        if self._impact is None:
+            self._impact = impact_scores(records)
+        return [
+            {
+                "kind": "catalog",
+                **record,
+                **search_order_fields(record, self._impact.get(str(record.get("key")))),
+            }
+            for record in records
+        ]
 
     def _validate_detail_shards(self) -> int:
         if self._validated_shards is not None:
@@ -1669,9 +1746,16 @@ class QueryService:
         modality: str | None = None,
         source: str | None = None,
         sources: frozenset[str] | None = None,
+        sort: str = "impact",
     ) -> dict[str, Any]:
         query = validate_search_query(query)
         query_tokens = _unique_query_tokens(query)
+        if sort not in SEARCH_SORTS:
+            raise QueryError(
+                f"sort must be one of {', '.join(SEARCH_SORTS)}",
+                code="invalid_sort",
+                status=400,
+            )
         if scope not in SEARCH_SCOPES:
             raise QueryError(
                 f"scope must be one of {', '.join(SEARCH_SCOPES)}",
@@ -1733,7 +1817,10 @@ class QueryService:
                     weak_filtered_count += 1
                 continue
             candidate_count += 1
-            sort_key, explanation = match
+            relevance_key, explanation = match
+            sort_key, order = search_order_key(sort, relevance_key, record, query_tokens)
+            if order:
+                explanation = {**explanation, **order}
             scored.append((sort_key, {**record, "match": explanation}))
 
         # A Zenodo deposit is one result (#1367): among its versions that pass
@@ -1825,6 +1912,8 @@ class QueryService:
                 ),
                 "query_coverage": "tie-breaker and explanation",
                 "idf_coverage": "tie-breaker and explanation using smoothed query IDF",
+                "order": sort,
+                "order_description": SEARCH_SORT_DESCRIPTIONS[sort],
             },
             "filters": filters,
             "limit": limit,

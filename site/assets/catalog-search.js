@@ -26,6 +26,10 @@ const BM25_B = 0.75;
 const NAME_MATCH_MULTIPLIERS = [3.0, 1.5, 0.75];
 const PHRASE_MULTIPLIER = 0.5;
 const MIN_PREFIX_LENGTH = 2;
+// A record that discloses no impact signal counts as average (#1545), as in
+// src/benchmark_radar/search_impact.py.
+const UNKNOWN_IMPACT = 0.5;
+const IMPACT_WEIGHT = 0.5;
 // Han ideographs plus hiragana and katakana, which share unspaced text with Han.
 const CJK_CHARS =
   "々ぁ-ゟァ-ヺー-ヿㇰ-ㇿ㐀-䶿一-鿿豈-﫿";
@@ -196,9 +200,13 @@ function present(value) {
   return value !== undefined && value !== null && value !== "";
 }
 
-// Mirrors the Python sort key: retrieval score, IDF coverage, name tier,
-// completeness, name length, folded name, key. Also returns the query words the
-// record lacks, QueryService's `missing_tokens`.
+// Mirrors QueryService's default "impact" order (search_order_key, #1545):
+// missing query words, then exact name matches, then on-topic records
+// (matched by name or by primary direction), then the retrieval score weighted
+// by the impact score computed once in Python and shipped in
+// benchmark-search.json, then the relevance key: retrieval score, IDF
+// coverage, name tier, completeness, name length, folded name, key. Also
+// returns the query words the record lacks, QueryService's `missing_tokens`.
 function sortKey(document, queryTokens, corpus) {
   const lastTerm = prefixTerm(queryTokens);
   const prefixHits = lastTerm ? prefixCounts(document, lastTerm) : {};
@@ -248,9 +256,24 @@ function sortKey(document, queryTokens, corpus) {
     ["has_paper", "has_repo", "has_dataset"].filter((field) => record[field]).length;
   const name = String(record.name || "");
   const missing = queryTokens.filter((token) => !matched.has(token));
+  const direction = new Set(searchTokens(String(record.primary_direction || "")));
+  const onTopic = nameTier <= 2 || (direction.size > 0 && queryTokens.every((token) => direction.has(token)));
+  const impact = typeof record.impact === "number" ? record.impact : UNKNOWN_IMPACT;
   return {
     // Issue #1457: full matches rank above partial ones, as in QueryService.
-    key: [missing.length, -retrievalScore, -idfCoverage, nameTier, -completeness, Array.from(name).length, casefold(name), String(record.key || "")],
+    key: [
+      missing.length,
+      nameTier !== 0 ? 1 : 0,
+      onTopic ? 0 : 1,
+      -(retrievalScore * (1 + IMPACT_WEIGHT * (impact - UNKNOWN_IMPACT))),
+      -retrievalScore,
+      -idfCoverage,
+      nameTier,
+      -completeness,
+      Array.from(name).length,
+      casefold(name),
+      String(record.key || ""),
+    ],
     missing,
   };
 }

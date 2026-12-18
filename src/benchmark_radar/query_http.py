@@ -112,6 +112,7 @@ def create_query_server(
                         "openness",
                         "modality",
                         "source",
+                        "sort",
                     },
                 )
                 query = _value(parameters, "q")
@@ -140,6 +141,7 @@ def create_query_server(
                     openness=_value(parameters, "openness"),
                     modality=_value(parameters, "modality"),
                     source=_value(parameters, "source"),
+                    sort=_value(parameters, "sort") or "impact",
                 )
 
             if path == "/api/v1/related-work":

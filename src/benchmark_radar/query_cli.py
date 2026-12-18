@@ -18,6 +18,7 @@ from .citation import cite_reminder
 from .data_store import DEFAULT_MANIFEST_URL, DataStore
 from .query import (
     SEARCH_SCOPES,
+    SEARCH_SORTS,
     QueryError,
     QueryPaths,
     QueryService,
@@ -69,6 +70,12 @@ def _parser() -> argparse.ArgumentParser:
     search.add_argument("--query", dest="query_flag", default=None)
     search.add_argument("--scope", choices=SEARCH_SCOPES, default="catalog")
     search.add_argument("--limit", type=int, default=20)
+    search.add_argument(
+        "--sort",
+        choices=SEARCH_SORTS,
+        default="impact",
+        help="Order of matched records (default: impact; full matches always come first).",
+    )
     search.add_argument("--has-paper", action=argparse.BooleanOptionalAction, default=None)
     search.add_argument("--has-repo", action=argparse.BooleanOptionalAction, default=None)
     search.add_argument("--has-dataset", action=argparse.BooleanOptionalAction, default=None)
@@ -519,6 +526,7 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
                     openness=args.openness,
                     modality=args.modality,
                     source=args.source,
+                    sort=args.sort,
                 )
                 printer = _print_json if args.json else _print_search
             elif args.command == "show":
