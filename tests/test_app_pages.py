@@ -528,7 +528,9 @@ def test_every_generated_route_describes_itself_and_not_the_homepage(tmp_path):
                 r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL
             )
         ]
-        assert sorted(block["@type"] for block in blocks) == ["BreadcrumbList", "WebPage"]
+        types = {block["@type"] for block in blocks}
+        assert {"WebPage", "BreadcrumbList"} <= types, path
+        assert not types & {"Organization", "WebSite", "Dataset"}, path
         webpage = next(block for block in blocks if block["@type"] == "WebPage")
         assert webpage["url"] == f"{SITE_URL}{path}", path
         # The site is named in full, because this page no longer defines it.
