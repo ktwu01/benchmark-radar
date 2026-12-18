@@ -649,16 +649,18 @@ main {
    screen for each keeps what follows them (the page buttons, the signup form,
    the questions) below the first screen, where filling the list cannot move
    anything a reader is looking at (#947). A failed load shows its notice
-   instead, with nothing held, and a browser that will not run the script
-   holds nothing, because nothing would ever fill it. The list is shown while
-   it holds its place: an empty list is otherwise not drawn at all. */
+   instead, with nothing held. A browser that will not run the script, or
+   one that could not fetch it (`data-app-failed`, set by the script tag's
+   error handler), holds nothing, because nothing would ever fill it. The list
+   is shown while it holds its place: an empty list is otherwise not drawn at
+   all. */
 @media (scripting: enabled) {
-  #today-load-error[hidden] ~ #today-list:empty {
+  :root:not([data-app-failed]) #today-load-error[hidden] ~ #today-list:empty {
     display: block;
     min-height: 100vh;
   }
 
-  .content-grid:has(#today-load-error[hidden]) #daily-briefing-body:empty {
+  :root:not([data-app-failed]) .content-grid:has(#today-load-error[hidden]) #daily-briefing-body:empty {
     min-height: 100vh;
   }
 }
