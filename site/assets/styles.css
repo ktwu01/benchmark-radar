@@ -635,10 +635,14 @@ main {
 }
 
 .view {
-  /* A view fills the screen before its data arrives. A shorter one left the
-     footer on the first screen, and the data then pushed it off (#947). */
-  min-height: 100vh;
   padding: var(--space-4) 0 3rem;
+}
+
+/* A dashboard view (each has an id; the static 404 page's view has none)
+   fills the screen before its data arrives. A shorter one left the footer on
+   the first screen, and the data then pushed it off (#947). */
+.view[id] {
+  min-height: 100vh;
 }
 
 /* Today's list and briefing are empty until the day's data arrives. Holding a
