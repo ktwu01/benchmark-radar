@@ -10992,7 +10992,17 @@ function renderLeaderboardTop(board) {
           className: "leaderboard-top-rank",
           text: String(entry.rank).padStart(2, "0"),
         }),
-        element("span", { className: "leaderboard-top-name", text: entry.name }),
+        // The catalog registry names each entry by its catalog slug, so the
+        // name opens that benchmark's page (#1109).
+        entry.benchmark_id
+          ? element("span", { className: "leaderboard-top-name" }, [
+              element("a", {
+                className: "leaderboard-top-link",
+                text: entry.name,
+                attrs: { href: `/benchmarks/${entry.benchmark_id}/` },
+              }),
+            ])
+          : element("span", { className: "leaderboard-top-name", text: entry.name }),
         element("span", { className: "leaderboard-top-bar" }, [
           element("span", {
             className: "leaderboard-top-bar-fill",

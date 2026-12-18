@@ -2881,6 +2881,31 @@ td a {
   overflow-wrap: anywhere;
 }
 
+/* Each ranked name opens its benchmark page (#1109). An invisible layer makes
+   the tap area at least 44px tall (design.md, "Controls and theme") without
+   changing the row, as .radar-source does. */
+.leaderboard-top-link {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.leaderboard-top-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: max(100%, 44px);
+  transform: translateY(-50%);
+}
+
+.leaderboard-top-link:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
 .leaderboard-top-bar {
   display: block;
   height: 0.55rem;
