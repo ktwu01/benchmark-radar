@@ -500,32 +500,6 @@ def _name_list(names: list[str], limit: int) -> str:
     return f"{shown} and {rest} more" if rest > 0 else shown
 
 
-def _sizes(record: dict[str, Any]) -> list[tuple[str, str | None, tuple[str, ...]]]:
-    """(count, evidence URL, what it counts) for each recorded size, worded as
-    the dynamic site words it (`catalogSizesBlock` in site/assets/app.js)."""
-    found: list[tuple[str, str | None, tuple[str, ...]]] = []
-    for size in record.get("sizes") or []:
-        if not isinstance(size, dict):
-            continue
-        value, unit = size.get("value"), _text(size, "unit")
-        if isinstance(value, bool) or not isinstance(value, int | float) or not unit:
-            continue
-        text = f"{value:,} {unit}"
-        split = _text(size, "split")
-        if split:
-            text += f" · {split} split"
-        measures = _text(size, "measures")
-        # A count with no idea what it counts is worse than no number, so
-        # `unclear` is printed rather than smoothed over.
-        if measures and measures != "unclear":
-            text += f" · counts the {measures.replace('_', ' ')}"
-        else:
-            text += " · what it counts is unclear"
-        counted = (unit, split or "", measures or "")
-        found.append((text, _http_url(size.get("evidence_url")), counted))
-    return found
-
-
 def _licences(record: dict[str, Any]) -> list[tuple[str, str]]:
     openness = record.get("openness") or {}
     return [
@@ -589,9 +563,6 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     categories = _category_words(record)
     if categories:
         facts.append(("Evaluates", categories))
-    languages = _names(record, "languages")
-    if languages:
-        facts.append(("Languages", ", ".join(languages)))
     licence_donor = _donor(record, "openness")
     facts.extend(
         (label, f"{value} (from the {licence_donor} card)" if licence_donor else value)
@@ -1039,95 +1010,86 @@ def _scores_answer(
 
 
 def _licence_evidence(record: dict[str, Any]) -> tuple[list[str], list[str]]:
-    """(data licence evidence, reviewed evidence) as URLs.
+    """(where the data licence was read, reviewed evidence) as URLs.
 
-    Two builders fill `openness.evidence`. The OpenCompass one stores objects:
-    where the data was found, and the data licence it read, the only one that
-    carries a `value`. Neither is evidence of a code licence, and where the
-    data was found is not evidence of any licence. A reviewed override stores
-    plain URLs, the README or dataset card its reviewer read.
+    Three builders fill `openness.evidence`. OpenCompass stores objects: where
+    the data was found (with a locator) and the data licence it read (the only
+    object with a `value`). Where the data was found is evidence of no licence,
+    and the data licence's card is no evidence of a code licence. A reviewed
+    override stores plain URLs, and the model-card registry stores its
+    reviewer's URLs as objects with no locator; both are what the review read.
     """
     openness = record.get("openness") or {}
-    data: list[str] = []
+    read: list[str] = []
     reviewed: list[str] = []
     for item in openness.get("evidence") or []:
-        if isinstance(item, dict):
+        if isinstance(item, str):
+            url, bucket = _http_url(item), reviewed
+        elif not isinstance(item, dict):
+            continue
+        elif "value" in item:
             if not item.get("value") or not _text(openness, "data_license"):
                 continue
-            url, bucket = _http_url(item.get("evidence_url")), data
+            url, bucket = _http_url(item.get("evidence_url")), read
+        elif item.get("locator"):
+            continue
         else:
-            url, bucket = _http_url(item), reviewed
-        if url and url not in data + reviewed:
+            url, bucket = _http_url(item.get("evidence_url")), reviewed
+        if url and url not in read + reviewed:
             bucket.append(url)
-    return data, reviewed
+    return read, reviewed
 
 
-def _host_link(url: str, label: str) -> str:
-    return _evidence_link(url, f"{label} ({(urlsplit(url).hostname or '').removeprefix('www.')})")
+def _shown_url(url: str) -> str:
+    """A URL without its scheme, so the reader sees which dataset it names."""
+    parts = urlsplit(url)
+    return (parts.hostname or "").removeprefix("www.") + parts.path.rstrip("/")
 
 
 def _licence_answer(record: dict[str, Any]) -> str | None:
     licences = _licences(record)
     if not licences:
         return None
-    data_evidence, reviewed = _licence_evidence(record)
+    read, reviewed = _licence_evidence(record)
     sentences = []
     for label, value in licences:
         sentence = f"{label} on record: {_esc(value)}."
-        if label == "Data licence":
-            sentence += "".join(_host_link(url, "Data licence evidence") for url in data_evidence)
+        if label == "Data licence" and read:
+            # The card the licence was read from is named, not only linked: it
+            # is matched to the benchmark by the importer and can belong to the
+            # dataset the benchmark was built from.
+            sentence += (
+                " Read from "
+                + ", ".join(
+                    f'<a href="{_esc(url)}" rel="nofollow noopener">{_esc(_shown_url(url))}</a>'
+                    for url in read
+                )
+                + "."
+            )
         sentences.append(sentence)
     answer = " ".join(sentences) + _from_donor(record, "openness")
-    return answer + "".join(_host_link(url, "Reviewed evidence") for url in reviewed)
-
-
-def _size_answer(slug: str, record: dict[str, Any]) -> str | None:
-    sizes = _sizes(record)
-    if not sizes:
-        return None
-    # A dataset with subsets can record one size per subset and split without
-    # the subset's name, and a README can repeat a viewer count. Sizes that read
-    # the same cannot be told apart in a list, so each such group is one line
-    # that counts them and links the record's data, which holds every one. A
-    # size that reads differently from every other is listed with its evidence.
-    counted = Counter(what for _, _, what in sizes)
-    data = f"{SITE_URL}/data/benchmarks/{slug}.json"
-    items: list[str] = []
-    grouped: set[tuple[str, ...]] = set()
-    for text, url, what in sizes:
-        if counted[what] == 1:
-            items.append(f"<li>{_esc(text)}{_evidence_link(url, 'evidence')}</li>")
-        elif what not in grouped:
-            grouped.add(what)
-            reads = text.split(" · ", 1)[1] if " · " in text else ""
-            items.append(
-                f"<li>{counted[what]:,} sizes in {_esc(what[0])}"
-                + (f" · {_esc(reads)}" if reads else "")
-                + "</li>"
+    if reviewed:
+        answer += (
+            " Reviewed evidence: "
+            + ", ".join(
+                f'<a href="{_esc(url)}" rel="nofollow noopener">{_esc(_shown_url(url))}</a>'
+                for url in reviewed
             )
-    notes: list[str] = []
-    if grouped:
-        notes.append(
-            "Where several sizes read the same, the record does not say how they differ. "
-            f'<a href="{_esc(data)}">This record\'s data</a> lists every one.'
+            + "."
         )
-    donor = _from_donor(record, "sizes")
-    if donor:
-        notes.append(donor.strip())
-    note = f"<p>{' '.join(notes)}</p>" if notes else ""
-    return f'<ul class="links">{"".join(items)}</ul>{note}'
+    return answer
 
 
-def _questions_section(
-    slug: str, name: str, record: dict[str, Any], scores_by_source: dict[str, Any]
-) -> str:
+def _questions_section(name: str, record: dict[str, Any], scores_by_source: dict[str, Any]) -> str:
     """The questions people search a benchmark for, answered from the record (#1108).
 
     Every answer is a fact the shard holds, with the evidence link the shard
     holds for it. A question the record cannot answer is left out, so a page
     never says that something is unknown, and nothing here is written prose
     about the benchmark. Where the paper, code and dataset are is already
-    answered by the links section, which lists each destination once.
+    answered by the links section, which lists each destination once. A
+    benchmark's size and languages are not asked: the extracted values are not
+    reliable enough yet to state as facts (#1638).
     """
     candidates = (
         (f"When was {name} released?", _release_answer(name, record)),
@@ -1137,12 +1099,9 @@ def _questions_section(
             _scores_answer(name, record, scores_by_source),
         ),
         (f"What licence is {name} under?", _licence_answer(record)),
-        (f"How big is {name}?", _size_answer(slug, record)),
     )
     answered = "".join(
-        f"<h3>{_esc(question)}</h3>{answer if answer.startswith('<ul') else f'<p>{answer}</p>'}"
-        for question, answer in candidates
-        if answer
+        f"<h3>{_esc(question)}</h3><p>{answer}</p>" for question, answer in candidates if answer
     )
     if not answered:
         return ""
@@ -1257,7 +1216,7 @@ def _page_html(
         f"{_benchmark_cite_box(name, canonical, snapshot)}"
         f"{_documents_section(name, record)}"
         f"{_audits_section(name, record)}"
-        f"{_questions_section(slug, name, record, scores_by_source)}"
+        f"{_questions_section(name, record, scores_by_source)}"
         f"{_related_section(slug, record, context)}"
     )
     body = re.sub(

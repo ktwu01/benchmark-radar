@@ -467,18 +467,17 @@ def _answers(page: str) -> list[str]:
     return _questions_block(page).split("<h3>")[1:]
 
 
-def test_recorded_names_authors_languages_and_licences_reach_the_visible_facts(tmp_path):
+def test_recorded_names_authors_and_licences_reach_the_visible_facts(tmp_path):
     """Facts the shard already held and the page did not show (#1108)."""
     shard = _shard("alpha-bench", "Alpha Bench")
     shard["record"].update(
         aliases=["alpha bench", "Alpha Benchmark Suite"],
         authors=["Ada Lovelace", "Alan Turing"],
-        languages=["English", "Chinese"],
         openness={"status": "open", "code_license": "MIT", "data_license": "CC-BY-4.0"},
     )
     output = _generated_pages(tmp_path, shard)
     facts = _facts_block(_page_text(output, "alpha-bench"))
-    for value in ("Ada Lovelace", "Alan Turing", "English", "Chinese", "MIT", "CC-BY-4.0"):
+    for value in ("Ada Lovelace", "Alan Turing", "MIT", "CC-BY-4.0"):
         assert value in facts
     # An alias that only repeats the record's own name says nothing new.
     assert "Alpha Benchmark Suite" in facts
@@ -596,7 +595,8 @@ def test_a_hub_card_publisher_does_not_answer_who_made_the_benchmark(tmp_path):
 
 def test_the_licence_links_only_evidence_of_that_licence(tmp_path):
     """OpenCompass stores where the data was found and the data licence it read,
-    as objects; a reviewed override stores the URLs its reviewer read."""
+    as objects. A reviewed override stores the URLs its reviewer read, and the
+    model-card registry stores them as objects with no locator."""
     both = _shard("alpha-bench", "Alpha Bench")
     both["record"]["openness"] = {
         "status": "open",
@@ -610,6 +610,7 @@ def test_the_licence_links_only_evidence_of_that_licence(tmp_path):
                 "value": "cc-by-4.0",
             },
             "https://example.org/reviewed-readme",
+            {"evidence_url": "https://example.org/reviewed-licence-file", "locator": None},
             "javascript:alert(1)",
         ],
     }
@@ -637,6 +638,7 @@ def test_the_licence_links_only_evidence_of_that_licence(tmp_path):
     (licence,) = _answers(_page_text(output, "alpha-bench"))
     assert 'href="https://example.org/card"' in licence
     assert 'href="https://example.org/reviewed-readme"' in licence
+    assert 'href="https://example.org/reviewed-licence-file"' in licence
     assert "https://example.org/files" not in licence
     assert "javascript:" not in licence
     (licence,) = _answers(_page_text(output, "beta-bench"))
@@ -649,12 +651,11 @@ def test_a_value_taken_from_a_reviewed_equivalent_names_its_card(tmp_path):
     inherited = _shard("alpha-bench", "Alpha Bench", released="2026-03-04")
     inherited["record"].update(
         openness={"status": "open", "code_license": "MIT", "data_license": None},
-        sizes=[{"value": 500, "unit": "items", "split": "test", "measures": "eval_set"}],
         identity_inheritance={
             "donor_key": "opencompass:1",
             "donor_source": "opencompass_hub",
             "donor_name": "Alpha",
-            "fields": ["released", "openness", "sizes"],
+            "fields": ["released", "openness"],
         },
     )
     own = _shard("beta-bench", "Beta Bench", released="2026-03-04")
@@ -665,8 +666,8 @@ def test_a_value_taken_from_a_reviewed_equivalent_names_its_card(tmp_path):
     output = _generated_pages(tmp_path, inherited, own)
     donor = SOURCE_LABELS["opencompass_hub"]
     page = _page_text(output, "alpha-bench")
-    released, licence, size = _answers(page)
-    for answer in (released, licence, size):
+    released, licence = _answers(page)
+    for answer in (released, licence):
         assert donor in answer
     assert donor in _facts_block(page)
     page = _page_text(output, "beta-bench")
@@ -684,51 +685,6 @@ def test_a_reviewed_override_gives_its_date_basis(tmp_path):
     (with_basis,) = _answers(_page_text(output, "beta-bench"))
     assert "2025-09-25" in with_basis
     assert with_basis != without_basis
-
-
-def test_each_recorded_size_is_listed_with_what_it_counts_and_its_evidence(tmp_path):
-    shard = _shard("alpha-bench", "Alpha Bench")
-    shard["record"]["sizes"] = [
-        {
-            "value": 4800,
-            "unit": "items",
-            "split": "test",
-            "measures": "eval_set",
-            "evidence_url": "https://example.org/size",
-        },
-        {"value": 12, "unit": "hours", "split": None, "measures": "unclear"},
-        {"value": None, "unit": "items", "measures": "total"},
-    ]
-    output = _generated_pages(tmp_path, shard)
-    (size,) = _answers(_page_text(output, "alpha-bench"))
-    assert size.count("<li>") == 2
-    assert "4,800 items" in size
-    assert 'href="https://example.org/size"' in size
-    # A count with no idea what it counts says so instead of passing as a total.
-    assert "12 hours" in size
-    assert "unclear" in size
-
-
-def test_sizes_that_read_the_same_are_counted_and_the_rest_listed(tmp_path):
-    """Sizes no reader could tell apart are one counted line linked to the
-    record's data; a size that reads differently is still listed on its own."""
-    shard = _shard("alpha-bench", "Alpha Bench")
-    shard["record"]["sizes"] = [
-        {"value": 1000, "unit": "items", "split": "testmini", "measures": "eval_set"},
-        {"value": 5141, "unit": "items", "split": "test", "measures": "eval_set"},
-        *(
-            {"value": 200 + index, "unit": "items", "split": "dev", "measures": "eval_set"}
-            for index in range(40)
-        ),
-    ]
-    output = _generated_pages(tmp_path, shard)
-    (size,) = _answers(_page_text(output, "alpha-bench"))
-    assert size.count("<li>") == 3
-    assert "1,000 items" in size
-    assert "5,141 items" in size
-    assert "200 items" not in size
-    assert re.search(r"\b40\b", size)
-    assert f'href="{SITE_URL}/data/benchmarks/alpha-bench.json"' in size
 
 
 def test_question_answers_escape_record_values(tmp_path):
