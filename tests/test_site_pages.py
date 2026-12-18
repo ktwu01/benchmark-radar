@@ -21,7 +21,6 @@ from benchmark_radar.site_pages import (
     write_benchmark_pages,
 )
 from benchmark_radar.site_seo import sitemap_tree
-from benchmark_radar.site_shell import SOURCE_LABELS
 
 
 def _shard(
@@ -520,18 +519,11 @@ def test_questions_are_answered_from_the_record_with_its_evidence(tmp_path):
             "basis": "openalex_linked_institutions",
             "source_url": "https://api.openalex.org/works/doi:10.48550/arxiv.2603.00001",
         },
-        released_reference={
-            "basis": "paper_first_version",
-            "source_url": "https://example.org/date-evidence",
-        },
         artifacts=[{"kind": "repo", "url": "https://github.com/example/alpha-bench/"}],
         evidence_summary={"document_count": 1, "model_count": 7, "model_count_basis": "id"},
     )
     output = _generated_pages(tmp_path, shard)
-    released, makers, scores = _answers(_page_text(output, "alpha-bench"))
-    # The date and where to check it.
-    assert "2026-03-04" in released
-    assert 'href="https://example.org/date-evidence"' in released
+    makers, scores = _answers(_page_text(output, "alpha-bench"))
     # Who made it: a count, the first three names, how many more, and both sources.
     assert re.search(r"\b4\b", makers)
     assert "Grace Hopper" in makers
@@ -574,8 +566,9 @@ def test_a_record_with_nothing_to_answer_has_no_questions_section(tmp_path):
 
 def test_a_hub_card_publisher_does_not_answer_who_made_the_benchmark(tmp_path):
     """A hub card's publisher is often not the creator (#982)."""
-    hub = _shard("alpha-bench", "Alpha Bench", released="2026-03-04")
+    hub = _shard("alpha-bench", "Alpha Bench")
     hub["record"]["publisher"] = {"name": "Hub Lab", "role": "hub_publisher"}
+    hub["record"]["authors"] = ["Ada Lovelace"]
     maintainer = _shard("beta-bench", "Beta Bench")
     maintainer["record"]["publisher"] = {"name": "Beta Lab", "role": "maintainer"}
     output = _generated_pages(tmp_path, hub, maintainer)
@@ -583,181 +576,44 @@ def test_a_hub_card_publisher_does_not_answer_who_made_the_benchmark(tmp_path):
     assert "Beta Lab" in _questions_block(_page_text(output, "beta-bench"))
 
 
-def test_a_value_taken_from_a_reviewed_equivalent_names_its_card(tmp_path):
-    """Inherited identity is never shown as the record's own (#262); a borrowed
-    date links the page of the record it came from, which cites its card."""
-    inherited = _shard("alpha-bench", "Alpha Bench", released="2026-03-04")
-    inherited["record"]["identity_inheritance"] = {
-        "donor_key": "opencompass:1",
-        "donor_source": "opencompass_hub",
-        "donor_name": "Alpha",
-        "fields": ["released"],
-    }
-    inherited["siblings"] = [
-        {"key": "opencompass:9", "slug": "other-alpha", "name": "Other"},
-        {"key": "opencompass:1", "slug": "alpha", "name": "Alpha"},
-    ]
-    own = _shard("beta-bench", "Beta Bench", released="2026-03-04")
-    own["record"]["identity_inheritance"] = {
-        "donor_source": "opencompass_hub",
-        "fields": ["artifacts"],
-    }
-    output = _generated_pages(tmp_path, inherited, own)
-    donor = SOURCE_LABELS["opencompass_hub"]
-    (released,) = _answers(_page_text(output, "alpha-bench"))
-    assert donor in released
-    assert 'href="https://benchmark-radar.org/benchmarks/alpha/"' in released
-    assert "other-alpha" not in released
-    assert donor not in _questions_block(_page_text(output, "beta-bench"))
-
-
-def test_a_date_basis_does_not_change_what_the_answer_claims(tmp_path):
-    """The catalog gives `benchmark_release` by default, and a paper's date can
-    be a later version's or a successor's, so no basis makes the answer say
-    more than that the record gives the date."""
-    shards = []
-    for slug, basis in (
-        ("alpha-bench", "benchmark_release"),
-        ("beta-bench", "paper_first_version"),
-    ):
-        shard = _shard(slug, "Alpha Bench", released="2026-06-10")
-        shard["record"]["released_reference"] = {
-            "basis": basis,
-            "source_url": "https://example.org/date-evidence",
-        }
-        shards.append(shard)
-    output = _generated_pages(tmp_path, *shards)
-    assert _answers(_page_text(output, "alpha-bench")) == _answers(_page_text(output, "beta-bench"))
-
-
-def test_a_borrowed_date_with_its_own_evidence_links_that_evidence(tmp_path):
-    """A reviewed equivalent's date can come from reviewed evidence rather than
-    its card; the reference travels with it, and the answer links it."""
-    shard = _shard("alpha-bench", "Alpha Bench", released="2026-03-04")
-    shard["record"].update(
-        released_reference={
-            "basis": "paper_first_version",
-            "source_url": "https://example.org/date-evidence",
-        },
-        identity_inheritance={
-            "donor_key": "opencompass:1",
-            "donor_source": "opencompass_hub",
-            "fields": ["released"],
-        },
-    )
-    shard["siblings"] = [{"key": "opencompass:1", "slug": "alpha", "name": "Alpha"}]
-    own = json.loads(json.dumps(shard))
-    own["record"]["slug"] = "beta-bench"
-    del own["record"]["identity_inheritance"]
-    output = _generated_pages(tmp_path, shard, own)
-    (released,) = _answers(_page_text(output, "alpha-bench"))
-    # The answer says the date is borrowed: it differs from the same record's own.
-    assert _answers(_page_text(output, "beta-bench")) != [released]
-    assert 'href="https://example.org/date-evidence"' in released
-    assert "benchmarks/alpha/" not in released
-    assert SOURCE_LABELS["opencompass_hub"] not in released
-
-
-def test_a_reviewed_override_gives_its_date_basis_and_the_source_of_that_kind(tmp_path):
-    """An override keeps its basis beside the date, as `released_basis`, and
-    cites its sources by kind; the date links the one its basis names."""
-    plain = _shard("alpha-bench", "Alpha Bench", released="2025-09-25")
-    based = _shard("beta-bench", "Alpha Bench", released="2025-09-25")
-    published = _shard("gamma-bench", "Gamma Bench", released="2025-09-25")
-    published["record"].update(
-        released_basis="dataset_published",
-        identity_override={
-            "evidence": [
-                {"anchor_type": "paper", "url": "https://example.org/gamma-paper"},
-                {"anchor_type": "dataset_card", "url": "https://example.org/gamma-test.csv"},
-                {"anchor_type": "project_site", "url": "https://example.org/gamma-site"},
-            ]
-        },
-    )
+def test_a_reviewed_publisher_links_every_source_its_review_cited(tmp_path):
+    based = _shard("beta-bench", "Alpha Bench")
     based["record"].update(
-        released_basis="paper_first_version",
         publisher={"name": "Beta Lab", "role": "maintainer"},
         identity_override={
             "evidence": [
                 {"anchor_type": "repo_readme", "url": "https://example.org/repo"},
                 {"anchor_type": "paper", "url": "https://example.org/paper"},
+                {"anchor_type": "paper", "url": "javascript:alert(1)"},
             ]
         },
     )
-    output = _generated_pages(tmp_path, plain, based, published)
-    (without_basis,) = _answers(_page_text(output, "alpha-bench"))
-    with_basis, makers = _answers(_page_text(output, "beta-bench"))
-    assert "2025-09-25" in with_basis
-    # With no basis recorded, the date is given as its source's.
-    assert SOURCE_LABELS.get("test_source", "test source") in without_basis
-    assert SOURCE_LABELS.get("test_source", "test source") not in with_basis
-    assert 'href="https://example.org/paper"' in with_basis
-    assert 'href="https://example.org/repo"' not in with_basis
-    # The publisher rests on every source the review cited.
+    output = _generated_pages(tmp_path, based)
+    (makers,) = _answers(_page_text(output, "beta-bench"))
+    assert "Beta Lab" in makers
     assert 'href="https://example.org/repo"' in makers
     assert 'href="https://example.org/paper"' in makers
-    # A dataset's publication date links the project site that announced it,
-    # not a "dataset card" that can be the raw data file.
-    (dataset_date,) = _answers(_page_text(output, "gamma-bench"))
-    assert 'href="https://example.org/gamma-site"' in dataset_date
-    assert "gamma-test.csv" not in dataset_date
+    assert "javascript:" not in makers
 
 
-def test_a_repository_creation_date_is_not_given_as_a_release(tmp_path):
-    """A repository's creation is no release, and the rest of the site still
-    shows such a date as one, so the question is not answered."""
-    shards = []
-    for slug, basis in (("alpha-bench", "benchmark_release"), ("beta-bench", "repo_created")):
-        shard = _shard(slug, "Alpha Bench", released="2025-01-17")
-        shard["record"]["released_reference"] = {
-            "basis": basis,
-            "source_url": "https://example.org/repo",
-        }
-        shards.append(shard)
-    output = _generated_pages(tmp_path, *shards)
-    assert len(_answers(_page_text(output, "alpha-bench"))) == 1
-    assert "record-questions" not in _page_text(output, "beta-bench")
-
-
-def test_a_model_card_registry_date_is_not_linked_as_evidence(tmp_path):
-    """The registry records a date with no source; the URL beside it is the
-    benchmark's own address, which is no evidence of the date."""
-    shards = []
-    for slug, key in (("alpha-bench", "model-reports:alpha"), ("beta-bench", "arxiv:2601.00001")):
-        shard = _shard(slug, "Alpha Bench", source="model_reports", released="2025-06-01")
-        shard["record"]["released_reference"] = {
-            "basis": "benchmark_release",
-            "source_key": key,
-            "source_url": "https://example.org/alpha",
-        }
-        shards.append(shard)
-    output = _generated_pages(tmp_path, *shards)
-    (registry,) = _answers(_page_text(output, "alpha-bench"))
-    (sourced,) = _answers(_page_text(output, "beta-bench"))
-    assert "2025-06-01" in registry
-    assert "example.org/alpha" not in registry
-    assert 'href="https://example.org/alpha"' in sourced
-
-
-def test_an_opencompass_date_links_the_hub_card_it_was_read_from(tmp_path):
-    shard = _shard(
-        "alpha-bench",
-        "Alpha Bench",
-        source="opencompass_hub",
-        released="2024-06-05",
-        provenance={"source_url": "https://hub.opencompass.org.cn/dataset-detail/Alpha"},
-    )
+def test_the_release_date_is_not_asked(tmp_path):
+    """Many catalog dates are a repository's or an upload's creation, an
+    update's paper, or a registry entry with no source, so the page states the
+    date in its facts, as before, and does not answer for it (#1638)."""
+    shard = _shard("alpha-bench", "Alpha Bench", released="2026-03-04")
+    shard["record"]["released_reference"] = {
+        "basis": "benchmark_release",
+        "source_url": "https://example.org/date-evidence",
+    }
     output = _generated_pages(tmp_path, shard)
-    (released,) = _answers(_page_text(output, "alpha-bench"))
-    assert 'href="https://hub.opencompass.org.cn/dataset-detail/Alpha"' in released
+    page = _page_text(output, "alpha-bench")
+    assert "2026-03-04" in _facts_block(page)
+    assert "record-questions" not in page
 
 
 def test_question_answers_escape_record_values(tmp_path):
-    shard = _shard("alpha-bench", "Alpha <b>Bench</b>", released="2026-03-04")
-    shard["record"].update(
-        authors=["<script>alert(1)</script>", '"><img src=x onerror=alert(2)>'],
-        released_reference={"basis": "benchmark_release"},
-    )
+    shard = _shard("alpha-bench", "Alpha <b>Bench</b>")
+    shard["record"]["authors"] = ["<script>alert(1)</script>", '"><img src=x onerror=alert(2)>']
     output = _generated_pages(tmp_path, shard)
     page = _page_text(output, "alpha-bench")
     assert "<script>alert(1)</script>" not in page

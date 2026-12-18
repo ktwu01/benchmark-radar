@@ -103,6 +103,7 @@ _DOCUMENT_LIMIT = 12
 # 95% of the records that carry authors list 16 or fewer; the longest lists 379.
 # Past the limit the fact names how many more the paper lists (#1108).
 _AUTHOR_LIMIT = 16
+
 _DIR_DESCRIPTION = (
     "Every benchmark in the Benchmark Radar catalog, each with its own page "
     "covering what it tests, who published it, and which scores are on record."
@@ -478,16 +479,6 @@ def _donor(record: dict[str, Any], field_name: str) -> str:
         return ""
     source = str(inheritance.get("donor_source") or "")
     return SOURCE_LABELS.get(source, source.replace("_", " "))
-
-
-def _registry_date(record: dict[str, Any]) -> bool:
-    """The model-card registry records a benchmark's date with no source for it.
-
-    Its reference carries the benchmark's own `url`, which is no evidence of the
-    date and is sometimes a dead address, so it is not linked as such.
-    """
-    key = str((record.get("released_reference") or {}).get("source_key") or "")
-    return key.startswith("model-reports:")
 
 
 def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
@@ -878,91 +869,11 @@ def _curation_status(record: dict[str, Any], context: CatalogContext) -> str:
 def _evidence_link(url: str | None, label: str) -> str:
     if not url:
         return ""
-    # A link to another page of this site is followed like any internal link.
-    rel = "" if url.startswith(f"{SITE_URL}/") else ' rel="nofollow noopener"'
-    return f' <a href="{_esc(url)}"{rel}>{_esc(label)}</a>'
+    return f' <a href="{_esc(url)}" rel="nofollow noopener">{_esc(label)}</a>'
 
 
 def _counted(count: int, noun: str) -> str:
     return f"{count:,} {noun}" if count == 1 else f"{count:,} {noun}s"
-
-
-def _release_answer(
-    name: str, record: dict[str, Any], siblings: list[dict[str, Any]]
-) -> str | None:
-    released = _text(record, "released")
-    if not released:
-        return None
-    reference = record.get("released_reference") or {}
-    # A reviewed override states its basis beside the date, not in a reference.
-    basis = reference.get("basis") or record.get("released_basis")
-    # A repository's creation is no release. The rest of the site still shows
-    # such a date as one, so the question is left unanswered rather than
-    # answered against the facts above it (#1108).
-    if basis == "repo_created":
-        return None
-    # The answer says whose date it is and links where it can be checked. It
-    # draws no conclusion from the basis: the catalog gives "benchmark_release"
-    # by default, and a paper's date can be a later version's or a successor's.
-    given = f"gives {_esc(released)} as the release date of {_esc(name)}"
-    if _donor(record, "released"):
-        answer = f"This record {given}, taken from the record of a reviewed equivalent."
-    elif _registry_date(record):
-        answer = f"Benchmark Radar's model-card registry {given}, with no source for the date."
-    elif basis:
-        answer = f"This record {given}."
-    else:
-        answer = f"{_esc(_source_label(record) or 'Its source')} {given}."
-    url, label = _release_evidence(record, basis, siblings)
-    return answer + _evidence_link(url, label)
-
-
-# The kinds of source a reviewed override may cite for each date basis, in
-# the order they show it.
-_BASIS_ANCHORS = {
-    "paper_first_version": ("paper",),
-    # A "dataset card" can be the raw data file; the project site dates it.
-    "dataset_published": ("project_site", "dataset_card"),
-}
-
-
-def _release_evidence(
-    record: dict[str, Any], basis: str | None, siblings: list[dict[str, Any]]
-) -> tuple[str | None, str]:
-    """Where the date can be checked, and what to call the link.
-
-    None for the model-card registry's dates, which have no source. Else its
-    reference when the record holds one; for a date borrowed from a
-    reviewed equivalent, that record's own page, which links the card the
-    date came from; for a reviewed override, its source of the kind the basis
-    names; for an OpenCompass record, the Hub card the date was read from.
-    """
-    if _registry_date(record):
-        return None, ""
-    url = _http_url((record.get("released_reference") or {}).get("source_url"))
-    if url:
-        return url, "Date evidence"
-    donor = _donor(record, "released")
-    if donor:
-        donor_key = (record.get("identity_inheritance") or {}).get("donor_key")
-        for sibling in siblings:
-            if isinstance(sibling, dict) and sibling.get("key") == donor_key:
-                slug = _text(sibling, "slug")
-                if slug:
-                    return _canonical(slug), f"The {donor} record"
-        return None, ""
-    evidence = (record.get("identity_override") or {}).get("evidence") or []
-    for anchor in _BASIS_ANCHORS.get(basis or "", ()):
-        for item in evidence:
-            if isinstance(item, dict) and item.get("anchor_type") == anchor:
-                url = _http_url(item.get("url"))
-                if url:
-                    return url, "Date evidence"
-    if record.get("source") == "opencompass_hub":
-        url = _http_url((record.get("provenance") or {}).get("source_url"))
-        if url and (urlsplit(url).hostname or "") == "hub.opencompass.org.cn":
-            return url, "OpenCompass Hub card"
-    return None, ""
 
 
 def _makers_answer(record: dict[str, Any]) -> str | None:
@@ -1044,25 +955,23 @@ def _url_list(label: str, urls: list[str | None]) -> str:
     return f" {_esc(label)}: {links}."
 
 
-def _questions_section(
-    name: str,
-    record: dict[str, Any],
-    scores_by_source: dict[str, Any],
-    siblings: list[dict[str, Any]],
-) -> str:
+def _questions_section(name: str, record: dict[str, Any], scores_by_source: dict[str, Any]) -> str:
     """The questions people search a benchmark for, answered from the record (#1108).
 
     Every answer is a fact the shard holds, with the evidence link the shard
     holds for it. A question the record cannot answer is left out, so a page
     never says that something is unknown, and nothing here is written prose
     about the benchmark. Where the paper, code and dataset are is already
-    answered by the links section, which lists each destination once. A
-    benchmark's size, languages and licence are not asked: the imported values
-    can describe another dataset or repository, so they are not stated as this
-    benchmark's facts until a review settles them (#1638).
+    answered by the links section, which lists each destination once.
+
+    A benchmark's size, languages, licence and release date are not asked. The
+    imported sizes, languages and licences can describe another dataset or
+    repository, and many dates are a repository's or a dataset upload's
+    creation, an update's paper, or a registry entry with no source; the facts
+    list shows the date as before, and none of these is answered as this
+    benchmark's until a review settles it (#1638).
     """
     candidates = (
-        (f"When was {name} released?", _release_answer(name, record, siblings)),
         (f"Who made {name}?", _makers_answer(record)),
         (
             f"How many scores are on record for {name}?",
@@ -1185,7 +1094,7 @@ def _page_html(
         f"{_benchmark_cite_box(name, canonical, snapshot)}"
         f"{_documents_section(name, record)}"
         f"{_audits_section(name, record)}"
-        f"{_questions_section(name, record, scores_by_source, shard.get('siblings') or [])}"
+        f"{_questions_section(name, record, scores_by_source)}"
         f"{_related_section(slug, record, context)}"
     )
     body = re.sub(
