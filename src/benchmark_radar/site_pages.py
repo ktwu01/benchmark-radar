@@ -103,22 +103,6 @@ _DOCUMENT_LIMIT = 12
 # 95% of the records that carry authors list 16 or fewer; the longest lists 379.
 # Past the limit the fact names how many more the paper lists (#1108).
 _AUTHOR_LIMIT = 16
-# How a release date was established, for the bases that say more than
-# "released" does. The answer links the evidence whatever the basis.
-_DATE_EVIDENCE_PHRASES = {
-    "paper_first_version": "the date of its paper's first version",
-    "paper_publication": "the date its introducing paper was published",
-    "release_announcement": "the date of its release announcement",
-    "dataset_published": "the date its dataset was published",
-    "first_public": "the date it first became public",
-    "repo_created": "the date its repository was created",
-}
-
-# Dates that stand for a release: the page says the benchmark was released
-# then. Any other basis (a paper, a dataset upload, a repository) is a date
-# the record gives for the benchmark, and the page says only that.
-_RELEASE_BASES = frozenset({"benchmark_release", "release_announcement", "first_public"})
-
 _DIR_DESCRIPTION = (
     "Every benchmark in the Benchmark Radar catalog, each with its own page "
     "covering what it tests, who published it, and which scores are on record."
@@ -486,21 +470,14 @@ def _donor(record: dict[str, Any], field_name: str) -> str:
     """The source whose card gave this record `field_name`, or "".
 
     A record with no identity of its own can take one from a reviewed
-    equivalent (`identity_inheritance`, #262). The page then names that card,
-    as the dashboard does, so a borrowed value never reads as this source's.
+    equivalent (`identity_inheritance`, #262), so a borrowed value must never
+    read as this source's.
     """
     inheritance = record.get("identity_inheritance") or {}
     if field_name not in (inheritance.get("fields") or []):
         return ""
     source = str(inheritance.get("donor_source") or "")
     return SOURCE_LABELS.get(source, source.replace("_", " "))
-
-
-def _from_donor(record: dict[str, Any], field_name: str) -> str:
-    donor = _donor(record, field_name)
-    if not donor:
-        return ""
-    return f" This comes from the {_esc(donor)} card, which a review matched to this benchmark."
 
 
 def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
@@ -909,22 +886,16 @@ def _release_answer(
     reference = record.get("released_reference") or {}
     # A reviewed override states its basis beside the date, not in a reference.
     basis = reference.get("basis") or record.get("released_basis")
-    phrase = _DATE_EVIDENCE_PHRASES.get(basis)
-    donor = _donor(record, "released")
-    borrowed = _from_donor(record, "released")
-    if basis in _RELEASE_BASES:
-        answer = f"{_esc(name)} was released on {_esc(released)}"
+    # The answer says whose date it is and links where it can be checked. It
+    # draws no conclusion from the basis: the catalog gives "benchmark_release"
+    # by default, and a paper's date can be a later version's or a successor's.
+    given = f"gives {_esc(released)} as the release date of {_esc(name)}"
+    if _donor(record, "released"):
+        answer = f"This record {given}, taken from the record of a reviewed equivalent."
     elif basis:
-        answer = f"The record dates {_esc(name)} to {_esc(released)}"
+        answer = f"This record {given}."
     else:
-        # No basis was recorded: the date is the source's, and said to be.
-        if donor:
-            card, borrowed = f"The {donor} card, which a review matched to this benchmark,", ""
-        else:
-            card = _source_label(record) or "Its source"
-        answer = f"{_esc(card)} gives {_esc(released)} as the release date of {_esc(name)}"
-    answer += f", {phrase}." if phrase else "."
-    answer += borrowed
+        answer = f"{_esc(_source_label(record) or 'Its source')} {given}."
     url, label = _release_evidence(record, basis, siblings)
     return answer + _evidence_link(url, label)
 

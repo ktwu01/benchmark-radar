@@ -611,6 +611,48 @@ def test_a_value_taken_from_a_reviewed_equivalent_names_its_card(tmp_path):
     assert donor not in _questions_block(_page_text(output, "beta-bench"))
 
 
+def test_a_date_basis_does_not_change_what_the_answer_claims(tmp_path):
+    """The catalog gives `benchmark_release` by default, and a paper's date can
+    be a later version's or a successor's, so no basis makes the answer say
+    more than that the record gives the date."""
+    shards = []
+    for slug, basis in (
+        ("alpha-bench", "benchmark_release"),
+        ("beta-bench", "paper_first_version"),
+    ):
+        shard = _shard(slug, "Alpha Bench", released="2026-06-10")
+        shard["record"]["released_reference"] = {
+            "basis": basis,
+            "source_url": "https://example.org/date-evidence",
+        }
+        shards.append(shard)
+    output = _generated_pages(tmp_path, *shards)
+    assert _answers(_page_text(output, "alpha-bench")) == _answers(_page_text(output, "beta-bench"))
+
+
+def test_a_borrowed_date_with_its_own_evidence_links_that_evidence(tmp_path):
+    """A reviewed equivalent's date can come from reviewed evidence rather than
+    its card; the reference travels with it, and the answer links it."""
+    shard = _shard("alpha-bench", "Alpha Bench", released="2026-03-04")
+    shard["record"].update(
+        released_reference={
+            "basis": "paper_first_version",
+            "source_url": "https://example.org/date-evidence",
+        },
+        identity_inheritance={
+            "donor_key": "opencompass:1",
+            "donor_source": "opencompass_hub",
+            "fields": ["released"],
+        },
+    )
+    shard["siblings"] = [{"key": "opencompass:1", "slug": "alpha", "name": "Alpha"}]
+    output = _generated_pages(tmp_path, shard)
+    (released,) = _answers(_page_text(output, "alpha-bench"))
+    assert 'href="https://example.org/date-evidence"' in released
+    assert "benchmarks/alpha/" not in released
+    assert SOURCE_LABELS["opencompass_hub"] not in released
+
+
 def test_a_reviewed_override_gives_its_date_basis_and_the_source_of_that_kind(tmp_path):
     """An override keeps its basis beside the date, as `released_basis`, and
     cites its sources by kind; the date links the one its basis names."""
