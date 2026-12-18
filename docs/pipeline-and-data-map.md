@@ -33,6 +33,11 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    `data/catalog/benchmark_institutions.yml`, keyed the same way. They are the
    institutions OpenAlex links to that paper's authorships, read by
    `scripts/fetch_openalex_institutions.py`, and never replace `publisher`.
+   Immutable benchmark URL slugs live in `data/catalog/benchmark_slugs.yml`,
+   keyed by exact source record (`catalog_slugs.py`, issue #1537). Once
+   assigned from a record's normalized name and frozen by
+   `scripts/sync_benchmark_slugs.py`, an entry is never recomputed and retired
+   keys keep their slugs reserved.
    Other JSONL and
    validation files under `data/catalog/` are normalization products; do not hand-edit or
    treat them as a separate corpus, even when Git currently tracks a generated

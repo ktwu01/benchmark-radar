@@ -24,8 +24,8 @@ def catalog():
 
 def test_every_report_benchmark_joins_the_catalog_even_without_scores(catalog):
     registered = load_registry(Path("data/model_cards.yml"))
-    expected = {row["id"] for row in registered["benchmarks"]}
-    actual = {row["slug"] for row in catalog["benchmarks"] if row["source"] == "model_reports"}
+    expected = {f"model-reports:{row['id']}" for row in registered["benchmarks"]}
+    actual = {row["key"] for row in catalog["benchmarks"] if row["source"] == "model_reports"}
     assert actual == expected
     assert len(catalog["benchmarks"]) >= 1259
     assert len({row["source"] for row in catalog["benchmarks"]}) >= 4
@@ -73,15 +73,15 @@ def test_documents_and_scores_retain_common_citation_edges(catalog):
 
 
 @pytest.mark.parametrize(
-    ("slug", "count"),
+    ("key", "count"),
     [
-        ("artificial-analysis-humanitys-last-exam", 577),
-        ("artificial-analysis-scicode", 577),
-        ("artificial-analysis-critpt", 492),
+        ("artificial-analysis:humanitys-last-exam", 577),
+        ("artificial-analysis:scicode", 577),
+        ("artificial-analysis:critpt", 492),
     ],
 )
-def test_large_model_counts_reach_the_shared_index(catalog, slug, count):
-    record = next(row for row in catalog["benchmarks"] if row["slug"] == slug)
+def test_large_model_counts_reach_the_shared_index(catalog, key, count):
+    record = next(row for row in catalog["benchmarks"] if row["key"] == key)
     assert record["score_summary"]["model_count"] == count
     assert record["evidence_summary"]["model_count"] == count
     # One source page can document hundreds of independently identified models.

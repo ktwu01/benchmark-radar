@@ -140,9 +140,12 @@ def test_a_row_without_a_run_date_keeps_the_model_announcement_date():
 
 def test_the_site_shards_carry_the_three_leaderboards():
     index = json.loads(Path("site/data/benchmark-index.json").read_text(encoding="utf-8"))
-    keys = sorted(record["key"] for record in index["benchmarks"] if record["source"] == "aider")
-    assert keys == ["aider:edit", "aider:polyglot", "aider:refactor"]
-    shard = json.loads(Path("site/data/benchmarks/aider-refactor.json").read_text(encoding="utf-8"))
+    by_key = {
+        record["key"]: record for record in index["benchmarks"] if record["source"] == "aider"
+    }
+    assert sorted(by_key) == ["aider:edit", "aider:polyglot", "aider:refactor"]
+    slug = by_key["aider:refactor"]["slug"]
+    shard = json.loads(Path(f"site/data/benchmarks/{slug}.json").read_text(encoding="utf-8"))
     rows = shard["scores_by_source"]["aider"]["rows"]
     assert len(rows) == 13
     assert all(

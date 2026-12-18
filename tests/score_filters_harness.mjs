@@ -786,7 +786,9 @@ const scoreChartDeps = {
 const renderScores = new Function(...Object.keys(scoreChartDeps),
   ['catalogPlottedRows','catalogDisplayFactor','catalogScorePositions','catalogRecordSetters','recordSetterPath','catalogScoreChart'].map(fn).join('\n') + '\nreturn catalogScoreChart;'
 )(...Object.values(scoreChartDeps));
-const publisherPayload = JSON.parse(readFileSync('site/data/benchmarks/frontier_challenge.json','utf8')).scores_by_source.model_reports;
+const catalogIndex = JSON.parse(readFileSync('site/data/benchmark-index.json','utf8')).benchmarks;
+const frontierChallengeSlug = catalogIndex.find(row => row.key === 'model-reports:frontier_challenge').slug;
+const publisherPayload = JSON.parse(readFileSync(`site/data/benchmarks/${frontierChallengeSlug}.json`,'utf8')).scores_by_source.model_reports;
 for (const viewport of [1280, 390]) {
   scoreChartDeps.window.innerWidth = viewport;
   const rendered = renderScores('model_reports', publisherPayload);

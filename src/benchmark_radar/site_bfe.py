@@ -366,6 +366,19 @@ def levels_alias_page() -> str:
 """
 
 
+def _report_slugs(site_dir: Path) -> dict[str, str]:
+    """Map model-reports benchmark_id -> current catalog slug from benchmark-index.json."""
+    index_path = site_dir / "data" / "benchmark-index.json"
+    if not index_path.is_file():
+        return {}
+    payload = json.loads(index_path.read_text(encoding="utf-8"))
+    return {
+        str(row["key"]).removeprefix("model-reports:"): str(row["slug"])
+        for row in payload.get("benchmarks") or []
+        if str(row.get("key") or "").startswith("model-reports:") and row.get("slug")
+    }
+
+
 def write_bfe(
     site_dir: Path,
     *,
@@ -376,20 +389,22 @@ def write_bfe(
 ) -> dict[str, Any]:
     """Write /bfe/, the /levels/ stub and /data/bfe.json; return the indexable paths.
 
-    ``page_exists`` says whether /benchmarks/<id>/ is published, so the chart links only
+    ``page_exists`` says whether /benchmarks/<slug>/ is published, so the chart links only
     to pages that resolve. Without it, the shard directory beside the site decides.
     """
     data = data or load_bfe()
+    slug_map = _report_slugs(site_dir)
+    slug_for = (lambda bid: slug_map.get(bid, bid)) if slug_map else None
     if page_exists is None:
         shard_dir = site_dir / "data" / "benchmarks"
-        page_exists = lambda bid: (shard_dir / f"{bid}.json").is_file()  # noqa: E731
+        page_exists = lambda slug: (shard_dir / f"{slug}.json").is_file()  # noqa: E731
     if dashboard_html is None:
         dashboard_html = (site_dir / "index.html").read_text(encoding="utf-8")
     if app_js is None:
         app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
     bfe_js_path = site_dir / "assets" / "bfe.js"
     bfe_js = bfe_js_path.read_text(encoding="utf-8") if bfe_js_path.is_file() else ""
-    payload = site_payload(data, page_exists)
+    payload = site_payload(data, page_exists, slug_for=slug_for)
     data_file = site_dir / DATA_PATH.strip("/")
     data_file.parent.mkdir(parents=True, exist_ok=True)
     data_file.write_text(

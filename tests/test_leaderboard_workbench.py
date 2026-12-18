@@ -8,9 +8,9 @@ def source(path: str) -> str:
 
 def test_catalog_aime_2025_has_a_source_ranked_record_sequence():
     """Issue #312: 115 drawable dots cannot silently produce no record path."""
-    shard = json.loads(
-        Path("site/data/benchmarks/llm-stats-aime-2025.json").read_text(encoding="utf-8")
-    )
+    index = json.loads(Path("site/data/benchmark-index.json").read_text(encoding="utf-8"))
+    slug = next(row["slug"] for row in index["benchmarks"] if row["key"] == "llm-stats:aime-2025")
+    shard = json.loads(Path(f"site/data/benchmarks/{slug}.json").read_text(encoding="utf-8"))
     rows = shard["scores_by_source"]["llm_stats"]["rows"]
     series = shard["scores_by_source"]["llm_stats"]["series"]
 
@@ -1095,8 +1095,11 @@ def test_issue_341_a_fractional_series_is_drawn_on_a_zero_to_hundred_axis():
 
 def test_issue_341_terminal_bench_2_qualifies_and_an_elo_board_does_not():
     """The rule has to hold against the real crawled shards, not just in the abstract."""
+    index = json.loads(Path("site/data/benchmark-index.json").read_text(encoding="utf-8"))
+    slug_by_key = {row["key"]: row["slug"] for row in index["benchmarks"]}
 
-    def factor(slug: str) -> int:
+    def factor(key: str) -> int:
+        slug = slug_by_key[key]
         shard = json.loads(Path(f"site/data/benchmarks/{slug}.json").read_text(encoding="utf-8"))
         payload = shard["scores_by_source"]["llm_stats"]
         series = payload["series"]
@@ -1113,9 +1116,9 @@ def test_issue_341_terminal_bench_2_qualifies_and_an_elo_board_does_not():
         return 100 if all(0 <= value <= 1 for value in values) else 1
 
     # The benchmark from the report: every score between 0 and 1.
-    assert factor("llm-stats-terminal-bench-2") == 100
+    assert factor("llm-stats:terminal-bench-2") == 100
     # An Elo board declares 3000 and carries four-figure values. Untouched.
-    assert factor("llm-stats-aa-briefcase") == 1
+    assert factor("llm-stats:aa-briefcase") == 1
 
 
 def test_reviewed_openness_basis_codes_render_as_sentences():
