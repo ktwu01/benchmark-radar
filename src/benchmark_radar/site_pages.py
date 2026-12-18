@@ -482,43 +482,6 @@ def _name_list(names: list[str], limit: int) -> str:
     return f"{shown} and {rest} more" if rest > 0 else shown
 
 
-def _reviewed_licence_evidence(record: dict[str, Any]) -> list[str]:
-    """The URLs a reviewer read for this record's licences.
-
-    Three builders fill `openness.evidence`. A reviewed override stores plain
-    URLs and the model-card registry stores objects with no locator: both are
-    what a review read. OpenCompass stores objects with a locator: where the
-    data was found, and the licence it read off a dataset card its importer
-    matched to the benchmark. That card can be another dataset's (KMMLU for
-    KMMLU-Redux, WildChat for WildBench), so it is not evidence here.
-    """
-    urls: list[str] = []
-    for item in (record.get("openness") or {}).get("evidence") or []:
-        if isinstance(item, str):
-            url = _http_url(item)
-        elif isinstance(item, dict) and "value" not in item and not item.get("locator"):
-            url = _http_url(item.get("evidence_url"))
-        else:
-            continue
-        if url and url not in urls:
-            urls.append(url)
-    return urls
-
-
-def _licences(record: dict[str, Any]) -> list[tuple[str, str]]:
-    """The code licence, and the data licence when a review stands behind it.
-
-    A data licence with no reviewed evidence was read off a dataset card the
-    importer matched, which can belong to another dataset, so the page does not
-    state it as this benchmark's. It stays in the record and the dashboard.
-    """
-    openness = record.get("openness") or {}
-    found = [("Code licence", _text(openness, "code_license"))]
-    if _reviewed_licence_evidence(record):
-        found.append(("Data licence", _text(openness, "data_license")))
-    return [(label, value) for label, value in found if value]
-
-
 def _donor(record: dict[str, Any], field_name: str) -> str:
     """The source whose card gave this record `field_name`, or "".
 
@@ -567,11 +530,6 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     categories = _category_words(record)
     if categories:
         facts.append(("Evaluates", categories))
-    licence_donor = _donor(record, "openness")
-    facts.extend(
-        (label, f"{value} (from the {licence_donor} card)" if licence_donor else value)
-        for label, value in _licences(record)
-    )
     openness = record.get("openness") or {}
     status = openness.get("status")
     if isinstance(status, str) and status:
@@ -933,14 +891,18 @@ def _curation_status(record: dict[str, Any], context: CatalogContext) -> str:
 def _evidence_link(url: str | None, label: str) -> str:
     if not url:
         return ""
-    return f' <a href="{_esc(url)}" rel="nofollow noopener">{_esc(label)}</a>'
+    # A link to another page of this site is followed like any internal link.
+    rel = "" if url.startswith(f"{SITE_URL}/") else ' rel="nofollow noopener"'
+    return f' <a href="{_esc(url)}"{rel}>{_esc(label)}</a>'
 
 
 def _counted(count: int, noun: str) -> str:
     return f"{count:,} {noun}" if count == 1 else f"{count:,} {noun}s"
 
 
-def _release_answer(name: str, record: dict[str, Any]) -> str | None:
+def _release_answer(
+    name: str, record: dict[str, Any], siblings: list[dict[str, Any]]
+) -> str | None:
     released = _text(record, "released")
     if not released:
         return None
@@ -948,40 +910,68 @@ def _release_answer(name: str, record: dict[str, Any]) -> str | None:
     # A reviewed override states its basis beside the date, not in a reference.
     basis = reference.get("basis") or record.get("released_basis")
     phrase = _DATE_EVIDENCE_PHRASES.get(basis)
-    if basis and basis not in _RELEASE_BASES:
+    donor = _donor(record, "released")
+    borrowed = _from_donor(record, "released")
+    if basis in _RELEASE_BASES:
+        answer = f"{_esc(name)} was released on {_esc(released)}"
+    elif basis:
         answer = f"The record dates {_esc(name)} to {_esc(released)}"
     else:
-        answer = f"{_esc(name)} was released on {_esc(released)}"
+        # No basis was recorded: the date is the source's, and said to be.
+        if donor:
+            card, borrowed = f"The {donor} card, which a review matched to this benchmark,", ""
+        else:
+            card = _source_label(record) or "Its source"
+        answer = f"{_esc(card)} gives {_esc(released)} as the release date of {_esc(name)}"
     answer += f", {phrase}." if phrase else "."
-    answer += _from_donor(record, "released")
-    return answer + _evidence_link(_release_evidence(record, basis), "Date evidence")
+    answer += borrowed
+    url, label = _release_evidence(record, basis, siblings)
+    return answer + _evidence_link(url, label)
 
 
-# The kind of source a reviewed override cites for each date basis.
+# The kinds of source a reviewed override may cite for each date basis, in
+# the order they show it.
 _BASIS_ANCHORS = {
-    "paper_first_version": "paper",
-    "dataset_published": "dataset_card",
-    "repo_created": "repo_readme",
+    "paper_first_version": ("paper",),
+    "dataset_published": ("dataset_card", "project_site"),
+    "repo_created": ("repo_readme",),
 }
 
 
-def _release_evidence(record: dict[str, Any], basis: str | None) -> str | None:
-    """Where the date can be checked: its reference, the override's source of
-    that kind, or the OpenCompass Hub card the date was read from."""
+def _release_evidence(
+    record: dict[str, Any], basis: str | None, siblings: list[dict[str, Any]]
+) -> tuple[str | None, str]:
+    """Where the date can be checked, and what to call the link.
+
+    Its reference when the record holds one; for a date borrowed from a
+    reviewed equivalent, that record's own page, which links the card the
+    date came from; for a reviewed override, its source of the kind the basis
+    names; for an OpenCompass record, the Hub card the date was read from.
+    """
     url = _http_url((record.get("released_reference") or {}).get("source_url"))
     if url:
-        return url
-    if _donor(record, "released"):
-        return None
-    anchor = _BASIS_ANCHORS.get(basis or "")
-    for item in (record.get("identity_override") or {}).get("evidence") or []:
-        if isinstance(item, dict) and anchor and item.get("anchor_type") == anchor:
-            return _http_url(item.get("url"))
+        return url, "Date evidence"
+    donor = _donor(record, "released")
+    if donor:
+        donor_key = (record.get("identity_inheritance") or {}).get("donor_key")
+        for sibling in siblings:
+            if isinstance(sibling, dict) and sibling.get("key") == donor_key:
+                slug = _text(sibling, "slug")
+                if slug:
+                    return _canonical(slug), f"The {donor} record"
+        return None, ""
+    evidence = (record.get("identity_override") or {}).get("evidence") or []
+    for anchor in _BASIS_ANCHORS.get(basis or "", ()):
+        for item in evidence:
+            if isinstance(item, dict) and item.get("anchor_type") == anchor:
+                url = _http_url(item.get("url"))
+                if url:
+                    return url, "Date evidence"
     if record.get("source") == "opencompass_hub":
         url = _http_url((record.get("provenance") or {}).get("source_url"))
         if url and (urlsplit(url).hostname or "") == "hub.opencompass.org.cn":
-            return url
-    return None
+            return url, "OpenCompass Hub card"
+    return None, ""
 
 
 def _makers_answer(record: dict[str, Any]) -> str | None:
@@ -1063,16 +1053,12 @@ def _url_list(label: str, urls: list[str | None]) -> str:
     return f" {_esc(label)}: {links}."
 
 
-def _licence_answer(record: dict[str, Any]) -> str | None:
-    licences = _licences(record)
-    if not licences:
-        return None
-    answer = " ".join(f"{label} on record: {_esc(value)}." for label, value in licences)
-    answer += _from_donor(record, "openness")
-    return answer + _url_list("Reviewed evidence", _reviewed_licence_evidence(record))
-
-
-def _questions_section(name: str, record: dict[str, Any], scores_by_source: dict[str, Any]) -> str:
+def _questions_section(
+    name: str,
+    record: dict[str, Any],
+    scores_by_source: dict[str, Any],
+    siblings: list[dict[str, Any]],
+) -> str:
     """The questions people search a benchmark for, answered from the record (#1108).
 
     Every answer is a fact the shard holds, with the evidence link the shard
@@ -1080,17 +1066,17 @@ def _questions_section(name: str, record: dict[str, Any], scores_by_source: dict
     never says that something is unknown, and nothing here is written prose
     about the benchmark. Where the paper, code and dataset are is already
     answered by the links section, which lists each destination once. A
-    benchmark's size and languages are not asked: the extracted values are not
-    reliable enough yet to state as facts (#1638).
+    benchmark's size, languages and licence are not asked: the imported values
+    can describe another dataset or repository, so they are not stated as this
+    benchmark's facts until a review settles them (#1638).
     """
     candidates = (
-        (f"When was {name} released?", _release_answer(name, record)),
+        (f"When was {name} released?", _release_answer(name, record, siblings)),
         (f"Who made {name}?", _makers_answer(record)),
         (
             f"How many scores are on record for {name}?",
             _scores_answer(name, record, scores_by_source),
         ),
-        (f"What licence is {name} under?", _licence_answer(record)),
     )
     answered = "".join(
         f"<h3>{_esc(question)}</h3><p>{answer}</p>" for question, answer in candidates if answer
@@ -1208,7 +1194,7 @@ def _page_html(
         f"{_benchmark_cite_box(name, canonical, snapshot)}"
         f"{_documents_section(name, record)}"
         f"{_audits_section(name, record)}"
-        f"{_questions_section(name, record, scores_by_source)}"
+        f"{_questions_section(name, record, scores_by_source, shard.get('siblings') or [])}"
         f"{_related_section(slug, record, context)}"
     )
     body = re.sub(
