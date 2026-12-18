@@ -699,10 +699,14 @@ def test_seeded_rows_match_what_the_renderer_would_draw(tmp_path):
 
 
 def test_each_ranked_benchmark_links_its_page(tmp_path):
-    """A crawler that runs no script can follow each row to its benchmark (#1109)."""
+    """A crawler that runs no script can follow each row to its benchmark (#1109).
+
+    Only the most-cited ranking: the score ranking's rows open Saturation.
+    """
     _write(tmp_path, _dashboard())
     page = (tmp_path / "leaderboard" / "index.html").read_text(encoding="utf-8")
-    rows = re.findall(r'<li class="leaderboard-top-row">(.*?)</li>', page)
+    ranking = re.search(r'<ol [^>]*id="leaderboard-top-list"[^>]*>(.*?)</ol>', page, re.S)
+    rows = re.findall(r'<li class="leaderboard-top-row">(.*?)</li>', ranking.group(1))
     links = [
         re.findall(r'<a [^>]*href="(/benchmarks/[^"]+)"[^>]*>([^<]*)</a>', row) for row in rows
     ]

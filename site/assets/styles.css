@@ -2882,11 +2882,14 @@ td a {
 }
 
 /* Each ranked name opens its benchmark page (#1109). An invisible layer makes
-   the tap area at least 44px tall (design.md, "Controls and theme") without
-   changing the row, as .radar-source does. */
-.leaderboard-top-link {
+   the whole row the link's tap area, so rows' areas never overlap, and the row
+   is at least 44px tall inside its 1px border (design.md, "Controls and theme"). */
+#leaderboard-top-list > .leaderboard-top-row {
   position: relative;
-  display: inline-block;
+  min-height: 45px;
+}
+
+.leaderboard-top-link {
   color: inherit;
   text-decoration: none;
 }
@@ -2894,11 +2897,7 @@ td a {
 .leaderboard-top-link::after {
   content: "";
   position: absolute;
-  top: 50%;
-  right: 0;
-  left: 0;
-  height: max(100%, 44px);
-  transform: translateY(-50%);
+  inset: 0;
 }
 
 .leaderboard-top-link:hover {
