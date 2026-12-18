@@ -258,12 +258,15 @@ function sortKey(document, queryTokens, corpus) {
   const missing = queryTokens.filter((token) => !matched.has(token));
   const direction = new Set(searchTokens(String(record.primary_direction || "")));
   const onTopic = nameTier <= 2 || (direction.size > 0 && queryTokens.every((token) => direction.has(token)));
+  // Exactness per name: the name tier reads name and aliases as one token run.
+  const exact = [record.name, ...(Array.isArray(record.aliases) ? record.aliases : [])]
+    .some((value) => nameMatchTier(searchTokens(fieldText(value)), queryTokens) === 0);
   const impact = typeof record.impact === "number" ? record.impact : UNKNOWN_IMPACT;
   return {
     // Issue #1457: full matches rank above partial ones, as in QueryService.
     key: [
       missing.length,
-      nameTier !== 0 ? 1 : 0,
+      exact ? 0 : 1,
       onTopic ? 0 : 1,
       -(retrievalScore * (1 + IMPACT_WEIGHT * (impact - UNKNOWN_IMPACT))),
       -retrievalScore,

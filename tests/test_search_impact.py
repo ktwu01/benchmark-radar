@@ -50,14 +50,20 @@ def test_lab_reports_count_only_for_model_report_records():
     assert scores["page"]["signals"] == {}
 
 
-def _key(name_tier: int, retrieval: float, impact: float, direction: str | None = None):
-    record = {"impact": impact, "primary_direction": direction}
+def _key(
+    name_tier: int,
+    retrieval: float,
+    impact: float,
+    direction: str | None = None,
+    name: str = "Other",
+):
+    record = {"name": name, "impact": impact, "primary_direction": direction}
     relevance = (0, -retrieval, -1.0, name_tier, 0, 4, "x", "x")
     return search_order_key("impact", relevance, record, ("finance",))[0]
 
 
 def test_impact_lifts_records_without_overriding_name_or_topic():
-    exact_obscure = _key(0, 9.0, 0.3)
+    exact_obscure = _key(0, 9.0, 0.3, name="Finance")
     named_famous = _key(1, 9.0, 0.9)
     topic_by_direction = _key(3, 8.0, 0.4, "finance-legal")
     famous_off_topic = _key(3, 12.0, 0.95, "factuality")

@@ -1289,6 +1289,11 @@ def search_order_key(
         rank = _date_rank(record)
         return (missing, rank is None, -(rank or 0), *rest), {}
     retrieval_score, name_tier = -relevance_key[1], relevance_key[3]
+    # The name tier reads the name and aliases joined into one token run, so a
+    # record whose alias repeats its name ("EnterpriseOps-Gym") scored as a
+    # prefix match for its own name. Exactness is judged per name.
+    names = [record.get("name"), *(record.get("aliases") or [])]
+    exact = any((_name_match(_tokens(name), query_tokens) or (None,))[0] == 0 for name in names)
     direction = set(_tokens(record.get("primary_direction")))
     on_topic = name_tier <= 2 or (bool(direction) and set(query_tokens) <= direction)
     impact = record.get("impact")
@@ -1300,7 +1305,7 @@ def search_order_key(
         "impact_weighted_score": round(weighted, 6),
         "impact_signals": record.get("impact_signals") or {},
     }
-    return (missing, name_tier != 0, not on_topic, -weighted, *rest), explanation
+    return (missing, not exact, not on_topic, -weighted, *rest), explanation
 
 
 def _unique_query_tokens(query: str) -> tuple[str, ...]:
@@ -2233,6 +2238,20 @@ class QueryService:
                         }
                     )
                 else:
+                    # impact and primary_direction are set across the whole
+                    # catalog when the index is written (#1545); replay that
+                    # with the rebuilt row in place of the published one.
+                    from .catalog import with_search_order
+
+                    rows = [
+                        rebuilt["index_row"] if row.get("key") == catalog.get("key") else row
+                        for row in index["benchmarks"]
+                    ]
+                    rebuilt["index_row"] = next(
+                        row
+                        for row in with_search_order(rows)
+                        if row.get("key") == catalog.get("key")
+                    )
                     identity_changes.extend(_trace_field_changes(catalog, rebuilt["index_row"]))
                     identity_changes.extend(
                         _trace_sibling_descriptor_changes(siblings, rebuilt["shard"]["siblings"])

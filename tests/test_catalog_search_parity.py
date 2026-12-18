@@ -328,3 +328,24 @@ def test_site_search_orders_by_impact_as_queryservice_does():
     order = ranked["finance"]["keys"]
     assert order.index("loud") < order.index("quiet") < order.index("weak")
     assert order.index("finqa") < order.index("famous")
+
+
+def test_an_exact_name_repeated_as_an_alias_stays_first():
+    # Codex review of #1632: name and aliases are one token run, so a record
+    # whose alias repeats its name scored as a prefix match for that name, and
+    # the exact-name-first rule put a better-signalled "-AA" variant above it.
+    records = [
+        record("exact", "EnterpriseOps-Gym", aliases=["EnterpriseOps-Gym"]),
+        record(
+            "variant",
+            "EnterpriseOps-Gym-AA",
+            attention_signals={"github_stars": 5000, "hf_paper_upvotes": 200},
+            evidence_summary={"model_count": 40},
+        ),
+        record("alias-only", "Ops Arena", aliases=["EnterpriseOps-Gym"]),
+    ]
+    query = "EnterpriseOps-Gym"
+    service = service_ranking(records, query)
+    assert service["keys"][0] in {"exact", "alias-only"}
+    assert service["keys"].index("variant") == 2
+    assert site_ranking(records, [query])[query] == service

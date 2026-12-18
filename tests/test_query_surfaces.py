@@ -741,6 +741,11 @@ def _sync_index(
                 shard_path.unlink()
                 shard_path = shard_path.with_name(f"{rebuilt[row['key']]['slug']}.json")
                 shard_path.write_text(json.dumps(shard), encoding="utf-8")
+    # write_benchmark_index sets the search-order fields across the whole
+    # index (#1545), so a built fixture index carries them too.
+    from benchmark_radar.catalog import with_search_order
+
+    index["benchmarks"] = with_search_order(index["benchmarks"])
     index_path.write_text(json.dumps(index), encoding="utf-8")
 
 
