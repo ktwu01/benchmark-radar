@@ -5,8 +5,10 @@ still needs its own crawlable URL. Each per-benchmark shard already answers the
 reader's questions about one benchmark, but only as JSON consumed by
 JavaScript. This module renders that same evidence as plain HTML, one page per
 slug, readable with JavaScript disabled. Every benchmark gets its own title,
-description, canonical URL, and structured data, and the sitemap publishes all
-of them.
+description, and structured data. Each page is its own canonical URL and is
+listed in the sitemap, except where several sources' pages are one reviewed
+benchmark: those name one primary page as canonical and only it is listed
+(#1105).
 
 The pages derive from the shards exactly as the shards derive from the crawl
 CSVs, so they are generated and gitignored, never committed. The build calls
@@ -459,8 +461,13 @@ def primary_slugs(loaded: Iterable[tuple[str, dict[str, Any]]]) -> dict[str, str
     return primaries
 
 
-def _forward_html(slug: str, name: str) -> str:
-    """A page at a record's former address that sends the reader to the record."""
+def _forward_html(slug: str, name: str, canonical_slug: str | None = None) -> str:
+    """A page at a record's former address that sends the reader to the record.
+
+    Its canonical names the record's own canonical page, which for a
+    non-primary member of a reviewed group is the group's primary (#1105), so a
+    crawler is not sent through a second hop.
+    """
     target = f"/benchmarks/{slug}/"
     return f"""<!doctype html>
 <html lang="en">
@@ -468,7 +475,7 @@ def _forward_html(slug: str, name: str) -> str:
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={html.escape(target)}">
-<link rel="canonical" href="{html.escape(_canonical(slug))}">
+<link rel="canonical" href="{html.escape(_canonical(canonical_slug or slug))}">
 <title>{html.escape(name)} · Benchmark Radar</title>
 </head>
 <body>
@@ -953,11 +960,11 @@ def _reported_by_section(slug: str, shard: dict[str, Any], context: CatalogConte
         suffix = f" · {_esc(label)}" if label else ""
         name = _esc(str(member.get("name") or member["slug"]))
         if member["slug"] == slug:
-            items.append(f"<li>{name}{suffix} (this page)</li>")
+            items.append(f'<li aria-current="page">{name}{suffix} (this page)</li>')
         else:
             items.append(f'<li><a href="{_canonical(member["slug"])}">{name}</a>{suffix}</li>')
     return (
-        "<section><h2>Reported by</h2>"
+        '<section id="reported-by"><h2>Reported by</h2>'
         '<p class="caveat">The same benchmark as each source records it. '
         "Each page keeps its own source's scores.</p>"
         f'<ul class="links">{"".join(items)}</ul></section>'
@@ -1160,7 +1167,11 @@ def benchmark_slugs(shard_dir: Path) -> list[str]:
     if not shard_dir.is_dir():
         return []
     paths = sorted(shard_dir.glob("*.json"))
-    primaries = primary_slugs(_load_shard(path) for path in paths)
+    # Only the sibling list matters here, so a shard is not validated as a
+    # page would be; one without siblings simply joins no group.
+    primaries = primary_slugs(
+        (path.stem, json.loads(path.read_text(encoding="utf-8"))) for path in paths
+    )
     return sorted(path.stem for path in paths if primaries.get(path.stem, path.stem) == path.stem)
 
 
@@ -1287,7 +1298,11 @@ def write_benchmark_pages(
                 continue
             (staging / former).mkdir(parents=True)
             (staging / former / "index.html").write_text(
-                _forward_html(slug, _text(shard.get("record") or {}, "name") or slug),
+                _forward_html(
+                    slug,
+                    _text(shard.get("record") or {}, "name") or slug,
+                    context.primary_by_slug.get(slug),
+                ),
                 encoding="utf-8",
             )
 

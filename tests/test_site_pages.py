@@ -21,6 +21,7 @@ from benchmark_radar.site_pages import (
     write_benchmark_pages,
 )
 from benchmark_radar.site_seo import sitemap_tree
+from benchmark_radar.site_shell import SOURCE_LABELS
 
 
 def _shard(
@@ -978,6 +979,7 @@ def test_reviewed_equivalent_pages_share_one_canonical_and_one_sitemap_entry(tmp
     ]
     stats = _shard("llm-stats-mmlu", "MMLU", source="llm_stats", scores=[{"score": 90}] * 5)
     stats["record"]["artifacts"] = [{"kind": "paper", "url": "https://arxiv.org/abs/2009.03300"}]
+    stats["record"]["former_keys"] = ["llm-stats:old-mmlu"]
     hub = _shard("opencompass-498-mmlu", "MMLU", source="opencompass_hub")
     _equivalent(mmlu, stats, hub)
     # Equal artifacts: the member with more reported scores is primary.
@@ -1036,8 +1038,47 @@ def test_reviewed_equivalent_pages_share_one_canonical_and_one_sitemap_entry(tmp
     for shard in shards:
         assert f'href="{SITE_URL}/benchmarks/{shard["record"]["slug"]}/"' in directory
 
+    # A former address still sends readers to its record, while its canonical
+    # skips the hop and names the group's primary.
+    forward = _page_text(output, "llm-stats-old-mmlu")
+    assert 'href="/benchmarks/llm-stats-mmlu/"' in forward
+    assert _canonical_href(forward) == f"{SITE_URL}/benchmarks/mmlu/"
 
-def test_reported_by_lists_every_source_record_of_the_group(tmp_path):
+
+class _ReportedBy(HTMLParser):
+    """The items of a page's `#reported-by` list, as current flag, link and text."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.depth = 0
+        self.items: list[dict] = []
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        attributes = dict(attrs)
+        if tag == "section" and (self.depth or attributes.get("id") == "reported-by"):
+            self.depth += 1
+        elif self.depth and tag == "li":
+            current = attributes.get("aria-current") == "page"
+            self.items.append({"current": current, "href": None, "text": ""})
+        elif self.depth and tag == "a" and self.items:
+            self.items[-1]["href"] = attributes.get("href")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "section" and self.depth:
+            self.depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.depth and self.items:
+            self.items[-1]["text"] += data
+
+
+def _reported_by(page: str) -> list[dict]:
+    parser = _ReportedBy()
+    parser.feed(page)
+    return parser.items
+
+
+def test_reported_by_links_every_other_record_of_the_group(tmp_path):
     mmlu = _shard("mmlu", "MMLU", source="model_reports")
     mmlu["record"]["artifacts"] = [{"kind": "paper", "url": "https://arxiv.org/abs/2009.03300"}]
     stats = _shard("llm-stats-mmlu", "MMLU <5-shot>", source="llm_stats")
@@ -1045,21 +1086,22 @@ def test_reported_by_lists_every_source_record_of_the_group(tmp_path):
     _equivalent(mmlu, stats, hub)
     output = _generated_pages(tmp_path, mmlu, stats, hub, _shard("lone-bench", "Lone Bench"))
 
-    def reported_by(slug: str) -> str:
+    group = {shard["record"]["slug"]: shard["record"]["source"] for shard in (mmlu, stats, hub)}
+    for slug in group:
         page = _page_text(output, slug)
-        assert page.count("<h2>Reported by</h2>") == 1
-        return page.split("<h2>Reported by</h2>", 1)[1].split("</section>", 1)[0]
+        items = _reported_by(page)
+        # The page itself is marked, not linked; every other record is linked.
+        assert [item["href"] for item in items if item["current"]] == [None]
+        listed = [slug if item["current"] else item["href"].split("/")[-2] for item in items]
+        # One item per record of the group, the primary first.
+        assert listed == ["mmlu", "llm-stats-mmlu", "opencompass-498-mmlu"]
+        for member, item in zip(listed, items, strict=True):
+            assert SOURCE_LABELS[group[member]] in item["text"]
+            if not item["current"]:
+                assert item["href"] == f"{SITE_URL}/benchmarks/{member}/"
+        # A record name reaches the page escaped.
+        assert any("MMLU <5-shot>" in item["text"] for item in items)
+        assert "<5-shot>" not in page
 
-    primary = reported_by("mmlu")
-    assert "<li>MMLU · Model reports (this page)</li>" in primary
-    stats_link = f'<a href="{SITE_URL}/benchmarks/llm-stats-mmlu/">MMLU &lt;5-shot&gt;</a>'
-    assert f"<li>{stats_link} · LLM Stats</li>" in primary
-    assert (
-        f'<li><a href="{SITE_URL}/benchmarks/opencompass-498-mmlu/">MMLU</a> · OpenCompass Hub</li>'
-        in primary
-    )
-    # Every member page lists the same records, the primary first.
-    member = reported_by("opencompass-498-mmlu")
-    assert member.index("/benchmarks/mmlu/") < member.index("/benchmarks/llm-stats-mmlu/")
-    assert "<li>MMLU · OpenCompass Hub (this page)</li>" in member
-    assert "Reported by" not in _page_text(output, "lone-bench")
+    assert _reported_by(_page_text(output, "lone-bench")) == []
+    assert 'id="reported-by"' not in _page_text(output, "lone-bench")

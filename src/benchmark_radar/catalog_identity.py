@@ -96,7 +96,10 @@ def build_identity_candidates(records: list[dict[str, Any]]) -> dict[str, Any]:
     `equivalent_candidates`: pairs sharing two or more anchors, ready to be
     promoted into `identity.yml` after a look. `name_only`: cross-source pairs
     that share only a folded name, kept separate and marked insufficient so no
-    one mistakes a name match for proof.
+    one mistakes a name match for proof. `same_source_name_only`: the same kind
+    of pair inside one source, such as one benchmark imported twice by one
+    crawl; each record still has its own page, so it waits for review too
+    (#1105).
     """
     anchors_by_key = {record["key"]: _anchors(record) for record in records}
     record_by_key = {record["key"]: record for record in records}
@@ -133,18 +136,27 @@ def build_identity_candidates(records: list[dict[str, Any]]) -> dict[str, Any]:
         keys_by_name.setdefault(_fold_name(record["name"]), []).append(record["key"])
 
     name_only: list[dict[str, Any]] = []
+    same_source_name_only: list[dict[str, Any]] = []
     for folded, keys in sorted(keys_by_name.items()):
         if not folded or len(keys) < 2:
             continue
         for i, left in enumerate(sorted(keys)):
             for right in sorted(keys)[i + 1 :]:
-                # Cross-source only: two OpenCompass cards with the same name are
-                # a within-crawl duplicate the anchor pass already catches when
-                # it is real, and a name match inside one crawl is noise here.
-                if record_by_key[left]["source"] == record_by_key[right]["source"]:
-                    continue
                 # A pair already provable by anchors does not need a name note.
                 if len(shared.get((left, right), set())) >= 2:
+                    continue
+                # Two records of one crawl with one name are listed apart: they
+                # are a possible duplicate inside that source, not a join
+                # across sources, and keeping them out of `name_only` keeps
+                # that block's cross-source contract.
+                if record_by_key[left]["source"] == record_by_key[right]["source"]:
+                    same_source_name_only.append(
+                        {
+                            "members": [left, right],
+                            "name": record_by_key[left]["name"],
+                            "source": record_by_key[left]["source"],
+                        }
+                    )
                     continue
                 name_only.append(
                     {
@@ -161,8 +173,10 @@ def build_identity_candidates(records: list[dict[str, Any]]) -> dict[str, Any]:
         "schema_version": CATALOG_SCHEMA_VERSION,
         "equivalent_candidate_count": len(equivalent_candidates),
         "name_only_count": len(name_only),
+        "same_source_name_only_count": len(same_source_name_only),
         "equivalent_candidates": equivalent_candidates,
         "name_only": name_only,
+        "same_source_name_only": same_source_name_only,
     }
 
 
@@ -175,6 +189,7 @@ def write_identity_candidates(candidates: dict[str, Any], output: Path) -> Path:
         "# identity.yml. `equivalent_candidates` share two or more anchors and are\n"
         "# ready to promote; `name_only` share only a name, which STRUCTURE.md says\n"
         "# is not an anchor, so they need a human to confirm or reject them.\n"
+        "# `same_source_name_only` are such pairs inside one source.\n"
     )
     output.write_text(
         header + yaml.safe_dump(candidates, sort_keys=True, allow_unicode=True),

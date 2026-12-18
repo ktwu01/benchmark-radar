@@ -690,6 +690,37 @@ def test_name_only_block_is_cross_source_and_not_anchor_backed(
         assert len(_anchors(by_key[left]) & _anchors(by_key[right])) < 2
 
 
+def test_same_source_name_pairs_wait_for_review_apart_from_cross_source_pairs() -> None:
+    """Issue #1105: two records of one crawl with one name each have a page."""
+    from benchmark_radar.catalog_identity import build_identity_candidates
+
+    def record(key: str, source: str, name: str, *anchors: str) -> dict:
+        return {
+            "key": key,
+            "source": source,
+            "name": name,
+            "artifacts": [{"id": anchor} for anchor in anchors],
+        }
+
+    candidates = build_identity_candidates(
+        [
+            record("a:1", "a", "Foo Bench"),
+            record("a:2", "a", "foo-bench"),
+            record("b:1", "b", "FOO BENCH"),
+            # Two shared anchors already prove this pair; it needs no name note.
+            record("a:3", "a", "Bar", "arxiv:2501.00001", "gh:x/bar"),
+            record("a:4", "a", "Bar", "arxiv:2501.00001", "gh:x/bar"),
+        ]
+    )
+    assert [pair["members"] for pair in candidates["same_source_name_only"]] == [["a:1", "a:2"]]
+    assert candidates["same_source_name_only_count"] == 1
+    assert [pair["members"] for pair in candidates["name_only"]] == [
+        ["a:1", "b:1"],
+        ["a:2", "b:1"],
+    ]
+    assert [pair["members"] for pair in candidates["equivalent_candidates"]] == [["a:3", "a:4"]]
+
+
 def test_llm_stats_records_have_no_anchors(all_records: list[dict]) -> None:
     """llm-stats carries no artifacts, so no llm-stats pair can ever auto-merge."""
     from benchmark_radar.catalog_identity import _anchors
