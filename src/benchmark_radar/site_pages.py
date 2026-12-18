@@ -475,24 +475,6 @@ def _names(record: dict[str, Any], key: str) -> list[str]:
     return [str(item).strip() for item in record.get(key) or [] if str(item).strip()]
 
 
-def _other_names(record: dict[str, Any]) -> list[str]:
-    """The record's aliases, without repeats of its own name.
-
-    An alias written in TeX (`M$^3$R-Bench`) is the source's raw string, kept
-    in the record so search finds it (#1476). The page does not print it: the
-    record's name is its readable form.
-    """
-    seen = {(_text(record, "name") or "").casefold()}
-    others: list[str] = []
-    for alias in _names(record, "aliases"):
-        if "$" in alias:
-            continue
-        if alias.casefold() not in seen:
-            seen.add(alias.casefold())
-            others.append(alias)
-    return others
-
-
 def _name_list(names: list[str], limit: int) -> str:
     """The first `limit` names, then how many more there are."""
     shown = ", ".join(names[:limit])
@@ -500,16 +482,41 @@ def _name_list(names: list[str], limit: int) -> str:
     return f"{shown} and {rest} more" if rest > 0 else shown
 
 
+def _reviewed_licence_evidence(record: dict[str, Any]) -> list[str]:
+    """The URLs a reviewer read for this record's licences.
+
+    Three builders fill `openness.evidence`. A reviewed override stores plain
+    URLs and the model-card registry stores objects with no locator: both are
+    what a review read. OpenCompass stores objects with a locator: where the
+    data was found, and the licence it read off a dataset card its importer
+    matched to the benchmark. That card can be another dataset's (KMMLU for
+    KMMLU-Redux, WildChat for WildBench), so it is not evidence here.
+    """
+    urls: list[str] = []
+    for item in (record.get("openness") or {}).get("evidence") or []:
+        if isinstance(item, str):
+            url = _http_url(item)
+        elif isinstance(item, dict) and "value" not in item and not item.get("locator"):
+            url = _http_url(item.get("evidence_url"))
+        else:
+            continue
+        if url and url not in urls:
+            urls.append(url)
+    return urls
+
+
 def _licences(record: dict[str, Any]) -> list[tuple[str, str]]:
+    """The code licence, and the data licence when a review stands behind it.
+
+    A data licence with no reviewed evidence was read off a dataset card the
+    importer matched, which can belong to another dataset, so the page does not
+    state it as this benchmark's. It stays in the record and the dashboard.
+    """
     openness = record.get("openness") or {}
-    return [
-        (label, value)
-        for label, value in (
-            ("Code licence", _text(openness, "code_license")),
-            ("Data licence", _text(openness, "data_license")),
-        )
-        if value
-    ]
+    found = [("Code licence", _text(openness, "code_license"))]
+    if _reviewed_licence_evidence(record):
+        found.append(("Data licence", _text(openness, "data_license")))
+    return [(label, value) for label, value in found if value]
 
 
 def _donor(record: dict[str, Any], field_name: str) -> str:
@@ -535,9 +542,6 @@ def _from_donor(record: dict[str, Any], field_name: str) -> str:
 
 def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     facts: list[tuple[str, str]] = []
-    other_names = _other_names(record)
-    if other_names:
-        facts.append(("Also known as", " · ".join(other_names)))
     publisher = _publisher_fact(record)
     if publisher:
         facts.append(("Publisher", publisher))
@@ -949,12 +953,35 @@ def _release_answer(name: str, record: dict[str, Any]) -> str | None:
     else:
         answer = f"{_esc(name)} was released on {_esc(released)}"
     answer += f", {phrase}." if phrase else "."
-    # The reviewer's own note on the date, printed as written.
-    note = _text(reference, "note")
-    if note:
-        answer += f" {_esc(note)}"
     answer += _from_donor(record, "released")
-    return answer + _evidence_link(_http_url(reference.get("source_url")), "Date evidence")
+    return answer + _evidence_link(_release_evidence(record, basis), "Date evidence")
+
+
+# The kind of source a reviewed override cites for each date basis.
+_BASIS_ANCHORS = {
+    "paper_first_version": "paper",
+    "dataset_published": "dataset_card",
+    "repo_created": "repo_readme",
+}
+
+
+def _release_evidence(record: dict[str, Any], basis: str | None) -> str | None:
+    """Where the date can be checked: its reference, the override's source of
+    that kind, or the OpenCompass Hub card the date was read from."""
+    url = _http_url((record.get("released_reference") or {}).get("source_url"))
+    if url:
+        return url
+    if _donor(record, "released"):
+        return None
+    anchor = _BASIS_ANCHORS.get(basis or "")
+    for item in (record.get("identity_override") or {}).get("evidence") or []:
+        if isinstance(item, dict) and anchor and item.get("anchor_type") == anchor:
+            return _http_url(item.get("url"))
+    if record.get("source") == "opencompass_hub":
+        url = _http_url((record.get("provenance") or {}).get("source_url"))
+        if url and (urlsplit(url).hostname or "") == "hub.opencompass.org.cn":
+            return url
+    return None
 
 
 def _makers_answer(record: dict[str, Any]) -> str | None:
@@ -983,7 +1010,17 @@ def _makers_answer(record: dict[str, Any]) -> str | None:
     # A hub card's publisher is often not the benchmark's creator (#982), so it
     # stays in the facts with its role and does not answer "who made it".
     if _creator_publisher(record):
-        sentences.append(f"Publisher on record: {_esc(_publisher_fact(record) or '')}.")
+        sentence = f"Publisher on record: {_esc(_publisher_fact(record) or '')}."
+        if not _donor(record, "publisher"):
+            sentence += _url_list(
+                "Reviewed evidence",
+                [
+                    _http_url(item.get("url"))
+                    for item in (record.get("identity_override") or {}).get("evidence") or []
+                    if isinstance(item, dict)
+                ],
+            )
+        sentences.append(sentence)
     return " ".join(sentences) or None
 
 
@@ -997,8 +1034,8 @@ def _scores_answer(
     the catalog records as unknown is not stated. No date is given, because a
     row's date is often the model's announcement, not the score's.
     """
+    rows = _score_count(scores_by_source)
     sources = sorted(source for source in scores_by_source if scores_by_source[source].get("rows"))
-    rows = sum(len(scores_by_source[source]["rows"]) for source in sources)
     if not rows:
         return None
     answer = f"Benchmark Radar has {_counted(rows, 'reported score')} for {_esc(name)}"
@@ -1009,75 +1046,30 @@ def _scores_answer(
     return f"{answer} Each one is listed above with a link to its evidence."
 
 
-def _licence_evidence(record: dict[str, Any]) -> tuple[list[str], list[str]]:
-    """(where the data licence was read, reviewed evidence) as URLs.
-
-    Three builders fill `openness.evidence`. OpenCompass stores objects: where
-    the data was found (with a locator) and the data licence it read (the only
-    object with a `value`). Where the data was found is evidence of no licence,
-    and the data licence's card is no evidence of a code licence. A reviewed
-    override stores plain URLs, and the model-card registry stores its
-    reviewer's URLs as objects with no locator; both are what the review read.
-    """
-    openness = record.get("openness") or {}
-    read: list[str] = []
-    reviewed: list[str] = []
-    for item in openness.get("evidence") or []:
-        if isinstance(item, str):
-            url, bucket = _http_url(item), reviewed
-        elif not isinstance(item, dict):
-            continue
-        elif "value" in item:
-            if not item.get("value") or not _text(openness, "data_license"):
-                continue
-            url, bucket = _http_url(item.get("evidence_url")), read
-        elif item.get("locator"):
-            continue
-        else:
-            url, bucket = _http_url(item.get("evidence_url")), reviewed
-        if url and url not in read + reviewed:
-            bucket.append(url)
-    return read, reviewed
-
-
 def _shown_url(url: str) -> str:
-    """A URL without its scheme, so the reader sees which dataset it names."""
+    """A URL without its scheme, so the reader sees what it points at."""
     parts = urlsplit(url)
     return (parts.hostname or "").removeprefix("www.") + parts.path.rstrip("/")
+
+
+def _url_list(label: str, urls: list[str | None]) -> str:
+    unique = [url for index, url in enumerate(urls) if url and url not in urls[:index]]
+    if not unique:
+        return ""
+    links = ", ".join(
+        f'<a href="{_esc(url)}" rel="nofollow noopener">{_esc(_shown_url(url))}</a>'
+        for url in unique
+    )
+    return f" {_esc(label)}: {links}."
 
 
 def _licence_answer(record: dict[str, Any]) -> str | None:
     licences = _licences(record)
     if not licences:
         return None
-    read, reviewed = _licence_evidence(record)
-    sentences = []
-    for label, value in licences:
-        sentence = f"{label} on record: {_esc(value)}."
-        if label == "Data licence" and read:
-            # The card the licence was read from is named, not only linked: it
-            # is matched to the benchmark by the importer and can belong to the
-            # dataset the benchmark was built from.
-            sentence += (
-                " Read from "
-                + ", ".join(
-                    f'<a href="{_esc(url)}" rel="nofollow noopener">{_esc(_shown_url(url))}</a>'
-                    for url in read
-                )
-                + "."
-            )
-        sentences.append(sentence)
-    answer = " ".join(sentences) + _from_donor(record, "openness")
-    if reviewed:
-        answer += (
-            " Reviewed evidence: "
-            + ", ".join(
-                f'<a href="{_esc(url)}" rel="nofollow noopener">{_esc(_shown_url(url))}</a>'
-                for url in reviewed
-            )
-            + "."
-        )
-    return answer
+    answer = " ".join(f"{label} on record: {_esc(value)}." for label, value in licences)
+    answer += _from_donor(record, "openness")
+    return answer + _url_list("Reviewed evidence", _reviewed_licence_evidence(record))
 
 
 def _questions_section(name: str, record: dict[str, Any], scores_by_source: dict[str, Any]) -> str:

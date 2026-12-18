@@ -467,31 +467,22 @@ def _answers(page: str) -> list[str]:
     return _questions_block(page).split("<h3>")[1:]
 
 
-def test_recorded_names_authors_and_licences_reach_the_visible_facts(tmp_path):
+def test_recorded_authors_and_licences_reach_the_visible_facts(tmp_path):
     """Facts the shard already held and the page did not show (#1108)."""
     shard = _shard("alpha-bench", "Alpha Bench")
     shard["record"].update(
-        aliases=["alpha bench", "Alpha Benchmark Suite"],
         authors=["Ada Lovelace", "Alan Turing"],
-        openness={"status": "open", "code_license": "MIT", "data_license": "CC-BY-4.0"},
+        openness={
+            "status": "open",
+            "code_license": "MIT",
+            "data_license": "CC-BY-4.0",
+            "evidence": ["https://example.org/reviewed-readme"],
+        },
     )
     output = _generated_pages(tmp_path, shard)
     facts = _facts_block(_page_text(output, "alpha-bench"))
     for value in ("Ada Lovelace", "Alan Turing", "MIT", "CC-BY-4.0"):
         assert value in facts
-    # An alias that only repeats the record's own name says nothing new.
-    assert "Alpha Benchmark Suite" in facts
-    assert "alpha bench" not in facts
-
-
-def test_an_alias_in_tex_is_kept_for_search_and_not_printed(tmp_path):
-    """The record's name is the readable form of a TeX source name (#1476)."""
-    shard = _shard("m3r-bench", "M³R-Bench")
-    shard["record"]["aliases"] = ["M$^3$R-Bench", "Metaphor Reasoning Bench"]
-    output = _generated_pages(tmp_path, shard)
-    facts = _facts_block(_page_text(output, "m3r-bench"))
-    assert "Metaphor Reasoning Bench" in facts
-    assert "$" not in facts
 
 
 def test_a_long_author_list_says_how_many_more_the_paper_lists(tmp_path):
@@ -528,7 +519,6 @@ def test_questions_are_answered_from_the_record_with_its_evidence(tmp_path):
         },
         released_reference={
             "basis": "paper_first_version",
-            "note": "First version introducing Alpha Bench.",
             "source_url": "https://example.org/date-evidence",
         },
         artifacts=[{"kind": "repo", "url": "https://github.com/example/alpha-bench/"}],
@@ -537,9 +527,8 @@ def test_questions_are_answered_from_the_record_with_its_evidence(tmp_path):
     )
     output = _generated_pages(tmp_path, shard)
     released, makers, scores, licence = _answers(_page_text(output, "alpha-bench"))
-    # The date, the reviewer's note on it, and where to check it.
+    # The date and where to check it.
     assert "2026-03-04" in released
-    assert "First version introducing Alpha Bench." in released
     assert 'href="https://example.org/date-evidence"' in released
     # Who made it: a count, the first three names, how many more, and both sources.
     assert re.search(r"\b4\b", makers)
@@ -593,57 +582,49 @@ def test_a_hub_card_publisher_does_not_answer_who_made_the_benchmark(tmp_path):
     assert "Beta Lab" in _questions_block(_page_text(output, "beta-bench"))
 
 
-def test_the_licence_links_only_evidence_of_that_licence(tmp_path):
-    """OpenCompass stores where the data was found and the data licence it read,
-    as objects. A reviewed override stores the URLs its reviewer read, and the
-    model-card registry stores them as objects with no locator."""
-    both = _shard("alpha-bench", "Alpha Bench")
-    both["record"]["openness"] = {
+def test_a_licence_read_off_a_matched_dataset_card_is_not_stated_as_the_benchmarks(tmp_path):
+    """OpenCompass reads a data licence off the dataset card its importer matched,
+    which can be another dataset's. Only reviewed evidence (an override's URLs,
+    or the model-card registry's objects with no locator) backs a licence."""
+    reviewed = _shard("alpha-bench", "Alpha Bench")
+    reviewed["record"]["openness"] = {
         "status": "open",
         "code_license": "MIT",
         "data_license": "CC-BY-4.0",
         "evidence": [
-            {"evidence_url": "https://example.org/files", "locator": "file listing: a.json"},
-            {
-                "evidence_url": "https://example.org/card",
-                "locator": "license",
-                "value": "cc-by-4.0",
-            },
             "https://example.org/reviewed-readme",
             {"evidence_url": "https://example.org/reviewed-licence-file", "locator": None},
+            {"evidence_url": "https://example.org/files", "locator": "file listing: a.json"},
             "javascript:alert(1)",
         ],
     }
-    # A code licence with a data card that states no usable licence: the card
-    # belongs to the data, so it is no evidence for the code licence.
-    code_only = _shard("beta-bench", "Beta Bench")
-    code_only["record"]["openness"] = {
+    matched = _shard("beta-bench", "Beta Bench")
+    matched["record"]["openness"] = {
         "status": "open",
         "code_license": "Apache-2.0",
-        "data_license": None,
+        "data_license": "ODC-By-1.0",
         "evidence": [
-            {
-                "evidence_url": "https://example.org/other-data",
-                "value": None,
-                "evidence_quote": "x",
-            },
+            {"evidence_url": "https://example.org/other-files", "locator": "file listing: b"},
             {
                 "evidence_url": "https://example.org/other-card",
-                "locator": "license",
-                "value": "other",
+                "locator": "cardData.license",
+                "value": "odc-by",
             },
         ],
     }
-    output = _generated_pages(tmp_path, both, code_only)
-    (licence,) = _answers(_page_text(output, "alpha-bench"))
-    assert 'href="https://example.org/card"' in licence
+    output = _generated_pages(tmp_path, reviewed, matched)
+    page = _page_text(output, "alpha-bench")
+    (licence,) = _answers(page)
+    assert "CC-BY-4.0" in licence and "CC-BY-4.0" in _facts_block(page)
     assert 'href="https://example.org/reviewed-readme"' in licence
     assert 'href="https://example.org/reviewed-licence-file"' in licence
     assert "https://example.org/files" not in licence
     assert "javascript:" not in licence
-    (licence,) = _answers(_page_text(output, "beta-bench"))
+    page = _page_text(output, "beta-bench")
+    (licence,) = _answers(page)
     assert "Apache-2.0" in licence
-    assert "href=" not in licence
+    assert "ODC-By-1.0" not in page
+    assert "example.org/other" not in licence
 
 
 def test_a_value_taken_from_a_reviewed_equivalent_names_its_card(tmp_path):
@@ -675,30 +656,56 @@ def test_a_value_taken_from_a_reviewed_equivalent_names_its_card(tmp_path):
     assert donor not in _facts_block(page)
 
 
-def test_a_reviewed_override_gives_its_date_basis(tmp_path):
-    """An override keeps its basis beside the date, as `released_basis`."""
+def test_a_reviewed_override_gives_its_date_basis_and_the_source_of_that_kind(tmp_path):
+    """An override keeps its basis beside the date, as `released_basis`, and
+    cites its sources by kind; the date links the one its basis names."""
     plain = _shard("alpha-bench", "Alpha Bench", released="2025-09-25")
     based = _shard("beta-bench", "Alpha Bench", released="2025-09-25")
-    based["record"]["released_basis"] = "repo_created"
+    based["record"].update(
+        released_basis="paper_first_version",
+        publisher={"name": "Beta Lab", "role": "maintainer"},
+        identity_override={
+            "evidence": [
+                {"anchor_type": "repo_readme", "url": "https://example.org/repo"},
+                {"anchor_type": "paper", "url": "https://example.org/paper"},
+            ]
+        },
+    )
     output = _generated_pages(tmp_path, plain, based)
     (without_basis,) = _answers(_page_text(output, "alpha-bench"))
-    (with_basis,) = _answers(_page_text(output, "beta-bench"))
+    with_basis, makers = _answers(_page_text(output, "beta-bench"))
     assert "2025-09-25" in with_basis
     assert with_basis != without_basis
+    assert 'href="https://example.org/paper"' in with_basis
+    assert 'href="https://example.org/repo"' not in with_basis
+    # The publisher rests on every source the review cited.
+    assert 'href="https://example.org/repo"' in makers
+    assert 'href="https://example.org/paper"' in makers
+
+
+def test_an_opencompass_date_links_the_hub_card_it_was_read_from(tmp_path):
+    shard = _shard(
+        "alpha-bench",
+        "Alpha Bench",
+        source="opencompass_hub",
+        released="2024-06-05",
+        provenance={"source_url": "https://hub.opencompass.org.cn/dataset-detail/Alpha"},
+    )
+    output = _generated_pages(tmp_path, shard)
+    (released,) = _answers(_page_text(output, "alpha-bench"))
+    assert 'href="https://hub.opencompass.org.cn/dataset-detail/Alpha"' in released
 
 
 def test_question_answers_escape_record_values(tmp_path):
     shard = _shard("alpha-bench", "Alpha <b>Bench</b>", released="2026-03-04")
     shard["record"].update(
-        authors=["<script>alert(1)</script>"],
-        aliases=['"><img src=x onerror=alert(2)>'],
-        released_reference={"basis": "benchmark_release", "note": "<i>note</i>"},
+        authors=["<script>alert(1)</script>", '"><img src=x onerror=alert(2)>'],
+        released_reference={"basis": "benchmark_release"},
     )
     output = _generated_pages(tmp_path, shard)
     page = _page_text(output, "alpha-bench")
     assert "<script>alert(1)</script>" not in page
     assert "<img src=x onerror" not in page
-    assert "<i>note</i>" not in page
     questions = _questions_block(page)
     assert "<b>Bench</b>" not in questions
     assert "Alpha &lt;b&gt;Bench&lt;/b&gt;" in questions
