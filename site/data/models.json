@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1182,
+  "model_count": 1187,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 423
+    "model_reports": 428
   },
   "multiple_sources": 181,
   "organizations": [
@@ -1429,6 +1429,17 @@
       ],
       "source_counts": {
         "model_reports": 128
+      }
+    },
+    {
+      "key": "anthropic-claude-opus-5-5-medium",
+      "model": "Claude Opus 5.5 (Medium)",
+      "organization": "Anthropic",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -3930,6 +3941,17 @@
       }
     },
     {
+      "key": "google-gemini-4-argon-high",
+      "model": "Gemini 4 Argon (High)",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "google-gemini-4-argon-medium",
       "model": "Gemini 4 Argon Medium",
       "organization": "Google",
@@ -3971,6 +3993,17 @@
       ],
       "source_counts": {
         "model_reports": 7
+      }
+    },
+    {
+      "key": "google-gemini-4-neon-antigravity",
+      "model": "Gemini 4 Neon (Antigravity)",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -7103,6 +7136,17 @@
       }
     },
     {
+      "key": "moonshot-ai-kimi-k3-1-pro-max",
+      "model": "Kimi K3.1 Pro (Max)",
+      "organization": "Moonshot AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "moonshot-ai-kimi-k3-low",
       "model": "Kimi K3 (low)",
       "organization": "Moonshot AI",
@@ -9235,6 +9279,17 @@
       ],
       "source_counts": {
         "model_reports": 4
+      }
+    },
+    {
+      "key": "openai-gpt-6-3-astra-max",
+      "model": "GPT-6.3 Astra (Max)",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {

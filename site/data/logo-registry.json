@@ -2,7 +2,7 @@
   "note": "Frozen IDs for the logo audit page (site/logos.html). An ID is assigned once and never reused, so review feedback citing it stays valid across rebuilds. Which models and organizations exist is decided by models.json, not here.",
   "high_water": {
     "O": 116,
-    "M": 1396
+    "M": 1401
   },
   "organizations": {
     "AI21 Labs": "O-01",
@@ -538,8 +538,13 @@
     "Colosseum (Gemini 3.1 Pro + Gemini 3.7 Flash)␟Google": "M-1394",
     "Gemini 3.1 Deep Think␟Google": "M-1395",
     "GPT-5.6 Pro␟OpenAI": "M-1396",
+    "Claude Opus 5.5 (Medium)␟Anthropic": "M-1397",
+    "Gemini 4 Argon (High)␟Google": "M-1398",
+    "Gemini 4 Neon (Antigravity)␟Google": "M-1399",
     "Gemma 4 (31B)␟Google": "M-14",
     "LongCat-Flash-Lite␟Meituan": "M-140",
+    "Kimi K3.1 Pro (Max)␟Moonshot AI": "M-1400",
+    "GPT-6.3 Astra (Max)␟OpenAI": "M-1401",
     "LongCat-Flash-Thinking␟Meituan": "M-141",
     "LongCat-Flash-Thinking-2601␟Meituan": "M-142",
     "Llama 3.1 405B Instruct␟Meta": "M-143",

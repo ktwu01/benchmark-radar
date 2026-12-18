@@ -3507,6 +3507,7 @@ benchmarks:
   model-reports:frontier_finance: frontier-finance
   model-reports:frontierai4s: frontierai4s
   model-reports:frontiercode: frontiercode
+  model-reports:frontiercode_1_1: frontiercode-1-1-2
   model-reports:frontiercyber: frontiercyber
   model-reports:frontiermath: frontiermath-3
   model-reports:frontierscience: frontierscience
@@ -3912,6 +3913,7 @@ benchmarks:
   model-reports:tamas: tamas
   model-reports:tarantubench: tarantubench
   model-reports:tau2_bench: tau2-bench
+  model-reports:tau3_banking: tau3-banking-3
   model-reports:tau3_bench: tau3-bench-2
   model-reports:tau_bench: tau-bench-3
   model-reports:tax_agent_bench: tax-agent-bench

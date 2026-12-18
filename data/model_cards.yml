@@ -58,6 +58,7 @@ source_documents:
     url: https://www.mercor.com/apex/partner-benchmarks/harvey-lab-leaderboard/
     benchmarks: [harvey_lab]
     retrieved_at: 2026-12-17
+
   - id: mercor_apex_accounting_leaderboard_2026_12_17
     name: APEX-Accounting (AccountingBench) leaderboard (Mercor APEX, Ramp)
     publisher: Mercor
@@ -65,27 +66,31 @@ source_documents:
     url: https://www.mercor.com/apex/apex-accounting-leaderboard/
     benchmarks: [apex_accounting]
     retrieved_at: 2026-12-17
+
   - id: mercor_physical_engineering_last_exam_leaderboard_2026_12_17
     name: Physical-Engineering's Last Exam leaderboard (Mercor APEX partner benchmark)
     publisher: Mercor
     document_type: benchmark_leaderboard
-    url: https://www.mercor.com/apex/physical-engineerings-last-exam-leaderboard/
+    url: https://www.mercor.com/apex/partner-benchmarks/ple-bench-leaderboard/
     benchmarks: [physical_engineering_s_last_exam]
     retrieved_at: 2026-12-17
+
   - id: mercor_frontiercode_1_1_leaderboard_2026_12_17
     name: FrontierCode 1.1 leaderboard (Mercor APEX partner benchmark)
     publisher: Mercor
     document_type: benchmark_leaderboard
-    url: https://www.mercor.com/apex/frontiercode-11-leaderboard/
+    url: https://www.mercor.com/apex/partner-benchmarks/frontiercode-leaderboard/
     benchmarks: [frontiercode_1_1]
     retrieved_at: 2026-12-17
+
   - id: mercor_tau3_banking_leaderboard_2026_12_17
     name: tau3-Banking leaderboard (Mercor APEX partner benchmark)
     publisher: Mercor
     document_type: benchmark_leaderboard
-    url: https://www.mercor.com/apex/tau3-banking-leaderboard/
+    url: https://www.mercor.com/apex/partner-benchmarks/tau-3-banking-leaderboard/
     benchmarks: [tau3_banking]
-  retrieved_at: 2026-12-17
+    retrieved_at: 2026-12-17
+
   - id: gobench_llm_results_2026_10_19
     name: GoBench Track 1-3 LLM comparison tables (2026-10-19)
     publisher: Roland Gao
@@ -703,9 +708,14 @@ benchmarks:
     aliases: ["tau3-Banking", "τ³-Banking", "tau3-bench banking"]
     domain: finance
     creator: "Sierra / Mercor"
-    url: https://www.mercor.com/apex/tau3-banking-leaderboard/
-    caveat: "Mercor APEX run: 97 banking tasks, top Kimi K3.1 Pro (Max) 59.8%, retrieved 2026-12-17. Source-partitioned: do not merge Mercor rows with Sierra or Artificial Analysis rows for the same benchmark."
-- id: browsecomp
+    url: https://www.mercor.com/apex/partner-benchmarks/tau-3-banking-leaderboard/
+    released: 2026-03-04
+    caveat: >-
+      Mercor APEX run of τ³-Banking (97 banking tasks, Pass@1; arXiv:2603.04370,
+      sierra-research/tau2-bench). Source-partitioned: do not merge Mercor rows
+      with Sierra or Artificial Analysis rows for the same benchmark.
+
+  - id: browsecomp
     name: BrowseComp
     aliases: ["BrowseComp"]
     domain: agent
@@ -1475,13 +1485,19 @@ benchmarks:
           - https://github.com/kimjune01/frontiercode-audit
 
   - id: frontiercode_1_1
-  name: FrontierCode 1.1
-  aliases: ["FrontierCode 1.1"]
-  domain: coding_agent
-  creator: "Cognition / Mercor"
-  url: https://www.mercor.com/apex/frontiercode-11-leaderboard/
-  caveat: "Version 1.1 (150 tasks on the Mercor card; top Claude Opus 5.5 (Medium) 54.6%, retrieved 2026-12-17). Keep separate from unversioned FrontierCode and any FrontierCode 2.0; no separate 2.0 record was found in the directory search on 2026-12-17."
-- id: blueprint_bench_2
+    name: FrontierCode 1.1
+    aliases: ["FrontierCode 1.1"]
+    domain: coding_agent
+    creator: "Cognition / Mercor"
+    url: https://www.mercor.com/apex/partner-benchmarks/frontiercode-leaderboard/
+    released: 2026-07-07
+    caveat: >-
+      Version 1.1 (150 public tasks on the Mercor card: Main = 100 hardest,
+      Extended = 150, Diamond retired; blocker-gated weighted rubric score).
+      Keep separate from unversioned FrontierCode and any FrontierCode 2.0
+      (no separate 2.0 record was found in the directory search on 2026-12-17).
+
+  - id: blueprint_bench_2
     name: Blueprint-Bench 2
     aliases: ["Blueprint-Bench 2", "Blueprint-Bench", "BlueprintBench 2"]
     domain: spatial_reasoning
@@ -3322,10 +3338,8 @@ benchmarks:
     domain: finance
     caveat: >-
       AccountingBench is the Mercor/Ramp name for APEX-Accounting. The Mercor
-    card is a 100-task edition (top: GPT-6.3 Astra (Max), 72.9%, retrieved
-    2026-12-17); keep it separate from the 160-task paper edition.
-       
-       
+      APEX leaderboard card evaluates a 100-task edition (mean criteria-passed
+      score); keep it separate from the 160-task paper edition (arXiv:2607.27189).
 
   - id: apex_bench
     name: "APEX Bench"
@@ -4283,15 +4297,13 @@ benchmarks:
   - id: harvey_lab
     name: "Harvey LAB (Legal Agent Benchmark)"
     aliases: ["Harvey LAB", "Harvey LAB v1.1", "Harvey LAB-AA", "Harvey LAB-AA v1.1"]
-  url: https://www.mercor.com/apex/partner-benchmarks/harvey-lab-leaderboard/
+    url: https://www.mercor.com/apex/partner-benchmarks/harvey-lab-leaderboard/
     domain: legal
     creator: "Harvey"
     caveat: >-
-      Mercor partner benchmark on APEX: 1,749 legal-agent tasks. Scores here are
-    the Mercor leaderboard run (top: Gemini 4 Argon (High), 27.4%, retrieved
-    2026-12-17); keep separate from other Harvey LAB variants (v1.1, LAB-AA).
-       
-       
+      Mercor APEX partner benchmark (1,749 legal-agent tasks, Pass@1). Scores
+      here come from the Mercor partner leaderboard run; keep separate from
+      other Harvey LAB variants (v1.1, Harvey LAB-AA, and Vals).
 
   - id: honeybench_v0_2_alpha
     name: "HoneyBench v0.2-alpha"
@@ -5025,13 +5037,13 @@ benchmarks:
     aliases: ["Physical Engineering's Last Exam", "Physical-Engineering's Last Exam", "PLE"]
     creator: "Google Research / Mercor"
     url: https://ple-bench.com/
+    released: 2026-10-21
     domain: engineering
     caveat: >-
-      85 physical-engineering tasks. Leaderboard https://ple-bench.com/ (Mercor
-        partner run top: Gemini 4 Neon (Antigravity), 50.7%, retrieved 2026-12-17);
-        paper https://arxiv.org/abs/2610.30537; code https://github.com/google-research/ple.
-       
-       
+      85 physical-engineering tasks (29 public dev, 56 hidden test scored on
+      the leaderboard by mean score). Leaderboard https://ple-bench.com/ and
+      https://www.mercor.com/apex/partner-benchmarks/ple-bench-leaderboard/;
+      paper https://arxiv.org/abs/2610.30537; code https://github.com/google-research/ple.
 
   - id: physicianbench
     name: "PhysicianBench"
