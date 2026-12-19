@@ -1519,6 +1519,7 @@ class QueryService:
         self.paths = paths or QueryPaths()
         self._index: dict[str, Any] | None = None
         self._impact: dict[str, dict[str, Any]] | None = None
+        self._legacy_slugs: dict[str, str] | None = None
         self._snapshots: list[dict[str, Any]] | None = None
         self._validated_shards: int | None = None
         self._zenodo_version_map: VersionMap | None = None
@@ -1963,11 +1964,21 @@ class QueryService:
                 code="invalid_identifier",
                 status=400,
             )
+        records = self._load_index()["benchmarks"]
         matches = [
             record
-            for record in self._load_index()["benchmarks"]
+            for record in records
             if identifier in {str(record.get("key")), str(record.get("slug"))}
         ]
+        if not matches:
+            # A slug the record was published under before its current one
+            # (#1106): /benchmarks/llm-stats-mmlu/ was the page for MMLU.
+            from .catalog_slugs import legacy_benchmark_slugs
+
+            if self._legacy_slugs is None:
+                self._legacy_slugs = legacy_benchmark_slugs(records)
+            key = self._legacy_slugs.get(identifier)
+            matches = [record for record in records if record.get("key") == key]
         if not matches:
             # A catalog without some required source cannot say the record does
             # not exist, only that this copy lacks it, so the 404 names the gap

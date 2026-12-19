@@ -224,3 +224,44 @@ def test_swe_guide_and_bfe_links_resolve_to_published_shards() -> None:
     for page in linked:
         slug = page.removeprefix("/benchmarks/").rstrip("/")
         assert (shard_dir / f"{slug}.json").is_file()
+
+
+def test_former_slugs_come_from_the_frozen_map_and_former_keys():
+    # Issue #1106: the page a record had before #1537 (frozen map, by key) and
+    # before #1589 (its former key) are its former slugs; each forwards to it.
+    from benchmark_radar.catalog_slugs import apply_benchmark_slugs, legacy_benchmark_slugs
+
+    legacy = {"opencompass:498": "opencompass-498-mmlu", "arxiv:2610.07423": "arxiv-2610-07423"}
+    records = apply_benchmark_slugs(
+        [
+            {"key": "opencompass:498"},
+            {"key": "arxiv:2610.07423", "former_keys": ["claire-radar:2610.07423"]},
+            {"key": "model-reports:gpqa"},
+            {"key": "llm-stats:gpqa"},
+        ],
+        {
+            "opencompass:498": "mmlu",
+            "arxiv:2610.07423": "2d-fet-bench",
+            "model-reports:gpqa": "gpqa",
+            "llm-stats:gpqa": "gpqa-2",
+        },
+        {**legacy, "llm-stats:gpqa": "gpqa", "model-reports:gpqa": "gpqa"},
+    )
+    assert records[0]["former_slugs"] == ["opencompass-498-mmlu"]
+    assert records[1]["former_slugs"] == ["arxiv-2610-07423", "claire-radar-2610-07423"]
+    assert "former_slugs" not in records[2]  # its slug did not change
+    # llm-stats:gpqa's old slug is now model-reports:gpqa's live page: left alone.
+    assert legacy_benchmark_slugs(records) == {
+        "opencompass-498-mmlu": "opencompass:498",
+        "arxiv-2610-07423": "arxiv:2610.07423",
+        "claire-radar-2610-07423": "arxiv:2610.07423",
+    }
+
+
+def test_the_legacy_map_names_only_keys_whose_slug_changed():
+    from benchmark_radar.catalog_slugs import load_benchmark_slugs, load_legacy_benchmark_slugs
+
+    legacy = load_legacy_benchmark_slugs()
+    current = load_benchmark_slugs()
+    assert legacy and all(current.get(key) != slug for key, slug in legacy.items())
+    assert legacy["opencompass:498"] == "opencompass-498-mmlu"
