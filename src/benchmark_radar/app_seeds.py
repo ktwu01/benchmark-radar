@@ -487,7 +487,7 @@ def _leaderboard_seed(
 ) -> dict[str, str]:
     """The top rows, the measures note and the caveat renderLeaderboardTop emits."""
     board = dashboard.get("model_card_leaderboard") or {}
-    ranked = [entry for entry in (board.get("entries") or []) if (entry.get("card_count") or 0) > 0]
+    ranked = _leaderboard_ranked(dashboard)
     entries = ranked[:LEADERBOARD_TOP_LIMIT]
     ranking_seed = {
         **_latest_releases_seed(dashboard),
@@ -977,6 +977,19 @@ LIBRARY_DIRECTIONS_OPEN = (
 )
 
 
+def _library_newest(catalog_index: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The rows the Library seeds, in the live list's "Newest" order.
+
+    Release date descending, then name and key ascending by code point
+    (libraryCompare in app.js). Two stable sorts keep the tie-breakers
+    ascending while the date runs descending.
+    """
+    by_name = sorted(catalog_index, key=lambda record: (record["name"], record.get("key") or ""))
+    return sorted(by_name, key=lambda record: record.get("released") or "", reverse=True)[
+        :LIBRARY_SEED_ROWS
+    ]
+
+
 def _library_seed(
     catalog_index: list[dict[str, Any]], taxonomy: dict[str, Any] | None
 ) -> dict[str, str]:
@@ -1007,13 +1020,7 @@ def _library_seed(
             f'<h3 class="library-direction-heading">{esc(group["name"])}</h3>{links}</div>'
         )
     names = {category["id"]: category["name"] for category in taxonomy["categories"]}
-    # The live list's "Newest" order: release date descending, then name and key
-    # ascending by code point (libraryCompare in app.js). Two stable sorts keep
-    # the tie-breakers ascending while the date runs descending.
-    by_name = sorted(catalog_index, key=lambda record: (record["name"], record.get("key") or ""))
-    newest = sorted(by_name, key=lambda record: record.get("released") or "", reverse=True)[
-        :LIBRARY_SEED_ROWS
-    ]
+    newest = _library_newest(catalog_index)
     rows = ""
     for record in newest:
         direction = record.get("library_direction")
@@ -1553,6 +1560,39 @@ def _direction_trends_seed(
             )
         ),
     }
+
+
+def _leaderboard_ranked(dashboard: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every "Most documented" row in rank order; the seed shows the first few."""
+    board = dashboard.get("model_card_leaderboard") or {}
+    return [entry for entry in (board.get("entries") or []) if (entry.get("card_count") or 0) > 0]
+
+
+def view_item_lists(
+    dashboard: dict[str, Any], catalog_index: list[dict[str, Any]]
+) -> dict[str, tuple[str, list[tuple[str, str]]]]:
+    """Each ranked list a view seeds, as (list name, [(benchmark, page path)]).
+
+    For the view's ItemList JSON-LD (#1109). Built from the same rows, in the
+    same order, as the seed, so the structured data names exactly the
+    benchmarks the page links to: the leaderboard's "Most documented" rows
+    with a catalog page, and the Library's newest rows.
+    """
+    lists: dict[str, tuple[str, list[tuple[str, str]]]] = {}
+    top = [
+        (str(entry.get("name") or ""), f"/benchmarks/{entry['benchmark_id']}/")
+        for entry in _leaderboard_ranked(dashboard)[:LEADERBOARD_TOP_LIMIT]
+        if entry.get("benchmark_id")
+    ]
+    if top:
+        lists["leaderboard"] = ("Most documented benchmarks", top)
+    newest = [
+        (str(record["name"]), f"/benchmarks/{record['slug']}/")
+        for record in _library_newest(catalog_index)
+    ]
+    if newest:
+        lists["library"] = ("Newest benchmarks", newest)
+    return lists
 
 
 def view_seeds(

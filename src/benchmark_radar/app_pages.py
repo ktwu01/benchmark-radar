@@ -45,7 +45,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .app_seeds import utility_seeds, view_seeds
+from .app_seeds import utility_seeds, view_item_lists, view_seeds
 from .catalog_identity import load_equivalent_groups
 from .feed import SITE_URL
 from .model_scores import build_model_scores
@@ -227,9 +227,28 @@ def _saturation_card(document: str) -> str:
     return document
 
 
-def _page_jsonld(label: str, seo: dict[str, str]) -> str:
+def _item_list_schema(canonical: str, name: str, items: list[tuple[str, str]]) -> dict[str, Any]:
+    """The benchmarks a view lists first, in order, each with its page (#1109)."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": f"{canonical}#items",
+        "name": name,
+        "numberOfItems": len(items),
+        "itemListElement": [
+            {"@type": "ListItem", "position": position, "name": title, "url": f"{SITE_URL}{path}"}
+            for position, (title, path) in enumerate(items, start=1)
+        ],
+    }
+
+
+def _page_jsonld(
+    label: str,
+    seo: dict[str, str],
+    item_list: tuple[str, list[tuple[str, str]]] | None = None,
+) -> str:
     canonical = f"{SITE_URL}{seo['canonical']}"
-    blocks = (
+    blocks: tuple[dict[str, Any], ...] = (
         webpage_schema(
             title=seo["title"],
             description=seo["description"],
@@ -242,6 +261,8 @@ def _page_jsonld(label: str, seo: dict[str, str]) -> str:
             canonical=canonical,
         ),
     )
+    if item_list:
+        blocks += (_item_list_schema(canonical, *item_list),)
     return "\n".join(
         f'    <script type="application/ld+json">{json_ld(block)}</script>' for block in blocks
     )
@@ -367,6 +388,7 @@ def render_app_page(
     view: str,
     seo: dict[str, str],
     seeds: dict[str, str],
+    item_list: tuple[str, list[tuple[str, str]]] | None = None,
 ) -> str:
     """Build one published page out of the dashboard document."""
     document = _replace_between(template, HEAD_SEO_OPEN, HEAD_SEO_CLOSE, _head_seo(seo))
@@ -374,7 +396,7 @@ def render_app_page(
     document = _replace_once(
         document,
         PAGE_JSONLD,
-        f"{PAGE_JSONLD}\n{_page_jsonld(VIEW_LABELS[view], seo)}",
+        f"{PAGE_JSONLD}\n{_page_jsonld(VIEW_LABELS[view], seo, item_list)}",
         what="page JSON-LD marker",
     )
     document = _open_on(document, view)
@@ -466,6 +488,7 @@ def write_app_pages(
         model_scores=model_scores,
         documents=documents,
     )
+    item_lists = view_item_lists(seed_dashboard, catalog_index)
     dialog_seeds = utility_seeds(dashboard)
     written: list[Path] = []
     published: list[str] = []
@@ -481,7 +504,8 @@ def write_app_pages(
         output.parent.mkdir(parents=True, exist_ok=True)
         staging = output.with_name("index.html.tmp")
         staging.write_text(
-            render_app_page(template, view, seo[view], seeds[view]), encoding="utf-8"
+            render_app_page(template, view, seo[view], seeds[view], item_lists.get(view)),
+            encoding="utf-8",
         )
         staging.replace(output)
         written.append(output)
