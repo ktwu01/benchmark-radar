@@ -453,6 +453,177 @@ def test_stated_saturation_index_reaches_the_visible_facts(tmp_path):
     assert "Saturation index (study)" not in _page_text(output, "alpha-bench")
 
 
+def _facts_block(page: str) -> str:
+    return page.split("<dl>")[1].split("</dl>")[0]
+
+
+def _questions_block(page: str) -> str:
+    """The questions section, found by its class so its wording stays free to change."""
+    return page.split('<section class="record-questions">')[1].split("</section>")[0]
+
+
+def _answers(page: str) -> list[str]:
+    """One string per answered question, in page order."""
+    return _questions_block(page).split("<h3>")[1:]
+
+
+def test_recorded_authors_reach_the_visible_facts_and_imported_licences_do_not(tmp_path):
+    """Authors the shard already held reach the page (#1108). An imported
+    licence can be another repository's or dataset's, so none is stated."""
+    shard = _shard("alpha-bench", "Alpha Bench")
+    shard["record"].update(
+        authors=["Ada Lovelace", "Alan Turing"],
+        openness={
+            "status": "open",
+            "code_license": "MIT",
+            "data_license": "CC-BY-4.0",
+            "evidence": ["https://example.org/reviewed-readme"],
+        },
+    )
+    output = _generated_pages(tmp_path, shard)
+    page = _page_text(output, "alpha-bench")
+    for value in ("Ada Lovelace", "Alan Turing"):
+        assert value in _facts_block(page)
+    for value in ("MIT", "CC-BY-4.0"):
+        assert value not in page
+
+
+def test_a_long_author_list_says_how_many_more_the_paper_lists(tmp_path):
+    shard = _shard("alpha-bench", "Alpha Bench")
+    shard["record"]["authors"] = [f"Author {index:03d}" for index in range(1, 41)]
+    output = _generated_pages(tmp_path, shard)
+    facts = _facts_block(_page_text(output, "alpha-bench"))
+    assert "Author 016" in facts
+    assert "Author 017" not in facts
+    assert re.search(r"\b24\b", facts)
+
+
+def test_questions_are_answered_from_the_record_with_its_evidence(tmp_path):
+    shard = _shard(
+        "alpha-bench",
+        "Alpha Bench",
+        released="2026-03-04",
+        scores=[
+            {"model_name": "Model A", "value": 1, "reported_date": "2026-04-01"},
+            {"model_name": "Model A", "value": 2, "reported_date": "2026-05-02"},
+            {"model_name": "Model B", "value": 3, "reported_date": "2026-06-03"},
+        ],
+    )
+    shard["record"].update(
+        authors=["Ada Lovelace", "Alan Turing", "Grace Hopper", "Edsger Dijkstra"],
+        authors_reference={
+            "basis": "arxiv_metadata",
+            "source_url": "https://arxiv.org/abs/2603.00001",
+        },
+        institutions=["Example University"],
+        institutions_reference={
+            "basis": "openalex_linked_institutions",
+            "source_url": "https://api.openalex.org/works/doi:10.48550/arxiv.2603.00001",
+        },
+        artifacts=[{"kind": "repo", "url": "https://github.com/example/alpha-bench/"}],
+        evidence_summary={"document_count": 1, "model_count": 7, "model_count_basis": "id"},
+    )
+    output = _generated_pages(tmp_path, shard)
+    makers, scores = _answers(_page_text(output, "alpha-bench"))
+    # Who made it: a count, the first three names, how many more, and both sources.
+    assert re.search(r"\b4\b", makers)
+    assert "Grace Hopper" in makers
+    assert "Edsger Dijkstra" not in makers
+    assert "Example University" in makers
+    assert 'href="https://arxiv.org/abs/2603.00001"' in makers
+    assert 'href="https://api.openalex.org/works/doi:10.48550/arxiv.2603.00001"' in makers
+    # Scores are counted, never ranked or dated: a row's date is often the
+    # model's announcement, not the score's.
+    assert re.search(r"\b3\b", scores)
+    assert "2026-0" not in scores
+    # The model count is the catalog's, not a count of the names in the rows.
+    assert re.search(r"\b7\b", scores)
+    assert not re.search(r"\b2 models?\b", scores)
+    # Where the code is stays with the links section, which lists it once.
+    assert "github.com/example/alpha-bench" not in _questions_block(
+        _page_text(output, "alpha-bench")
+    )
+
+
+def test_an_unknown_model_count_is_not_replaced_by_a_count_of_names(tmp_path):
+    """The catalog counts models by source id and records unknown as unknown (principle.md)."""
+    shard = _shard(
+        "alpha-bench",
+        "Alpha Bench",
+        scores=[{"model_name": "Model A", "value": 1}, {"model_name": "Model B", "value": 2}],
+    )
+    shard["record"]["evidence_summary"] = {"model_count": None, "model_count_basis": None}
+    output = _generated_pages(tmp_path, shard)
+    (scores,) = _answers(_page_text(output, "alpha-bench"))
+    assert re.search(r"\b2\b", scores)
+    # No number of models is given, whatever the sentence around it says.
+    assert not re.search(r"\d\s+models?\b", scores)
+
+
+def test_a_record_with_nothing_to_answer_has_no_questions_section(tmp_path):
+    output = _generated_pages(tmp_path, _shard("alpha-bench", "Alpha Bench"))
+    assert "record-questions" not in _page_text(output, "alpha-bench")
+
+
+def test_a_hub_card_publisher_does_not_answer_who_made_the_benchmark(tmp_path):
+    """A hub card's publisher is often not the creator (#982)."""
+    hub = _shard("alpha-bench", "Alpha Bench")
+    hub["record"]["publisher"] = {"name": "Hub Lab", "role": "hub_publisher"}
+    hub["record"]["authors"] = ["Ada Lovelace"]
+    maintainer = _shard("beta-bench", "Beta Bench")
+    maintainer["record"]["publisher"] = {"name": "Beta Lab", "role": "maintainer"}
+    output = _generated_pages(tmp_path, hub, maintainer)
+    assert "Hub Lab" not in _questions_block(_page_text(output, "alpha-bench"))
+    assert "Beta Lab" in _questions_block(_page_text(output, "beta-bench"))
+
+
+def test_a_reviewed_publisher_links_every_source_its_review_cited(tmp_path):
+    based = _shard("beta-bench", "Alpha Bench")
+    based["record"].update(
+        publisher={"name": "Beta Lab", "role": "maintainer"},
+        identity_override={
+            "evidence": [
+                {"anchor_type": "repo_readme", "url": "https://example.org/repo"},
+                {"anchor_type": "paper", "url": "https://example.org/paper"},
+                {"anchor_type": "paper", "url": "javascript:alert(1)"},
+            ]
+        },
+    )
+    output = _generated_pages(tmp_path, based)
+    (makers,) = _answers(_page_text(output, "beta-bench"))
+    assert "Beta Lab" in makers
+    assert 'href="https://example.org/repo"' in makers
+    assert 'href="https://example.org/paper"' in makers
+    assert "javascript:" not in makers
+
+
+def test_the_release_date_is_not_asked(tmp_path):
+    """Many catalog dates are a repository's or an upload's creation, an
+    update's paper, or a registry entry with no source, so the page states the
+    date in its facts, as before, and does not answer for it (#1638)."""
+    shard = _shard("alpha-bench", "Alpha Bench", released="2026-03-04")
+    shard["record"]["released_reference"] = {
+        "basis": "benchmark_release",
+        "source_url": "https://example.org/date-evidence",
+    }
+    output = _generated_pages(tmp_path, shard)
+    page = _page_text(output, "alpha-bench")
+    assert "2026-03-04" in _facts_block(page)
+    assert "record-questions" not in page
+
+
+def test_question_answers_escape_record_values(tmp_path):
+    shard = _shard("alpha-bench", "Alpha <b>Bench</b>")
+    shard["record"]["authors"] = ["<script>alert(1)</script>", '"><img src=x onerror=alert(2)>']
+    output = _generated_pages(tmp_path, shard)
+    page = _page_text(output, "alpha-bench")
+    assert "<script>alert(1)</script>" not in page
+    assert "<img src=x onerror" not in page
+    questions = _questions_block(page)
+    assert "<b>Bench</b>" not in questions
+    assert "Alpha &lt;b&gt;Bench&lt;/b&gt;" in questions
+
+
 def test_node_references_carry_their_own_type_so_they_resolve_off_the_homepage(tmp_path):
     """A bare `@id` resolves nowhere but the homepage, which Search Console rejects."""
     output = _generated_pages(tmp_path, _shard("alpha-bench", "Alpha Bench"))

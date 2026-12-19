@@ -103,6 +103,9 @@ _CONTAINER_MONOREPOS = frozenset(
     }
 )
 _DOCUMENT_LIMIT = 12
+# 95% of the records that carry authors list 16 or fewer; the longest lists 379.
+# Past the limit the fact names how many more the paper lists (#1108).
+_AUTHOR_LIMIT = 16
 
 _DIR_DESCRIPTION = (
     "Every benchmark in the Benchmark Radar catalog, each with its own page "
@@ -506,6 +509,31 @@ def _saturation_index_fact(record: dict[str, Any]) -> tuple[str, str] | None:
     )
 
 
+def _names(record: dict[str, Any], key: str) -> list[str]:
+    return [str(item).strip() for item in record.get(key) or [] if str(item).strip()]
+
+
+def _name_list(names: list[str], limit: int) -> str:
+    """The first `limit` names, then how many more there are."""
+    shown = ", ".join(names[:limit])
+    rest = len(names) - limit
+    return f"{shown} and {rest} more" if rest > 0 else shown
+
+
+def _donor(record: dict[str, Any], field_name: str) -> str:
+    """The source whose card gave this record `field_name`, or "".
+
+    A record with no identity of its own can take one from a reviewed
+    equivalent (`identity_inheritance`, #262), so a borrowed value must never
+    read as this source's.
+    """
+    inheritance = record.get("identity_inheritance") or {}
+    if field_name not in (inheritance.get("fields") or []):
+        return ""
+    source = str(inheritance.get("donor_source") or "")
+    return SOURCE_LABELS.get(source, source.replace("_", " "))
+
+
 def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     facts: list[tuple[str, str]] = []
     publisher = _publisher_fact(record)
@@ -525,6 +553,11 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     institutions = [str(name) for name in record.get("institutions") or [] if str(name).strip()]
     if institutions:
         facts.append(("Institutions", " · ".join(institutions[:3])))
+    authors = _names(record, "authors")
+    if authors:
+        listed = _name_list(authors, _AUTHOR_LIMIT)
+        more = " (the paper lists them all)" if len(authors) > _AUTHOR_LIMIT else ""
+        facts.append(("Authors", f"{listed}{more}"))
     categories = _category_words(record)
     if categories:
         facts.append(("Evaluates", categories))
@@ -886,6 +919,129 @@ def _curation_status(record: dict[str, Any], context: CatalogContext) -> str:
     )
 
 
+def _evidence_link(url: str | None, label: str) -> str:
+    if not url:
+        return ""
+    return f' <a href="{_esc(url)}" rel="nofollow noopener">{_esc(label)}</a>'
+
+
+def _counted(count: int, noun: str) -> str:
+    return f"{count:,} {noun}" if count == 1 else f"{count:,} {noun}s"
+
+
+def _makers_answer(record: dict[str, Any]) -> str | None:
+    sentences: list[str] = []
+    authors = _names(record, "authors")
+    if authors:
+        on_arxiv = (record.get("authors_reference") or {}).get("basis") == "arxiv_metadata"
+        lead = "Its paper lists" if on_arxiv else "The record lists"
+        where = " on arXiv" if on_arxiv else ""
+        reference = record.get("authors_reference") or {}
+        sentences.append(
+            f"{lead} {_counted(len(authors), 'author')}{where}: {_esc(_name_list(authors, 3))}."
+            + _evidence_link(_http_url(reference.get("source_url")), "Author list")
+        )
+    institutions = _names(record, "institutions")
+    if institutions:
+        reference = record.get("institutions_reference") or {}
+        listed = _esc(_name_list(institutions, 3))
+        if reference.get("basis") == "openalex_linked_institutions":
+            sentence = f"OpenAlex links the paper to {listed}."
+        else:
+            sentence = f"Institutions on record: {listed}."
+        sentences.append(
+            sentence + _evidence_link(_http_url(reference.get("source_url")), "Institution source")
+        )
+    # A hub card's publisher is often not the benchmark's creator (#982), so it
+    # stays in the facts with its role and does not answer "who made it".
+    if _creator_publisher(record):
+        sentence = f"Publisher on record: {_esc(_publisher_fact(record) or '')}."
+        if not _donor(record, "publisher"):
+            sentence += _url_list(
+                "Reviewed evidence",
+                [
+                    _http_url(item.get("url"))
+                    for item in (record.get("identity_override") or {}).get("evidence") or []
+                    if isinstance(item, dict)
+                ],
+            )
+        sentences.append(sentence)
+    return " ".join(sentences) or None
+
+
+def _scores_answer(
+    name: str, record: dict[str, Any], scores_by_source: dict[str, Any]
+) -> str | None:
+    """How much score evidence is on record, counted, never ranked.
+
+    The model count is the catalog's own (`evidence_summary`, counted by source
+    model id): two configurations of one model are two entries, and a count
+    the catalog records as unknown is not stated. No date is given, because a
+    row's date is often the model's announcement, not the score's.
+    """
+    rows = _score_count(scores_by_source)
+    sources = sorted(source for source in scores_by_source if scores_by_source[source].get("rows"))
+    if not rows:
+        return None
+    answer = f"Benchmark Radar has {_counted(rows, 'reported score')} for {_esc(name)}"
+    models = (record.get("evidence_summary") or {}).get("model_count")
+    if isinstance(models, int) and not isinstance(models, bool) and models > 0:
+        answer += f", for {_counted(models, 'model')}"
+    answer += f", from {_esc(_join_words([SOURCE_LABELS.get(s, s) for s in sources]))}."
+    return f"{answer} Each one is listed above with a link to its evidence."
+
+
+def _shown_url(url: str) -> str:
+    """A URL without its scheme, so the reader sees what it points at."""
+    parts = urlsplit(url)
+    return (parts.hostname or "").removeprefix("www.") + parts.path.rstrip("/")
+
+
+def _url_list(label: str, urls: list[str | None]) -> str:
+    unique = [url for index, url in enumerate(urls) if url and url not in urls[:index]]
+    if not unique:
+        return ""
+    links = ", ".join(
+        f'<a href="{_esc(url)}" rel="nofollow noopener">{_esc(_shown_url(url))}</a>'
+        for url in unique
+    )
+    return f" {_esc(label)}: {links}."
+
+
+def _questions_section(name: str, record: dict[str, Any], scores_by_source: dict[str, Any]) -> str:
+    """The questions people search a benchmark for, answered from the record (#1108).
+
+    Every answer is a fact the shard holds, with the evidence link the shard
+    holds for it. A question the record cannot answer is left out, so a page
+    never says that something is unknown, and nothing here is written prose
+    about the benchmark. Where the paper, code and dataset are is already
+    answered by the links section, which lists each destination once.
+
+    A benchmark's size, languages, licence and release date are not asked. The
+    imported sizes, languages and licences can describe another dataset or
+    repository, and many dates are a repository's or a dataset upload's
+    creation, an update's paper, or a registry entry with no source; the facts
+    list shows the date as before, and none of these is answered as this
+    benchmark's until a review settles it (#1638).
+    """
+    candidates = (
+        (f"Who made {name}?", _makers_answer(record)),
+        (
+            f"How many scores are on record for {name}?",
+            _scores_answer(name, record, scores_by_source),
+        ),
+    )
+    answered = "".join(
+        f"<h3>{_esc(question)}</h3><p>{answer}</p>" for question, answer in candidates if answer
+    )
+    if not answered:
+        return ""
+    return (
+        f'<section class="record-questions"><h2>Questions about {_esc(name)}</h2>'
+        f"{answered}</section>"
+    )
+
+
 def _related_section(slug: str, record: dict[str, Any], context: CatalogContext) -> str:
     """Neighbouring benchmarks, ranked by the evidence they share, as real links.
 
@@ -1027,6 +1183,7 @@ def _page_html(
         f"{_benchmark_cite_box(name, canonical, snapshot)}"
         f"{_documents_section(name, record)}"
         f"{_audits_section(name, record)}"
+        f"{_questions_section(name, record, scores_by_source)}"
         f"{_related_section(slug, record, context)}"
     )
     body = re.sub(
