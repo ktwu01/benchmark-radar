@@ -18,6 +18,7 @@ one side has an obvious counterpart on the other.
 from __future__ import annotations
 
 import math
+import re
 from datetime import UTC, date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
@@ -482,6 +483,18 @@ def _latest_held_back_seed(window: dict[str, Any]) -> str:
     )
 
 
+# A benchmark page exists only for a slug site_pages accepts, so a row links
+# only to those (#1109); a row with any other slug gets no page link.
+_PAGE_SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
+
+
+def _benchmark_page_href(slug: Any) -> str | None:
+    """The catalog page for `slug`, or None when no page could exist for it."""
+    if isinstance(slug, str) and _PAGE_SLUG.fullmatch(slug):
+        return f"/benchmarks/{slug}/"
+    return None
+
+
 def _leaderboard_seed(
     dashboard: dict[str, Any], catalog_index: list[dict[str, Any]]
 ) -> dict[str, str]:
@@ -745,13 +758,19 @@ def _score_ranking_seed(
         label = SOURCE_LABELS.get(row["source"], row["source"])
         count = _metric_label(summary["numeric_count"], "data point")
         width = summary["numeric_count"] / maximum * 100
+        href = _benchmark_page_href(row["id"])
+        page_link = (
+            f'<a class="score-ranking-page" href="{href}">Open the benchmark page</a>'
+            if href
+            else ""
+        )
         ranking += (
             '<li class="leaderboard-top-row">'
             f'<span class="leaderboard-top-rank">{rank:02}</span>'
             '<span class="leaderboard-top-name">'
             '<button class="score-ranking-link" type="button" aria-pressed="false">'
             f"<span>{esc(row['name'])}</span>"
-            f"<small>{esc(label + ' · ' + value + suffix)}</small></button></span>"
+            f"<small>{esc(label + ' · ' + value + suffix)}</small></button>{page_link}</span>"
             '<span class="leaderboard-top-bar"><span class="leaderboard-top-bar-fill" '
             f'style="width:{width:.1f}%"></span></span>'
             f'<span class="leaderboard-top-count">{esc(count)}</span></li>'

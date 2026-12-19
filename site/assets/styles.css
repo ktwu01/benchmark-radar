@@ -6203,6 +6203,8 @@ dialog {
 }
 .score-ranking-link small { font-size: .7rem; font-weight: 400; color: var(--muted); }
 .score-ranking-link:hover > span { text-decoration: underline; }
+.score-ranking-page { display: inline-block; margin-bottom: .35rem; font-family: var(--body); font-size: .7rem; color: var(--muted); }
+.score-ranking-page:hover { color: var(--ink); }
 
 @media (min-width: 761px) {
   .score-ranking .leaderboard-top-row,
