@@ -171,21 +171,38 @@ equivalent:
 
   - group_id: ifeval
     basis: reviewer_asserted
-    members: [llm-stats:ifeval, opencompass:1136]
+    members:
+      - benchmark-saturation:54
+      - llm-stats:ifeval
+      - model-reports:ifeval
+      - opencompass:1136
     inherit_from: opencompass:1136
     anchors: [arxiv:2311.07911, gh:google-research/google-research]
     reviewed_by: ktwu01
-    reviewed_at: 2026-08-22
-    note: Both are IFEval (Zhou et al., 2023); code lives in the google-research monorepo.
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify IFEval (Zhou et al., 2023, arXiv:2311.07911;
+      541 verifiable-instruction prompts, code in google-research/google-research
+      under instruction_following_eval). OpenCompass 1136 and model-reports:ifeval
+      cite the paper/repo directly, and benchmark-saturation:54 quotes the
+      verifiable-instruction formulation and 541-prompt set from arXiv:2311.07911.
 
   - group_id: humaneval
     basis: reviewer_asserted
-    members: [llm-stats:humaneval, opencompass:537]
+    members:
+      - benchmark-saturation:35
+      - llm-stats:humaneval
+      - model-reports:humaneval
+      - opencompass:537
     inherit_from: opencompass:537
     anchors: [arxiv:2107.03374, gh:openai/human-eval]
     reviewed_by: ktwu01
-    reviewed_at: 2026-08-22
-    note: Both are HumanEval (Chen et al., 2021).
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify HumanEval (Chen et al., 2021, arXiv:2107.03374;
+      164 handwritten Python programming problems in openai/human-eval).
+      llm-stats:humaneval+ (EvalPlus HumanEval+, arXiv:2305.01210, 80x expanded
+      tests) is a distinct variant and is deliberately not linked.
 
   - group_id: mmmu
     basis: reviewer_asserted
@@ -198,12 +215,20 @@ equivalent:
 
   - group_id: gsm8k
     basis: reviewer_asserted
-    members: [llm-stats:gsm8k, opencompass:535]
+    members:
+      - benchmark-saturation:9
+      - llm-stats:gsm8k
+      - model-reports:gsm8k
+      - opencompass:535
     inherit_from: opencompass:535
-    anchors: [arxiv:2110.14168, gh:openai/grade-school-math]
+    anchors: [arxiv:2110.14168, gh:openai/grade-school-math, hf:openai/gsm8k]
     reviewed_by: ktwu01
-    reviewed_at: 2026-08-22
-    note: Both are GSM8K (Cobbe et al., 2021).
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify GSM8K (Cobbe et al., 2021, arXiv:2110.14168;
+      7,473 train / 1,319 test grade-school math word problems).
+      benchmark-saturation:9 cites hf:openai/gsm8k with those exact split counts,
+      and model-reports:gsm8k and opencompass:535 cite openai/grade-school-math.
 
   - group_id: mathvista
     basis: reviewer_asserted
@@ -255,21 +280,37 @@ equivalent:
 
   - group_id: mbpp
     basis: reviewer_asserted
-    members: [llm-stats:mbpp, opencompass:538]
+    members:
+      - benchmark-saturation:36
+      - llm-stats:mbpp
+      - model-reports:mbpp
+      - opencompass:538
     inherit_from: opencompass:538
     anchors: [arxiv:2108.07732, gh:google-research/google-research]
     reviewed_by: ktwu01
-    reviewed_at: 2026-08-22
-    note: Both are MBPP (Austin et al., 2021); code lives in the google-research monorepo.
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify MBPP (Austin et al., 2021, arXiv:2108.07732;
+      974 Python programming problems in google-research/google-research/mbpp).
+      llm-stats:mbpp+ (EvalPlus MBPP+, 35x expanded tests) is a distinct variant
+      and is deliberately not linked.
 
   - group_id: drop
     basis: reviewer_asserted
-    members: [llm-stats:drop, opencompass:536]
+    members:
+      - benchmark-saturation:37
+      - llm-stats:drop
+      - model-reports:drop
+      - opencompass:536
     inherit_from: opencompass:536
     anchors: [arxiv:1903.00161, gh:allenai/allennlp-reading-comprehension]
     reviewed_by: ktwu01
-    reviewed_at: 2026-08-22
-    note: Both are DROP (Dua et al., 2019).
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify DROP (Dua et al., 2019, arXiv:1903.00161;
+      allenai.org/data/drop). benchmark-saturation:37 quotes the paper's BiDAF
+      adversarial annotation setup and March 2019 release; model-reports:drop
+      cites allenai.org/data/drop.
 
   - group_id: realworldqa
     basis: reviewer_asserted
@@ -284,12 +325,20 @@ equivalent:
 
   - group_id: hellaswag
     basis: reviewer_asserted
-    members: [llm-stats:hellaswag, opencompass:531]
+    members:
+      - benchmark-saturation:8
+      - llm-stats:hellaswag
+      - model-reports:hellaswag
+      - opencompass:531
     inherit_from: opencompass:531
-    anchors: [arxiv:1905.07830, gh:rowanz/hellaswag]
+    anchors: [arxiv:1905.07830, gh:rowanz/hellaswag, hf:Rowan/hellaswag]
     reviewed_by: ktwu01
-    reviewed_at: 2026-08-22
-    note: Both are HellaSwag (Zellers et al., 2019).
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify HellaSwag (Zellers et al., 2019,
+      arXiv:1905.07830). benchmark-saturation:8 cites hf:Rowan/hellaswag with
+      exact split counts (39,905 train / 10,042 val / 10,003 test), and
+      model-reports:hellaswag and opencompass:531 cite arXiv:1905.07830.
 
   - group_id: mmstar
     basis: reviewer_asserted
@@ -311,12 +360,21 @@ equivalent:
 
   - group_id: winogrande
     basis: reviewer_asserted
-    members: [llm-stats:winogrande, opencompass:1109]
+    members:
+      - benchmark-saturation:7
+      - llm-stats:winogrande
+      - model-reports:winogrande
+      - opencompass:1109
     inherit_from: opencompass:1109
     anchors: [arxiv:1907.10641, gh:allenai/winogrande]
     reviewed_by: ktwu01
-    reviewed_at: 2026-08-22
-    note: Both are WinoGrande (Sakaguchi et al., 2019).
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify WinoGrande (Sakaguchi et al., 2019,
+      arXiv:1907.10641; 43,972 adversarial Winograd problems).
+      benchmark-saturation:7 records the paper's exact 40,938 / 1,267 / 1,767
+      splits and July 2019 release; model-reports:winogrande and
+      opencompass:1109 cite arXiv:1907.10641.
 
   # Issue #583's registry entry and the committed OpenCompass crawl are the
   # same benchmark: both are named VBench, both resolve to Vchitect/VBench, and
@@ -429,6 +487,363 @@ equivalent:
       customer-support tasks over unstructured policy documents,
       arXiv:2603.04370 / sierra-research/tau2-bench). Source-partitioned:
       Artificial Analysis, LLM Stats, and Mercor APEX runs remain separate.
+
+  # #1082: Reviewed source-preserving links for the Benchmark Saturation import
+  # (Akhtar et al., arXiv:2602.16763). Siblings only: no record inherits fields
+  # or scores from another, and every score series stays partitioned by source.
+  - group_id: arc-agi
+    basis: reviewer_asserted
+    members:
+      - benchmark-saturation:5
+      - llm-stats:arc-agi
+      - model-reports:arc_agi
+    anchors: [arxiv:1911.01547, gh:fchollet/ARC-AGI]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify ARC-AGI-1 (Chollet, 2019, arXiv:1911.01547,
+      fchollet/ARC-AGI; 1,000 visual grid-transformation tasks: 400 train,
+      400 public eval, 100 semi-private, 100 private). ARC-AGI-2 and ARC-AGI-3
+      are tracked as separate records in llm-stats and model-reports.
+
+  - group_id: truthfulqa
+    basis: reviewer_asserted
+    members:
+      - benchmark-saturation:10
+      - llm-stats:truthfulqa
+      - model-reports:truthfulqa
+      - opencompass:1096
+    anchors: [arxiv:2109.07958, gh:sylinrl/TruthfulQA, hf:truthfulqa/truthful_qa]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify TruthfulQA (Lin et al., 2021, arXiv:2109.07958;
+      817 zero-shot truthfulness questions across 38 categories).
+      opencompass:1096 and model-reports:truthfulqa cite arXiv:2109.07958
+      directly, and benchmark-saturation:10 and llm-stats:truthfulqa record the
+      same 817-question set and September 2021 release.
+
+  - group_id: superglue
+    basis: reviewer_asserted
+    members: [benchmark-saturation:19, llm-stats:superglue]
+    anchors: [arxiv:1905.00537]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify SuperGLUE (Wang et al., 2019, arXiv:1905.00537;
+      May 2019 release). benchmark-saturation:19 lists the official SuperGLUE
+      leaderboard top-5 models (Hairuo, Vega v2, ST-MoE-32B, Turing NLR v5,
+      ERNIE 3.0) and llm-stats:superglue names the eight SuperGLUE tasks.
+
+  - group_id: aime-2025
+    basis: reviewer_asserted
+    members:
+      - artificial-analysis:aime-2025
+      - benchmark-saturation:20
+      - llm-stats:aime-2025
+    anchors:
+      - hf:opencompass/AIME2025
+      - hf:MathArena/aime_2025
+      - url:https://maa.org/news/aime-thresholds-are-available/
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records evaluate the complete 30-problem 2025 American
+      Invitational Mathematics Examination (AIME I and II, February 2025).
+      benchmark-saturation:20 cites hf:opencompass/AIME2025 (30 problems),
+      llm-stats:aime-2025 cites hf:MathArena/aime_2025 (all 30 AIME I & II
+      problems), and artificial-analysis:aime-2025 evaluates the same 30
+      problems (artificialanalysis.ai/evaluations/aime-2025).
+
+  - group_id: simpleqa
+    basis: reviewer_asserted
+    members:
+      - benchmark-saturation:21
+      - llm-stats:simpleqa
+      - model-reports:simpleqa
+    anchors: [arxiv:2411.04368, gh:openai/simple-evals]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify OpenAI's SimpleQA (Wei et al., 2024,
+      arXiv:2411.04368, openai.com/index/introducing-simpleqa/; 4,326 short,
+      fact-seeking questions). benchmark-saturation:21 quotes the 4,326-question
+      paper definition, llm-stats:simpleqa cites arXiv:2411.04368 and
+      openai/simple-evals, and model-reports:simpleqa cites the same 2024-10-30
+      OpenAI release (its four simpleqa_verified rows remain instrument-partitioned).
+
+  - group_id: global-mmlu
+    basis: reviewer_asserted
+    members: [benchmark-saturation:23, llm-stats:global-mmlu]
+    anchors: [arxiv:2412.03304, hf:CohereLabs/Global-MMLU]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify Cohere Labs' Global-MMLU (Singh et al., 2024,
+      arXiv:2412.03304; 42 languages). benchmark-saturation:23 cites
+      hf:CohereLabs/Global-MMLU directly; llm-stats:global-mmlu describes the
+      same 42-language cultural-sensitivity benchmark and December 2024 release.
+      model-reports:global_mmlu is an uncurated placeholder with no cited
+      documentation and is left unlinked.
+
+  - group_id: boolq
+    basis: reviewer_asserted
+    members: [benchmark-saturation:30, llm-stats:boolq, opencompass:510]
+    anchors:
+      - arxiv:1905.10044
+      - gh:google-research-datasets/boolean-questions
+      - hf:google/boolq
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify BoolQ (Clark et al., 2019, arXiv:1905.10044;
+      15,942 natural yes/no reading-comprehension questions).
+      benchmark-saturation:30 and opencompass:510 both cite
+      google-research-datasets/boolean-questions (and benchmark-saturation:30
+      also cites hf:google/boolq); llm-stats:boolq records the same 15,942
+      examples and paper date.
+
+  - group_id: piqa
+    basis: reviewer_asserted
+    members: [benchmark-saturation:31, llm-stats:piqa, opencompass:532]
+    anchors: [arxiv:1911.11641, hf:ybisk/piqa]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify PIQA (Bisk et al., 2019, arXiv:1911.11641;
+      physical commonsense reasoning). benchmark-saturation:31 cites
+      hf:ybisk/piqa with the 16,000 / 2,000 / 3,000 splits, opencompass:532
+      cites arXiv:1911.11641 (its linked francois-rozet/piqa repo is an
+      unrelated image-quality package and is omitted from anchors), and
+      llm-stats:piqa describes the same 21,000-question benchmark.
+
+  - group_id: social-iqa
+    basis: reviewer_asserted
+    members: [benchmark-saturation:32, llm-stats:social-iqa]
+    anchors: [arxiv:1904.09728, hf:allenai/social_i_qa]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify SocialIQA (Sap et al., 2019, arXiv:1904.09728;
+      social commonsense reasoning). benchmark-saturation:32 cites
+      hf:allenai/social_i_qa and the April 2019 release; llm-stats:social-iqa
+      describes the same 38,000-question social interaction benchmark and cites
+      arXiv:1904.09728 for its release date.
+
+  - group_id: openbookqa
+    basis: reviewer_asserted
+    members: [benchmark-saturation:33, llm-stats:openbookqa, opencompass:518]
+    anchors: [arxiv:1809.02789, gh:allenai/OpenBookQA]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify OpenBookQA (Mihaylov et al., 2018,
+      arXiv:1809.02789; 5,957 elementary science questions).
+      benchmark-saturation:33 and opencompass:518 both cite arXiv:1809.02789
+      directly, and llm-stats:openbookqa describes the same 5,957 questions and
+      1,326 core science facts.
+
+  - group_id: triviaqa
+    basis: reviewer_asserted
+    members: [benchmark-saturation:38, llm-stats:triviaqa, opencompass:512]
+    anchors: [arxiv:1705.03551, gh:mandarjoshi90/triviaqa]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify TriviaQA (Joshi et al., 2017, arXiv:1705.03551,
+      mandarjoshi90/triviaqa). benchmark-saturation:38 quotes the paper's
+      human-annotation count (986/1,345 dev/test Wikipedia and Web questions)
+      and May 2017 release; opencompass:512 cites arXiv:1705.03551 and the repo;
+      llm-stats:triviaqa describes the same 650K triples / 95K QA pairs.
+      model-reports:triviaqa is an uncurated placeholder and is left unlinked.
+
+  - group_id: natural-questions
+    basis: reviewer_asserted
+    members: [benchmark-saturation:39, llm-stats:natural-questions]
+    anchors:
+      - gh:google-research-datasets/natural-questions
+      - url:https://aclanthology.org/Q19-1026/
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify Natural Questions (Kwiatkowski et al., TACL 2019,
+      aclanthology.org/Q19-1026/, google-research-datasets/natural-questions):
+      both record the exact 307,373 training examples of real Google Search
+      queries annotated with Wikipedia answers.
+
+  - group_id: lambada
+    basis: reviewer_asserted
+    members: [benchmark-saturation:40, opencompass:523]
+    anchors: [arxiv:1606.06031, hf:cimec/lambada]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify LAMBADA (Paperno et al., 2016, arXiv:1606.06031).
+      benchmark-saturation:40 cites hf:cimec/lambada with exact Book Corpus
+      splits (2,662 novels / 4,869 dev / 5,153 test passages), and
+      opencompass:523 cites arXiv:1606.06031 directly.
+
+  - group_id: tydiqa
+    basis: reviewer_asserted
+    members: [benchmark-saturation:42, llm-stats:tydiqa, opencompass:508]
+    anchors: [arxiv:2003.05002, gh:google-research-datasets/tydiqa]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify TyDi QA (Clark et al., 2020, arXiv:2003.05002,
+      google-research-datasets/tydiqa; 11 typologically diverse languages).
+      benchmark-saturation:42 lists all 11 languages and quotes the paper's
+      100-character Wikipedia prompt protocol; opencompass:508 cites the paper
+      and repo; llm-stats:tydiqa describes the same 11-language, 204K QA dataset.
+
+  - group_id: commonsenseqa
+    basis: reviewer_asserted
+    members: [benchmark-saturation:43, llm-stats:commonsenseqa, opencompass:511]
+    anchors: [arxiv:1811.00937, gh:jonathanherzig/commonsenseqa, hf:tau/commonsense_qa]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify CommonsenseQA (Talmor et al., 2018,
+      arXiv:1811.00937; ConceptNet-derived multiple-choice commonsense QA).
+      benchmark-saturation:43 cites hf:tau/commonsense_qa (12,247 questions in
+      v1.11), opencompass:511 cites arXiv:1811.00937 and
+      jonathanherzig/commonsenseqa, and llm-stats:commonsenseqa describes the
+      same ConceptNet multiple-choice dataset.
+
+  - group_id: belebele
+    basis: reviewer_asserted
+    members: [benchmark-saturation:44, opencompass:1086]
+    anchors: [arxiv:2308.16884, gh:facebookresearch/belebele]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify Meta's Belebele (Bandarkar et al., arXiv:2308.16884,
+      facebookresearch/belebele): FLORES-200 multiple-choice reading
+      comprehension across 122 language variants (900 questions per language =
+      109,800 total).
+
+  - group_id: agieval
+    basis: reviewer_asserted
+    members:
+      - benchmark-saturation:46
+      - llm-stats:agieval
+      - model-reports:agieval
+      - opencompass:497
+    anchors: [arxiv:2304.06364, gh:ruixiangcui/AGIEval]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify AGIEval (Zhong et al., 2023, arXiv:2304.06364,
+      ruixiangcui/AGIEval; 20 bilingual English/Chinese human exam tasks,
+      8,062 questions). opencompass:497 and model-reports:agieval cite the
+      paper/repo directly; benchmark-saturation:46 quotes the 8,062-question,
+      20-task paper definition; llm-stats:agieval describes the same 20 tasks.
+
+  - group_id: c-eval
+    basis: reviewer_asserted
+    members: [benchmark-saturation:47, llm-stats:c-eval, opencompass:496]
+    anchors: [arxiv:2305.08322, gh:SJTU-LIT/ceval]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify C-Eval (Huang et al., 2023, arXiv:2305.08322,
+      SJTU-LIT/ceval; 13,948 Chinese multiple-choice exam questions across 52
+      disciplines and 4 difficulty levels, May 2023 release).
+      model-reports:c_eval is an uncurated placeholder and is left unlinked.
+
+  - group_id: multipl-e
+    basis: reviewer_asserted
+    members: [benchmark-saturation:48, llm-stats:multipl-e]
+    anchors: [arxiv:2208.08227, hf:nuprl/MultiPL-E]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify MultiPL-E (Cassano et al., 2022, arXiv:2208.08227;
+      multilingual translation of Python code-generation benchmarks across 19
+      programming languages). benchmark-saturation:48 cites hf:nuprl/MultiPL-E
+      directly, and llm-stats:multipl-e describes the same benchmark and August
+      2022 paper date.
+
+  - group_id: mmlu-redux
+    basis: reviewer_asserted
+    members:
+      - benchmark-saturation:51
+      - llm-stats:mmlu-redux
+      - model-reports:mmlu_redux
+    anchors: [arxiv:2406.04127, gh:aryopg/mmlu-redux, hf:edinburgh-dawg/mmlu-redux]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All three records identify MMLU-Redux 1.0 (Gema et al., 2024,
+      arXiv:2406.04127, aryopg/mmlu-redux, hf:edinburgh-dawg/mmlu-redux; 3,000
+      manually re-annotated questions across 30 MMLU subjects).
+      benchmark-saturation:51 quotes the 3,000-question / 30-subject paper
+      definition, llm-stats:mmlu-redux cites all three artifacts, and
+      model-reports:mmlu_redux cites aryopg/mmlu-redux.
+
+  - group_id: humanitys-last-exam
+    basis: reviewer_asserted
+    members:
+      - artificial-analysis:humanitys-last-exam
+      - benchmark-saturation:53
+      - llm-stats:humanity's-last-exam
+      - model-reports:hle
+    anchors: [arxiv:2501.14249, gh:centerforaisafety/hle, hf:cais/hle]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      All four records identify Humanity's Last Exam (CAIS & Scale AI, 2025,
+      arXiv:2501.14249, centerforaisafety/hle, hf:cais/hle, lastexam.ai; 2,500
+      expert-written questions). llm-stats cites all three artifacts,
+      model-reports:hle cites lastexam.ai (its single hle_verified row stays
+      instrument-partitioned), artificial-analysis evaluates the same 2,500
+      questions (scale.com/blog/humanitys-last-exam-results), and
+      benchmark-saturation:53 records the same 2,500-question benchmark and
+      two-stage expert review protocol.
+
+  - group_id: terminal-bench-1
+    basis: reviewer_asserted
+    members: [benchmark-saturation:55, llm-stats:terminal-bench]
+    anchors:
+      - gh:harbor-framework/terminal-bench-1
+      - url:https://openreview.net/forum?id=a7Qa4CcHak
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify Terminal-Bench 1.0 (tbench.ai, May 2025 launch,
+      harbor-framework/terminal-bench-1): benchmark-saturation:55 records the
+      2025-05-19 release and Terminal-Bench 1.0 leaderboard top entries (Apex2
+      64.5%, Droid/Claude Opus 4.1 58.8%), and llm-stats:terminal-bench tracks
+      v1.0 separately from terminal-bench-2. model-reports:terminal_bench is a
+      multi-version series record spanning v1.0 through v4.0 and is left
+      unlinked.
+
+  - group_id: terminal-bench-2
+    basis: reviewer_asserted
+    members: [benchmark-saturation:56, llm-stats:terminal-bench-2]
+    anchors: [gh:harbor-framework/terminal-bench-2]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify Terminal-Bench 2.0 (tbench.ai/benchmarks/terminal-bench-2,
+      November 2025 release, harbor-framework/terminal-bench-2):
+      benchmark-saturation:56 records the 2025-11-07 release and official
+      Terminal-Bench 2.0 leaderboard top entries (Droid/Claude Opus 4.5 63.1%,
+      Warp 61.2%, Codex CLI 60.4%), matching llm-stats:terminal-bench-2.
+
+  - group_id: facts-grounding
+    basis: reviewer_asserted
+    members: [benchmark-saturation:60, llm-stats:facts-grounding]
+    anchors: [arxiv:2501.03200, hf:google/FACTS-grounding-public]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-19
+    note: >-
+      Both records identify Google's FACTS Grounding Leaderboard (Jacovi et al.,
+      December 2024 release, arXiv:2501.03200; 1,719 long-form grounding
+      examples up to 32k tokens, split into 860 public and 859 private blind
+      examples). benchmark-saturation:60 cites hf:google/FACTS-grounding-public
+      (860 public split) and the 2024-12-17 release, and llm-stats:facts-grounding
+      describes the same 1,719-example, 32k-token benchmark.
 
 # Related, cross-linked, never merged. Two kinds share this block:
 #
