@@ -10997,12 +10997,7 @@ function renderLeaderboardTop(board) {
           className: "leaderboard-top-rank",
           text: String(entry.rank).padStart(2, "0"),
         }),
-        // Each benchmark links to its own page, as the seed does (#1109).
-        element("span", { className: "leaderboard-top-name" }, [
-          entry.benchmark_id
-            ? element("a", { className: "leaderboard-top-link", text: entry.name, attrs: { href: `/benchmarks/${entry.benchmark_id}/` } })
-            : document.createTextNode(entry.name || ""),
-        ]),
+        element("span", { className: "leaderboard-top-name", text: entry.name }),
         element("span", { className: "leaderboard-top-bar" }, [
           element("span", {
             className: "leaderboard-top-bar-fill",

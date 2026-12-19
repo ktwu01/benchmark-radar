@@ -6096,8 +6096,6 @@ dialog {
 .score-ranking-link:hover > span { text-decoration: underline; }
 .score-ranking-page { display: inline-block; margin-bottom: .35rem; font-family: var(--body); font-size: .7rem; color: var(--muted); }
 .score-ranking-page:hover { color: var(--ink); }
-.leaderboard-top-link { color: inherit; text-decoration: none; }
-.leaderboard-top-link:hover { text-decoration: underline; }
 
 @media (min-width: 761px) {
   .score-ranking .leaderboard-top-row,

@@ -484,7 +484,7 @@ def _latest_held_back_seed(window: dict[str, Any]) -> str:
 
 
 # A benchmark page exists only for a slug site_pages accepts, so a row links
-# only to those (#1109); anything else keeps its plain name.
+# only to those (#1109); a row with any other slug gets no page link.
 _PAGE_SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
 
 
@@ -493,18 +493,6 @@ def _benchmark_page_href(slug: Any) -> str | None:
     if isinstance(slug, str) and _PAGE_SLUG.fullmatch(slug):
         return f"/benchmarks/{slug}/"
     return None
-
-
-def _leaderboard_top_name(entry: dict[str, Any]) -> str:
-    """The name cell renderLeaderboardTop draws: a link to the page when it has one."""
-    name = esc(entry.get("name") or "")
-    href = _benchmark_page_href(entry.get("benchmark_id"))
-    if href:
-        return (
-            '<span class="leaderboard-top-name">'
-            f'<a class="leaderboard-top-link" href="{href}">{name}</a></span>'
-        )
-    return f'<span class="leaderboard-top-name">{name}</span>'
 
 
 def _leaderboard_seed(
@@ -526,7 +514,7 @@ def _leaderboard_seed(
     rows = "".join(
         '<li class="leaderboard-top-row">'
         f'<span class="leaderboard-top-rank">{esc(str(entry.get("rank", "")).zfill(2))}</span>'
-        f"{_leaderboard_top_name(entry)}"
+        f'<span class="leaderboard-top-name">{esc(entry.get("name") or "")}</span>'
         '<span class="leaderboard-top-bar">'
         '<span class="leaderboard-top-bar-fill" '
         f'style="width:{int(entry["card_count"]) / top * 100:.1f}%"></span>'
