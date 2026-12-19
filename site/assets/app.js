@@ -388,6 +388,8 @@ const I18N = {
   en: {},
   zh: {
     "Chart notes": "图表说明",
+    "Resize radar list and daily briefing": "拖动调整今日雷达与每日简报的宽度",
+    "Drag or use arrow keys to resize; double-click to reset": "拖动或按方向键调整宽度；双击恢复默认比例",
     "Chart legend": "图例",
     "Shown / total": "显示数／目录总数",
     "source document": "份来源文档",

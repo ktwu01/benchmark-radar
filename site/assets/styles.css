@@ -772,10 +772,91 @@ select:focus-visible {
 .content-grid {
   display: grid;
   /* The sidebar carries the daily narrative, Q&A, and the two health cards,
-     so it earns 40% against the results column's 60% (issue #248). */
-  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
-  gap: 2rem;
+     so it earns 40% against the results column's 60% (issue #248). The center
+     track holds the draggable divider inside the same 2rem gutter (#920). */
+  grid-template-columns:
+    minmax(360px, var(--today-split-left, 60fr))
+    2rem
+    minmax(320px, var(--today-split-right, 40fr));
+  row-gap: 2rem;
+  column-gap: 0;
   align-items: start;
+}
+
+.content-grid > #today-radar-pane,
+.content-grid > #today-briefing-pane {
+  min-width: 0;
+}
+
+.content-grid-divider {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--control-height);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.content-grid-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--line);
+  transition: background-color 120ms ease, width 120ms ease;
+}
+
+.content-grid-divider-grip {
+  position: sticky;
+  top: 50vh;
+  z-index: 1;
+  align-self: flex-start;
+  width: 4px;
+  height: 36px;
+  margin-top: 2.5rem;
+  border-radius: 999px;
+  background: var(--edge);
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.content-grid-divider:hover::before,
+.content-grid-divider:focus-visible::before {
+  width: 2px;
+  background: var(--blue);
+}
+
+.content-grid-divider:hover .content-grid-divider-grip,
+.content-grid-divider:focus-visible .content-grid-divider-grip {
+  background: var(--blue);
+  transform: scaleX(1.25);
+}
+
+.content-grid-divider[data-dragging="true"]::before {
+  width: 2px;
+  background: var(--blue-deep);
+}
+
+.content-grid-divider[data-dragging="true"] .content-grid-divider-grip {
+  background: var(--blue-deep);
+  transform: scaleX(1.35);
+}
+
+.content-grid-divider:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+  border-radius: var(--radius-sm);
+}
+
+:root.is-resizing-split,
+:root.is-resizing-split * {
+  cursor: col-resize !important;
+  user-select: none !important;
 }
 
 .section-title {
@@ -4897,6 +4978,10 @@ footer {
 
   .content-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-grid-divider {
+    display: none;
   }
 
   .benchmark-workbench {
