@@ -1,0 +1,14 @@
+{
+  "title": "\"How to master the game of money\", fact-checked: an index fund is the baseline to beat",
+  "title_zh": "核对《如何掌握金钱这场游戏》：指数基金就是要打败的基线",
+  "description": "Noah (@antibearthesis) argues that nobody can predict the market, so wealth comes from avoiding ruin, owning the few companies that create most stock-market wealth, and writing decisions down in advance. We checked the article's figures against Berkshire letters, Bessembinder, Morningstar and J.P. Morgan: they hold, apart from a wrong DOI link and a wrong year. The post also reads the article as a lesson in baselines and fair comparison. Not investment advice.",
+  "published": "2026-12-19",
+  "tags": ["baselines", "evaluation", "index funds", "investing", "essay"],
+  "sources": [
+    {"title": "Noah (@antibearthesis), \"How to master the game of money\" (X post and article), 2026-12-08", "url": "https://x.com/antibearthesis/status/2130369758831034744"},
+    {"title": "Hendrik Bessembinder, \"Do stocks outperform Treasury bills?\", Journal of Financial Economics, 2018", "url": "https://doi.org/10.1016/j.jfineco.2018.06.004"},
+    {"title": "Bessembinder, Chen, Choi and Wei, \"Long-Term Shareholder Returns: Evidence from 64,000 Global Stocks\", Financial Analysts Journal, 2023", "url": "https://doi.org/10.1080/0015198X.2023.2188870"},
+    {"title": "Berkshire Hathaway 2017 shareholder letter (the ten-year bet and Berkshire's drawdowns)", "url": "https://www.berkshirehathaway.com/letters/2017ltr.pdf"},
+    {"title": "Morningstar, Mind the Gap 2026", "url": "https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/blt852a4301adc2f5db/US_Mind_the_Gap_2026.pdf"}
+  ]
+}
