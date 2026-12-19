@@ -717,16 +717,18 @@ console.log('Full-corpus coverage, source parity, unknown measurements, score sl
 // Alias, domain and no-score searches apply to every source with the same ranking.
 // The site ranks with QueryService's algorithm (#710), which matches whole
 // words, so the alias spells HLE as its own word; the expected order is the
-// one QueryService returns for these records.
+// one QueryService returns for these records. The record whose alias is
+// exactly "HLE" comes first: exactness is judged per name and alias (#1545),
+// where joining aliases into one token run had ranked it second.
 const nameSearch = new Function('searchCatalog', `${fn('searchBenchmarkIndex')}\nreturn searchBenchmarkIndex;`)(searchCatalog);
 const searchable = [
   {slug:'prefix',name:'AutomationBench',source:'model_reports',aliases:['HLE AutomationBench']},
   {slug:'exact',name:'Humanity Last Exam',source:'artificial_analysis',aliases:['HLE']},
   {slug:'domain',name:'Unscored test',source:'opencompass_hub',categories:['science']},
 ];
-assert.deepEqual(nameSearch(searchable,'HLE').map(row=>row.slug),['prefix','exact']);
+assert.deepEqual(nameSearch(searchable,'HLE').map(row=>row.slug),['exact','prefix']);
 assert.deepEqual(nameSearch(searchable,'science').map(row=>row.slug),['domain']);
-assert.deepEqual(nameSearch(searchable.map(row=>({...row,source:'another_source'})),'HLE').map(row=>row.slug),['prefix','exact']);
+assert.deepEqual(nameSearch(searchable.map(row=>({...row,source:'another_source'})),'HLE').map(row=>row.slug),['exact','prefix']);
 
 // Execute the shared slider handler against both sets of controls.
 state.benchmarkIndex = fixtureRecords;

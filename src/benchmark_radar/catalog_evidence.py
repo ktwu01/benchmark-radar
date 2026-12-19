@@ -5,6 +5,10 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from typing import Any
 
+# Documents that publish a benchmark's own results or stand in for its
+# registry page; they do not show that anyone else reported the benchmark.
+NON_REPORT_DOCUMENT_TYPES = frozenset({"benchmark_leaderboard", "registry_page"})
+
 
 def attach_evidence(
     records: list[dict[str, Any]],
@@ -39,12 +43,22 @@ def attach_evidence(
             row["source"] = source
             row["document_id"] = (documents.get(row.get("source_url")) or {}).get("id")
         summary = summaries.get(record["key"]) or {}
+        reports = [
+            doc
+            for doc in documents.values()
+            if doc.get("document_type") not in NON_REPORT_DOCUMENT_TYPES
+        ]
         result.append(
             {
                 **record,
                 "documents": sorted(documents.values(), key=lambda doc: doc["id"]),
                 "evidence_summary": {
                     "document_count": len(documents) if documents else None,
+                    # Documents that report the benchmark, for the search
+                    # impact signal (#1545): not the benchmark's own
+                    # leaderboard pages, which the model-card registry keeps
+                    # as non-adoption sources, nor the stand-in registry page.
+                    "report_count": len(reports) if documents else None,
                     "model_count": summary.get("model_count"),
                     "model_count_basis": summary.get("model_count_basis"),
                 },

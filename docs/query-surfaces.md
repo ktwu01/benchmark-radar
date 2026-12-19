@@ -32,8 +32,17 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   retrieval score. Exact/prefix/token-sequence name matches and
   non-name contiguous phrases are bounded, query-IDF-scaled boosts. Results
   are ordered first by the number of missing query tokens, so full matches rank
-  above partial ones (issue #1457), then by BM25F; IDF coverage is a
-  tie-breaker and explanation. Every result must expose matched and missing tokens,
+  above partial ones (issue #1457). Within that, the default `impact` order
+  (issue #1545, `search_order_key`) puts exact name matches first, then records
+  matched by name or whose primary direction holds every query word, then
+  BM25F weighted by the record's impact score (0.75x to 1.25x); `--sort relevance` (HTTP
+  `sort=relevance`) orders by BM25F alone and `--sort recent` by date. The
+  impact score (`search_impact.py`) averages the percentiles of the signals a
+  record discloses (GitHub stars, HF paper upvotes, HF dataset downloads,
+  scored models, and lab reports for model-report records), shrunk toward 0.5,
+  so a missing signal is unknown, not zero. It is computed once in Python and
+  shipped in `benchmark-search.json`, so the site orders by the same values.
+  IDF coverage is a tie-breaker and explanation. Every result must expose matched and missing tokens,
   fields, coverage, `retrieval_score`, `idf_coverage`, and score components.
   `full_matches_found` means at least one candidate covers every query token,
   `partial_candidates_only` preserves weaker evidence without claiming an answer,
