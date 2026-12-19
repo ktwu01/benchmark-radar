@@ -99,11 +99,24 @@ def get_text(
     attempts: int = 3,
     timeout: float = DEFAULT_TIMEOUT_SECONDS,
 ) -> str:
+    return get_bytes(
+        url, params=params, headers=headers, attempts=attempts, timeout=timeout
+    ).decode("utf-8")
+
+
+def get_bytes(
+    url: str,
+    *,
+    params: dict[str, Any] | None = None,
+    headers: dict[str, str] | None = None,
+    attempts: int = 3,
+    timeout: float = DEFAULT_TIMEOUT_SECONDS,
+) -> bytes:
     if params:
         url = f"{url}?{urllib.parse.urlencode(params)}"
     request_headers = {"User-Agent": USER_AGENT}
     request_headers.update(headers or {})
-    return _request(url, request_headers, attempts, timeout=timeout).decode("utf-8")
+    return _request(url, request_headers, attempts, timeout=timeout)
 
 
 def post_json(
