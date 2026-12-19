@@ -1,0 +1,196 @@
+<p><em>Switch to 中文 for the Chinese version. Source note: Brando Miranda’s Stanford deposit (<a href="https://purl.stanford.edu/qs076nf2423">PURL qs076nf2423</a>, <a href="https://doi.org/10.25740/qs076nf2423">DOI</a>; <a href="https://youtu.be/TQZpOc5WwTE">defense video</a>) contains his 99-page PhD defense slides rather than the full dissertation PDF. Because the slides carry no open license, we summarize their findings in our own words and cite slide numbers alongside the public chapter papers.</em></p>
+
+<p>A coding agent can prove every theorem it writes and still omit a requirement the program must satisfy. In a 255-task formal verification study in Lean 4, four frontier coding agents proved 96.0% to 100% of their own theorems on average, yet Lean verified that those theorems implied every reference requirement on only 72.2% to 80.4% of tasks. A score of 100% on self-authored proofs looked airtight, and still missed one task in four or five.</p>
+
+<p>Half a century ago, the statistician George E. P. Box gave science a rule for living with imperfect measurements. In <em>Science and Statistics</em> (<a href="https://doi.org/10.1080/01621459.1976.10480949">Box 1976</a>, p. 792), he wrote: “Since all models are wrong the scientist must be alert to what is <em>importantly</em> wrong. It is inappropriate to be concerned about mice when there are tigers abroad.” Three years later he used the section heading “All models are wrong but some are useful” (<a href="https://doi.org/10.1016/B978-0-12-438150-6.50018-2">Box 1979</a>, p. 202), later restated with Norman Draper as “Essentially, all models are wrong, but some are useful” (Box &amp; Draper 1987, p. 424; see also p. 74: “the practical question is how wrong do they have to be to not be useful”).</p>
+
+<p><strong>The thesis of this post is the same rule applied to AI evaluation.</strong> Every benchmark score is a simplified model of a capability, so it is wrong somewhere. A benchmark is useful when you know its <em>ceiling</em>—what a passing score can claim at all—and when it survives three checks under that ceiling: fresh problems, the evaluator’s own specification, and an independently tested judge.</p>
+
+<p>That split combines two lines of work from December 2026: <a href="https://arxiv.org/abs/2612.02337">Benchmarks’ First Exam (BFE 1.0)</a>, which maps the ceiling across 33,735 Benchmark Radar records, and Brando Miranda’s December 10 Stanford CS PhD defense, <a href="https://doi.org/10.25740/qs076nf2423"><em>Beyond Benchmark Scores</em></a>, which measures three concrete failures of <em>construct validity</em>—whether a score actually supports the capability claim attached to it. Practitioners are asking the same audit question from the engineering side, too, as in Hamel Husain and Antaripa Saha’s December 17 walkthrough on <a href="https://x.com/HamelHusain/status/2133598108437316080">auditing public AI benchmarks before trusting them</a>.</p>
+
+<h2>Wrong by design: the ceiling</h2>
+
+<p>Before asking whether a score was gamed or mis-graded, ask what a valid score could possibly prove. If a test asks multiple-choice questions whose answers already exist on an answer key, even a clean, uncontaminated 100% shows only that a model can return known answers to fixed questions. It says nothing about whether the model can ship working software or solve an open problem.</p>
+
+<p>Benchmarks’ First Exam (<a href="https://arxiv.org/abs/2612.02337">Wu &amp; Shang 2026</a>, arXiv:2612.02337v2) formalizes that ceiling on a 13-level scale from <strong>L0 (Retrieval)</strong> to <strong>L12 (Laplace’s demon)</strong>, placed over 33,735 records from Benchmark Radar release v0.16.0 (29,891 discovery records from July to November 2026 and 3,844 catalog benchmarks). Three numbers summarize where the field sits:</p>
+
+<ul>
+  <li><strong>74.0% are still single-answer exams (L0–L2).</strong> Among the 2,555 new benchmarks that disclosed enough to be levelled, nearly three in four score a single known answer—retrieval, quiz questions, or expert-level quiz questions—and that share did not fall from August to November 2026. In AI model cards (121 cards from 18 organizations, frozen at Radar v0.18.0), 101 of 169 levelled benchmarks (59.8%) sit in L0–L2.</li>
+  <li><strong>1 of 4,631 asks a question nobody can answer yet (L9+).</strong> Across 4,631 levelled benchmark records (2,555 new plus 2,076 catalog; 4,525 after exact-identifier deduplication), only one record asks a question whose answer nobody held when it was posed: a live macroeconomic nowcasting benchmark at L10. Across all 121 model cards, only two benchmarks reach L9+ (ForecastBench and Prophet Arena, both L10, each reported in just 2 cards).</li>
+  <li><strong>75% cannot even be levelled from their abstracts.</strong> Of 10,271 discovery records identified as new AI benchmarks, only 2,555 (25%) state what is scored, what the evaluator knew, and how verification works clearly enough to assign a level; 7,106 remain unclassified and 610 are meta-evaluations.</li>
+</ul>
+
+<p>A valid quiz score still claims only a quiz. Knowing the ceiling prevents over-claiming before you look at a single number on a leaderboard.</p>
+
+<h2>Wrong in practice: three failures under the ceiling</h2>
+
+<p>Even when a reader accepts a benchmark’s ceiling, the score can still fail to earn that claim. Miranda’s defense tests construct validity across three domains—math reasoning, formal code verification, and LLM judges—using targeted interventions. Each chapter isolates a different failure mode and gives a measured failure rate.</p>
+
+<h3>1. Memorized: Putnam-AXIOM and fresh variants</h3>
+
+<p><strong>The failure:</strong> high scores on static competition problems can lean on recall rather than reasoning. In <a href="https://arxiv.org/abs/2508.08292">Putnam-AXIOM</a> (Gulati*, Miranda* et al., ICML 2025; arXiv:2508.08292v3, updated December 7, 2026), the authors assembled 522 William Lowell Putnam Mathematical Competition problems and built 100 functional variants by programmatically changing variable names (in all 100 problems) and constants (in 37) while keeping the underlying solution method intact (defense slide 16).</p>
+
+<p><strong>The numbers:</strong> across five variation trials on the 100 matched problems, <strong>18 of 21 models scored lower on the variations than on the originals</strong> (two tied—Mistral-7B-v0.3-Base at 7% and Qwen2-Math-7B-Base at 9%—and one rose, Llama-3.1-8B from 6% to 7%; Table 2 of arXiv:2508.08292v3 and defense slide 17). One primary-source check worth recording: the v3 abstract refers to o1-preview and “the remaining eighteen models” (19 total), whereas Table 2 contains 21 rows; Miranda’s December 10 defense slide uses the Table 2 count of 18 of 21. On the paired 100 problems, OpenAI’s o1-preview dropped from <strong>51% to 43%</strong> (−8 percentage points; it scored 41.94% on all 522 originals), GPT-4o dropped from <strong>30% to 22%</strong> (−8 percentage points), and DeepSeek-R1-Distill-Llama dropped from <strong>19% to 7%</strong> (−12 percentage points). In a separate fine-tuning intervention (paper §3.4; defense slide 18), fine-tuning one model on the original problems raised its score on originals from <strong>23% to 80%</strong> (+57 percentage points) while matched variations moved only from <strong>12% to 33%</strong> (+21 percentage points—a 36-point transfer gap).</p>
+
+<p><strong>The caveat:</strong> Miranda notes explicitly (defense slides 16–17 and 50) that the study did not independently establish equal difficulty between originals and variations. Differences in difficulty may explain part of the drop, so the decline alone does not prove memorization.</p>
+
+<p><strong>The check:</strong> <em>Does the score survive fresh variants of the same problems?</em></p>
+
+<h3>2. Mis-scoped: VeriBench and who wrote the specification</h3>
+
+<p><strong>The failure:</strong> a formal verifier checks the statement it is given, even when that statement omits what the user needed. In <em>VeriBench</em> (Miranda et al., ICML 2026 AI for Math and Deep Learning for Code workshops; unpublished follow-up Experiments 185, 190, and 200 on defense slides 28–39 and 102–103), a coding agent receives a Python program and writes its own Lean 4 implementation, tests, formal theorems, and proofs.</p>
+
+<p><strong>The numbers:</strong> on <strong>255 shared tasks</strong> without differential testing (drawn from VB256, a 256-task stratified sample across 896 Python tasks spanning HumanEval, introductory logic, algorithms, real Python library routines, 136 security tasks mostly from MIT 6.858, and 79 industry tasks across 14 domains; defense slides 31 and 34), all four tested agents proved nearly every theorem they wrote—yet far fewer submissions implied every requirement in the reference specification:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Coding agent</th>
+      <th>Own theorems proved (task average)</th>
+      <th>Full reference coverage verified by Lean</th>
+      <th>Unverified gap</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Claude Fable 5.1</td>
+      <td>100%</td>
+      <td>80.4% (205 / 255)</td>
+      <td>19.6%</td>
+    </tr>
+    <tr>
+      <td>GPT-6 Astra</td>
+      <td>100%</td>
+      <td>74.5% (190 / 255)</td>
+      <td>25.5%</td>
+    </tr>
+    <tr>
+      <td>GPT-5.6 Sol</td>
+      <td>96.0%</td>
+      <td>77.3% (197 / 255)</td>
+      <td>22.7%</td>
+    </tr>
+    <tr>
+      <td>Claude Opus 5</td>
+      <td>96.4%</td>
+      <td>72.2% (184 / 255)</td>
+      <td>27.8%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>One concrete example from defense slide 35 shows how the gap happens. On a list-product task, the reference specification required that the product of an empty list be <code>1</code>. GPT-5.6 Sol wrote and proved a narrower theorem: <em>if the list is nonempty, return the product of its elements.</em> A program that returns <code>0</code> on an empty list satisfies Sol’s Lean-checked proof while breaking the real requirement.</p>
+
+<p>This result exposes a blind spot in BFE’s current schema. BFE records <em>verifier modality</em>—who checks the answer—where a formal proof assistant like Lean looks like the gold standard. VeriBench shows that verifier strength depends on <strong>specification authorship</strong>: an airtight proof of an agent-written specification is not the same thing as verifying an evaluator-written specification. BFE currently has no field for who wrote the specification.</p>
+
+<p><strong>The caveat:</strong> verifying whether an agent’s theorems imply every reference requirement depends on automated proof search, and an unproved implication is not automatically a bug. When Miranda’s team ran a stricter single master-theorem check on the same 255 tasks (defense slides 36–37, outside peer review), Lean proved the implication on 41.2% to 50.6% of tasks (471 of 1,020 submissions), confirmed 16 counterexamples, and left 533 cases unresolved.</p>
+
+<p><strong>The check:</strong> <em>Who wrote the specification or test suite that the verifier checked?</em></p>
+
+<h3>3. Mis-judged: CertJudge and independent validation</h3>
+
+<p><strong>The failure:</strong> an LLM judge—or a screening score built to select LLM judges—can look calibrated on the panel used to design it and fail on new judges or a revised rubric. In <em>CertJudge</em> (Miranda*, Hersch* et al., 3rd AI for Math Workshop at ICML 2026 poster; unpublished held-out follow-up Experiments 39 and 48 on defense slides 42–47), the authors tested whether four automated behavioral checks (identity, injected bugs, removed requirements, and repeat stability) combined into a variance-aware trust index (TI<sub>var</sub>) could predict which LLM judge configurations agree most closely with a human expert on Lean specifications.</p>
+
+<p><strong>The numbers:</strong> on the development calibration panel (75 candidate–reference Lean pairs graded by one expert across two rubric passes, 8 judge configurations per model family; defense slide 46), higher TI<sub>var</sub> tracked closer expert agreement: Spearman &rho; = <strong>0.833</strong> for GPT-5.3-Codex (95% CI [0.24, 1.00]), &rho; = <strong>0.905</strong> for Qwen3-Coder (95% CI [0.40, 1.00]), and &rho; = <strong>0.643</strong> for Claude Opus (95% CI [−0.08, 1.00], which includes zero). Then the team ran a pre-registered held-out test outside peer review (defense slide 47): <strong>18 new judge configurations</strong> evaluated against three experts’ revised-protocol ratings on 45 items. On that held-out test, the composite TI<sub>var</sub> <strong>failed to transfer</strong>: Spearman &rho; = <strong>−0.332</strong> (95% CI [−0.636, 0.135], one-sided <em>p</em> = 0.91). By contrast, a single simpler check—whether the judge lowers its grade when required theorems are deleted—did pass the pre-registered gate (&rho; = <strong>+0.558</strong>, 95% CI [0.078, 0.762], one-sided <em>p</em> = 0.013, <em>n</em> = 16 computable).</p>
+
+<p><strong>The caveat:</strong> as defense slide 47 flags, the grading rubric changed at the same time as the new judges, so rubric shift and judge transfer are confounded, and this held-out follow-up has not been peer reviewed. Even so, the warning is unmistakable: high agreement on the development panel did not carry over out of sample.</p>
+
+<p><strong>The check:</strong> <em>Was the judge validated on independent items and configurations it was not tuned on?</em></p>
+
+<h2>Unseen is not unknown</h2>
+
+<p>Putnam-AXIOM calls its variant generator “contamination-resilient” and argues for dynamic benchmarks. That solves a real problem—recall masquerading as reasoning—and it is worth doing. Yet it helps to keep two concepts separate: <strong>unseen by the model</strong> and <strong>unknown to anyone</strong>.</p>
+
+<p>When a benchmark generates a fresh Putnam variant with new constants and variable names, the model has never seen that instance in pretraining, so contamination drops. Still, the evaluator knows the exact answer before the model starts running. In BFE terms, Putnam-AXIOM sits at <strong>L1/L2</strong> (fixed math questions with known answers), and generating an unlimited stream of variants keeps it at L1/L2.</p>
+
+<p>Dynamic variants strengthen <em>validity under the ceiling</em>. They do not raise the ceiling. A benchmark reaches <strong>L9+</strong> only when nobody holds the answer at run start—an open mathematical conjecture checked by a formal verifier (L9), a future event resolved after the submission cutoff (L10), or a chaotic physical system scored on later observations (L11). Both axes matter, and mixing them up leads teams to mistake a cleaner exam for a test of discovery.</p>
+
+<h2>Some are useful: a five-question check card</h2>
+
+<p>If every benchmark is wrong somewhere, rejecting all benchmarks is as unhelpful as trusting every leaderboard. Box’s point was to spot the tigers—the specific ways a model or measurement can mislead the decision in front of you. Before citing a benchmark score, run it through five questions:</p>
+
+<div class="blog-panel">
+  <h3>Five questions before you trust a benchmark score</h3>
+  <ol>
+    <li><strong>What is the ceiling (BFE level)?</strong> What ability does a passing score actually require—returning one known answer (L0–L2), doing real work in an environment (L3–L8), or answering something nobody knew when the run started (L9+)?</li>
+    <li><strong>What did the evaluator know before the run?</strong> Did an answer key, reference patch, or published result already exist at run start, or did the world have to reveal the answer later?</li>
+    <li><strong>Who wrote the specification?</strong> Did an independent evaluator write the requirements and tests, or did the agent write the claims its own verifier checked?</li>
+    <li><strong>Does the score survive fresh variants?</strong> Has the benchmark been tested with unseen problem instances or perturbations, or could high scores rely on memorizing a static public set?</li>
+    <li><strong>Was the judge tested on independent data?</strong> If an LLM judge or rubric scores the output, was that judge validated on held-out items and configurations it was not tuned on?</li>
+  </ol>
+</div>
+
+<p>Running three live records from Benchmark Radar through the card shows how a benchmark can be genuinely useful while still carrying known limits:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Benchmark (Radar record)</th>
+      <th>1. Ceiling &amp; 2. Evaluator knowledge</th>
+      <th>3. Spec authorship</th>
+      <th>4. Variant survival</th>
+      <th>5. Judge validation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/benchmarks/humanitys-last-exam-3/"><strong>Humanity’s Last Exam (HLE)</strong></a><br><em>65 model cards (v0.18.0)</em></td>
+      <td><strong>L2 (Expert quiz).</strong> Evaluator holds unambiguous expert-authored answers for 2,500 public questions and a private held-out set.</td>
+      <td>Evaluator-written questions and ground-truth keys.</td>
+      <td>Static public set carries contamination risk; private held-out split mitigates leakage, but there is no programmatic variant stream.</td>
+      <td>Exact-match and multiple-choice keys avoid subjective rubric drift on closed answers (though short-answer grading wrappers still need checking).</td>
+    </tr>
+    <tr>
+      <td><a href="/benchmarks/swe-bench-verified-2/"><strong>SWE-bench Verified</strong></a><br><em>44 model cards (v0.18.0)</em></td>
+      <td><strong>L3 (Real coding).</strong> Evaluator holds resolved GitHub PR patches and hidden <code>FAIL_TO_PASS</code> / <code>PASS_TO_PASS</code> unit tests.</td>
+      <td>Repository-authored, human-audited test suites—not agent-written—so it avoids VeriBench’s self-authored spec trap, though real test suites can still be incomplete.</td>
+      <td>Static historical PRs from public repositories carry memorization risk without fresh task streams.</td>
+      <td>Executable unit tests remove LLM-judge variance; reliability depends on container and test-harness integrity.</td>
+    </tr>
+    <tr>
+      <td><a href="/benchmarks/forecastbench/"><strong>ForecastBench</strong></a><br><em>2 model cards (v0.18.0)</em></td>
+      <td><strong>L10 (Hidden facts).</strong> Neither the evaluator nor anyone else holds the answers to its 1,000 dynamic future-event questions at submission cutoff.</td>
+      <td>Evaluator-defined forecasting questions and resolution sources (with a human baseline on a random <em>N</em> = 200 subset).</td>
+      <td>New future events eliminate answer memorization by construction, though recurring question templates can still be studied.</td>
+      <td>Exact scoring against realized world outcomes needs no LLM judge.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Notice what Radar itself still lacks. Putnam-AXIOM (which entered Radar’s discovery snapshot on December 8, 2026 after its v3 update), VeriBench, and CertJudge are not yet indexed as catalog records with BFE levels, and Radar records do not yet carry structured validity fields for original-vs-variant drops, specification authorship, or held-out judge transfer. Those are concrete gaps to close next.</p>
+
+<h2>The same test applied to ourselves</h2>
+
+<p>If CertJudge warns that an LLM judge’s calibration can fail out of sample, we owe readers the same test on our own work. Benchmarks’ First Exam uses an LLM labeller to read titles and abstracts across 33,735 records and assign BFE levels.</p>
+
+<p>Here is what our cross-checks actually showed (<a href="https://arxiv.org/abs/2612.02337">Wu &amp; Shang 2026</a>, §3–§4 and §6). A blind second labeller from a different model family (Gemini in Antigravity) relabelled a random sample of <strong>1,500 records</strong> (1,200 discovery and 300 catalog). On the first decision—whether a record introduces an AI benchmark—the two models agreed on <strong>88%</strong> (<strong>Cohen’s &kappa; = 0.78</strong> overall; &kappa; = 0.71 on discovery). On exact levels across the 570 records both called benchmarks, agreement dropped to <strong>&kappa; = 0.19</strong>, mainly because the second labeller left far more records unclassified (levelling 87 of 603 benchmarks against 232 of 664 for the first). Where both assigned a level (55 records), the broad level band agreed on <strong>87%</strong> (&kappa; = 0.66), and the second labeller placed 0 records at L9+. A third model (Claude) checked 100 records and moved every L7 and L8 label in its sample down to L2 or L4.</p>
+
+<div class="blog-caveat">
+  <strong>Unresolved risk on BFE:</strong> Two models agreeing shows stability, not correctness, and <strong>no human has audited the BFE census labels yet</strong>. CertJudge’s held-out failure is the exact failure mode a human audit must rule out.
+</div>
+
+<p>That human audit is now proposed in <a href="https://github.com/ktwu01/benchmark-radar/issues/1566">issue #1566</a>, which specifies full-paper reading (not abstracts alone) and an independent second human coder on a 30-record sample. What result would change the census? Issue #1566 already flags six candidates around the L9+ boundary—LiveMacroEval (labelled L10 in discovery, unclassified in the catalog), TimeSage-EV, LiveHouse-TS, Formal Conjectures, and LEAF, plus ForecastBench and Prophet Arena outside the census window. If full-paper human coding moves a substantial share of unclassified abstracts into L9+, then “1 of 4,631” will stand as a lower bound shaped by abstract disclosure and source coverage rather than an almost-empty top band. Until that audit is completed and published, treat BFE’s counts with the same discipline we ask for any other evaluation.</p>
+
+<h2>Where to click next</h2>
+
+<ul>
+  <li><a href="/bfe/"><strong>BFE levels page (/bfe/)</strong></a>: inspect all 169 levelled model-card benchmarks with their rationale, evidence URL, and card counts.</li>
+  <li><a href="/blog/levels-of-benchmarks/"><strong>Levels of benchmarks</strong></a>: the full 13-level ladder from Retrieval (L0) to Laplace’s demon (L12) and the v0.16.0 census table.</li>
+  <li><strong>Worked Radar records:</strong> <a href="/benchmarks/humanitys-last-exam-3/">Humanity’s Last Exam</a>, <a href="/benchmarks/swe-bench-verified-2/">SWE-bench Verified</a>, and <a href="/benchmarks/forecastbench/">ForecastBench</a>.</li>
+  <li><strong>Related Radar essays on validity and protocol:</strong> <a href="/blog/why-ai-benchmarks-are-broken/">Why AI Benchmarks Are Broken (Stanford AIMS)</a> and <a href="/blog/stanford-cs329z-benchmark-design/">Check the protocol before the score (Stanford CS329Z)</a>.</li>
+</ul>
+
+<h2>Sources</h2>
+<ol>
+  <li>Brando Miranda (2026), <a href="https://doi.org/10.25740/qs076nf2423"><em>Beyond Benchmark Scores: Toward Trustworthy AI Evaluation in Mathematical Reasoning, Code Verification, and LLM Judges</em></a>, Stanford CS PhD defense slides (2026-12-10; deposited 2026-12-14 at <a href="https://purl.stanford.edu/qs076nf2423">PURL qs076nf2423</a>; <a href="https://youtu.be/TQZpOc5WwTE">defense recording and Q&amp;A</a>).</li>
+  <li>Aryan Gulati*, Brando Miranda*, Eric Chen, Emily Xia, Kai Fronsdal, Bruno Dumont, Elyas Obbad, and Sanmi Koyejo, <a href="https://arxiv.org/abs/2508.08292"><em>Putnam-AXIOM: A Functional &amp; Static Benchmark for Measuring Higher Level Mathematical Reasoning in LLMs</em></a> (ICML 2025; arXiv:2508.08292v3, 2026-12-07).</li>
+  <li>Brando Miranda et al., <em>VeriBench: An End-to-End Formal Verification Benchmark for AI Coding Agents in Lean 4</em> (ICML 2026 AI for Math and Deep Learning for Code workshops; 255-task follow-up Experiments 185, 190, and 200 outside peer review, summarized from defense slides 28–39 and 102–103).</li>
+  <li>Brando Miranda*, Ethan S. Hersch*, Elyas Obbad, Srivatsava Daruru, Zhanke Zhou, Kirill Acharya, and Sanmi Koyejo, <em>CertJudge: Evaluating Lean Formal-Code With Falsifiable Properties</em> (3rd AI for Math Workshop at ICML 2026 poster; held-out follow-up Experiments 39 and 48 outside peer review, summarized from defense slides 42–47).</li>
+  <li>George E. P. Box (1976), <a href="https://doi.org/10.1080/01621459.1976.10480949"><em>Science and Statistics</em></a>, <em>Journal of the American Statistical Association</em> 71(356): 791–799, p. 792.</li>
+  <li>George E. P. Box (1979), <a href="https://doi.org/10.1016/B978-0-12-438150-6.50018-2"><em>Robustness in the Strategy of Scientific Model Building</em></a>, in R. L. Launer &amp; G. N. Wilkinson (eds.), <em>Robustness in Statistics</em>, Academic Press, pp. 201–236, p. 202.</li>
+  <li>George E. P. Box and Norman R. Draper (1987), <em>Empirical Model-Building and Response Surfaces</em>, John Wiley &amp; Sons, pp. 74 and 424.</li>
+  <li>Koutian Wu and Ergan Shang (2026), <a href="https://arxiv.org/abs/2612.02337"><em>Benchmarks’ First Exam: 13 Levels of AI Benchmarks</em></a>, arXiv:2612.02337v2 (2026-12-07).</li>
+  <li>Koutian Wu et al. (2026), <a href="https://arxiv.org/abs/2609.11115"><em>Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation</em></a>, arXiv:2609.11115.</li>
+  <li>Hamel Husain and Antaripa Saha (2026), <a href="https://x.com/HamelHusain/status/2133598108437316080"><em>Lies, Damned Lies, and AI Benchmarks</em></a>, X article (2026-12-17).</li>
+  <li>Evelyn Yang (2026), <a href="https://github.com/ktwu01/benchmark-radar/issues/1566">Benchmark Radar issue #1566: Paper study proposal for a human audit of the Band 4 count (L9 to L12) in Benchmarks’ First Exam</a>.</li>
+</ol>
