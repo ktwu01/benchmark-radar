@@ -73,6 +73,9 @@
          The SearchAction target is the real search endpoint (the leaderboard's
          lq filter), not a pretend one, so a search result lands on a page that
          answers it. -->
+    <!-- br:site-identity: the homepage alone describes the publisher and the
+         site; generated pages drop these two blocks and point at them with a
+         typed reference instead (#1109). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -127,6 +130,7 @@
         }
       }
     </script>
+    <!-- /br:site-identity -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
