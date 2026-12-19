@@ -55,10 +55,17 @@ def test_reviewed_equivalent_pages_share_one_canonical_and_sitemap_entry(tmp_pat
     assert f"{SITE_URL}/benchmarks/mmlu-4/" not in urls
     assert f"{SITE_URL}/benchmarks/mmlu-3/" not in urls
 
-    sources = _page_text(output, "mmlu").split("Sources that report MMLU", 1)[1]
-    assert 'href="/benchmarks/mmlu-4/"' in sources and 'href="/benchmarks/mmlu-3/"' in sources
-    assert "mmlu-2" not in sources.split("</section>", 1)[0]
-    assert "Sources that report" not in _page_text(output, "mmlu-4")
+    # Found by its markup, not its heading, so rewording the heading breaks
+    # nothing here; what is checked is which records the section lists.
+    def reported_by(slug: str) -> list[str] | None:
+        section = re.search(
+            r'<section class="reported-by">(.*?)</section>', _page_text(output, slug), re.S
+        )
+        return section and re.findall(r'href="/benchmarks/([^"/]+)/"', section.group(1))
+
+    assert sorted(reported_by("mmlu")) == ["mmlu", "mmlu-3", "mmlu-4"]
+    assert reported_by("mmlu-4") is None
+    assert reported_by("mmlu-pro") is None
 
 
 def test_published_catalog_has_one_sitemap_url_per_reviewed_group():

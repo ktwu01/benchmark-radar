@@ -855,7 +855,8 @@ def _reported_by_section(name: str, slug: str, context: CatalogContext) -> str:
         for member_name, member, source in members
     )
     return (
-        f"<section><h2>Sources that report {_esc(name)}</h2><ul>{items}</ul>"
+        f'<section class="reported-by"><h2>Sources that report {_esc(name)}</h2>'
+        f"<ul>{items}</ul>"
         '<p class="caveat">These source records were reviewed as the same benchmark. '
         "Each keeps its own page and its own scores, which are never merged across "
         "sources.</p></section>"
