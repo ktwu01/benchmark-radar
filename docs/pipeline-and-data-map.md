@@ -58,8 +58,9 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    - `data/release_institutions.yml`: institutions behind each arXiv paper in
      the widest release window, keyed by arXiv id. `basis` says where they
      came from: `openalex_linked_institutions` (normalized names, counted in
-     the institution ranking) or `arxiv_html_affiliations` (the paper's own
-     printed names, shown "as written in the paper" and never counted). A
+     the institution ranking), `arxiv_html_affiliations`, or
+     `arxiv_pdf_affiliations` (the paper's own printed names from its HTML or
+     PDF first page, shown "as written in the paper" and never counted). A
      paper is retried every three days until OpenAlex has it.
    - `data/release_repos.yml`: each GitHub repository the cohort is ranked
      on, keyed by `owner/name`: size, stars on the check date, archived flag,

@@ -11287,7 +11287,9 @@ const LIMITED_REASONS = {
 function latestReleaseInstitutions(entry) {
   const names = (entry.institutions || []).filter(Boolean).slice(0, 3);
   if (!names.length) return null;
-  const fromPaper = entry.institutions_basis === "arxiv_html_affiliations";
+  const fromPaper =
+    entry.institutions_basis === "arxiv_html_affiliations" ||
+    entry.institutions_basis === "arxiv_pdf_affiliations";
   return element("small", {
     className: "latest-release-institutions",
     text: fromPaper ? `${names.join(" · ")} (${t("as written in the paper")})` : names.join(" · "),
