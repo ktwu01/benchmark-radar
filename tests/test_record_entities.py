@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -13,8 +14,9 @@ from benchmark_radar.describe import decode_entities, plain_summary
 from benchmark_radar.record_pages import page_html
 
 # Entities as sources send them: Zenodo's "&lt;0.5%", DataCite's escaped and
-# double-escaped markup, Crossref's numeric quotes, and names the browser does
-# not know, which both sides leave as they are.
+# double-escaped markup, Crossref's numeric quotes, HTML5 names in any spelling
+# the table has, and names the browser does not know, which both sides leave
+# as they are.
 CASES = [
     "top &lt;0.5% of scientists",
     "Schema &amp; Academic",
@@ -22,7 +24,17 @@ CASES = [
     "it&#8217;s",
     "&#x2014; and &#X2014;",
     "&AMP; upper case",
-    "&mdash; and &tau; stay",
+    "&Amp; &Quot; &NBSP; mixed-case legacy names",
+    "x &Lt; y &Gt; z are much less and much greater",
+    "&constructor; &toString; &hasOwnProperty; are not names",
+    "&ndash; &mdash; &ldquo;quoted&rdquo; it&rsquo;s",
+    "3&times;3 at 20&deg;C, &plusmn;2 &micro;m",
+    "&Delta; is not &delta;; Mu&ntilde;oz and &Eacute;cole",
+    "R&sup2; = 0.9, &frac12; of tasks",
+    "&NotEqualTilde; is two code points",
+    "&notit; &ampere; &A; &Ndash; are not names",
+    "a&semi;b",
+    "&amp;ndash; escaped twice",
     "&lt;p&gt;&lt;strong&gt;Bold&lt;/strong&gt; text&lt;/p&gt;",
     "&amp;lt;p&amp;gt;twice&amp;lt;/p&amp;gt;",
     "p&lt;0.001 and p&gt;=0.084 are results",
@@ -38,8 +50,10 @@ def test_record_pages_decode_as_the_browser_does():
         pytest.skip("node is not installed")
     script = Path("site/assets/app.js").read_text(encoding="utf-8")
     helpers = script[script.index("const NAMED_ENTITIES") : script.index("function slugParts")]
+    table = Path("site/assets/html-entities.js").read_text(encoding="utf-8")
     program = (
-        helpers
+        table.replace("export const", "const")
+        + helpers
         + f"const cases = {json.dumps(CASES)};"
         + "console.log(JSON.stringify(cases.map((c) => [decodeEntities(c), plainSummary(c)])));"
     )
@@ -74,3 +88,21 @@ def test_the_record_page_shows_decoded_text_escaped_once():
     # Decoded markup is escaped on the page and in its JSON-LD, never run.
     assert "<script>alert" not in page
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in page
+
+
+def test_named_entities_beyond_the_first_six_decode():
+    # The rest of #1626: 1,713 records carried names such as these.
+    assert decode_entities("&ndash; &ldquo;x&rdquo; &Delta;&delta; R&sup2;") == "– “x” Δδ R²"
+    assert decode_entities("&notit; &A;") == "&notit; &A;"
+    # An exact HTML5 name wins over a legacy name read in another case.
+    assert decode_entities("&Lt; &Gt; &Amp;") == "≪ ≫ &"
+
+
+def test_the_browser_table_is_pythons_html5_table():
+    # The card reads site/assets/html-entities.js and the page reads
+    # html.entities.html5; regenerate with scripts/build_html_entities.py.
+    spec = importlib.util.spec_from_file_location("build", "scripts/build_html_entities.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    table = Path("site/assets/html-entities.js").read_text(encoding="utf-8")
+    assert table == build.table_source()

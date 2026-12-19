@@ -19,6 +19,7 @@ import re
 from collections import defaultdict
 from collections.abc import Iterable
 from datetime import datetime
+from html.entities import html5
 from typing import Any
 
 # Card text arrives as rendered markdown: tabs, collapsed headings, badge alt
@@ -49,7 +50,8 @@ MAX_SUMMARY_CHARS = 2_000
 # its card (#1626). Sources such as Zenodo, Crossref and DataCite send
 # HTML-escaped text; decoding gives a plain string that the page then escapes,
 # so source text never reaches an HTML parser. Keep both sides in step.
-_ENTITY = re.compile(r"&(#\d+|#x[0-9a-f]+|[a-z]+);", re.IGNORECASE)
+_ENTITY = re.compile(r"&(#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);", re.IGNORECASE)
+# Read in any case, as before; nbsp reads as a plain space.
 _NAMED_ENTITIES = {"amp": "&", "lt": "<", "gt": ">", "quot": '"', "apos": "'", "nbsp": " "}
 _SUMMARY_TAG = re.compile(
     r"</?(?:a|b|blockquote|br|code|div|em|h[1-6]|hr|i|img|li|ol|p|pre|span|strong|sub|sup"
@@ -61,7 +63,16 @@ _SUMMARY_TAG = re.compile(
 def _decode_entity(match: re.Match[str]) -> str:
     code = match.group(1)
     if code[0] != "#":
-        return _NAMED_ENTITIES.get(code.lower(), match.group(0))
+        lowered = code.lower()
+        if lowered == "nbsp":
+            return " "
+        # An HTML5 name, spelled exactly, wins ("&Delta;" is not "&delta;", and
+        # "&Lt;" is "≪", not "<"); only then do the six legacy names read in
+        # any case ("&Amp;"), as the browser's card reads them.
+        exact = html5.get(f"{code};")
+        if exact is not None:
+            return exact
+        return _NAMED_ENTITIES.get(lowered, match.group(0))
     point = int(code[2:], 16) if code[1].lower() == "x" else int(code[1:])
     # Surrogate code points cannot be written as UTF-8, so they stay escaped.
     if 0 < point <= 0x10FFFF and not 0xD800 <= point <= 0xDFFF:
@@ -70,7 +81,7 @@ def _decode_entity(match: re.Match[str]) -> str:
 
 
 def decode_entities(text: Any) -> str:
-    """Decode the entities the browser decodes; leave any other entity as is."""
+    """Decode HTML entities as the browser does; leave anything else as is."""
     return _ENTITY.sub(_decode_entity, "" if text is None else str(text))
 
 

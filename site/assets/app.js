@@ -1,4 +1,5 @@
 import { starPrompt } from "./star-prompt.js";
+import { HTML_ENTITIES } from "./html-entities.js";
 import { enableNearestTouchTargets } from "./touch-targets.js";
 import { briefingCaption, radarCaption, summaryCaption } from "./share-caption.js";
 import { searchCatalog, searchCatalogMatches } from "./catalog-search.js";
@@ -2882,12 +2883,24 @@ const TITLE_SMALL_WORDS = new Set(["a", "an", "and", "for", "in", "of", "on", "o
 
 // Some DataCite titles and creator names arrive HTML-escaped ("Schema &amp;
 // Academic"). Decoded as a plain string: source text never reaches an HTML
-// parser on this site.
+// parser on this site. nbsp reads as a space; these six also read in any case
+// when no HTML5 name is spelled exactly that way.
 const NAMED_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
+// An HTML5 named reference ("&ndash;", "&Delta;", "&sup2;"), spelled exactly,
+// from the table describe.decode_entities also reads (#1626), wins over the
+// case-insensitive six: "&Lt;" is "≪", not "<". Own properties only, so
+// "&constructor;" stays as written.
+function namedEntity(entity, name) {
+  const lowered = name.toLowerCase();
+  if (lowered === "nbsp") return NAMED_ENTITIES.nbsp;
+  if (Object.hasOwn(HTML_ENTITIES, name)) return HTML_ENTITIES[name];
+  return Object.hasOwn(NAMED_ENTITIES, lowered) ? NAMED_ENTITIES[lowered] : entity;
+}
+
 function decodeEntities(text) {
-  return String(text ?? "").replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (entity, code) => {
-    if (code[0] !== "#") return NAMED_ENTITIES[code.toLowerCase()] ?? entity;
+  return String(text ?? "").replace(/&(#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi, (entity, code) => {
+    if (code[0] !== "#") return namedEntity(entity, code);
     const point = code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
     return Number.isInteger(point) && point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : entity;
   });
