@@ -6144,7 +6144,12 @@ function renderScoreRanking(rows) {
     });
     return element("li", { className: "leaderboard-top-row" }, [
       element("span", { className: "leaderboard-top-rank", text: String(row.rank).padStart(2, "0") }),
-      element("span", { className: "leaderboard-top-name" }, [button]),
+      // The button opens the score view here; the link is the benchmark's own
+      // page, which a crawler or a reader can follow from this list (#1109).
+      element("span", { className: "leaderboard-top-name" }, [
+        button,
+        element("a", { className: "score-ranking-page", text: t("Open the benchmark page"), attrs: { href: `/benchmarks/${row.id}/` } }),
+      ]),
       element("span", { className: "leaderboard-top-bar" }, [
         element("span", { className: "leaderboard-top-bar-fill", attrs: { style: `width:${((row.summary?.numeric_count || 0) / maximum * 100).toFixed(1)}%` } }),
       ]),
