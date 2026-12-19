@@ -1,0 +1,11 @@
+{
+  "title": "Warp on evals: grade your agents on your own past work, not on vibes",
+  "title_zh": "Warp 谈评测：用团队自己的历史工作给 agent 打分，而不是凭感觉",
+  "description": "Ben Holmes (Warp) on building agent eval sets from merged PRs and agent traces, and two of Warp's own results: self-introspection matched adversarial code review at under half the cost, and a cheaper research subagent improved correctness and token cost but more than doubled latency.",
+  "published": "2026-12-18",
+  "tags": ["evals", "coding agents", "code review", "LLM-as-a-judge", "Warp"],
+  "sources": [
+    {"title": "Ben Holmes (@BHolmesDev), \"It's time to get serious about evals\" (X post and article)", "url": "https://x.com/BHolmesDev/status/2133925534094491979"},
+    {"title": "Warp Factories: benchmarking", "url": "https://www.warp.dev/factories/benchmarks"}
+  ]
+}
