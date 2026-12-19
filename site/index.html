@@ -231,7 +231,20 @@
     <link rel="stylesheet" href="/assets/styles.css">
     <script src="/assets/clarity.js" defer></script>
     <script src="/assets/app.js" type="module"></script>
+    <script src="/assets/split-pane.js" type="module"></script>
     <link rel="stylesheet" href="/assets/design-system.css">
+    <!-- Apply any saved Today split before first paint so reloading never shifts the columns (#920). -->
+    <script>
+      try {
+        const saved = Number(localStorage.getItem("benchmark-radar:today-split"));
+        if (Number.isFinite(saved) && saved >= 20 && saved <= 80) {
+          const left = Math.round(saved * 10) / 10;
+          const right = Math.round((100 - left) * 10) / 10;
+          document.documentElement.style.setProperty("--today-split-left", `${left}fr`);
+          document.documentElement.style.setProperty("--today-split-right", `${right}fr`);
+        }
+      } catch (_) {}
+    </script>
     <!-- Without script nothing sets aria-expanded, so each (i) note opens on
          hover or focus instead, and a tap focuses the button. The
          server-seeded Landscape ranking stays readable with its legend. -->
@@ -477,7 +490,7 @@
         </form>
 
         <div class="content-grid">
-          <div>
+          <div id="today-radar-pane">
             <div class="section-title">
               <h2 id="today-heading" class="today-heading" data-i18n="Today's radar">Today's radar</h2>
               <!-- One picture of the day's top 3 benchmarks, rendered by the
@@ -521,7 +534,24 @@
               <button type="button" id="today-page-next" data-i18n="Next">Next</button>
             </nav>
           </div>
-          <div>
+          <div
+            class="content-grid-divider"
+            id="today-split-divider"
+            role="separator"
+            tabindex="0"
+            aria-orientation="vertical"
+            aria-controls="today-radar-pane today-briefing-pane"
+            aria-valuemin="20"
+            aria-valuemax="80"
+            aria-valuenow="60"
+            aria-label="Resize radar list and daily briefing"
+            data-i18n-aria="Resize radar list and daily briefing"
+            title="Drag or use arrow keys to resize; double-click to reset"
+            data-i18n-title="Drag or use arrow keys to resize; double-click to reset"
+          >
+            <span class="content-grid-divider-grip" aria-hidden="true"></span>
+          </div>
+          <div id="today-briefing-pane">
             <!-- The day's narrative and Q&A describe the whole scan date
                  rather than the filtered subset, so they sit in the sidebar
                  above the health and corpus cards (issue #248). The briefing
