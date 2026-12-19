@@ -37,7 +37,7 @@ number of new releases changes daily, so the READMEs link to it instead (#1477).
 Researchers and evaluation engineers from these institutions viewed/using it for benchmark discovery and score tracking:
 
 <p align="center">
-  <img src="assets/researchers.svg" alt="Institutions whose researchers viewed/using Benchmark Radar: Google, Amazon, AWS, IBM, Tesla, Carnegie Mellon, Harvard, MIT, UC Berkeley, NUS, Auckland, Xtracta, Alibaba, Tencent Hunyuan, Qwen, ByteDance, Ant Group, StepFun, Kuaishou, Zhihu, Tsinghua, SJTU, Tencent, Z.ai, Hebrew University of Jerusalem, Fudan, Chungnam National University, RISE, York, Meta, Microsoft, NVIDIA, OpenAI, Anthropic, UCLA, UC San Diego, Unitree" />
+  <img src="assets/researchers.svg" alt="Institutions whose researchers viewed/using Benchmark Radar: OpenAI, Anthropic, Google, Microsoft, Meta, Amazon, AWS, IBM, Tesla, NVIDIA, U.S. FDA, Boeing, Cohere Labs, LlamaIndex, NAVER Cloud, Carnegie Mellon, Harvard, MIT, Yale, UC Berkeley, UCLA, UC San Diego, NYU, University of Michigan, Georgia Tech, University of Washington, USC, Imperial College London, KIT, mittwald, Hebrew University of Jerusalem, RISE, York, MBZUAI, NUS, NTU Singapore, University of Tokyo, Auckland, Xtracta, Unitree, Seoul National University, KAIST, POSTECH, Chungnam National University, Alibaba, Tencent Hunyuan, Qwen, ByteDance, Ant Group, Z.ai, Moonshot AI, Shanghai AI Laboratory, StepFun, Kuaishou, Zhihu, Tencent, Tsinghua, Peking University, SJTU, Fudan, USTC, HKUST" />
 </p>
 
 I kept running into new benchmarks while doing benchmark research, so I built a
