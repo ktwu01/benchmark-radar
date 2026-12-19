@@ -125728,5 +125728,116 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Department of Computer Science, University College London",
+          "Department of Computer Engineering, Faculty of Engineering, Chulalongkorn University"
+        ],
+        "authors": [
+          "Jens Krinke",
+          "Chaiyong Ragkhitwetsagul"
+        ],
+        "blurb": "The new SkillReuse replication package separates three questions that benchmark scores often conflate: reproducing the original result, comparing against another method on the original benchmark, and testing on an independently constructed benchmark.",
+        "blurb_zh": "新的 SkillReuse 复现包将基准分数经常混为一谈的三个问题区分开来：复现原始结果、在原始基准上与另一种方法进行比较，以及在独立构建的基准上进行测试。",
+        "categories": [
+          "benchmark",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-19T10:11:32+00:00",
+        "source": "DataCite",
+        "title": "Replication package for Reproducing SkillReuse for Agent Skills: Benchmark Identity and Requirement Changes",
+        "url": "https://doi.org/10.5281/zenodo.25413443"
+      },
+      {
+        "affiliations": [
+          "Oriental University, Indore, India"
+        ],
+        "authors": [
+          "Arshi Sheikh",
+          "Shailendra Singh"
+        ],
+        "blurb": "The newly captured version 2 of the BFMRX medical-imaging audit replaces a family-disjoint split after finding altered copies of 7 test images and 12 validation images in training.",
+        "blurb_zh": "新收录的 BFMRX 医学影像审计 version 2 在发现训练集中存在 7 张测试图像和 12 张验证图像的修改副本后，替换了原有的图像家族不重叠划分。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-19T07:35:12+00:00",
+        "source": "DataCite",
+        "title": "BFMRX Benchmark Audit: Dataset Audit Manifests and Benchmark Evaluation Resource for the Kaggle Multi-Region Bone Fracture Dataset",
+        "url": "https://doi.org/10.5281/zenodo.25409257"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "if if"
+        ],
+        "blurb": "The new Agent Reliability Benchmark tests operational recovery rather than grading only the final response.",
+        "blurb_zh": "新的 Agent Reliability Benchmark 测试的是操作恢复能力，而不是只评判最终回复。",
+        "categories": [
+          "benchmark",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-18T16:49:24+00:00",
+        "source": "Hugging Face",
+        "title": "ifif/agent-reliability-benchmark",
+        "url": "https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+      },
+      {
+        "affiliations": [
+          "Divergence Labs",
+          "Benchling"
+        ],
+        "authors": [
+          "Samuel Sledzieski",
+          "Assel Ismoldayeva",
+          "Nathan Robertson",
+          "Ezra Erives",
+          "Nicholas Larus-Stone",
+          "Ashu Singhal",
+          "Bowen Jing"
+        ],
+        "blurb": "A new large-scale antibody-design benchmark compares six open-source generation methods under shared compute and laboratory conditions.",
+        "blurb_zh": "一个新的大规模抗体设计基准在统一的计算资源和实验室条件下比较了六种开源生成方法。",
+        "categories": [
+          "benchmark"
+        ],
+        "published_at": "2026-12-18T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "A Large-Scale Experimental Benchmark of Open-Source Generative Antibody Design Methods",
+        "url": "https://doi.org/10.64898/2026.12.17.774732"
+      },
+      {
+        "affiliations": [
+          "Kyrgyz AI Research Institute"
+        ],
+        "authors": [],
+        "blurb": "The newly captured Kyrgyz AI speech-recognition benchmark pairs every clean recording with a version degraded through a simulated call chain, including room effects, background noise, handset processing, automatic gain control, narrowband transmission, codec loss, and storage compression.",
+        "blurb_zh": "新收录的 Kyrgyz AI 语音识别基准为每段干净录音配有一个通过模拟通话链路进行劣化的版本，其中包括房间声学效应、背景噪声、手持设备处理、自动增益控制、窄带传输、编解码损失和存储压缩。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-17T13:53:06+00:00",
+        "source": "Hugging Face",
+        "title": "kyrgyz-ai/asr-benchmark",
+        "url": "https://huggingface.co/datasets/kyrgyz-ai/asr-benchmark"
+      }
+    ],
+    "date": "2026-12-19",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.5281/zenodo.25413443",
+      "https://doi.org/10.5281/zenodo.25409257",
+      "https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+    ]
+  },
   "since": "2026-12-17T10:23:44.575622+00:00"
 }
