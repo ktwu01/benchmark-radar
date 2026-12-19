@@ -6097,6 +6097,11 @@ dialog {
 .score-source-heading { font-size: .8rem; margin: 1rem 0 .4rem; color: var(--muted); }
 .score-browse-result { align-items: flex-start; flex-direction: column; gap: .25rem; }
 .score-browse-result .benchmark-result-facts { white-space: normal; }
+/* The page link sits under its row: the browser column is too narrow to
+   share a line with the benchmark's name (#1109). */
+.score-browse-item { flex-shrink: 0; }
+.score-browse-page { display: block; padding: .2rem .7rem 0; font-size: .7rem; color: var(--muted); }
+.score-browse-page:hover, .score-browse-page:focus-visible { color: var(--ink); }
 #benchmark-search-results { max-height: 62vh; overflow-y: auto; }
 @media (max-width: 640px) {
   .score-filter { width: 100%; }
