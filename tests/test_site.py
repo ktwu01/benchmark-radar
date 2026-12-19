@@ -3328,6 +3328,9 @@ def test_card_titles_read_as_names_and_decode_escaped_text():
     script = Path("site/assets/app.js").read_text(encoding="utf-8")
     start = script.index("// GitHub and Hugging Face titles")
     helpers = script[start : script.index("function compactNames")]
+    # app.js imports its entity table; the helpers read it as written there.
+    table = Path("site/assets/html-entities.js").read_text(encoding="utf-8")
+    helpers = table.replace("export const", "const") + helpers
     cases = [
         {"title": "kizmiz/cabo-rl", "summary": "Play Cabo with friends"},
         {"title": "zuwasi/swe-sweep", "summary": "ESL SWE-sweep workspace"},

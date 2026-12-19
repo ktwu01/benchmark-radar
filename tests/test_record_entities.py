@@ -24,6 +24,9 @@ CASES = [
     "it&#8217;s",
     "&#x2014; and &#X2014;",
     "&AMP; upper case",
+    "&Amp; &Quot; &NBSP; mixed-case legacy names",
+    "x &Lt; y &Gt; z are much less and much greater",
+    "&constructor; &toString; &hasOwnProperty; are not names",
     "&ndash; &mdash; &ldquo;quoted&rdquo; it&rsquo;s",
     "3&times;3 at 20&deg;C, &plusmn;2 &micro;m",
     "&Delta; is not &delta;; Mu&ntilde;oz and &Eacute;cole",
@@ -91,6 +94,8 @@ def test_named_entities_beyond_the_first_six_decode():
     # The rest of #1626: 1,713 records carried names such as these.
     assert decode_entities("&ndash; &ldquo;x&rdquo; &Delta;&delta; R&sup2;") == "– “x” Δδ R²"
     assert decode_entities("&notit; &A;") == "&notit; &A;"
+    # An exact HTML5 name wins over a legacy name read in another case.
+    assert decode_entities("&Lt; &Gt; &Amp;") == "≪ ≫ &"
 
 
 def test_the_browser_table_is_pythons_html5_table():

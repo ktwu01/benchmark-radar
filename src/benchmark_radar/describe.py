@@ -63,12 +63,16 @@ _SUMMARY_TAG = re.compile(
 def _decode_entity(match: re.Match[str]) -> str:
     code = match.group(1)
     if code[0] != "#":
-        fixed = _NAMED_ENTITIES.get(code.lower())
-        if fixed is not None:
-            return fixed
-        # Every other name is the HTML5 named reference, spelled exactly
-        # ("&Delta;" is not "&delta;"), as the browser's parser reads it.
-        return html5.get(f"{code};", match.group(0))
+        lowered = code.lower()
+        if lowered == "nbsp":
+            return " "
+        # An HTML5 name, spelled exactly, wins ("&Delta;" is not "&delta;", and
+        # "&Lt;" is "≪", not "<"); only then do the six legacy names read in
+        # any case ("&Amp;"), as the browser's card reads them.
+        exact = html5.get(f"{code};")
+        if exact is not None:
+            return exact
+        return _NAMED_ENTITIES.get(lowered, match.group(0))
     point = int(code[2:], 16) if code[1].lower() == "x" else int(code[1:])
     # Surrogate code points cannot be written as UTF-8, so they stay escaped.
     if 0 < point <= 0x10FFFF and not 0xD800 <= point <= 0xDFFF:

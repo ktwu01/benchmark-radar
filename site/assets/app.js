@@ -2883,16 +2883,19 @@ const TITLE_SMALL_WORDS = new Set(["a", "an", "and", "for", "in", "of", "on", "o
 
 // Some DataCite titles and creator names arrive HTML-escaped ("Schema &amp;
 // Academic"). Decoded as a plain string: source text never reaches an HTML
-// parser on this site. These six read in any case; nbsp reads as a space.
+// parser on this site. nbsp reads as a space; these six also read in any case
+// when no HTML5 name is spelled exactly that way.
 const NAMED_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
-// Any other name ("&ndash;", "&Delta;", "&sup2;") is an HTML5 named
-// reference, spelled exactly, from the table describe.decode_entities also
-// reads (#1626).
+// An HTML5 named reference ("&ndash;", "&Delta;", "&sup2;"), spelled exactly,
+// from the table describe.decode_entities also reads (#1626), wins over the
+// case-insensitive six: "&Lt;" is "≪", not "<". Own properties only, so
+// "&constructor;" stays as written.
 function namedEntity(entity, name) {
-  const fixed = NAMED_ENTITIES[name.toLowerCase()];
-  if (fixed !== undefined) return fixed;
-  return Object.hasOwn(HTML_ENTITIES, name) ? HTML_ENTITIES[name] : entity;
+  const lowered = name.toLowerCase();
+  if (lowered === "nbsp") return NAMED_ENTITIES.nbsp;
+  if (Object.hasOwn(HTML_ENTITIES, name)) return HTML_ENTITIES[name];
+  return Object.hasOwn(NAMED_ENTITIES, lowered) ? NAMED_ENTITIES[lowered] : entity;
 }
 
 function decodeEntities(text) {
