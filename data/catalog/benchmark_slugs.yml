@@ -3341,6 +3341,7 @@ benchmarks:
   model-reports:blue_city: blue-city
   model-reports:bluebench: bluebench
   model-reports:blueprint_bench_2: blueprint-bench-2
+  model-reports:boardgameqa: boardgameqa
   model-reports:bots_bench: bots-bench
   model-reports:bountybench: bountybench
   model-reports:brain_to_text_24: brain-to-text-benchmark-24
@@ -3626,6 +3627,7 @@ benchmarks:
   model-reports:livecvebench: livecvebench
   model-reports:llm_abstract_reasoning: llm-abstract-reasoning-benchmark
   model-reports:llm_deliberation: llm-deliberation
+  model-reports:logiglue: logiglue
   model-reports:logiqa_plus: logiqa-plus
   model-reports:logiqav2_plus: logiqav2-plus
   model-reports:longbench: longbench-2
@@ -3775,6 +3777,7 @@ benchmarks:
   model-reports:proactivevideoqa: proactivevideoqa
   model-reports:profbench: profbench-2
   model-reports:programbench: programbench
+  model-reports:proofwriter: proofwriter
   model-reports:propensitybench: propensitybench
   model-reports:prophet_arena: prophet-arena
   model-reports:protein_design: protein-design-internal

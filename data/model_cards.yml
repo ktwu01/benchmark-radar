@@ -503,6 +503,31 @@ source_documents:
     published: 2026-08-29
     retrieved_at: 2026-12-17
 
+  # ProofWriter's paper, version 2 (#1125, Findings of ACL 2021): Tables 4, 5,
+  # 14 and 15 report Answer and Proof accuracies on the new D5(CWA) and D5(OWA)
+  # datasets introduced in this work.
+  - id: proofwriter_paper_2012_13048v2
+    name: "ProofWriter: Generating Implications, Proofs, and Abductive Statements over Natural Language (arXiv 2012.13048v2)"
+    publisher: Allen Institute for AI
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2012.13048v2
+    benchmarks: [proofwriter]
+    published: 2021-06-03
+    retrieved_at: 2026-12-19
+
+  # LogiGLUE's paper, version 3 (#1125): Table 8 (and Table 3) gives average
+  # accuracy across the 10 in-domain datasets, Table 9 gives average accuracy
+  # across the full 14 leave-out OOD datasets, and Table 6 gives per-reasoning-
+  # type averages on a 20% random sample of the leave-out set.
+  - id: logiglue_paper_2310_00836v3
+    name: "Towards LogiGLUE: A Brief Survey and A Benchmark for Analyzing Logical Reasoning Capabilities of Language Models (arXiv 2310.00836v3)"
+    publisher: Arizona State University
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2310.00836v3
+    benchmarks: [logiglue]
+    published: 2024-03-31
+    retrieved_at: 2026-12-19
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -9647,6 +9672,83 @@ benchmarks:
       such as diagnosing an error without posting from the user’s account. Not yet curated:
       protocol, task set and score comparability have not been checked against the benchmark''s
       own documentation.'
+
+  # Backfilled for #1125 (split out of #832): no verifiable official GitHub
+  # repository; facts read from arXiv 2012.13048v2 (v1 submitted 2020-12-24,
+  # v2 2021-06-03, Findings of ACL 2021; datasets hosted at
+  # https://allenai.org/data/proofwriter).
+  - id: proofwriter
+    name: ProofWriter
+    aliases:
+      - ProofWriter
+      - Proof Writer
+      - "ProofWriter: Generating Implications, Proofs, and Abductive Statements over Natural Language"
+    domain: reasoning
+    url: https://arxiv.org/abs/2012.13048
+    released: 2020-12-24
+    caveat: >-
+      Synthetic multi-step deductive reasoning over templated natural-language
+      theories (repaired RuleTaker D0 to D5 splits under closed-world CWA and
+      open-world OWA semantics, 100k questions per depth split, plus implication
+      enumeration and single-fact abduction variants, Birds-Electricity, and
+      ParaRules). A score without naming the task (answer accuracy vs. strict
+      exact-match proof accuracy vs. enumeration vs. abduction), semantics
+      (CWA vs. OWA), depth split (IID D5 vs. train-D3/test-D5 unseen depth),
+      and fine-tuned vs. zero/few-shot protocol is not comparable. High answer
+      accuracy (99%+) on templated theories hides sharp drops in strict proof
+      correctness at unseen depths.
+
+  # Backfilled for #1125 (split out of #832): no verifiable official GitHub
+  # repository; facts read from arXiv 2306.07934v1 (submitted 2023-06-13;
+  # dataset zip hosted at https://storage.googleapis.com/gresearch/BoardgameQA/BoardgameQA.zip,
+  # CC BY). No score rows are filed because Figures 4 to 10 in the paper are
+  # unlabeled bar charts and Figure 11 prints raw confusion-matrix counts
+  # rather than accuracy tables.
+  - id: boardgameqa
+    name: BoardgameQA
+    aliases:
+      - BoardgameQA
+      - Boardgame QA
+      - "BoardgameQA: A Dataset for Natural Language Reasoning with Contradictory Information"
+    domain: reasoning
+    url: https://arxiv.org/abs/2306.07934
+    released: 2023-06-13
+    caveat: >-
+      Synthetic multi-hop defeasible reasoning with contradictory rules resolved
+      by explicit source preferences plus implicit background knowledge across
+      controlled variations (depths 1 to 3; No/Low/Medium/High conflict rates;
+      Type 1 vs. Type 2 conflicts; incomplete-knowledge levels; distractors;
+      and a binary variant), each with 1,000 train, 500 validation and 1,000
+      test examples balanced across proved, disproved and unknown labels (~33%
+      majority baseline). A score without naming the variation, depth, 3-way
+      vs. binary label set, and fine-tuned vs. few-shot setup is not
+      comparable; the paper also finds models often predict the right label
+      with an invalid proof.
+
+  # Backfilled for #1125 (split out of #832): no verifiable official GitHub
+  # repository; facts read from arXiv 2310.00836v3 (v1 submitted 2023-10-02,
+  # v3 2024-03-31; CC BY-NC 4.0).
+  - id: logiglue
+    name: LogiGLUE
+    aliases:
+      - LogiGLUE
+      - LOGIGLUE
+      - "Towards LogiGLUE: A Brief Survey and A Benchmark for Analyzing Logical Reasoning Capabilities of Language Models"
+    domain: reasoning
+    url: https://arxiv.org/abs/2310.00836
+    released: 2023-10-02
+    caveat: >-
+      Aggregates 24 existing logical-reasoning datasets standardized into a
+      seq2seq format: 10 in-domain fine-tuning datasets and 14 leave-out
+      out-of-domain testing datasets spanning deductive, inductive, abductive
+      and mixed reasoning. In arXiv v3, GPT-4 and GPT-3.5-turbo are evaluated
+      only on a 20% random sample of the leave-out set (Table 6, reported per
+      reasoning type with no overall average), whereas Flan-T5-large, LogiT5
+      and Llama 2 Chat 7B are evaluated on the full 14-dataset leave-out set
+      (Table 9) and fine-tuned models on the 10-dataset in-domain split
+      (Table 8). Scores across these splits, subsets, or fine-tuned vs.
+      zero-shot CoT protocols are not comparable, and constituent academic-exam
+      sets such as ReClor and LogiQA may appear in LLM pretraining corpora.
 
 model_cards:
   - id: openai_gpt_5_system_card
