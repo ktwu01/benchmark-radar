@@ -2881,6 +2881,30 @@ td a {
   overflow-wrap: anywhere;
 }
 
+/* Each ranked name opens its benchmark page (#1109). An invisible layer makes
+   the whole row the link's tap area, so rows' areas never overlap, and the row
+   is at least 44px tall inside its 1px border (design.md, "Controls and theme"). */
+#leaderboard-top-list > .leaderboard-top-row {
+  position: relative;
+  min-height: 45px;
+}
+
+.leaderboard-top-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.leaderboard-top-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.leaderboard-top-link:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
 .leaderboard-top-bar {
   display: block;
   height: 0.55rem;

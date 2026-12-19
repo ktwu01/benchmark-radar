@@ -498,10 +498,20 @@ def _leaderboard_seed(
     # Scaled against the top row on screen rather than the top row overall,
     # because that is what the renderer scales against.
     top = max(int(entry["card_count"]) for entry in entries)
+
+    def name(entry: dict[str, Any]) -> str:
+        # The catalog registry names each entry by its catalog slug, so the
+        # name opens that benchmark's page (#1109).
+        text = esc(entry.get("name") or "")
+        if not entry.get("benchmark_id"):
+            return text
+        href = f"/benchmarks/{esc(entry['benchmark_id'])}/"
+        return f'<a class="leaderboard-top-link" href="{href}">{text}</a>'
+
     rows = "".join(
         '<li class="leaderboard-top-row">'
         f'<span class="leaderboard-top-rank">{esc(str(entry.get("rank", "")).zfill(2))}</span>'
-        f'<span class="leaderboard-top-name">{esc(entry.get("name") or "")}</span>'
+        f'<span class="leaderboard-top-name">{name(entry)}</span>'
         '<span class="leaderboard-top-bar">'
         '<span class="leaderboard-top-bar-fill" '
         f'style="width:{int(entry["card_count"]) / top * 100:.1f}%"></span>'
