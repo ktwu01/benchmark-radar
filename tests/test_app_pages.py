@@ -369,8 +369,6 @@ def test_saturation_shares_its_own_card_and_every_other_route_the_site_card(tmp_
         assert 'property="og:image:height" content="630"' in page, path
     saturation = (tmp_path / "saturation" / "index.html").read_text(encoding="utf-8")
     assert esc(SATURATION_CARD_ALT) in saturation
-    # The Organization schema names the site's own image, not the page's card.
-    assert f'"image": "{site_card}"' in saturation
 
 
 def test_dashboard_detail_shows_the_study_stated_saturation_index():
@@ -519,7 +517,8 @@ def test_pages_carry_breadcrumb_and_webpage_schema(tmp_path):
     ]
 
 
-def test_every_generated_route_ships_a_dataset_without_a_website_parent(tmp_path):
+def test_every_generated_route_describes_itself_and_not_the_homepage(tmp_path):
+    """Organization, WebSite and Dataset stay on the homepage only (#1109)."""
     report = _write(tmp_path, _dashboard())
     for path in report["paths"]:
         page = (tmp_path / path.strip("/") / "index.html").read_text(encoding="utf-8")
@@ -529,10 +528,13 @@ def test_every_generated_route_ships_a_dataset_without_a_website_parent(tmp_path
                 r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL
             )
         ]
-        dataset = next(block for block in blocks if block.get("@type") == "Dataset")
-        assert "isPartOf" not in dataset, path
-        assert dataset["includedInDataCatalog"]["@type"] == "DataCatalog"
-        assert any(block.get("@type") == "WebSite" for block in blocks), path
+        types = {block["@type"] for block in blocks}
+        assert {"WebPage", "BreadcrumbList"} <= types, path
+        assert not types & {"Organization", "WebSite", "Dataset"}, path
+        webpage = next(block for block in blocks if block["@type"] == "WebPage")
+        assert webpage["url"] == f"{SITE_URL}{path}", path
+        # The site is named in full, because this page no longer defines it.
+        assert webpage["isPartOf"]["@type"] == "WebSite", path
 
 
 def test_utility_schema_names_the_clean_route(tmp_path):

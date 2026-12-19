@@ -63,6 +63,7 @@
          and do not fall back to the Open Graph tags. -->
     <meta name="twitter:image" content="https://benchmark-radar.org/assets/og-card.png">
 
+    <!-- br:site-jsonld -->
     <!-- Structured data for the three things this project actually is: a
          named publisher, a searchable site, and a dataset. Each block is one
          object with one @type rather than an @graph array, because that is the
@@ -72,7 +73,11 @@
 
          The SearchAction target is the real search endpoint (the leaderboard's
          lq filter), not a pretend one, so a search result lands on a page that
-         answers it. -->
+         answers it.
+
+         These blocks describe the project, so only the homepage carries
+         them. app_pages.py leaves out everything between the br:site-jsonld
+         markers when it writes the route copies (#1109). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -186,6 +191,7 @@
         ]
       }
     </script>
+    <!-- /br:site-jsonld -->
 
     <!-- Each generated page adds its own WebPage and BreadcrumbList here, so a
          search result can show where the page sits in the site. The homepage
