@@ -5788,13 +5788,22 @@ benchmarks:
 
   - id: wandr
     name: "WANDR"
-    aliases: ["WANDR"]
-    domain: uncategorized
+    aliases: ["WANDR", "Wide and Deep Research"]
+    # Curated for #1506: the technical report is the arXiv link that
+    # github.com/perplexityai/wandr cites (README at 3ffd3142); released is
+    # the date of Perplexity's launch post.
+    domain: agent
+    url: https://arxiv.org/abs/2608.14747
+    released: 2026-07-14
     creator: "Perplexity"
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      500 wide-and-deep data-collection tasks, scored as soft and hard
+      precision, recall and F1 on records the grader re-fetches from the live
+      web, so a result depends on the pages reachable when it is graded. Hard
+      F1 credits only fully correct entities and sits far below soft F1.
+      Perplexity's launch results compare whole research products rather than
+      models, and its effort comparison uses a 45-task subset that does not
+      compare with the 500-task run.
 
   - id: we_math
     name: "We-Math"
