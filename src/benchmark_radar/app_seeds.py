@@ -36,6 +36,7 @@ from .model_scores import (
     order_models,
     shared_average,
 )
+from .site_pages import benchmark_page_path
 from .site_shell import SOURCE_LABELS, esc
 
 
@@ -707,12 +708,22 @@ def _score_browser_seed(
         if not _has_reported_score(row):
             facts += " · No score reported"
         pressed = "true" if index == 0 else "false"
+        # The button opens the benchmark's saturation chart here; the link
+        # beside it is the benchmark's own page, which a crawler or a reader
+        # can follow from this list (#1109).
+        href = benchmark_page_path(row["id"])
+        page_link = (
+            f'<a class="score-browse-page" href="{href}">Open the benchmark page</a>'
+            if href
+            else ""
+        )
         content += (
+            '<div class="score-browse-item">'
             '<button class="benchmark-result score-browse-result" '
             f'type="button" aria-pressed="{pressed}">'
             f'<span class="benchmark-result-name">{esc(row["name"])}</span>'
             f'<span class="benchmark-result-facts">{esc(facts)}</span>'
-            "</button>"
+            f"</button>{page_link}</div>"
         )
     if not rows:
         content = (

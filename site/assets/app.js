@@ -6108,7 +6108,12 @@ function scoreBrowseResultRow(row) {
   button.addEventListener("click", () => {
     openSaturation(row.id);
   });
-  return button;
+  // The button opens the saturation chart here; the link beside it is the
+  // benchmark's own page, as in the seed, so it survives hydration (#1109).
+  return element("div", { className: "score-browse-item" }, [
+    button,
+    element("a", { className: "score-browse-page", text: t("Open the benchmark page"), attrs: { href: `/benchmarks/${row.id}/` } }),
+  ]);
 }
 
 function setScoreFilter(value) {

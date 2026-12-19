@@ -60,6 +60,18 @@ SWE_GUIDE_PATH = "/guides/swe/"
 # else has ever appeared in a slug, and nothing else is safe in a URL.
 _SAFE_SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
 
+
+def benchmark_page_path(slug: Any) -> str | None:
+    """The path of `slug`'s benchmark page, or None when no page is written for it.
+
+    For views that link to benchmark pages (#1109): a page exists only for a
+    slug this module accepts, so a link is never made to one it would refuse.
+    """
+    if isinstance(slug, str) and _SAFE_SLUG.fullmatch(slug):
+        return f"/benchmarks/{slug}/"
+    return None
+
+
 _DESCRIPTION_LIMIT = 160
 
 # A reader looking for a benchmark rarely searches the catalog's name for it.
