@@ -218,6 +218,10 @@ class CatalogContext:
     by_artifact: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
     # BFE 1.0 labels keyed by exact record key (bfe.labels_by_record).
     bfe_labels: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Reviewed identity (#1105): each member page of an `equivalent` group to
+    # its group's primary page, and each primary page to every member.
+    primary_of: dict[str, str] = field(default_factory=dict)
+    reported_by: dict[str, tuple[tuple[str, str, str], ...]] = field(default_factory=dict)
 
 
 def _source_label(record: dict[str, Any]) -> str | None:
@@ -833,6 +837,31 @@ def _curation_status(record: dict[str, Any], context: CatalogContext) -> str:
     )
 
 
+def _reported_by_section(name: str, slug: str, context: CatalogContext) -> str:
+    """On a reviewed group's primary page, every source record of the benchmark.
+
+    Each record keeps its own page and scores; this is where a reader, and a
+    search engine sent here by the members' canonical links, finds them all
+    (#1105).
+    """
+    members = context.reported_by.get(slug)
+    if not members:
+        return ""
+    items = "".join(
+        f'<li><a href="/benchmarks/{_esc(member)}/">{_esc(member_name)}</a>'
+        + (f" · {_esc(source)}" if source else "")
+        + (" (this page)" if member == slug else "")
+        + "</li>"
+        for member_name, member, source in members
+    )
+    return (
+        f"<section><h2>Sources that report {_esc(name)}</h2><ul>{items}</ul>"
+        '<p class="caveat">These source records were reviewed as the same benchmark. '
+        "Each keeps its own page and its own scores, which are never merged across "
+        "sources.</p></section>"
+    )
+
+
 def _related_section(slug: str, record: dict[str, Any], context: CatalogContext) -> str:
     """Neighbouring benchmarks, ranked by the evidence they share, as real links.
 
@@ -909,6 +938,9 @@ def _page_html(
     # Search snippets are clipped; the visible explanation must remain complete.
     overview = _own_description(record) or _summary_sentence(name, record)
     canonical = _canonical(slug)
+    # The URL search engines should treat as this benchmark's page (#1105):
+    # its reviewed group's primary, or the page itself.
+    primary_url = _canonical(context.primary_of.get(slug, slug))
     artifacts = _artifacts(record)
     title = _title(name, record, artifacts, scores_by_source)
     facts = "".join(
@@ -937,6 +969,7 @@ def _page_html(
         f"{scores_html}"
         f"{_benchmark_cite_box(name, canonical, snapshot)}"
         f"{_documents_section(name, record)}"
+        f"{_reported_by_section(name, slug, context)}"
         f"{_audits_section(name, record)}"
         f"{_related_section(slug, record, context)}"
     )
@@ -958,12 +991,12 @@ def _page_html(
 <meta name="description" content="{_esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>{_esc(title)}</title>
-<link rel="canonical" href="{canonical}">
+<link rel="canonical" href="{primary_url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Benchmark Radar">
 <meta property="og:title" content="{_esc(title)}">
 <meta property="og:description" content="{_esc(description)}">
-<meta property="og:url" content="{canonical}">
+<meta property="og:url" content="{primary_url}">
 {share_card_meta(benchmark_card_url(slug))}
 <link rel="alternate" type="application/json" href="{SITE_URL}/data/benchmarks/{slug}.json">
 <script type="application/ld+json">{jsonld}</script>
@@ -1090,18 +1123,89 @@ def _is_calendar_date(value: str) -> bool:
         return False
 
 
+def canonical_benchmark_slugs(shard_dir: Path) -> list[str]:
+    """Slugs whose page is its own canonical: all but non-primary members of a
+    reviewed `equivalent` group (#1105), which stay served but leave the
+    sitemap."""
+    if not shard_dir.is_dir():
+        return []
+    # The sitemap lists every shard file, as before; a shard the page writer
+    # would reject only takes no part in grouping here.
+    loaded = []
+    for path in sorted(shard_dir.glob("*.json")):
+        try:
+            loaded.append(_load_shard(path))
+        except (OSError, ValueError):
+            continue
+    secondary = {
+        member
+        for primary, members in identity_primaries(loaded).items()
+        for member in members
+        if member != primary
+    }
+    return [slug for slug in benchmark_slugs(shard_dir) if slug not in secondary]
+
+
 def benchmark_sitemap_entries(shard_dir: Path) -> list[tuple[str, str | None]]:
     """Benchmark paths without lastmod until page-change dates are tracked.
 
     Release and score dates describe the evidence, not the page's last
     significant change. A rebuild timestamp does not establish that either.
     """
-    return [(f"/benchmarks/{slug}/", None) for slug in benchmark_slugs(shard_dir)]
+    return [(f"/benchmarks/{slug}/", None) for slug in canonical_benchmark_slugs(shard_dir)]
 
 
 def benchmark_page_urls(shard_dir: Path) -> list[str]:
     """Canonical benchmark page URLs in stable slug order."""
-    return [_canonical(slug) for slug in benchmark_slugs(shard_dir)]
+    return [_canonical(slug) for slug in canonical_benchmark_slugs(shard_dir)]
+
+
+def identity_primaries(loaded: list[tuple[str, dict[str, Any]]]) -> dict[str, list[str]]:
+    """Each reviewed `equivalent` group's primary page, with its member pages.
+
+    Issue #1105: up to five source records describe one benchmark, and each
+    page used to be its own canonical, so search engines saw them compete for
+    one query. Groups come only from reviewed identity (the `equivalent`
+    siblings that catalog_shards writes from identity.yml); a shared name is
+    never enough, and `variant` siblings never consolidate. The primary is the
+    member with the most linked artifacts (paper, code, dataset, site); then
+    the shortest slug, since members often tie on artifacts they share through
+    identity inheritance and the plain name slug (``mmlu`` rather than
+    ``mmlu-4``) is the address a searcher expects; then the alphabetically
+    first key, so the choice is stable across rebuilds.
+    Every member keeps its page, its data and its scores.
+    """
+    records = {slug: shard.get("record") or {} for slug, shard in loaded}
+    neighbours: dict[str, set[str]] = defaultdict(set)
+    for slug, shard in loaded:
+        for sibling in shard.get("siblings") or []:
+            other = sibling.get("slug")
+            if sibling.get("relation") == "equivalent" and other in records and other != slug:
+                neighbours[slug].add(other)
+                neighbours[other].add(slug)
+    groups: dict[str, list[str]] = {}
+    seen: set[str] = set()
+    for start in sorted(neighbours):
+        if start in seen:
+            continue
+        component, stack = set(), [start]
+        while stack:
+            slug = stack.pop()
+            if slug in component:
+                continue
+            component.add(slug)
+            stack.extend(neighbours[slug] - component)
+        seen |= component
+        members = sorted(
+            component,
+            key=lambda slug: (
+                -len(_artifacts(records[slug])),
+                len(slug),
+                str(records[slug].get("key")),
+            ),
+        )
+        groups[members[0]] = members
+    return groups
 
 
 def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext:
@@ -1119,10 +1223,24 @@ def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext
             if url in _CONTAINER_MONOREPOS:
                 continue
             by_artifact[url].append((name, slug))
+    records = {slug: shard.get("record") or {} for slug, shard in loaded}
+    groups = identity_primaries(loaded)
     return CatalogContext(
         by_category={category: tuple(members) for category, members in by_category.items()},
         by_artifact={
             url: tuple(members) for url, members in by_artifact.items() if len(members) > 1
+        },
+        primary_of={member: primary for primary, members in groups.items() for member in members},
+        reported_by={
+            primary: tuple(
+                (
+                    _text(records[member], "name") or member,
+                    member,
+                    _source_label(records[member]) or "",
+                )
+                for member in members
+            )
+            for primary, members in groups.items()
         },
     )
 
@@ -1156,6 +1274,8 @@ def write_benchmark_pages(
         by_category=context.by_category,
         by_artifact=context.by_artifact,
         bfe_labels=labels_by_record(bfe_labels_path),
+        primary_of=context.primary_of,
+        reported_by=context.reported_by,
     )
 
     from .blog_shell import chrome_i18n_table, extract_site_chrome
