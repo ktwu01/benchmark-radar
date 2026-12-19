@@ -89,3 +89,37 @@ def test_every_record_is_one_upstream_row_keyed_by_its_own_id():
     assert shard["scores_by_source"]["benchmark_saturation"]["series"]["metric"] == "LLM-as-a-Judge"
     metadata = shard["record"]["source_metadata"]["benchmark_saturation"]
     assert metadata["saturation_index_interpreted"]
+
+
+def test_reviewed_saturation_identities_link_confirmed_peers_and_leave_variants_unlinked():
+    index = json.loads(Path("site/data/benchmark-index.json").read_text(encoding="utf-8"))
+    by_key = {record["key"]: record for record in index["benchmarks"]}
+
+    def sibling_keys(key: str) -> set[str]:
+        slug = by_key[key]["slug"]
+        shard = json.loads(Path(f"site/data/benchmarks/{slug}.json").read_text(encoding="utf-8"))
+        return {row["key"] for row in shard["siblings"] if row["relation"] == "equivalent"}
+
+    # Humanity's Last Exam links across all four confirmed sources, bidirectionally,
+    # without merging score series.
+    hle_group = {
+        "artificial-analysis:humanitys-last-exam",
+        "benchmark-saturation:53",
+        "llm-stats:humanity's-last-exam",
+        "model-reports:hle",
+    }
+    for member in hle_group:
+        assert sibling_keys(member) == hle_group - {member}
+    hle_shard = json.loads(
+        Path(f"site/data/benchmarks/{by_key['benchmark-saturation:53']['slug']}.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert list(hle_shard["scores_by_source"]) == ["benchmark_saturation"]
+
+    # Variants, tier mismatches, and multi-version series records stay unlinked.
+    assert "llm-stats:humaneval+" not in sibling_keys("benchmark-saturation:35")
+    assert "llm-stats:mbpp+" not in sibling_keys("benchmark-saturation:36")
+    assert "benchmark-saturation:56" not in sibling_keys("benchmark-saturation:55")
+    assert "model-reports:terminal_bench" not in sibling_keys("benchmark-saturation:55")
+    assert sibling_keys("benchmark-saturation:58") == set()
