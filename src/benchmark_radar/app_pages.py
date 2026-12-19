@@ -15,6 +15,8 @@ this module writes copies of it that differ in four ways:
   title, summary, social card text, and canonical URL;
 * a ``WebPage`` and ``BreadcrumbList`` block lands at the ``br:page-jsonld``
   marker, so a result can show where the page sits;
+* the homepage's Organization and WebSite blocks are left out, so the page's
+  structured data describes the page rather than the homepage;
 * the named view starts visible and Today starts hidden, or the named utility
   dialog starts open over Today;
 * the named view's heading, or the open sheet's title, is the page's one h1,
@@ -46,7 +48,13 @@ from .app_seeds import utility_seeds, view_seeds
 from .catalog_identity import load_equivalent_groups
 from .feed import SITE_URL
 from .model_scores import build_model_scores
-from .site_shell import breadcrumb_schema, esc, json_ld, webpage_schema
+from .site_shell import (
+    breadcrumb_schema,
+    esc,
+    json_ld,
+    organization_reference,
+    webpage_schema,
+)
 
 # Published in this order. "map" is the view key; its path is /explore/.
 APP_VIEWS: tuple[str, ...] = ("library", "models", "leaderboard", "saturation", "trends", "map")
@@ -55,6 +63,11 @@ UNLISTED_ROUTES = frozenset({"map", "rubric"})
 
 HEAD_SEO_OPEN = "<!-- br:head-seo -->"
 HEAD_SEO_CLOSE = "<!-- /br:head-seo -->"
+SITE_IDENTITY_OPEN = "<!-- br:site-identity"
+SITE_IDENTITY_CLOSE = "<!-- /br:site-identity -->"
+# How the Dataset block names its publisher on the homepage, where the
+# Organization it points at is defined in the same document.
+DATASET_PUBLISHER = '"publisher": { "@id": "https://benchmark-radar.org/#organization" }'
 PAGE_JSONLD = "<!-- br:page-jsonld -->"
 HOME_NAV_ACTIVE = (
     '<button type="button" class="nav-active" data-view="today" '
@@ -206,6 +219,29 @@ def _saturation_card(document: str) -> str:
     return document
 
 
+def _drop_site_identity(document: str) -> str:
+    """Leave the Organization and WebSite blocks to the homepage (#1109).
+
+    A view or utility page describes itself with its own WebPage and
+    BreadcrumbList; restating the publisher and the site on every route made
+    each one look like the homepage to a structured-data reader. The Dataset
+    block stays, but its publisher becomes a typed reference, because a bare
+    @id only resolves where the node is defined (see organization_reference).
+    """
+    start = document.find(SITE_IDENTITY_OPEN)
+    end = document.find(SITE_IDENTITY_CLOSE, start + 1)
+    if start == -1 or end == -1:
+        raise AppPageError("site identity markers not found in site/index.html")
+    line_start = document.rfind("\n", 0, start) + 1
+    document = document[:line_start] + document[end + len(SITE_IDENTITY_CLOSE) + 1 :]
+    return _replace_once(
+        document,
+        DATASET_PUBLISHER,
+        f'"publisher": {json.dumps(organization_reference())}',
+        what="Dataset publisher reference",
+    )
+
+
 def _page_jsonld(label: str, seo: dict[str, str]) -> str:
     canonical = f"{SITE_URL}{seo['canonical']}"
     blocks = (
@@ -355,6 +391,7 @@ def render_app_page(
         f"{PAGE_JSONLD}\n{_page_jsonld(VIEW_LABELS[view], seo)}",
         what="page JSON-LD marker",
     )
+    document = _drop_site_identity(document)
     document = _open_on(document, view)
     document = _promote_view_heading(document, view)
     if view == "saturation":
@@ -381,6 +418,7 @@ def render_utility_page(
         f"{PAGE_JSONLD}\n{_page_jsonld(UTILITY_LABELS[page], seo)}",
         what="page JSON-LD marker",
     )
+    document = _drop_site_identity(document)
     document = _deactivate_home_navigation(document)
     if page not in UNLISTED_ROUTES:
         document = _activate_navigation(document, page, utility=True)

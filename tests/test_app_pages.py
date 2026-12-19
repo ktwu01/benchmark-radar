@@ -369,8 +369,11 @@ def test_saturation_shares_its_own_card_and_every_other_route_the_site_card(tmp_
         assert 'property="og:image:height" content="630"' in page, path
     saturation = (tmp_path / "saturation" / "index.html").read_text(encoding="utf-8")
     assert esc(SATURATION_CARD_ALT) in saturation
-    # The Organization schema names the site's own image, not the page's card.
-    assert f'"image": "{site_card}"' in saturation
+    # The card swap touches the social tags only, never the structured data.
+    structured = "".join(
+        re.findall(r'<script type="application/ld\+json">(.*?)</script>', saturation, re.DOTALL)
+    )
+    assert structured and SATURATION_CARD not in structured
 
 
 def test_dashboard_detail_shows_the_study_stated_saturation_index():
@@ -519,7 +522,7 @@ def test_pages_carry_breadcrumb_and_webpage_schema(tmp_path):
     ]
 
 
-def test_every_generated_route_ships_a_dataset_without_a_website_parent(tmp_path):
+def test_every_generated_route_describes_itself_not_the_homepage(tmp_path):
     report = _write(tmp_path, _dashboard())
     for path in report["paths"]:
         page = (tmp_path / path.strip("/") / "index.html").read_text(encoding="utf-8")
@@ -532,7 +535,15 @@ def test_every_generated_route_ships_a_dataset_without_a_website_parent(tmp_path
         dataset = next(block for block in blocks if block.get("@type") == "Dataset")
         assert "isPartOf" not in dataset, path
         assert dataset["includedInDataCatalog"]["@type"] == "DataCatalog"
-        assert any(block.get("@type") == "WebSite" for block in blocks), path
+        # The site and its publisher are described on the homepage alone (#1109);
+        # here the Dataset names its publisher with a reference that carries its
+        # type, so it resolves without the Organization block.
+        types = {block.get("@type") for block in blocks}
+        assert not types & {"WebSite", "Organization"}, path
+        assert dataset["publisher"]["@type"] == "Organization", path
+        webpage = next(block for block in blocks if block.get("@type") == "WebPage")
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1)
+        assert webpage["url"] == canonical, path
 
 
 def test_utility_schema_names_the_clean_route(tmp_path):
