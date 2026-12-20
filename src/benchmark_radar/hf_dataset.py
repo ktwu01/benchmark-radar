@@ -46,7 +46,9 @@ def generate_dataset_card(
     source_list = ", ".join(f"`{source}`" for source in sorted(catalog_sources))
     card = f"""---
 pretty_name: "Benchmark Radar: AI Benchmarks and Evaluation Scores"
-license: mit
+license: other
+license_name: benchmark-radar-data-terms
+license_link: https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE-CONTENT.md
 task_categories:
   - text-generation
   - question-answering
@@ -232,9 +234,14 @@ Contains {observations_count:,} discrete daily discovery events.
 ## Licensing
 
 The data files in this dataset are released under the
-[MIT License](https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE), the
-same terms as the data files in the repository. Third-party benchmark metadata
-and source material retain their original terms; see the
+[Benchmark Radar Data Terms](https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE-CONTENT.md),
+the same terms as the data files in the repository. Non-commercial use is free.
+Any paper, report or product that uses the data must cite the Benchmark Radar
+technical report (arXiv:2609.11115). Work that uses the benchmark level
+classification must also cite Benchmarks' First Exam (arXiv:2612.02337).
+Commercial use, resale, redistribution in bulk, and automated scraping require
+a written license from Koutian Wu. Third-party benchmark metadata and source
+material retain their original terms; see the
 [third-party notices](https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE-CONTENT.md#third-party-notices).
 The technical report and Benchmark Radar's original editorial content are under
 CC BY-NC-SA 4.0, as stated in the

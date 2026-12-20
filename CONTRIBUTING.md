@@ -14,6 +14,14 @@ follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 | Earn points | [`docs/contributor-points.md`](docs/contributor-points.md) |
 | Work as an AI agent | [`AGENTS.md`](AGENTS.md) |
 
+## License of your contribution
+
+Code you contribute is licensed under the [MIT License](LICENSE). Data you
+contribute (model cards, benchmarks, scores, catalog records) is licensed
+under the [Benchmark Radar Data Terms](LICENSE-CONTENT.md). By opening a PR,
+you also allow Koutian Wu to license that data to others, including for
+commercial use. Do not add data you are not allowed to share on these terms.
+
 ## Before you start a PR
 
 Answer these in the issue or PR, so reviewers can see who benefits:
