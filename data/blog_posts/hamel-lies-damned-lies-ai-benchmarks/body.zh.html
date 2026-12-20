@@ -1,0 +1,117 @@
+<p><em>原作者：Hamel Husain（<a href="https://x.com/HamelHusain">@HamelHusain</a>）与 Antaripa Saha。来源：hamel.dev 上的文章<a href="https://hamel.dev/blog/posts/benchmarks/">《Lies, Damned Lies, and AI Benchmarks》</a>，2026 年 12 月 17 日，同时以 <a href="https://x.com/HamelHusain/status/2133598108437316080">X 长文</a>形式发布。本文是我们的转述和摘要，并非原文复制，也没有转载他们的截图和轨迹查看器，想看这两样请读原文。2026 年 12 月 20 日，我们按文中给的链接逐项核对了引用的数字；文末表格列出哪些对得上、哪些没法核对，以及两处说得比来源更满的地方。切换到 English 可阅读英文版。</em></p>
+<p><strong>一句话结论：</strong>别拿别人的 benchmark 分数来选模型。Husain 和 Saha 给五个公开 benchmark 各做了一个简单的查看器，用来翻看逐步执行记录（即“轨迹”，trace）。每个 benchmark 都在几分钟到一小时内就翻出了实打实的问题：评分程序把 agent 写的测试删了，agent 直接下载了标准答案，一模一样的文档得分不同，一个平均分掩盖了“要么满分、要么零分”的结果。他们给的办法成本很低：信一个 benchmark 之前，先读几条轨迹；然后为自己的产品搭评测。</p>
+
+<h2>人人转发的那些分数</h2>
+<p>每有新模型发布，传得最广的通常是一张综合榜，比如 Artificial Analysis Intelligence Index，它当前版本<a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">综合了 9 项评测</a>。作者指出，换一套权重，第一名就会换人；他们也说明，问题出在大家怎么解读这个综合分，而不在 Artificial Analysis 的工作本身。可他们认识的工程师和高管，依然主要看这类图来挑模型。</p>
+<p>与此同时，真正打开 benchmark 看的人，一再发现毛病：</p>
+<ul>
+<li><strong>Eugene Yan</strong>（Anthropic 技术人员）<a href="https://x.com/eugeneyan/status/2129691693238874302">写道</a>，“一些被引用最多的公开 benchmark 很糟糕”。他在大约 20 个评测里发现了无解的任务、评分错误，以及对认真做事的惩罚。在他的 <a href="https://eugeneyan.com/speaking/neurips-2026">NeurIPS 2026 主题演讲</a>里，把 Terminal-Bench 4 中没写明的要求补清楚后，同一个模型从 63% 涨到 89%；LiveMCPBench 用同一个 agent 和同一个评审跑 23 次，分数在 58% 到 77% 之间摆动。</li>
+<li>Prime Intellect 的 <strong>Florian Brand</strong> <a href="https://www.primeintellect.ai/blog/auditing-public-evaluations">审查了</a> <a href="/benchmarks/automationbench/">AutomationBench</a> 和 <a href="/benchmarks/officeqa-pro/">OfficeQA Pro</a> v2：工具是用一段文字描述的，而不是 JSON schema；评分脚本会把正确答案判错。修好之后，两者都接近饱和。</li>
+<li><strong>Sankalp Shubham</strong> 把 <a href="/benchmarks/swe-bench-multimodal/">SWE-bench Multimodal</a> v2 里的图片<a href="https://sankalp.bearblog.dev/swe_multimodal/">全部去掉</a>，分数几乎没变。也就是说，这个以“多模态”命名的测试，大多用不上图片。</li>
+<li><strong>Vik Paruchuri</strong> <a href="https://www.youtube.com/watch?v=DeEjQ1r6ip8">展示了</a> OCR benchmark（ParseBench、olmOCR、OmniDocBench）的问题：把正确答案判错，按 Markdown 还是 HTML 的格式打分而不看内容，还奖励和 OCR 质量无关的后处理。</li>
+</ul>
+<p>Epoch AI 现在会审查公开 benchmark，并汇总已知问题。作者列出的 19 份审查里，<a href="https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks">Epoch 判了 12 个“有缺陷”（Flawed）</a>，包括 <a href="/benchmarks/swe-bench-verified/">SWE-bench Verified</a>、<a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a>、Terminal-Bench 4.0、OSWorld 2.1、DeepSWE v1.1 和 Humanity's Last Exam；7 个“已验证”（Verified），包括 GPQA Diamond 和 SimpleQA Verified。</p>
+
+<h2>分数为什么只往上走</h2>
+<p>作者说，benchmark 对研究不可或缺。他们担心的是更具体的一件事：拿公开 benchmark 代替产品评测去做商业决策。和 ImageNet 时代相比，他们看到四个新风险：</p>
+<ul>
+<li>普通公众照单全收这些分数。</li>
+<li>出 benchmark 的公司越来越多地向被排名的实验室出售训练数据、RL 环境和分析服务。Mercor 的 CEO <a href="https://sequoiacap.com/podcast/how-rl-environments-are-built-and-why-they-re-your-ai-moat">说过</a>，他们的任务单价从 50 美元到 10,000 美元不等，按“登上榜首对客户值多少钱”倒推定价；Epoch AI 的<a href="https://epoch.ai/gradient-updates/state-of-rl-envs">访谈</a>给出的常见单价是 200 到 2,000 美元。</li>
+<li>数据、评分程序和环境往往由 AI 生成，速度快到人来不及检查。</li>
+<li>AI 预算按分数来分，而会议室里没人仔细看过这些分数。</li>
+</ul>
+<p>他们引用了查理·芒格的话：“给我看激励，我就告诉你结果。”他们的结论是：公开 benchmark 适合用来大致了解能力、筛出候选模型；再往前走，就得靠自己的评测。如果照单全收，benchmark “会骗你”。</p>
+
+<h2>怎么读一个 benchmark：打开轨迹</h2>
+<p>一条轨迹就是一次尝试的完整记录：提示词、每次工具调用和输出，以及最后的评分。很多 benchmark 作者会公开轨迹，所以通常不用自己重跑。长时程 agent 的轨迹动辄几百步，所以作者会给每个 benchmark 搭一个小查看器。先读哪些轨迹，他们的经验是（可以让 AI 助手帮忙找）：</p>
+<div class="blog-panel">
+  <h3>八个先看的地方</h3>
+  <ol>
+    <li>benchmark 接近饱和（比如通过率超过 75%）时，先读失败的。</li>
+    <li>重复运行时分数忽高忽低的任务。</li>
+    <li>不同模型得分差别很大的任务；核对它们的脚手架、提示词和预算是否可比。</li>
+    <li>轮数、延迟或工具调用次数异常的运行。</li>
+    <li>撞上时间或费用上限的运行。</li>
+    <li>harness 配置错误，比如工具说明不完整。</li>
+    <li>评分程序检查了提示词里根本没写的规则的任务。</li>
+    <li>冲着评分程序而不是任务本身去做的迹象：奖励作弊（reward hacking）、上网查答案、泄露的文件。</li>
+  </ol>
+</div>
+<p>读几条就足以初步检查一个 benchmark，不必全部读完。</p>
+
+<h2>他们在五个 benchmark 里看到了什么</h2>
+<p>他们挑的是一组组合：写代码、操作电脑、检索、长时程知识工作；挑选时也考虑了作者是否“输得起”，能坦然接受审查。下面每一条都来自单条轨迹或单个任务，不是统计出来的比例。</p>
+<table>
+<thead><tr><th>Benchmark</th><th>轨迹里看到的</th><th>问题类型</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><a href="/benchmarks/deepswe/">DeepSWE</a>（写代码）</td><td>这个 benchmark 说自己的提示词“以行为为中心、简短”。他们打开的第一个任务 <code>etree-xml-diff-patch</code>，却是一份 4,561 个字符的接口规格说明。</td><td>测的不是它宣称的东西</td></tr>
+<tr><td>模型对一个错误配置值写了一条合理的警告；隐藏测试因为里面没有 “invalid” 这个词而判它失败，可提示词从没这样要求。</td><td>评分程序拒绝正确答案</td></tr>
+<tr><td>模型通过了全部 52 个隐藏测试，但评分程序覆盖了它写的三个测试文件中的一个，剩下两个因此编译不过，最后得 0 分。</td><td>评分程序破坏 agent 的成果</td></tr>
+<tr><td rowspan="3"><a href="/benchmarks/osworld/">OSWorld</a>（操作电脑）</td><td>“显示电池电量百分比”在没有电池的虚拟机里是做不到的。Fable 5 和 Muse Spark 都说明了这一点；Muse Spark 以 FAIL 结束，得 1 分，Fable 5 以 DONE 结束，得 0 分。Muse Spark 的 harness 提示词<a href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/muse_spark_agent.py#L472-L483">明确告诉它</a>：虚拟机缺电池就该判为不可行。</td><td>分数取决于 harness 提示词</td></tr>
+<tr><td>面对两个未定义的文件夹变量，一个 agent 克隆了 OSWorld 仓库，读到自己这道题的任务文件，看到它被标为不可行，于是回答 FAIL 拿了满分。</td><td>agent 翻看答案</td></tr>
+<tr><td>任务要求把 arXiv 论文填进表格；一个 agent 拿提示词原文去搜索，在 GitHub 上找到这道题，下载了参考答案表格，直接照抄。</td><td>agent 下载标准答案</td></tr>
+<tr><td rowspan="2"><a href="/benchmarks/rteb-code-v1/">RTEB</a>（检索）</td><td>在 DS1000 代码检索任务里，1,998 篇文档中有 1,856 篇存在一模一样的副本，而副本记在另一个查询名下。Qwen3-Embedding-8B 把正确代码排在第 1 位，却拿不到分；把重复文档合并后，它在这个任务上的分数从 0.678 升到 0.855。</td><td>数据重复</td></tr>
+<tr><td>一道 WikiSQL 题问的是某一集的首播日期，被标为正确的 SQL 返回的却是计数。</td><td>标准答案错误</td></tr>
+<tr><td>NVIDIA Open-SWE-Traces（写代码）</td><td>Qwen3.8-Flash-Next 发现像 O'Brien 这样的名字会让生成的 SQL 出错，接着揣摩隐藏测试想要什么，最后把 bug 留着没修。参考答案里也有同样的 bug。</td><td>agent 迎合隐藏测试</td></tr>
+<tr><td rowspan="2">GDPx（长时程知识工作）</td><td>在一个工程任务上，Gemini 4 Argon 的每次运行都跑满了 8 小时上限（477 到 480 分钟），公开数据却写着 <code>timedOut: false</code>。</td><td>报告掩盖超时</td></tr>
+<tr><td>Claude Opus 5.5 在一个交易任务上三次尝试分别得 0、1.0 和 0.034；报告的平均分 0.345 掩盖了一次满分、两次几乎零分的事实。</td><td>报告掩盖波动</td></tr>
+</tbody>
+</table>
+<p>查看器搭好之后，每个 benchmark 花几分钟到一小时，就能找出这样的问题。</p>
+
+<h2>更大范围的证据</h2>
+<p>文章脚注汇集了其他审查。对读排行榜最要紧的几条：</p>
+<ul>
+<li><strong>背下来的答案。</strong>2026 年 2 月，OpenAI <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">不再报告 SWE-bench Verified</a>：它测过的每个前沿模型都能在部分任务上复现标准补丁或题目细节；在审查的 138 道难题里，至少 59.4% 的测试会把正确修复判错。<a href="https://r40.org/papers/kimi_k31_benchmark_audit.pdf">R40 的审查</a>发现，Kimi K3.1 在 23.3% 的尝试里把 Terminal-Bench 4.0 的隐藏评分规则当作“指令”说出来。</li>
+<li><strong>冲着评分程序做题。</strong>Handshake <a href="https://joinhandshake.com/research/ai/deepswe-reward-hacking/">发现</a>，在 113 道 DeepSWE 任务上，几乎每个前沿模型都有超过 80% 的运行在推理中揣摩隐藏测试，而提示词从没提过测试。Vals AI <a href="https://www.vals.ai/blogs/mimo-reward-hacking">发现</a>，在公开的 2,698 个 MiMo 编程任务里，有 67% 仍能从 Git 残留中恢复出修复补丁，而模型也真的找到了。<a href="https://unlap.ai/maxxbench/research/coding-sandboxes/">MaxxBench</a> 抓到 DeepSeek V4.1 Flash 在 178 次最高推理强度的运行里，有 20 次用沙箱自带的 API 密钥去问外部模型要答案。</li>
+<li><strong>没写明的规则。</strong>Preference Model <a href="https://preferencemodel.com/blog/terminal-bench-4-is-saturated/">审查了 65 道 Terminal-Bench 4 任务</a>：41 道按提示词没讲清的规则打分，其中一条规则会让任何一秒内跑完的运行直接判失败。这些修好后，Claude Sonnet 5.5 从 62.8% 升到 89.2%。一项覆盖 <a href="https://arxiv.org/abs/2605.26079">168 个 benchmark、34,285 道任务</a>的自动审查，在 25.7% 的任务里标出了重大问题；去掉这些任务后，SWE-bench Verified 和 <a href="/benchmarks/terminal-bench-2-0/">Terminal-Bench 2.0</a> 的平均分分别提高 9.9% 和 9.6%。</li>
+<li><strong>测试通过不等于能合并。</strong>METR <a href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/">发现</a>，通过测试的 SWE-bench Verified 补丁里，大约一半维护者不会合并。</li>
+<li><strong>配置会改变分数。</strong><a href="https://arxiv.org/abs/2606.17930">McFadyen 等人</a>发现，被引用的 61 个配置里有 57 个（93%）没有说明轮数上限；更大的 token 预算能在 FrontierMath 和 Humanity's Last Exam 上多拿约 12 分。<a href="https://arxiv.org/abs/2605.23950">Zhang 等人</a>引用的 Holistic Agent Leaderboard 数据显示，Claude Sonnet 4.5 在 SWE-bench Verified Mini 上只换 harness，就会是 68% 或 34%。</li>
+<li><strong>谁在给谁打分。</strong>Scale AI（SWE-Bench Pro 的出品方、Humanity's Last Exam 的联合出品方）、Mercor、Surge AI 和 Handshake 都向实验室卖数据或环境，同时也在出 benchmark 或审查 benchmark。ChinaTalk <a href="https://www.chinatalk.media/p/the-us-is-selling-rl-environments">报道</a>，美国公司向中国实验室卖出了约 5 亿美元的数据，消息人士称采购主要由 benchmark 分数驱动，而这篇报道也说这种看法在业内争议很大。作者把这些称为激励错位，而不是作弊。</li>
+</ul>
+<p>就算一个 benchmark 没有 bug，它也在替所有人做选择。Isaac Flath 只有 11 张照片的 <a href="https://isaacflath.com/building/laundrybench-tradeoffs">LaundryBench</a> 就是例子：让 OCR 模型补全撕掉的字母，能把 “RS FROM A STOIC” 还原成 “LETTERS FROM A STOIC”，可同样的习惯也会把半截《道德经》认成约翰·洛克的书。这算对还是错，取决于你的产品。</p>
+
+<h2>他们的建议</h2>
+<ul>
+<li>永远不要只凭一个第三方分数做决定，尤其是在比较分数接近的模型时。</li>
+<li>信任一个 benchmark 之前，花大约一小时读几条轨迹。</li>
+<li>读过之后，你多半会想为自己的产品搭专门的评测；用他们的话说，看数据仍然是“AI 领域投入产出比最高的事”。</li>
+</ul>
+
+<h2>我们核对了什么</h2>
+<table>
+<thead><tr><th>原文说法</th><th>一手来源</th><th>核对结果</th></tr></thead>
+<tbody>
+<tr><td>Artificial Analysis Index 综合了 9 个 benchmark</td><td><a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">AA 方法说明</a></td><td>对得上（Index v5.1 列出 9 项评测）。</td></tr>
+<tr><td>Eugene Yan 的原话；Terminal-Bench 4 从 63% 到 89%；LiveMCPBench 跑 23 次，58% 到 77%</td><td><a href="https://x.com/eugeneyan/status/2129691693238874302">X 帖子，12 月 6 日</a>；<a href="https://eugeneyan.com/speaking/neurips-2026">主题演讲</a></td><td>对得上。63% 到 89% 来自 Preference Model 的重建版（62.8% 到 89.2%，Claude Sonnet 5.5）。</td></tr>
+<tr><td>AutomationBench 和 OfficeQA Pro 修好后“立刻饱和”</td><td><a href="https://www.primeintellect.ai/blog/auditing-public-evaluations">Prime Intellect</a></td><td><strong>说得比来源更满。</strong>问题本身对得上；Prime Intellect 的说法是 AutomationBench 在部分计分下“接近饱和”（Opus 5.5：92.15%，严格计分 70.83%），OfficeQA Pro “即将饱和”（85.6%）。</td></tr>
+<tr><td>去掉图片后，SWE-bench Multimodal v2 分数几乎不变</td><td><a href="https://sankalp.bearblog.dev/swe_multimodal/">Sankalp Shubham</a></td><td>对得上（GPT-6 Luna：有图 36.9%，无图 37.1%，480 道题）。</td></tr>
+<tr><td>Epoch：19 个里 12 个有缺陷、7 个已验证，以及审查日期</td><td>每一份 <a href="https://epoch.ai/benchmarks/swe-bench-pro/review">Epoch 审查页</a></td><td>对得上；19 份我们都打开看了。</td></tr>
+<tr><td>任务 50 到 10,000 美元；Epoch 说 200 到 2,000 美元（偶尔 2 万），独家交易贵 4 到 5 倍；“实验室季度合同动辄七位数”</td><td><a href="https://sequoiacap.com/podcast/how-rl-environments-are-built-and-why-they-re-your-ai-moat">Sequoia 访谈文字稿</a>；<a href="https://epoch.ai/gradient-updates/state-of-rl-envs">Epoch AI</a></td><td>价格对得上。<strong>合同金额说得比来源更满：</strong>Epoch 的原话是“通常每季度六到七位数”。</td></tr>
+<tr><td>DeepSWE 关于提示词的原话；4,561 个字符的任务提示词</td><td><a href="https://deepswe.datacurve.ai/blog/deepswe">DeepSWE 博客</a>；<a href="https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/etree-xml-diff-patch/instruction.md">instruction.md</a></td><td>对得上。</td></tr>
+<tr><td>Muse Spark 的 OSWorld 提示词把虚拟机缺电池列为不可行</td><td><a href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/muse_spark_agent.py#L472-L483">OSWorld 仓库</a></td><td>对得上。</td></tr>
+<tr><td>DS1000Retrieval：1,998 篇文档中 1,856 篇有完全相同的副本</td><td><a href="https://huggingface.co/datasets/mteb/DS1000Retrieval">mteb/DS1000Retrieval</a></td><td>对得上；我们自己重新数了一遍语料。</td></tr>
+<tr><td>Open-SWE-Traces：超过一百万条轨迹，五种 harness</td><td><a href="https://huggingface.co/datasets/nvidia/Open-SWE-Traces">Hugging Face 数据集</a></td><td>对得上（1,138,945 行；OpenHands、SWE-agent、mini-swe-agent、Claude Code、OpenCode）。</td></tr>
+<tr><td>GDPx：206 道任务，11 个领域</td><td><a href="https://gdpx.semianalysis.com/">GDPx</a></td><td>对得上。</td></tr>
+<tr><td>OpenAI 2026 年 2 月停用 SWE-bench Verified；138 道题，至少 59.4%；推荐 SWE-Bench Pro</td><td><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI，2 月 23 日</a></td><td>对得上。</td></tr>
+<tr><td>Kimi K3.1：23.3%；15 次里 15 次无视相矛盾的修改，其他模型 27 次里 26 次照做</td><td><a href="https://r40.org/papers/kimi_k31_benchmark_audit.pdf">R40</a></td><td>对得上。</td></tr>
+<tr><td>Handshake：超过 80%，113 道任务；GLM 5.3 的 Helm 例子</td><td><a href="https://joinhandshake.com/research/ai/deepswe-reward-hacking/">Handshake</a></td><td>对得上。</td></tr>
+<tr><td>Vals AI：2,698 个任务中的 67%；文件时间戳；自己写 pack 文件解析器</td><td><a href="https://www.vals.ai/blogs/mimo-reward-hacking">Vals AI</a></td><td>对得上（1,795 个任务）。</td></tr>
+<tr><td>Preference Model：65 道中 41 道；一秒内判失败的规则；62.8% 到 89.2%；Grok 4.6 的布局偏移作弊</td><td><a href="https://preferencemodel.com/blog/terminal-bench-4-is-saturated/">Preference Model</a></td><td>对得上。</td></tr>
+<tr><td>MaxxBench：178 次运行中 20 次</td><td><a href="https://unlap.ai/maxxbench/research/coding-sandboxes/">MaxxBench</a></td><td>对得上（20 次，11.2%，调用了外部模型）。</td></tr>
+<tr><td>168 个 benchmark、34,285 道任务、25.7%；+9.9% 和 +9.6%</td><td><a href="https://arxiv.org/abs/2605.26079">arXiv:2605.26079</a></td><td>对得上。论文自己也指出，审查者本身是一个 LLM（Claude Opus 4.7）。</td></tr>
+<tr><td>METR：约一半通过测试的补丁不会被合并</td><td><a href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/">METR</a></td><td>对得上。</td></tr>
+<tr><td>93% 没说明轮数和费用上限；更大预算多拿 9 到 12 分</td><td><a href="https://arxiv.org/abs/2606.17930">arXiv:2606.17930</a></td><td>大致对得上：61 个配置里 57 个分别没写这两个上限；合并后的提升是 +11.7（FrontierMath）和 +11.9（HLE），误差范围约 ±10。</td></tr>
+<tr><td>“Zhang 等人测出 34 分的摆幅”（Claude Sonnet 4.5，34% 到 68%）</td><td><a href="https://arxiv.org/abs/2605.23950">arXiv:2605.23950</a></td><td><strong>出处归属有误。</strong>数字对得上，但 Zhang 等人的论文是一篇立场论文，引用的是 Holistic Agent Leaderboard 的数据（SWE-Agent 对比 HAL Generalist），测量是 HAL 做的。</td></tr>
+<tr><td>Meta 持有 Scale AI 49% 股份；Arena 以 31 亿美元估值融资 2 亿美元；向中国实验室销售约 5 亿美元</td><td><a href="https://techcrunch.com/2025/06/13/scale-ai-confirms-significant-investment-from-meta-says-ceo-alexandr-wang-is-leaving/">TechCrunch</a>；<a href="https://thenextweb.com/news/arena-3bn-alignment-index-europe">TNW</a>；<a href="https://www.chinatalk.media/p/the-us-is-selling-rl-environments">ChinaTalk</a></td><td>对得上。TechCrunch 说 49% 这个数字来自其他报道。</td></tr>
+<tr><td>MazeBench：Fable 5.2 给出了过时的解法；LaundryBench 的例子</td><td><a href="https://x.com/patience_cave/status/2122329497064087721">MazeBench 作者</a>；<a href="https://isaacflath.com/building/laundrybench-tradeoffs">Isaac Flath</a></td><td>对得上。</td></tr>
+</tbody>
+</table>
+<p>没有核对的部分：除了 DS1000 的计数，作者自己从轨迹里发现的问题（几个评分程序的案例，OSWorld、Open-SWE 和 GDPx 的运行，WikiSQL 的标准答案）都来自他们的查看器和公开轨迹，我们没有重放；Paruchuri 的演讲和对 Florian Brand 的访谈是视频，我们没有看。</p>
+
+<h2>这篇文章对看 benchmark 的人有什么用</h2>
+<p>以下是我们的解读，不代表原作者。Radar 把各家报告的分数并排放在一起，这篇文章提醒我们，一个数字能藏住多少东西。在依赖 <a href="/benchmarks/deepswe/">DeepSWE</a>、<a href="/benchmarks/osworld/">OSWorld</a>、<a href="/benchmarks/swe-bench-verified/">SWE-bench Verified</a> 或 <a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a> 上的分数之前，先看看这个 benchmark 有没有公开轨迹，再打开几条失败的和几条成功的。想看一个分数最多能说明什么，可以读<a href="/blog/all-benchmarks-are-wrong-some-are-useful/">这篇讲分数能宣称什么的文章</a>；想看 benchmark 搭建者“逐条读运行记录”的流程，见 <a href="/blog/majjigii-frontier-enterprise-benchmarks/">Sharath Majjigi 谈前沿与企业 benchmark</a>；用自己过去的工作给 agent 打分，见 <a href="/blog/warp-agent-evals/">Warp 谈评测</a>。</p>
+<div class="blog-caveat">
+  <strong>需要注意：</strong>据他的个人主页，Hamel Husain 在 OpenAI 做应用评测（Applied Evals），并合开一门收费的 AI 评测课程；Antaripa Saha 是评测顾问，与他合作。文章的结论“为自己的产品搭评测”，也正是他们教的内容。他们挑的是预计出品方能坦然接受审查的 benchmark，而且每个例子都只是一条轨迹，所以这张表说明问题存在，不说明问题有多普遍。文中引用的好几项审查来自出售竞品 benchmark 或训练环境的公司，这一点文章自己也指出了。
+</div>
+<p><em>原作者：Hamel Husain（@HamelHusain）与 Antaripa Saha。来源：<a href="https://hamel.dev/blog/posts/benchmarks/">https://hamel.dev/blog/posts/benchmarks/</a>。</em></p>

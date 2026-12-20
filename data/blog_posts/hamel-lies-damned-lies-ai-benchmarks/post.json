@@ -1,0 +1,20 @@
+{
+  "title": "Read the traces before you trust the score: Hamel Husain and Antaripa Saha on AI benchmarks, fact-checked",
+  "title_zh": "先读轨迹，再信分数：Hamel Husain 与 Antaripa Saha 谈 AI benchmark（附核对）",
+  "description": "In \"Lies, Damned Lies, and AI Benchmarks\", Hamel Husain and Antaripa Saha argue that you should not pick a model from somebody else's benchmark score. Reading traces from DeepSWE, OSWorld, RTEB, NVIDIA Open-SWE-Traces and GDPx, they found graders that reject or overwrite correct work, agents that fetch the answer key, duplicate and wrong answer keys, and averages that hide timeouts and variance. We summarize their eight rules for which traces to read and check the audits they cite against Epoch AI, OpenAI, Preference Model, Handshake, Vals AI, MaxxBench, R40, METR, the arXiv papers and the Hugging Face datasets.",
+  "published": "2026-12-20",
+  "tags": ["evaluation", "benchmark audits", "traces", "reward hacking", "DeepSWE", "OSWorld", "SWE-bench Verified", "Terminal-Bench"],
+  "sources": [
+    {"title": "Hamel Husain and Antaripa Saha, \"Lies, Damned Lies, and AI Benchmarks\" (hamel.dev), 2026-12-17", "url": "https://hamel.dev/blog/posts/benchmarks/"},
+    {"title": "Hamel Husain (@HamelHusain), X article version of the same post, 2026-12-17", "url": "https://x.com/HamelHusain/status/2133598108437316080"},
+    {"title": "Epoch AI, Benchmark Reviews: included benchmarks", "url": "https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks"},
+    {"title": "Eugene Yan, NeurIPS 2026 keynote on evals", "url": "https://eugeneyan.com/speaking/neurips-2026"},
+    {"title": "Prime Intellect (Florian Brand), Learnings from Auditing Public Evaluations", "url": "https://www.primeintellect.ai/blog/auditing-public-evaluations"},
+    {"title": "OpenAI, Why SWE-bench Verified no longer measures frontier coding capabilities, 2026-02-23", "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"},
+    {"title": "Preference Model, Terminal Bench 4 is saturated", "url": "https://preferencemodel.com/blog/terminal-bench-4-is-saturated/"},
+    {"title": "Handshake, DeepSWE reward hacking audit", "url": "https://joinhandshake.com/research/ai/deepswe-reward-hacking/"},
+    {"title": "Automated Benchmark Auditing for AI Agents and Large Language Models (arXiv:2605.26079)", "url": "https://arxiv.org/abs/2605.26079"},
+    {"title": "Stop Comparing LLM Agents Without Disclosing the Harness (arXiv:2605.23950)", "url": "https://arxiv.org/abs/2605.23950"},
+    {"title": "mteb/DS1000Retrieval (Hugging Face dataset)", "url": "https://huggingface.co/datasets/mteb/DS1000Retrieval"}
+  ]
+}
