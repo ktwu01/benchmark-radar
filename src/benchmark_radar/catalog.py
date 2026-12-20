@@ -49,11 +49,26 @@ ARTIFICIAL_ANALYSIS_KEY_PREFIX = "artificial-analysis"
 SOURCES = {
     LLM_STATS_SNAPSHOT_ID: (LLM_STATS_SOURCE, LLM_STATS_KEY_PREFIX),
     ARTIFICIAL_ANALYSIS_SNAPSHOT_ID: (ARTIFICIAL_ANALYSIS_SOURCE, ARTIFICIAL_ANALYSIS_KEY_PREFIX),
-    "claire_radar_2026-10-14": ("claire_radar", "claire-radar"),
     "benchmark_saturation_2026-11-04": ("benchmark_saturation", "benchmark-saturation"),
     "aider_2026-11-27": ("aider", "aider"),
     "mteb_2026-12-19": ("mteb", "mteb"),
 }
+# Sources a scheduled refresh re-exports (#1661). Each refresh renames the
+# snapshot after its crawl date, `claire_radar_2026-12-20`, so these are found
+# by the id before the date rather than listed one id at a time.
+REFRESHED_SOURCES = {
+    "claire_radar": ("claire_radar", "claire-radar"),
+}
+_DATED_SNAPSHOT_ID = re.compile(r"(?P<name>[a-z0-9_]+)_\d{4}-\d{2}-\d{2}")
+
+
+def snapshot_source(snapshot_id: str) -> tuple[str, str] | None:
+    """The (source, key prefix) a registered snapshot publishes under, if any."""
+    if snapshot_id in SOURCES:
+        return SOURCES[snapshot_id]
+    match = _DATED_SNAPSHOT_ID.fullmatch(snapshot_id)
+    return REFRESHED_SOURCES.get(match["name"]) if match else None
+
 
 _SLUG_STRIP = re.compile(r"[^a-z0-9]+")
 # Hosts that answer every http:// request with a permanent redirect to the same
@@ -585,9 +600,10 @@ def normalize_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
     rereading the CSVs.
     """
     snapshot_id = snapshot["id"]
-    if snapshot_id not in SOURCES:
+    descriptor = snapshot_source(snapshot_id)
+    if descriptor is None:
         raise CatalogError(f"snapshot {snapshot_id!r} has no source descriptor")
-    source, key_prefix = SOURCES[snapshot_id]
+    source, key_prefix = descriptor
 
     adapter = snapshot.get("catalog_adapter") or "identity"
     adapter_options = snapshot.get("adapter_options") or {}

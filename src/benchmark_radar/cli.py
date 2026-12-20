@@ -368,9 +368,9 @@ def main() -> None:
         from .benchmark_scores import DEFAULT_SCORES_PATH, load_scores
         from .catalog import (
             DEFAULT_OUTPUT_DIR,
-            SOURCES,
             build_benchmark_index,
             normalize_snapshot,
+            snapshot_source,
             write_benchmark_index,
             write_catalog,
         )
@@ -394,7 +394,7 @@ def main() -> None:
         normalized = [
             normalize_snapshot(snapshot)
             for snapshot in crawled["snapshots"]
-            if snapshot["id"] in SOURCES
+            if snapshot_source(snapshot["id"]) is not None
         ]
         normalized.append(
             normalize_reports(

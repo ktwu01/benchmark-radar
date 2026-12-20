@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""Refresh the registered Claire Radar snapshot from a newer upstream export (#1661).
+
+Exports Claire1217/benchmark-radar's ``data/benchmarks.json`` at one upstream
+commit with ``--carry-forward`` against the registered CSV, so a record the
+upstream rolling window no longer lists stays in the catalog byte for byte.
+Then it rewrites that snapshot's entry in ``data/leaderboard_snapshots.yml``:
+id, crawl time, description, file, hash, count and carried-forward cohorts.
+Every other line of the registry is left as it was, and the rewritten file is
+parsed back and compared field by field before anything is written.
+
+When the export matches the registered file byte for byte, nothing is written.
+
+    python scripts/refresh_claire_radar_snapshot.py benchmarks.json \\
+        --commit <upstream sha> --crawled-at <upstream commit time>
+
+Run ``python scripts/sync_benchmark_slugs.py`` afterwards to freeze slugs for
+new records.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import re
+import sys
+import textwrap
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import export_claire_radar_snapshot as exporter  # noqa: E402
+
+REGISTRY = Path("data/leaderboard_snapshots.yml")
+ADAPTER = "claire_radar_v1"
+UPSTREAM = "Claire1217/benchmark-radar"
+_COMMIT = re.compile(r"[0-9a-f]{40}")
+_CRAWLED_AT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
+
+
+def _read_rows(path: Path) -> list[dict[str, str]]:
+    csv.field_size_limit(1 << 30)
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _csv_bytes(rows: list[dict[str, str]]) -> bytes:
+    """The bytes export_claire_radar_snapshot.py writes for these rows."""
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=exporter.FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue().encode("utf-8")
+
+
+def _description(commit: str, upstream_count: int, carried_count: int) -> str:
+    return (
+        f"Immutable export of the complete Claire Radar benchmark corpus at upstream "
+        f"commit {commit} (data/benchmarks.json, {upstream_count:,} records), plus the "
+        f"{carried_count:,} records of earlier exports that the upstream rolling window "
+        "no longer lists, carried forward byte for byte by "
+        "scripts/export_claire_radar_snapshot.py --carry-forward. The original object "
+        "is embedded and hashed in each row. Review and display states remain "
+        "record-level provenance: accepted, deferred, excluded and unreviewed records "
+        "all remain inspectable. Exact source ids are retained; similar names are not "
+        "merged."
+    )
+
+
+def _block_end(lines: list[str], start: int, indent: int) -> int:
+    """The first line after ``start`` that is not blank and not indented past ``indent``."""
+    end = start + 1
+    while end < len(lines):
+        line = lines[end]
+        if line.strip() and len(line) - len(line.lstrip(" ")) <= indent:
+            break
+        end += 1
+    # Blank lines before the next key belong to the gap, not to this value.
+    while end > start + 1 and not lines[end - 1].strip():
+        end -= 1
+    return end
+
+
+def _key_line(lines: list[str], key: str, indent: int) -> int:
+    prefix = " " * indent + key + ":"
+    found = [index for index, line in enumerate(lines) if line.startswith(prefix)]
+    if len(found) != 1:
+        raise ValueError(f"expected one {key!r} line in the Claire Radar entry, found {len(found)}")
+    return found[0]
+
+
+def _rewrite_entry(text: str, old_id: str, values: dict[str, Any]) -> str:
+    """Rewrite the Claire Radar entry's refreshed fields, keeping every other line."""
+    lines = text.split("\n")
+    start = lines.index(f"  - id: {old_id}")
+    end = _block_end(lines, start, 2)
+    entry = lines[start:end]
+
+    entry[0] = f"  - id: {values['id']}"
+    for key in ("crawled_at", "benchmark_file", "benchmark_sha256", "benchmark_count"):
+        index = _key_line(entry, key, 4)
+        value = values[key]
+        entry[index] = f"    {key}: " + (json.dumps(value) if key == "crawled_at" else str(value))
+
+    index = _key_line(entry, "description", 4)
+    folded = textwrap.wrap(values["description"], width=74)
+    entry[index : _block_end(entry, index, 4)] = ["    description: >-"] + [
+        f"      {line}" for line in folded
+    ]
+
+    index = _key_line(entry, "carried_forward", 6)
+    cohorts = []
+    for cohort in values["carried_forward"]:
+        cohorts += [
+            f"        - from_snapshot: {cohort['from_snapshot']}",
+            f"          crawled_at: {json.dumps(cohort['crawled_at'])}",
+            "          benchmark_ids:",
+            *(f"            - {json.dumps(source_id)}" for source_id in cohort["benchmark_ids"]),
+        ]
+    entry[index + 1 : _block_end(entry, index, 6)] = cohorts
+
+    return "\n".join(lines[:start] + entry + lines[end:])
+
+
+def refresh(
+    document: dict[str, Any],
+    *,
+    commit: str,
+    crawled_at: str,
+    registry: Path = REGISTRY,
+) -> dict[str, Any] | None:
+    """Write the refreshed snapshot and registry entry; None when nothing changed."""
+    if not _COMMIT.fullmatch(commit):
+        raise ValueError(f"--commit must be a full 40-character sha, got {commit!r}")
+    if not _CRAWLED_AT.fullmatch(crawled_at):
+        raise ValueError(f"--crawled-at must look like 2026-12-20T16:09:55Z, got {crawled_at!r}")
+    datetime.fromisoformat(crawled_at.replace("Z", "+00:00"))
+
+    text = registry.read_text(encoding="utf-8")
+    snapshots = yaml.safe_load(text)["snapshots"]
+    entries = [entry for entry in snapshots if entry.get("catalog_adapter") == ADAPTER]
+    if len(entries) != 1:
+        raise ValueError(f"expected one {ADAPTER} snapshot in {registry}, found {len(entries)}")
+    entry = entries[0]
+    if crawled_at < entry["crawled_at"]:
+        raise ValueError(
+            f"upstream commit time {crawled_at} is older than the registered "
+            f"crawl {entry['crawled_at']}"
+        )
+
+    data_dir = registry.parent
+    old_file = data_dir / entry["benchmark_file"]
+    previous = _read_rows(old_file)
+    exported = exporter.export_rows(document)
+    upstream_ids = {row["benchmark_id"] for row in exported}
+    rows = exporter.carry_forward(exported, previous)
+    payload = _csv_bytes(rows)
+    digest = hashlib.sha256(payload).hexdigest()
+    if digest == entry["benchmark_sha256"]:
+        return None
+
+    carried_ids = {row["benchmark_id"] for row in rows} - upstream_ids
+    options = entry.get("adapter_options") or {}
+    already_carried = {
+        source_id
+        for cohort in options.get("carried_forward") or []
+        for source_id in cohort["benchmark_ids"]
+    }
+    cohorts = exporter.update_cohorts(
+        options.get("carried_forward") or [],
+        upstream_ids,
+        carried_ids,
+        from_snapshot=entry["id"],
+        crawled_at=entry["crawled_at"],
+    )
+    day = crawled_at[:10]
+    values = {
+        "id": f"claire_radar_{day}",
+        "crawled_at": crawled_at,
+        "description": _description(commit, len(upstream_ids), len(carried_ids)),
+        "benchmark_file": f"leaderboard_snapshots/claire_radar_benchmarks_{day}.csv",
+        "benchmark_sha256": digest,
+        "benchmark_count": len(rows),
+        "carried_forward": cohorts,
+    }
+    new_text = _rewrite_entry(text, entry["id"], values)
+
+    # The text edit must change exactly the refreshed fields and nothing else.
+    expected = [
+        {
+            **item,
+            **{key: value for key, value in values.items() if key != "carried_forward"},
+            "adapter_options": {**options, "carried_forward": cohorts},
+        }
+        if item is entry
+        else item
+        for item in snapshots
+    ]
+    if yaml.safe_load(new_text)["snapshots"] != expected:
+        raise ValueError(f"rewriting {registry} would change more than the Claire Radar entry")
+
+    new_file = data_dir / values["benchmark_file"]
+    new_file.write_bytes(payload)
+    if new_file.resolve() != old_file.resolve():
+        old_file.unlink()
+    registry.write_text(new_text, encoding="utf-8", newline="\n")
+
+    before = {row["benchmark_id"]: row["record_sha256"] for row in previous}
+    return {
+        "id": values["id"],
+        "previous_id": entry["id"],
+        "commit": commit,
+        "crawled_at": crawled_at,
+        "upstream": len(upstream_ids),
+        "added": sorted(upstream_ids - set(before)),
+        "updated": sum(
+            1
+            for row in exported
+            if row["benchmark_id"] in before and before[row["benchmark_id"]] != row["record_sha256"]
+        ),
+        "newly_carried": sorted(carried_ids - already_carried),
+        "carried": len(carried_ids),
+        "total": len(rows),
+        "previous_total": len(previous),
+    }
+
+
+def summary_markdown(result: dict[str, Any]) -> str:
+    upstream_url = f"https://github.com/{UPSTREAM}/tree/{result['commit']}"
+    lines = [
+        f"Refreshes the Claire Radar snapshot from `{result['previous_id']}` to "
+        f"`{result['id']}`: upstream [{UPSTREAM}@{result['commit'][:7]}]({upstream_url}), "
+        f"committed {result['crawled_at']}.",
+        "",
+        "| | Records |",
+        "| --- | ---: |",
+        f"| Upstream lists | {result['upstream']:,} |",
+        f"| New since the last snapshot | {len(result['added']):,} |",
+        f"| Changed upstream | {result['updated']:,} |",
+        f"| Kept although upstream no longer lists them | {result['carried']:,} |",
+        f"| Snapshot total (was {result['previous_total']:,}) | {result['total']:,} |",
+    ]
+    if result["newly_carried"]:
+        lines += [
+            "",
+            f"Upstream stopped listing {len(result['newly_carried']):,} records this time. "
+            "They stay in the catalog with the crawl time they were last seen in.",
+        ]
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("source", type=Path, help="upstream data/benchmarks.json")
+    parser.add_argument("--commit", required=True, help="upstream commit the file was read at")
+    parser.add_argument("--crawled-at", required=True, help="that commit's time, UTC")
+    parser.add_argument("--registry", type=Path, default=REGISTRY)
+    parser.add_argument("--summary", type=Path, help="write a Markdown summary here")
+    args = parser.parse_args()
+
+    document = json.loads(args.source.read_text(encoding="utf-8"))
+    result = refresh(
+        document, commit=args.commit, crawled_at=args.crawled_at, registry=args.registry
+    )
+    if result is None:
+        print("Claire Radar snapshot unchanged; nothing written")
+        return
+    text = summary_markdown(result)
+    if args.summary:
+        args.summary.write_text(text, encoding="utf-8")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()

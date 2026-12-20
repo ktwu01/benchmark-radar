@@ -15,7 +15,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from benchmark_radar.benchmark_scores import DEFAULT_SCORES_PATH, load_scores
-from benchmark_radar.catalog import SOURCES, normalize_snapshot
+from benchmark_radar.catalog import normalize_snapshot, snapshot_source
 from benchmark_radar.catalog_dates import apply_benchmark_dates, load_benchmark_dates
 from benchmark_radar.catalog_opencompass import normalize_opencompass
 from benchmark_radar.catalog_overrides import (
@@ -38,7 +38,7 @@ def main() -> None:
     normalized = [
         normalize_snapshot(snapshot)
         for snapshot in crawled["snapshots"]
-        if snapshot["id"] in SOURCES
+        if snapshot_source(snapshot["id"]) is not None
     ]
     normalized.append(
         normalize_reports(
