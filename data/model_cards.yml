@@ -528,6 +528,17 @@ source_documents:
     published: 2024-03-31
     retrieved_at: 2026-12-19
 
+  # Table 2 of the paper that introduces ArtifactBench (#1285). The authors
+  # ran every method themselves on one 80/20 split per setting.
+  - id: artifactbench_paper_2605_16902v2
+    name: "ArtifactLinker: Linking Scientific Artifacts for Automatic State-of-the-Art Discovery (arXiv 2605.16902v2)"
+    publisher: ArtifactBench authors
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2605.16902v2
+    benchmarks: [artifactbench]
+    published: 2026-08-09
+    retrieved_at: 2026-12-20
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -9749,6 +9760,27 @@ benchmarks:
       (Table 8). Scores across these splits, subsets, or fine-tuned vs.
       zero-shot CoT protocols are not comparable, and constituent academic-exam
       sets such as ReClor and LogiQA may appear in LLM pretraining corpora.
+
+  - id: artifactbench
+    name: ArtifactBench
+    aliases: ["ArtifactBench", "ArtifactLinker: Linking Scientific Artifacts for Automatic State-of-the-Art Discovery"]
+    domain: ai_research
+    url: https://arxiv.org/abs/2605.16902
+    released: 2026-05-16
+    caveat: >-
+      A graph of 14,053 Hugging Face models, datasets, papers and codebases
+      with 51,337 relations, built from evaluation results reported in model
+      and dataset cards; the authors' audit of 100 sampled evaluation edges
+      found 4 with extraction or protocol errors. The recorded score is link
+      ranking MRR from the paper's Table 2: for each test dataset, ranking its
+      true models above roughly 10,000 other candidates. Each setting is one
+      80/20 split with no reported variance, and transductive (all nodes seen
+      in training) and inductive (test models held out) scores are not
+      comparable. The rows are link-prediction methods the authors ran
+      (heuristics, a reranker, GNN decoders on one shared GATv2 encoder), not
+      released frontier models. The paper's other tasks (link prediction,
+      attribute prediction and ranking, and agentic verification at 72.6% of
+      263 pairs) use other metrics and are not recorded here.
 
 model_cards:
   - id: openai_gpt_5_system_card

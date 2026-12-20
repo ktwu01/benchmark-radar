@@ -3296,6 +3296,7 @@ benchmarks:
   model-reports:arc_agi_3: arc-agi-3
   model-reports:arena_alignment_index: arena-alignment-index
   model-reports:arena_hard: arena-hard-2
+  model-reports:artifactbench: artifactbench
   model-reports:arxivmath: arxivmath-2
   model-reports:asi_bench: asi-bench-2
   model-reports:atrex_bench: atrex-bench-2
