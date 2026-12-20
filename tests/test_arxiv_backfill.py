@@ -6,7 +6,9 @@ from pathlib import Path
 import yaml
 
 from benchmark_radar import pipeline
+from benchmark_radar.briefing import _evidence_records
 from benchmark_radar.cli import load_config
+from benchmark_radar.daily_top import briefing_items
 from benchmark_radar.models import RadarItem
 from benchmark_radar.pipeline import run_pipeline
 from benchmark_radar.sources import load_reviewed_arxiv_backfill
@@ -109,6 +111,7 @@ def test_bad_rows_are_skipped_with_a_warning_and_the_rest_load(tmp_path):
         _row("2603.00003", title=""),
         _row("2603.00004", requested_in=None),
         _row("2603.00005", stars=10),  # unknown field
+        _row(2603.00006),  # unquoted: YAML reads it as a float
         "not a mapping",
     ]
 
@@ -191,3 +194,85 @@ def test_a_relative_path_resolves_beside_the_config_file(tmp_path, monkeypatch):
     assert config["sources"]["arxiv"]["reviewed_backfill"] == str(
         tmp_path / "data" / "arxiv_backfill.yml"
     )
+
+
+def test_an_unquoted_id_is_skipped_with_a_hint(tmp_path):
+    path = tmp_path / "arxiv_backfill.yml"
+    path.write_text(
+        "records:\n"
+        "  - id: 2602.16763\n"
+        "    url: https://arxiv.org/abs/2602.16763\n"
+        "    title: When AI Benchmarks Plateau\n"
+        "    published_at: '2026-02-18'\n"
+        "    updated_at: '2026-08-06'\n"
+        "    abstract_excerpt: We analyze benchmark saturation.\n"
+        "    requested_in: https://github.com/ktwu01/benchmark-radar/issues/585\n",
+        encoding="utf-8",
+    )
+
+    items, warnings = load_reviewed_arxiv_backfill(path, now=NOW)
+
+    assert items == []
+    assert len(warnings) == 1
+    assert "quoted" in warnings[0]
+
+
+def test_an_unexpected_loader_error_does_not_fail_the_required_source(tmp_path, monkeypatch):
+    def explode(path, *, now):
+        raise AttributeError("boom")
+
+    monkeypatch.setattr(pipeline, "load_reviewed_arxiv_backfill", explode)
+    monkeypatch.setitem(pipeline.SOURCE_FETCHERS, "arxiv", lambda c, s, n: [_live()])
+
+    run = run_pipeline(_config(_write(tmp_path, [_row()])), NOW)
+
+    [health] = run.health
+    assert health.ok
+    assert "Reviewed backfill skipped" in (health.error or "")
+    assert [item.source_id for item in run.items] == ["2612.00001"]
+
+
+def _evidence(identifier, title, *, backfill):
+    return {
+        "source": "arXiv",
+        "source_id": identifier,
+        "title": title,
+        "url": f"https://arxiv.org/abs/{identifier}",
+        "summary": "We release a benchmark.",
+        "categories": ["benchmark"],
+        "event_kind": "discovered" if backfill else "released",
+        "parser_version": "arxiv-backfill/1" if backfill else "arxiv-rss/1",
+        "total_score": 90 if backfill else 10,
+    }
+
+
+def test_the_briefing_never_reads_a_backfilled_paper_as_new_today():
+    backfilled = _evidence("2602.16763", "When AI Benchmarks Plateau", backfill=True)
+    new = _evidence("2612.00001", "A New Benchmark", backfill=False)
+
+    selected = _evidence_records([{"date": "2026-12-21", "evidence_items": [backfilled, new]}])
+
+    assert [item["source_id"] for item in selected] == ["2612.00001"]
+
+
+def test_a_briefing_citation_of_a_backfilled_paper_takes_no_card():
+    backfilled = _evidence("2602.16763", "When AI Benchmarks Plateau", backfill=True)
+    new = _evidence("2612.00001", "A New Benchmark", backfill=False)
+    snapshot = {
+        "evidence_items": [backfilled, new],
+        "briefing": {
+            "generator": "openai-responses",
+            "bullets": [
+                "Saturation study. Evidence: E001. High confidence.",
+                "A new benchmark. Evidence: E002. High confidence.",
+            ],
+            "citations": [
+                {"id": "E001", "url": backfilled["url"], "title": backfilled["title"]},
+                {"id": "E002", "url": new["url"], "title": new["title"]},
+            ],
+        },
+    }
+
+    picked = briefing_items(snapshot)
+
+    assert [item["source_id"] for item, _ in picked] == ["2612.00001"]

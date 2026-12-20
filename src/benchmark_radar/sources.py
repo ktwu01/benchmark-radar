@@ -24,7 +24,7 @@ from .describe import (
     strip_title_echo,
 )
 from .http import get_json, get_text
-from .models import RadarItem, digest_evidence_version
+from .models import REVIEWED_BACKFILL_PARSER, RadarItem, digest_evidence_version
 from .priority_organizations import load_priority_github_organizations
 from .requested_repositories import load_requested_github_repositories
 
@@ -471,7 +471,10 @@ def _backfill_row_error(row: Any, *, seen: set[str], now: datetime) -> str | Non
     unknown = sorted(set(row) - _BACKFILL_FIELDS)
     if unknown:
         return f"has unknown field(s) {', '.join(unknown)}"
-    identifier = str(row.get("id") or "").strip()
+    if not isinstance(row.get("id"), str):
+        # An unquoted 2602.16763 loads as a float, and 2602.10000 as 2602.1.
+        return 'id must be a quoted string, e.g. "2602.16763"'
+    identifier = row["id"].strip()
     if not _ARXIV_NEW_STYLE_ID.fullmatch(identifier):
         return f"id {identifier!r} is not a bare arXiv id such as 2602.16763"
     if identifier in seen:
@@ -505,8 +508,9 @@ def load_reviewed_arxiv_backfill(path: Path, *, now: datetime) -> tuple[list[Rad
     file instead.
 
     Rows carry event_kind "discovered": the paper was found today, not released
-    today, so Latest releases, the daily share cards and the released-only trend
-    counts leave it out.
+    today, so Latest releases, the radar-score share cards and the released-only
+    trend counts leave it out. The model briefing and the cards drawn from it
+    skip it by its parser_version (models.is_reviewed_backfill).
     """
     try:
         payload = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -535,7 +539,7 @@ def load_reviewed_arxiv_backfill(path: Path, *, now: datetime) -> tuple[list[Rad
                 summary=" ".join(row["abstract_excerpt"].split()),
                 event_kind="discovered",
                 raw={"reviewed_backfill": {**row, "id": identifier}},
-                parser_version="arxiv-backfill/1",
+                parser_version=REVIEWED_BACKFILL_PARSER,
             )
         )
     return items, warnings

@@ -664,7 +664,10 @@ def _reviewed_arxiv_backfill(
     state and it is never re-added, so it does not count as fetched again on
     later days. A live feed item with the same id is newer evidence and wins.
     """
-    items, notes = load_reviewed_arxiv_backfill(Path(path), now=now)
+    try:
+        items, notes = load_reviewed_arxiv_backfill(Path(path), now=now)
+    except Exception as error:  # arXiv is required: the backfill must never fail it
+        return [], [f"Reviewed backfill skipped: {type(error).__name__}: {error}"]
     seen = set(state.get("arxiv", {})) | {item.source_id for item in live}
     added = [item for item in items if item.source_id not in seen]
     if added:
