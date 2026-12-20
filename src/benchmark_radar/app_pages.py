@@ -15,6 +15,9 @@ this module writes copies of it that differ in four ways:
   title, summary, social card text, and canonical URL;
 * a ``WebPage`` and ``BreadcrumbList`` block lands at the ``br:page-jsonld``
   marker, so a result can show where the page sits;
+* the homepage's ``Organization``, ``WebSite`` and ``Dataset`` blocks, between
+  the ``br:site-jsonld`` markers, are left out: they describe the project, and
+  the page says what it is in its own ``WebPage`` block (#1109);
 * the named view starts visible and Today starts hidden, or the named utility
   dialog starts open over Today;
 * the named view's heading, or the open sheet's title, is the page's one h1,
@@ -42,7 +45,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .app_seeds import utility_seeds, view_seeds
+from .app_seeds import utility_seeds, view_item_lists, view_seeds
 from .catalog_identity import load_equivalent_groups
 from .feed import SITE_URL
 from .model_scores import build_model_scores
@@ -56,6 +59,8 @@ UNLISTED_ROUTES = frozenset({"map", "rubric"})
 HEAD_SEO_OPEN = "<!-- br:head-seo -->"
 HEAD_SEO_CLOSE = "<!-- /br:head-seo -->"
 PAGE_JSONLD = "<!-- br:page-jsonld -->"
+SITE_JSONLD_OPEN = "<!-- br:site-jsonld -->"
+SITE_JSONLD_CLOSE = "<!-- /br:site-jsonld -->"
 HOME_NAV_ACTIVE = (
     '<button type="button" class="nav-active" data-view="today" '
     'aria-controls="today-view" aria-current="page">'
@@ -185,6 +190,22 @@ def _replace_between(document: str, open_marker: str, close_marker: str, body: s
     return f"{document[: start + len(open_marker)]}\n{body}    {document[end:]}"
 
 
+def _drop_site_jsonld(document: str) -> str:
+    """Leave out the homepage's own structured data, markers included."""
+    for marker in (SITE_JSONLD_OPEN, SITE_JSONLD_CLOSE):
+        found = document.count(marker)
+        if found != 1:
+            raise AppPageError(f"expected exactly one {marker} in site/index.html, found {found}")
+    start = document.index(SITE_JSONLD_OPEN)
+    end = document.index(SITE_JSONLD_CLOSE) + len(SITE_JSONLD_CLOSE)
+    if end < start:
+        raise AppPageError("br:site-jsonld markers are out of order in site/index.html")
+    # The line the open marker sits on goes too, so no blank line is left.
+    start = document.rfind("\n", 0, start) + 1
+    end = document.find("\n", end) + 1 or len(document)
+    return document[:start] + document[end:]
+
+
 def _head_seo(seo: dict[str, str]) -> str:
     title = esc(seo["title"])
     description = esc(seo["description"])
@@ -212,9 +233,28 @@ def _saturation_card(document: str) -> str:
     return document
 
 
-def _page_jsonld(label: str, seo: dict[str, str]) -> str:
+def _item_list_schema(canonical: str, name: str, items: list[tuple[str, str]]) -> dict[str, Any]:
+    """The benchmarks a view lists first, in order, each with its page (#1109)."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": f"{canonical}#items",
+        "name": name,
+        "numberOfItems": len(items),
+        "itemListElement": [
+            {"@type": "ListItem", "position": position, "name": title, "url": f"{SITE_URL}{path}"}
+            for position, (title, path) in enumerate(items, start=1)
+        ],
+    }
+
+
+def _page_jsonld(
+    label: str,
+    seo: dict[str, str],
+    item_list: tuple[str, list[tuple[str, str]]] | None = None,
+) -> str:
     canonical = f"{SITE_URL}{seo['canonical']}"
-    blocks = (
+    blocks: tuple[dict[str, Any], ...] = (
         webpage_schema(
             title=seo["title"],
             description=seo["description"],
@@ -227,6 +267,8 @@ def _page_jsonld(label: str, seo: dict[str, str]) -> str:
             canonical=canonical,
         ),
     )
+    if item_list:
+        blocks += (_item_list_schema(canonical, *item_list),)
     return "\n".join(
         f'    <script type="application/ld+json">{json_ld(block)}</script>' for block in blocks
     )
@@ -357,13 +399,15 @@ def render_app_page(
     view: str,
     seo: dict[str, str],
     seeds: dict[str, str],
+    item_list: tuple[str, list[tuple[str, str]]] | None = None,
 ) -> str:
     """Build one published page out of the dashboard document."""
     document = _replace_between(template, HEAD_SEO_OPEN, HEAD_SEO_CLOSE, _head_seo(seo))
+    document = _drop_site_jsonld(document)
     document = _replace_once(
         document,
         PAGE_JSONLD,
-        f"{PAGE_JSONLD}\n{_page_jsonld(VIEW_LABELS[view], seo)}",
+        f"{PAGE_JSONLD}\n{_page_jsonld(VIEW_LABELS[view], seo, item_list)}",
         what="page JSON-LD marker",
     )
     document = _open_on(document, view)
@@ -387,6 +431,7 @@ def render_utility_page(
 ) -> str:
     """Build a utility route as the original dashboard with its sheet open."""
     document = _replace_between(template, HEAD_SEO_OPEN, HEAD_SEO_CLOSE, _head_seo(seo))
+    document = _drop_site_jsonld(document)
     document = _replace_once(
         document,
         PAGE_JSONLD,
@@ -456,6 +501,7 @@ def write_app_pages(
         model_scores=model_scores,
         documents=documents,
     )
+    item_lists = view_item_lists(seed_dashboard, catalog_index)
     dialog_seeds = utility_seeds(dashboard)
     written: list[Path] = []
     published: list[str] = []
@@ -471,7 +517,8 @@ def write_app_pages(
         output.parent.mkdir(parents=True, exist_ok=True)
         staging = output.with_name("index.html.tmp")
         staging.write_text(
-            render_app_page(template, view, seo[view], seeds[view]), encoding="utf-8"
+            render_app_page(template, view, seo[view], seeds[view], item_lists.get(view)),
+            encoding="utf-8",
         )
         staging.replace(output)
         written.append(output)

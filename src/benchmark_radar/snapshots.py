@@ -23,6 +23,7 @@ from .benchmark_attention import merge_benchmark_attention
 from .benchmark_scores import DEFAULT_SCORES_PATH, load_scores, score_progression
 from .blog import write_blog
 from .corpus import (
+    ArtifactAliases,
     artifact_alias_map,
     build_corpus,
     exact_artifact_key,
@@ -1194,11 +1195,14 @@ def _attach_category_trends(days: list[dict[str, Any]]) -> None:
     """
     seen: dict[str, set[str]] = {}
     seen_any: set[str] = set()
-    records_seen: list[dict[str, Any]] = []
+    # Identity as of each day: the same map artifact_alias_map would build
+    # over every record seen so far, grown a day at a time so each record is
+    # parsed once rather than once per later day (#1660).
+    identity_so_far = ArtifactAliases()
     for index, day in enumerate(days):
         counts = day["category_counts_released"]
-        records_seen.extend(day["evidence_items"])
-        aliases = artifact_alias_map(records_seen)
+        identity_so_far.add(day["evidence_items"])
+        aliases = identity_so_far.aliases()
         # A later observation can bridge identifiers previously thought to be
         # separate. Reconcile cumulative sets from this day forward without
         # leaking that later knowledge into already-published historical days.

@@ -5,8 +5,10 @@ still needs its own crawlable URL. Each per-benchmark shard already answers the
 reader's questions about one benchmark, but only as JSON consumed by
 JavaScript. This module renders that same evidence as plain HTML, one page per
 slug, readable with JavaScript disabled. Every benchmark gets its own title,
-description, canonical URL, and structured data, and the sitemap publishes all
-of them.
+description, and structured data. Each page is its own canonical URL and is
+listed in the sitemap, except where several sources' pages are one reviewed
+benchmark: those name one primary page as canonical and only it is listed
+(#1105).
 
 The pages derive from the shards exactly as the shards derive from the crawl
 CSVs, so they are generated and gitignored, never committed. The build calls
@@ -25,6 +27,7 @@ import json
 import re
 import shutil
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -42,6 +45,7 @@ from .bfe import (
 )
 from .cards import benchmark_card_url
 from .catalog import ARTIFACT_KEYED_SOURCES, slugify
+from .catalog_slugs import legacy_benchmark_slugs
 from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
 from .feed import SITE_URL
 from .site_links import resource_link
@@ -55,6 +59,18 @@ SWE_GUIDE_PATH = "/guides/swe/"
 # Lowercase, digits, and the two separators the shard writers use. Nothing
 # else has ever appeared in a slug, and nothing else is safe in a URL.
 _SAFE_SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
+
+
+def benchmark_page_path(slug: Any) -> str | None:
+    """The path of `slug`'s benchmark page, or None when no page is written for it.
+
+    For views that link to benchmark pages (#1109): a page exists only for a
+    slug this module accepts, so a link is never made to one it would refuse.
+    """
+    if isinstance(slug, str) and _SAFE_SLUG.fullmatch(slug):
+        return f"/benchmarks/{slug}/"
+    return None
+
 
 _DESCRIPTION_LIMIT = 160
 
@@ -100,6 +116,9 @@ _CONTAINER_MONOREPOS = frozenset(
     }
 )
 _DOCUMENT_LIMIT = 12
+# 95% of the records that carry authors list 16 or fewer; the longest lists 379.
+# Past the limit the fact names how many more the paper lists (#1108).
+_AUTHOR_LIMIT = 16
 
 _DIR_DESCRIPTION = (
     "Every benchmark in the Benchmark Radar catalog, each with its own page "
@@ -210,14 +229,16 @@ class CatalogContext:
     A page cannot link to its neighbours without knowing who they are, which
     is the internal linking that lets a crawler reach a benchmark nobody links
     to from outside. (Titles no longer carry the source for a shared name:
-    #1101 keeps the importer on the page instead; #1105 tracks consolidating
-    same-benchmark pages.)
+    #1101 keeps the importer on the page instead; `primary_by_slug` points the
+    pages of one reviewed benchmark at one canonical page, #1105.)
     """
 
     by_category: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
     by_artifact: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
     # BFE 1.0 labels keyed by exact record key (bfe.labels_by_record).
     bfe_labels: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Every page of a consolidated `equivalent` group -> its group's primary page.
+    primary_by_slug: dict[str, str] = field(default_factory=dict)
 
 
 def _source_label(record: dict[str, Any]) -> str | None:
@@ -413,8 +434,56 @@ def _canonical(slug: str) -> str:
     return f"{SITE_URL}/benchmarks/{slug}/"
 
 
-def _forward_html(slug: str, name: str) -> str:
-    """A page at a record's former address that sends the reader to the record."""
+def _equivalent_siblings(shard: dict[str, Any]) -> list[dict[str, Any]]:
+    """The other records of this record's reviewed `equivalent` group."""
+    return [
+        sibling
+        for sibling in shard.get("siblings") or []
+        if sibling.get("relation") == "equivalent" and isinstance(sibling.get("slug"), str)
+    ]
+
+
+def primary_slugs(loaded: Iterable[tuple[str, dict[str, Any]]]) -> dict[str, str]:
+    """Each page of a reviewed `equivalent` group -> the group's primary page (#1105).
+
+    One benchmark reported by several sources has one page per source record,
+    and when every page named itself canonical, search engines saw the pages
+    compete for one query. Only a reviewed `equivalent` group in identity.yml
+    proves the pages describe one benchmark; a shared name does not, and
+    `variants` never do, so nothing else consolidates. The primary is the most
+    complete page: the most linked artifacts, then the most reported scores,
+    then the lowest record key, so the choice holds still between builds.
+    Every page stays served, linked and holding its own source's data; only
+    the primary is canonical and listed in the sitemap.
+    """
+    rank: dict[str, tuple[int, int, str]] = {}
+    groups: dict[str, set[str]] = {}
+    for slug, shard in loaded:
+        record = shard.get("record") or {}
+        rank[slug] = (
+            -len(_artifacts(record)),
+            -_score_count(shard.get("scores_by_source") or {}),
+            str(record.get("key") or slug),
+        )
+        siblings = _equivalent_siblings(shard)
+        if siblings:
+            groups[slug] = {slug, *(sibling["slug"] for sibling in siblings)}
+    primaries: dict[str, str] = {}
+    for slug, members in groups.items():
+        # A member without a page of its own cannot be canonical for anyone.
+        present = [member for member in members if member in rank]
+        if len(present) > 1:
+            primaries[slug] = min(present, key=rank.__getitem__)
+    return primaries
+
+
+def _forward_html(slug: str, name: str, canonical_slug: str | None = None) -> str:
+    """A page at a record's former address that sends the reader to the record.
+
+    Its canonical names the record's own canonical page, which for a
+    non-primary member of a reviewed group is the group's primary (#1105), so a
+    crawler is not sent through a second hop.
+    """
     target = f"/benchmarks/{slug}/"
     return f"""<!doctype html>
 <html lang="en">
@@ -422,7 +491,7 @@ def _forward_html(slug: str, name: str) -> str:
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={html.escape(target)}">
-<link rel="canonical" href="{html.escape(_canonical(slug))}">
+<link rel="canonical" href="{html.escape(_canonical(canonical_slug or slug))}">
 <title>{html.escape(name)} · Benchmark Radar</title>
 </head>
 <body>
@@ -453,6 +522,31 @@ def _saturation_index_fact(record: dict[str, Any]) -> tuple[str, str] | None:
     )
 
 
+def _names(record: dict[str, Any], key: str) -> list[str]:
+    return [str(item).strip() for item in record.get(key) or [] if str(item).strip()]
+
+
+def _name_list(names: list[str], limit: int) -> str:
+    """The first `limit` names, then how many more there are."""
+    shown = ", ".join(names[:limit])
+    rest = len(names) - limit
+    return f"{shown} and {rest} more" if rest > 0 else shown
+
+
+def _donor(record: dict[str, Any], field_name: str) -> str:
+    """The source whose card gave this record `field_name`, or "".
+
+    A record with no identity of its own can take one from a reviewed
+    equivalent (`identity_inheritance`, #262), so a borrowed value must never
+    read as this source's.
+    """
+    inheritance = record.get("identity_inheritance") or {}
+    if field_name not in (inheritance.get("fields") or []):
+        return ""
+    source = str(inheritance.get("donor_source") or "")
+    return SOURCE_LABELS.get(source, source.replace("_", " "))
+
+
 def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     facts: list[tuple[str, str]] = []
     publisher = _publisher_fact(record)
@@ -472,6 +566,11 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     institutions = [str(name) for name in record.get("institutions") or [] if str(name).strip()]
     if institutions:
         facts.append(("Institutions", " · ".join(institutions[:3])))
+    authors = _names(record, "authors")
+    if authors:
+        listed = _name_list(authors, _AUTHOR_LIMIT)
+        more = " (the paper lists them all)" if len(authors) > _AUTHOR_LIMIT else ""
+        facts.append(("Authors", f"{listed}{more}"))
     categories = _category_words(record)
     if categories:
         facts.append(("Evaluates", categories))
@@ -833,6 +932,129 @@ def _curation_status(record: dict[str, Any], context: CatalogContext) -> str:
     )
 
 
+def _evidence_link(url: str | None, label: str) -> str:
+    if not url:
+        return ""
+    return f' <a href="{_esc(url)}" rel="nofollow noopener">{_esc(label)}</a>'
+
+
+def _counted(count: int, noun: str) -> str:
+    return f"{count:,} {noun}" if count == 1 else f"{count:,} {noun}s"
+
+
+def _makers_answer(record: dict[str, Any]) -> str | None:
+    sentences: list[str] = []
+    authors = _names(record, "authors")
+    if authors:
+        on_arxiv = (record.get("authors_reference") or {}).get("basis") == "arxiv_metadata"
+        lead = "Its paper lists" if on_arxiv else "The record lists"
+        where = " on arXiv" if on_arxiv else ""
+        reference = record.get("authors_reference") or {}
+        sentences.append(
+            f"{lead} {_counted(len(authors), 'author')}{where}: {_esc(_name_list(authors, 3))}."
+            + _evidence_link(_http_url(reference.get("source_url")), "Author list")
+        )
+    institutions = _names(record, "institutions")
+    if institutions:
+        reference = record.get("institutions_reference") or {}
+        listed = _esc(_name_list(institutions, 3))
+        if reference.get("basis") == "openalex_linked_institutions":
+            sentence = f"OpenAlex links the paper to {listed}."
+        else:
+            sentence = f"Institutions on record: {listed}."
+        sentences.append(
+            sentence + _evidence_link(_http_url(reference.get("source_url")), "Institution source")
+        )
+    # A hub card's publisher is often not the benchmark's creator (#982), so it
+    # stays in the facts with its role and does not answer "who made it".
+    if _creator_publisher(record):
+        sentence = f"Publisher on record: {_esc(_publisher_fact(record) or '')}."
+        if not _donor(record, "publisher"):
+            sentence += _url_list(
+                "Reviewed evidence",
+                [
+                    _http_url(item.get("url"))
+                    for item in (record.get("identity_override") or {}).get("evidence") or []
+                    if isinstance(item, dict)
+                ],
+            )
+        sentences.append(sentence)
+    return " ".join(sentences) or None
+
+
+def _scores_answer(
+    name: str, record: dict[str, Any], scores_by_source: dict[str, Any]
+) -> str | None:
+    """How much score evidence is on record, counted, never ranked.
+
+    The model count is the catalog's own (`evidence_summary`, counted by source
+    model id): two configurations of one model are two entries, and a count
+    the catalog records as unknown is not stated. No date is given, because a
+    row's date is often the model's announcement, not the score's.
+    """
+    rows = _score_count(scores_by_source)
+    sources = sorted(source for source in scores_by_source if scores_by_source[source].get("rows"))
+    if not rows:
+        return None
+    answer = f"Benchmark Radar has {_counted(rows, 'reported score')} for {_esc(name)}"
+    models = (record.get("evidence_summary") or {}).get("model_count")
+    if isinstance(models, int) and not isinstance(models, bool) and models > 0:
+        answer += f", for {_counted(models, 'model')}"
+    answer += f", from {_esc(_join_words([SOURCE_LABELS.get(s, s) for s in sources]))}."
+    return f"{answer} Each one is listed above with a link to its evidence."
+
+
+def _shown_url(url: str) -> str:
+    """A URL without its scheme, so the reader sees what it points at."""
+    parts = urlsplit(url)
+    return (parts.hostname or "").removeprefix("www.") + parts.path.rstrip("/")
+
+
+def _url_list(label: str, urls: list[str | None]) -> str:
+    unique = [url for index, url in enumerate(urls) if url and url not in urls[:index]]
+    if not unique:
+        return ""
+    links = ", ".join(
+        f'<a href="{_esc(url)}" rel="nofollow noopener">{_esc(_shown_url(url))}</a>'
+        for url in unique
+    )
+    return f" {_esc(label)}: {links}."
+
+
+def _questions_section(name: str, record: dict[str, Any], scores_by_source: dict[str, Any]) -> str:
+    """The questions people search a benchmark for, answered from the record (#1108).
+
+    Every answer is a fact the shard holds, with the evidence link the shard
+    holds for it. A question the record cannot answer is left out, so a page
+    never says that something is unknown, and nothing here is written prose
+    about the benchmark. Where the paper, code and dataset are is already
+    answered by the links section, which lists each destination once.
+
+    A benchmark's size, languages, licence and release date are not asked. The
+    imported sizes, languages and licences can describe another dataset or
+    repository, and many dates are a repository's or a dataset upload's
+    creation, an update's paper, or a registry entry with no source; the facts
+    list shows the date as before, and none of these is answered as this
+    benchmark's until a review settles it (#1638).
+    """
+    candidates = (
+        (f"Who made {name}?", _makers_answer(record)),
+        (
+            f"How many scores are on record for {name}?",
+            _scores_answer(name, record, scores_by_source),
+        ),
+    )
+    answered = "".join(
+        f"<h3>{_esc(question)}</h3><p>{answer}</p>" for question, answer in candidates if answer
+    )
+    if not answered:
+        return ""
+    return (
+        f'<section class="record-questions"><h2>Questions about {_esc(name)}</h2>'
+        f"{answered}</section>"
+    )
+
+
 def _related_section(slug: str, record: dict[str, Any], context: CatalogContext) -> str:
     """Neighbouring benchmarks, ranked by the evidence they share, as real links.
 
@@ -883,6 +1105,41 @@ def _related_section(slug: str, record: dict[str, Any], context: CatalogContext)
     return f'<section><h2>{_esc(heading)}</h2><ul class="links">{items}</ul></section>'
 
 
+def _reported_by_section(slug: str, shard: dict[str, Any], context: CatalogContext) -> str:
+    """Every source's record of this one benchmark, each with a link (#1105).
+
+    Search engines are pointed at the group's primary page, so a reader who
+    arrives there, or anywhere else in the group, needs a way to every other
+    source's record. Scores stay on the page of the source that reported them.
+    """
+    primary = context.primary_by_slug.get(slug)
+    if primary is None:
+        return ""
+    record = shard.get("record") or {}
+    own = {**record, "slug": slug, "name": _text(record, "name") or slug}
+    members = [own] + [
+        sibling
+        for sibling in _equivalent_siblings(shard)
+        if context.primary_by_slug.get(sibling["slug"]) == primary
+    ]
+    members.sort(key=lambda member: (member["slug"] != primary, member["slug"]))
+    items = []
+    for member in members:
+        label = _artifact_origin(member) or _source_label(member)
+        suffix = f" · {_esc(label)}" if label else ""
+        name = _esc(str(member.get("name") or member["slug"]))
+        if member["slug"] == slug:
+            items.append(f'<li aria-current="page">{name}{suffix} (this page)</li>')
+        else:
+            items.append(f'<li><a href="{_canonical(member["slug"])}">{name}</a>{suffix}</li>')
+    return (
+        '<section id="reported-by"><h2>Reported by</h2>'
+        '<p class="caveat">The same benchmark as each source records it. '
+        "Each page keeps its own source's scores.</p>"
+        f'<ul class="links">{"".join(items)}</ul></section>'
+    )
+
+
 def _benchmark_cite_box(name: str, canonical: str, snapshot: str | None) -> str:
     """Cite this record (#1548), beside the scores a reader is most likely to quote."""
     return cite_box(
@@ -931,6 +1188,7 @@ def _page_html(
         f"<section>{_curation_status(record, context)}"
         f'<p class="lede">{_esc(overview)}</p>'
         f"<dl>{facts}</dl></section>"
+        f"{_reported_by_section(slug, shard, context)}"
         f"{_bfe_section(record, context)}"
         f"{_provenance_section(record)}"
         f"{_artifacts_section(name, artifacts)}"
@@ -938,6 +1196,7 @@ def _page_html(
         f"{_benchmark_cite_box(name, canonical, snapshot)}"
         f"{_documents_section(name, record)}"
         f"{_audits_section(name, record)}"
+        f"{_questions_section(name, record, scores_by_source)}"
         f"{_related_section(slug, record, context)}"
     )
     body = re.sub(
@@ -958,7 +1217,7 @@ def _page_html(
 <meta name="description" content="{_esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>{_esc(title)}</title>
-<link rel="canonical" href="{canonical}">
+<link rel="canonical" href="{_canonical(context.primary_by_slug.get(slug, slug))}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Benchmark Radar">
 <meta property="og:title" content="{_esc(title)}">
@@ -1070,10 +1329,20 @@ def _load_shard(path: Path) -> tuple[str, dict[str, Any]]:
 
 
 def benchmark_slugs(shard_dir: Path) -> list[str]:
-    """Stable sorted slugs of every shard, for the sitemap."""
+    """Stable sorted slugs of every page that is its own canonical, for the sitemap.
+
+    That is every shard except the non-primary pages of a consolidated
+    `equivalent` group (#1105), which name their primary as canonical.
+    """
     if not shard_dir.is_dir():
         return []
-    return sorted(path.stem for path in shard_dir.glob("*.json"))
+    paths = sorted(shard_dir.glob("*.json"))
+    # Only the sibling list matters here, so a shard is not validated as a
+    # page would be; one without siblings simply joins no group.
+    primaries = primary_slugs(
+        (path.stem, json.loads(path.read_text(encoding="utf-8"))) for path in paths
+    )
+    return sorted(path.stem for path in paths if primaries.get(path.stem, path.stem) == path.stem)
 
 
 def _is_calendar_date(value: str) -> bool:
@@ -1156,6 +1425,7 @@ def write_benchmark_pages(
         by_category=context.by_category,
         by_artifact=context.by_artifact,
         bfe_labels=labels_by_record(bfe_labels_path),
+        primary_by_slug=primary_slugs(loaded),
     )
 
     from .blog_shell import chrome_i18n_table, extract_site_chrome
@@ -1198,9 +1468,25 @@ def write_benchmark_pages(
                 continue
             (staging / former).mkdir(parents=True)
             (staging / former / "index.html").write_text(
-                _forward_html(slug, _text(shard.get("record") or {}, "name") or slug),
+                _forward_html(
+                    slug,
+                    _text(shard.get("record") or {}, "name") or slug,
+                    context.primary_by_slug.get(slug),
+                ),
                 encoding="utf-8",
             )
+    # Addresses from before the name-based slugs (#1537) forward too (#1106).
+    pages = [{**(shard.get("record") or {}), "slug": slug} for slug, shard in loaded]
+    current = {str(page["key"]): (page["slug"], page) for page in pages if page.get("key")}
+    for former, key in sorted(legacy_benchmark_slugs(pages).items()):
+        slug, record = current[key]
+        if (staging / former).exists():
+            continue
+        (staging / former).mkdir(parents=True)
+        (staging / former / "index.html").write_text(
+            _forward_html(slug, _text(record, "name") or slug, context.primary_by_slug.get(slug)),
+            encoding="utf-8",
+        )
 
     entries.sort(key=lambda item: (item[0].lower(), item[1]))
     (staging / "index.html").write_text(

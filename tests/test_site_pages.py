@@ -21,6 +21,7 @@ from benchmark_radar.site_pages import (
     write_benchmark_pages,
 )
 from benchmark_radar.site_seo import sitemap_tree
+from benchmark_radar.site_shell import SOURCE_LABELS
 
 
 def _shard(
@@ -450,6 +451,177 @@ def test_stated_saturation_index_reaches_the_visible_facts(tmp_path):
         in _page_text(output, "math-500")
     )
     assert "Saturation index (study)" not in _page_text(output, "alpha-bench")
+
+
+def _facts_block(page: str) -> str:
+    return page.split("<dl>")[1].split("</dl>")[0]
+
+
+def _questions_block(page: str) -> str:
+    """The questions section, found by its class so its wording stays free to change."""
+    return page.split('<section class="record-questions">')[1].split("</section>")[0]
+
+
+def _answers(page: str) -> list[str]:
+    """One string per answered question, in page order."""
+    return _questions_block(page).split("<h3>")[1:]
+
+
+def test_recorded_authors_reach_the_visible_facts_and_imported_licences_do_not(tmp_path):
+    """Authors the shard already held reach the page (#1108). An imported
+    licence can be another repository's or dataset's, so none is stated."""
+    shard = _shard("alpha-bench", "Alpha Bench")
+    shard["record"].update(
+        authors=["Ada Lovelace", "Alan Turing"],
+        openness={
+            "status": "open",
+            "code_license": "MIT",
+            "data_license": "CC-BY-4.0",
+            "evidence": ["https://example.org/reviewed-readme"],
+        },
+    )
+    output = _generated_pages(tmp_path, shard)
+    page = _page_text(output, "alpha-bench")
+    for value in ("Ada Lovelace", "Alan Turing"):
+        assert value in _facts_block(page)
+    for value in ("MIT", "CC-BY-4.0"):
+        assert value not in page
+
+
+def test_a_long_author_list_says_how_many_more_the_paper_lists(tmp_path):
+    shard = _shard("alpha-bench", "Alpha Bench")
+    shard["record"]["authors"] = [f"Author {index:03d}" for index in range(1, 41)]
+    output = _generated_pages(tmp_path, shard)
+    facts = _facts_block(_page_text(output, "alpha-bench"))
+    assert "Author 016" in facts
+    assert "Author 017" not in facts
+    assert re.search(r"\b24\b", facts)
+
+
+def test_questions_are_answered_from_the_record_with_its_evidence(tmp_path):
+    shard = _shard(
+        "alpha-bench",
+        "Alpha Bench",
+        released="2026-03-04",
+        scores=[
+            {"model_name": "Model A", "value": 1, "reported_date": "2026-04-01"},
+            {"model_name": "Model A", "value": 2, "reported_date": "2026-05-02"},
+            {"model_name": "Model B", "value": 3, "reported_date": "2026-06-03"},
+        ],
+    )
+    shard["record"].update(
+        authors=["Ada Lovelace", "Alan Turing", "Grace Hopper", "Edsger Dijkstra"],
+        authors_reference={
+            "basis": "arxiv_metadata",
+            "source_url": "https://arxiv.org/abs/2603.00001",
+        },
+        institutions=["Example University"],
+        institutions_reference={
+            "basis": "openalex_linked_institutions",
+            "source_url": "https://api.openalex.org/works/doi:10.48550/arxiv.2603.00001",
+        },
+        artifacts=[{"kind": "repo", "url": "https://github.com/example/alpha-bench/"}],
+        evidence_summary={"document_count": 1, "model_count": 7, "model_count_basis": "id"},
+    )
+    output = _generated_pages(tmp_path, shard)
+    makers, scores = _answers(_page_text(output, "alpha-bench"))
+    # Who made it: a count, the first three names, how many more, and both sources.
+    assert re.search(r"\b4\b", makers)
+    assert "Grace Hopper" in makers
+    assert "Edsger Dijkstra" not in makers
+    assert "Example University" in makers
+    assert 'href="https://arxiv.org/abs/2603.00001"' in makers
+    assert 'href="https://api.openalex.org/works/doi:10.48550/arxiv.2603.00001"' in makers
+    # Scores are counted, never ranked or dated: a row's date is often the
+    # model's announcement, not the score's.
+    assert re.search(r"\b3\b", scores)
+    assert "2026-0" not in scores
+    # The model count is the catalog's, not a count of the names in the rows.
+    assert re.search(r"\b7\b", scores)
+    assert not re.search(r"\b2 models?\b", scores)
+    # Where the code is stays with the links section, which lists it once.
+    assert "github.com/example/alpha-bench" not in _questions_block(
+        _page_text(output, "alpha-bench")
+    )
+
+
+def test_an_unknown_model_count_is_not_replaced_by_a_count_of_names(tmp_path):
+    """The catalog counts models by source id and records unknown as unknown (principle.md)."""
+    shard = _shard(
+        "alpha-bench",
+        "Alpha Bench",
+        scores=[{"model_name": "Model A", "value": 1}, {"model_name": "Model B", "value": 2}],
+    )
+    shard["record"]["evidence_summary"] = {"model_count": None, "model_count_basis": None}
+    output = _generated_pages(tmp_path, shard)
+    (scores,) = _answers(_page_text(output, "alpha-bench"))
+    assert re.search(r"\b2\b", scores)
+    # No number of models is given, whatever the sentence around it says.
+    assert not re.search(r"\d\s+models?\b", scores)
+
+
+def test_a_record_with_nothing_to_answer_has_no_questions_section(tmp_path):
+    output = _generated_pages(tmp_path, _shard("alpha-bench", "Alpha Bench"))
+    assert "record-questions" not in _page_text(output, "alpha-bench")
+
+
+def test_a_hub_card_publisher_does_not_answer_who_made_the_benchmark(tmp_path):
+    """A hub card's publisher is often not the creator (#982)."""
+    hub = _shard("alpha-bench", "Alpha Bench")
+    hub["record"]["publisher"] = {"name": "Hub Lab", "role": "hub_publisher"}
+    hub["record"]["authors"] = ["Ada Lovelace"]
+    maintainer = _shard("beta-bench", "Beta Bench")
+    maintainer["record"]["publisher"] = {"name": "Beta Lab", "role": "maintainer"}
+    output = _generated_pages(tmp_path, hub, maintainer)
+    assert "Hub Lab" not in _questions_block(_page_text(output, "alpha-bench"))
+    assert "Beta Lab" in _questions_block(_page_text(output, "beta-bench"))
+
+
+def test_a_reviewed_publisher_links_every_source_its_review_cited(tmp_path):
+    based = _shard("beta-bench", "Alpha Bench")
+    based["record"].update(
+        publisher={"name": "Beta Lab", "role": "maintainer"},
+        identity_override={
+            "evidence": [
+                {"anchor_type": "repo_readme", "url": "https://example.org/repo"},
+                {"anchor_type": "paper", "url": "https://example.org/paper"},
+                {"anchor_type": "paper", "url": "javascript:alert(1)"},
+            ]
+        },
+    )
+    output = _generated_pages(tmp_path, based)
+    (makers,) = _answers(_page_text(output, "beta-bench"))
+    assert "Beta Lab" in makers
+    assert 'href="https://example.org/repo"' in makers
+    assert 'href="https://example.org/paper"' in makers
+    assert "javascript:" not in makers
+
+
+def test_the_release_date_is_not_asked(tmp_path):
+    """Many catalog dates are a repository's or an upload's creation, an
+    update's paper, or a registry entry with no source, so the page states the
+    date in its facts, as before, and does not answer for it (#1638)."""
+    shard = _shard("alpha-bench", "Alpha Bench", released="2026-03-04")
+    shard["record"]["released_reference"] = {
+        "basis": "benchmark_release",
+        "source_url": "https://example.org/date-evidence",
+    }
+    output = _generated_pages(tmp_path, shard)
+    page = _page_text(output, "alpha-bench")
+    assert "2026-03-04" in _facts_block(page)
+    assert "record-questions" not in page
+
+
+def test_question_answers_escape_record_values(tmp_path):
+    shard = _shard("alpha-bench", "Alpha <b>Bench</b>")
+    shard["record"]["authors"] = ["<script>alert(1)</script>", '"><img src=x onerror=alert(2)>']
+    output = _generated_pages(tmp_path, shard)
+    page = _page_text(output, "alpha-bench")
+    assert "<script>alert(1)</script>" not in page
+    assert "<img src=x onerror" not in page
+    questions = _questions_block(page)
+    assert "<b>Bench</b>" not in questions
+    assert "Alpha &lt;b&gt;Bench&lt;/b&gt;" in questions
 
 
 def test_node_references_carry_their_own_type_so_they_resolve_off_the_homepage(tmp_path):
@@ -931,6 +1103,8 @@ def test_renamed_record_forwards_its_former_address_and_names_its_origin(tmp_pat
     shard = _shard("arxiv-2610-07423", "2D FET Bench", source="claire_radar")
     shard["record"]["key"] = "arxiv:2610.07423"
     shard["record"]["former_keys"] = ["claire-radar:2610.07423"]
+    # As normalize-catalog writes it (catalog_slugs.former_slugs, #1106).
+    shard["record"]["former_slugs"] = ["claire-radar-2610-07423"]
     output = _generated_pages(tmp_path, shard, _shard("alpha-bench", "Alpha Bench"))
 
     forward = _page_text(output, "claire-radar-2610-07423")
@@ -946,3 +1120,180 @@ def test_renamed_record_forwards_its_former_address_and_names_its_origin(tmp_pat
     assert "<dt>Source</dt><dd>arXiv</dd>" in page
     assert "Claire Radar" not in page.split("</header>", 1)[1]
     assert "<dt>Importer</dt>" in _page_text(output, "alpha-bench")
+
+
+def _equivalent(*shards: dict) -> None:
+    """Give each shard the sibling descriptors normalize-catalog writes for one group."""
+    for shard in shards:
+        shard["siblings"] = [
+            {
+                "key": other["record"]["key"],
+                "slug": other["record"]["slug"],
+                "name": other["record"]["name"],
+                "source": other["record"]["source"],
+                "relation": "equivalent",
+            }
+            for other in shards
+            if other is not shard
+        ]
+
+
+def _canonical_href(page: str) -> str:
+    return re.search(r'<link rel="canonical" href="([^"]+)">', page).group(1)
+
+
+def test_reviewed_equivalent_pages_share_one_canonical_and_one_sitemap_entry(tmp_path):
+    # Issue #1105: one benchmark, one page per source, one canonical. The
+    # primary is the member with the most linked artifacts.
+    mmlu = _shard("mmlu", "MMLU", source="model_reports")
+    mmlu["record"]["artifacts"] = [
+        {"kind": "paper", "url": "https://arxiv.org/abs/2009.03300"},
+        {"kind": "repo", "url": "https://github.com/hendrycks/test"},
+    ]
+    stats = _shard("llm-stats-mmlu", "MMLU", source="llm_stats", scores=[{"score": 90}] * 5)
+    stats["record"]["artifacts"] = [{"kind": "paper", "url": "https://arxiv.org/abs/2009.03300"}]
+    stats["record"]["former_keys"] = ["llm-stats:old-mmlu"]
+    hub = _shard("opencompass-498-mmlu", "MMLU", source="opencompass_hub")
+    _equivalent(mmlu, stats, hub)
+    # Equal artifacts: the member with more reported scores is primary.
+    ifeval = _shard("ifeval", "IFEval", source="model_reports")
+    stats_ifeval = _shard("llm-stats-ifeval", "IFEval", source="llm_stats", scores=[{"score": 80}])
+    _equivalent(ifeval, stats_ifeval)
+    # A variant is related, not the same benchmark: it never consolidates.
+    mmmu = _shard("mmmu", "MMMU")
+    mmmu_pro = _shard("mmmu-pro", "MMMU-Pro")
+    mmmu["siblings"] = [
+        {
+            "key": "test_source:mmmu-pro",
+            "slug": "mmmu-pro",
+            "name": "MMMU-Pro",
+            "source": "test_source",
+            "relation": "variant:successor",
+        }
+    ]
+    # A shared name without a reviewed group never consolidates either.
+    same_name = _shard("llm-stats-mmmu", "MMMU", source="llm_stats")
+    shards = (mmlu, stats, hub, ifeval, stats_ifeval, mmmu, mmmu_pro, same_name)
+    output = _generated_pages(tmp_path, *shards)
+
+    canonical = {
+        shard["record"]["slug"]: _canonical_href(_page_text(output, shard["record"]["slug"]))
+        for shard in shards
+    }
+    assert canonical == {
+        "mmlu": f"{SITE_URL}/benchmarks/mmlu/",
+        "llm-stats-mmlu": f"{SITE_URL}/benchmarks/mmlu/",
+        "opencompass-498-mmlu": f"{SITE_URL}/benchmarks/mmlu/",
+        "ifeval": f"{SITE_URL}/benchmarks/llm-stats-ifeval/",
+        "llm-stats-ifeval": f"{SITE_URL}/benchmarks/llm-stats-ifeval/",
+        "mmmu": f"{SITE_URL}/benchmarks/mmmu/",
+        "mmmu-pro": f"{SITE_URL}/benchmarks/mmmu-pro/",
+        "llm-stats-mmmu": f"{SITE_URL}/benchmarks/llm-stats-mmmu/",
+    }
+
+    sitemap = {SITE_URL + path for path, _ in benchmark_sitemap_entries(tmp_path / "shards")}
+    assert sitemap == set(canonical.values())
+    primaries = sorted(url.split("/")[-2] for url in set(canonical.values()))
+    assert benchmark_page_urls(tmp_path / "shards") == [
+        f"{SITE_URL}/benchmarks/{slug}/" for slug in primaries
+    ]
+    # No two sitemap URLs belong to one reviewed group, and every page's
+    # canonical is a sitemap URL.
+    for shard in shards:
+        group = {shard["record"]["slug"]} | {
+            sibling["slug"] for sibling in shard["siblings"] if sibling["relation"] == "equivalent"
+        }
+        assert len({f"{SITE_URL}/benchmarks/{slug}/" for slug in group} & sitemap) == 1
+        assert canonical[shard["record"]["slug"]] in sitemap
+
+    # Every page stays served and listed in the directory.
+    directory = (output / "index.html").read_text(encoding="utf-8")
+    for shard in shards:
+        assert f'href="{SITE_URL}/benchmarks/{shard["record"]["slug"]}/"' in directory
+
+    # A former address still sends readers to its record, while its canonical
+    # skips the hop and names the group's primary.
+    forward = _page_text(output, "llm-stats-old-mmlu")
+    assert 'href="/benchmarks/llm-stats-mmlu/"' in forward
+    assert _canonical_href(forward) == f"{SITE_URL}/benchmarks/mmlu/"
+
+
+class _ReportedBy(HTMLParser):
+    """The items of a page's `#reported-by` list, as current flag, link and text."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.depth = 0
+        self.items: list[dict] = []
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        attributes = dict(attrs)
+        if tag == "section" and (self.depth or attributes.get("id") == "reported-by"):
+            self.depth += 1
+        elif self.depth and tag == "li":
+            current = attributes.get("aria-current") == "page"
+            self.items.append({"current": current, "href": None, "text": ""})
+        elif self.depth and tag == "a" and self.items:
+            self.items[-1]["href"] = attributes.get("href")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "section" and self.depth:
+            self.depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.depth and self.items:
+            self.items[-1]["text"] += data
+
+
+def _reported_by(page: str) -> list[dict]:
+    parser = _ReportedBy()
+    parser.feed(page)
+    return parser.items
+
+
+def test_reported_by_links_every_other_record_of_the_group(tmp_path):
+    mmlu = _shard("mmlu", "MMLU", source="model_reports")
+    mmlu["record"]["artifacts"] = [{"kind": "paper", "url": "https://arxiv.org/abs/2009.03300"}]
+    stats = _shard("llm-stats-mmlu", "MMLU <5-shot>", source="llm_stats")
+    hub = _shard("opencompass-498-mmlu", "MMLU", source="opencompass_hub")
+    _equivalent(mmlu, stats, hub)
+    output = _generated_pages(tmp_path, mmlu, stats, hub, _shard("lone-bench", "Lone Bench"))
+
+    group = {shard["record"]["slug"]: shard["record"]["source"] for shard in (mmlu, stats, hub)}
+    for slug in group:
+        page = _page_text(output, slug)
+        items = _reported_by(page)
+        # The page itself is marked, not linked; every other record is linked.
+        assert [item["href"] for item in items if item["current"]] == [None]
+        listed = [slug if item["current"] else item["href"].split("/")[-2] for item in items]
+        # One item per record of the group, the primary first.
+        assert listed == ["mmlu", "llm-stats-mmlu", "opencompass-498-mmlu"]
+        for member, item in zip(listed, items, strict=True):
+            assert SOURCE_LABELS[group[member]] in item["text"]
+            if not item["current"]:
+                assert item["href"] == f"{SITE_URL}/benchmarks/{member}/"
+        # A record name reaches the page escaped.
+        assert any("MMLU <5-shot>" in item["text"] for item in items)
+        assert "<5-shot>" not in page
+
+    assert _reported_by(_page_text(output, "lone-bench")) == []
+    assert 'id="reported-by"' not in _page_text(output, "lone-bench")
+
+
+def test_addresses_from_before_the_slug_migration_forward_to_the_record(tmp_path):
+    # Issue #1106: #1537 named pages after the benchmark, so the address a
+    # page had under its source key (/benchmarks/llm-stats-mmlu/) went
+    # missing. It now forwards, stays out of the sitemap, and never replaces
+    # a page that holds that slug today.
+    mmlu = _shard("mmlu-4", "MMLU", source="llm_stats")
+    mmlu["record"].update(key="llm-stats:mmlu", former_slugs=["llm-stats-mmlu"])
+    holder = _shard("llm-stats-gpqa", "Holder")
+    gpqa = _shard("gpqa", "GPQA", source="llm_stats")
+    gpqa["record"].update(key="llm-stats:gpqa", former_slugs=["llm-stats-gpqa"])
+    output = _generated_pages(tmp_path, mmlu, holder, gpqa)
+
+    forward = _page_text(output, "llm-stats-mmlu")
+    assert 'href="/benchmarks/mmlu-4/"' in forward
+    assert '<meta name="robots" content="noindex">' in forward
+    assert "Holder" in _page_text(output, "llm-stats-gpqa")
+    assert f"{SITE_URL}/benchmarks/llm-stats-mmlu/" not in benchmark_page_urls(tmp_path / "shards")

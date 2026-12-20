@@ -112,6 +112,7 @@ def test_repeated_scores_do_not_create_documents_or_models(source):
     )
     assert result[0]["evidence_summary"] == {
         "document_count": 1,
+        "report_count": 0,
         "model_count": 1,
         "model_count_basis": "source_model_id",
     }

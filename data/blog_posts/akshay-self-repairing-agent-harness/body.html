@@ -1,0 +1,38 @@
+<p><em>Original author: Akshay Pachaar (<a href="https://x.com/akshay_pachaar">@akshay_pachaar</a>, co-founder of Daily Dose of Data Science). Source: <a href="https://x.com/akshay_pachaar/status/2064051835636498924">his X article "Your Agent Harness Should Repair Itself"</a>, June 8, 2026. <strong>Sponsor disclosure:</strong> the original article explicitly thanks Comet ML for sponsoring the issue. This is a summary in our words, not a copy, followed by a quick check against the Opik repository. Switch to 中文 for the Chinese version.</em></p>
+<p><strong>The thesis:</strong> when an AI agent fails in production, most observability tools stop at showing you a span tree, latency, and token cost. Everything that actually fixes the system — figuring out why it broke, writing a patch, testing it, and locking in a regression check — stays manual, and every new model release reopens the loop. Pachaar walks through <a href="https://github.com/comet-ml/opik">Opik</a> (Comet ML's open-source platform) as an attempt to close that trace-to-fix loop with a four-layer stack. <strong>Our check:</strong> the open-source repo, Apache-2.0 license, self-host script, and star growth check out; the article is sponsored architecture coverage and provides no quantitative benchmarks on fix accuracy or judge reliability.</p>
+<h2>Why trace-only observability stalls</h2>
+<p>Pachaar splits production debugging into four questions:</p>
+<ul>
+<li><strong>"What happened"</strong> — handled by today's tracing dashboards.</li>
+<li><strong>"Why it happened"</strong> — manual trace inspection.</li>
+<li><strong>"Here's the fix"</strong> — manual prompt or code patch.</li>
+<li><strong>"This won't break again"</strong> — manual regression test.</li>
+</ul>
+<p>As model upgrades introduce new failure modes and teams wrap more prompts, tools, and checks into the agent harness, manual debugging falls behind faster than teams can staff it.</p>
+<h2>Opik's four-layer loop, as described in the article</h2>
+<p>The article presents one connected flywheel — <em>Trace → Ollie diagnoses → Ollie proposes a fix → human approves and verifies in Sandbox → failure locked in Test Suite</em>:</p>
+<ol>
+<li><strong>Layer 1: Tracing.</strong> Instrument LLM calls, tool invocations, and retrieval steps with <code>@opik.track</code>, capturing the active agent configuration so failing inputs can be replayed later. The article claims support for LangGraph, CrewAI, and 50+ frameworks.</li>
+<li><strong>Layer 2: Ollie (built-in coding agent).</strong> Without source code access, Ollie inspects span trees to trace causal chains across calls. Running <code>opik connect</code> from the project root lets it read source files, locate the lines behind a failure, and propose a diff. Changes require explicit human approval; after approval, Ollie reruns the failing input, streams a side-by-side trace comparison, and saves the case as a regression test.</li>
+<li><strong>Layer 3: Test Suites.</strong> Instead of hand-labeled datasets and floating-point metrics, engineers write plain-English assertions (such as "The response must include specific deal details, not just a count") via <code>opik.TestSuite</code>, which Opik converts into LLM-as-a-judge pass/fail checks. Every debugged production failure becomes a new test case automatically.</li>
+<li><strong>Layer 4: Agent Sandbox.</strong> Rather than a single-prompt playground, the sandbox executes the full instrumented agent graph inside the UI so engineers, PMs, domain experts, and QA can swap prompts, models, or tools, inspect the resulting traces, and promote a saved Blueprint to staging without editing git directly.</li>
+</ol>
+<p>The article also notes a 6-algorithm Agent Optimizer and a three-command self-host setup (<code>git clone https://github.com/comet-ml/opik</code>, <code>cd opik</code>, <code>./opik.sh</code>).</p>
+<h2>What we checked, and where the evidence stops</h2>
+<table>
+<thead><tr><th>Claim in the article</th><th>What we checked (2026-12-19)</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>100% open-source platform on GitHub, past 19.3K stars (June 2026)</td><td><a href="https://github.com/comet-ml/opik">comet-ml/opik</a> via GitHub API</td><td>Confirmed: Apache-2.0 license, actively maintained, 23,673 stars on 2026-12-19 (consistent with 19.3K+ six months earlier).</td></tr>
+<tr><td>Self-hosts via <code>./opik.sh</code></td><td>Repository root file listing</td><td><code>opik.sh</code> (and <code>opik.ps1</code>) are present at the repo root. We did not run a local deployment.</td></tr>
+<tr><td>Ollie diagnoses failures, proposes valid fixes, and Test Suites catch regressions reliably</td><td>Article text</td><td><strong>Unbenchmarked:</strong> no empirical accuracy, fix-acceptance rate, false-positive rate, or head-to-head comparison is reported.</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sponsored walkthrough, not an independent audit.</strong> Comet ML sponsored the issue, as disclosed at the bottom of the original article.</li>
+<li><strong>"Repairs itself" is still human-gated.</strong> Every code diff proposed by Ollie requires explicit developer approval — sensible for production safety, but worth distinguishing from autonomous self-repair.</li>
+<li><strong>Plain-English assertions inherit LLM-judge limits.</strong> Turning English statements into automated pass/fail checks lowers the barrier to writing tests, but without human calibration or deterministic assertions, judge drift and self-bias still apply.</li>
+</ul>
+<h2>Why it matters for benchmark readers</h2>
+<p>Our reading, not the author's. This piece reflects a broader shift in the eval ecosystem from passive trace viewers to active trace-to-eval loops — compare <a href="/blog/braintrust-observability-agent/">Braintrust's "observability agent" architecture</a> and <a href="/blog/warp-agent-evals/">Warp building eval sets from merged PRs and agent traces</a>.</p>
+<p>Turning every production failure into a locked regression test builds a private, living benchmark shaped by real user traffic. That is often more actionable for a product team than a public leaderboard, but private regression suites and public benchmarks answer different questions: private suites track whether <em>your</em> harness stops repeating yesterday's bugs, while shared benchmarks remain necessary to compare models transparently across teams.</p>
+<p><em>Original author: Akshay Pachaar (@akshay_pachaar), sponsored by Comet ML. Source: <a href="https://x.com/akshay_pachaar/status/2064051835636498924">https://x.com/akshay_pachaar/status/2064051835636498924</a>.</em></p>

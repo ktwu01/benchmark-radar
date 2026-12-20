@@ -140,9 +140,10 @@ def _write(tmp_path: Path, dashboard: dict) -> dict:
     )
     # Page fixtures supply the same catalog artifact as the production build.
     board = dashboard.get("model_card_leaderboard") or {}
+    # The production registry names each entry by its catalog record's slug.
     entries = [
-        {**entry, "document_count": entry.get("card_count", 0)}
-        for entry in board.get("entries", [])
+        {**entry, "document_count": entry.get("card_count", 0), "benchmark_id": f"benchmark-{i}"}
+        for i, entry in enumerate(board.get("entries", []))
     ]
     (tmp_path / "data").mkdir(exist_ok=True)
     (tmp_path / "data" / "benchmark-index.json").write_text(
@@ -369,8 +370,6 @@ def test_saturation_shares_its_own_card_and_every_other_route_the_site_card(tmp_
         assert 'property="og:image:height" content="630"' in page, path
     saturation = (tmp_path / "saturation" / "index.html").read_text(encoding="utf-8")
     assert esc(SATURATION_CARD_ALT) in saturation
-    # The Organization schema names the site's own image, not the page's card.
-    assert f'"image": "{site_card}"' in saturation
 
 
 def test_dashboard_detail_shows_the_study_stated_saturation_index():
@@ -538,7 +537,8 @@ def test_pages_carry_breadcrumb_and_webpage_schema(tmp_path):
     ]
 
 
-def test_every_generated_route_ships_a_dataset_without_a_website_parent(tmp_path):
+def test_every_generated_route_describes_itself_and_not_the_homepage(tmp_path):
+    """Organization, WebSite and Dataset stay on the homepage only (#1109)."""
     report = _write(tmp_path, _dashboard())
     for path in report["paths"]:
         page = (tmp_path / path.strip("/") / "index.html").read_text(encoding="utf-8")
@@ -548,10 +548,13 @@ def test_every_generated_route_ships_a_dataset_without_a_website_parent(tmp_path
                 r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL
             )
         ]
-        dataset = next(block for block in blocks if block.get("@type") == "Dataset")
-        assert "isPartOf" not in dataset, path
-        assert dataset["includedInDataCatalog"]["@type"] == "DataCatalog"
-        assert any(block.get("@type") == "WebSite" for block in blocks), path
+        types = {block["@type"] for block in blocks}
+        assert {"WebPage", "BreadcrumbList"} <= types, path
+        assert not types & {"Organization", "WebSite", "Dataset"}, path
+        webpage = next(block for block in blocks if block["@type"] == "WebPage")
+        assert webpage["url"] == f"{SITE_URL}{path}", path
+        # The site is named in full, because this page no longer defines it.
+        assert webpage["isPartOf"]["@type"] == "WebSite", path
 
 
 def test_utility_schema_names_the_clean_route(tmp_path):
@@ -714,6 +717,60 @@ def test_seeded_rows_match_what_the_renderer_would_draw(tmp_path):
     # Singular noun at one, same as metricLabel.
     assert "1 source document<" in rows[2]
     assert "Counts source documents for each benchmark." in page
+
+
+def test_each_ranked_benchmark_links_its_page(tmp_path):
+    """A crawler that runs no script can follow each row to its benchmark (#1109).
+
+    Only the most-cited ranking: the score ranking's rows open Saturation.
+    """
+    _write(tmp_path, _dashboard())
+    page = (tmp_path / "leaderboard" / "index.html").read_text(encoding="utf-8")
+    ranking = re.search(r'<ol [^>]*id="leaderboard-top-list"[^>]*>(.*?)</ol>', page, re.S)
+    rows = re.findall(r'<li class="leaderboard-top-row">(.*?)</li>', ranking.group(1))
+    links = [
+        re.findall(r'<a [^>]*href="(/benchmarks/[^"]+)"[^>]*>([^<]*)</a>', row) for row in rows
+    ]
+    assert links == [
+        [("/benchmarks/benchmark-0/", "Alpha &amp; Reasoning")],
+        [("/benchmarks/benchmark-1/", "Beta Bench")],
+        [("/benchmarks/benchmark-2/", "Gamma")],
+    ]
+    index = json.loads((tmp_path / "data" / "benchmark-index.json").read_text(encoding="utf-8"))
+    slugs = {record["slug"] for record in index["benchmarks"]}
+    assert all(href.split("/")[2] in slugs for ((href, _),) in links)
+
+
+def test_the_renderer_links_each_ranked_benchmark_its_seed_links():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    script = (SITE / "assets" / "app.js").read_text(encoding="utf-8")
+    start = script.index("function renderLeaderboardTop(")
+    render = script[start : script.index("\nfunction ", start + 1)]
+    program = (
+        "const hosts = { 'leaderboard-top-list': {} }; const byId = (id) => hosts[id] || null;"
+        "const replaceChildren = (host, children) => { host.children = children; };"
+        "const t = (v) => v; const metricLabel = (n) => String(n); const infoDisclosure = t;"
+        "const state = { leaderboardTopExpanded: false }; const LEADERBOARD_TOP_LIMIT = 5;"
+        "const element = (tag, props = {}, children = []) => ({ tag, props, children });"
+        + render
+        + "\nrenderLeaderboardTop({ entries: ["
+        "{ rank: 1, name: 'Alpha', card_count: 2, benchmark_id: 'alpha' },"
+        "{ rank: 2, name: 'Beta', card_count: 1 }] });"
+        "const name = (row) => row.children[1];"
+        "console.log(JSON.stringify(hosts['leaderboard-top-list'].children.map((row) => ["
+        "name(row).props.text ?? null,"
+        "name(row).children.map((a) => [a.tag, a.props.attrs.href, a.props.text])])));"
+    )
+    result = subprocess.run(
+        [node, "-e", program], capture_output=True, text=True, check=True, timeout=60
+    )
+    # The same address the seed writes; a row the registry cannot name stays text.
+    assert json.loads(result.stdout) == [
+        [None, [["a", "/benchmarks/alpha/", "Alpha"]]],
+        ["Beta", []],
+    ]
 
 
 def test_seeded_ranking_exposes_the_same_named_more_control_as_the_renderer(tmp_path):

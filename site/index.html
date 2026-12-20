@@ -63,6 +63,7 @@
          and do not fall back to the Open Graph tags. -->
     <meta name="twitter:image" content="https://benchmark-radar.org/assets/og-card.png">
 
+    <!-- br:site-jsonld -->
     <!-- Structured data for the three things this project actually is: a
          named publisher, a searchable site, and a dataset. Each block is one
          object with one @type rather than an @graph array, because that is the
@@ -72,7 +73,11 @@
 
          The SearchAction target is the real search endpoint (the leaderboard's
          lq filter), not a pretend one, so a search result lands on a page that
-         answers it. -->
+         answers it.
+
+         These blocks describe the project, so only the homepage carries
+         them. app_pages.py leaves out everything between the br:site-jsonld
+         markers when it writes the route copies (#1109). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -141,7 +146,7 @@
           "benchmark dataset",
           "model cards"
         ],
-        "license": "https://opensource.org/licenses/MIT",
+        "license": "https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE-CONTENT.md",
         "isAccessibleForFree": true,
         "creator": {
           "@type": "Person",
@@ -186,6 +191,7 @@
         ]
       }
     </script>
+    <!-- /br:site-jsonld -->
 
     <!-- Each generated page adds its own WebPage and BreadcrumbList here, so a
          search result can show where the page sits in the site. The homepage
@@ -227,7 +233,20 @@
     <!-- If the script or a module it imports cannot be fetched, nothing will
          fill Today's list, so the page stops holding room for it (#947). -->
     <script src="/assets/app.js" type="module" onerror="document.documentElement.dataset.appFailed = ''"></script>
+    <script src="/assets/split-pane.js" type="module"></script>
     <link rel="stylesheet" href="/assets/design-system.css">
+    <!-- Apply any saved Today split before first paint so reloading never shifts the columns (#920). -->
+    <script>
+      try {
+        const saved = Number(localStorage.getItem("benchmark-radar:today-split"));
+        if (Number.isFinite(saved) && saved >= 20 && saved <= 80) {
+          const left = Math.round(saved * 10) / 10;
+          const right = Math.round((100 - left) * 10) / 10;
+          document.documentElement.style.setProperty("--today-split-left", `${left}fr`);
+          document.documentElement.style.setProperty("--today-split-right", `${right}fr`);
+        }
+      } catch (_) {}
+    </script>
     <!-- Without script nothing sets aria-expanded, so each (i) note opens on
          hover or focus instead, and a tap focuses the button. The
          server-seeded Landscape ranking stays readable with its legend. -->
@@ -299,6 +318,7 @@
           <a href="/talks/"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"></rect><path d="M12 16v4M8 20h8"></path></svg><span data-i18n="Talks">Talks</span></a>
           <a href="/media/" hidden><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5l5.5 3.5-5.5 3.5z"></path></svg><span data-i18n="Media">Media</span></a>
           <a href="/blog/"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg><span data-i18n="Blog">Blog</span></a>
+          <a href="https://github.com/ktwu01/ai-benchmark-book" target="_blank" rel="noopener"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg><span data-i18n="Bench Book">Bench Book</span></a>
           <a href="/about/"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span data-i18n="About">About</span></a>
         </nav>
       </div>
@@ -473,7 +493,7 @@
         </form>
 
         <div class="content-grid">
-          <div>
+          <div id="today-radar-pane">
             <div class="section-title">
               <h2 id="today-heading" class="today-heading" data-i18n="Today's radar">Today's radar</h2>
               <!-- One picture of the day's top 3 benchmarks, rendered by the
@@ -517,7 +537,24 @@
               <button type="button" id="today-page-next" data-i18n="Next">Next</button>
             </nav>
           </div>
-          <div>
+          <div
+            class="content-grid-divider"
+            id="today-split-divider"
+            role="separator"
+            tabindex="0"
+            aria-orientation="vertical"
+            aria-controls="today-radar-pane today-briefing-pane"
+            aria-valuemin="20"
+            aria-valuemax="80"
+            aria-valuenow="60"
+            aria-label="Resize radar list and daily briefing"
+            data-i18n-aria="Resize radar list and daily briefing"
+            title="Drag or use arrow keys to resize; double-click to reset"
+            data-i18n-title="Drag or use arrow keys to resize; double-click to reset"
+          >
+            <span class="content-grid-divider-grip" aria-hidden="true"></span>
+          </div>
+          <div id="today-briefing-pane">
             <!-- The day's narrative and Q&A describe the whole scan date
                  rather than the filtered subset, so they sit in the sidebar
                  above the health and corpus cards (issue #248). The briefing
@@ -549,7 +586,7 @@
                       <legend data-i18n="How often?">How often?</legend>
                       <!-- No default: the reader picks, and the group is required. -->
                       <label><input type="radio" name="fields[frequency]" value="daily" required> <span data-i18n="Daily">Daily</span> <span class="email-signup-hint" data-i18n="the latest each day">the latest each day</span></label>
-                      <label><input type="radio" name="fields[frequency]" value="weekly"> <span data-i18n="Weekly">Weekly</span> <span class="email-signup-hint" data-i18n="every Monday">every Monday</span></label>
+                      <label><input type="radio" name="fields[frequency]" value="weekly"> <span data-i18n="Weekly">Weekly</span> <span class="email-signup-hint" data-i18n="Monday roundup: 7 daily briefs and most-cited new benchmarks">Monday roundup: 7 daily briefs and most-cited new benchmarks</span></label>
                     </fieldset>
                   </div>
                 </div>
@@ -1287,7 +1324,7 @@
                 <legend data-i18n="How often?">How often?</legend>
                 <!-- No default: the reader picks, and the group is required. -->
                 <label><input type="radio" name="fields[frequency]" value="daily" required> <span data-i18n="Daily">Daily</span> <span class="email-signup-hint" data-i18n="the latest each day">the latest each day</span></label>
-                <label><input type="radio" name="fields[frequency]" value="weekly"> <span data-i18n="Weekly">Weekly</span> <span class="email-signup-hint" data-i18n="every Monday">every Monday</span></label>
+                <label><input type="radio" name="fields[frequency]" value="weekly"> <span data-i18n="Weekly">Weekly</span> <span class="email-signup-hint" data-i18n="Monday roundup: 7 daily briefs and most-cited new benchmarks">Monday roundup: 7 daily briefs and most-cited new benchmarks</span></label>
               </fieldset>
             </div>
           </div>
@@ -1348,6 +1385,7 @@
           <a href="/talks/" data-i18n="Talks">Talks</a>
           <a href="/media/" data-i18n="Media">Media</a>
           <a href="/blog/" data-i18n="Blog">Blog</a>
+          <a href="https://github.com/ktwu01/ai-benchmark-book" target="_blank" rel="noopener" data-i18n="Bench Book">Bench Book</a>
         </nav>
         <nav class="footer-links" aria-label="Contribute" data-i18n-aria="Contribute">
           <h2 data-i18n="Contribute">Contribute</h2>

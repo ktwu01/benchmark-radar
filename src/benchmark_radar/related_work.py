@@ -701,6 +701,10 @@ def build_related_work(
                 scope=scope,
                 limit=_SEARCH_WINDOW,
                 sources=SCHOLARLY_RADAR_SOURCES if scope == "radar" else None,
+                # A related-work draft cites what matches the topic most
+                # closely; search's default impact order (#1545) is for
+                # browsing a domain.
+                sort="relevance",
             )
             row["search_status"][scope] = payload["search_status"]
             for result in payload["results"]:

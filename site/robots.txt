@@ -1,3 +1,19 @@
+# Data on this site is under the Benchmark Radar Data Terms
+# (https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE-CONTENT.md).
+# Automated scraping and bulk redistribution need a written license.
+# Search engines and user-initiated fetches stay allowed; bulk training
+# crawlers are refused.
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: Amazonbot
+Disallow: /
+
 User-agent: *
 Allow: /
 

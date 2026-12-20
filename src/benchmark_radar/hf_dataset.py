@@ -46,7 +46,9 @@ def generate_dataset_card(
     source_list = ", ".join(f"`{source}`" for source in sorted(catalog_sources))
     card = f"""---
 pretty_name: "Benchmark Radar: AI Benchmarks and Evaluation Scores"
-license: mit
+license: other
+license_name: benchmark-radar-data-terms
+license_link: https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE-CONTENT.md
 task_categories:
   - text-generation
   - question-answering
@@ -115,7 +117,9 @@ combines two complementary systems:
    LLM Stats, OpenCompass Hub, Artificial Analysis, Claire Radar, the Benchmark
    Saturation study (github.com/evaleval/benchmark-saturation; MIT, notice in
    LICENSE-CONTENT.md), Aider's leaderboards (github.com/Aider-AI/aider;
-   Apache-2.0, license in LICENSE-CONTENT.md), and model technical reports.
+   Apache-2.0, license in LICENSE-CONTENT.md), MTEB's benchmark registry
+   (github.com/embeddings-benchmark/mteb; Apache-2.0), and model technical
+   reports.
 2. **Radar Discoveries**: A 24/7 automated intelligence pipeline tracking emerging
    papers, code repositories, datasets, and community attention across 37+ sources,
    capturing **{artifacts_count:,}** research artifacts and **{observations_count:,}**
@@ -232,9 +236,14 @@ Contains {observations_count:,} discrete daily discovery events.
 ## Licensing
 
 The data files in this dataset are released under the
-[MIT License](https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE), the
-same terms as the data files in the repository. Third-party benchmark metadata
-and source material retain their original terms; see the
+[Benchmark Radar Data Terms](https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE-CONTENT.md),
+the same terms as the data files in the repository. Non-commercial use is free.
+Any paper, report or product that uses the data must cite the Benchmark Radar
+technical report (arXiv:2609.11115). Work that uses the benchmark level
+classification must also cite Benchmarks' First Exam (arXiv:2612.02337).
+Commercial use, resale, redistribution in bulk, and automated scraping require
+a written license from Koutian Wu. Third-party benchmark metadata and source
+material retain their original terms; see the
 [third-party notices](https://github.com/ktwu01/benchmark-radar/blob/main/LICENSE-CONTENT.md#third-party-notices).
 The technical report and Benchmark Radar's original editorial content are under
 CC BY-NC-SA 4.0, as stated in the

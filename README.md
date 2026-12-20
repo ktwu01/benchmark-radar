@@ -37,7 +37,7 @@ number of new releases changes daily, so the READMEs link to it instead (#1477).
 Researchers and evaluation engineers from these institutions viewed/using it for benchmark discovery and score tracking:
 
 <p align="center">
-  <img src="assets/researchers.svg" alt="Institutions whose researchers viewed/using Benchmark Radar: Google, Amazon, AWS, IBM, Tesla, Carnegie Mellon, Harvard, MIT, UC Berkeley, NUS, Auckland, Xtracta, Alibaba, Tencent Hunyuan, Qwen, ByteDance, Ant Group, StepFun, Kuaishou, Zhihu, Tsinghua, SJTU, Tencent, Z.ai, Hebrew University of Jerusalem, Fudan, Chungnam National University, RISE, York, Meta, Microsoft, NVIDIA, OpenAI, Anthropic, UCLA, UC San Diego, Unitree" />
+  <img src="assets/researchers.svg" alt="Institutions whose researchers viewed/using Benchmark Radar: OpenAI, Anthropic, Google, Microsoft, Meta, Amazon, AWS, IBM, Tesla, NVIDIA, U.S. FDA, Boeing, Cohere Labs, LlamaIndex, NAVER Cloud, Carnegie Mellon, Harvard, MIT, Yale, UC Berkeley, UCLA, UC San Diego, NYU, University of Michigan, Georgia Tech, University of Washington, USC, Imperial College London, KIT, mittwald, Hebrew University of Jerusalem, RISE, York, MBZUAI, NUS, NTU Singapore, University of Tokyo, Auckland, Xtracta, Unitree, Seoul National University, KAIST, POSTECH, Chungnam National University, Alibaba, Tencent Hunyuan, Qwen, ByteDance, Ant Group, Z.ai, Moonshot AI, Shanghai AI Laboratory, StepFun, Kuaishou, Zhihu, Tencent, Tsinghua, Peking University, SJTU, Fudan, USTC, HKUST" />
 </p>
 
 I kept running into new benchmarks while doing benchmark research, so I built a
@@ -154,13 +154,21 @@ written in the
 Web UI (`site/`): [AGPL-3.0](site/LICENSE). If you run a modified copy as a
 public website, you must offer your visitors its source code.
 
-Other software (pipeline, CLI, query service) and data files: [MIT License](LICENSE).
+Software (pipeline, CLI, query service): [MIT License](LICENSE).
+
+Data files: Benchmark Radar Data Terms. Non-commercial use is free. Any
+paper, report or product that uses the data must cite the Benchmark Radar
+technical report (arXiv:2609.11115). Work that uses the benchmark level
+classification must also cite Benchmarks' First Exam (arXiv:2612.02337).
+Commercial use, resale, redistribution in bulk, and automated scraping of
+benchmark-radar.org require a written license from Koutian Wu. Third-party
+source material keeps its original terms. Citation entries are in
+[CITATION.md](CITATION.md).
 
 Technical report and original editorial content: [CC BY-NC-SA 4.0](LICENSE-CONTENT.md).
-Commercial republication, resale, paid newsletters, dataset packaging, or
-commercial product integration requires prior written permission from Koutian
-Wu. Adaptations must be shared under the same terms. Third-party source
-material remains under its original terms.
+Commercial republication, resale, or paid newsletters of this content require
+prior written permission from Koutian Wu. Adaptations must be shared under the
+same terms.
 
 ## Join the WeChat group
 
@@ -280,6 +288,9 @@ adds its hand-annotated top five model scores for 60 benchmarks. Thank you for
 releasing that table. [Aider](https://aider.chat/docs/leaderboards/) (Apache-2.0)
 adds 177 runs it measured itself on its Polyglot, Code Editing and Refactoring
 leaderboards, each dated by the day it ran. Thank you for keeping every run public.
+The [MTEB](https://github.com/embeddings-benchmark/mteb) registry (Apache-2.0)
+adds every benchmark it defines, from BEIR and ViDoRe to its language suites,
+as its maintainer suggested. Thank you for describing each one so carefully.
 
 A special thank you to [Xiaopai Liu](https://github.com/liuxiaopai-ai)
 ([@bourneliu66](https://x.com/bourneliu66)) for the shout-out on X, and to his

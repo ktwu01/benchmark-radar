@@ -14,12 +14,14 @@ dependencies = [
   "tiktoken>=0.11,<1",
   "PyYAML>=6.0.2,<7",
   "openreview-py>=2.4,<3",
+  "pypdf>=5,<8",
 ]
 
 [project.optional-dependencies]
 dev = [
   "Pillow>=11,<14",
   "pytest>=8.3,<10",
+  "pytest-xdist>=3.6,<4",
   "ruff>=0.11,<1",
 ]
 

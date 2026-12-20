@@ -3296,6 +3296,7 @@ benchmarks:
   model-reports:arc_agi_3: arc-agi-3
   model-reports:arena_alignment_index: arena-alignment-index
   model-reports:arena_hard: arena-hard-2
+  model-reports:artifactbench: artifactbench
   model-reports:arxivmath: arxivmath-2
   model-reports:asi_bench: asi-bench-2
   model-reports:atrex_bench: atrex-bench-2
@@ -3341,6 +3342,7 @@ benchmarks:
   model-reports:blue_city: blue-city
   model-reports:bluebench: bluebench
   model-reports:blueprint_bench_2: blueprint-bench-2
+  model-reports:boardgameqa: boardgameqa
   model-reports:bots_bench: bots-bench
   model-reports:bountybench: bountybench
   model-reports:brain_to_text_24: brain-to-text-benchmark-24
@@ -3507,6 +3509,7 @@ benchmarks:
   model-reports:frontier_finance: frontier-finance
   model-reports:frontierai4s: frontierai4s
   model-reports:frontiercode: frontiercode
+  model-reports:frontiercode_1_1: frontiercode-1-1-2
   model-reports:frontiercyber: frontiercyber
   model-reports:frontiermath: frontiermath-3
   model-reports:frontierscience: frontierscience
@@ -3625,6 +3628,7 @@ benchmarks:
   model-reports:livecvebench: livecvebench
   model-reports:llm_abstract_reasoning: llm-abstract-reasoning-benchmark
   model-reports:llm_deliberation: llm-deliberation
+  model-reports:logiglue: logiglue
   model-reports:logiqa_plus: logiqa-plus
   model-reports:logiqav2_plus: logiqav2-plus
   model-reports:longbench: longbench-2
@@ -3774,6 +3778,7 @@ benchmarks:
   model-reports:proactivevideoqa: proactivevideoqa
   model-reports:profbench: profbench-2
   model-reports:programbench: programbench
+  model-reports:proofwriter: proofwriter
   model-reports:propensitybench: propensitybench
   model-reports:prophet_arena: prophet-arena
   model-reports:protein_design: protein-design-internal
@@ -3912,6 +3917,7 @@ benchmarks:
   model-reports:tamas: tamas
   model-reports:tarantubench: tarantubench
   model-reports:tau2_bench: tau2-bench
+  model-reports:tau3_banking: tau3-banking-3
   model-reports:tau3_bench: tau3-bench-2
   model-reports:tau_bench: tau-bench-3
   model-reports:tax_agent_bench: tax-agent-bench
@@ -3984,6 +3990,93 @@ benchmarks:
   model-reports:zclawbench: zclawbench-2
   model-reports:zerobench: zerobench-3
   model-reports:zerodaybench: zerodaybench
+  mteb:BEIR: beir
+  mteb:BEIR-NL: beir-nl
+  mteb:BEIR-PL: beir-pl
+  mteb:BRIGHT: bright-2
+  mteb:BRIGHT (long): bright-long
+  mteb:BRIGHT(v1.1): bright-v1-1
+  mteb:BRIGHT-Pro: bright-pro
+  mteb:BuiltBench(eng): builtbench-eng
+  mteb:ChemTEB: chemteb
+  mteb:ChemTEB(v1.1): chemteb-v1-1
+  mteb:CoIR: coir
+  mteb:CoREB(v1): coreb-v1
+  mteb:CodeRAG: coderag
+  mteb:Encodechka: encodechka
+  mteb:FollowIR: followir
+  mteb:HUME(v1): hume-v1
+  mteb:IFIR: ifir-2
+  mteb:JMTEB(v2): jmteb-v2
+  mteb:JMTEB-lite(v1): jmteb-lite-v1
+  mteb:JinaVDR: jinavdr
+  mteb:KoViDoRe(v2): kovidore-v2
+  mteb:LMEB: lmeb
+  mteb:LongEmbed: longembed
+  mteb:MAEB(v1): maeb-v1
+  mteb:MAEB(v1, audio-only): maeb-v1-audio-only
+  mteb:MIEB(Img): mieb-img
+  mteb:MIEB(Multilingual): mieb-multilingual
+  mteb:MIEB(eng): mieb-eng
+  mteb:MIEB(lite): mieb-lite
+  mteb:MINERSBitextMining: minersbitextmining
+  mteb:MTEB(Africa, v1): mteb-africa-v1
+  mteb:MTEB(Africa, v1, lite): mteb-africa-v1-lite
+  mteb:MTEB(Code, v1): mteb-code-v1
+  mteb:MTEB(Europe, v1): mteb-europe-v1
+  mteb:MTEB(Europe, v1.1): mteb-europe-v1-1
+  mteb:MTEB(Indic, v1): mteb-indic-v1
+  mteb:MTEB(Law, v1): mteb-law-v1
+  mteb:MTEB(Medical, v1): mteb-medical-v1
+  mteb:MTEB(Multilingual, v1): mteb-multilingual-v1
+  mteb:MTEB(Multilingual, v2): mteb-multilingual-v2
+  mteb:MTEB(Multilingual, v2.1): mteb-multilingual-v2-1
+  mteb:MTEB(Multilingual, v2.2): mteb-multilingual-v2-2
+  mteb:MTEB(Scandinavian, v1): mteb-scandinavian-v1
+  mteb:MTEB(Scandinavian, v1.1): mteb-scandinavian-v1-1
+  mteb:MTEB(cmn, v1): mteb-cmn-v1
+  mteb:MTEB(deu, v1): mteb-deu-v1
+  mteb:MTEB(eng, v1): mteb-eng-v1
+  mteb:MTEB(eng, v2): mteb-eng-v2
+  mteb:MTEB(fas, v1): mteb-fas-v1
+  mteb:MTEB(fas, v2): mteb-fas-v2
+  mteb:MTEB(fra, v1): mteb-fra-v1
+  mteb:MTEB(jpn, v1): mteb-jpn-v1
+  mteb:MTEB(kor, v1): mteb-kor-v1
+  mteb:MTEB(kor, v2): mteb-kor-v2
+  mteb:MTEB(nld, v1): mteb-nld-v1
+  mteb:MTEB(pol, v1): mteb-pol-v1
+  mteb:MTEB(por, v1): mteb-por-v1
+  mteb:MTEB(rus, v1): mteb-rus-v1
+  mteb:MTEB(rus, v1.1): mteb-rus-v1-1
+  mteb:MTEB(slk, v1): mteb-slk-v1
+  mteb:MTEB(spa, v1): mteb-spa-v1
+  mteb:MTEB(tha, v1): mteb-tha-v1
+  mteb:MVEB(text, video, v1): mveb-text-video-v1
+  mteb:MVEB(v1): mveb-v1
+  mteb:MVEB(video, v1): mveb-video-v1
+  mteb:NanoBEIR: nanobeir
+  mteb:NanoBEIR-multilingual: nanobeir-multilingual
+  mteb:R2MED: r2med
+  mteb:RAR-b: rar-b
+  mteb:RTEB(Code, v1): rteb-code-v1
+  mteb:RTEB(Health, v1): rteb-health-v1
+  mteb:RTEB(Law, v1): rteb-law-v1
+  mteb:RTEB(deu, v1): rteb-deu-v1
+  mteb:RTEB(eng, v1): rteb-eng-v1
+  mteb:RTEB(fin, v1): rteb-fin-v1
+  mteb:RTEB(fra, v1): rteb-fra-v1
+  mteb:RTEB(jpn, v1): rteb-jpn-v1
+  mteb:RTEB(v1): rteb-v1
+  mteb:RuSciBench: ruscibench
+  mteb:VN-MTEB (vie, v1): vn-mteb-vie-v1
+  mteb:ViDoRe(v1&v2): vidore-v1-v2
+  mteb:ViDoRe(v1): vidore-v1
+  mteb:ViDoRe(v2): vidore-v2
+  mteb:ViDoRe(v3): vidore-v3
+  mteb:ViDoRe(v3.1): vidore-v3-1
+  mteb:ViDoRe(v3.1, reranking): vidore-v3-1-reranking
+  mteb:VisRAG Retrieval(v1): visrag-retrieval-v1
   opencompass:1000: q-bench
   opencompass:1003: s-eval
   opencompass:1017: yue-benchmark

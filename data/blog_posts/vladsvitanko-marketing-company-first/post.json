@@ -1,0 +1,14 @@
+{
+  "title": "\"Every tech company is a marketing company first\": what that means for the scores in launch posts",
+  "title_zh": "「每家科技公司首先是营销公司」：发布文里的分数该怎么读",
+  "description": "Vlad (@vladsvitanko), a growth operator, says the Series A founders he talks to keep repeating one plan: open-source the tech, switch to usage pricing, spend the raise on marketing. We read it as a benchmark story: when code is open and pricing is per use, a benchmark score is one of the few things left to advertise. Two checked cases show how true numbers still mislead, and what to ask before trusting a launch-post score.",
+  "published": "2026-12-20",
+  "tags": ["AI startups", "marketing", "launch claims", "Terminal-Bench", "SWE-Bench Pro", "essay"],
+  "sources": [
+    {"title": "Vlad (@vladsvitanko), X post on Series A founders and marketing, 2026-12-19", "url": "https://x.com/vladsvitanko/status/2134384942893412383"},
+    {"title": "OpenAI, Introducing GPT-6.3 Astra (benchmark table)", "url": "https://openai.com/index/introducing-gpt-6-3-astra/"},
+    {"title": "Vals AI, Terminal-Bench 4.1 leaderboard", "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1"},
+    {"title": "SiliconANGLE, Blitzy raises $200M at a $1.4B valuation, 2026-05-05", "url": "https://siliconangle.com/2026/05/05/blitzy-raises-200m-1-4b-valuation-deploy-thousands-coding-agents-parallel/"},
+    {"title": "OpenAI, Separating signal from noise in coding evaluations, 2026-07-08", "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations"}
+  ]
+}

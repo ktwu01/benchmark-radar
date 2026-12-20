@@ -1,0 +1,196 @@
+<p><em>切换到 English 可阅读英文版。资料说明：Brando Miranda 在斯坦福数字档案库提交的记录（<a href="https://purl.stanford.edu/qs076nf2423">PURL qs076nf2423</a>，<a href="https://doi.org/10.25740/qs076nf2423">DOI</a>；<a href="https://youtu.be/TQZpOc5WwTE">答辩录像</a>）是一份 99 页的博士答辩幻灯片，尚未公开论文全文 PDF。由于幻灯片未附开源许可，本文用自己的语言概括核心结果，并结合公开的章节论文标注具体页码，不转载原图。</em></p>
+
+<p>一个编程智能体可以把自己写的每一条定理都证明通过，依然漏掉程序必须满足的要求。在一项包含 255 道 Lean 4 形式化验证任务的实验中，四个前沿编程智能体平均证明了自己所写定理的 96.0% 到 100%，但 Lean 自动检查能够验证这些定理涵盖全部参考需求的任务，只占 72.2% 到 80.4%。即便自写证明拿到 100% 看起来滴水不漏，仍有约五分之一到四分之一的任务未能证实完整覆盖参考需求——这一缺口里既有真正遗漏的需求，也包含自动证明搜索未能证出蕴含关系的情形。</p>
+
+<p>五十年前，统计学家 George E. P. Box 为科学界留下一条面对不完美度量的准则。他在《Science and Statistics》（<a href="https://doi.org/10.1080/01621459.1976.10480949">Box 1976</a>，第 792 页）中写道：“既然所有模型都是错的，科学家就必须警惕那些<em>要紧的</em>错误。外面有老虎的时候，盯着老鼠操心并不合适。”三年后，他在论文里直接用了一节标题：“All models are wrong but some are useful”（<a href="https://doi.org/10.1016/B978-0-12-438150-6.50018-2">Box 1979</a>，第 202 页）；后来与 Norman Draper 合著专著时，把这句话写成广为流传的版本：“本质上，所有模型都是错的，但有些是有用的”（Box &amp; Draper 1987，第 424 页；另见第 74 页：“实际问题是，模型要错到什么程度才会失去用处”）。</p>
+
+<p><strong>这篇文章的核心观点，就是把同一条准则用到 AI 基准测试上。</strong>每一个基准分数都是对某种能力的简化模型，因此总会在某些地方出错。一个基准什么时候有用？当你清楚它的<em>上限</em>（通过它最多能说明什么能力），而且它在上限之下经受住了三道检验：新题、评测方自己写的规约，以及在独立数据上测过的裁判。</p>
+
+<p>这套拆解把 2026 年 12 月的两项工作放在一起看：一边是 <a href="https://arxiv.org/abs/2612.02337">Benchmarks’ First Exam（BFE 1.0）</a>，给 Benchmark Radar 的 33,735 条记录画出了能力上限；另一边是 Brando Miranda 2026 年 12 月 10 日的斯坦福计算机系博士答辩《<a href="https://doi.org/10.25740/qs076nf2423">Beyond Benchmark Scores</a>》，从<em>构念效度（construct validity）</em>的角度——也就是分数到底能不能撑起它宣称的能力结论——实测了上限之下的三种失效方式。工程实践者也在做类似的核查，例如 Hamel Husain 与 Antaripa Saha 在 12 月 17 日发表的<a href="https://x.com/HamelHusain/status/2133598108437316080">公开 AI 基准测试审计指南</a>。</p>
+
+<h2>设计上的上限：考卷最多证明考卷</h2>
+
+<p>在追问一个分数有没有刷榜、有没有判错之前，先看一个更基础的问题：就算分数完全干净，它最多能证明什么？如果一套测试考的是标准答案早已存在的选择题，哪怕毫无数据污染地考了 100%，也只能说明模型能对固定问题给出已知答案，证明不了它能交付真实软件，更证明不了它能解开未解难题。</p>
+
+<p>Benchmarks’ First Exam（<a href="https://arxiv.org/abs/2612.02337">Wu &amp; Shang 2026</a>，arXiv:2612.02337v2）用 13 个等级刻画这个上限，从 <strong>L0（检索）</strong>一路排到 <strong>L12（拉普拉斯妖）</strong>，并覆盖了 Benchmark Radar v0.16.0 里的 33,735 条记录（2026 年 7 月到 11 月发现库中的 29,891 条记录，加上 3,844 条目录基准）。三个数字就能看清现状：</p>
+
+<ul>
+  <li><strong>74.0% 的已定级新基准仍在考单一已知答案（L0 到 L2）。</strong>在信息足够定级的 2,555 个新基准里，近四分之三属于检索、小测或专家题，这个比例从 8 月到 11 月没有下降。看 AI 模型卡里的常用基准（18 家机构的 121 张模型卡，冻结于 Radar v0.18.0），169 个已定级基准中有 101 个（59.8%）落在 L0 到 L2。</li>
+  <li><strong>4,631 条记录里，只有 1 条问了当时没人知道答案的问题（L9 及以上）。</strong>在全部 4,631 条已定级基准记录中（2,555 条新基准加 2,076 条目录基准；按精确标识符去重后为 4,525 条），仅有 1 条属于 L9 及以上——一项实时宏观经济即时预测评测（L10）。在 121 张模型卡里，也只有 ForecastBench 和 Prophet Arena 两个基准达到 L9 及以上（均为 L10，各自只在 2 张卡中出现）。</li>
+  <li><strong>75% 的新基准光看摘要根本定不了级。</strong>在识别出的 10,271 条新 AI 基准记录里，只有 2,555 条（25%）在摘要中把评测目标、评测方事前是否知晓答案以及验证方式说清楚了；其余 7,106 条无法定级，另有 610 条属于元评测。</li>
+</ul>
+
+<p>一份有效的考试分数，最多只能证明考试本身。先看上限，就能在看榜单之前挡住绝大多数夸大其词的解读。</p>
+
+<h2>实践中的出错：上限之下的三种失效</h2>
+
+<p>即便读者完全认可某个基准的能力上限，具体分数依然可能名不副实。Miranda 的博士答辩在数学推理、形式化代码验证和 LLM 裁判三个方向上设计了对照干预，每一章都抓出一种具体的失效方式，并给出了实测失效率。</p>
+
+<h3>1. 靠记忆得分：Putnam-AXIOM 与新变体</h3>
+
+<p><strong>失效方式：</strong>在静态竞赛题上拿高分，可能靠的是背过原题，未见得真的会解。在 <a href="https://arxiv.org/abs/2508.08292">Putnam-AXIOM</a>（Gulati*、Miranda* 等，ICML 2025；arXiv:2508.08292v3，2026 年 12 月 7 日更新）中，作者收集了 522 道普特南数学竞赛原题，并对其中 100 道题做了程序化变体：100 道题全部替换了变量名，37 道题替换了常数，同时保持原解题思路不变（答辩第 16 页）。</p>
+
+<p><strong>实测数字：</strong>在这 100 道配对题的五轮变体测试中，<strong>21 个模型里有 18 个在变体上的得分低于原题</strong>（2 个持平——Mistral-7B-v0.3-Base 为 7%、Qwen2-Math-7B-Base 为 9%；1 个略升——Llama-3.1-8B 从 6% 升至 7%；见 arXiv:2508.08292v3 表 2 与答辩第 17 页）。核对一手文献时我们发现一处小出入：论文 v3 摘要写了 o1-preview 和“其余 18 个模型”（合起来是 19 个），表 2 实际列了 21 个模型；Miranda 12 月 10 日的答辩幻灯片已按表 2 改用“21 个模型中的 18 个”。在 100 道配对题上，OpenAI 的 o1-preview 从 <strong>51% 降到 43%</strong>（降 8 个百分点；全部 522 道原题上为 41.94%），GPT-4o 从 <strong>30% 降到 22%</strong>（降 8 个百分点），DeepSeek-R1-Distill-Llama 从 <strong>19% 降到 7%</strong>（降 12 个百分点）。在另一组微调实验中（论文第 3.4 节；答辩第 18 页），把一个模型在原题上微调后，原题正确率从 <strong>23% 涨到 80%</strong>（+57 个百分点），配对变体只从 <strong>12% 涨到 33%</strong>（+21 个百分点，迁移落差达 36 个百分点）。</p>
+
+<p><strong>限制说明：</strong>Miranda 在答辩第 16、17 和 50 页明确指出，研究并未独立验证原题与变体的难度完全相等。难度差异可能解释一部分掉分，光凭掉分还不能断定模型背过题。</p>
+
+<p><strong>检验问题：</strong><em>换一批同解法的新变体题，分数还站得住吗？</em></p>
+
+<h3>2. 规约写偏：VeriBench 与谁写了规范</h3>
+
+<p><strong>失效方式：</strong>形式化验证器只检查你交给它的命题，哪怕命题把用户的关键需求漏掉了。在 <em>VeriBench</em>（Miranda 等，ICML 2026 AI for Math 与 Deep Learning for Code 研讨会；未经过同行评审的后续实验 185、190 与 200，见答辩第 28–39 与 102–103 页）中，编程智能体拿到一段 Python 代码，需要自己写出 Lean 4 实现、测试、形式化定理和证明。</p>
+
+<p><strong>实测数字：</strong>在不使用差分测试的 <strong>255 道共享任务</strong>上（取自 896 道 Python 任务的 256 题分层抽样 VB256，涵盖 HumanEval、入门逻辑、算法、真实 Python 库函数、136 道主要改编自 MIT 6.858 的安全任务以及覆盖 14 个领域的 79 道工业任务；答辩第 31、34 页），四个智能体几乎把自己写的所有定理都证明完了，但能用 Lean 证明这些定理蕴含全部参考需求的任务比例明显低一截：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>编程智能体</th>
+      <th>自写定理证明率（任务均值）</th>
+      <th>Lean 验证覆盖全部参考需求的任务比例</th>
+      <th>未证实覆盖的缺口</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Claude Fable 5.1</td>
+      <td>100%</td>
+      <td>80.4%（205 / 255）</td>
+      <td>19.6%</td>
+    </tr>
+    <tr>
+      <td>GPT-6 Astra</td>
+      <td>100%</td>
+      <td>74.5%（190 / 255）</td>
+      <td>25.5%</td>
+    </tr>
+    <tr>
+      <td>GPT-5.6 Sol</td>
+      <td>96.0%</td>
+      <td>77.3%（197 / 255）</td>
+      <td>22.7%</td>
+    </tr>
+    <tr>
+      <td>Claude Opus 5</td>
+      <td>96.4%</td>
+      <td>72.2%（184 / 255）</td>
+      <td>27.8%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>答辩第 35 页举了一个非常直观的例子。在一道计算列表元素乘积的任务里，参考规约要求“空列表的乘积必须是 <code>1</code>”。GPT-5.6 Sol 自己写并证明的定理只说：<em>如果列表非空，就返回元素乘积。</em>一个在空列表上返回 <code>0</code> 的程序，能完全通过 Sol 的 Lean 证明，却违背了真正的需求。</p>
+
+<p>这个结果点出了 BFE 现有字段的一个盲区。BFE 的证据字段记录了<em>验证方式</em>（谁来检查答案），在这个维度上，Lean 这样的形式化证明助手看起来是最硬的验证器。VeriBench 提醒我们，验证器够不够硬，还得看<strong>规约是谁写的</strong>：用 Lean 严密证明智能体自己写的弱命题，和证明评测方给出的完整规约，分量完全不同。BFE 目前还没有记录规约归属的字段。</p>
+
+<p><strong>限制说明：</strong>检验智能体的定理能否推出参考需求，本身依赖自动证明搜索；没搜出证明，并不自动等于程序有错。在答辩第 36–37 页报告的更严格主定理检查中（未经过同行评审），Lean 在 255 道题上证明了 41.2% 到 50.6% 的蕴含关系（1,020 份提交中证出 471 份），确认了 16 个反例，另有 533 份悬而未决。</p>
+
+<p><strong>检验问题：</strong><em>验证器检查的规约或测试套件，究竟是谁写的？</em></p>
+
+<h3>3. 裁判失灵：CertJudge 与独立验证</h3>
+
+<p><strong>失效方式：</strong>一个 LLM 裁判（或者用来筛选裁判的综合打分），在开发面板上看起来和人类专家高度一致，换一批新裁判配置或修订评分细则后可能完全失效。在 <em>CertJudge</em>（Miranda*、Hersch* 等，ICML 2026 第三届 AI for Math 研讨会海报；未经过同行评审的留出后续实验 39 与 48，见答辩第 42–47 页）中，作者把四项自动化行为检测（恒等测试、注入 Bug、删去需求、重复稳定性）合并成一个考虑方差的信任指数（TI<sub>var</sub>），检验它能否挑出与人类专家最一致的 Lean 规约裁判。</p>
+
+<p><strong>实测数字：</strong>在开发校准面板上（由一位专家按两轮细则给 75 对候选—参考 Lean 代码打分，每个模型家族测 8 种裁判配置；答辩第 46 页），TI<sub>var</sub> 越高，与专家的一致性越强：GPT-5.3-Codex 的 Spearman &rho; = <strong>0.833</strong>（95% CI [0.24, 1.00]），Qwen3-Coder 为 &rho; = <strong>0.905</strong>（95% CI [0.40, 1.00]），Claude Opus 为 &rho; = <strong>0.643</strong>（95% CI [−0.08, 1.00]，区间包含 0）。接着团队做了一次未经过同行评审的预注册留出测试（答辩第 47 页）：把 <strong>18 种新的裁判配置</strong>放到三位专家按修订后协议评出的 45 个样本上检验。结果综合指数 TI<sub>var</sub> <strong>没有迁移成功</strong>：Spearman &rho; = <strong>−0.332</strong>（95% CI [−0.636, 0.135]，单侧 <em>p</em> = 0.91）。相比之下，更简单的单项检测——删掉必需要求后裁判会不会扣分——通过了预注册门槛（&rho; = <strong>+0.558</strong>，95% CI [0.078, 0.762]，单侧 <em>p</em> = 0.013，可计算样本 <em>n</em> = 16）。</p>
+
+<p><strong>限制说明：</strong>答辩第 47 页自己标明，留出测试同时更换了裁判配置和评分细则，两个变化混在一起，而且这项后续实验尚未经过同行评审。即便如此，教训已经很清楚：开发集上的高相关性，不能代替独立样本上的检验。</p>
+
+<p><strong>检验问题：</strong><em>如果由模型或细则来打分，这个裁判有没有在调参之外的独立题目和配置上做过验证？</em></p>
+
+<h2>「模型没见过」与「没有人知道答案」</h2>
+
+<p>Putnam-AXIOM 把自己的变体题流称为“抗污染”，并提倡动态基准测试。这确实治住了“背题当推理”的老毛病，很有价值。但我们仍然要把两件事分清：<strong>「模型没见过」</strong>与<strong>「没有人知道答案」</strong>。</p>
+
+<p>当程序改掉普特南竞赛题里的变量名和常数，生成一道新题时，模型在预训练里确实没见过这道题，数据污染大幅下降。但出题方在模型开跑之前，手里就已经握着确切答案。按 BFE 的尺度，Putnam-AXIOM 属于 <strong>L1/L2</strong>（有固定已知答案的数学考试）；就算源源不断地生成新变体，它依然停留在 L1/L2。</p>
+
+<p>动态变体提高的是<em>上限之下的效度</em>，不会抬高上限本身。只有当模型开跑时<strong>世界上还没有人知道答案</strong>，基准才进入 <strong>L9 及以上</strong>——比如交由形式化验证器检验的开放数学猜想（L9 开放问题）、等现实揭晓的未来事件预测（L10 未知事实），或者用后续观测计分的混沌系统（L11 混沌系统）。两条轴都很重要，把两者混为一谈，就容易把一张更干净的考卷当成发现新知识的测试。</p>
+
+<h2>有些基准有用：一张五问核查卡</h2>
+
+<p>既然所有基准总有错漏，全盘否定和盲目迷信榜单一样没用。Box 想说的是盯紧老虎——找出那些足以误导当下决策的关键缺陷。下次引用一个基准分数前，先用这五个问题过一遍：</p>
+
+<div class="blog-panel">
+  <h3>相信一个基准分数前，先问五个问题</h3>
+  <ol>
+    <li><strong>上限在哪一层（BFE 等级）？</strong>通过它到底需要什么能力——答出单个已知答案（L0–L2）、在真实环境里完成工作或研究（L3–L8），还是回答开跑时没人知道的问题（L9 及以上）？</li>
+    <li><strong>开跑前评测方知道什么？</strong>标准答案、参考补丁或论文结果是不是早已握在评测方手里，还是必须等现实世界或证明器事后揭晓？</li>
+    <li><strong>规约是谁写的？</strong>验证器检查的需求和测试套件，是独立评测方写的，还是智能体自己写的？</li>
+    <li><strong>换新变体还能拿高分吗？</strong>这套基准测过未见过的新变体或扰动吗，还是停留在可能被背熟的静态公开题集上？</li>
+    <li><strong>裁判在独立数据上测过吗？</strong>如果靠 LLM 裁判或评分细则打分，这套裁判有没有在调优面板之外的新样本和新配置上验证过？</li>
+  </ol>
+</div>
+
+<p>拿 Benchmark Radar 里的三条现成记录套进这张卡片，就能看出一个基准怎样做到既有实用价值，又把边界摊在明面上：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>基准（Radar 页面）</th>
+      <th>1. 上限与 2. 评测方事前信息</th>
+      <th>3. 规约归属</th>
+      <th>4. 变体耐受度</th>
+      <th>5. 裁判验证</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/benchmarks/humanitys-last-exam-3/"><strong>Humanity’s Last Exam（HLE）</strong></a><br><em>65 张模型卡（v0.18.0）</em></td>
+      <td><strong>L2（专家题）。</strong>评测方掌握 2,500 道公开题与一套私有留出题的明确专家答案。</td>
+      <td>题目和标准答案均由领域专家编写审核。</td>
+      <td>静态公开题集存在污染风险；私有留出集能缓解泄露，但没有程序化变体流。</td>
+      <td>精确匹配与单选题答案避开了主观细则漂移（但简答题自动判分包装器仍需核查）。</td>
+    </tr>
+    <tr>
+      <td><a href="/benchmarks/swe-bench-verified-2/"><strong>SWE-bench Verified</strong></a><br><em>44 张模型卡（v0.18.0）</em></td>
+      <td><strong>L3（真实编程）。</strong>评测方掌握已合入的 GitHub PR 补丁以及隐藏的 <code>FAIL_TO_PASS</code> / <code>PASS_TO_PASS</code> 单元测试。</td>
+      <td>测试来自原代码库并经人工筛选，规避了 VeriBench 里智能体自写规约的陷阱，但真实仓库的测试覆盖仍可能不完整。</td>
+      <td>来自公开仓库的历史静态 PR 仍有记忆风险，缺少持续更新的新任务流。</td>
+      <td>可执行单元测试消除了 LLM 裁判波动，可靠性取决于容器与测试框架本身是否干净。</td>
+    </tr>
+    <tr>
+      <td><a href="/benchmarks/forecastbench/"><strong>ForecastBench</strong></a><br><em>2 张模型卡（v0.18.0）</em></td>
+      <td><strong>L10（未知事实）。</strong>提交截止时，评测方和任何人都不知道这 1,000 道动态未来事件题的答案。</td>
+      <td>由评测方定义预测问题与结算来源（并在随机 <em>N</em> = 200 子集上与人类基线对照）。</td>
+      <td>新发生的未来事件从结构上杜绝了背答案，不过反复出现的问题模板仍值得留意。</td>
+      <td>按实际发生的结果精确计分，不需要 LLM 裁判。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>同样也要说明 Radar 目前缺什么。Putnam-AXIOM（2026 年 12 月 8 日随 v3 更新进入 Radar 发现快照）、VeriBench 和 CertJudge 目前都还没有进入 Radar 目录并附上 BFE 等级；Radar 的每条记录也还没有结构化记录“原题与变体落差”“规约归属”或“裁判留出迁移结果”。这些正是接下来值得补上的字段。</p>
+
+<h2>把同一套检验用在我们自己身上</h2>
+
+<p>既然 CertJudge 提醒我们 LLM 裁判的开发集校准可能在独立样本上失效，我们也该把同一套标准照回自己身上。Benchmarks’ First Exam 对 33,735 条记录的普查等级，正是由一个模型阅读标题和摘要打出来的。</p>
+
+<p>我们做过的交叉检验结果如下（<a href="https://arxiv.org/abs/2612.02337">Wu &amp; Shang 2026</a>，第 3–4 节与第 6 节）。来自不同模型家族的第二个盲测标注器（Antigravity 中的 Gemini）重标了随机抽取的 <strong>1,500 条记录</strong>（1,200 条发现记录加 300 条目录记录）。在第一步判断“是不是 AI 基准”上，两个模型在 <strong>88%</strong> 的样本上一致（整体 <strong>Cohen’s &kappa; = 0.78</strong>；发现库上 &kappa; = 0.71）。但在两者都认作基准的 570 条记录上，精确等级的一致性降到 <strong>&kappa; = 0.19</strong>，主要原因是第二个标注器更保守，把更多记录留作未定级（603 条基准里只定级了 87 条，第一个标注器在 664 条里定级了 232 条）。在两边都给出等级的 55 条记录里，大档位一致率为 <strong>87%</strong>（&kappa; = 0.66），且第二个标注器把 L9 及以上的数量同样标为 0。第三个模型（Claude）抽检了 100 条记录，把样本里所有 L7 和 L8 都下调到了 L2 或 L4。</p>
+
+<div class="blog-caveat">
+  <strong>BFE 自身尚未排除的风险：</strong>两个模型意见一致，只能说明口径稳定，证明不了结论正确；目前<strong>还没有人类审计过 BFE 的普查标签</strong>。CertJudge 展示的留出失效，正是人工审计必须排除的风险。
+</div>
+
+<p>这项人工审计已经在 <a href="https://github.com/ktwu01/benchmark-radar/issues/1566">issue #1566</a> 中立项：要求读完论文全文（不局限于摘要），并由第二位独立人工标注者在至少 30 条样本上复核。什么样的结果会改写普查结论？issue #1566 已经列出六个处于 L9 及以上边界的候选项目——LiveMacroEval（发现库标为 L10，目录里未定级）、TimeSage-EV、LiveHouse-TS、Formal Conjectures、LEAF，以及不在普查窗口内的 ForecastBench 与 Prophet Arena。如果读完全文的人工编码把一批未定级摘要送进 L9 及以上，那么“4,631 条里只有 1 条”就应看作受摘要披露程度与数据源覆盖限制的下界，不能简单解读为高阶区几乎空白。在人工审计完成并公开之前，读者也应以同样审慎的眼光看待 BFE 的统计数字。</p>
+
+<h2>接下来去哪看</h2>
+
+<ul>
+  <li><a href="/bfe/"><strong>BFE 等级页（/bfe/）</strong></a>：查看 169 个已定级模型卡基准的等级、理由、出处链接与出现次数。</li>
+  <li><a href="/blog/levels-of-benchmarks/"><strong>Levels of benchmarks（英文）</strong></a>：完整的 13 级阶梯（从 L0 检索到 L12 拉普拉斯妖）以及 v0.16.0 普查全表。</li>
+  <li><strong>正文拆解的三条 Radar 记录：</strong><a href="/benchmarks/humanitys-last-exam-3/">Humanity’s Last Exam</a>、<a href="/benchmarks/swe-bench-verified-2/">SWE-bench Verified</a> 与 <a href="/benchmarks/forecastbench/">ForecastBench</a>。</li>
+  <li><strong>Radar 上关于效度与评测协议的相关文章：</strong><a href="/blog/zh/why-ai-benchmarks-are-broken/">AI benchmark 为什么失灵，斯坦福 AIMS 在做什么</a>，以及<a href="/blog/zh/stanford-cs329z-benchmark-design/">先看评测协议，再看分数（斯坦福 CS329Z）</a>。</li>
+</ul>
+
+<h2>参考来源</h2>
+<ol>
+  <li>Brando Miranda（2026），<a href="https://doi.org/10.25740/qs076nf2423"><em>Beyond Benchmark Scores: Toward Trustworthy AI Evaluation in Mathematical Reasoning, Code Verification, and LLM Judges</em></a>，斯坦福大学计算机科学系博士答辩幻灯片（2026-12-10 答辩；2026-12-14 归档于 <a href="https://purl.stanford.edu/qs076nf2423">PURL qs076nf2423</a>；<a href="https://youtu.be/TQZpOc5WwTE">答辩录像与问答</a>）。</li>
+  <li>Aryan Gulati*、Brando Miranda*、Eric Chen、Emily Xia、Kai Fronsdal、Bruno Dumont、Elyas Obbad、Sanmi Koyejo，<a href="https://arxiv.org/abs/2508.08292"><em>Putnam-AXIOM: A Functional &amp; Static Benchmark for Measuring Higher Level Mathematical Reasoning in LLMs</em></a>（ICML 2025；arXiv:2508.08292v3，2026-12-07）。</li>
+  <li>Brando Miranda 等，<em>VeriBench: An End-to-End Formal Verification Benchmark for AI Coding Agents in Lean 4</em>（ICML 2026 AI for Math 与 Deep Learning for Code 研讨会；255 题后续实验 185、190、200 未经过同行评审，据答辩第 28–39 与 102–103 页整理）。</li>
+  <li>Brando Miranda*、Ethan S. Hersch*、Elyas Obbad、Srivatsava Daruru、Zhanke Zhou、Kirill Acharya、Sanmi Koyejo，<em>CertJudge: Evaluating Lean Formal-Code With Falsifiable Properties</em>（ICML 2026 第三届 AI for Math 研讨会海报；留出后续实验 39、48 未经过同行评审，据答辩第 42–47 页整理）。</li>
+  <li>George E. P. Box（1976），<a href="https://doi.org/10.1080/01621459.1976.10480949"><em>Science and Statistics</em></a>，<em>Journal of the American Statistical Association</em> 71(356): 791–799，第 792 页。</li>
+  <li>George E. P. Box（1979），<a href="https://doi.org/10.1016/B978-0-12-438150-6.50018-2"><em>Robustness in the Strategy of Scientific Model Building</em></a>，收录于 R. L. Launer &amp; G. N. Wilkinson 编 <em>Robustness in Statistics</em>，Academic Press，第 201–236 页，第 202 页。</li>
+  <li>George E. P. Box 与 Norman R. Draper（1987），<em>Empirical Model-Building and Response Surfaces</em>，John Wiley &amp; Sons，第 74 与 424 页。</li>
+  <li>Koutian Wu 与 Ergan Shang（2026），<a href="https://arxiv.org/abs/2612.02337"><em>Benchmarks’ First Exam: 13 Levels of AI Benchmarks</em></a>，arXiv:2612.02337v2（2026-12-07）。</li>
+  <li>Koutian Wu 等（2026），<a href="https://arxiv.org/abs/2609.11115"><em>Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation</em></a>，arXiv:2609.11115。</li>
+  <li>Hamel Husain 与 Antaripa Saha（2026），<a href="https://x.com/HamelHusain/status/2133598108437316080"><em>Lies, Damned Lies, and AI Benchmarks</em></a>，X 长文（2026-12-17）。</li>
+  <li>Evelyn Yang（2026），<a href="https://github.com/ktwu01/benchmark-radar/issues/1566">Benchmark Radar issue #1566：BFE 第四档（L9 至 L12）人工审计研究提案</a>。</li>
+</ol>

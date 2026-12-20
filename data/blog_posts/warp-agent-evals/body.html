@@ -1,0 +1,27 @@
+<p><em>Original author: Ben Holmes (<a href="https://x.com/BHolmesDev">@BHolmesDev</a>, Warp). Source: <a href="https://x.com/BHolmesDev/status/2133925534094491979">his X post and article "It's time to get serious about evals"</a>, December 18, 2026. This is a summary in our words, not a copy. All numbers below are the ones Warp reports about its own setup; Benchmark Radar has not re-run them. Switch to 中文 for the Chinese version.</em></p>
+<p><strong>The takeaway:</strong> once coding agents run for longer, on schedules, and even auto-merge their own work, nobody watches every session. Warp's argument is that you then need to test the agent setup like infrastructure, on tasks taken from your own team's real work, and that doing so can change which design you pick.</p>
+<h2>How to build an eval set</h2>
+<ul>
+<li><strong>An eval</strong> is a real task handed to an agent in a controlled environment and graded against clear criteria: static checks (builds, linters, tests) plus an LLM-as-a-judge for quality.</li>
+<li><strong>Start from merged pull requests</strong>, which meet your quality bar and usually have an issue attached. Their limits: they are tied to one repository, and they show the final diff but not the original prompt or the mid-conversation steering.</li>
+<li><strong>Add agent traces</strong> (conversation transcripts) to recover the prompt and steers. Warp moved most of its agent work to shared cloud runners so all conversations are stored in one place.</li>
+<li><strong>Sample, then trim.</strong> An LLM scans merged PRs into a candidate pool balanced by focus area and difficulty; an engineer trims it to 10–20 representative tasks.</li>
+<li><strong>Each eval has three parts:</strong> the initial prompt, a pinned codebase commit from just before the original agent started, and correctness criteria for the judge. Runs can take hours, so Warp suggests isolated cloud sandboxes with retries.</li>
+</ul>
+<h2>Result 1: code review, adversarial vs. self-introspection</h2>
+<p>Warp compared its default (a separate review agent in a clean context that trades comments with the implementer) against self-introspection (the implementer reviews its own diff in a dedicated stage). The test used 7 "hard" tasks with 2 repetitions each, plotted as cost versus correctness.</p>
+<ul>
+<li>Self-introspection had comparable correctness by Warp's own assessment.</li>
+<li>Adversarial review more than doubled the cost per task, because of the extra context window and multiple rounds of comments.</li>
+<li>Warp chose self-introspection, and lets the agent skip review for trivial changes. It notes you might weigh this differently, for example if the extra correctness is worth the cost.</li>
+</ul>
+<h2>Result 2: a research subagent on a lighter model</h2>
+<p>After noticing that a sizable share of token spend came from codebase research, Warp sampled past codebase Q&amp;A conversations and compared inline research by the primary agent with delegating it to a subagent on a lightweight model (named in the post as GPT-5.6 Luna).</p>
+<ul>
+<li>Correctness went up and token cost went down.</li>
+<li>Average time to an answer rose from 2m 30s to 5m 50s, mostly from handoffs between agents. That is a real cost when someone is waiting in chat.</li>
+<li>Next ideas Warp lists: try other models, or make the subagent optional for harder questions only.</li>
+</ul>
+<h2>Why it matters for benchmark readers</h2>
+<p>Public leaderboards rank models on shared tasks. This post makes the complementary point: which <em>agent setup</em> works best (review architecture, subagents, cost and latency) can only be settled on your own tasks. The caveats are Warp's own: small samples (7 tasks for the review test), LLM judges, and results from one team's codebase and setup.</p>
+<p><em>Original author: Ben Holmes (Warp). Source: <a href="https://x.com/BHolmesDev/status/2133925534094491979">https://x.com/BHolmesDev/status/2133925534094491979</a>. See also <a href="https://www.warp.dev/factories/benchmarks">Warp Factories benchmarking</a>, which the post points to.</em></p>

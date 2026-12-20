@@ -21,6 +21,7 @@ SOURCE_LABELS = {
     "claire_radar": "Claire Radar",
     "benchmark_saturation": "Benchmark Saturation",
     "aider": "Aider",
+    "mteb": "MTEB",
 }
 
 
@@ -56,7 +57,7 @@ def website_reference() -> dict[str, Any]:
     """Self-describing `WebSite` node for `isPartOf`.
 
     A bare `{"@id": ...}` only resolves where that node is defined. Only the
-    homepage and its route copies define `#website`, so Search Console reports
+    homepage defines `#website`, so Search Console reports
     `Invalid object type for field "isPartOf"` on every generated page that
     links to it. Carrying the type inline makes the reference valid anywhere.
     """

@@ -127,8 +127,11 @@ def test_generate_dataset_card():
     assert "2609.11115" in card
     assert "1,284" in card
     assert "12,929" in card
-    assert "license: mit" in card
-    assert "MIT License" in card
+    assert "license: other" in card
+    assert "license_name: benchmark-radar-data-terms" in card
+    assert "Benchmark Radar Data Terms" in card
+    assert "2612.02337" in card
+    assert "license: mit" not in card
     assert "license: apache-2.0" not in card
     assert "LICENSE-CONTENT.md" in card
     frontmatter = yaml.safe_load(card.split("---", 2)[1])
@@ -142,8 +145,9 @@ def test_generate_dataset_card():
     assert "(`self_reported`, `third_party`)" in card
     assert "(`discovered`, `released`, `updated`)" in card
     # The Hub links every arXiv ID it finds in the card as an associated paper,
-    # so the only one in the card must be the project's own paper (#900).
-    assert set(re.findall(r"\d{4}\.\d{4,5}", card)) == {"2609.11115"}
+    # so only the project's own papers may appear (#900): the technical report
+    # and Benchmarks' First Exam, which the data terms require citing.
+    assert set(re.findall(r"\d{4}\.\d{4,5}", card)) == {"2609.11115", "2612.02337"}
     assert frontmatter["pretty_name"] == "Benchmark Radar: AI Benchmarks and Evaluation Scores"
     assert {"benchmark-radar", "ai-benchmark", "llm-evaluation", "model-cards"} <= set(
         frontmatter["tags"]

@@ -1,0 +1,46 @@
+<p><em>原作者：Howe Wang（<a href="https://x.com/WangUWS">@WangUWS</a>），据他的 X 简介，他在 Mistral AI 做企业 AI 工程、评测和部署，简介也写明观点只代表个人。来源：<a href="https://x.com/WangUWS/status/2134352870824661305">他在 X 上发布的帖子</a>，2026 年 12 月 19 日，引用了 Hamel Husain 和 Antaripa Saha 的长文<a href="https://x.com/HamelHusain/status/2133598108437316080">《Lies, Damned Lies, and AI Benchmarks》</a>。下面两张图出自他本人，图上标注 CC BY 4.0，我们原样转载并署名。正文是我们的转述和摘要，并非原文复制。2026 年 12 月 20 日，我们用 Epoch AI 的公开 benchmark 数据和 Vals AI 的 ProofBench 页面核对了他的数字。切换到 English 可阅读英文版。</em></p>
+<p><strong>一句话结论：</strong>有 8 个 AI 模型在一套高难度数学题上全部答对。把同样 8 个模型拿去做真实的投行、咨询和法律工作，第一次尝试只能完成 54% 到 83%。数学满分已经分不出谁更能干你的活。Wang 给企业的建议是：别再按排行榜名次和每 token 价格挑模型，要用自己的测试，算清楚把自己的活做对要花多少钱。</p>
+
+<h2>数学全对，工作只做对 54% 到 83%</h2>
+<figure>
+<img src="math-vs-work.jpg" width="1639" height="2048" alt="Howe Wang 制图：8 个在 OTIS Mock AIME 上都拿到 100% 的模型，以及它们在 APEX-Agents 上第一次尝试的任务完成率，从 Gemini 4 Neon 的 82.9% 到 GPT-6 Sol 的 54.3%。数据来源：Epoch AI 和 Mercor。CC BY 4.0。">
+<figcaption>图：Howe Wang（@WangUWS），CC BY 4.0。数据：Epoch AI、Mercor。</figcaption>
+</figure>
+<p>图里的两套测试，测的东西很不一样：</p>
+<ul>
+<li><strong>OTIS Mock AIME</strong> 是一套仿照美国数学邀请赛（AIME）出的竞赛数学题，由 Epoch AI 在新模型上跑。每道题的答案是一个数字，电脑可以立刻判对错。</li>
+<li><strong><a href="/benchmarks/apex-agents/">APEX-Agents</a></strong> 由 Mercor 发布，是 480 个长任务，出题人是投行分析师、管理咨询顾问和公司律师（<a href="https://arxiv.org/abs/2601.14242">论文</a>）。agent 要在真实的文件和软件里干活，分数是第一次尝试就完成的任务比例（Pass@1）。图中的例题问的是：借款成本最高涨到多少，收购的预期回报才会跌破 20%？再换四个假设各算一遍，把五个答案放进交易团队表格的新标签页里。</li>
+</ul>
+<p>在数学题上，这 8 个模型打成平手。在工作任务上，第一名和最后一名差了将近 29 个百分点。</p>
+
+<h2>测试被做满的速度一年比一年快</h2>
+<figure>
+<img src="time-to-80.jpg" width="1639" height="2048" alt="Howe Wang 制图：各 benchmark 从发布到第一个、第十个超过 80% 的模型所用的月数，从 ARC-AGI-1 的 73 和 76 个月，降到 ProofBench 的 5 和 8 个月。数据来源：Epoch AI 和 Vals AI。CC BY 4.0。">
+<figcaption>图：Howe Wang（@WangUWS），CC BY 4.0。数据：Epoch AI、Vals AI。</figcaption>
+</figure>
+<p>Wang 统计了每套测试从发布到第一个超过 80% 的模型发布，中间隔了几个月。<a href="/benchmarks/arc-agi/">ARC-AGI-1</a>（2019 年）用了 73 个月，<a href="/benchmarks/mmlu/">MMLU</a>（2020 年）用了 30 个月，ProofBench 只用了 5 个月。ProofBench 是 Vals AI 的测试，模型要写数学证明，再由电脑验证。它 2026 年 1 月发布，到 12 月已有 5 个系统并列 100%，Vals AI 也不再拿它测新模型。</p>
+<p>他给的解释有两层。一是各家实验室盯着公开 benchmark 优化。二是在数学和代码这类能用程序判对错的领域，模型可以在上百万次尝试里练习，也越来越会自己检查答案。那么，到了没有程序能打分的工作里，这些能力还剩多少？他的结尾一句是：一个专家之所以干得好，很大一部分恰恰是没人写下来的东西。</p>
+
+<h2>我们核对了什么</h2>
+<table>
+<thead><tr><th>说法</th><th>来源</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>8 个模型 OTIS Mock AIME 100%，APEX-Agents 54.3% 到 82.9%</td><td>Epoch AI 两套测试的数据文件</td><td>16 个数字全部对得上，模型版本和推理强度设置一致。</td></tr>
+<tr><td>“23 个数学满分模型里，有 8 个在 APEX-Agents 上有同一版本”</td><td>Epoch AI OTIS Mock AIME 数据</td><td>对得上：最高分为 100% 的模型版本正好 23 个。另有几个模型在 APEX-Agents 上的成绩挂在标注不同的版本下，比如 Gemini 4 Carbon 84.2%、GPT-6.3 Astra 79.9%。把它们算进去，区间上限会到 84% 左右，结论不变。</td></tr>
+<tr><td>第一个、第十个模型超过 80% 所用的月数</td><td>Epoch AI 数据，我们自己重算</td><td>每一行误差都在一个月左右。我们算出：ARC-AGI-1 73 和 76，MMLU 30 和 46，MATH Level 5 42 和 48，GSM8K 17 和 33，GPQA Diamond 16 和 24，SimpleBench 19 和 24，OTIS 4 和 11，ARC-AGI-2 11 和 17，APEX-Agents 9 和无，ProofBench 4 和 8。小差别来自模型系列怎么归组、月份怎么取整。</td></tr>
+<tr><td>Epoch 的 ARC-AGI-1 数据不含 2024 年的 o3 预览版</td><td>Epoch AI ARC-AGI 数据</td><td>对得上：里面第一个超过 80% 的是 GPT-5.2（2025 年 12 月）。</td></tr>
+<tr><td>ProofBench：6 月发布的模型在 8 月的新版上拿到 95%，12 月 5 个并列 100%，停止测试</td><td><a href="https://www.vals.ai/benchmarks/proof_bench">Vals AI ProofBench 页面</a></td><td>对得上。Claude Fable 5（6 月 9 日发布）在 v1.1 上 95%，8 月 14 日重新评分。12 月 3 日，Claude Fable 5.2、Sonnet 5.5、Opus 5.5、Fable 5.1 和 AlephProver 并列 100%。页面写明 Vals 不再对新模型运行 ProofBench。</td></tr>
+</tbody>
+</table>
+
+<h2>图里没说的事</h2>
+<p>以下是我们的解读，不是作者的观点。</p>
+<ul>
+<li><strong>工作类测试也在被做满。</strong>APEX-Agents 在 2026 年 1 月发布时，最好的模型只完成 24.0% 的任务。11 个月后，Epoch 的数据里已有 4 个模型系列超过 80%，所以它出现在 Wang 自己的饱和图上，用时 9 个月。用真实工作搭出来的公开测试，照样会变成靶子。这反而让他的主要建议更站得住：实验室瞄不准的评测，是你留在自己手里的那一套。</li>
+<li><strong>不公开的测试也会饱和。</strong>Vals 把 ProofBench 标为 proprietary（不公开题目），所以它被迅速做满，很难归咎于题目泄露。它和数学、代码的共同点是有自动检查器：每份证明都由电脑验证。这更符合 Wang 的第二条理由，而不是第一条。</li>
+<li><strong>计时停在模型发布那天，不是出分那天。</strong>Claude Fable 5 在 ProofBench 发布 4 个月后上线，但它的 95% 是在 8 月修订版上测出来的。这张图衡量的是能力何时随模型发布，再由后来的测试来判定。</li>
+<li><strong>第一次做对，不等于每次都做对。</strong>APEX-Agents 报的是 Pass@1。第一次能完成 83% 的模型，要求每次都完成时可能更低。关于这个差距，见我们写 <a href="/blog/majjigii-frontier-enterprise-benchmarks/">Sharath Majjigi benchmark 指南</a>那篇里的 pass^k 例子。</li>
+<li><strong>作者推荐的，也是他在卖的。</strong>Wang 在 Mistral AI 做企业部署，他结尾邀请企业让专家多陪陪“你们的模型训练师（我们人很好）”，也是一句推销。第一张图里没有 Mistral 的模型，因为 Mistral 5.0 Flash 是 Epoch 数据里唯一 OTIS 满分的 Mistral 模型，而 Epoch 没有它的 APEX-Agents 成绩。不管怎样，他引用的数据都是公开的，也核对得上。</li>
+</ul>
+<p>想知道怎样先审一遍公开 benchmark 再决定信不信，可以读他引用的 Husain 和 Saha 那篇长文，以及我们的<a href="/blog/all-benchmarks-are-wrong-some-are-useful/">《所有基准都是错的，但有些有用》</a>。图中其他测试在 Radar 上的记录：<a href="/benchmarks/arc-agi-2/">ARC-AGI-2</a>、<a href="/benchmarks/gsm8k/">GSM8K</a>、<a href="/benchmarks/gpqa-diamond/">GPQA Diamond</a>。</p>
+<p><em>原作者：Howe Wang（@WangUWS）。来源：<a href="https://x.com/WangUWS/status/2134352870824661305">https://x.com/WangUWS/status/2134352870824661305</a>。图：Howe Wang，CC BY 4.0。</em></p>

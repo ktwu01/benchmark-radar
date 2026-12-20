@@ -204,6 +204,22 @@ class RadarRun:
     benchmark_attention: dict[str, Any] | None = None
 
 
+# parser_version of a hand-reviewed arXiv row from data/arxiv_backfill.yml
+# (#585). The paper is first observed on its backfill day but was published
+# long before, so nothing that presents a record as new today may pick it.
+REVIEWED_BACKFILL_PARSER = "arxiv-backfill/1"
+
+
+def is_reviewed_backfill(record: RadarItem | dict[str, Any]) -> bool:
+    """Whether a record or snapshot row came from the reviewed arXiv backfill."""
+    value = (
+        record.get("parser_version")
+        if isinstance(record, dict)
+        else getattr(record, "parser_version", "")
+    )
+    return str(value or "").split("/", 1)[0] == REVIEWED_BACKFILL_PARSER.split("/", 1)[0]
+
+
 def digest_evidence_version(item: RadarItem) -> str:
     """Stable material digest evidence, excluding collection-time and engagement metadata."""
     material = {

@@ -1,0 +1,46 @@
+<p><em>Original author: Vlad (<a href="https://x.com/vladsvitanko">@vladsvitanko</a>), who describes himself on X as having grown "a few billion-dollar brands" and now scaling startups, with two exits. Source: <a href="https://x.com/vladsvitanko/status/2134384942893412383">his X post</a>, December 19, 2026. It is a three-sentence post with no images, links or thread; we quote his one-line conclusion and summarize the rest in our words. The benchmark reading below is ours, not his. Switch to 中文 for the Chinese version.</em></p>
+<p><strong>The post in one line:</strong> "every tech company today is a marketing company first." Vlad says he talks to Series A founders (he puts the figure at "~$100m") every day, and almost all of them repeat the same plan: open-source the technology, switch to usage-based pricing, and spend the money they raised on marketing.</p>
+
+<h2>What the post says</h2>
+<ul>
+<li><strong>Open-source the tech.</strong> If competitors can read the code, the code stops being the secret.</li>
+<li><strong>Charge by usage.</strong> Customers pay for what they use instead of signing a big contract up front, so the first step costs them little.</li>
+<li><strong>Spend the raise on marketing.</strong> With the product open and cheap to try, attention becomes the scarce thing.</li>
+</ul>
+<p>It is an observation from his own conversations, not a survey. He gives no count of founders, and "~$100m" could mean the round size or the valuation; he does not say which. As of December 20 the post had about 33,700 views, 141 likes and 144 bookmarks, so many readers saved it to come back to.</p>
+
+<h2>Why a benchmark site cares</h2>
+<p>Our reading: if the code is open and anyone can try the product for a few dollars, a startup needs a short, shareable reason to pick it. A benchmark score is exactly that kind of reason. It fits in a headline, a funding announcement or a launch chart. So when tech companies become marketing companies first, benchmark scores become marketing material first. Two checked cases show what that looks like. Neither involves a false number.</p>
+<ul>
+<li><strong>A true table, a chosen comparison.</strong> OpenAI's <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra launch post</a> says that on Terminal-Bench 4.1 the model beats Gemini 4 Neon and Claude Fable 5.2 "at one-tenth of Fable's cost per task." The table backs it: 67.3% at $4.40 per task against 65.8% at $49.98. The same table also lists Claude Opus 5.5 at the same 65.8% for $14.30, about 3.3 times Astra's cost, not ten. On <a href="https://www.vals.ai/benchmarks/terminal-bench-4-1">Vals AI's independent run</a> (its own harness, mini-swe-agent, three runs averaged), Astra leads Fable 5.2 by more, 71.72% to 66.16%, while the cost gap shrinks to $5.53 against $14.56, about 2.6 times. The launch post was not wrong. It picked the comparison that made the best headline.</li>
+<li><strong>A score that outlived its yardstick.</strong> On May 5, 2026, <a href="https://siliconangle.com/2026/05/05/blitzy-raises-200m-1-4b-valuation-deploy-thousands-coding-agents-parallel/">SiliconANGLE reported</a> that Blitzy raised $200 million at a $1.4 billion valuation, and listed its 66.5% on SWE-Bench Pro among its benchmark results. Two months later, on July 8, OpenAI <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations">estimated that about 30% of SWE-Bench Pro tasks are broken</a> (27.4% by its automated check, 34.1% by human review) and retracted its earlier recommendation to adopt the benchmark. The funding round had already closed. Radar's record: <a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a>.</li>
+</ul>
+<p>Sharath Majjigi made the same point from the builder's side in a post we covered the same day: almost nobody in the chain is paid to make the number go down. See <a href="/blog/majjigii-frontier-enterprise-benchmarks/">93.6% or 17.5%?</a></p>
+
+<h2>Open source and usage pricing are marketing too</h2>
+<p>The three moves in Vlad's list are less separate than they look. <a href="/blog/posthog-100m-arr/">PostHog</a> went from $50 million to $100 million in annual recurring revenue in seven months with an open-source product, a free tier used by more than 500,000 teams, strict usage pricing and almost no outbound sales. There, the open code and the free tier did the work an ad budget would do. And <a href="/blog/devalue-your-own-tech/">"Devaluing your own technology"</a> argues that giving away your previous-generation capability can be a strategy, not a loss. Read together, open-sourcing is the cheapest marketing a technical team can buy, and a benchmark score is how it gets compared.</p>
+
+<h2>What to ask before trusting a launch-post score</h2>
+<ul>
+<li><strong>Who ran it?</strong> A vendor's own table, an independent leaderboard, or a number quoted in funding news. Radar record pages group reported scores by the source that reported them, each with an evidence link, so you can tell them apart.</li>
+<li><strong>Against whom?</strong> Check which rivals are in the table and which one the headline names.</li>
+<li><strong>Is the yardstick still trusted?</strong> A score on <a href="/benchmarks/swe-bench-verified/">SWE-bench Verified</a> or <a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a> means something different after the critiques of 2026 than before them.</li>
+<li><strong>Can anyone rerun it?</strong> Open code helps here. If the model, harness and tasks are public, a third party like Vals AI can produce a second number.</li>
+</ul>
+
+<h2>What we checked</h2>
+<table>
+<thead><tr><th>Claim</th><th>Source</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Founders open-sourcing, moving to usage pricing, spending on marketing</td><td>The author's conversations</td><td>Not checkable. Anecdotal, with no count; "~$100m" is ambiguous.</td></tr>
+<tr><td>Terminal-Bench 4.1: Astra 67.3% at $4.40, Fable 5.2 65.8% at $49.98, Opus 5.5 65.8% at $14.30</td><td><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI launch post</a></td><td>Matches the table. "One-tenth" is closer to one-eleventh.</td></tr>
+<tr><td>Vals AI: 71.72% vs 66.16%, $5.53 vs $14.56</td><td><a href="https://www.vals.ai/benchmarks/terminal-bench-4-1">Vals AI</a>, as of December 19</td><td>Matches. 66 tasks, avg@3, mini-swe-agent.</td></tr>
+<tr><td>Blitzy: $200M at $1.4B, 66.5% on SWE-Bench Pro</td><td><a href="https://siliconangle.com/2026/05/05/blitzy-raises-200m-1-4b-valuation-deploy-thousands-coding-agents-parallel/">SiliconANGLE</a></td><td>Matches. The claim that it beats incumbents is the company's.</td></tr>
+<tr><td>About 30% of SWE-Bench Pro tasks broken; recommendation retracted</td><td><a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations">OpenAI, July 8</a></td><td>Matches.</td></tr>
+</tbody>
+</table>
+
+<div class="blog-caveat">
+  <strong>Caveats:</strong> the author works in growth and distribution, so "marketing first" is also his line of business. The post is three sentences from his own conversations, with no data behind it. The link to benchmark scores is our reading, and the two cases above are examples, not proof that most scores are inflated.
+</div>
+<p><em>Original author: Vlad (@vladsvitanko). Source: <a href="https://x.com/vladsvitanko/status/2134384942893412383">https://x.com/vladsvitanko/status/2134384942893412383</a>.</em></p>

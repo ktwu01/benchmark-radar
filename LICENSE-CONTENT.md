@@ -4,14 +4,22 @@ Web UI (everything under `site/`): GNU AGPL-3.0-only, see
 [`site/LICENSE`](site/LICENSE). If you run a modified copy as a public website,
 you must offer your visitors its source code.
 
-Other software (pipeline, CLI, query service, generators) and the data files:
-MIT License, see [`LICENSE`](LICENSE).
+Software (pipeline, CLI, query service, generators): MIT License, see
+[`LICENSE`](LICENSE).
+
+Data files: Benchmark Radar Data Terms. Non-commercial use is free. Any
+paper, report or product that uses the data must cite the Benchmark Radar
+technical report (arXiv:2609.11115). Work that uses the benchmark level
+classification must also cite Benchmarks' First Exam (arXiv:2612.02337).
+Commercial use, resale, redistribution in bulk, and automated scraping of
+benchmark-radar.org require a written license from Koutian Wu. Third-party
+source material keeps its original terms. Citation entries are in
+[CITATION.md](CITATION.md).
 
 Technical report and original editorial content: CC BY-NC-SA 4.0. Commercial
-republication, resale, paid newsletters, dataset packaging, or commercial
-product integration requires prior written permission from Koutian Wu.
-Adaptations must be shared under the same terms. Third-party source material
-remains under its original terms.
+republication, resale, or paid newsletters of this content require prior
+written permission from Koutian Wu. Adaptations must be shared under the same
+terms.
 
 The CC BY-NC-SA 4.0 legal code is available at
 <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>.
@@ -46,6 +54,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+The MTEB benchmark definitions are read from the `mteb` package, release
+2.28.12 (<https://github.com/embeddings-benchmark/mteb>, tag commit
+7fbe406607940a4de47781f1d05eb180492ce171), by
+`scripts/export_mteb_benchmarks.py` into
+`data/leaderboard_snapshots/mteb/benchmarks.json`, with MTEB's licence beside
+it as `LICENSE.txt`; `scripts/reshape_mteb.py` turns them into catalog rows.
+MTEB publishes no NOTICE file. They are used under the Apache License 2.0,
+whose text follows the Aider notice below.
 
 The Aider leaderboard scores are read from <https://github.com/Aider-AI/aider>
 (`aider/website/_data/polyglot_leaderboard.yml`, `edit_leaderboard.yml` and

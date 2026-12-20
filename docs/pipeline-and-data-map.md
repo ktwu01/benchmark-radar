@@ -11,6 +11,10 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    `benchmark-radar` run writes its durable evidence to
    `data/snapshots/YYYY-MM-DD.json`. Those dated snapshots are the source of
    truth for cumulative observations, artifacts, source health, and history.
+   The arXiv feed only announces new submissions, so a paper posted before
+   collection began is added by hand to `data/arxiv_backfill.yml` (#585). The
+   next run records it once as discovered, not released; a bad row is skipped
+   with a warning on arXiv's health, never a failed run.
    After the run, `benchmark-radar share` adds a `share` block to that day's
    snapshot. The block holds the benchmarks the daily briefing covers (or the
    radar-score top 3 when the day has no model briefing) and who made them.
@@ -20,7 +24,12 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    at `https://cards.benchmark-radar.org/daily/YYYY-MM-DD/`. To change a card,
    fix the snapshot or the lookup, not the image.
 2. **Benchmark registry snapshots.** `data/leaderboard_snapshots.yml` registers
-   immutable crawl inputs under `data/leaderboard_snapshots/`. The reviewed
+   immutable crawl inputs under `data/leaderboard_snapshots/`. The Claire Radar
+   snapshot is the one refreshed on a schedule: each week
+   `.github/workflows/claire-radar-refresh.yml` runs
+   `scripts/refresh_claire_radar_snapshot.py` on upstream's newest commit and
+   opens a pull request. The refresh replaces the snapshot with a new dated one
+   and keeps every record upstream no longer lists (#1661). The reviewed
    join rules are `data/catalog/identity.yml` and
    `data/catalog/llm_stats_identity_overrides.yml`. Cited release and first-score
    dates missing from the crawls live in `data/catalog/benchmark_dates.yml`,
@@ -58,8 +67,9 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    - `data/release_institutions.yml`: institutions behind each arXiv paper in
      the widest release window, keyed by arXiv id. `basis` says where they
      came from: `openalex_linked_institutions` (normalized names, counted in
-     the institution ranking) or `arxiv_html_affiliations` (the paper's own
-     printed names, shown "as written in the paper" and never counted). A
+     the institution ranking), `arxiv_html_affiliations`, or
+     `arxiv_pdf_affiliations` (the paper's own printed names from its HTML or
+     PDF first page, shown "as written in the paper" and never counted). A
      paper is retried every three days until OpenAlex has it.
    - `data/release_repos.yml`: each GitHub repository the cohort is ranked
      on, keyed by `owner/name`: size, stars on the check date, archived flag,

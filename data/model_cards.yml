@@ -51,6 +51,46 @@ schema_version: 1
 
 # Source documents for score extraction (non-card sources)
 source_documents:
+  - id: mercor_harvey_lab_leaderboard_2026_12_17
+    name: Harvey LAB leaderboard (Mercor APEX partner benchmark)
+    publisher: Mercor
+    document_type: benchmark_leaderboard
+    url: https://www.mercor.com/apex/partner-benchmarks/harvey-lab-leaderboard/
+    benchmarks: [harvey_lab]
+    retrieved_at: 2026-12-17
+
+  - id: mercor_apex_accounting_leaderboard_2026_12_17
+    name: APEX-Accounting (AccountingBench) leaderboard (Mercor APEX, Ramp)
+    publisher: Mercor
+    document_type: benchmark_leaderboard
+    url: https://www.mercor.com/apex/apex-accounting-leaderboard/
+    benchmarks: [apex_accounting]
+    retrieved_at: 2026-12-17
+
+  - id: mercor_physical_engineering_last_exam_leaderboard_2026_12_17
+    name: Physical-Engineering's Last Exam leaderboard (Mercor APEX partner benchmark)
+    publisher: Mercor
+    document_type: benchmark_leaderboard
+    url: https://www.mercor.com/apex/partner-benchmarks/ple-bench-leaderboard/
+    benchmarks: [physical_engineering_s_last_exam]
+    retrieved_at: 2026-12-17
+
+  - id: mercor_frontiercode_1_1_leaderboard_2026_12_17
+    name: FrontierCode 1.1 leaderboard (Mercor APEX partner benchmark)
+    publisher: Mercor
+    document_type: benchmark_leaderboard
+    url: https://www.mercor.com/apex/partner-benchmarks/frontiercode-leaderboard/
+    benchmarks: [frontiercode_1_1]
+    retrieved_at: 2026-12-17
+
+  - id: mercor_tau3_banking_leaderboard_2026_12_17
+    name: tau3-Banking leaderboard (Mercor APEX partner benchmark)
+    publisher: Mercor
+    document_type: benchmark_leaderboard
+    url: https://www.mercor.com/apex/partner-benchmarks/tau-3-banking-leaderboard/
+    benchmarks: [tau3_banking]
+    retrieved_at: 2026-12-17
+
   - id: gobench_llm_results_2026_10_19
     name: GoBench Track 1-3 LLM comparison tables (2026-10-19)
     publisher: Roland Gao
@@ -463,6 +503,42 @@ source_documents:
     published: 2026-08-29
     retrieved_at: 2026-12-17
 
+  # ProofWriter's paper, version 2 (#1125, Findings of ACL 2021): Tables 4, 5,
+  # 14 and 15 report Answer and Proof accuracies on the new D5(CWA) and D5(OWA)
+  # datasets introduced in this work.
+  - id: proofwriter_paper_2012_13048v2
+    name: "ProofWriter: Generating Implications, Proofs, and Abductive Statements over Natural Language (arXiv 2012.13048v2)"
+    publisher: Allen Institute for AI
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2012.13048v2
+    benchmarks: [proofwriter]
+    published: 2021-06-03
+    retrieved_at: 2026-12-19
+
+  # LogiGLUE's paper, version 3 (#1125): Table 8 (and Table 3) gives average
+  # accuracy across the 10 in-domain datasets, Table 9 gives average accuracy
+  # across the full 14 leave-out OOD datasets, and Table 6 gives per-reasoning-
+  # type averages on a 20% random sample of the leave-out set.
+  - id: logiglue_paper_2310_00836v3
+    name: "Towards LogiGLUE: A Brief Survey and A Benchmark for Analyzing Logical Reasoning Capabilities of Language Models (arXiv 2310.00836v3)"
+    publisher: Arizona State University
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2310.00836v3
+    benchmarks: [logiglue]
+    published: 2024-03-31
+    retrieved_at: 2026-12-19
+
+  # Table 2 of the paper that introduces ArtifactBench (#1285). The authors
+  # ran every method themselves on one 80/20 split per setting.
+  - id: artifactbench_paper_2605_16902v2
+    name: "ArtifactLinker: Linking Scientific Artifacts for Automatic State-of-the-Art Discovery (arXiv 2605.16902v2)"
+    publisher: ArtifactBench authors
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2605.16902v2
+    benchmarks: [artifactbench]
+    published: 2026-08-09
+    retrieved_at: 2026-12-20
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -662,6 +738,18 @@ benchmarks:
     caveat: >-
       Depends on a simulated user and policy; the simulator model is part of
       the measurement.
+
+  - id: tau3_banking
+    name: "tau3-Banking"
+    aliases: ["tau3-Banking", "τ³-Banking", "tau3-bench banking"]
+    domain: finance
+    creator: "Sierra / Mercor"
+    url: https://www.mercor.com/apex/partner-benchmarks/tau-3-banking-leaderboard/
+    released: 2026-03-04
+    caveat: >-
+      Mercor APEX run of τ³-Banking (97 banking tasks, Pass@1; arXiv:2603.04370,
+      sierra-research/tau2-bench). Source-partitioned: do not merge Mercor rows
+      with Sierra or Artificial Analysis rows for the same benchmark.
 
   - id: browsecomp
     name: BrowseComp
@@ -1431,6 +1519,19 @@ benchmarks:
           publicly retrievable.
         receipts:
           - https://github.com/kimjune01/frontiercode-audit
+
+  - id: frontiercode_1_1
+    name: FrontierCode 1.1
+    aliases: ["FrontierCode 1.1"]
+    domain: coding_agent
+    creator: "Cognition / Mercor"
+    url: https://www.mercor.com/apex/partner-benchmarks/frontiercode-leaderboard/
+    released: 2026-07-07
+    caveat: >-
+      Version 1.1 (150 public tasks on the Mercor card: Main = 100 hardest,
+      Extended = 150, Diamond retired; blocker-gated weighted rubric score).
+      Keep separate from unversioned FrontierCode and any FrontierCode 2.0
+      (no separate 2.0 record was found in the directory search on 2026-12-17).
 
   - id: blueprint_bench_2
     name: Blueprint-Bench 2
@@ -3266,13 +3367,15 @@ benchmarks:
       have not been checked against the benchmark's own documentation.
 
   - id: apex_accounting
-    name: "Apex-Accounting"
-    aliases: ["Apex-Accounting v1.1"]
-    domain: uncategorized
+    name: "APEX-Accounting"
+    aliases: ["APEX-Accounting", "AccountingBench", "Apex-Accounting v1.1"]
+    creator: "Mercor / Ramp"
+    url: https://www.mercor.com/apex/apex-accounting-leaderboard/
+    domain: finance
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      AccountingBench is the Mercor/Ramp name for APEX-Accounting. The Mercor
+      APEX leaderboard card evaluates a 100-task edition (mean criteria-passed
+      score); keep it separate from the 160-task paper edition (arXiv:2607.27189).
 
   - id: apex_bench
     name: "APEX Bench"
@@ -4230,12 +4333,13 @@ benchmarks:
   - id: harvey_lab
     name: "Harvey LAB (Legal Agent Benchmark)"
     aliases: ["Harvey LAB", "Harvey LAB v1.1", "Harvey LAB-AA", "Harvey LAB-AA v1.1"]
-    domain: uncategorized
+    url: https://www.mercor.com/apex/partner-benchmarks/harvey-lab-leaderboard/
+    domain: legal
     creator: "Harvey"
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 7 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Mercor APEX partner benchmark (1,749 legal-agent tasks, Pass@1). Scores
+      here come from the Mercor partner leaderboard run; keep separate from
+      other Harvey LAB variants (v1.1, Harvey LAB-AA, and Vals).
 
   - id: honeybench_v0_2_alpha
     name: "HoneyBench v0.2-alpha"
@@ -4966,12 +5070,16 @@ benchmarks:
 
   - id: physical_engineering_s_last_exam
     name: "Physical Engineering's Last Exam"
-    aliases: ["Physical Engineering's Last Exam"]
-    domain: uncategorized
+    aliases: ["Physical Engineering's Last Exam", "Physical-Engineering's Last Exam", "PLE"]
+    creator: "Google Research / Mercor"
+    url: https://ple-bench.com/
+    released: 2026-10-21
+    domain: engineering
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      85 physical-engineering tasks (29 public dev, 56 hidden test scored on
+      the leaderboard by mean score). Leaderboard https://ple-bench.com/ and
+      https://www.mercor.com/apex/partner-benchmarks/ple-bench-leaderboard/;
+      paper https://arxiv.org/abs/2610.30537; code https://github.com/google-research/ple.
 
   - id: physicianbench
     name: "PhysicianBench"
@@ -5716,13 +5824,22 @@ benchmarks:
 
   - id: wandr
     name: "WANDR"
-    aliases: ["WANDR"]
-    domain: uncategorized
+    aliases: ["WANDR", "Wide and Deep Research"]
+    # Curated for #1506: the technical report is the arXiv link that
+    # github.com/perplexityai/wandr cites (README at 3ffd3142); released is
+    # the date of Perplexity's launch post.
+    domain: agent
+    url: https://arxiv.org/abs/2608.14747
+    released: 2026-07-14
     creator: "Perplexity"
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      500 wide-and-deep data-collection tasks, scored as soft and hard
+      precision, recall and F1 on records the grader re-fetches from the live
+      web, so a result depends on the pages reachable when it is graded. Hard
+      F1 credits only fully correct entities and sits far below soft F1.
+      Perplexity's launch results compare whole research products rather than
+      models, and its effort comparison uses a 45-task subset that does not
+      compare with the 500-task run.
 
   - id: we_math
     name: "We-Math"
@@ -9566,6 +9683,104 @@ benchmarks:
       such as diagnosing an error without posting from the user’s account. Not yet curated:
       protocol, task set and score comparability have not been checked against the benchmark''s
       own documentation.'
+
+  # Backfilled for #1125 (split out of #832): no verifiable official GitHub
+  # repository; facts read from arXiv 2012.13048v2 (v1 submitted 2020-12-24,
+  # v2 2021-06-03, Findings of ACL 2021; datasets hosted at
+  # https://allenai.org/data/proofwriter).
+  - id: proofwriter
+    name: ProofWriter
+    aliases:
+      - ProofWriter
+      - Proof Writer
+      - "ProofWriter: Generating Implications, Proofs, and Abductive Statements over Natural Language"
+    domain: reasoning
+    url: https://arxiv.org/abs/2012.13048
+    released: 2020-12-24
+    caveat: >-
+      Synthetic multi-step deductive reasoning over templated natural-language
+      theories (repaired RuleTaker D0 to D5 splits under closed-world CWA and
+      open-world OWA semantics, 100k questions per depth split, plus implication
+      enumeration and single-fact abduction variants, Birds-Electricity, and
+      ParaRules). A score without naming the task (answer accuracy vs. strict
+      exact-match proof accuracy vs. enumeration vs. abduction), semantics
+      (CWA vs. OWA), depth split (IID D5 vs. train-D3/test-D5 unseen depth),
+      and fine-tuned vs. zero/few-shot protocol is not comparable. High answer
+      accuracy (99%+) on templated theories hides sharp drops in strict proof
+      correctness at unseen depths.
+
+  # Backfilled for #1125 (split out of #832): no verifiable official GitHub
+  # repository; facts read from arXiv 2306.07934v1 (submitted 2023-06-13;
+  # dataset zip hosted at https://storage.googleapis.com/gresearch/BoardgameQA/BoardgameQA.zip,
+  # CC BY). No score rows are filed because Figures 4 to 10 in the paper are
+  # unlabeled bar charts and Figure 11 prints raw confusion-matrix counts
+  # rather than accuracy tables.
+  - id: boardgameqa
+    name: BoardgameQA
+    aliases:
+      - BoardgameQA
+      - Boardgame QA
+      - "BoardgameQA: A Dataset for Natural Language Reasoning with Contradictory Information"
+    domain: reasoning
+    url: https://arxiv.org/abs/2306.07934
+    released: 2023-06-13
+    caveat: >-
+      Synthetic multi-hop defeasible reasoning with contradictory rules resolved
+      by explicit source preferences plus implicit background knowledge across
+      controlled variations (depths 1 to 3; No/Low/Medium/High conflict rates;
+      Type 1 vs. Type 2 conflicts; incomplete-knowledge levels; distractors;
+      and a binary variant), each with 1,000 train, 500 validation and 1,000
+      test examples balanced across proved, disproved and unknown labels (~33%
+      majority baseline). A score without naming the variation, depth, 3-way
+      vs. binary label set, and fine-tuned vs. few-shot setup is not
+      comparable; the paper also finds models often predict the right label
+      with an invalid proof.
+
+  # Backfilled for #1125 (split out of #832): no verifiable official GitHub
+  # repository; facts read from arXiv 2310.00836v3 (v1 submitted 2023-10-02,
+  # v3 2024-03-31; CC BY-NC 4.0).
+  - id: logiglue
+    name: LogiGLUE
+    aliases:
+      - LogiGLUE
+      - LOGIGLUE
+      - "Towards LogiGLUE: A Brief Survey and A Benchmark for Analyzing Logical Reasoning Capabilities of Language Models"
+    domain: reasoning
+    url: https://arxiv.org/abs/2310.00836
+    released: 2023-10-02
+    caveat: >-
+      Aggregates 24 existing logical-reasoning datasets standardized into a
+      seq2seq format: 10 in-domain fine-tuning datasets and 14 leave-out
+      out-of-domain testing datasets spanning deductive, inductive, abductive
+      and mixed reasoning. In arXiv v3, GPT-4 and GPT-3.5-turbo are evaluated
+      only on a 20% random sample of the leave-out set (Table 6, reported per
+      reasoning type with no overall average), whereas Flan-T5-large, LogiT5
+      and Llama 2 Chat 7B are evaluated on the full 14-dataset leave-out set
+      (Table 9) and fine-tuned models on the 10-dataset in-domain split
+      (Table 8). Scores across these splits, subsets, or fine-tuned vs.
+      zero-shot CoT protocols are not comparable, and constituent academic-exam
+      sets such as ReClor and LogiQA may appear in LLM pretraining corpora.
+
+  - id: artifactbench
+    name: ArtifactBench
+    aliases: ["ArtifactBench", "ArtifactLinker: Linking Scientific Artifacts for Automatic State-of-the-Art Discovery"]
+    domain: ai_research
+    url: https://arxiv.org/abs/2605.16902
+    released: 2026-05-16
+    caveat: >-
+      A graph of 14,053 Hugging Face models, datasets, papers and codebases
+      with 51,337 relations, built from evaluation results reported in model
+      and dataset cards; the authors' audit of 100 sampled evaluation edges
+      found 4 with extraction or protocol errors. The recorded score is link
+      ranking MRR from the paper's Table 2: for each test dataset, ranking its
+      true models above roughly 10,000 other candidates. Each setting is one
+      80/20 split with no reported variance, and transductive (all nodes seen
+      in training) and inductive (test models held out) scores are not
+      comparable. The rows are link-prediction methods the authors ran
+      (heuristics, a reranker, GNN decoders on one shared GATv2 encoder), not
+      released frontier models. The paper's other tasks (link prediction,
+      attribute prediction and ranking, and agentic verification at 72.6% of
+      263 pairs) use other metrics and are not recorded here.
 
 model_cards:
   - id: openai_gpt_5_system_card

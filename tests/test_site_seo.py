@@ -149,7 +149,7 @@ def test_structured_data_describes_a_searchable_site_and_a_dataset():
     assert dataset["url"].endswith("/data/radar.json")
     distributions = [entry["contentUrl"] for entry in dataset["distribution"]]
     assert dataset["url"] in distributions
-    assert dataset["license"].endswith("/MIT")
+    assert dataset["license"].endswith("/LICENSE-CONTENT.md")
     # Google's Dataset feature reads isPartOf as membership in a larger dataset;
     # a WebSite parent triggers `Invalid object type for field "isPartOf"` (#944).
     assert "isPartOf" not in dataset

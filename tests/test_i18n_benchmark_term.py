@@ -14,6 +14,8 @@ STRICT_EXCLUDE_DIRS = {
 STRICT_EXCLUDE_FILES = {
     # Historical fixtures kept for snapshot tests; not user-facing copy.
     "tests/fixtures/daily_briefing_zh.json",
+    # #1659 specifies 「所有基准都是错的，但有些有用」 (Box's standard ZH phrasing).  # allow-基准
+    "data/blog_posts/all-benchmarks-are-wrong-some-are-useful/post.json",
 }
 
 

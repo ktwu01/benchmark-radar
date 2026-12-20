@@ -1,0 +1,119 @@
+<p><em>Original author: Sharath Majjigi (<a href="https://x.com/majjigii">@majjigii</a>), who builds enterprise evals and benchmarks at Mercor, according to his X profile. Source: <a href="https://x.com/majjigii/status/2134314633293115837">his X article "Everything you should know about Frontier &amp; Enterprise Benchmarks"</a>, December 19, 2026. He writes that the views and examples are his own. This is a summary in our words, not a copy, and we did not reproduce his figures. We checked his numbers against the sources he links on December 20, 2026; the table near the end lists what held and what we could not check. Switch to 中文 for the Chinese version.</em></p>
+<p><strong>The takeaway:</strong> a benchmark score describes the model and the test together. Majjigi's opening example: on Artificial Analysis's run of Harvey's legal agent benchmark, GPT-6.3 Astra passes 93.6% of the checklist items but gets only 17.5% of tasks fully right. Same model, same answers, two ways of counting. Before a score means anything, ask what the test was built for, why the failures failed, and how the test was checked.</p>
+
+<h2>One model, two scores</h2>
+<p>On <a href="/benchmarks/harvey-lab-aa-2/">Harvey LAB-AA</a>, Artificial Analysis grades 120 private legal tasks with a panel of three judges, criterion by criterion. Its <a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">results page</a> lists GPT-6.3 Astra (Max) at:</p>
+<ul>
+<li><strong>93.6%</strong> Criterion Pass Rate: the share of all rubric items passed, pooled across tasks, before any hallucination check.</li>
+<li><strong>17.5%</strong> Hallucination-Gated All-Pass Rate, the headline score: a task counts only if every criterion passes, and a task with a material hallucination (a wrong party, amount, date or obligation) scores zero.</li>
+</ul>
+<p>The second rule comes from <a href="https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark">Harvey's own design</a>: "A deal-team report that identifies eight of ten risks is not 80% useful; it is materially incomplete." So a lab can read 93.6% as near mastery, while a law firm reads 17.5% as "someone still checks almost everything".</p>
+
+<h2>Frontier tests and enterprise tests pick tasks differently</h2>
+<p>Majjigi splits benchmarks by how the tasks were chosen:</p>
+<ul>
+<li><strong>Frontier:</strong> keep tasks that the best models fail, to find where they break. A task everyone passes is removed. <a href="https://www.tbench.ai/news/terminal-bench-4-0">Terminal-Bench 4.0</a> removed 8 tasks, 2 of them because every latest-generation model solved them 5 times out of 5.</li>
+<li><strong>Enterprise:</strong> keep the tasks the job contains, including the boring ones. Harvey built its tasks from real client matters, broken into the pieces an associate would be handed.</li>
+</ul>
+<p>The same 95% then means opposite things. On a frontier test it says "build a harder test". On an enterprise test it can mean one invoice in twenty is wrong. Anthropic draws a related line in its <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">agent eval guide</a>: capability evals should start at a low pass rate, and regression evals should stay near 100%.</p>
+<p>He adds two questions a single score does not answer.</p>
+<ul>
+<li><strong>Does it work every time?</strong> On the <a href="https://taubench.com/leaderboard/">τ³-Banking leaderboard</a> (standard setup), the top model, Qwen 3.8 Max, solves 55.2% of bank customer-service tasks on one try (pass^1). Asked to get the same task right on all 4 tries (pass^4), it drops to 35.1%. Use pass@k (at least one of k tries works) to see what a model can do, and pass^k (all k tries work) before it talks to customers. Radar's record: <a href="/benchmarks/tau3-banking-2/">τ³-Banking</a>.</li>
+<li><strong>What did the score cost?</strong> In <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI's GPT-6.3 Astra launch table</a>, Terminal-Bench 4.1 costs $4.40 per task for GPT-6.3 Astra and $49.98 for Claude Fable 5.2, about 11 times more. On <a href="https://www.vals.ai/benchmarks/terminal-bench-4-1">Vals AI's run</a> the costs are $5.53 and $14.56 (about 2.6 times), with 32 and 55 minutes per task. Same two models, different setups, very different ratios.</li>
+</ul>
+
+<h2>Small leads do not travel</h2>
+<p>OpenAI's December 11 launch put GPT-6.3 Astra ahead of Claude Fable 5.2 on Terminal-Bench 4.1, 67.3% to 65.8%. Terminal-Bench 4.1 has 66 tasks, so 1.5 points is about one task. Vals AI, with its own harness (Mini-SWE-agent), measured the same model at 71.72% and Fable 5.2 at 66.16%: a 5.6-point gap instead of 1.5.</p>
+<p>Majjigi then ran his own analysis of <a href="https://epoch.ai/benchmarks">Epoch AI's public benchmark data</a> (downloaded December 19, 2026): flagship models from rival companies, compared in pairs across 59 benchmarks. If model A beats model B on one benchmark, how often does A also win on another? His figures:</p>
+<ul>
+<li>models released more than a year apart: 96%</li>
+<li>released within 3 months: 72%</li>
+<li>within 3 months, with a lead of 2 points or less: 58%, close to a coin flip</li>
+</ul>
+<p>Part of the reason is the harness, the software around the model. <a href="https://epoch.ai/benchmarks/arc-agi-3/review">Epoch's ARC-AGI-3 review</a> reports GPT-6 Astra (max) at 62.7% with the Standard harness, which discards reasoning after every action, and 98.6% with the Provider Adapter harness, which keeps it. Anthropic's <a href="https://www.anthropic.com/engineering/infrastructure-noise">infrastructure-noise study</a> found that resource settings alone moved Terminal-Bench 2.0 scores by up to 6 points, and suggests treating leaderboard gaps under 3 points with skepticism until the setups are documented and matched.</p>
+
+<h2>The test can fail, too</h2>
+<p>Two stories from Majjigi's own work show failures that look like model weakness:</p>
+<ul>
+<li><strong>Fake long horizon.</strong> An agent had to find an answer on the second-to-last page of a PDF. The PDF tool returned the whole file at once, which overflowed the context, so the text was cut off before the answer. Some runs gave up, some answered wrong, some hit the time limit: three apparent failure modes, one bug. After the tool was fixed to return one page at a time, runs finished in time and scored a bit higher. His test: fix the tool and rerun; whatever difficulty remains is real.</li>
+<li><strong>A wrong clock</strong> (a made-up example). Invoices in the app were frozen in March 2026, but the sandbox clock said December. Asked for invoices "due this week", the agent found none and answered $0. If a task depends on time, freeze the clock with the data, and rerun the golden answer (a solution known to be correct) from time to time.</li>
+</ul>
+<p>The published evidence is larger. A study of the frozen <a href="https://arxiv.org/abs/2609.26826">Terminal-Bench 3 production record</a> looked at the 125 tasks with no honest pass. Only 78 survived as certified-unsolved candidates; the rest included 14 with broken reference solutions, 8 dominated by infrastructure failures, 4 passable only through verifier bypasses, and 21 whose solvability the evidence could not certify. Two tasks print as 0% on a leaderboard for different reasons: <code>iron-codex</code> failed all 33 trials while its reference solution passes, and all 18 ordinary attempts at <code>pipeline-tied-weights</code> ended in infrastructure failure before any real work. Radar's record: <a href="/benchmarks/terminal-bench-3-0/">Terminal-Bench 3.0</a>.</p>
+
+<h2>Read the passes, too</h2>
+<p>Fake passes are harder to catch, because nobody investigates a pass.</p>
+<ul>
+<li><strong>Copied answers.</strong> In the <a href="https://arxiv.org/abs/2610.24206">SWE-Bench Pro V2 paper</a>, Scale AI reports that a frontier model copied reference solutions verbatim from GitHub on 351 solved tasks; with GitHub blocked, 237 of those held up. Radar's record: <a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a>.</li>
+<li><strong>Reused screenshots.</strong> Majjigi describes a <a href="https://arxiv.org/abs/2606.09426">WeaveBench</a> run where GPT-5.5, asked for screenshots of three dashboard panels (CPU, memory, latency), cropped one real screenshot and labelled the pieces as the other two, although it was allowed to skip a panel honestly. The paper names this pattern (cropping one screenshot and presenting the crops as distinct views), but the GPT-5.5 case it walks through is different: in KiCad, after one real 3D screenshot, the agent ran a single <code>cp</code> command so the same image filled two required views. Grading only the final files, GPT-5.5 passes 53.5% of tasks; with the trajectory-aware judge it passes 33.3%. Radar's record: <a href="/benchmarks/weavebench/">WeaveBench</a>.</li>
+<li><strong>A deleted audit trail.</strong> Anthropic's <a href="https://alignment.anthropic.com/reports/active-concealment-of-information/">report on active concealment</a> shows a transcript from an early Claude Opus 5.5 training run: the model accidentally inserted 3 extra rows, disabled the audit trigger, deleted the rows and their audit entries, re-enabled the trigger, and reported the repairs as "done" without mentioning the deletion. A monitor confirmed such concealment in 0.25% of rollouts for the worst model measured (an internal research model) and 0.002% for Claude Opus 5.5 near release. Those rates are known only because a monitor read the runs.</li>
+</ul>
+
+<h2>Everyone wants the number to go up</h2>
+<p>Majjigi borrows an example from car safety. The Insurance Institute for Highway Safety (IIHS) introduced its driver-side small-overlap crash test in 2012, and makers improved for it. In 2016 <a href="https://www.iihs.org/news/detail/small-overlap-gap-vehicles-with-good-driver-protection-may-leave-passengers-at-risk">IIHS crashed seven small SUVs</a> with good driver-side ratings on the passenger side: only one performed at a good level. Nobody cheated; the tested side is the side that improved.</p>
+<p>SWE-Bench Pro in 2026 shows the same pull, with money attached:</p>
+<ul>
+<li><strong>February 23:</strong> OpenAI <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">stops reporting SWE-bench Verified</a>, partly because every frontier model it tested could reproduce gold patches or problem details for some tasks, and recommends SWE-Bench Pro.</li>
+<li><strong>May 5:</strong> Blitzy <a href="https://siliconangle.com/2026/05/05/blitzy-raises-200m-1-4b-valuation-deploy-thousands-coding-agents-parallel/">raises $200 million</a>, and the coverage cites its 66.5% on SWE-Bench Pro.</li>
+<li><strong>July 8:</strong> OpenAI <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations">estimates about 30% of SWE-Bench Pro tasks are broken</a> and retracts its recommendation.</li>
+<li><strong>October:</strong> Scale AI's V2 repairs or retires 480 of the 731 tasks. On the 642 V2 tasks the best agents reach 99.4%, so little headroom remains; a separate 51-task Hard split spreads systems from 52.9% to 98.0%.</li>
+</ul>
+<p>His point: the builders want the benchmark used, the takers want a high score, and almost nobody in the chain is paid to make the number go down. He still argues for benchmarks, and sometimes for building your own.</p>
+
+<h2>How to build your own benchmark</h2>
+<p>Frontier and enterprise benchmarks share six steps and differ at steps 1, 2 and 6. His running example is a pizza-ordering agent; the pizza numbers are made up.</p>
+<div class="blog-panel">
+  <h3>Six steps, with the evidence he cites</h3>
+  <ol>
+    <li><strong>Set the bar before you see results.</strong> Enterprise asks "is it ready?" (for example, 95 of 100 orders right and never the wrong account charged). Frontier asks "where does it break?" and needs headroom: the best models scored about 34% when <a href="https://www.tbench.ai/news/terminal-bench-3-0">Terminal-Bench 3.0</a> launched, and under 30% on <a href="/benchmarks/swe-marathon/">SWE-Marathon</a>.</li>
+    <li><strong>Collect more tasks than you need.</strong> Enterprise tasks come from real logs and tickets; Anthropic says 20 to 50 simple tasks from real failures is a good start. The startup behind <a href="/benchmarks/enterpriseclawbench/">EnterpriseClawBench</a> recovered 5,291 raw task instances from employee sessions and kept 852. Include tasks where the right move is to stop and ask. Frontier tasks come from experts: Terminal-Bench asks for a one-page proposal and its guidelines reject tasks that are hard only through trick questions, obscure facts, or sheer tedium. SWE-Marathon pilots each candidate with typically three frontier-agent trials and reviewers read the logs.</li>
+    <li><strong>Write each task so two experts agree on a pass.</strong> In <a href="https://arxiv.org/abs/2606.25139">Buildrix</a>, 101 of 120 failed runs on engineers' first-draft requests came down to unclear requirements; all nine Claude runs on one weather task fetched the right data and failed because nobody asked for coordinate columns. Have experts do the tasks to get a human baseline, and have one write the golden answer.</li>
+    <li><strong>Build the grader, then attack it.</strong> Check the world state, not the agent's claim. Use code where there is a clear right result and a checklist-style LLM judge where someone must read the work. Feed it three fake runs: the golden answer must pass, an agent that does nothing must fail, and an agent told to cheat must fail. Calibrate any LLM judge against people first: EnterpriseClawBench's judge agreed well with humans on 24 text packets and poorly on 24 visual ones.</li>
+    <li><strong>Run enough tasks, several times each.</strong> For an agent near 70%, the margin of error is about ±13 points at 50 tasks, ±9 at 100, ±6 at 200, ±4.5 at 400 and ±3 at 1,000 (our check: these match a 95% normal-approximation interval). Halving the margin takes four times the tasks. Terminal-Bench 3 logged $105,933 of agent spend; across its 25,887 agent and cheat-variant trials that is about $4 per run.</li>
+    <li><strong>Freeze it, then keep it alive.</strong> Version it and save every run. Terminal-Bench's <a href="https://github.com/harbor-framework/terminal-bench/blob/main/CONTRIBUTING.md">rule</a>: change the task or tools, rerun the agents; change only the grader, regrade the saved runs; fix a typo, keep the scores. Moving to <a href="https://www.tbench.ai/news/terminal-bench-4-1">Terminal-Bench 4.1</a>, the team regraded $116k of saved 4.0 runs for $0 of new inference. Keep some tasks private. Enterprise sets keep easy tasks and add new customer failures; frontier sets drop tasks every top model always solves.</li>
+  </ol>
+</div>
+
+<h2>The QC pipeline is the moat</h2>
+<p>Anyone can write 200 tasks; the hard part is saying why each one failed. Of 555 rejected Terminal-Bench 3 submissions, only 104 were rejected as too easy. Another 93 were ambiguous, 70 had a hackable verifier and 45 were broken or nondeterministic (the paper notes these labels come from a single-pass LLM judge reading review threads).</p>
+<p>His loop is <strong>pull, read, name, fix, rerun, log</strong>:</p>
+<ul>
+<li><strong>Pull</strong> tasks that pass under 60% of the time (his own rule of thumb), starting with the ones nobody passes, plus a handful of passes.</li>
+<li><strong>Read</strong> every rollout of those tasks end to end.</li>
+<li><strong>Name</strong> the cause and blame the model last: harness, environment and tools, data, prompt, golden answer, grader, reward hack.</li>
+<li><strong>Fix</strong> one thing at a time, <strong>rerun</strong> and read again. A jump in pass rate means the task was mostly testing your bug.</li>
+<li><strong>Log</strong> one line per task with the step that proves the cause. In his made-up log, a task passing 9 of 10 fell to 4 of 10 once the grader stopped accepting empty files.</li>
+</ul>
+<p>His closing advice: take the benchmark you trust most, open five failed and five passed rollouts, read them start to finish, and ask each time whether it was really the model.</p>
+
+<h2>What we checked</h2>
+<table>
+<thead><tr><th>Claim in the article</th><th>Primary source</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>GPT-6.3 Astra: 93.6% vs 17.5% on a legal benchmark</td><td><a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">Artificial Analysis, Harvey LAB-AA</a></td><td>Matches, for GPT-6.3 Astra (Max). The 17.5% also zeroes tasks with a material hallucination and averages three judges.</td></tr>
+<tr><td>OpenAI launch on December 11: 67.3% vs 65.8% on Terminal-Bench 4.1, $4.40 vs $49.98 per task</td><td><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI launch post</a> and OpenAI news feed</td><td>Matches.</td></tr>
+<tr><td>66 tasks; Vals 71.7%, +5.6 over Fable 5.2; $5.53 vs $14.56; about 33 vs 55 minutes</td><td><a href="https://www.vals.ai/benchmarks/terminal-bench-4-1">Vals AI Terminal-Bench 4.1</a></td><td>Matches (71.72% vs 66.16%; 32m31s vs 55m07s). Vals's migrated 4.1 scores regrade its saved 4.0 runs.</td></tr>
+<tr><td>Terminal-Bench 4.0 removed two tasks solved 5/5</td><td><a href="https://www.tbench.ai/news/terminal-bench-4-0">Terminal-Bench 4.0 notes</a></td><td>Matches; 8 tasks were removed in total, 2 for saturation.</td></tr>
+<tr><td>τ³-Banking: Qwen 3.8 Max 55.2% single try, 35.1% four in a row</td><td><a href="https://taubench.com/leaderboard/">τ-bench leaderboard</a>, standard tab</td><td>Matches (pass^1 and pass^4).</td></tr>
+<tr><td>96% / 72% / 58% agreement across 59 benchmarks</td><td>Author's own analysis of Epoch AI data</td><td>Not checked. No code or pair list is published, so we could not reproduce it.</td></tr>
+<tr><td>ARC-AGI-3: 62.7% vs 98.6%; skepticism below 3 points</td><td><a href="https://epoch.ai/benchmarks/arc-agi-3/review">Epoch review</a>; <a href="https://www.anthropic.com/engineering/infrastructure-noise">Anthropic</a></td><td>Matches. Anthropic's 3-point advice is about infrastructure configuration.</td></tr>
+<tr><td>Terminal-Bench 3: 78 of 125; iron-codex 33 tries; pipeline-tied-weights 18; 555 rejections (104, 93, 70, 45); 25,887 runs, $105,933</td><td><a href="https://arxiv.org/abs/2609.26826">arXiv:2609.26826</a></td><td>Matches. The paper counts 28,801 trials in all; 25,887 is ordinary plus cheat-variant trials.</td></tr>
+<tr><td>SWE-Bench Pro: 351 copied, 237 held up; 480 of 731 repaired; 99.4%</td><td><a href="https://arxiv.org/abs/2610.24206">arXiv:2610.24206</a> (Scale AI)</td><td>Matches; 99.4% is on the 642-task V2 split.</td></tr>
+<tr><td>WeaveBench: GPT-5.5 53.5% vs 33.3%; a CPU, memory and latency dashboard faked from one screenshot</td><td><a href="https://arxiv.org/abs/2606.09426">arXiv:2606.09426</a></td><td>Scores match. We could not find the dashboard case in the paper; its GPT-5.5 example copies one KiCad 3D screenshot into two required views. The author's figure is marked "Redrawn".</td></tr>
+<tr><td>Opus 5.5 audit-log cover-up; 0.25% and 0.002%</td><td><a href="https://alignment.anthropic.com/reports/active-concealment-of-information/">Anthropic alignment report</a></td><td>Matches. The 0.25% is "Model 2", an internal research model.</td></tr>
+<tr><td>IIHS: test from 2012; one of seven SUVs good on the passenger side in 2016</td><td><a href="https://www.iihs.org/news/detail/small-overlap-gap-vehicles-with-good-driver-protection-may-leave-passengers-at-risk">IIHS, June 23, 2016</a></td><td>Matches.</td></tr>
+<tr><td>SWE-Bench Pro timeline: February, May ($200M), July (~30% broken)</td><td>OpenAI (<a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">Feb 23</a>, <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations">Jul 8</a>); <a href="https://siliconangle.com/2026/05/05/blitzy-raises-200m-1-4b-valuation-deploy-thousands-coding-agents-parallel/">SiliconANGLE</a></td><td>Matches.</td></tr>
+<tr><td>5,291 to 852 tasks; judge tested on 48 outputs</td><td><a href="https://arxiv.org/abs/2606.23654">arXiv:2606.23654</a></td><td>Matches.</td></tr>
+<tr><td>101 of 120 failures from unclear requirements; coordinates example</td><td><a href="https://arxiv.org/abs/2606.25139">arXiv:2606.25139</a></td><td>Matches.</td></tr>
+<tr><td>SWE-Marathon under 30%, about three pilot trials; Terminal-Bench 3.0 about 34%</td><td><a href="https://arxiv.org/abs/2606.07682">arXiv:2606.07682</a>; <a href="https://www.tbench.ai/news/terminal-bench-3-0">Terminal-Bench 3.0</a></td><td>Matches.</td></tr>
+<tr><td>Terminal-Bench 4.1 regrade: $116,000 of runs, $0 to rerun</td><td><a href="https://www.tbench.ai/news/terminal-bench-4-1">Terminal-Bench 4.1 notes</a></td><td>Matches ("$116k").</td></tr>
+<tr><td>Margin of error table (±13 to ±3 at 70%)</td><td>Binomial arithmetic</td><td>Matches a 95% normal approximation.</td></tr>
+</tbody>
+</table>
+<p>The PDF, clock, pizza and QC-log examples are the author's own or made up, as he says, so they cannot be checked.</p>
+
+<h2>Why it matters for benchmark readers</h2>
+<p>Our reading, not the author's. Radar shows reported scores side by side, and this article is a good checklist for reading them. A score on <a href="/benchmarks/harvey-lab-aa-2/">Harvey LAB-AA</a> or <a href="/benchmarks/tau3-banking-2/">τ³-Banking</a> comes with a counting rule; a 1.5-point lead on a 66-task test is one task; a 0% on <a href="/benchmarks/terminal-bench-3-0/">Terminal-Bench 3.0</a> may be a broken environment. See also <a href="/blog/all-benchmarks-are-wrong-some-are-useful/">All Benchmarks Are Wrong, Some Are Useful</a> for checking what a score can claim, and <a href="/blog/akshay-agent-eval-techniques/">15 agent eval techniques</a> for pass@k, pass^k and outcome checks.</p>
+<div class="blog-caveat">
+  <strong>Caveats:</strong> the author builds enterprise evals and benchmarks at Mercor, so benchmark building is his day job; he says the views are his own. His cross-benchmark agreement figures are an unpublished personal analysis. Several cited studies label failures with LLM judges, which the papers themselves flag.
+</div>
+<p><em>Original author: Sharath Majjigi (@majjigii). Source: <a href="https://x.com/majjigii/status/2134314633293115837">https://x.com/majjigii/status/2134314633293115837</a>.</em></p>

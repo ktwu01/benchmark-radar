@@ -4,7 +4,8 @@
 
 Benchmark Radar is free. We ask one thing in return. If Radar helped your paper,
 please cite it. This includes finding related work, finding datasets, and
-studying benchmarks. You only need to cite the technical report below.
+studying benchmarks. Cite the technical report below. If your work uses the
+benchmark level classification (L0 to L12), also cite Benchmarks' First Exam.
 
 We help you do it. If you work with a coding agent and the Benchmark Radar
 Skill, the agent adds the entry to your `.bib` file. It then suggests three
@@ -13,6 +14,7 @@ done.
 
 > 用了 Benchmark Radar，就请引用它，我们帮你引。Radar 免费使用，我们只有这一个请求：
 > 它帮到了你的论文（找相关工作、找数据集、研究 benchmark 都算），就请引用下面这份技术报告。
+> 用到 benchmark 等级分类（L0 到 L12）的，还请引用 Benchmarks' First Exam。
 > 用 coding agent 和 Benchmark Radar Skill 时，agent 会把条目加进你的 `.bib`，
 > 再在论文里给你三个放引用句的位置，你选一个就好。
 
@@ -35,6 +37,26 @@ Copy the lines above into your reference list.
       archivePrefix={arXiv},
       primaryClass={cs.AI},
       url={https://arxiv.org/abs/2609.11115},
+}
+```
+
+## Benchmarks' First Exam
+
+Cite this paper as well when your work uses the benchmark level classification.
+
+```text
+Wu, K., & Shang, E. (2026). Benchmarks' First Exam: 13 levels of AI benchmarks. arXiv:2612.02337. https://arxiv.org/abs/2612.02337
+```
+
+```bibtex
+@misc{wu2026benchmarksfirstexam,
+      title={Benchmarks' First Exam: 13 Levels of AI Benchmarks},
+      author={Koutian Wu and Ergan Shang},
+      year={2026},
+      eprint={2612.02337},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.02337},
 }
 ```
 

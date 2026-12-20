@@ -632,7 +632,7 @@ def all_records(normalized: dict) -> list[dict]:
 @pytest.fixture(scope="module")
 def full_records() -> list[dict]:
     from benchmark_radar.benchmark_scores import DEFAULT_SCORES_PATH, load_scores
-    from benchmark_radar.catalog import SOURCES
+    from benchmark_radar.catalog import snapshot_source
     from benchmark_radar.catalog_opencompass import normalize_opencompass
     from benchmark_radar.catalog_reports import normalize_reports
     from benchmark_radar.model_cards import DEFAULT_REGISTRY_PATH, load_registry
@@ -647,7 +647,7 @@ def full_records() -> list[dict]:
         [
             record
             for snapshot in snapshots
-            if snapshot["id"] in SOURCES
+            if snapshot_source(snapshot["id"]) is not None
             for record in normalize_snapshot(snapshot)["source_records"]
         ]
         + normalize_opencompass()["source_records"]
@@ -688,6 +688,37 @@ def test_name_only_block_is_cross_source_and_not_anchor_backed(
         left, right = pair["members"]
         assert by_key[left]["source"] != by_key[right]["source"]
         assert len(_anchors(by_key[left]) & _anchors(by_key[right])) < 2
+
+
+def test_same_source_name_pairs_wait_for_review_apart_from_cross_source_pairs() -> None:
+    """Issue #1105: two records of one crawl with one name each have a page."""
+    from benchmark_radar.catalog_identity import build_identity_candidates
+
+    def record(key: str, source: str, name: str, *anchors: str) -> dict:
+        return {
+            "key": key,
+            "source": source,
+            "name": name,
+            "artifacts": [{"id": anchor} for anchor in anchors],
+        }
+
+    candidates = build_identity_candidates(
+        [
+            record("a:1", "a", "Foo Bench"),
+            record("a:2", "a", "foo-bench"),
+            record("b:1", "b", "FOO BENCH"),
+            # Two shared anchors already prove this pair; it needs no name note.
+            record("a:3", "a", "Bar", "arxiv:2501.00001", "gh:x/bar"),
+            record("a:4", "a", "Bar", "arxiv:2501.00001", "gh:x/bar"),
+        ]
+    )
+    assert [pair["members"] for pair in candidates["same_source_name_only"]] == [["a:1", "a:2"]]
+    assert candidates["same_source_name_only_count"] == 1
+    assert [pair["members"] for pair in candidates["name_only"]] == [
+        ["a:1", "b:1"],
+        ["a:2", "b:1"],
+    ]
+    assert [pair["members"] for pair in candidates["equivalent_candidates"]] == [["a:3", "a:4"]]
 
 
 def test_llm_stats_records_have_no_anchors(all_records: list[dict]) -> None:

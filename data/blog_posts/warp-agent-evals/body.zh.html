@@ -1,0 +1,27 @@
+<p><em>原作者：Ben Holmes（<a href="https://x.com/BHolmesDev">@BHolmesDev</a>，Warp）。来源：<a href="https://x.com/BHolmesDev/status/2133925534094491979">他的 X 帖子与文章《It's time to get serious about evals》</a>，2026 年 12 月 18 日。本文为我们的转述与摘要，并非原文复制。下文所有数字均为 Warp 对自身配置的报告，Benchmark Radar 未重新复现。切换到 English 可阅读英文版。</em></p>
+<p><strong>一句话结论：</strong>当编码 agent 运行越来越久、按计划自动触发、甚至自动合并自己的代码时，没有人能盯着每一次会话。Warp 的观点是：应当像对待基础设施一样测试 agent 配置，用团队自己的真实任务来测，而测试结果可能改变你选择的方案。</p>
+<h2>如何构建评测集</h2>
+<ul>
+<li><strong>评测（eval）</strong>是在受控环境中交给 agent 的真实任务，并按明确标准打分：静态检查（构建、lint、测试）加上 LLM-as-a-judge 的质量评分。</li>
+<li><strong>从已合并的 PR 入手。</strong>它们达到了团队的质量标准，通常还关联了 issue。局限是：只限于单个仓库；只有最终 diff，看不到最初的提示词和对话中途的引导。</li>
+<li><strong>补充 agent 对话记录（trace）</strong>，还原提示词和中途引导。Warp 把大部分 agent 工作迁到共享云端 runner，让所有对话集中保存。</li>
+<li><strong>先采样再精简。</strong>由 LLM 扫描已合并 PR，按关注领域和难度均衡地生成候选池，再由工程师精简到 10–20 个有代表性的任务。</li>
+<li><strong>每个评测包含三部分：</strong>初始提示词、固定在原 agent 开始工作之前的代码库 commit、供评审模型使用的正确性标准。运行可能需要数小时，Warp 建议使用隔离的云沙箱并支持失败重试。</li>
+</ul>
+<h2>结果一：代码评审，对抗式 vs. 自我检视</h2>
+<p>Warp 比较了默认方案（独立的评审 agent 在干净上下文中与实现 agent 来回交换评论）和自我检视（实现 agent 在专门阶段审查自己的 diff）。测试使用 7 个“困难”任务，每个重复 2 次，并绘制成成本—正确性图。</p>
+<ul>
+<li>按 Warp 自己的评估，自我检视的正确性与对抗式相当。</li>
+<li>对抗式评审使每个任务的成本增加了一倍以上，原因是额外的上下文窗口和多轮评论往返。</li>
+<li>Warp 选择了自我检视，并让 agent 对琐碎改动跳过评审。文中也说明，你可能会做出不同取舍，例如认为更高的正确性值得这份成本。</li>
+</ul>
+<h2>结果二：用轻量模型做研究子 agent</h2>
+<p>Warp 发现相当一部分 token 开销来自代码库研究，于是抽取历史上的代码库问答对话，比较“主 agent 内联研究”与“委托给轻量模型子 agent 研究”（文中提到的模型为 GPT-5.6 Luna）。</p>
+<ul>
+<li>正确性上升，token 成本下降。</li>
+<li>平均出答案时间从 2 分 30 秒增至 5 分 50 秒，主要来自 agent 之间的交接。有人在聊天中等回复时，这是实打实的代价。</li>
+<li>Warp 列出的下一步：尝试其他模型，或让子 agent 变为可选，仅在较难的问题上启用。</li>
+</ul>
+<h2>对关注基准测试的读者意味着什么</h2>
+<p>公开榜单在共同任务上给模型排名。这篇文章补充了另一点：哪种<em>agent 配置</em>最好（评审架构、子 agent、成本与延迟）只能在你自己的任务上判定。需要注意的限制来自 Warp 自己：样本很小（评审测试只有 7 个任务）、使用 LLM 评审、结果来自某一个团队的代码库和配置。</p>
+<p><em>原作者：Ben Holmes（Warp）。来源：<a href="https://x.com/BHolmesDev/status/2133925534094491979">https://x.com/BHolmesDev/status/2133925534094491979</a>。另见文中提到的 <a href="https://www.warp.dev/factories/benchmarks">Warp Factories 基准测试</a>。</em></p>

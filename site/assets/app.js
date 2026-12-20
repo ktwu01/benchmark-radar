@@ -1,4 +1,5 @@
 import { starPrompt } from "./star-prompt.js";
+import { HTML_ENTITIES } from "./html-entities.js";
 import { enableNearestTouchTargets } from "./touch-targets.js";
 import { briefingCaption, radarCaption, summaryCaption } from "./share-caption.js";
 import { searchCatalog, searchCatalogMatches } from "./catalog-search.js";
@@ -387,6 +388,8 @@ const I18N = {
   en: {},
   zh: {
     "Chart notes": "图表说明",
+    "Resize radar list and daily briefing": "拖动调整今日雷达与每日简报的宽度",
+    "Drag or use arrow keys to resize; double-click to reset": "拖动或按方向键调整宽度；双击恢复默认比例",
     "Chart legend": "图例",
     "Shown / total": "显示数／目录总数",
     "source document": "份来源文档",
@@ -637,6 +640,7 @@ const I18N = {
     Trend: "趋势",
     Explore: "探索",
     Blog: "博客",
+    "Bench Book": "评测书",
     Talks: "演讲",
     Media: "媒体报道",
     "Get benchmark updates by email": "通过邮件获取 benchmark 更新",
@@ -647,7 +651,7 @@ const I18N = {
     Daily: "每天",
     "the latest each day": "每天最新动态",
     Weekly: "每周",
-    "every Monday": "每周一",
+    "Monday roundup: 7 daily briefs and most-cited new benchmarks": "周一汇总：过去 7 天简报与最多引用的新 benchmark",
     "Download the dataset": "下载数据集",
     "Command-line tool": "命令行工具",
     "RSS feed": "RSS 订阅",
@@ -2882,12 +2886,24 @@ const TITLE_SMALL_WORDS = new Set(["a", "an", "and", "for", "in", "of", "on", "o
 
 // Some DataCite titles and creator names arrive HTML-escaped ("Schema &amp;
 // Academic"). Decoded as a plain string: source text never reaches an HTML
-// parser on this site.
+// parser on this site. nbsp reads as a space; these six also read in any case
+// when no HTML5 name is spelled exactly that way.
 const NAMED_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
+// An HTML5 named reference ("&ndash;", "&Delta;", "&sup2;"), spelled exactly,
+// from the table describe.decode_entities also reads (#1626), wins over the
+// case-insensitive six: "&Lt;" is "≪", not "<". Own properties only, so
+// "&constructor;" stays as written.
+function namedEntity(entity, name) {
+  const lowered = name.toLowerCase();
+  if (lowered === "nbsp") return NAMED_ENTITIES.nbsp;
+  if (Object.hasOwn(HTML_ENTITIES, name)) return HTML_ENTITIES[name];
+  return Object.hasOwn(NAMED_ENTITIES, lowered) ? NAMED_ENTITIES[lowered] : entity;
+}
+
 function decodeEntities(text) {
-  return String(text ?? "").replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (entity, code) => {
-    if (code[0] !== "#") return NAMED_ENTITIES[code.toLowerCase()] ?? entity;
+  return String(text ?? "").replace(/&(#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi, (entity, code) => {
+    if (code[0] !== "#") return namedEntity(entity, code);
     const point = code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
     return Number.isInteger(point) && point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : entity;
   });
@@ -6093,7 +6109,12 @@ function scoreBrowseResultRow(row) {
   button.addEventListener("click", () => {
     openSaturation(row.id);
   });
-  return button;
+  // The button opens the saturation chart here; the link beside it is the
+  // benchmark's own page, as in the seed, so it survives hydration (#1109).
+  return element("div", { className: "score-browse-item" }, [
+    button,
+    element("a", { className: "score-browse-page", text: t("Open the benchmark page"), attrs: { href: `/benchmarks/${row.id}/` } }),
+  ]);
 }
 
 function setScoreFilter(value) {
@@ -6144,7 +6165,12 @@ function renderScoreRanking(rows) {
     });
     return element("li", { className: "leaderboard-top-row" }, [
       element("span", { className: "leaderboard-top-rank", text: String(row.rank).padStart(2, "0") }),
-      element("span", { className: "leaderboard-top-name" }, [button]),
+      // The button opens the score view here; the link is the benchmark's own
+      // page, which a crawler or a reader can follow from this list (#1109).
+      element("span", { className: "leaderboard-top-name" }, [
+        button,
+        element("a", { className: "score-ranking-page", text: t("Open the benchmark page"), attrs: { href: `/benchmarks/${row.id}/` } }),
+      ]),
       element("span", { className: "leaderboard-top-bar" }, [
         element("span", { className: "leaderboard-top-bar-fill", attrs: { style: `width:${((row.summary?.numeric_count || 0) / maximum * 100).toFixed(1)}%` } }),
       ]),
@@ -8499,6 +8525,14 @@ const CATALOG_SOURCE_META = {
       // each run carries its own date, so the date here is the test date.
       "Scores measured by Aider running its own leaderboard benchmark, not numbers reported by the model makers. Each row is one run, so a model tried with two edit formats appears twice. Higher values are better. The date shown is the day the run was made.",
     emptyKey: "Aider recorded no scores for this benchmark.",
+  },
+  mteb: {
+    name: "MTEB",
+    noteKey:
+      // MTEB's registry defines benchmarks but carries no scores; results
+      // live on its leaderboard, which this snapshot does not crawl.
+      "Benchmark definition from MTEB's own registry: its description, tasks and reference. MTEB's registry records no scores; results are on the MTEB leaderboard.",
+    emptyKey: "MTEB's registry records no scores for this benchmark.",
   },
 };
 
@@ -10992,7 +11026,17 @@ function renderLeaderboardTop(board) {
           className: "leaderboard-top-rank",
           text: String(entry.rank).padStart(2, "0"),
         }),
-        element("span", { className: "leaderboard-top-name", text: entry.name }),
+        // The catalog registry names each entry by its catalog slug, so the
+        // name opens that benchmark's page (#1109).
+        entry.benchmark_id
+          ? element("span", { className: "leaderboard-top-name" }, [
+              element("a", {
+                className: "leaderboard-top-link",
+                text: entry.name,
+                attrs: { href: `/benchmarks/${entry.benchmark_id}/` },
+              }),
+            ])
+          : element("span", { className: "leaderboard-top-name", text: entry.name }),
         element("span", { className: "leaderboard-top-bar" }, [
           element("span", {
             className: "leaderboard-top-bar-fill",
@@ -11264,7 +11308,9 @@ const LIMITED_REASONS = {
 function latestReleaseInstitutions(entry) {
   const names = (entry.institutions || []).filter(Boolean).slice(0, 3);
   if (!names.length) return null;
-  const fromPaper = entry.institutions_basis === "arxiv_html_affiliations";
+  const fromPaper =
+    entry.institutions_basis === "arxiv_html_affiliations" ||
+    entry.institutions_basis === "arxiv_pdf_affiliations";
   return element("small", {
     className: "latest-release-institutions",
     text: fromPaper ? `${names.join(" · ")} (${t("as written in the paper")})` : names.join(" · "),

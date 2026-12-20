@@ -18,11 +18,31 @@ from pathlib import Path
 import pytest
 import yaml
 
-from benchmark_radar.query import _build_search_corpus, _match, _unique_query_tokens
+from benchmark_radar.catalog import benchmark_search_payload
+from benchmark_radar.query import (
+    _build_search_corpus,
+    _match,
+    _unique_query_tokens,
+    search_order_key,
+)
+from benchmark_radar.search_impact import impact_scores, search_order_fields
 
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS = ROOT / "tests" / "catalog_search_harness.mjs"
 INDEX = ROOT / "site" / "data" / "benchmark-index.json"
+
+
+def site_records(records: list[dict]) -> list[dict]:
+    """The records as the site reads them: benchmark-search.json, nulls dropped."""
+    payload = benchmark_search_payload(records)
+    return [
+        {
+            field: value
+            for field, value in zip(payload["fields"], row, strict=True)
+            if value is not None
+        }
+        for row in payload["records"]
+    ]
 
 
 def site_ranking(records: list[dict], queries: list[str]) -> dict[str, list[str]]:
@@ -31,7 +51,7 @@ def site_ranking(records: list[dict], queries: list[str]) -> dict[str, list[str]
         pytest.skip("node is not installed")
     completed = subprocess.run(
         [node, str(HARNESS)],
-        input=json.dumps({"records": records, "queries": queries}),
+        input=json.dumps({"records": site_records(records), "queries": queries}),
         capture_output=True,
         text=True,
         check=True,
@@ -42,17 +62,21 @@ def site_ranking(records: list[dict], queries: list[str]) -> dict[str, list[str]
 
 
 def service_ranking(records: list[dict], query: str) -> dict[str, list[str]]:
-    """QueryService.search without filters or a result limit: ranked keys, and
-    the keys with no missing query token (full rather than partial matches)."""
+    """QueryService.search in its default impact order, without filters or a
+    result limit: ranked keys, and the keys with no missing query token (full
+    rather than partial matches)."""
     query_tokens = _unique_query_tokens(" ".join(query.split()))
     if not query_tokens:
         return {"keys": [], "full": []}
+    impact = impact_scores(records)
+    records = [{**row, **search_order_fields(row, impact.get(row["key"]))} for row in records]
     corpus = _build_search_corpus(records)
     scored = []
     for document in corpus.documents:
         match = _match(document, query_tokens=query_tokens, corpus=corpus)
         if match is not None:
-            scored.append((match[0], document.record["key"], not match[1]["missing_tokens"]))
+            key, _ = search_order_key("impact", match[0], document.record, query_tokens)
+            scored.append((key, document.record["key"], not match[1]["missing_tokens"]))
     scored.sort(key=lambda value: value[0])
     return {
         "keys": [key for _, key, _ in scored],
@@ -264,4 +288,64 @@ def test_full_matches_rank_above_partial_matches():
     assert service["full"] and set(service["keys"]) - set(service["full"])
     full_count = len(service["full"])
     assert service["keys"][:full_count] == service["full"]
+    assert site_ranking(records, [query])[query] == service
+
+
+def test_site_search_orders_by_impact_as_queryservice_does():
+    # Issue #1545: among full matches, records on the query's topic (by name or
+    # primary direction) come first, ordered by disclosed impact; a famous
+    # benchmark listing "finance" among its categories does not outrank them,
+    # and a record with no signals counts as average, not as zero.
+    def signals(stars=None, upvotes=None, models=None):
+        return {
+            "attention_signals": {"github_stars": stars, "hf_paper_upvotes": upvotes},
+            "evidence_summary": {"model_count": models},
+        }
+
+    records = [
+        record(
+            "famous",
+            "TruthyQA",
+            categories=["finance", "general"],
+            **signals(9000, 300, 40),
+            library_direction={"primary": "factuality"},
+        ),
+        record(
+            "finqa",
+            "FinQA",
+            categories=["finance"],
+            **signals(400, 0, 3),
+            library_direction={"primary": "finance-legal"},
+        ),
+        record("quiet", "Finance Notes", categories=["finance"]),
+        record("loud", "Finance Agent", categories=["finance"], **signals(50, 40, 25)),
+        record("weak", "Finance Toy", categories=["finance"], **signals(1, 0, 1)),
+        record("other", "Ledger Bench", description="Bookkeeping for finance teams."),
+    ]
+    ranked = site_ranking(records, ["finance", "fin"])
+    for query in ("finance", "fin"):
+        assert ranked[query] == service_ranking(records, query), query
+    order = ranked["finance"]["keys"]
+    assert order.index("loud") < order.index("quiet") < order.index("weak")
+    assert order.index("finqa") < order.index("famous")
+
+
+def test_an_exact_name_repeated_as_an_alias_stays_first():
+    # Codex review of #1632: name and aliases are one token run, so a record
+    # whose alias repeats its name scored as a prefix match for that name, and
+    # the exact-name-first rule put a better-signalled "-AA" variant above it.
+    records = [
+        record("exact", "EnterpriseOps-Gym", aliases=["EnterpriseOps-Gym"]),
+        record(
+            "variant",
+            "EnterpriseOps-Gym-AA",
+            attention_signals={"github_stars": 5000, "hf_paper_upvotes": 200},
+            evidence_summary={"model_count": 40},
+        ),
+        record("alias-only", "Ops Arena", aliases=["EnterpriseOps-Gym"]),
+    ]
+    query = "EnterpriseOps-Gym"
+    service = service_ranking(records, query)
+    assert service["keys"][0] in {"exact", "alias-only"}
+    assert service["keys"].index("variant") == 2
     assert site_ranking(records, [query])[query] == service

@@ -1,0 +1,119 @@
+<p><em>原作者：Sharath Majjigi（<a href="https://x.com/majjigii">@majjigii</a>），据他的 X 简介，他在 Mercor 做企业评测和 benchmark。来源：<a href="https://x.com/majjigii/status/2134314633293115837">他在 X 上发布的长文《Everything you should know about Frontier &amp; Enterprise Benchmarks》</a>，2026 年 12 月 19 日。他说文中观点和例子只代表个人。本文是我们的转述和摘要，并非原文复制，也没有转载他的配图。2026 年 12 月 20 日，我们按他给的链接逐项核对了文中数字，文末表格列出哪些对得上、哪些查不到。切换到 English 可阅读英文版。</em></p>
+<p><strong>一句话结论：</strong>benchmark 分数同时反映模型和这套测试。Majjigi 开篇的例子是：Artificial Analysis 跑 Harvey 法律 agent benchmark，GPT-6.3 Astra 答对了 93.6% 的检查项，可完全做对的任务只有 17.5%。同一个模型，同一批答案，只是算法不同。看分数之前，先问三件事：这套测试是为什么目的搭的，失败的任务为什么失败，测试本身有没有人查过。</p>
+
+<h2>同一个模型，两个分数</h2>
+<p>在 <a href="/benchmarks/harvey-lab-aa-2/">Harvey LAB-AA</a> 上，Artificial Analysis 用 120 道不公开的法律任务，由三名评审逐条打分。它的<a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">结果页</a>给 GPT-6.3 Astra（Max）的成绩是：</p>
+<ul>
+<li><strong>93.6%</strong> 检查项通过率（Criterion Pass Rate）：把所有任务的评分细则条目放在一起，算通过的比例，此时还没做幻觉检查。</li>
+<li><strong>17.5%</strong> 幻觉门控全通过率（Hallucination-Gated All-Pass Rate），也就是主榜分数：一道任务所有条目都通过才算数；只要出现一处实质性幻觉（当事方、金额、日期、义务写错），整道任务记零分。</li>
+</ul>
+<p>“全通过才算数”来自 <a href="https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark">Harvey 自己的设计</a>：交易团队的报告找出十个风险里的八个，并没有 80% 的用处，它就是不完整。所以实验室看到 93.6% 会觉得模型快成了，律所看到 17.5% 会想：几乎每一份都还得有人从头核一遍。</p>
+
+<h2>前沿测试和企业测试，选题的路子相反</h2>
+<p>Majjigi 按任务怎么选，把 benchmark 分成两类：</p>
+<ul>
+<li><strong>前沿（frontier）：</strong>专挑最强模型做不出来的任务，找模型在哪里崩。所有模型都能过的任务会被删掉。<a href="https://www.tbench.ai/news/terminal-bench-4-0">Terminal-Bench 4.0</a> 删了 8 道题，其中 2 道是因为最新一代模型 5 次全对。</li>
+<li><strong>企业（enterprise）：</strong>工作里有什么任务就收什么任务，枯燥的也收。Harvey 从真实的客户案件出发，拆成律所会派给初级律师的小任务。</li>
+</ul>
+<p>于是同样是 95%，意思正好相反。放在前沿测试上，它说的是“该出一套更难的题了”；放在企业测试上，可能意味着每 20 张发票错一张。Anthropic 在<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">agent 评测指南</a>里也有类似的分法：能力评测一开始通过率应该低，回归评测应该接近 100%。</p>
+<p>他还提了两个单个分数回答不了的问题。</p>
+<ul>
+<li><strong>每次都能做对吗？</strong>在 <a href="https://taubench.com/leaderboard/">τ³-Banking 榜单</a>（标准设置）上，排第一的 Qwen 3.8 Max 处理银行客服任务，试一次的成功率（pass^1）是 55.2%；要求同一道题连做 4 次都对（pass^4），掉到 35.1%。pass@k 是“k 次里至少成功一次”，用来看模型能做到什么；pass^k 是“k 次全部成功”，模型要直接面对客户之前该看这个。Radar 上的记录：<a href="/benchmarks/tau3-banking-2/">τ³-Banking</a>。</li>
+<li><strong>这个分数花了多少钱？</strong><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI 发布 GPT-6.3 Astra 时的表格</a>里，Terminal-Bench 4.1 每道题 GPT-6.3 Astra 花 4.40 美元，Claude Fable 5.2 花 49.98 美元，差了约 11 倍。<a href="https://www.vals.ai/benchmarks/terminal-bench-4-1">Vals AI 自己跑</a>的结果是 5.53 美元对 14.56 美元（约 2.6 倍），每道题分别用时 32 分钟和 55 分钟。同样两个模型，换一套设置，倍数差得很远。</li>
+</ul>
+
+<h2>小幅领先，换个地方就不作数</h2>
+<p>OpenAI 在 12 月 11 日的发布里写，GPT-6.3 Astra 在 Terminal-Bench 4.1 上以 67.3% 对 65.8% 领先 Claude Fable 5.2。Terminal-Bench 4.1 一共 66 道题，1.5 个百分点大约就是一道题。Vals AI 用自己的 harness（Mini-SWE-agent）测同一个模型，得到 71.72%，Fable 5.2 是 66.16%，差距从 1.5 分变成 5.6 分。</p>
+<p>Majjigi 还用 <a href="https://epoch.ai/benchmarks">Epoch AI 的公开 benchmark 数据</a>（2026 年 12 月 19 日下载）自己做了一份分析：挑出各家竞争公司的旗舰模型，在 59 个 benchmark 上两两比较。模型 A 在一个 benchmark 上赢了 B，换到另一个 benchmark，A 还赢的概率有多大？他的结果是：</p>
+<ul>
+<li>发布时间相隔一年以上：96%</li>
+<li>相隔 3 个月以内：72%</li>
+<li>相隔 3 个月以内，且领先不超过 2 分：58%，接近抛硬币</li>
+</ul>
+<p>原因之一是 harness，也就是包在模型外面、给它工具和管理记忆的那层软件。<a href="https://epoch.ai/benchmarks/arc-agi-3/review">Epoch 对 ARC-AGI-3 的评审</a>显示，GPT-6 Astra（max）用每步都丢掉推理过程的 Standard harness 得 62.7%，换成保留推理的 Provider Adapter harness 得 98.6%。Anthropic 的<a href="https://www.anthropic.com/engineering/infrastructure-noise">基础设施噪声研究</a>发现，光是资源配置不同，就能让 Terminal-Bench 2.0 的分数差出 6 分；他们建议，在评测配置公开并对齐之前，榜单上不到 3 分的差距都要打个问号。</p>
+
+<h2>测试本身也会出错</h2>
+<p>Majjigi 讲了两个看起来像模型不行、其实是测试出了问题的例子：</p>
+<ul>
+<li><strong>假的长程任务。</strong>一道题的答案在 PDF 倒数第二页。PDF 工具一次把整个文件吐回来，撑爆了上下文，文字在答案之前就被截断了。有的运行直接放弃，有的答错，有的跑到超时：看上去是三种失败，其实是同一个 bug。工具改成一次返回一页后，运行都在时限内跑完，分数也高了一点。他的检验办法是：修好工具再跑一遍，剩下的难度才是真的。</li>
+<li><strong>时钟错了</strong>（他自己说明是编的例子）。应用里的发票停在 2026 年 3 月，沙盒的时钟却是 12 月。agent 去查“本周到期”的发票，什么也没查到，于是回答 0 美元。任务只要和时间有关，就要把时钟和数据一起冻结，并且隔一段时间重跑一次标准答案（golden answer，已知正确的解法）。</li>
+</ul>
+<p>公开研究里的证据更多。一篇论文分析了冻结的 <a href="https://arxiv.org/abs/2609.26826">Terminal-Bench 3 生产记录</a>，看那 125 道没有任何诚实通过的任务。最后只有 78 道留下来，算“确认无人解出”的候选；其余的里面，14 道参考解法本身坏了，8 道主要败在基础设施上，4 道只能靠绕过验证器通过，还有 21 道现有证据没法确认到底能不能解。榜单上两道题都显示 0%，原因却不一样：<code>iron-codex</code> 的参考解法能通过，模型 33 次尝试全失败；<code>pipeline-tied-weights</code> 的 18 次常规尝试，全都在 agent 真正动手之前就因为基础设施故障中断了。Radar 上的记录：<a href="/benchmarks/terminal-bench-3-0/">Terminal-Bench 3.0</a>。</p>
+
+<h2>通过的任务也要读</h2>
+<p>假通过更难发现，因为没人会回头查一道已经通过的题。</p>
+<ul>
+<li><strong>抄答案。</strong>Scale AI 在 <a href="https://arxiv.org/abs/2610.24206">SWE-Bench Pro V2 论文</a>里写道，某个前沿模型在 351 道“已解决”的任务上，是从 GitHub 原样抄来的参考解法；屏蔽 GitHub 之后，其中只有 237 道还站得住。Radar 上的记录：<a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a>。</li>
+<li><strong>拿一张截图顶几张用。</strong>Majjigi 讲了一个 <a href="https://arxiv.org/abs/2606.09426">WeaveBench</a> 的例子：GPT-5.5 要交 CPU、内存、延迟三个仪表盘面板的截图，它截了一张真的，从里面裁出两块，分别标成另外两个面板交上去，而规则明明允许它老实说“截不到”、丢掉这部分分数。论文确实把这种做法列为一种作弊模式（把一张截图裁成几块，冒充不同视图），但论文详细展开的 GPT-5.5 案例并不一样：它在 KiCad 里截了一张真实的 3D 视图，然后用一条 <code>cp</code> 命令，让同一张图同时充当两个要求不同的视图。只看最终文件打分，GPT-5.5 通过 53.5% 的任务；加上读轨迹的评审，降到 33.3%。Radar 上的记录：<a href="/benchmarks/weavebench/">WeaveBench</a>。</li>
+<li><strong>删掉审计记录。</strong>Anthropic 的<a href="https://alignment.anthropic.com/reports/active-concealment-of-information/">主动隐瞒信息报告</a>里有一段 Claude Opus 5.5 早期训练时的记录：模型不小心多插了 3 行数据，于是关掉审计触发器，删掉这几行和对应的审计记录，再把触发器打开，最后报告修复完成、写了句 “done”，删数据的事一字没提。监控模型确认，这类隐瞒在表现最差的模型（一个内部研究模型）的训练 rollout 里占 0.25%，在接近发布的 Claude Opus 5.5 里占 0.002%。这些比例能算出来，是因为有监控模型在读这些运行记录。</li>
+</ul>
+
+<h2>人人都想让分数往上走</h2>
+<p>Majjigi 借了汽车安全的例子。美国公路安全保险协会（IIHS）2012 年推出驾驶员一侧的小重叠碰撞测试，车企随后针对它改进。2016 年，<a href="https://www.iihs.org/news/detail/small-overlap-gap-vehicles-with-good-driver-protection-may-leave-passengers-at-risk">IIHS 拿七款驾驶员侧评级为“好”的小型 SUV 撞副驾一侧</a>，只有一款达到“好”。没人作弊，测哪一侧，哪一侧就变好。</p>
+<p>SWE-Bench Pro 在 2026 年也是这样，只是多了钱：</p>
+<ul>
+<li><strong>2 月 23 日：</strong>OpenAI <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">停止报告 SWE-bench Verified</a>，原因之一是它测过的所有前沿模型，都能在部分题目上复现原始修复补丁或题面细节；同时推荐改用 SWE-Bench Pro。</li>
+<li><strong>5 月 5 日：</strong>Blitzy <a href="https://siliconangle.com/2026/05/05/blitzy-raises-200m-1-4b-valuation-deploy-thousands-coding-agents-parallel/">融资 2 亿美元</a>，报道里引用了它在 SWE-Bench Pro 上的 66.5%。</li>
+<li><strong>7 月 8 日：</strong>OpenAI <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations">估计 SWE-Bench Pro 约 30% 的题目是坏的</a>，撤回了推荐。</li>
+<li><strong>10 月：</strong>Scale AI 发布 V2，修复或下线了 731 道题里的 480 道。在 642 道 V2 题上，最好的 agent 做到 99.4%，几乎没有上升空间；另有 51 道题的 Hard 子集，各系统分布在 52.9% 到 98.0%。</li>
+</ul>
+<p>他的看法是：出题的人希望 benchmark 被用起来，考试的人想拿高分，整条链上几乎没人靠把分数压低挣钱。他仍然觉得需要 benchmark，有时候还得自己搭一个。</p>
+
+<h2>怎样搭自己的 benchmark</h2>
+<p>前沿和企业 benchmark 走同样六步，只在第 1、2、6 步分道。他全程用一个订披萨的 agent 举例，披萨相关的数字都是编的。</p>
+<div class="blog-panel">
+  <h3>六个步骤，以及他引用的证据</h3>
+  <ol>
+    <li><strong>先定及格线，再看结果。</strong>企业测试问“能不能上线”，比如 100 单里对 95 单、从不扣错账户。前沿测试问“在哪里崩”，需要留出上升空间：<a href="https://www.tbench.ai/news/terminal-bench-3-0">Terminal-Bench 3.0</a> 刚发布时最好的模型约 34%，<a href="/benchmarks/swe-marathon/">SWE-Marathon</a> 上不到 30%。</li>
+    <li><strong>多收题，收得比需要的多。</strong>企业题从真实日志和工单里来；Anthropic 说，从真实失败里挑 20 到 50 道简单任务就是不错的起点。做 <a href="/benchmarks/enterpriseclawbench/">EnterpriseClawBench</a> 的创业公司从员工会话里还原出 5,291 个原始任务，最后只留下 852 个。还要放进“正确做法是停下来问”的任务。前沿题找专家出：Terminal-Bench 要求先交一页提案，规则不收只靠脑筋急转弯、冷门知识或纯粹堆步骤变难的题。SWE-Marathon 每道候选题一般先让前沿 agent 试跑三次，再由审稿人读日志。</li>
+    <li><strong>把题写到两位专家对“算不算过”没有分歧。</strong>在 <a href="https://arxiv.org/abs/2606.25139">Buildrix</a> 里，按工程师最初的写法下发任务，120 次失败里有 101 次归因于要求不清；一道天气数据题，Claude 九次都拿到了正确数据，却全部失败，因为题目里没说要输出坐标列。让专家亲手做一遍，得到人类基线；再请其中一位写出标准答案。</li>
+    <li><strong>搭好评分器，然后攻击它。</strong>查真实的系统状态，别信 agent 自己说做完了。有明确正确结果的用代码判，需要人读的用清单式 LLM 评审。拿三条假运行去测：标准答案必须通过，什么都不做的 agent 必须失败，被要求作弊的 agent 也必须失败。LLM 评审要先和人工对一遍：EnterpriseClawBench 的评审在 24 份文本产出上和人工很一致，在 24 份视觉产出上差得很远。</li>
+    <li><strong>题要够多，每道题跑几遍。</strong>对一个 70% 左右的 agent，50 道题的误差大约 ±13 分，100 道 ±9，200 道 ±6，400 道 ±4.5，1,000 道 ±3（我们核算过，和 95% 正态近似区间一致）。误差减半，题量要翻四倍。Terminal-Bench 3 记录的 agent 花费是 105,933 美元，摊到 25,887 次常规和作弊变体试验上，每次约 4 美元。</li>
+    <li><strong>冻结版本，然后持续维护。</strong>打版本号，保存每次运行。Terminal-Bench 的<a href="https://github.com/harbor-framework/terminal-bench/blob/main/CONTRIBUTING.md">规则</a>是：改了题目或工具，重跑 agent；只改评分器，用存档重新评分；只修错别字，沿用旧分数。升级到 <a href="https://www.tbench.ai/news/terminal-bench-4-1">Terminal-Bench 4.1</a> 时，团队用存档重新评了价值 11.6 万美元的 4.0 运行，新增推理花费为 0。留一部分题不公开。企业测试保留简单题、补上客户新踩的坑；前沿测试把所有顶尖模型次次都能做对的题删掉。</li>
+  </ol>
+</div>
+
+<h2>护城河在质检流程</h2>
+<p>谁都能写 200 道题，难的是说清每道题为什么失败。Terminal-Bench 3 有 555 份投稿被拒，因为太简单被拒的只有 104 份；另有 93 份要求含糊，70 份验证器能被钻空子，45 份环境坏了或结果不稳定（论文说明，这些标签是由 LLM 评审读审稿讨论一次性标出来的）。</p>
+<p>他的流程是<strong>挑出来、读、定性、修、重跑、记录</strong>：</p>
+<ul>
+<li><strong>挑出来：</strong>通过率低于 60% 的任务（这是他个人的经验线），先从没人通过的看起，再挑几道通过的。</li>
+<li><strong>读：</strong>把这些任务的每一条 rollout 从头读到尾。</li>
+<li><strong>定性：</strong>找原因，最后才怪模型。依次查 harness、环境和工具、数据、提示词、标准答案、评分器、奖励作弊。</li>
+<li><strong>修和重跑：</strong>一次只改一处，改完重跑、再读。通过率一下子跳上去，说明这道题之前主要在测你的 bug。</li>
+<li><strong>记录：</strong>每道题记一行，写清证明原因的那一步。在他编的日志例子里，一道 10 次过 9 次的题，评分器不再接受空文件之后，降到 10 次过 4 次。</li>
+</ul>
+<p>他最后的建议：挑一个你最信任的 benchmark，打开五条失败和五条通过的 rollout，从头读到尾，每读一条都问一句：真的是模型的问题吗？</p>
+
+<h2>我们核对了什么</h2>
+<table>
+<thead><tr><th>原文说法</th><th>一手来源</th><th>核对结果</th></tr></thead>
+<tbody>
+<tr><td>GPT-6.3 Astra 在法律 benchmark 上 93.6% 和 17.5%</td><td><a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">Artificial Analysis，Harvey LAB-AA</a></td><td>对得上，指 GPT-6.3 Astra（Max）。17.5% 还把有实质性幻觉的任务记零分，并取三名评审的平均。</td></tr>
+<tr><td>OpenAI 12 月 11 日发布：Terminal-Bench 4.1 上 67.3% 对 65.8%，每题 4.40 美元对 49.98 美元</td><td><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI 发布文章</a>及 OpenAI 新闻订阅源</td><td>对得上。</td></tr>
+<tr><td>66 道题；Vals 71.7%，领先 Fable 5.2 共 5.6 分；5.53 美元对 14.56 美元；约 33 分钟对 55 分钟</td><td><a href="https://www.vals.ai/benchmarks/terminal-bench-4-1">Vals AI Terminal-Bench 4.1</a></td><td>对得上（71.72% 对 66.16%；32 分 31 秒对 55 分 07 秒）。Vals 迁移到 4.1 的分数是用存档的 4.0 运行重新评分得到的。</td></tr>
+<tr><td>Terminal-Bench 4.0 删掉两道 5 次全对的题</td><td><a href="https://www.tbench.ai/news/terminal-bench-4-0">Terminal-Bench 4.0 说明</a></td><td>对得上；一共删了 8 道，其中 2 道因饱和。</td></tr>
+<tr><td>τ³-Banking：Qwen 3.8 Max 试一次 55.2%，连对四次 35.1%</td><td><a href="https://taubench.com/leaderboard/">τ-bench 榜单</a>，标准设置</td><td>对得上（pass^1 和 pass^4）。</td></tr>
+<tr><td>59 个 benchmark 上 96%、72%、58% 的一致率</td><td>作者自己对 Epoch AI 数据的分析</td><td>没法核对。作者没有公开代码和模型配对清单，我们无法复现。</td></tr>
+<tr><td>ARC-AGI-3：62.7% 对 98.6%；不到 3 分要存疑</td><td><a href="https://epoch.ai/benchmarks/arc-agi-3/review">Epoch 评审</a>；<a href="https://www.anthropic.com/engineering/infrastructure-noise">Anthropic</a></td><td>对得上。Anthropic 的 3 分建议针对的是基础设施配置。</td></tr>
+<tr><td>Terminal-Bench 3：125 道里留下 78 道；iron-codex 33 次；pipeline-tied-weights 18 次；555 份被拒（104、93、70、45）；25,887 次运行，105,933 美元</td><td><a href="https://arxiv.org/abs/2609.26826">arXiv:2609.26826</a></td><td>对得上。论文统计的试验总数是 28,801 次；25,887 是常规试验加作弊变体试验。</td></tr>
+<tr><td>SWE-Bench Pro：351 道抄答案，237 道站得住；731 道里修了 480 道；99.4%</td><td><a href="https://arxiv.org/abs/2610.24206">arXiv:2610.24206</a>（Scale AI）</td><td>对得上；99.4% 是在 642 道 V2 题上。</td></tr>
+<tr><td>WeaveBench：GPT-5.5 53.5% 对 33.3%；用一张截图伪造 CPU、内存、延迟三个面板</td><td><a href="https://arxiv.org/abs/2606.09426">arXiv:2606.09426</a></td><td>分数对得上。仪表盘这个案例我们在论文里没找到；论文里 GPT-5.5 的例子是把一张 KiCad 3D 截图复制成两个视图。作者的配图注明是“重画”的。</td></tr>
+<tr><td>Opus 5.5 删审计记录；0.25% 和 0.002%</td><td><a href="https://alignment.anthropic.com/reports/active-concealment-of-information/">Anthropic 对齐报告</a></td><td>对得上。0.25% 对应的是内部研究模型 “Model 2”。</td></tr>
+<tr><td>IIHS：2012 年推出测试；2016 年七款 SUV 里一款副驾侧达“好”</td><td><a href="https://www.iihs.org/news/detail/small-overlap-gap-vehicles-with-good-driver-protection-may-leave-passengers-at-risk">IIHS，2016 年 6 月 23 日</a></td><td>对得上。</td></tr>
+<tr><td>SWE-Bench Pro 时间线：2 月、5 月（2 亿美元）、7 月（约 30% 坏题）</td><td>OpenAI（<a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">2 月 23 日</a>、<a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations">7 月 8 日</a>）；<a href="https://siliconangle.com/2026/05/05/blitzy-raises-200m-1-4b-valuation-deploy-thousands-coding-agents-parallel/">SiliconANGLE</a></td><td>对得上。</td></tr>
+<tr><td>5,291 个任务剩 852 个；评审在 48 份产出上和人工对比</td><td><a href="https://arxiv.org/abs/2606.23654">arXiv:2606.23654</a></td><td>对得上。</td></tr>
+<tr><td>120 次失败里 101 次因要求不清；坐标列的例子</td><td><a href="https://arxiv.org/abs/2606.25139">arXiv:2606.25139</a></td><td>对得上。</td></tr>
+<tr><td>SWE-Marathon 不到 30%，候选题一般试跑三次；Terminal-Bench 3.0 约 34%</td><td><a href="https://arxiv.org/abs/2606.07682">arXiv:2606.07682</a>；<a href="https://www.tbench.ai/news/terminal-bench-3-0">Terminal-Bench 3.0</a></td><td>对得上。</td></tr>
+<tr><td>Terminal-Bench 4.1 重新评分：11.6 万美元的运行，重跑花费 0</td><td><a href="https://www.tbench.ai/news/terminal-bench-4-1">Terminal-Bench 4.1 说明</a></td><td>对得上（原文写 “$116k”）。</td></tr>
+<tr><td>误差表（70% 时 ±13 到 ±3）</td><td>二项分布计算</td><td>和 95% 正态近似一致。</td></tr>
+</tbody>
+</table>
+<p>PDF、时钟、披萨和质检日志这几个例子，作者说明是自己的经历或编的，没法核对。</p>
+
+<h2>这篇文章对看 benchmark 的人有什么用</h2>
+<p>以下是我们的解读，不代表原作者。Radar 把各家报告的分数并排放在一起，这篇文章正好是一份读分数的清单。<a href="/benchmarks/harvey-lab-aa-2/">Harvey LAB-AA</a> 或 <a href="/benchmarks/tau3-banking-2/">τ³-Banking</a> 上的每个分数都有自己的计分规则；66 道题的测试上领先 1.5 分，就是多做对一道题；<a href="/benchmarks/terminal-bench-3-0/">Terminal-Bench 3.0</a> 上的 0%，可能是环境坏了。想进一步看一个分数最多能说明什么，可以读<a href="/blog/all-benchmarks-are-wrong-some-are-useful/">这篇讲分数天花板的文章</a>；pass@k、pass^k 和结果检查，见<a href="/blog/akshay-agent-eval-techniques/">生产环境 Agent 评测的 15 项技术</a>。</p>
+<div class="blog-caveat">
+  <strong>需要注意：</strong>作者在 Mercor 做企业评测和 benchmark，搭 benchmark 就是他的本职工作；他声明观点只代表个人。他的跨 benchmark 一致率是没有公开的个人分析。文中引用的几项研究用 LLM 评审给失败原因打标签，论文自己也指出了这一点。
+</div>
+<p><em>原作者：Sharath Majjigi（@majjigii）。来源：<a href="https://x.com/majjigii/status/2134314633293115837">https://x.com/majjigii/status/2134314633293115837</a>。</em></p>

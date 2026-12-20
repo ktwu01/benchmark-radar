@@ -86,7 +86,14 @@ def _emit_persistent_source_warnings(run, config: dict) -> None:
 
 def load_config(path: Path) -> dict:
     with path.open(encoding="utf-8") as handle:
-        return yaml.safe_load(handle)
+        config = yaml.safe_load(handle)
+    # A relative backfill path names a file beside config.yml, wherever the
+    # command runs from (#585).
+    arxiv = ((config or {}).get("sources") or {}).get("arxiv") or {}
+    backfill = arxiv.get("reviewed_backfill")
+    if backfill and not Path(backfill).is_absolute():
+        arxiv["reviewed_backfill"] = str(path.resolve().parent / backfill)
+    return config
 
 
 def _radar_day(payload: dict) -> str | None:
@@ -368,9 +375,9 @@ def main() -> None:
         from .benchmark_scores import DEFAULT_SCORES_PATH, load_scores
         from .catalog import (
             DEFAULT_OUTPUT_DIR,
-            SOURCES,
             build_benchmark_index,
             normalize_snapshot,
+            snapshot_source,
             write_benchmark_index,
             write_catalog,
         )
@@ -394,7 +401,7 @@ def main() -> None:
         normalized = [
             normalize_snapshot(snapshot)
             for snapshot in crawled["snapshots"]
-            if snapshot["id"] in SOURCES
+            if snapshot_source(snapshot["id"]) is not None
         ]
         normalized.append(
             normalize_reports(
@@ -431,6 +438,7 @@ def main() -> None:
         from .catalog_slugs import (
             apply_benchmark_slugs,
             load_benchmark_slugs,
+            load_legacy_benchmark_slugs,
             resolve_benchmark_slugs,
         )
 
@@ -467,13 +475,14 @@ def main() -> None:
         # before evidence attachment and disk writes so every artifact shares
         # the exact same frozen slug (#1537).
         persisted_slugs = load_benchmark_slugs(allow_missing=True)
+        legacy_slugs = load_legacy_benchmark_slugs()
         slug_map = resolve_benchmark_slugs(
             [item for result in enriched_normalized for item in result["source_records"]]
             + opencompass["source_records"],
             persisted_slugs,
         )
         opencompass["source_records"] = attach_evidence(
-            apply_benchmark_slugs(opencompass["source_records"], slug_map), [], []
+            apply_benchmark_slugs(opencompass["source_records"], slug_map, legacy_slugs), [], []
         )
         DEFAULT_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         (DEFAULT_OUTPUT_DIR / "opencompass_source_records.jsonl").write_text(
@@ -485,7 +494,7 @@ def main() -> None:
         )
         for enriched in enriched_normalized:
             enriched["source_records"] = attach_evidence(
-                apply_benchmark_slugs(enriched["source_records"], slug_map),
+                apply_benchmark_slugs(enriched["source_records"], slug_map, legacy_slugs),
                 enriched["score_series"],
                 enriched["score_observations"],
             )
@@ -580,7 +589,9 @@ def main() -> None:
             f"{shard_report['total_bytes'] / 1024:.0f} KiB -> {shard_report['output_dir']}\n"
             f"benchmark pages: {pages_report['page_count']} files -> {pages_report['output_dir']}\n"
             f"identity candidates: {candidates['equivalent_candidate_count']} anchor-backed, "
-            f"{candidates['name_only_count']} name-only -> {DEFAULT_CANDIDATES_PATH}\n"
+            f"{candidates['name_only_count']} name-only, "
+            f"{candidates['same_source_name_only_count']} same-source name-only "
+            f"-> {DEFAULT_CANDIDATES_PATH}\n"
             f"identity inherited: {inherited_count} records show a reviewed donor's identity\n"
             f"llm-stats identity overrides: {overrides.validation['override_count']} reviewed "
             f"records, {overrides.validation['resolution_status_counts']['resolved']} resolved\n"
