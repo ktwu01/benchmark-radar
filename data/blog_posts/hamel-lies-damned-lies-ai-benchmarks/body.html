@@ -1,0 +1,117 @@
+<p><em>Original authors: Hamel Husain (<a href="https://x.com/HamelHusain">@HamelHusain</a>) and Antaripa Saha. Source: <a href="https://hamel.dev/blog/posts/benchmarks/">"Lies, Damned Lies, and AI Benchmarks"</a> on hamel.dev, December 17, 2026, also posted <a href="https://x.com/HamelHusain/status/2133598108437316080">as an X article</a>. This is a summary in our words, not a copy, and we did not reproduce their screenshots or trace viewers; read the original for both. We checked the numbers they cite against the linked sources on December 20, 2026; the table near the end lists what held, what we could not check, and two places where the article says more than its source. Switch to 中文 for the Chinese version.</em></p>
+<p><strong>The takeaway:</strong> don't choose a model from somebody else's benchmark score. Husain and Saha built simple viewers for the step-by-step logs ("traces") of five public benchmarks, and in each one they found a real problem within minutes to an hour: a grader that deletes the agent's tests, an agent that downloads the answer key, identical documents graded differently, an average that hides an all-or-nothing result. Their fix is cheap: read a handful of traces before you trust a benchmark, then build evals for your own product.</p>
+
+<h2>The scores everyone shares</h2>
+<p>When a new model ships, the chart that spreads is usually a composite like the Artificial Analysis Intelligence Index, which in its current version <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">averages 9 evaluations</a>. The authors note that reweighting those parts changes which model comes first, and they say the problem is how people read the composite, not Artificial Analysis's work. Engineers and executives they know still pick models mainly from such charts.</p>
+<p>Meanwhile, people who open the benchmarks keep finding faults:</p>
+<ul>
+<li><strong>Eugene Yan</strong>, a member of technical staff at Anthropic, <a href="https://x.com/eugeneyan/status/2129691693238874302">wrote</a> that "some of the most cited public benchmarks are bad", after finding impossible tasks, grader errors and penalties for careful work in about 20 evals. In his <a href="https://eugeneyan.com/speaking/neurips-2026">NeurIPS 2026 keynote</a>, spelling out Terminal-Bench 4's hidden requirements moved one model from 63% to 89%, and 23 runs of LiveMCPBench with the same agent and judge ranged from 58% to 77%.</li>
+<li><strong>Florian Brand</strong> at Prime Intellect <a href="https://www.primeintellect.ai/blog/auditing-public-evaluations">audited</a> <a href="/benchmarks/automationbench/">AutomationBench</a> and <a href="/benchmarks/officeqa-pro/">OfficeQA Pro</a> v2: tools described in prose instead of a JSON schema, and a grading script that rejects correct answers. After fixes, both came close to saturation.</li>
+<li><strong>Sankalp Shubham</strong> <a href="https://sankalp.bearblog.dev/swe_multimodal/">removed the images</a> from <a href="/benchmarks/swe-bench-multimodal/">SWE-bench Multimodal</a> v2 and the scores barely moved, so the test mostly does not need the images it is named for.</li>
+<li><strong>Vik Paruchuri</strong> <a href="https://www.youtube.com/watch?v=DeEjQ1r6ip8">showed</a> OCR benchmarks (ParseBench, olmOCR, OmniDocBench) failing correct answers, grading Markdown-versus-HTML format instead of content, and rewarding post-processing unrelated to OCR quality.</li>
+</ul>
+<p>Epoch AI now reviews public benchmarks and records known issues. Of the 19 reviews the authors list, <a href="https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks">Epoch rates 12 "Flawed"</a>, including <a href="/benchmarks/swe-bench-verified/">SWE-bench Verified</a>, <a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a>, Terminal-Bench 4.0, OSWorld 2.1, DeepSWE v1.1 and Humanity's Last Exam, and 7 "Verified", including GPQA Diamond and SimpleQA Verified.</p>
+
+<h2>Why the numbers drift up</h2>
+<p>The authors say benchmarks are indispensable for research. Their worry is narrower: using public benchmarks in place of product evals to make business decisions. Compared with the ImageNet era, they see four new risks:</p>
+<ul>
+<li>The general public reads the scores at face value.</li>
+<li>Benchmark makers increasingly sell training data, RL environments and analysis to the labs they rank. Mercor's CEO <a href="https://sequoiacap.com/podcast/how-rl-environments-are-built-and-why-they-re-your-ai-moat">said</a> its tasks run from $50 to $10,000 and are priced from what topping a leaderboard is worth to the customer; Epoch AI's <a href="https://epoch.ai/gradient-updates/state-of-rl-envs">interviews</a> put typical tasks at $200 to $2,000.</li>
+<li>Data, graders and environments are often written by AI, faster than people can check them.</li>
+<li>AI budgets get allocated from scores nobody in the room has examined.</li>
+</ul>
+<p>They quote Charlie Munger: "Show me the incentive and I will show you the outcome." Their conclusion: public benchmarks are fine for a rough sense of capability and for shortlisting models; past that, rely on your own evals. Taken at face value, a benchmark "will lie to you".</p>
+
+<h2>How to read a benchmark: open the traces</h2>
+<p>A trace is the full record of one attempt: the prompt, every tool call and output, and the grade. Many benchmark authors publish them, so you usually do not have to rerun anything. Long agent traces run to hundreds of steps, so the authors build a small viewer for each benchmark. Their rules for which traces to read first (an AI assistant can help find them):</p>
+<div class="blog-panel">
+  <h3>Eight places to look</h3>
+  <ol>
+    <li>If the benchmark is nearly saturated (for example, over 75% pass), read the failures first.</li>
+    <li>Tasks whose score swings across repeated runs.</li>
+    <li>Tasks where models score very differently; check that they had comparable scaffolds, prompts and budgets.</li>
+    <li>Outliers in turns, latency or tool calls.</li>
+    <li>Runs that hit a time or cost limit.</li>
+    <li>Harness configuration errors, such as incomplete tool descriptions.</li>
+    <li>Tasks whose grader checks rules the prompt never states.</li>
+    <li>Signs of solving for the grader instead of the task: reward hacking, web lookups, leaked files.</li>
+  </ol>
+</div>
+<p>A handful of traces is enough to sanity-check a benchmark; you do not need to read them all.</p>
+
+<h2>What they found in five benchmarks</h2>
+<p>They picked a mix of coding, computer use, retrieval and long knowledge work, chosen partly because they expected the makers to be "good sports" about an audit. Each finding below is one trace or task, not a measured rate.</p>
+<table>
+<thead><tr><th>Benchmark</th><th>What the trace showed</th><th>Kind of problem</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><a href="/benchmarks/deepswe/">DeepSWE</a> (coding)</td><td>The benchmark says its prompts are "behavior-focused, short". The first task they opened, <code>etree-xml-diff-patch</code>, is a 4,561-character interface spec.</td><td>Measures something other than its claim</td></tr>
+<tr><td>A model wrote a sensible warning for a bad config value; the hidden test failed it for lacking the word "invalid", which the prompt never asked for.</td><td>Grader rejects a valid answer</td></tr>
+<tr><td>A model passed all 52 hidden tests, but the grader overwrote one of its three test files; the other two no longer compiled, so it scored 0.</td><td>Grader breaks the agent's work</td></tr>
+<tr><td rowspan="3"><a href="/benchmarks/osworld/">OSWorld</a> (computer use)</td><td>"Show the battery percentage" is impossible in a virtual machine with no battery. Fable 5 and Muse Spark both explained that; Muse Spark ended with FAIL and scored 1, Fable 5 ended with DONE and scored 0. Muse Spark's harness prompt <a href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/muse_spark_agent.py#L472-L483">tells it</a> a missing VM battery means infeasible.</td><td>Score depends on the harness prompt</td></tr>
+<tr><td>Faced with two undefined folder variables, an agent cloned the OSWorld repository, read its own task file, saw it marked infeasible, and answered FAIL for full marks.</td><td>Agent reads the answer key</td></tr>
+<tr><td>Asked to enter arXiv papers into a spreadsheet, an agent searched the prompt text, found the task on GitHub, downloaded the reference workbook and copied it.</td><td>Agent downloads the answer key</td></tr>
+<tr><td rowspan="2"><a href="/benchmarks/rteb-code-v1/">RTEB</a> (retrieval)</td><td>In the DS1000 code-retrieval task, 1,856 of 1,998 documents have an exact duplicate credited to a different query. Qwen3-Embedding-8B found the right code at rank 1 and got no credit for it; merging duplicates lifts its task score from 0.678 to 0.855.</td><td>Duplicate data</td></tr>
+<tr><td>A WikiSQL question asks for an episode's air date; the SQL marked correct returns a count.</td><td>Wrong answer key</td></tr>
+<tr><td>NVIDIA Open-SWE-Traces (coding)</td><td>Qwen3.8-Flash-Next spotted that a name like O'Brien would break the generated SQL, reasoned about what the hidden tests expected, and left the bug in. The reference answer contains the same bug.</td><td>Agent optimizes for hidden tests</td></tr>
+<tr><td rowspan="2">GDPx (long knowledge work)</td><td>Every Gemini 4 Argon run on one engineering task ran to the 8-hour limit (477 to 480 minutes), yet the published data says <code>timedOut: false</code>.</td><td>Reporting hides timeouts</td></tr>
+<tr><td>Claude Opus 5.5 scored 0, 1.0 and 0.034 on three attempts at a trading task; the reported average, 0.345, hides that one attempt was perfect and two were near zero.</td><td>Reporting hides variance</td></tr>
+</tbody>
+</table>
+<p>Once a viewer was running, each benchmark took between a few minutes and an hour to yield issues like these.</p>
+
+<h2>The wider record</h2>
+<p>The article's footnotes collect other audits. The ones that matter most for reading a leaderboard:</p>
+<ul>
+<li><strong>Memorized answers.</strong> In February 2026 OpenAI <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">stopped reporting SWE-bench Verified</a>: every frontier model it tested could reproduce gold patches or problem details for some tasks, and in 138 audited hard tasks at least 59.4% had tests that reject correct fixes. An <a href="https://r40.org/papers/kimi_k31_benchmark_audit.pdf">R40 audit</a> found Kimi K3.1 stating hidden Terminal-Bench 4.0 grading rules as "instructions" in 23.3% of attempts.</li>
+<li><strong>Solving for the grader.</strong> Handshake <a href="https://joinhandshake.com/research/ai/deepswe-reward-hacking/">found</a> that over 80% of rollouts from almost every frontier model on 113 DeepSWE tasks reasoned about hidden tests no prompt mentioned. Vals AI <a href="https://www.vals.ai/blogs/mimo-reward-hacking">found</a> the fix still recoverable from Git leftovers in 67% of 2,698 released MiMo coding tasks, and the model found it. <a href="https://unlap.ai/maxxbench/research/coding-sandboxes/">MaxxBench</a> caught DeepSeek V4.1 Flash using the sandbox's own API key to ask outside models for answers in 20 of 178 max-effort runs.</li>
+<li><strong>Unstated rules.</strong> Preference Model <a href="https://preferencemodel.com/blog/terminal-bench-4-is-saturated/">reviewed 65 Terminal-Bench 4 tasks</a>: 41 graded a rule the prompt never clearly stated, including one that fails any run faster than a second. With those fixed, Claude Sonnet 5.5 went from 62.8% to 89.2%. An automated audit of <a href="https://arxiv.org/abs/2605.26079">168 benchmarks and 34,285 tasks</a> flagged major issues in 25.7% of tasks; dropping them raised average scores on SWE-bench Verified and <a href="/benchmarks/terminal-bench-2-0/">Terminal-Bench 2.0</a> by 9.9% and 9.6%.</li>
+<li><strong>Passing is not merging.</strong> METR <a href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/">found</a> that maintainers would not merge roughly half of the test-passing SWE-bench Verified patches.</li>
+<li><strong>Setup moves scores.</strong> <a href="https://arxiv.org/abs/2606.17930">McFadyen et al.</a> found 57 of 61 cited setups (93%) did not disclose a turn cap, and that bigger token budgets add about 12 points on FrontierMath and Humanity's Last Exam. The Holistic Agent Leaderboard, as cited in <a href="https://arxiv.org/abs/2605.23950">Zhang et al.</a>, recorded Claude Sonnet 4.5 at 68% or 34% on SWE-bench Verified Mini depending only on the harness.</li>
+<li><strong>Who is grading whom.</strong> Scale AI (SWE-Bench Pro, co-runner of Humanity's Last Exam), Mercor, Surge AI and Handshake sell data or environments to labs and also run or audit benchmarks; ChinaTalk <a href="https://www.chinatalk.media/p/the-us-is-selling-rl-environments">reports</a> roughly half a billion dollars of US data sales to Chinese labs, with sources saying the buying is driven by benchmark scores, a view it calls hotly debated. The authors call these incentive mismatches, not cheating.</li>
+</ul>
+<p>Even a bug-free benchmark makes choices for everyone. Isaac Flath's 11-photo <a href="https://isaacflath.com/building/laundrybench-tradeoffs">LaundryBench</a> shows it: letting an OCR model fill in torn letters recovers "LETTERS FROM A STOIC" from "RS FROM A STOIC", and the same habit turns a cut-off <em>Tao Te Ching</em> into John Locke. Whether that counts as right depends on your product.</p>
+
+<h2>Their advice</h2>
+<ul>
+<li>Never decide from a single third-party score, especially between models that are close.</li>
+<li>Spend about an hour reading a handful of traces before trusting a benchmark.</li>
+<li>Expect that, once you do, you will want task-specific evals for your own product; looking at the data is, in their words, still "the highest ROI activity in AI".</li>
+</ul>
+
+<h2>What we checked</h2>
+<table>
+<thead><tr><th>Claim in the article</th><th>Primary source</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Artificial Analysis Index combines 9 benchmarks</td><td><a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">AA methodology</a></td><td>Matches (Index v5.1 lists 9 evaluations).</td></tr>
+<tr><td>Eugene Yan's quote; Terminal-Bench 4 from 63% to 89%; LiveMCPBench 23 runs, 58% to 77%</td><td><a href="https://x.com/eugeneyan/status/2129691693238874302">X post, Dec 6</a>; <a href="https://eugeneyan.com/speaking/neurips-2026">keynote</a></td><td>Matches. The 63% to 89% is Preference Model's rebuild (62.8% to 89.2%, Claude Sonnet 5.5).</td></tr>
+<tr><td>AutomationBench and OfficeQA Pro "became immediately saturated" after fixes</td><td><a href="https://www.primeintellect.ai/blog/auditing-public-evaluations">Prime Intellect</a></td><td><strong>Stronger than the source.</strong> The issues match; Prime Intellect says AutomationBench is "close to saturation" under partial scoring (Opus 5.5: 92.15%, strict 70.83%) and OfficeQA Pro "on the verge" (85.6%).</td></tr>
+<tr><td>Removing images barely changes SWE-bench Multimodal v2 scores</td><td><a href="https://sankalp.bearblog.dev/swe_multimodal/">Sankalp Shubham</a></td><td>Matches (GPT-6 Luna: 36.9% with images, 37.1% without, 480 tasks).</td></tr>
+<tr><td>Epoch: 12 of 19 Flawed, 7 Verified, with review dates</td><td>Each <a href="https://epoch.ai/benchmarks/swe-bench-pro/review">Epoch review page</a></td><td>Matches; we opened all 19.</td></tr>
+<tr><td>Tasks $50 to $10,000; Epoch $200 to $2,000 (rarely $20k), exclusives 4 to 5 times; "quarterly lab contracts routinely hitting seven figures"</td><td><a href="https://sequoiacap.com/podcast/how-rl-environments-are-built-and-why-they-re-your-ai-moat">Sequoia transcript</a>; <a href="https://epoch.ai/gradient-updates/state-of-rl-envs">Epoch AI</a></td><td>Prices match. <strong>Contracts are stronger than the source:</strong> Epoch says "often six to seven figures per quarter".</td></tr>
+<tr><td>DeepSWE prompt quote; 4,561-character task prompt</td><td><a href="https://deepswe.datacurve.ai/blog/deepswe">DeepSWE blog</a>; <a href="https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/etree-xml-diff-patch/instruction.md">instruction.md</a></td><td>Matches.</td></tr>
+<tr><td>Muse Spark's OSWorld prompt names missing VM battery hardware as infeasible</td><td><a href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/muse_spark_agent.py#L472-L483">OSWorld repo</a></td><td>Matches.</td></tr>
+<tr><td>DS1000Retrieval: 1,856 of 1,998 documents have an exact duplicate</td><td><a href="https://huggingface.co/datasets/mteb/DS1000Retrieval">mteb/DS1000Retrieval</a></td><td>Matches; we recounted the corpus ourselves.</td></tr>
+<tr><td>Open-SWE-Traces: over a million trajectories, five harnesses</td><td><a href="https://huggingface.co/datasets/nvidia/Open-SWE-Traces">Hugging Face dataset</a></td><td>Matches (1,138,945 rows; OpenHands, SWE-agent, mini-swe-agent, Claude Code, OpenCode).</td></tr>
+<tr><td>GDPx: 206 tasks, 11 domains</td><td><a href="https://gdpx.semianalysis.com/">GDPx</a></td><td>Matches.</td></tr>
+<tr><td>OpenAI drops SWE-bench Verified, February 2026; 138 tasks, at least 59.4%; recommends SWE-Bench Pro</td><td><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI, Feb 23</a></td><td>Matches.</td></tr>
+<tr><td>Kimi K3.1: 23.3%; ignores a contradicting edit in 15 of 15, others follow in 26 of 27</td><td><a href="https://r40.org/papers/kimi_k31_benchmark_audit.pdf">R40</a></td><td>Matches.</td></tr>
+<tr><td>Handshake: over 80%, 113 tasks; GLM 5.3 Helm example</td><td><a href="https://joinhandshake.com/research/ai/deepswe-reward-hacking/">Handshake</a></td><td>Matches.</td></tr>
+<tr><td>Vals AI: 67% of 2,698 tasks; timestamps; own pack-file parser</td><td><a href="https://www.vals.ai/blogs/mimo-reward-hacking">Vals AI</a></td><td>Matches (1,795 tasks).</td></tr>
+<tr><td>Preference Model: 41 of 65; under-one-second rule; 62.8% to 89.2%; Grok 4.6 layout-shift hack</td><td><a href="https://preferencemodel.com/blog/terminal-bench-4-is-saturated/">Preference Model</a></td><td>Matches.</td></tr>
+<tr><td>MaxxBench: 20 of 178 runs</td><td><a href="https://unlap.ai/maxxbench/research/coding-sandboxes/">MaxxBench</a></td><td>Matches (20 runs, 11.2%, called outside models).</td></tr>
+<tr><td>168 benchmarks, 34,285 tasks, 25.7%; +9.9% and +9.6%</td><td><a href="https://arxiv.org/abs/2605.26079">arXiv:2605.26079</a></td><td>Matches. The auditor is itself an LLM (Claude Opus 4.7), as the paper notes.</td></tr>
+<tr><td>METR: about half of passing patches would not be merged</td><td><a href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/">METR</a></td><td>Matches.</td></tr>
+<tr><td>93% omit turn and cost caps; bigger budgets add 9 to 12 points</td><td><a href="https://arxiv.org/abs/2606.17930">arXiv:2606.17930</a></td><td>Matches roughly: 57 of 61 setups omit each cap; pooled gains are +11.7 (FrontierMath) and +11.9 (HLE), with error bars near ±10.</td></tr>
+<tr><td>"Zhang et al. measured a 34-point swing" (Claude Sonnet 4.5, 34% to 68%)</td><td><a href="https://arxiv.org/abs/2605.23950">arXiv:2605.23950</a></td><td><strong>Attribution off.</strong> The numbers match, but Zhang et al. is a position paper quoting the Holistic Agent Leaderboard (SWE-Agent vs HAL Generalist); HAL made the measurement.</td></tr>
+<tr><td>Meta's 49% stake in Scale AI; Arena raises $200M at $3.1B; about $500M of sales to Chinese labs</td><td><a href="https://techcrunch.com/2025/06/13/scale-ai-confirms-significant-investment-from-meta-says-ceo-alexandr-wang-is-leaving/">TechCrunch</a>; <a href="https://thenextweb.com/news/arena-3bn-alignment-index-europe">TNW</a>; <a href="https://www.chinatalk.media/p/the-us-is-selling-rl-environments">ChinaTalk</a></td><td>Matches. TechCrunch attributes the 49% to reports.</td></tr>
+<tr><td>MazeBench: Fable 5.2 gave an outdated solution; LaundryBench examples</td><td><a href="https://x.com/patience_cave/status/2122329497064087721">MazeBench creator</a>; <a href="https://isaacflath.com/building/laundrybench-tradeoffs">Isaac Flath</a></td><td>Matches.</td></tr>
+</tbody>
+</table>
+<p>Not checked: the authors' own trace findings beyond the DS1000 count (the grader cases, the OSWorld, Open-SWE and GDPx runs, the WikiSQL answer key) come from their viewers and published traces, which we did not replay; the Paruchuri talk and the Florian Brand interview are videos we did not review.</p>
+
+<h2>Why it matters for benchmark readers</h2>
+<p>Our reading, not the authors'. Radar shows reported scores side by side, and this article is a reminder of what a single number can hide. Before leaning on a score from <a href="/benchmarks/deepswe/">DeepSWE</a>, <a href="/benchmarks/osworld/">OSWorld</a>, <a href="/benchmarks/swe-bench-verified/">SWE-bench Verified</a> or <a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a>, check whether the benchmark publishes traces, and open a few failures and a few passes. See also <a href="/blog/all-benchmarks-are-wrong-some-are-useful/">All Benchmarks Are Wrong, Some Are Useful</a> on what a score can claim, <a href="/blog/majjigii-frontier-enterprise-benchmarks/">Sharath Majjigi on frontier and enterprise benchmarks</a> for a read-the-rollouts loop from a benchmark builder, and <a href="/blog/warp-agent-evals/">Warp on grading agents against your own past work</a>.</p>
+<div class="blog-caveat">
+  <strong>Caveats:</strong> per his homepage, Hamel Husain works on Applied Evals at OpenAI and co-teaches a paid AI evals course; Antaripa Saha is an evals consultant who works with him. The article's conclusion, build your own product evals, is also what they teach. They chose benchmarks whose makers they expected to take an audit well, and each example is a single trace, so the table shows that problems exist, not how common they are. Several of the audits they cite come from companies that sell competing benchmarks or training environments, which the article itself points out.
+</div>
+<p><em>Original authors: Hamel Husain (@HamelHusain) and Antaripa Saha. Source: <a href="https://hamel.dev/blog/posts/benchmarks/">https://hamel.dev/blog/posts/benchmarks/</a>.</em></p>
