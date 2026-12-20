@@ -1,0 +1,30 @@
+# arXiv papers the daily collection can never deliver: the category feed only
+# announces new submissions, so a paper posted before collection began is never
+# seen (#585). Each row enters the corpus once, as a paper discovered that day,
+# not released that day, so it stays out of Latest releases and the daily cards.
+#
+# Before adding a row, open https://arxiv.org/abs/<id> and copy the title, the
+# submission date (published_at) and the date of the latest version
+# (updated_at) from its submission history, and one sentence of the abstract
+# verbatim. requested_in links the issue or report that needed the paper.
+# tests/test_arxiv_backfill.py checks every row.
+records:
+  - id: "2602.16763"
+    url: https://arxiv.org/abs/2602.16763
+    title: "When AI Benchmarks Plateau: A Systematic Study of Benchmark Saturation"
+    published_at: "2026-02-18"
+    updated_at: "2026-08-06"
+    abstract_excerpt: >-
+      In this study, we analyze benchmark saturation across 60 Large Language
+      Model (LLM) benchmarks selected from technical reports by major model
+      developers.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/585
+  - id: "2602.11898"
+    url: https://arxiv.org/abs/2602.11898
+    title: "Benchmark Illusion: Disagreement among LLMs and Its Scientific Consequences"
+    published_at: "2026-02-12"
+    updated_at: "2026-02-12"
+    abstract_excerpt: >-
+      Yet our analyses reveal that apparent convergence in benchmark accuracy
+      can conceal deep epistemic divergence.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/585

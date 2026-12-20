@@ -86,7 +86,14 @@ def _emit_persistent_source_warnings(run, config: dict) -> None:
 
 def load_config(path: Path) -> dict:
     with path.open(encoding="utf-8") as handle:
-        return yaml.safe_load(handle)
+        config = yaml.safe_load(handle)
+    # A relative backfill path names a file beside config.yml, wherever the
+    # command runs from (#585).
+    arxiv = ((config or {}).get("sources") or {}).get("arxiv") or {}
+    backfill = arxiv.get("reviewed_backfill")
+    if backfill and not Path(backfill).is_absolute():
+        arxiv["reviewed_backfill"] = str(path.resolve().parent / backfill)
+    return config
 
 
 def _radar_day(payload: dict) -> str | None:

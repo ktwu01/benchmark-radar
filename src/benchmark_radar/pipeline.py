@@ -9,6 +9,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -19,7 +20,12 @@ from .corpus import exact_artifact_keys
 from .describe import clean_card_text, strip_title_echo
 from .models import RadarItem, RadarRun, SourceHealth, digest_evidence_version
 from .removed_records import is_removed_on_request
-from .sources import FUTURE_QUARANTINE_TOLERANCE, SOURCE_FETCHERS, collection_method
+from .sources import (
+    FUTURE_QUARANTINE_TOLERANCE,
+    SOURCE_FETCHERS,
+    collection_method,
+    load_reviewed_arxiv_backfill,
+)
 
 TRACKING_PARAMETERS = {"ref", "source", "utm_campaign", "utm_content", "utm_medium", "utm_source"}
 
@@ -645,6 +651,27 @@ def _apply_arxiv_discovery_state(
     return changed
 
 
+def _reviewed_arxiv_backfill(
+    path: str | Path,
+    *,
+    live: list[RadarItem],
+    state: dict[str, Any],
+    now: datetime,
+) -> tuple[list[RadarItem], list[str]]:
+    """The reviewed rows not yet in the arXiv ledger, with any warnings (#585).
+
+    A row enters the corpus once: after that its id is in the arXiv discovery
+    state and it is never re-added, so it does not count as fetched again on
+    later days. A live feed item with the same id is newer evidence and wins.
+    """
+    items, notes = load_reviewed_arxiv_backfill(Path(path), now=now)
+    seen = set(state.get("arxiv", {})) | {item.source_id for item in live}
+    added = [item for item in items if item.source_id not in seen]
+    if added:
+        notes.insert(0, f"Added {len(added)} reviewed backfill record(s)")
+    return added, notes
+
+
 def _apply_xbsleepy_discovery_state(
     fetched: list[RadarItem], *, now: datetime, state: dict[str, Any]
 ) -> list[RadarItem]:
@@ -1086,6 +1113,16 @@ def run_pipeline(
             source_notes = [str(value) for value in fetch_config.get("_source_warnings", [])]
             if rejected_future:
                 source_notes.insert(0, f"Discarded {rejected_future} future-dated record(s)")
+            backfilled: list[RadarItem] = []
+            if source_name == "arxiv" and _source_config.get("reviewed_backfill"):
+                backfilled, backfill_notes = _reviewed_arxiv_backfill(
+                    _source_config["reviewed_backfill"],
+                    live=fetched,
+                    state=discovery_state,
+                    now=now,
+                )
+                fetched_count += len(backfilled)
+                source_notes.extend(backfill_notes)
             health.append(
                 SourceHealth(
                     source=source_name,
@@ -1095,6 +1132,9 @@ def run_pipeline(
                     method=collection_method(source_name, fetched),
                 )
             )
+            # Backfilled rows stay out of item_count and the collection method,
+            # which describe what the live feed returned.
+            fetched = [*fetched, *backfilled]
             for item in fetched:
                 item.retrieved_at = item.retrieved_at or now
             if source_name == "arxiv":

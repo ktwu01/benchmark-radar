@@ -11,6 +11,10 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    `benchmark-radar` run writes its durable evidence to
    `data/snapshots/YYYY-MM-DD.json`. Those dated snapshots are the source of
    truth for cumulative observations, artifacts, source health, and history.
+   The arXiv feed only announces new submissions, so a paper posted before
+   collection began is added by hand to `data/arxiv_backfill.yml` (#585). The
+   next run records it once as discovered, not released; a bad row is skipped
+   with a warning on arXiv's health, never a failed run.
    After the run, `benchmark-radar share` adds a `share` block to that day's
    snapshot. The block holds the benchmarks the daily briefing covers (or the
    radar-score top 3 when the day has no model briefing) and who made them.

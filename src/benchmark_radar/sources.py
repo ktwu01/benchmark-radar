@@ -7,12 +7,14 @@ import time
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from collections.abc import Iterable
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin, urlsplit
+
+import yaml
 
 from .describe import (
     clean_card_text,
@@ -440,6 +442,103 @@ def _optional_date(value: str | None) -> datetime | None:
 def _arxiv_source_id(value: str) -> str:
     identifier = value.rsplit("/", 1)[-1].replace("oai:arXiv.org:", "")
     return re.sub(r"v\d+$", "", identifier)
+
+
+_ARXIV_NEW_STYLE_ID = re.compile(r"\d{4}\.\d{4,5}")
+_BACKFILL_FIELDS = frozenset(
+    {"id", "url", "title", "published_at", "updated_at", "abstract_excerpt", "requested_in"}
+)
+
+
+def _backfill_time(value: Any) -> datetime | None:
+    """A reviewed row's date: a YAML date, or an ISO date or UTC timestamp string."""
+    if isinstance(value, datetime):
+        return value if value.tzinfo else value.replace(tzinfo=UTC)
+    if isinstance(value, date):
+        return datetime(value.year, value.month, value.day, tzinfo=UTC)
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+
+
+def _backfill_row_error(row: Any, *, seen: set[str], now: datetime) -> str | None:
+    if not isinstance(row, dict):
+        return "is not a mapping"
+    unknown = sorted(set(row) - _BACKFILL_FIELDS)
+    if unknown:
+        return f"has unknown field(s) {', '.join(unknown)}"
+    identifier = str(row.get("id") or "").strip()
+    if not _ARXIV_NEW_STYLE_ID.fullmatch(identifier):
+        return f"id {identifier!r} is not a bare arXiv id such as 2602.16763"
+    if identifier in seen:
+        return f"repeats id {identifier}"
+    if row.get("url") != f"https://arxiv.org/abs/{identifier}":
+        return f"url must be https://arxiv.org/abs/{identifier}"
+    for name in ("title", "abstract_excerpt", "requested_in"):
+        if not isinstance(row.get(name), str) or not row[name].strip():
+            return f"has no {name}"
+    published = _backfill_time(row.get("published_at"))
+    updated = _backfill_time(row.get("updated_at"))
+    if published is None or updated is None:
+        return "needs published_at and updated_at as dates"
+    if updated < published:
+        return "has updated_at before published_at"
+    if updated > now + FUTURE_TIMESTAMP_TOLERANCE:
+        return "is dated in the future"
+    return None
+
+
+def load_reviewed_arxiv_backfill(path: Path, *, now: datetime) -> tuple[list[RadarItem], list[str]]:
+    """Hand-reviewed arXiv papers the forward-only feed can never deliver (#585).
+
+    The category feed only announces new submissions, so a paper posted before
+    collection began never enters the corpus. Each row here is checked against
+    its arXiv abstract page and names the request that asked for it.
+
+    The arXiv source is required, so nothing in this file may fail the daily
+    run: an unreadable file or a bad row becomes a warning on arXiv's health and
+    the rest still load. tests/test_arxiv_backfill.py fails CI on the committed
+    file instead.
+
+    Rows carry event_kind "discovered": the paper was found today, not released
+    today, so Latest releases, the daily share cards and the released-only trend
+    counts leave it out.
+    """
+    try:
+        payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as error:
+        return [], [f"Reviewed backfill skipped: cannot read {path.name} ({error})"]
+    if not isinstance(payload, dict) or not isinstance(payload.get("records"), list):
+        return [], [f"Reviewed backfill skipped: {path.name} has no records list"]
+    items: list[RadarItem] = []
+    warnings: list[str] = []
+    seen: set[str] = set()
+    for position, row in enumerate(payload["records"], start=1):
+        problem = _backfill_row_error(row, seen=seen, now=now)
+        if problem:
+            warnings.append(f"Reviewed backfill row {position} skipped: {problem}")
+            continue
+        identifier = row["id"].strip()
+        seen.add(identifier)
+        items.append(
+            RadarItem(
+                source="arXiv",
+                source_id=identifier,
+                title=" ".join(row["title"].split()),
+                url=row["url"],
+                published_at=_backfill_time(row["published_at"]),
+                updated_at=_backfill_time(row["updated_at"]),
+                summary=" ".join(row["abstract_excerpt"].split()),
+                event_kind="discovered",
+                raw={"reviewed_backfill": {**row, "id": identifier}},
+                parser_version="arxiv-backfill/1",
+            )
+        )
+    return items, warnings
 
 
 def _fetch_arxiv_rss(
