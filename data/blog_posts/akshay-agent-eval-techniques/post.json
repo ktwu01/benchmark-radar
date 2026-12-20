@@ -1,0 +1,12 @@
+{
+  "title": "15 agent eval techniques for production, and one rule on self-grading",
+  "title_zh": "生产环境 Agent 评测的 15 项技术与一条自评红线",
+  "description": "Akshay Pachaar (@akshay_pachaar) lists 15 agent evaluation techniques and argues that an agent should never grade its own work because of shared blind spots and LLM self-preference bias. We summarize the checklist, highlight what practitioner replies push back on (rubric independence, deterministic checks first, pairing outcomes with trajectories), and contrast his rule with Warp's self-introspection result.",
+  "published": "2026-12-19",
+  "tags": ["agent evals", "LLM-as-a-judge", "evaluation", "trajectory evals", "Opik"],
+  "sources": [
+    {"title": "Akshay Pachaar (@akshay_pachaar), \"Agent eval techniques I'd learn if I were to ship agents to production\" (X post), 2026-12-19", "url": "https://x.com/akshay_pachaar/status/2134273676266844426"},
+    {"title": "Akshay Pachaar (@akshay_pachaar), \"Your Agent Harness Should Repair Itself\" (quoted X article), 2026-06-08", "url": "https://x.com/akshay_pachaar/status/2064051835636498924"},
+    {"title": "Opik open-source repository (Comet ML)", "url": "https://github.com/comet-ml/opik"}
+  ]
+}
