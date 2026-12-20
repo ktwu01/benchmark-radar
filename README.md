@@ -281,7 +281,7 @@ releasing that table. [Aider](https://aider.chat/docs/leaderboards/) (Apache-2.0
 adds 177 runs it measured itself on its Polyglot, Code Editing and Refactoring
 leaderboards, each dated by the day it ran. Thank you for keeping every run public.
 The [MTEB](https://github.com/embeddings-benchmark/mteb) registry (Apache-2.0)
-adds the 87 benchmarks it defines, from BEIR and ViDoRe to its language suites,
+adds every benchmark it defines, from BEIR and ViDoRe to its language suites,
 as its maintainer suggested. Thank you for describing each one so carefully.
 
 A special thank you to [Xiaopai Liu](https://github.com/liuxiaopai-ai)

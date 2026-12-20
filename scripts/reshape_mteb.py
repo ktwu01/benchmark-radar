@@ -22,8 +22,11 @@ WHAT EACH COLUMN READS
     description     MTEB's description, verbatim
     categories      the task types MTEB lists for the benchmark's tasks
                     (Retrieval, Classification, ...)
+    modality        the one modality all its tasks share (text, image, audio,
+                    video), or multimodal when they mix
     paper_url       MTEB's reference when it is a paper; otherwise the one
-                    arXiv paper the citation names, if it names exactly one
+                    paper link the citation's url fields give, or failing
+                    that the one arXiv paper it names, if exactly one
     repo_url        the reference when it is a GitHub repository
     dataset_url     the reference when it is a Hugging Face dataset
     project_url     any other reference (a project or leaderboard page)
@@ -59,6 +62,7 @@ PAPER_HOSTS = frozenset(
         "link.springer.com",
     }
 )
+CITED_URL = re.compile(r"\burl\s*=\s*\{([^}\s]+)\}", re.IGNORECASE)
 CITED_ARXIV = re.compile(
     r"(?:eprint\s*=\s*\{|arXiv:\s*|arxiv\.org/(?:abs|pdf)/)(\d{4}\.\d{4,5})", re.IGNORECASE
 )
@@ -68,6 +72,7 @@ COLUMNS = (
     "aliases",
     "description",
     "categories",
+    "modality",
     "detail_source_url",
     "paper_url",
     "repo_url",
@@ -94,10 +99,27 @@ def links(reference: str | None, citation: str | None) -> dict[str, str]:
         else:
             found["project_url"] = reference
     if not found["paper_url"]:
+        papers = sorted(
+            {
+                url
+                for url in CITED_URL.findall(citation or "")
+                if (urlsplit(url).hostname or "").removeprefix("www.") in PAPER_HOSTS
+            }
+        )
+        if len(papers) == 1:
+            found["paper_url"] = papers[0]
+    if not found["paper_url"]:
         cited = sorted(set(CITED_ARXIV.findall(citation or "")))
         if len(cited) == 1:
             found["paper_url"] = f"https://arxiv.org/abs/{cited[0]}"
     return found
+
+
+def modality(modalities: list[str]) -> str:
+    """The catalog's one modality value: the tasks' only modality, or multimodal."""
+    if not modalities:
+        return ""
+    return modalities[0] if len(modalities) == 1 else "multimodal"
 
 
 def row(benchmark: dict, version: str) -> dict[str, str]:
@@ -123,6 +145,7 @@ def row(benchmark: dict, version: str) -> dict[str, str]:
         "aliases": json.dumps(aliases, ensure_ascii=False),
         "description": " ".join((benchmark.get("description") or "").split()),
         "categories": json.dumps(task_types),
+        "modality": modality(modalities),
         "detail_source_url": benchmark["definition_url"],
         **links(benchmark.get("reference"), benchmark.get("citation")),
         "extra_json": json.dumps(extra, ensure_ascii=False, sort_keys=True),

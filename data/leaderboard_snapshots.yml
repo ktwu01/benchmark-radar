@@ -430,14 +430,16 @@ snapshots:
       scripts/export_mteb_benchmarks.py to mteb/benchmarks.json, and
       reshaped by scripts/reshape_mteb.py: one record per benchmark, keyed
       by MTEB's own name, with MTEB's description, the task types of its
-      tasks, its reference link (or the one arXiv paper its citation names)
-      and the line defining it in the tagged commit as the source link. A
+      tasks, the modality they share (or multimodal), its reference link (or
+      the one paper link, failing that the one arXiv paper, its citation
+      names) and the line defining it in the tagged commit as the source
+      link. A
       benchmark MTEB has superseded stays its own record and says so. Names
       other sources also record are not merged. The registry carries no
       scores and no release dates, so neither is published. Requested by
       MTEB's maintainer in #810.
     benchmark_file: leaderboard_snapshots/mteb_benchmarks_2026-12-19.csv
-    benchmark_sha256: 12854d938d586bc2d94f44f420aca021ee44637246c5f7efb36eec4980fd8821
+    benchmark_sha256: 6a156ff622f6ccf7ee6e48119baf38e2514c7b2b23d6c0d028ebf0b7bf618284
     benchmark_count: 87
     score_series_policy: observed_only
     benchmark_columns:

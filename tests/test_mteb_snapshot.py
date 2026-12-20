@@ -108,7 +108,24 @@ def test_the_reference_goes_to_the_link_it_is():
     assert links("https://github.com/CoIR-team/coir", "")["repo_url"]
     assert links("https://huggingface.co/datasets/org/set", "")["dataset_url"]
     assert links("https://brightbenchmark.github.io/", "")["project_url"]
-    # With no paper reference, the one arXiv paper a citation names is used...
+    # With no paper reference, the one paper link the citation's url fields
+    # give is used, before any arXiv id...
+    cited = "url = {https://aclanthology.org/2025.acl-long.1072/},\n eprint = {2407.02883}"
+    assert links("https://github.com/CoIR-team/coir", cited)["paper_url"] == (
+        "https://aclanthology.org/2025.acl-long.1072/"
+    )
+    # ...then the one arXiv paper a citation names...
     assert links("", "eprint = {2502.13595},")["paper_url"] == "https://arxiv.org/abs/2502.13595"
     # ...but a citation naming two papers picks neither.
     assert links("", "arXiv:2412.00532 and arXiv:2508.01643")["paper_url"] == ""
+
+
+def test_each_record_takes_the_modality_its_tasks_share():
+    modality = _reshape_module().modality
+    assert modality(["text"]) == "text"
+    assert modality(["image", "text"]) == "multimodal"
+    assert modality([]) == ""
+    rows = {row["benchmark_id"]: row for row in _reshape_module().reshape(EXPORT)}
+    assert rows["MAEB(v1, audio-only)"]["modality"] == "audio"
+    assert rows["MIEB(Img)"]["modality"] == "image"
+    assert rows["BEIR"]["modality"] == "text"
