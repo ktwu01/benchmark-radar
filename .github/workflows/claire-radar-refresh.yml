@@ -6,9 +6,10 @@ name: Refresh Claire Radar snapshot
 # Upstream's records file is a rolling window, so the export keeps every record
 # it no longer lists (--carry-forward): a record never leaves the catalog
 # because upstream stopped repeating it. The pull request is opened with the
-# Benchmark Radar app's token, not GITHUB_TOKEN, so CI runs on it like on any
-# other pull request; a pull request opened with GITHUB_TOKEN starts no
-# workflows. The app needs "Pull requests: write" on this repository.
+# Benchmark Radar app's token, not GITHUB_TOKEN, so CI runs on it unattended,
+# as on any other pull request; GitHub does not start workflows for a pull
+# request GITHUB_TOKEN opens without someone stepping in. The app needs
+# "Pull requests: write" on this repository.
 #
 # While a refresh pull request is open, a run changes nothing, and each run
 # pushes a branch of its own, so a reviewer's commits are never overwritten.
@@ -122,8 +123,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          # The run id makes the branch new, so the push never replaces commits.
-          branch="automation/claire-radar-${DAY}-${GITHUB_RUN_ID}"
+          # The run id and attempt make the branch new, so the push never replaces
+          # commits, and re-running a run whose pull request failed to open works.
+          branch="automation/claire-radar-${DAY}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git config user.name "benchmark-radar[bot]"
           git config user.email "benchmark-radar[bot]@users.noreply.github.com"
           git switch -c "$branch"

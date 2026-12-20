@@ -9,7 +9,8 @@ id, crawl time, description, file, hash, count and carried-forward cohorts.
 Every other line of the registry is left as it was, and the rewritten file is
 parsed back and compared field by field before anything is written.
 
-When the export matches the registered file byte for byte, nothing is written.
+When the export matches the registered file byte for byte and no record moves
+between carried-forward cohorts, nothing is written.
 
     python scripts/refresh_claire_radar_snapshot.py benchmarks.json \\
         --commit <upstream sha> --crawled-at <upstream commit time>
