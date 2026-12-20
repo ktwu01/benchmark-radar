@@ -284,13 +284,68 @@ def summary_markdown(result: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def pr_body_markdown(result: dict[str, Any], run_url: str) -> str:
+    """The refresh pull request's description, in the repository's PR template."""
+    carried = (
+        f"Done: {result['carried']:,} records upstream no longer lists stay in the snapshot"
+        + (
+            f", {len(result['newly_carried']):,} of them for the first time"
+            if result["newly_carried"]
+            else ""
+        )
+        + "."
+    )
+    return "\n".join(
+        [
+            "Related to #1661",
+            "",
+            "## Why / 为什么",
+            "",
+            f"The weekly import of [{UPSTREAM}](https://github.com/{UPSTREAM}) found "
+            f"{len(result['added']):,} new and {result['updated']:,} changed records. Merging "
+            "adds them to the catalog; no record is removed.",
+            "",
+            "## What the issue asks, and what this PR does / issue 的要求与本 PR 的完成情况",
+            "",
+            "| The issue asks for / issue 要求 | Done in this PR / 本 PR 是否完成 |",
+            "| --- | --- |",
+            "| Export upstream with carry-forward | " + carried + " |",
+            "| Update the snapshot entry: file, count, hash, crawl time, carried-forward "
+            "cohorts | Done, in `data/leaderboard_snapshots.yml`. |",
+            "| Freeze URL slugs for new records (#1537) | Done, in "
+            "`data/catalog/benchmark_slugs.yml`. |",
+            "| Run the catalog and CI checks | CI runs them on this pull request. |",
+            "| Name records after their primary source instead of Claire Radar | Not done "
+            "here; this pull request only refreshes the data. |",
+            "",
+            "## Before and after / 改前改后",
+            "",
+            summary_markdown(result).rstrip("\n"),
+            "",
+            "## Review / 审阅",
+            "",
+            "- A test that expects a search to find no benchmark can fail when a new "
+            "record fills that gap. Check the record before changing the expectation.",
+            "- While this pull request is open, the weekly run leaves it alone. Commits "
+            "pushed to this branch are kept.",
+            "",
+            "## Four questions (human contributors only) / 四个问题（仅限人类贡献者）",
+            "",
+            f"Not applicable: [a workflow run]({run_url}) of "
+            "`.github/workflows/claire-radar-refresh.yml` opened this pull request.",
+            "",
+        ]
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("source", type=Path, help="upstream data/benchmarks.json")
     parser.add_argument("--commit", required=True, help="upstream commit the file was read at")
     parser.add_argument("--crawled-at", required=True, help="that commit's time, UTC")
     parser.add_argument("--registry", type=Path, default=REGISTRY)
-    parser.add_argument("--summary", type=Path, help="write a Markdown summary here")
+    parser.add_argument("--pr-body", type=Path, help="write the pull request description here")
+    parser.add_argument("--run-url", default="", help="the workflow run, for --pr-body")
     args = parser.parse_args()
 
     document = json.loads(args.source.read_text(encoding="utf-8"))
@@ -300,10 +355,9 @@ def main() -> None:
     if result is None:
         print("Claire Radar snapshot unchanged; nothing written")
         return
-    text = summary_markdown(result)
-    if args.summary:
-        args.summary.write_text(text, encoding="utf-8")
-    print(text)
+    if args.pr_body:
+        args.pr_body.write_text(pr_body_markdown(result, args.run_url), encoding="utf-8")
+    print(summary_markdown(result))
 
 
 if __name__ == "__main__":

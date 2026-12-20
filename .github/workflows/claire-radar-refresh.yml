@@ -88,11 +88,13 @@ jobs:
         env:
           SHA: ${{ steps.upstream.outputs.sha }}
           COMMITTED: ${{ steps.upstream.outputs.committed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           python scripts/refresh_claire_radar_snapshot.py "$RUNNER_TEMP/benchmarks.json" \
-            --commit "$SHA" --crawled-at "$COMMITTED" --summary "$RUNNER_TEMP/summary.md"
-          if [ ! -f "$RUNNER_TEMP/summary.md" ]; then
+            --commit "$SHA" --crawled-at "$COMMITTED" \
+            --pr-body "$RUNNER_TEMP/body.md" --run-url "$RUN_URL"
+          if [ ! -f "$RUNNER_TEMP/body.md" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -120,7 +122,6 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPO: ${{ github.repository }}
           DAY: ${{ steps.refresh.outputs.day }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           # The run id and attempt make the branch new, so the push never replaces
@@ -131,25 +132,5 @@ jobs:
           git switch -c "$branch"
           git commit -q -m "Refresh the Claire Radar snapshot to ${DAY}" -m "Related to #1661"
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/${branch}"
-          {
-            echo "Related to #1661"
-            echo
-            echo "## Why"
-            echo
-            echo "The weekly import of [Claire1217/benchmark-radar](https://github.com/Claire1217/benchmark-radar) found new or changed records. Merging adds them to the catalog; nothing is removed."
-            echo
-            echo "## What changed"
-            echo
-            cat "$RUNNER_TEMP/summary.md"
-            echo
-            echo "New records also get their frozen URL slugs in \`data/catalog/benchmark_slugs.yml\`."
-            echo
-            echo "## Review"
-            echo
-            echo "- CI runs the catalog build and the full test suite on this pull request."
-            echo "- While this pull request is open, the weekly run leaves it alone. Commits pushed here are kept."
-            echo
-            echo "Opened by [this run](${RUN_URL}) of \`.github/workflows/claire-radar-refresh.yml\`."
-          } > "$RUNNER_TEMP/body.md"
           gh pr create --repo "$REPO" --base main --head "$branch" \
             --title "Refresh the Claire Radar snapshot to ${DAY}" --body-file "$RUNNER_TEMP/body.md"
