@@ -1,0 +1,46 @@
+<p><em>Original author: Howe Wang (<a href="https://x.com/WangUWS">@WangUWS</a>), who works on enterprise AI engineering, evaluation and deployment at Mistral AI, according to his X profile, which also says the views are his own. Source: <a href="https://x.com/WangUWS/status/2134352870824661305">his X post</a>, December 19, 2026, quoting Hamel Husain and Antaripa Saha's <a href="https://x.com/HamelHusain/status/2133598108437316080">"Lies, Damned Lies, and AI Benchmarks"</a>. The two charts below are his. Each is marked CC BY 4.0 and is reproduced unchanged with credit. The text is a summary in our words, not a copy. We checked his numbers against Epoch AI's public benchmark data and Vals AI's ProofBench page on December 20, 2026. Switch to 中文 for the Chinese version.</em></p>
+<p><strong>The takeaway:</strong> eight AI models get every question right on a hard math test. Hand the same eight models real investment banking, consulting and legal assignments, and they finish only 54% to 83% of them on the first try. A perfect math score no longer tells you which model will do your job. Wang's advice to companies: stop shopping by leaderboard rank and price per token, and measure the cost of getting your own work done right, with your own tests.</p>
+
+<h2>Perfect on math, 54% to 83% at work</h2>
+<figure>
+<img src="math-vs-work.jpg" width="1639" height="2048" alt="Chart by Howe Wang: eight models that each score 100% on OTIS Mock AIME, with their first-attempt APEX-Agents task completion rates, from Gemini 4 Neon at 82.9% down to GPT-6 Sol at 54.3%. Sources: Epoch AI and Mercor. CC BY 4.0.">
+<figcaption>Chart: Howe Wang (@WangUWS), CC BY 4.0. Data: Epoch AI and Mercor.</figcaption>
+</figure>
+<p>The two tests in the chart measure very different things:</p>
+<ul>
+<li><strong>OTIS Mock AIME</strong> is a set of competition math problems in the style of the American Invitational Mathematics Examination, which Epoch AI runs on new models. Each answer is a single number, so a computer can grade it instantly.</li>
+<li><strong><a href="/benchmarks/apex-agents/">APEX-Agents</a></strong>, from Mercor, is 480 long assignments written by investment banking analysts, management consultants and corporate lawyers (<a href="https://arxiv.org/abs/2601.14242">paper</a>). The agent works inside files and apps, and the score is the share of tasks it completes on its first attempt (Pass@1). The example in the chart asks how high borrowing costs can go before a buyout's expected return drops below 20%, repeated for four other assumptions, with all five answers on a new tab of the deal team's spreadsheet.</li>
+</ul>
+<p>On the math test the eight models are tied. On the work test, the gap between the first and the last is almost 29 points.</p>
+
+<h2>Tests fill up faster every year</h2>
+<figure>
+<img src="time-to-80.jpg" width="1639" height="2048" alt="Chart by Howe Wang: months from each benchmark's launch to the first and tenth model above 80%, from 73 and 76 months for ARC-AGI-1 down to 5 and 8 months for ProofBench. Sources: Epoch AI and Vals AI. CC BY 4.0.">
+<figcaption>Chart: Howe Wang (@WangUWS), CC BY 4.0. Data: Epoch AI and Vals AI.</figcaption>
+</figure>
+<p>Wang counts the months from each test's launch until the first model scoring above 80% was released. <a href="/benchmarks/arc-agi/">ARC-AGI-1</a> (2019) took 73 months, <a href="/benchmarks/mmlu/">MMLU</a> (2020) took 30, and ProofBench, a Vals AI test where models write math proofs that a computer verifies, took 5. ProofBench launched in January 2026. By December five systems were tied at 100%, and Vals AI stopped running it on new models.</p>
+<p>His explanation has two parts. Labs aim at public benchmarks. And in math and code, where a program can check the answer, models can practise on millions of attempts and increasingly check their own work. So what carries over to work that no program can grade? His closing line: much of what makes an expert good at their job is exactly what nobody has written down.</p>
+
+<h2>What we checked</h2>
+<table>
+<thead><tr><th>Claim</th><th>Source</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Eight models at 100% on OTIS Mock AIME, 54.3% to 82.9% on APEX-Agents</td><td>Epoch AI files for both tests</td><td>All 16 numbers match, for the exact model and effort settings named.</td></tr>
+<tr><td>"Eight of 23 models with perfect math scores had matching versions"</td><td>Epoch AI OTIS Mock AIME file</td><td>Matches: 23 model versions have a best score of 100%. Several others have an APEX-Agents score under a differently labelled version, for example Gemini 4 Carbon at 84.2% and GPT-6.3 Astra at 79.9%. Counting them would move the top of the range to about 84%, not change the point.</td></tr>
+<tr><td>Months to the first and tenth model above 80%</td><td>Epoch AI files, recomputed by us</td><td>Within about one month on every row. We got 73 and 76 (ARC-AGI-1), 30 and 46 (MMLU), 42 and 48 (MATH Level 5), 17 and 33 (GSM8K), 16 and 24 (GPQA Diamond), 19 and 24 (SimpleBench), 4 and 11 (OTIS), 11 and 17 (ARC-AGI-2), 9 and none (APEX-Agents), 4 and 8 (ProofBench). The small gaps come from how model families are grouped and months rounded.</td></tr>
+<tr><td>Epoch's ARC-AGI-1 data leaves out the 2024 o3 preview</td><td>Epoch AI ARC-AGI file</td><td>Matches: the first model above 80% there is GPT-5.2 (December 2025).</td></tr>
+<tr><td>ProofBench: 95% for a June model on the August version, five tied at 100% by December, testing stopped</td><td><a href="https://www.vals.ai/benchmarks/proof_bench">Vals AI ProofBench page</a></td><td>Matches. Claude Fable 5 (released June 9) scores 95% on v1.1, re-graded August 14. On December 3, Claude Fable 5.2, Sonnet 5.5, Opus 5.5, Fable 5.1 and AlephProver tie at 100%. The page says Vals no longer runs ProofBench on new releases.</td></tr>
+</tbody>
+</table>
+
+<h2>What the charts leave out</h2>
+<p>Our reading, not the author's.</p>
+<ul>
+<li><strong>The work test is filling up too.</strong> When APEX-Agents launched in January 2026, the best model completed 24.0% of tasks. Eleven months later, four model families are above 80% in Epoch's data, which is why it sits on Wang's own saturation chart at 9 months. A public test built from real jobs still becomes a target. That makes his main advice stronger: the eval labs cannot aim at is the one you keep to yourself.</li>
+<li><strong>Private tests saturate as well.</strong> Vals lists ProofBench as proprietary, so its fast fall is hard to blame on leaked questions. What it shares with math and code is an automatic checker: every proof is verified by a computer. That fits Wang's second reason better than his first.</li>
+<li><strong>The clock stops at the model's release, not at the score.</strong> Claude Fable 5 came out four months after ProofBench launched, but its 95% is on the corrected version from August. The chart measures when the capability shipped, as judged by a later test.</li>
+<li><strong>First try is not every try.</strong> APEX-Agents reports Pass@1. A model that finishes 83% of tasks once may finish fewer every time. For that gap, see the pass^k example in <a href="/blog/majjigii-frontier-enterprise-benchmarks/">our post on Sharath Majjigi's benchmark guide</a>.</li>
+<li><strong>The author sells what he recommends.</strong> Wang works on enterprise deployment at Mistral AI, and his closing invitation for companies to send their experts to "your model trainers (we are nice)" is also a pitch. No Mistral model is in the first chart, because Epoch has no APEX-Agents result for Mistral 5.0 Flash, the one Mistral model listed at 100% on OTIS. The data he cites is public and checks out either way.</li>
+</ul>
+<p>For how to audit a public benchmark before trusting it, see the Husain and Saha article he quotes and <a href="/blog/all-benchmarks-are-wrong-some-are-useful/">All Benchmarks Are Wrong, Some Are Useful</a>. Radar's records for the other tests on the chart: <a href="/benchmarks/arc-agi-2/">ARC-AGI-2</a>, <a href="/benchmarks/gsm8k/">GSM8K</a>, <a href="/benchmarks/gpqa-diamond/">GPQA Diamond</a>.</p>
+<p><em>Original author: Howe Wang (@WangUWS). Source: <a href="https://x.com/WangUWS/status/2134352870824661305">https://x.com/WangUWS/status/2134352870824661305</a>. Charts: Howe Wang, CC BY 4.0.</em></p>

@@ -1,0 +1,14 @@
+{
+  "title": "100% on math, 54% at work: Howe Wang on saturating benchmarks and enterprise evals, checked",
+  "title_zh": "数学满分，工作只做对 54%：Howe Wang 谈 benchmark 饱和与企业评测（附核对）",
+  "description": "Howe Wang (@WangUWS, enterprise AI eval and deployment at Mistral AI) shows that eight models scoring 100% on OTIS Mock AIME complete only 54% to 83% of APEX-Agents banking, consulting and legal tasks on the first try, and that the time from a benchmark's launch to its first model above 80% fell from 73 months (ARC-AGI-1) to 5 months (ProofBench). We check both charts against Epoch AI's benchmark data and Vals AI's ProofBench page, and add what the charts leave out.",
+  "published": "2026-12-20",
+  "tags": ["benchmark saturation", "enterprise evals", "APEX-Agents", "ProofBench", "ARC-AGI", "evaluation"],
+  "sources": [
+    {"title": "Howe Wang (@WangUWS), X post on enterprise evals and benchmark saturation, with two charts (CC BY 4.0), 2026-12-19", "url": "https://x.com/WangUWS/status/2134352870824661305"},
+    {"title": "Hamel Husain and Antaripa Saha, \"Lies, Damned Lies, and AI Benchmarks\" (X article quoted by the post), 2026-12-17", "url": "https://x.com/HamelHusain/status/2133598108437316080"},
+    {"title": "Epoch AI, Benchmarking Hub data (benchmark_data.zip, downloaded 2026-12-20)", "url": "https://epoch.ai/benchmarks"},
+    {"title": "Vals AI, ProofBench leaderboard (archived, v1.1, updated 2026-12-03)", "url": "https://www.vals.ai/benchmarks/proof_bench"},
+    {"title": "Vidgen et al., APEX-Agents (arXiv:2601.14242)", "url": "https://arxiv.org/abs/2601.14242"}
+  ]
+}
