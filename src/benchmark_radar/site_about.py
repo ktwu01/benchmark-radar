@@ -189,9 +189,11 @@ _STORY = (
     (
         "Who makes it",
         "Benchmark Radar is built by Koutian Wu et al. and open to contributions. The web UI is "
-        "AGPL-3.0, the pipeline and data are MIT-licensed, the data is downloadable in "
-        "full, and every page is generated from the same public corpus, so anyone can "
-        "check a claim against its source.",
+        "AGPL-3.0, the pipeline is MIT-licensed, and the data files are under Benchmark Radar "
+        "Data Terms (free for non-commercial use with citation; commercial use, resale, bulk "
+        "redistribution, and automated scraping require a written license). The data is "
+        "downloadable in full for non-commercial use, and every page is generated from the same "
+        "public corpus, so anyone can check a claim against its source.",
     ),
 )
 
