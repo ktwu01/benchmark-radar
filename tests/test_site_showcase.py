@@ -153,6 +153,6 @@ def test_buy_bar_starts_hidden_and_offers_both_asks(showcase: str):
 def test_about_bio_is_on_the_page_with_its_own_contact(showcase: str):
     about = re.search(r'<section class="sc-about".*?</section>', showcase, re.S).group(0)
     assert "About Koutian Wu" in about
-    assert "65,000+ AI benchmark records from 41 sources, 433 GitHub stars, 300+ users" in about
+    assert "74,000+ AI benchmark records from 41 sources, 461 GitHub stars, 400+ users" in about
     assert 'href="mailto:ktwu@utexas.edu"' in about
     assert "k@benchmark-radar.org" not in about

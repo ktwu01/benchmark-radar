@@ -174,11 +174,11 @@ PROOF_STRIP: tuple[tuple[str, str, str, str], ...] = (
 # fallbacks, so a failed fetch shows a true, slightly older figure, never "n/a".
 # Sources is the README's count (17 direct connectors + 24 first-party feeds);
 # users is the founder's stated figure.
-RADAR_RECORDS_FALLBACK = "65,000+"
+RADAR_RECORDS_FALLBACK = "74,000+"
 RADAR_SOURCES = "41"
-RADAR_STARS_FALLBACK = "433"
-RADAR_USERS = "300+"
-RADAR_ASOF_FALLBACK = "Dec 10, 2026"
+RADAR_STARS_FALLBACK = "461"
+RADAR_USERS = "400+"
+RADAR_ASOF_FALLBACK = "Dec 20, 2026"
 
 # (heading, body) for the three reasons public benchmarks fail a buyer.
 PROBLEMS: tuple[tuple[str, str], ...] = (
@@ -900,7 +900,7 @@ CTA_PROOF: tuple[str, ...] = (
     "Every commissioned task graded by a deterministic pytest verifier",
     "A public sample task you can open, with a 33-test check that water and energy are "
     "conserved and a verifier tested against 13 seeded defects",
-    "Built by Koutian Wu, creator of Benchmark Radar, which has 300+ users",
+    "Built by Koutian Wu, creator of Benchmark Radar, which has 400+ users",
 )
 
 
@@ -935,8 +935,8 @@ ABOUT_POINTS = (
     "tasks in the same distribution, the kind of data labs buy for training and held-out "
     "evaluation.",
     "Co-author of MatrAIx, covered by Forbes and under review at Nature.",
-    "Leads Benchmark Radar (benchmark-radar.org), 65,000+ AI benchmark records from 41 "
-    "sources, 433 GitHub stars, 300+ users, viewed or used by researchers at OpenAI, "
+    "Leads Benchmark Radar (benchmark-radar.org), 74,000+ AI benchmark records from 41 "
+    "sources, 461 GitHub stars, 400+ users, viewed or used by researchers at OpenAI, "
     "Anthropic, Google, and NVIDIA; Hugging Face #1 Paper of the Day.",
     "ESM-Bench: 60 private agent tasks built from real developer commits across 6 "
     "earth-system model codebases, growing out of his M.A. thesis research on "
