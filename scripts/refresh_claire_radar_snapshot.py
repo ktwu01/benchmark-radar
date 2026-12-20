@@ -222,8 +222,7 @@ def refresh(
     changed = [
         (before[row["benchmark_id"]], row)
         for row in exported
-        if row["benchmark_id"] in before
-        and before[row["benchmark_id"]]["record_sha256"] != row["record_sha256"]
+        if row["benchmark_id"] in before and before[row["benchmark_id"]] != row
     ]
     # Which exported columns moved, so a reviewer can tell a renamed or
     # re-reviewed record from one whose upstream object changed only inside.
@@ -243,6 +242,7 @@ def refresh(
         "updated": len(changed),
         "changed_columns": dict(columns.most_common()),
         "newly_carried": sorted(carried_ids - already_carried),
+        "returned": sorted(already_carried & upstream_ids),
         "carried": len(carried_ids),
         "total": len(rows),
         "previous_total": len(previous),
@@ -261,6 +261,7 @@ def summary_markdown(result: dict[str, Any]) -> str:
         f"| Upstream lists | {result['upstream']:,} |",
         f"| New since the last snapshot | {len(result['added']):,} |",
         f"| Changed upstream | {result['updated']:,} |",
+        f"| Listed again after being kept for an earlier crawl | {len(result['returned']):,} |",
         f"| Kept although upstream no longer lists them | {result['carried']:,} |",
         f"| Snapshot total (was {result['previous_total']:,}) | {result['total']:,} |",
     ]
@@ -281,20 +282,37 @@ def summary_markdown(result: dict[str, Any]) -> str:
             f"Upstream stopped listing {len(result['newly_carried']):,} records this time. "
             "They stay in the catalog with the crawl time they were last seen in.",
         ]
+    if result["returned"]:
+        lines += [
+            "",
+            f"Upstream lists {len(result['returned']):,} kept records again. They were "
+            "already in the catalog; their crawl time moves to this crawl.",
+        ]
     return "\n".join(lines) + "\n"
+
+
+def _what_changed(result: dict[str, Any]) -> str:
+    parts = [
+        (len(result["added"]), "new record", "new records"),
+        (result["updated"], "record changed upstream", "records changed upstream"),
+        (len(result["returned"]), "kept record listed again", "kept records listed again"),
+        (
+            len(result["newly_carried"]),
+            "record upstream stopped listing",
+            "records upstream stopped listing",
+        ),
+    ]
+    said = [f"{count:,} {one if count == 1 else many}" for count, one, many in parts if count]
+    if not said:
+        return "no record changes, but the exported file differs"
+    return ", ".join(said[:-1]) + (" and " if len(said) > 1 else "") + said[-1]
 
 
 def pr_body_markdown(result: dict[str, Any], run_url: str) -> str:
     """The refresh pull request's description, in the repository's PR template."""
-    carried = (
-        f"Done: {result['carried']:,} records upstream no longer lists stay in the snapshot"
-        + (
-            f", {len(result['newly_carried']):,} of them for the first time"
-            if result["newly_carried"]
-            else ""
-        )
-        + "."
-    )
+    carried = f"Done: {result['carried']:,} records upstream no longer lists stay in the snapshot"
+    if result["newly_carried"]:
+        carried += f", {len(result['newly_carried']):,} of them for the first time"
     return "\n".join(
         [
             "Related to #1661",
@@ -302,21 +320,24 @@ def pr_body_markdown(result: dict[str, Any], run_url: str) -> str:
             "## Why / 为什么",
             "",
             f"The weekly import of [{UPSTREAM}](https://github.com/{UPSTREAM}) found "
-            f"{len(result['added']):,} new and {result['updated']:,} changed records. Merging "
-            "adds them to the catalog; no record is removed.",
+            f"{_what_changed(result)}. Merging brings the catalog up to date with upstream; "
+            "no record is removed.",
             "",
             "## What the issue asks, and what this PR does / issue 的要求与本 PR 的完成情况",
             "",
             "| The issue asks for / issue 要求 | Done in this PR / 本 PR 是否完成 |",
             "| --- | --- |",
-            "| Export upstream with carry-forward | " + carried + " |",
-            "| Update the snapshot entry: file, count, hash, crawl time, carried-forward "
-            "cohorts | Done, in `data/leaderboard_snapshots.yml`. |",
-            "| Freeze URL slugs for new records (#1537) | Done, in "
-            "`data/catalog/benchmark_slugs.yml`. |",
-            "| Run the catalog and CI checks | CI runs them on this pull request. |",
-            "| Name records after their primary source instead of Claire Radar | Not done "
-            "here; this pull request only refreshes the data. |",
+            "| 1. Export with carry-forward, so no record is lost | " + carried + ". |",
+            "| 2. Keep primary-source keys and exact-id alignment | Unchanged: each record "
+            "keeps its arXiv, GitHub or Hugging Face key, and CI checks every key against "
+            "the record's own link. Nothing is merged by name. |",
+            "| 3. Update the snapshot entry, run the checks, open a pull request | Done: "
+            "file, count, hash, crawl time and carried-forward cohorts in "
+            "`data/leaderboard_snapshots.yml`; URL slugs for new records frozen in "
+            "`data/catalog/benchmark_slugs.yml` (#1537); CI runs the checks on this pull "
+            "request. |",
+            "| 4. Name records after their primary source instead of Claire Radar | Not "
+            "done here; this pull request only refreshes the data. |",
             "",
             "## Before and after / 改前改后",
             "",

@@ -567,7 +567,11 @@ def test_a_record_that_only_drops_out_or_comes_back_still_moves_cohort(tmp_path)
         registry=registry,
     )
 
-    assert result is not None
+    assert result["added"] == []
+    assert result["updated"] == 0
+    assert result["returned"] == ["2601.00002"]
+    assert result["newly_carried"] == ["2601.00004"]
+    module.pr_body_markdown(result, "https://example.org/run")
     [entry, _] = yaml.safe_load(registry.read_text(encoding="utf-8"))["snapshots"]
     assert entry["crawled_at"] == "2026-12-20T16:09:55Z"
     assert entry["adapter_options"]["carried_forward"] == [
