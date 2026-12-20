@@ -10,9 +10,10 @@ name: Refresh Claire Radar snapshot
 # other pull request; a pull request opened with GITHUB_TOKEN starts no
 # workflows. The app needs "Pull requests: write" on this repository.
 #
-# While a refresh pull request is open, a run changes nothing. A reviewer's
-# commits on that branch are never overwritten, and the next run after it is
-# merged or closed starts again from the newest upstream commit.
+# While a refresh pull request is open, a run changes nothing, and each run
+# pushes a branch of its own, so a reviewer's commits are never overwritten.
+# The next run after that pull request is merged or closed starts again from
+# the newest upstream commit.
 on:
   schedule:
     - cron: "41 7 * * 2"
@@ -40,8 +41,11 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          open="$(gh pr list --repo "$REPO" --state open --limit 200 --json number,headRefName \
-            --jq '[.[] | select(.headRefName | startswith("automation/claire-radar-")) | .number] | join(" ")')"
+          # Every open pull request, page by page; only this repository's own
+          # refresh branches count, not a fork's branch of the same name.
+          open="$(gh api --paginate "repos/${REPO}/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == $ENV.REPO and (.head.ref | startswith("automation/claire-radar-"))) | .number' |
+            tr '\n' ' ' | sed 's/ $//')"
           if [ -n "$open" ]; then
             echo "::notice::Refresh pull request #${open} is still open; nothing to do"
             echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -118,14 +122,13 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          branch="automation/claire-radar-${DAY}"
+          # The run id makes the branch new, so the push never replaces commits.
+          branch="automation/claire-radar-${DAY}-${GITHUB_RUN_ID}"
           git config user.name "benchmark-radar[bot]"
           git config user.email "benchmark-radar[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git commit -q -m "Refresh the Claire Radar snapshot to ${DAY}" -m "Related to #1661"
-          # No refresh pull request is open, so a branch of this name is left over
-          # from a closed one and may be replaced.
-          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/${branch}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/${branch}"
           {
             echo "Related to #1661"
             echo

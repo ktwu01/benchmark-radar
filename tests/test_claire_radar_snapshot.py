@@ -332,7 +332,6 @@ def test_carried_forward_rows_keep_their_original_crawl_time():
         for source_id in cohort["benchmark_ids"]
     }
 
-    assert carried
     for source_id, record in records.items():
         assert record["provenance"]["crawled_at"] == carried.get(source_id, snapshot["crawled_at"])
 
@@ -459,18 +458,16 @@ snapshots:
 """
 
 
-def test_refresh_rewrites_only_the_claire_entry_and_keeps_records_upstream_dropped(tmp_path):
-    module = _refresh_module()
-    exporter = _export_module()
-    old_rows = exporter.export_rows(
-        {
-            "records": [
-                _upstream("2601.00001", "One"),
-                _upstream("2601.00002", "Two"),
-                _upstream("2601.00004", "Four"),
-            ]
-        }
-    )
+_ONE, _TWO, _FOUR = (
+    _upstream("2601.00001", "One"),
+    _upstream("2601.00002", "Two"),
+    _upstream("2601.00004", "Four"),
+)
+
+
+def _registered(tmp_path, module):
+    """A registry whose Claire Radar snapshot holds One and Four, and carries Two."""
+    old_rows = _export_module().export_rows({"records": [_ONE, _TWO, _FOUR]})
     old_csv = tmp_path / "leaderboard_snapshots" / "claire_radar_benchmarks_2026-10-14.csv"
     old_csv.parent.mkdir()
     old_csv.write_bytes(module._csv_bytes(old_rows))
@@ -478,6 +475,12 @@ def test_refresh_rewrites_only_the_claire_entry_and_keeps_records_upstream_dropp
     registry.write_text(
         _REGISTRY.format(sha=hashlib.sha256(old_csv.read_bytes()).hexdigest()), encoding="utf-8"
     )
+    return registry, old_csv, old_rows
+
+
+def test_refresh_rewrites_only_the_claire_entry_and_keeps_records_upstream_dropped(tmp_path):
+    module = _refresh_module()
+    registry, old_csv, old_rows = _registered(tmp_path, module)
     # Upstream renamed One, listed Two again, added Three and dropped Four.
     upstream = {
         "records": [
@@ -548,3 +551,46 @@ def test_refresh_rewrites_only_the_claire_entry_and_keeps_records_upstream_dropp
             crawled_at="2026-11-01T00:00:00Z",
             registry=registry,
         )
+
+
+def test_a_record_that_only_drops_out_or_comes_back_still_moves_cohort(tmp_path):
+    # Two comes back and Four drops out, both unchanged: every row stays byte
+    # for byte the same, but Two was collected again and Four was last seen in
+    # the 2026-10-14 crawl.
+    module = _refresh_module()
+    registry, _, _ = _registered(tmp_path, module)
+
+    result = module.refresh(
+        {"records": [_ONE, _TWO]},
+        commit="b" * 40,
+        crawled_at="2026-12-20T16:09:55Z",
+        registry=registry,
+    )
+
+    assert result is not None
+    [entry, _] = yaml.safe_load(registry.read_text(encoding="utf-8"))["snapshots"]
+    assert entry["crawled_at"] == "2026-12-20T16:09:55Z"
+    assert entry["adapter_options"]["carried_forward"] == [
+        {
+            "from_snapshot": "claire_radar_2026-10-14",
+            "crawled_at": "2026-10-14T09:44:51Z",
+            "benchmark_ids": ["2601.00004"],
+        }
+    ]
+
+
+def test_a_refresh_that_carries_nothing_writes_an_empty_cohort_list(tmp_path):
+    module = _refresh_module()
+    registry, _, _ = _registered(tmp_path, module)
+
+    module.refresh(
+        {"records": [_ONE, _TWO, _FOUR]},
+        commit="c" * 40,
+        crawled_at="2026-12-20T16:09:55Z",
+        registry=registry,
+    )
+
+    text = registry.read_text(encoding="utf-8")
+    [entry, _] = yaml.safe_load(text)["snapshots"]
+    assert entry["adapter_options"]["carried_forward"] == []
+    assert "      carried_forward: []\n    columns:\n" in text
