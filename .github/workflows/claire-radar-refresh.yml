@@ -1,0 +1,136 @@
+name: Refresh Claire Radar snapshot
+
+# Imports Claire1217/benchmark-radar's records once a week and opens a pull
+# request with them (#1661). Nothing reaches main without review.
+#
+# Upstream's records file is a rolling window, so the export keeps every record
+# it no longer lists (--carry-forward): a record never leaves the catalog
+# because upstream stopped repeating it. The pull request is opened with the
+# Benchmark Radar app's token, not GITHUB_TOKEN, so CI runs on it unattended,
+# as on any other pull request; GitHub does not start workflows for a pull
+# request GITHUB_TOKEN opens without someone stepping in. The app needs
+# "Pull requests: write" on this repository.
+#
+# While a refresh pull request is open, a run changes nothing, and each run
+# pushes a branch of its own, so a reviewer's commits are never overwritten.
+# The next run after that pull request is merged or closed starts again from
+# the newest upstream commit.
+on:
+  schedule:
+    - cron: "41 7 * * 2"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: claire-radar-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'ktwu01/benchmark-radar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Skip while a refresh pull request is open
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # Every open pull request, page by page; only this repository's own
+          # refresh branches count, not a fork's branch of the same name.
+          open="$(gh api --paginate "repos/${REPO}/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == $ENV.REPO and (.head.ref | startswith("automation/claire-radar-"))) | .number' |
+            tr '\n' ' ' | sed 's/ $//')"
+          if [ -n "$open" ]; then
+            echo "::notice::Refresh pull request #${open} is still open; nothing to do"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.open.outputs.skip == 'false'
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.open.outputs.skip == 'false'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        if: steps.open.outputs.skip == 'false'
+        run: python -m pip install -e .
+
+      - name: Read upstream's records at its newest commit
+        if: steps.open.outputs.skip == 'false'
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          read -r sha committed < <(gh api repos/Claire1217/benchmark-radar/commits/main \
+            --jq '.sha + " " + .commit.committer.date')
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/benchmarks.json" \
+            "https://raw.githubusercontent.com/Claire1217/benchmark-radar/${sha}/data/benchmarks.json"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "committed=$committed" >> "$GITHUB_OUTPUT"
+
+      - name: Export the snapshot and freeze new slugs
+        if: steps.open.outputs.skip == 'false'
+        id: refresh
+        env:
+          SHA: ${{ steps.upstream.outputs.sha }}
+          COMMITTED: ${{ steps.upstream.outputs.committed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python scripts/refresh_claire_radar_snapshot.py "$RUNNER_TEMP/benchmarks.json" \
+            --commit "$SHA" --crawled-at "$COMMITTED" \
+            --pr-body "$RUNNER_TEMP/body.md" --run-url "$RUN_URL"
+          if [ ! -f "$RUNNER_TEMP/body.md" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python scripts/sync_benchmark_slugs.py
+          git add -A
+          if git diff --cached --name-only | grep -Ev '^(data/leaderboard_snapshots\.yml|data/leaderboard_snapshots/claire_radar_benchmarks_[0-9]{4}-[0-9]{2}-[0-9]{2}\.csv|data/catalog/benchmark_slugs\.yml)$'; then
+            echo "::error::The refresh changed a file it should not touch"
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "day=${COMMITTED:0:10}" >> "$GITHUB_OUTPUT"
+
+      - name: Create pull-request writer token
+        if: steps.refresh.outputs.changed == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.RADAR_APP_ID }}
+          private-key: ${{ secrets.RADAR_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: benchmark-radar
+      - name: Open the refresh pull request
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ github.repository }}
+          DAY: ${{ steps.refresh.outputs.day }}
+        run: |
+          set -euo pipefail
+          # The run id and attempt make the branch new, so the push never replaces
+          # commits, and re-running a run whose pull request failed to open works.
+          branch="automation/claire-radar-${DAY}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "benchmark-radar[bot]"
+          git config user.email "benchmark-radar[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -q -m "Refresh the Claire Radar snapshot to ${DAY}" -m "Related to #1661"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/${branch}"
+          gh pr create --repo "$REPO" --base main --head "$branch" \
+            --title "Refresh the Claire Radar snapshot to ${DAY}" --body-file "$RUNNER_TEMP/body.md"

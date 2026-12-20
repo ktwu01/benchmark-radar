@@ -1,9 +1,11 @@
+import csv
 import hashlib
 import importlib.util
 import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from benchmark_radar.catalog import artifact_identifier, normalize_snapshot
 from benchmark_radar.leaderboard_snapshots import load_snapshots
@@ -30,6 +32,17 @@ def _export_module():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def _registered_snapshot():
+    # A refresh renames the snapshot after its crawl date (#1661), so the test
+    # finds it by its adapter, not by one dated id.
+    [snapshot] = [
+        row
+        for row in load_snapshots()["snapshots"]
+        if row.get("catalog_adapter") == "claire_radar_v1"
+    ]
+    return snapshot
 
 
 def test_export_preserves_every_record_with_exact_source_ids_and_review_states():
@@ -160,48 +173,31 @@ def test_export_rejects_local_or_malformed_project_links(url):
 
 
 def test_registered_snapshot_preserves_review_provenance_and_links():
-    snapshots = load_snapshots()
-    snapshot = next(row for row in snapshots["snapshots"] if row["id"] == "claire_radar_2026-10-14")
+    snapshot = _registered_snapshot()
 
     normalized = normalize_snapshot(snapshot)
 
-    assert normalized["validation"]["source_record_count"] == 2447
+    count = snapshot["benchmark_count"]
+    assert normalized["validation"]["source_record_count"] == count
     assert normalized["validation"]["score_observation_count"] == 0
     assert normalized["validation"]["score_series_count"] == 0
-    assert len(normalized["validation"]["benchmarks_with_zero_observations"]) == 2447
-    record = next(
-        row
-        for row in normalized["source_records"]
-        if row["source_benchmark_id"] == "github:liningbest/apitest"
-    )
-    assert record["key"] == "github:liningbest/apitest"
-    assert record["released"] == "2026-09-13"
-    assert record["released_reference"]["source_url"] == "https://github.com/liningbest/apitest"
-    # Upstream re-reviewed this record between the 2026-09-25 and 2026-10-14
-    # exports; the snapshot carries its current state.
-    assert record["provenance"]["review_state"] == "ai-name-audit-deferred"
-    assert record["provenance"]["origin_source"] == "github"
-    assert record["provenance"]["display_eligible"] == "false"
-    assert {item["kind"] for item in record["artifacts"]} == {"repo"}
-    assert record["artifacts"][0]["id"] == "gh:liningbest/apitest"
-    assert record["source_metadata"]["claire_radar"]["id"] == "bm_apitest_7d8e6901"
-    assert record["source_metadata"]["claire_radar"]["whyItMatters"]
-
-    unreviewed = next(
-        row for row in normalized["source_records"] if row["source_benchmark_id"] == "2608.16081"
-    )
-    assert unreviewed["name"] == "SafeGesture"
-    assert unreviewed["provenance"]["review_state"] == "unreviewed"
-    assert unreviewed["provenance"]["display_eligible"] == "unknown"
-    for item in normalized["source_records"]:
-        assert all("localhost" not in artifact["url"] for artifact in item["artifacts"])
-        assert all("127.0.0.1" not in artifact["url"] for artifact in item["artifacts"])
+    assert len(normalized["validation"]["benchmarks_with_zero_observations"]) == count
+    # Every row keeps the review and display state upstream gave it, whatever
+    # that state is, so deferred and unreviewed records stay inspectable.
+    rows = {row["benchmark_id"]: row for row in snapshot["benchmark_rows"]}
+    for record in normalized["source_records"]:
+        row = rows[record["source_benchmark_id"]]
+        provenance = record["provenance"]
+        assert provenance.get("review_state", "") == row["review_state"].strip()
+        assert provenance.get("display_eligible", "") == row["display_eligible"].strip()
+        assert provenance.get("origin_source", "") == row["origin_source"].strip()
+        assert record["source_metadata"]["claire_radar"]["id"] == row["origin_record_id"]
+        assert all("localhost" not in artifact["url"] for artifact in record["artifacts"])
+        assert all("127.0.0.1" not in artifact["url"] for artifact in record["artifacts"])
 
 
 def test_registered_snapshot_declares_source_neutral_normalization_contract():
-    snapshot = next(
-        row for row in load_snapshots()["snapshots"] if row["id"] == "claire_radar_2026-10-14"
-    )
+    snapshot = _registered_snapshot()
 
     assert snapshot["score_series_policy"] == "observed_only"
     assert snapshot["catalog_adapter"] == "claire_radar_v1"
@@ -214,9 +210,7 @@ def test_registered_snapshot_declares_source_neutral_normalization_contract():
 
 
 def test_claire_adapter_translates_every_private_release_date():
-    snapshot = next(
-        row for row in load_snapshots()["snapshots"] if row["id"] == "claire_radar_2026-10-14"
-    )
+    snapshot = _registered_snapshot()
     records = {
         row["source_benchmark_id"]: row for row in normalize_snapshot(snapshot)["source_records"]
     }
@@ -226,7 +220,7 @@ def test_claire_adapter_translates_every_private_release_date():
         if (json.loads(row["extra_json"]).get("releaseDates") or {}).get("firstPublicAt")
     }
 
-    assert len(rows_with_dates) == 6
+    assert rows_with_dates
     for source_id, dates in rows_with_dates.items():
         record = records[source_id]
         assert record["released"] == dates["firstPublicAt"]
@@ -246,9 +240,7 @@ def test_catalog_normalizer_contains_no_claire_private_schema_or_series_branch()
 
 
 def test_claire_dates_distinguish_first_public_evidence_from_paper_dates():
-    snapshot = next(
-        row for row in load_snapshots()["snapshots"] if row["id"] == "claire_radar_2026-10-14"
-    )
+    snapshot = _registered_snapshot()
     records = {row["name"]: row for row in normalize_snapshot(snapshot)["source_records"]}
 
     expected = {
@@ -282,9 +274,7 @@ def test_claire_dates_distinguish_first_public_evidence_from_paper_dates():
 
 
 def test_registered_snapshot_retains_every_original_object_losslessly():
-    snapshot = next(
-        row for row in load_snapshots()["snapshots"] if row["id"] == "claire_radar_2026-10-14"
-    )
+    snapshot = _registered_snapshot()
 
     originals = []
     for row in snapshot["benchmark_rows"]:
@@ -296,8 +286,8 @@ def test_registered_snapshot_retains_every_original_object_losslessly():
         assert original["id"] == row["origin_record_id"]
         originals.append(original["id"])
 
-    assert len(originals) == 2447
-    assert len(set(originals)) == 2447
+    assert len(originals) == snapshot["benchmark_count"]
+    assert len(set(originals)) == snapshot["benchmark_count"]
 
 
 def test_refresh_carries_forward_records_the_upstream_window_dropped():
@@ -320,9 +310,7 @@ def test_refresh_carries_forward_records_the_upstream_window_dropped():
 
 
 def test_registered_snapshot_keeps_every_record_of_the_previous_export():
-    snapshot = next(
-        row for row in load_snapshots()["snapshots"] if row["id"] == "claire_radar_2026-10-14"
-    )
+    snapshot = _registered_snapshot()
     ids = {row["benchmark_id"] for row in snapshot["benchmark_rows"]}
 
     # Records only the previous export listed, kept by carry-forward.
@@ -331,19 +319,21 @@ def test_registered_snapshot_keeps_every_record_of_the_previous_export():
 
 
 def test_carried_forward_rows_keep_their_original_crawl_time():
-    # The upstream 2026-10-14 export no longer listed these rows, so they were
-    # last collected on 2026-09-25; labelling them with the new crawl would
-    # claim a collection that never happened.
-    snapshot = next(
-        row for row in load_snapshots()["snapshots"] if row["id"] == "claire_radar_2026-10-14"
-    )
+    # A row the upstream export no longer lists was last collected in the crawl
+    # its cohort names; labelling it with the newest crawl would claim a
+    # collection that never happened.
+    snapshot = _registered_snapshot()
     records = {
         row["source_benchmark_id"]: row for row in normalize_snapshot(snapshot)["source_records"]
     }
-    [carried] = snapshot["adapter_options"]["carried_forward"]
-    assert len(carried["benchmark_ids"]) == 156
-    assert records["2605.22034"]["provenance"]["crawled_at"] == "2026-09-25T04:40:22Z"
-    assert records["2608.16081"]["provenance"]["crawled_at"] == "2026-10-14T09:44:51Z"
+    carried = {
+        source_id: cohort["crawled_at"]
+        for cohort in snapshot["adapter_options"]["carried_forward"]
+        for source_id in cohort["benchmark_ids"]
+    }
+
+    for source_id, record in records.items():
+        assert record["provenance"]["crawled_at"] == carried.get(source_id, snapshot["crawled_at"])
 
 
 def test_a_row_in_two_carried_forward_cohorts_is_rejected():
@@ -396,9 +386,7 @@ def test_registered_snapshot_names_each_record_after_its_own_link():
     # Issue #1589: every record is keyed by the arXiv paper, GitHub repository
     # or Hugging Face dataset it links, and keeps its former key so its old
     # address can forward to it.
-    snapshot = next(
-        row for row in load_snapshots()["snapshots"] if row["id"] == "claire_radar_2026-10-14"
-    )
+    snapshot = _registered_snapshot()
     records = normalize_snapshot(snapshot)["source_records"]
     spelled = {"arxiv": "arxiv", "github": "gh", "huggingface": "hf"}
     for record in records:
@@ -410,3 +398,220 @@ def test_registered_snapshot_names_each_record_after_its_own_link():
         r for r in records if r["source_benchmark_id"] == "jetbrains-kotlin-benchmark-2026"
     )
     assert kotlin["key"] == "github:kotlin/kotlin-swe-bench"
+
+
+def test_a_refreshed_source_keeps_its_name_under_every_crawl_date():
+    from benchmark_radar.catalog import snapshot_source
+
+    assert snapshot_source("claire_radar_2026-12-20") == ("claire_radar", "claire-radar")
+    assert snapshot_source("claire_radar_2027-01-05") == ("claire_radar", "claire-radar")
+    assert snapshot_source("aider_2026-11-27") == ("aider", "aider")
+    assert snapshot_source("aider_2026-12-01") is None
+    assert snapshot_source("claire_radar") is None
+
+
+def _refresh_module():
+    path = ROOT / "scripts" / "refresh_claire_radar_snapshot.py"
+    spec = importlib.util.spec_from_file_location("refresh_claire_radar_snapshot", path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _upstream(source_id, name):
+    return {
+        "id": f"bm_{source_id}",
+        "name": name,
+        "source": {"id": source_id, "type": "arxiv", "url": f"https://arxiv.org/abs/{source_id}"},
+    }
+
+
+_REGISTRY = """schema_version: 1
+
+snapshots:
+  - id: claire_radar_2026-10-14
+    source: Claire Radar
+    crawled_at: "2026-10-14T09:44:51Z"
+    description: >-
+      The 2026-10-14 export.
+    benchmark_file: leaderboard_snapshots/claire_radar_benchmarks_2026-10-14.csv
+    benchmark_sha256: {sha}
+    benchmark_count: 3
+    catalog_adapter: claire_radar_v1
+    adapter_options:
+      first_public_evidence:
+        "2601.00001": https://example.org/
+      # Kept through every refresh.
+      carried_forward:
+        - from_snapshot: claire_radar_2026-09-25
+          crawled_at: "2026-09-25T04:40:22Z"
+          benchmark_ids:
+            - "2601.00002"
+    columns:
+      benchmark_id: benchmark_id
+
+  # The next source.
+  - id: other_2026-01-01
+    source: Other
+    crawled_at: "2026-01-01T00:00:00Z"
+"""
+
+
+_ONE, _TWO, _FOUR = (
+    _upstream("2601.00001", "One"),
+    _upstream("2601.00002", "Two"),
+    _upstream("2601.00004", "Four"),
+)
+
+
+def _registered(tmp_path, module):
+    """A registry whose Claire Radar snapshot holds One and Four, and carries Two."""
+    old_rows = _export_module().export_rows({"records": [_ONE, _TWO, _FOUR]})
+    old_csv = tmp_path / "leaderboard_snapshots" / "claire_radar_benchmarks_2026-10-14.csv"
+    old_csv.parent.mkdir()
+    old_csv.write_bytes(module._csv_bytes(old_rows))
+    registry = tmp_path / "leaderboard_snapshots.yml"
+    registry.write_text(
+        _REGISTRY.format(sha=hashlib.sha256(old_csv.read_bytes()).hexdigest()), encoding="utf-8"
+    )
+    return registry, old_csv, old_rows
+
+
+def test_refresh_rewrites_only_the_claire_entry_and_keeps_records_upstream_dropped(tmp_path):
+    module = _refresh_module()
+    registry, old_csv, old_rows = _registered(tmp_path, module)
+    # Upstream renamed One, listed Two again, added Three and dropped Four.
+    upstream = {
+        "records": [
+            _upstream("2601.00001", "One, renamed"),
+            _upstream("2601.00002", "Two"),
+            _upstream("2601.00003", "Three"),
+        ]
+    }
+    commit = "a" * 40
+
+    result = module.refresh(
+        upstream, commit=commit, crawled_at="2026-12-20T16:09:55Z", registry=registry
+    )
+
+    assert result["added"] == ["2601.00003"]
+    assert result["updated"] == 1
+    assert result["changed_columns"] == {"name": 1}
+    assert result["changed_fields"] == {"name": 1}
+    assert result["newly_carried"] == ["2601.00004"]
+    assert not old_csv.exists()
+    new_csv = tmp_path / "leaderboard_snapshots" / "claire_radar_benchmarks_2026-12-20.csv"
+    text = registry.read_text(encoding="utf-8")
+    [entry, other] = yaml.safe_load(text)["snapshots"]
+    assert entry["id"] == "claire_radar_2026-12-20"
+    assert entry["crawled_at"] == "2026-12-20T16:09:55Z"
+    assert entry["benchmark_sha256"] == hashlib.sha256(new_csv.read_bytes()).hexdigest()
+    assert entry["benchmark_count"] == 4
+    assert commit in entry["description"]
+    assert entry["adapter_options"]["first_public_evidence"] == {
+        "2601.00001": "https://example.org/"
+    }
+    # Two was collected again, so it leaves its old cohort; Four was last seen
+    # in the 2026-10-14 crawl and keeps that crawl's time.
+    assert entry["adapter_options"]["carried_forward"] == [
+        {
+            "from_snapshot": "claire_radar_2026-10-14",
+            "crawled_at": "2026-10-14T09:44:51Z",
+            "benchmark_ids": ["2601.00004"],
+        }
+    ]
+    assert entry["columns"] == {"benchmark_id": "benchmark_id"}
+    assert other == {
+        "id": "other_2026-01-01",
+        "source": "Other",
+        "crawled_at": "2026-01-01T00:00:00Z",
+    }
+    assert "      # Kept through every refresh.\n" in text
+    assert text.endswith(_REGISTRY[_REGISTRY.index("  # The next source.") :])
+    with new_csv.open(encoding="utf-8", newline="") as handle:
+        rows = {row["benchmark_id"]: row for row in csv.DictReader(handle)}
+    assert rows["2601.00004"] == next(
+        row for row in old_rows if row["benchmark_id"] == "2601.00004"
+    )
+    assert rows["2601.00001"]["name"] == "One, renamed"
+
+    # The same upstream commit again changes nothing.
+    assert (
+        module.refresh(
+            upstream, commit=commit, crawled_at="2026-12-20T16:09:55Z", registry=registry
+        )
+        is None
+    )
+    assert registry.read_text(encoding="utf-8") == text
+    # An older upstream commit never replaces a newer snapshot.
+    with pytest.raises(ValueError, match="older"):
+        module.refresh(
+            {"records": [_upstream("2601.00009", "Nine")]},
+            commit=commit,
+            crawled_at="2026-11-01T00:00:00Z",
+            registry=registry,
+        )
+
+
+def test_a_record_that_only_drops_out_or_comes_back_still_moves_cohort(tmp_path):
+    # Two comes back and Four drops out, both unchanged: every row stays byte
+    # for byte the same, but Two was collected again and Four was last seen in
+    # the 2026-10-14 crawl.
+    module = _refresh_module()
+    registry, _, _ = _registered(tmp_path, module)
+
+    result = module.refresh(
+        {"records": [_ONE, _TWO]},
+        commit="b" * 40,
+        crawled_at="2026-12-20T16:09:55Z",
+        registry=registry,
+    )
+
+    assert result["added"] == []
+    assert result["updated"] == 0
+    assert result["returned"] == ["2601.00002"]
+    assert result["newly_carried"] == ["2601.00004"]
+    module.pr_body_markdown(result, "https://example.org/run")
+    [entry, _] = yaml.safe_load(registry.read_text(encoding="utf-8"))["snapshots"]
+    assert entry["crawled_at"] == "2026-12-20T16:09:55Z"
+    assert entry["adapter_options"]["carried_forward"] == [
+        {
+            "from_snapshot": "claire_radar_2026-10-14",
+            "crawled_at": "2026-10-14T09:44:51Z",
+            "benchmark_ids": ["2601.00004"],
+        }
+    ]
+
+
+def test_a_refresh_that_carries_nothing_writes_an_empty_cohort_list(tmp_path):
+    module = _refresh_module()
+    registry, _, _ = _registered(tmp_path, module)
+
+    module.refresh(
+        {"records": [_ONE, _TWO, _FOUR]},
+        commit="c" * 40,
+        crawled_at="2026-12-20T16:09:55Z",
+        registry=registry,
+    )
+
+    text = registry.read_text(encoding="utf-8")
+    [entry, _] = yaml.safe_load(text)["snapshots"]
+    assert entry["adapter_options"]["carried_forward"] == []
+    assert "      carried_forward: []\n    columns:\n" in text
+
+
+def test_a_refresh_refuses_a_previous_snapshot_the_registry_does_not_certify(tmp_path):
+    # Carry-forward copies rows from the registered file; a truncated copy
+    # would be certified under a new hash with records missing.
+    module = _refresh_module()
+    registry, old_csv, _ = _registered(tmp_path, module)
+    old_csv.write_bytes(old_csv.read_bytes().rsplit(b"\n", 2)[0] + b"\n")
+
+    with pytest.raises(ValueError, match="benchmark_sha256"):
+        module.refresh(
+            {"records": [_ONE]},
+            commit="d" * 40,
+            crawled_at="2026-12-20T16:09:55Z",
+            registry=registry,
+        )

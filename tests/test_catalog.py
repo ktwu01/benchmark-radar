@@ -632,7 +632,7 @@ def all_records(normalized: dict) -> list[dict]:
 @pytest.fixture(scope="module")
 def full_records() -> list[dict]:
     from benchmark_radar.benchmark_scores import DEFAULT_SCORES_PATH, load_scores
-    from benchmark_radar.catalog import SOURCES
+    from benchmark_radar.catalog import snapshot_source
     from benchmark_radar.catalog_opencompass import normalize_opencompass
     from benchmark_radar.catalog_reports import normalize_reports
     from benchmark_radar.model_cards import DEFAULT_REGISTRY_PATH, load_registry
@@ -647,7 +647,7 @@ def full_records() -> list[dict]:
         [
             record
             for snapshot in snapshots
-            if snapshot["id"] in SOURCES
+            if snapshot_source(snapshot["id"]) is not None
             for record in normalize_snapshot(snapshot)["source_records"]
         ]
         + normalize_opencompass()["source_records"]

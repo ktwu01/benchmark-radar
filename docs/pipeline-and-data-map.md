@@ -24,7 +24,12 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    at `https://cards.benchmark-radar.org/daily/YYYY-MM-DD/`. To change a card,
    fix the snapshot or the lookup, not the image.
 2. **Benchmark registry snapshots.** `data/leaderboard_snapshots.yml` registers
-   immutable crawl inputs under `data/leaderboard_snapshots/`. The reviewed
+   immutable crawl inputs under `data/leaderboard_snapshots/`. The Claire Radar
+   snapshot is the one refreshed on a schedule: each week
+   `.github/workflows/claire-radar-refresh.yml` runs
+   `scripts/refresh_claire_radar_snapshot.py` on upstream's newest commit and
+   opens a pull request. The refresh replaces the snapshot with a new dated one
+   and keeps every record upstream no longer lists (#1661). The reviewed
    join rules are `data/catalog/identity.yml` and
    `data/catalog/llm_stats_identity_overrides.yml`. Cited release and first-score
    dates missing from the crawls live in `data/catalog/benchmark_dates.yml`,
