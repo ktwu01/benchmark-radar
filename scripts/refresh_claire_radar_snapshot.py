@@ -162,7 +162,15 @@ def refresh(
 
     data_dir = registry.parent
     old_file = data_dir / entry["benchmark_file"]
+    # Carry-forward copies rows from this file, so it must be the file the
+    # registry certifies; a truncated copy would otherwise lose records.
+    if hashlib.sha256(old_file.read_bytes()).hexdigest() != entry["benchmark_sha256"]:
+        raise ValueError(f"{old_file} does not match its registered benchmark_sha256")
     previous = _read_rows(old_file)
+    if len(previous) != entry["benchmark_count"]:
+        raise ValueError(
+            f"{old_file} has {len(previous)} rows; the registry declares {entry['benchmark_count']}"
+        )
     exported = exporter.export_rows(document)
     upstream_ids = {row["benchmark_id"] for row in exported}
     rows = exporter.carry_forward(exported, previous)
@@ -232,6 +240,16 @@ def refresh(
         for column in exporter.FIELDS
         if column not in {"extra_json", "record_sha256"} and old[column] != new[column]
     )
+    # And which fields of the embedded upstream record moved.
+    embedded = Counter(
+        key
+        for old, new in changed
+        for old_record, new_record in [
+            (json.loads(old["extra_json"]), json.loads(new["extra_json"]))
+        ]
+        for key in sorted(set(old_record) | set(new_record))
+        if old_record.get(key) != new_record.get(key)
+    )
     return {
         "id": values["id"],
         "previous_id": entry["id"],
@@ -241,6 +259,7 @@ def refresh(
         "added": sorted(upstream_ids - set(before)),
         "updated": len(changed),
         "changed_columns": dict(columns.most_common()),
+        "changed_fields": dict(embedded.most_common()),
         "newly_carried": sorted(carried_ids - already_carried),
         "returned": sorted(already_carried & upstream_ids),
         "carried": len(carried_ids),
@@ -269,12 +288,15 @@ def summary_markdown(result: dict[str, Any]) -> str:
         moved = ", ".join(
             f"`{name}` {count:,}" for name, count in result["changed_columns"].items()
         )
+        fields = ", ".join(
+            f"`{name}` {count:,}" for name, count in result["changed_fields"].items()
+        )
         lines += [
             "",
-            "Exported columns that changed: "
-            + (moved or "none")
-            + ". Every other change is inside the upstream record each row embeds "
-            "(`extra_json`), such as its attention counts.",
+            "Exported columns that changed: " + (moved or "none") + ".",
+            "",
+            "Top-level fields that changed inside the upstream record each row embeds "
+            "(`extra_json`): " + (fields or "none") + ".",
         ]
     if result["newly_carried"]:
         lines += [

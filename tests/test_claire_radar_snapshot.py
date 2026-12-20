@@ -498,6 +498,7 @@ def test_refresh_rewrites_only_the_claire_entry_and_keeps_records_upstream_dropp
     assert result["added"] == ["2601.00003"]
     assert result["updated"] == 1
     assert result["changed_columns"] == {"name": 1}
+    assert result["changed_fields"] == {"name": 1}
     assert result["newly_carried"] == ["2601.00004"]
     assert not old_csv.exists()
     new_csv = tmp_path / "leaderboard_snapshots" / "claire_radar_benchmarks_2026-12-20.csv"
@@ -598,3 +599,19 @@ def test_a_refresh_that_carries_nothing_writes_an_empty_cohort_list(tmp_path):
     [entry, _] = yaml.safe_load(text)["snapshots"]
     assert entry["adapter_options"]["carried_forward"] == []
     assert "      carried_forward: []\n    columns:\n" in text
+
+
+def test_a_refresh_refuses_a_previous_snapshot_the_registry_does_not_certify(tmp_path):
+    # Carry-forward copies rows from the registered file; a truncated copy
+    # would be certified under a new hash with records missing.
+    module = _refresh_module()
+    registry, old_csv, _ = _registered(tmp_path, module)
+    old_csv.write_bytes(old_csv.read_bytes().rsplit(b"\n", 2)[0] + b"\n")
+
+    with pytest.raises(ValueError, match="benchmark_sha256"):
+        module.refresh(
+            {"records": [_ONE]},
+            commit="d" * 40,
+            crawled_at="2026-12-20T16:09:55Z",
+            registry=registry,
+        )
