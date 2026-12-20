@@ -47,6 +47,15 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+The MTEB benchmark definitions are read from the `mteb` package, release
+2.28.12 (<https://github.com/embeddings-benchmark/mteb>, tag commit
+7fbe406607940a4de47781f1d05eb180492ce171), by
+`scripts/export_mteb_benchmarks.py` into
+`data/leaderboard_snapshots/mteb/benchmarks.json`, with MTEB's licence beside
+it as `LICENSE.txt`; `scripts/reshape_mteb.py` turns them into catalog rows.
+MTEB publishes no NOTICE file. They are used under the Apache License 2.0,
+whose text follows the Aider notice below.
+
 The Aider leaderboard scores are read from <https://github.com/Aider-AI/aider>
 (`aider/website/_data/polyglot_leaderboard.yml`, `edit_leaderboard.yml` and
 `refactor_leaderboard.yml`, commit 5dc9490bb35f9729ef2c95d00a19ccd30c26339c).

@@ -8525,6 +8525,14 @@ const CATALOG_SOURCE_META = {
       "Scores measured by Aider running its own leaderboard benchmark, not numbers reported by the model makers. Each row is one run, so a model tried with two edit formats appears twice. Higher values are better. The date shown is the day the run was made.",
     emptyKey: "Aider recorded no scores for this benchmark.",
   },
+  mteb: {
+    name: "MTEB",
+    noteKey:
+      // MTEB's registry defines benchmarks but carries no scores; results
+      // live on its leaderboard, which this snapshot does not crawl.
+      "Benchmark definition from MTEB's own registry: its description, tasks and reference. MTEB's registry records no scores; results are on the MTEB leaderboard.",
+    emptyKey: "MTEB's registry records no scores for this benchmark.",
+  },
 };
 
 // A record named after its own arXiv paper, GitHub repository or Hugging Face

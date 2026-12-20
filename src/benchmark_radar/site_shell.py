@@ -21,6 +21,7 @@ SOURCE_LABELS = {
     "claire_radar": "Claire Radar",
     "benchmark_saturation": "Benchmark Saturation",
     "aider": "Aider",
+    "mteb": "MTEB",
 }
 
 
