@@ -8,7 +8,7 @@ Hi Dave,
 
 Thanks for getting in touch. Benchmark Radar could help you find benchmark sources for deciding which models to host. It collects reported benchmark results and their test conditions; it does not run every model through the same harness. Your work comparing models under consistent conditions sounds complementary.
 
-The software is MIT-licensed. Our technical report and original editorial content are CC BY-NC-SA 4.0. Third-party source material keeps its own terms. For commercial reuse of our content, including dataset packaging or integration into a commercial product, prior written permission is required. Could you send me an example of what you would like to display on your benchmark page so we can clarify the scope?
+The software and the data files are MIT-licensed, so you can use the data on your benchmark page and at your company. Please keep the attribution. Third-party source material in the data keeps its own terms. Our technical report and original editorial content are CC BY-NC-SA 4.0.
 
 If Benchmark Radar supports a paper you publish, please cite our paper. On your benchmark page, please credit Benchmark Radar and link back to it.
 

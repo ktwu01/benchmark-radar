@@ -5,13 +5,14 @@ Web UI (everything under `site/`): GNU AGPL-3.0-only, see
 you must offer your visitors its source code.
 
 Other software (pipeline, CLI, query service, generators) and the data files:
-MIT License, see [`LICENSE`](LICENSE).
+MIT License, see [`LICENSE`](LICENSE). The MIT License allows any use of the
+data, including commercial use. Keep the copyright notice. Third-party source
+material in the data remains under its original terms.
 
 Technical report and original editorial content: CC BY-NC-SA 4.0. Commercial
-republication, resale, paid newsletters, dataset packaging, or commercial
-product integration requires prior written permission from Koutian Wu.
-Adaptations must be shared under the same terms. Third-party source material
-remains under its original terms.
+republication, resale, or paid newsletters of this content require prior
+written permission from Koutian Wu. Adaptations must be shared under the same
+terms.
 
 The CC BY-NC-SA 4.0 legal code is available at
 <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>.

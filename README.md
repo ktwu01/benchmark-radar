@@ -155,12 +155,14 @@ Web UI (`site/`): [AGPL-3.0](site/LICENSE). If you run a modified copy as a
 public website, you must offer your visitors its source code.
 
 Other software (pipeline, CLI, query service) and data files: [MIT License](LICENSE).
+The MIT License allows any use of the data, including commercial use. Keep the
+copyright notice. Third-party source material in the data remains under its
+original terms.
 
 Technical report and original editorial content: [CC BY-NC-SA 4.0](LICENSE-CONTENT.md).
-Commercial republication, resale, paid newsletters, dataset packaging, or
-commercial product integration requires prior written permission from Koutian
-Wu. Adaptations must be shared under the same terms. Third-party source
-material remains under its original terms.
+Commercial republication, resale, or paid newsletters of this content require
+prior written permission from Koutian Wu. Adaptations must be shared under the
+same terms.
 
 ## Join the WeChat group
 
