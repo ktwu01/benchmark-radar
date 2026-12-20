@@ -122712,5 +122712,130 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "NECO Foundation (Foundation for Neurocognitive Sciences & Human Diversity)"
+        ],
+        "authors": [
+          "Harshvardhan Chopra"
+        ],
+        "blurb": "NECO-EEG Bench is the clearest example of a recurring split-integrity problem in today’s captured releases.",
+        "blurb_zh": "NECO-EEG Bench 是当前收录发布中反复出现的数据划分完整性问题最清晰的例子。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-19T20:12:43+00:00",
+        "source": "DataCite",
+        "title": "NECO-EEG Bench: Subject-Level, Cross-Dataset Evaluation of Low-Channel EEG for Dementia Screening",
+        "url": "https://doi.org/10.5281/zenodo.25427827"
+      },
+      {
+        "affiliations": [
+          "PassForAI Foundation"
+        ],
+        "authors": [
+          "Bao-Wen Chen"
+        ],
+        "blurb": "The newly captured Passarch v1.0.1 release combines a local agent-security guard with Passarch-Bench, a reproducible set of 56 English and Traditional Chinese privacy and prompt-injection scenarios.",
+        "blurb_zh": "新收录的 Passarch v1.0.1 版本将本地智能体安全防护机制与 Passarch-Bench 相结合；后者是一套可复现的场景集，包含 56 个英语和繁体中文的隐私及提示注入场景。",
+        "categories": [
+          "benchmark",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-20T08:11:08+00:00",
+        "source": "DataCite",
+        "title": "Passarch v1.0.1: Local AI Agent Security Auditor, Shared-State Runtime Guard, and Reproducible Privacy & Prompt-Injection Benchmark",
+        "url": "https://doi.org/10.5281/zenodo.25443274"
+      },
+      {
+        "affiliations": [
+          "isaac-sim"
+        ],
+        "authors": [
+          "kellyguo11"
+        ],
+        "blurb": "Isaac Lab 3.1 is an update to an established robot-learning platform, not a new benchmark.",
+        "blurb_zh": "Isaac Lab 3.1 是成熟机器人学习平台的一次更新，而非新基准。",
+        "categories": [
+          "evaluation"
+        ],
+        "published_at": "2026-12-19T17:10:15+00:00",
+        "source": "GitHub Release",
+        "title": "isaac-sim/IsaacLab v3.1.0",
+        "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0"
+      },
+      {
+        "affiliations": [
+          "Mindwalker.ai"
+        ],
+        "authors": [
+          "Muhammad Ikhwan Khalid Nasution"
+        ],
+        "blurb": "PROMETHEUS-DR4 is a newly captured scientific-agent benchmark built from 2,308 cases with real Gaia telescope noise.",
+        "blurb_zh": "PROMETHEUS-DR4 是一个新收录的科学智能体基准，由 2,308 个带有真实 Gaia 望远镜噪声的案例构成。",
+        "categories": [
+          "benchmark",
+          "agentic"
+        ],
+        "published_at": "2026-12-20T07:17:29+00:00",
+        "source": "DataCite",
+        "title": "An AI agent vets companions in real Gaia DR4 epoch astrometry: a disguised-quasar benchmark and a pre-registered test against classical detectors",
+        "url": "https://doi.org/10.5281/zenodo.25441850"
+      },
+      {
+        "affiliations": [
+          "Agent-Mediate / ChildHealthForAll (Pty) Ltd"
+        ],
+        "authors": [
+          "Pieter Jooste"
+        ],
+        "blurb": "The new a2a-dispute-bench release evaluates bilateral agent-to-agent commercial dispute resolution with an exact scorer over a finite grid of possible agreements.",
+        "blurb_zh": "新发布的 a2a-dispute-bench 通过对有限的潜在协议网格进行精确评分，评估双边智能体间商业争议解决能力。",
+        "categories": [
+          "benchmark",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-19T11:53:39+00:00",
+        "source": "DataCite",
+        "title": "a2a-dispute-bench: Open Benchmark & Exact Discrete Scorer for Bilateral Agent-to-Agent Commercial Dispute Resolution",
+        "url": "https://doi.org/10.5281/zenodo.25416872"
+      },
+      {
+        "affiliations": [
+          "Central Research Institute of Electric Power Industry (CRIEPI) , 2-6-1 Nagasaka"
+        ],
+        "authors": [
+          "Toshiharu Ohnuma",
+          "Gaku Yamazaki",
+          "Hiroshi Murata",
+          "Takeshi Kobayashi"
+        ],
+        "blurb": "A newly captured materials-science benchmark tests both retrieval-augmented generation—answering with information retrieved from a supplied collection—and the automated model judges used to score it.",
+        "blurb_zh": "一个新收录的材料科学基准同时测试检索增强生成——即使用从所提供集合中检索的信息来回答问题——以及用于对其评分的自动化模型评审器。",
+        "categories": [
+          "benchmark",
+          "evaluation"
+        ],
+        "published_at": "2026-12-18T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "Cross-LLM and Cross-Judge\nValidation of Retrieval-Augmented\nGeneration for Materials Science: A Benchmark on NASICON-Type Solid\nElectrolytes",
+        "url": "https://doi.org/10.1021/acs.jcim.6c02900"
+      }
+    ],
+    "date": "2026-12-20",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.5281/zenodo.25427827",
+      "https://doi.org/10.5281/zenodo.25443274",
+      "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0"
+    ]
+  },
   "since": "2026-12-18T10:30:08.480826+00:00"
 }
