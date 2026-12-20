@@ -1,0 +1,46 @@
+<p><em>原作者：Vlad（<a href="https://x.com/vladsvitanko">@vladsvitanko</a>），他在 X 简介中自称做大过「几个十亿美元级品牌」，现在帮初创公司做增长，有过两次退出。来源：<a href="https://x.com/vladsvitanko/status/2134384942893412383">他的 X 帖子</a>，2026 年 12 月 19 日。原帖只有三句话，没有图片、链接或后续串帖；我们引用他的一句结论，其余用自己的话概括。下文关于 benchmark 的解读是我们的，不是他的。切换到 English 可阅读英文版。</em></p>
+<p><strong>一句话版本：</strong>「如今每家科技公司首先都是一家营销公司。」Vlad 说他每天都在和 A 轮创始人聊（他标注的数字是「~$100m」），几乎所有人都在重复同一套打法：把技术开源，改成按用量收费，再把融到的钱全砸在营销上。</p>
+
+<h2>原帖说了什么</h2>
+<ul>
+<li><strong>开源技术。</strong>竞争对手能读到代码，代码就不再是秘密。</li>
+<li><strong>按用量收费。</strong>客户用多少付多少，不必一上来签大合同，试用的门槛很低。</li>
+<li><strong>融资花在营销上。</strong>产品开放、试用便宜以后，稀缺的变成了注意力。</li>
+</ul>
+<p>这是他从自己的聊天中得出的观察，不是调查。他没有给出聊过多少位创始人，「~$100m」可能指融资额，也可能指估值，原帖没有说明。截至 12 月 20 日，这条帖子约有 33,700 次浏览、141 个赞和 144 次收藏，收藏数比点赞还多，不少人存下来打算回头再看。</p>
+
+<h2>为什么 benchmark 网站要关心</h2>
+<p>我们的解读：代码开源、产品花几美元就能试，初创公司就需要一个简短、好转发的理由让人选它。benchmark 分数正好是这种理由，能放进标题、融资新闻和发布图表。所以当科技公司首先变成营销公司，benchmark 分数也首先变成营销素材。下面两个核对过的案例展示了它的样子，两个案例里的数字都是真的。</p>
+<ul>
+<li><strong>表格是真的，对比对象是挑过的。</strong>OpenAI 的 <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra 发布文</a>说，在 Terminal-Bench 4.1 上，该模型超过 Gemini 4 Neon 和 Claude Fable 5.2，而每个任务的成本只有 Fable 的「十分之一」。表格支持这句话：67.3%、每任务 $4.40，对比 65.8%、$49.98。但同一张表里，Claude Opus 5.5 也是 65.8%，成本 $14.30，约为 Astra 的 3.3 倍，不是十倍。在 <a href="https://www.vals.ai/benchmarks/terminal-bench-4-1">Vals AI 的独立测试</a>里（用它自己的 harness，即 mini-swe-agent，三次运行取平均），Astra 对 Fable 5.2 的领先反而更大，71.72% 对 66.16%，成本差距却缩小到 $5.53 对 $14.56，约 2.6 倍。发布文没有说错，它只是挑了最适合做标题的那组对比。</li>
+<li><strong>分数还在，尺子先坏了。</strong>2026 年 5 月 5 日，<a href="https://siliconangle.com/2026/05/05/blitzy-raises-200m-1-4b-valuation-deploy-thousands-coding-agents-parallel/">SiliconANGLE 报道</a> Blitzy 以 14 亿美元估值融资 2 亿美元，并把它在 SWE-Bench Pro 上的 66.5% 列为 benchmark 成绩之一。两个月后的 7 月 8 日，OpenAI <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations">估计 SWE-Bench Pro 约 30% 的任务有问题</a>（自动检查发现 27.4%，人工审核发现 34.1%），并撤回了此前推荐采用该 benchmark 的建议。那时这轮融资早已完成。Radar 记录：<a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a>。</li>
+</ul>
+<p>Sharath Majjigi 在我们同一天转载的文章里，从 benchmark 制作者的角度讲过同一件事：整条链上几乎没有人靠让分数变低拿钱。见 <a href="/blog/majjigii-frontier-enterprise-benchmarks/">93.6% 还是 17.5%？</a></p>
+
+<h2>开源和按量计费本身也是营销</h2>
+<p>Vlad 列的三步，其实没有看上去那么独立。<a href="/blog/posthog-100m-arr/">PostHog</a> 用 7 个月把年经常性收入从 5000 万美元做到 1 亿美元，靠的是开源产品、超过 50 万个团队在用的免费层、严格按用量计费，几乎不做主动外呼销售。在那里，开源代码和免费层干了广告预算该干的活。<a href="/blog/devalue-your-own-tech/">《让自己的技术贬值》</a>也认为，把上一代能力免费放出去可以是一种策略，而不是损失。放在一起看，开源是技术团队能买到的最便宜的营销，benchmark 分数则是别人拿来比较的那把尺子。</p>
+
+<h2>相信发布文里的分数之前，先问四个问题</h2>
+<ul>
+<li><strong>谁测的？</strong>厂商自己的表格、独立排行榜，还是融资新闻里引用的数字。Radar 的记录页会按报告来源分组列出分数，每条都附证据链接，方便区分。</li>
+<li><strong>和谁比？</strong>看表格里列了哪些对手，标题点名的又是哪一个。</li>
+<li><strong>这把尺子还可信吗？</strong>同样是 <a href="/benchmarks/swe-bench-verified/">SWE-bench Verified</a> 或 <a href="/benchmarks/swe-bench-pro/">SWE-Bench Pro</a> 上的分数，在 2026 年那些质疑出现之前和之后，含义已经不同。</li>
+<li><strong>别人能复现吗？</strong>开源在这里是好事。模型、harness 和任务都公开，Vals AI 这样的第三方才能给出第二个数字。</li>
+</ul>
+
+<h2>我们核对了什么</h2>
+<table>
+<thead><tr><th>说法</th><th>来源</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>创始人在开源、改按量计费、把钱花在营销上</td><td>作者本人的交流</td><td>无法核对。属于个人见闻，没有样本数；「~$100m」含义不明。</td></tr>
+<tr><td>Terminal-Bench 4.1：Astra 67.3%、$4.40；Fable 5.2 65.8%、$49.98；Opus 5.5 65.8%、$14.30</td><td><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI 发布文</a></td><td>与表格一致。「十分之一」更接近十一分之一。</td></tr>
+<tr><td>Vals AI：71.72% 对 66.16%，$5.53 对 $14.56</td><td><a href="https://www.vals.ai/benchmarks/terminal-bench-4-1">Vals AI</a>，截至 12 月 19 日</td><td>一致。66 个任务，avg@3，mini-swe-agent。</td></tr>
+<tr><td>Blitzy：估值 14 亿美元融资 2 亿美元，SWE-Bench Pro 66.5%</td><td><a href="https://siliconangle.com/2026/05/05/blitzy-raises-200m-1-4b-valuation-deploy-thousands-coding-agents-parallel/">SiliconANGLE</a></td><td>一致。「超过现有大厂」是公司自己的说法。</td></tr>
+<tr><td>SWE-Bench Pro 约 30% 任务有问题；撤回推荐</td><td><a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations">OpenAI，7 月 8 日</a></td><td>一致。</td></tr>
+</tbody>
+</table>
+
+<div class="blog-caveat">
+  <strong>注意：</strong>作者做的是增长和分发，「营销优先」也是他的本行。原帖只有三句话，来自他自己的交流，没有数据支撑。把它和 benchmark 分数联系起来是我们的解读，上面两个案例只是例子，不能证明大多数分数都被夸大了。
+</div>
+<p><em>原作者：Vlad（@vladsvitanko）。来源：<a href="https://x.com/vladsvitanko/status/2134384942893412383">https://x.com/vladsvitanko/status/2134384942893412383</a>。</em></p>
