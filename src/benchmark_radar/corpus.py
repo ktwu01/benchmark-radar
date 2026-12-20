@@ -151,19 +151,22 @@ def exact_artifact_key(item: dict[str, Any]) -> str:
     return _exact_candidates(item)[0][1]
 
 
-def artifact_alias_map(items: Iterable[dict[str, Any]]) -> dict[str, str]:
-    """Resolve transitively linked exact identifiers to one stable identity.
+class ArtifactAliases:
+    """Exact-identifier identity, built up one batch of records at a time.
 
-    A single record can carry several identifiers for the same artifact, such
-    as a DOI and an arXiv URL. Another source may expose only one of them. The
-    shared identifier joins both observations, and transitive links join later
-    observations too. This is the same additive identity rule daily dedup uses,
-    applied across the full snapshot history.
+    ``artifact_alias_map`` resolves a whole history at once. A caller that
+    needs the identity as of each day in turn can add each day's records here
+    and read the map after each: the unions run in the same order as one call
+    over the records seen so far, so every map is the same, but each record's
+    identifiers are parsed once instead of once per later day (#1660).
     """
-    parents: dict[str, str] = {}
-    priorities: dict[str, int] = {}
 
-    def find(key: str) -> str:
+    def __init__(self) -> None:
+        self._parents: dict[str, str] = {}
+        self._priorities: dict[str, int] = {}
+
+    def _find(self, key: str) -> str:
+        parents = self._parents
         root = key
         while parents[root] != root:
             root = parents[root]
@@ -173,34 +176,50 @@ def artifact_alias_map(items: Iterable[dict[str, Any]]) -> dict[str, str]:
             key = parent
         return root
 
-    def union(left: str, right: str) -> None:
-        left_root = find(left)
-        right_root = find(right)
+    def _union(self, left: str, right: str) -> None:
+        left_root = self._find(left)
+        right_root = self._find(right)
         if left_root == right_root:
             return
         # The parent choice is deterministic; canonical priority is applied
         # after every connected component has been assembled.
         first, second = sorted((left_root, right_root))
-        parents[second] = first
+        self._parents[second] = first
 
-    for item in items:
-        candidates = _exact_candidates(item)
-        keys = [key for _, key in candidates]
-        for priority, key in candidates:
-            parents.setdefault(key, key)
-            priorities[key] = min(priority, priorities.get(key, priority))
-        for key in keys[1:]:
-            union(keys[0], key)
+    def add(self, items: Iterable[dict[str, Any]]) -> None:
+        for item in items:
+            candidates = _exact_candidates(item)
+            keys = [key for _, key in candidates]
+            for priority, key in candidates:
+                self._parents.setdefault(key, key)
+                self._priorities[key] = min(priority, self._priorities.get(key, priority))
+            for key in keys[1:]:
+                self._union(keys[0], key)
 
-    components: dict[str, list[str]] = defaultdict(list)
-    for key in parents:
-        components[find(key)].append(key)
+    def aliases(self) -> dict[str, str]:
+        """Every identifier added so far, mapped to its component's canonical one."""
+        components: dict[str, list[str]] = defaultdict(list)
+        for key in self._parents:
+            components[self._find(key)].append(key)
+        aliases: dict[str, str] = {}
+        for keys in components.values():
+            canonical = min(keys, key=lambda key: (self._priorities[key], key))
+            aliases.update({key: canonical for key in keys})
+        return aliases
 
-    aliases: dict[str, str] = {}
-    for keys in components.values():
-        canonical = min(keys, key=lambda key: (priorities[key], key))
-        aliases.update({key: canonical for key in keys})
-    return aliases
+
+def artifact_alias_map(items: Iterable[dict[str, Any]]) -> dict[str, str]:
+    """Resolve transitively linked exact identifiers to one stable identity.
+
+    A single record can carry several identifiers for the same artifact, such
+    as a DOI and an arXiv URL. Another source may expose only one of them. The
+    shared identifier joins both observations, and transitive links join later
+    observations too. This is the same additive identity rule daily dedup uses,
+    applied across the full snapshot history.
+    """
+    resolved = ArtifactAliases()
+    resolved.add(items)
+    return resolved.aliases()
 
 
 def organizations_for_item(item: dict[str, Any]) -> list[str]:
