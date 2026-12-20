@@ -38,6 +38,7 @@ from .cards import CARDS_SITE_URL
 from .corpus import organizations_for_item
 from .creator_names import clean_creators
 from .http import RequestError, get_json, get_text
+from .models import is_reviewed_backfill
 from .paper_institutions import arxiv_html_affiliations, arxiv_id, openalex_institutions
 from .rubric import hide_copies_of_present_originals
 from .snapshots import _write_json, load_snapshots, validate_snapshot
@@ -334,6 +335,10 @@ def briefing_items(snapshot: dict[str, Any]) -> list[tuple[dict[str, Any], str]]
         if not citation or not url or url in seen:
             continue
         seen.add(url)
+        # A reviewed backfill was published long before its backfill day
+        # (#585), so it never takes a daily card.
+        if is_reviewed_backfill(by_url.get(url) or {}):
+            continue
         item = by_url.get(url) or {
             "title": citation.get("title"),
             "url": url,

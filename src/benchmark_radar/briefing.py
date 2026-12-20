@@ -17,7 +17,7 @@ import tiktoken
 from .corpus import build_corpus
 from .findings import first_seen_items
 from .http import RequestError, post_json
-from .models import AttentionObservation, RadarItem, RadarRun
+from .models import AttentionObservation, RadarItem, RadarRun, is_reviewed_backfill
 from .snapshots import merge_snapshots, snapshot_for_run
 
 RESPONSES_URL = "https://api.openai.com/v1/responses"
@@ -198,6 +198,9 @@ def _evidence_records(history: list[dict[str, Any]]) -> list[dict[str, Any]]:
     candidates = [
         item
         for item in first_seen_items(history)
+        # A reviewed backfill is first seen today but published long before
+        # (#585): it is not news, so the briefing never reads it as new.
+        if not is_reviewed_backfill(item)
         # A title-only `evaluation` keyword match provides too little evidence
         # for synthesis and is where biomedical "therapeutic agents" entered
         # the radar. A benchmark title can still be useful without a summary;
