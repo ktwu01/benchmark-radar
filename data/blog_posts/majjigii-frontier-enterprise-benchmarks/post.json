@@ -1,0 +1,17 @@
+{
+  "title": "93.6% or 17.5%? Sharath Majjigi on frontier and enterprise benchmarks, fact-checked",
+  "title_zh": "93.6% 还是 17.5%？Sharath Majjigi 谈前沿与企业 benchmark（附核对）",
+  "description": "Sharath Majjigi (@majjigii) argues that a benchmark score describes the model and the test together: GPT-6.3 Astra passes 93.6% of Harvey LAB-AA checklist items but 17.5% of tasks, small leads flip with the harness, tasks fail for infrastructure reasons, passes can be faked, and the QC pipeline is what makes a benchmark trustworthy. We summarize his six-step recipe and check his numbers against OpenAI, Vals AI, Artificial Analysis, Terminal-Bench, tau-bench, Epoch AI, Anthropic, IIHS and the arXiv papers he cites.",
+  "published": "2026-12-20",
+  "tags": ["benchmark design", "evaluation", "enterprise evals", "Terminal-Bench", "SWE-Bench Pro", "reward hacking"],
+  "sources": [
+    {"title": "Sharath Majjigi (@majjigii), \"Everything you should know about Frontier & Enterprise Benchmarks\" (X article), 2026-12-19", "url": "https://x.com/majjigii/status/2134314633293115837"},
+    {"title": "Artificial Analysis, Harvey LAB-AA results", "url": "https://artificialanalysis.ai/evaluations/harvey-lab-aa"},
+    {"title": "OpenAI, Introducing GPT-6.3 Astra, 2026-12-11", "url": "https://openai.com/index/introducing-gpt-6-3-astra/"},
+    {"title": "Vals AI, Terminal-Bench 4.1 leaderboard", "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1"},
+    {"title": "What Makes a Terminal-Bench Task Hard? Separating Genuine Hardness from Fake-Hardness on an Adjudicated Agentic Corpus (arXiv:2609.26826)", "url": "https://arxiv.org/abs/2609.26826"},
+    {"title": "SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark (arXiv:2610.24206)", "url": "https://arxiv.org/abs/2610.24206"},
+    {"title": "WeaveBench: A Long-Horizon, Real-World Benchmark for Computer-Use Agents with Hybrid Interfaces (arXiv:2606.09426)", "url": "https://arxiv.org/abs/2606.09426"},
+    {"title": "Anthropic, Active concealment of information (alignment report)", "url": "https://alignment.anthropic.com/reports/active-concealment-of-information/"}
+  ]
+}
