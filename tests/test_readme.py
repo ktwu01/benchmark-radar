@@ -267,7 +267,8 @@ def test_readmes_state_the_live_ingest_source_count() -> None:
 
 def test_readmes_state_the_imported_third_party_counts() -> None:
     # The acknowledgements say how many benchmarks Benchmark Saturation
-    # annotated and how many runs Aider measured. Those numbers were typed
+    # annotated, how many runs Aider measured and how many benchmarks MTEB
+    # defines. Those numbers were typed
     # into the prose too (#1477); hold them to the reports each import writes,
     # so a re-import that changes them cannot leave the READMEs stale.
     catalog = Path("data/catalog")
@@ -277,6 +278,9 @@ def test_readmes_state_the_imported_third_party_counts() -> None:
     aider = json.loads(
         (catalog / "aider_normalization_validation.json").read_text(encoding="utf-8")
     )["score_observation_count"]
+    mteb = json.loads((catalog / "mteb_normalization_validation.json").read_text(encoding="utf-8"))[
+        "source_record_count"
+    ]
 
     english = README.read_text(encoding="utf-8")
     chinese = README_ZH.read_text(encoding="utf-8")
@@ -285,3 +289,5 @@ def test_readmes_state_the_imported_third_party_counts() -> None:
     assert f"adds {aider} runs it measured itself" in english
     assert f"人工标注了 {saturation} 个 benchmark" in chinese
     assert f"亲自测量的 {aider} 次运行" in chinese
+    assert f"adds the {mteb} benchmarks it defines" in english
+    assert f"贡献了它定义的 {mteb} 个 benchmark" in chinese

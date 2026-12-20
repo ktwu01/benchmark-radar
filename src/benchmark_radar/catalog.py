@@ -52,6 +52,7 @@ SOURCES = {
     "claire_radar_2026-10-14": ("claire_radar", "claire-radar"),
     "benchmark_saturation_2026-11-04": ("benchmark_saturation", "benchmark-saturation"),
     "aider_2026-11-27": ("aider", "aider"),
+    "mteb_2026-12-19": ("mteb", "mteb"),
 }
 
 _SLUG_STRIP = re.compile(r"[^a-z0-9]+")

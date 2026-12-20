@@ -54,6 +54,7 @@ REQUIRED_CATALOG_SOURCES = frozenset(
         "claire_radar",
         "llm_stats",
         "model_reports",
+        "mteb",
         "opencompass_hub",
     }
 )
