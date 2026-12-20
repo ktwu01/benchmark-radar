@@ -417,3 +417,34 @@ snapshots:
       organization: organization_name
       rank: rank
       score: benchmark_score
+  - id: mteb_2026-12-19
+    source: MTEB
+    source_url: https://github.com/embeddings-benchmark/mteb
+    crawled_at: "2026-12-19T23:12:00Z"
+    description: >-
+      Every benchmark MTEB (Massive Text Embedding Benchmark, Apache-2.0)
+      defines in its package at release 2.28.12, git tag commit
+      7fbe406607940a4de47781f1d05eb180492ce171: 87 benchmarks, among them
+      the MTEB language and domain suites, BEIR, ViDoRe, CoIR, BRIGHT, MIEB,
+      RTEB and MAEB. Exported unchanged with MTEB's licence by
+      scripts/export_mteb_benchmarks.py to mteb/benchmarks.json, and
+      reshaped by scripts/reshape_mteb.py: one record per benchmark, keyed
+      by MTEB's own name, with MTEB's description, the task types of its
+      tasks, the modality they share (or multimodal), its reference link (or
+      the one paper link, failing that the one arXiv paper, its citation
+      names) and the line defining it in the tagged commit as the source
+      link. A
+      benchmark MTEB has superseded stays its own record and says so. Names
+      other sources also record are not merged. The registry carries no
+      scores and no release dates, so neither is published. Requested by
+      MTEB's maintainer in #810.
+    benchmark_file: leaderboard_snapshots/mteb_benchmarks_2026-12-19.csv
+    benchmark_sha256: 6a156ff622f6ccf7ee6e48119baf38e2514c7b2b23d6c0d028ebf0b7bf618284
+    benchmark_count: 87
+    score_series_policy: observed_only
+    benchmark_columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name
+    columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name

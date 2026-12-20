@@ -711,6 +711,12 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: artifactbench
+    metric: mrr
+    direction: higher_is_better
+    unit: score
+    min_score: 0
+    max_score: 1
   - benchmark_id: persona_cua_bench
     metric: task_completion
     direction: higher_is_better
@@ -745,6 +751,14 @@ benchmarks:
     unit: score
     min_score: 0
     max_score: 1
+  - benchmark_id: proofwriter
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: logiglue
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
 
 results:
   - benchmark_id: harvey_lab
@@ -31552,3 +31566,632 @@ results:
     read_from: html_text
     measurement_kind: benchmark_publisher_run
     cohort: "Table 3 category group: Pets"
+
+  # proofwriter: arXiv 2012.13048v2 (#1125). Overall ("All") Answer accuracy
+  # (%) on the paper's new D5(CWA) and D5(OWA) datasets (Tables 4, 5, 14 and
+  # 15; 20k test questions per split: 2k per depth 0..5 plus 8k N/A). Iterative
+  # ProofWriter (T5-11B) trained on D0-D3 is identical across Tables 4, 5 and
+  # 15 and is recorded once per split. Original RuleTaker splits (Tables 2, 3
+  # and 12) and other metrics (strict proof accuracy, verified proofs,
+  # enumeration F1/exact-match, abduction F1/exact-match) are not mixed into
+  # this single accuracy track.
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_cwa
+    protocol: "All-At-Once ProofWriter fine-tuned on D5(CWA) train, tested on D5(CWA) test (All depths); Answer accuracy, Table 4"
+    model: "T5-11B"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 99.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_cwa
+    protocol: "Iterative ProofWriter fine-tuned on D0-D3(CWA) train (~5k D3 + ~20% D0-D2 theories), tested on D5(CWA) test (All depths); Answer accuracy, Tables 4, 5 and 15"
+    model: "T5-11B"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 99.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_cwa
+    protocol: "All-At-Once ProofWriter fine-tuned on D3(CWA) train, tested on D5(CWA) test (All depths, unseen depths 4-5); Answer accuracy, Tables 5 and 14"
+    model: "T5-11B"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 96.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_cwa
+    protocol: "All-At-Once ProofWriter fine-tuned on D3(CWA) train, tested on D5(CWA) test (All depths, unseen depths 4-5); Answer accuracy, Table 14"
+    model: "T5-large"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 98.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_cwa
+    protocol: "Iterative ProofWriter fine-tuned on D0-D3(CWA) train (~5k D3 + ~20% D0-D2 theories), tested on D5(CWA) test (All depths); Answer accuracy, Table 15"
+    model: "T5-large"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 98.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_owa
+    protocol: "All-At-Once ProofWriter fine-tuned on D5(OWA) train, tested on D5(OWA) test (All depths); Answer accuracy, Table 4"
+    model: "T5-11B"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 99.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_owa
+    protocol: "Iterative ProofWriter fine-tuned on D0-D3(OWA) train (~5k D3 + ~20% D0-D2 theories), tested on D5(OWA) test (All depths); Answer accuracy, Tables 4, 5 and 15"
+    model: "T5-11B"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 99.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_owa
+    protocol: "All-At-Once ProofWriter fine-tuned on D3(OWA) train, tested on D5(OWA) test (All depths, unseen depths 4-5); Answer accuracy, Tables 5 and 14"
+    model: "T5-11B"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 99.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_owa
+    protocol: "All-At-Once ProofWriter fine-tuned on D3(OWA) train, tested on D5(OWA) test (All depths, unseen depths 4-5); Answer accuracy, Table 14"
+    model: "T5-large"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 98.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: proofwriter
+    instrument: proofwriter_d5_owa
+    protocol: "Iterative ProofWriter fine-tuned on D0-D3(OWA) train (~5k D3 + ~20% D0-D2 theories), tested on D5(OWA) test (All depths); Answer accuracy, Table 15"
+    model: "T5-large"
+    organization: Google
+    source_id: proofwriter_paper_2012_13048v2
+    reported_at: 2021-06-03
+    value: 98.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+
+  # logiglue: arXiv 2310.00836v3 (#1125). Table 8 (and Table 3) gives average
+  # accuracy (%) over the 10 in-domain test sets; Table 9 gives average
+  # accuracy (%) over the full 14 leave-out OOD datasets; Table 6 gives
+  # per-reasoning-type averages over a 20% random sample of the 14 leave-out
+  # datasets (no overall average is printed in Table 6, so each reasoning type
+  # is recorded under its own instrument and cohort). The paper writes "GPT4",
+  # "GPT3.5" (GPT-3.5-turbo in Section 4.2 text), and "LLaMA-Chat-7B" /
+  # "LLAMA-2-7b-chat"; the rows use the registry's "GPT-4", "GPT-3.5 Turbo"
+  # and "Llama 2 Chat 7B".
+  - benchmark_id: logiglue
+    instrument: logiglue_iid_10
+    protocol: "Single-task fine-tuning per dataset across the 10 LogiGLUE in-domain test sets; seq2seq format; Average accuracy, Table 8"
+    model: "Flan-T5-large"
+    organization: Google
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 79.52
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: logiglue
+    instrument: logiglue_iid_10
+    protocol: "Multi-task fine-tuned Flan-T5-large with weighted sampling across all 10 LogiGLUE in-domain datasets; seq2seq format; Average accuracy, Tables 3 and 8"
+    model: "LogiT5"
+    organization: Arizona State University
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 80.88
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: logiglue
+    instrument: logiglue_iid_10
+    protocol: "Multi-task LogiT5 further fine-tuned per single dataset across the 10 LogiGLUE in-domain test sets; seq2seq format; Average accuracy, Table 8"
+    model: "LogiT5"
+    organization: Arizona State University
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 81.28
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_14
+    protocol: "Zero-shot on full 14-dataset leave-out OOD test set; seq2seq format; Average accuracy, Table 9"
+    model: "Flan-T5-large"
+    organization: Google
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 38.70
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_14
+    protocol: "Multi-task fine-tuned on 10 IID datasets, evaluated on full 14-dataset leave-out OOD test set; seq2seq format; Average accuracy, Table 9"
+    model: "LogiT5"
+    organization: Arizona State University
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 55.11
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_14
+    protocol: "Zero-shot on full 14-dataset leave-out OOD test set; ConceptNET synonym matching; Average accuracy, Table 9"
+    model: "Llama 2 Chat 7B"
+    organization: Meta
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 43.38
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_14
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on full 14-dataset leave-out OOD test set; ConceptNET synonym matching; Average accuracy, Table 9"
+    model: "Llama 2 Chat 7B"
+    organization: Meta
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 44.00
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_deductive
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of 8 deductive leave-out datasets; Average accuracy, Table 6"
+    model: "GPT-4"
+    organization: OpenAI
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 73.59
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Deductive (8 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_deductive
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of 8 deductive leave-out datasets; Average accuracy, Table 6"
+    model: "GPT-3.5 Turbo"
+    organization: OpenAI
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 49.21
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Deductive (8 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_deductive
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of 8 deductive leave-out datasets; Average accuracy, Table 6"
+    model: "Llama 2 Chat 7B"
+    organization: Meta
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 48.05
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Deductive (8 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_deductive
+    protocol: "Zero-shot on 20% random sample of 8 deductive leave-out datasets; seq2seq format; Average accuracy, Table 6"
+    model: "Flan-T5-large"
+    organization: Google
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 41.52
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Deductive (8 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_deductive
+    protocol: "Multi-task fine-tuned on 10 IID datasets, evaluated on 20% random sample of 8 deductive leave-out datasets; seq2seq format; Average accuracy, Table 6"
+    model: "LogiT5"
+    organization: Arizona State University
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 56.67
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Deductive (8 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_inductive
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of 3 inductive leave-out datasets; Average accuracy, Table 6"
+    model: "GPT-4"
+    organization: OpenAI
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 31.55
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Inductive (3 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_inductive
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of 3 inductive leave-out datasets; Average accuracy, Table 6"
+    model: "GPT-3.5 Turbo"
+    organization: OpenAI
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 18.04
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Inductive (3 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_inductive
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of 3 inductive leave-out datasets; Average accuracy, Table 6"
+    model: "Llama 2 Chat 7B"
+    organization: Meta
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 25.63
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Inductive (3 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_inductive
+    protocol: "Zero-shot on 20% random sample of 3 inductive leave-out datasets; seq2seq format; Average accuracy, Table 6"
+    model: "Flan-T5-large"
+    organization: Google
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 40.74
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Inductive (3 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_inductive
+    protocol: "Multi-task fine-tuned on 10 IID datasets, evaluated on 20% random sample of 3 inductive leave-out datasets; seq2seq format; Average accuracy, Table 6"
+    model: "LogiT5"
+    organization: Arizona State University
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 51.17
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Inductive (3 datasets, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_abductive
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of AbductionRule leave-out dataset; accuracy, Table 6"
+    model: "GPT-4"
+    organization: OpenAI
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 98.76
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Abductive (AbductionRule, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_abductive
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of AbductionRule leave-out dataset; accuracy, Table 6"
+    model: "GPT-3.5 Turbo"
+    organization: OpenAI
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 68.20
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Abductive (AbductionRule, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_abductive
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of AbductionRule leave-out dataset; accuracy, Table 6"
+    model: "Llama 2 Chat 7B"
+    organization: Meta
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 52.47
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Abductive (AbductionRule, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_abductive
+    protocol: "Zero-shot on 20% random sample of AbductionRule leave-out dataset; seq2seq format; accuracy, Table 6"
+    model: "Flan-T5-large"
+    organization: Google
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 3.76
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Abductive (AbductionRule, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_abductive
+    protocol: "Multi-task fine-tuned on 10 IID datasets, evaluated on 20% random sample of AbductionRule leave-out dataset; seq2seq format; accuracy, Table 6"
+    model: "LogiT5"
+    organization: Arizona State University
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 96.10
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Abductive (AbductionRule, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_mixed
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of 2 mixed leave-out datasets (ReClor, LogiQA 2.0); Average accuracy, Table 6"
+    model: "GPT-4"
+    organization: OpenAI
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 82.98
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Mixed (ReClor + LogiQA 2.0, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_mixed
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of 2 mixed leave-out datasets (ReClor, LogiQA 2.0); Average accuracy, Table 6"
+    model: "GPT-3.5 Turbo"
+    organization: OpenAI
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 62.42
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Mixed (ReClor + LogiQA 2.0, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_mixed
+    protocol: "Zero-shot CoT prompting ('Only based on the context, let's think step by step.') on 20% random sample of 2 mixed leave-out datasets (ReClor, LogiQA 2.0); Average accuracy, Table 6"
+    model: "Llama 2 Chat 7B"
+    organization: Meta
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 51.18
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Mixed (ReClor + LogiQA 2.0, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_mixed
+    protocol: "Zero-shot on 20% random sample of 2 mixed leave-out datasets (ReClor, LogiQA 2.0); seq2seq format; Average accuracy, Table 6"
+    model: "Flan-T5-large"
+    organization: Google
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 45.65
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Mixed (ReClor + LogiQA 2.0, 20% sample)"
+  - benchmark_id: logiglue
+    instrument: logiglue_ood_sample20_mixed
+    protocol: "Multi-task fine-tuned on 10 IID datasets, evaluated on 20% random sample of 2 mixed leave-out datasets (ReClor, LogiQA 2.0); seq2seq format; Average accuracy, Table 6"
+    model: "LogiT5"
+    organization: Arizona State University
+    source_id: logiglue_paper_2310_00836v3
+    reported_at: 2024-03-31
+    value: 46.10
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 6 reasoning type: Mixed (ReClor + LogiQA 2.0, 20% sample)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Adamic-Adar"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.005
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Matrix-Factorization"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.052
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Katz"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.198
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Jina-v2-reranker"
+    organization: Jina AI
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.141
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Jina-v2+graph"
+    organization: Jina AI
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.246
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "BUDDY-style"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.281
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "NeoGNN-style"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.278
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "NCN"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.297
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "NCNC"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.309
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "GATv2Conv"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.299
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Adamic-Adar"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.008
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Matrix-Factorization"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.001
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Katz"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.004
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Jina-v2-reranker"
+    organization: Jina AI
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.144
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Jina-v2+graph"
+    organization: Jina AI
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.138
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "BUDDY-style"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.163
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "NeoGNN-style"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.194
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "NCN"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.165
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "NCNC"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.173
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "GATv2Conv"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.181
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"

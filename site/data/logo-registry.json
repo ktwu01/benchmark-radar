@@ -1,8 +1,8 @@
 {
   "note": "Frozen IDs for the logo audit page (site/logos.html). An ID is assigned once and never reused, so review feedback citing it stays valid across rebuilds. Which models and organizations exist is decided by models.json, not here.",
   "high_water": {
-    "O": 116,
-    "M": 1401
+    "O": 119,
+    "M": 1415
   },
   "organizations": {
     "AI21 Labs": "O-01",
@@ -33,6 +33,9 @@
     "dots-studio": "O-114",
     "elorian": "O-115",
     "recursive": "O-116",
+    "Arizona State University": "O-117",
+    "ArtifactBench authors": "O-118",
+    "Jina AI": "O-119",
     "LG AI Research": "O-12",
     "Liquid AI": "O-13",
     "Meituan": "O-14",
@@ -545,7 +548,21 @@
     "LongCat-Flash-Lite␟Meituan": "M-140",
     "Kimi K3.1 Pro (Max)␟Moonshot AI": "M-1400",
     "GPT-6.3 Astra (Max)␟OpenAI": "M-1401",
+    "LogiT5␟Arizona State University": "M-1402",
+    "Flan-T5-large␟Google": "M-1403",
+    "T5-11B␟Google": "M-1404",
+    "T5-large␟Google": "M-1405",
+    "Adamic-Adar␟ArtifactBench authors": "M-1406",
+    "BUDDY-style␟ArtifactBench authors": "M-1407",
+    "GATv2Conv␟ArtifactBench authors": "M-1408",
+    "Katz␟ArtifactBench authors": "M-1409",
     "LongCat-Flash-Thinking␟Meituan": "M-141",
+    "Matrix-Factorization␟ArtifactBench authors": "M-1410",
+    "NCN␟ArtifactBench authors": "M-1411",
+    "NCNC␟ArtifactBench authors": "M-1412",
+    "NeoGNN-style␟ArtifactBench authors": "M-1413",
+    "Jina-v2+graph␟Jina AI": "M-1414",
+    "Jina-v2-reranker␟Jina AI": "M-1415",
     "LongCat-Flash-Thinking-2601␟Meituan": "M-142",
     "Llama 3.1 405B Instruct␟Meta": "M-143",
     "Llama 3.1 70B Instruct␟Meta": "M-144",

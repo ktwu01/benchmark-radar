@@ -18,6 +18,7 @@ one side has an obvious counterpart on the other.
 from __future__ import annotations
 
 import math
+import re
 from datetime import UTC, date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
@@ -35,6 +36,7 @@ from .model_scores import (
     order_models,
     shared_average,
 )
+from .site_pages import benchmark_page_path
 from .site_shell import SOURCE_LABELS, esc
 
 
@@ -482,12 +484,24 @@ def _latest_held_back_seed(window: dict[str, Any]) -> str:
     )
 
 
+# A benchmark page exists only for a slug site_pages accepts, so a row links
+# only to those (#1109); a row with any other slug gets no page link.
+_PAGE_SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
+
+
+def _benchmark_page_href(slug: Any) -> str | None:
+    """The catalog page for `slug`, or None when no page could exist for it."""
+    if isinstance(slug, str) and _PAGE_SLUG.fullmatch(slug):
+        return f"/benchmarks/{slug}/"
+    return None
+
+
 def _leaderboard_seed(
     dashboard: dict[str, Any], catalog_index: list[dict[str, Any]]
 ) -> dict[str, str]:
     """The top rows, the measures note and the caveat renderLeaderboardTop emits."""
     board = dashboard.get("model_card_leaderboard") or {}
-    ranked = [entry for entry in (board.get("entries") or []) if (entry.get("card_count") or 0) > 0]
+    ranked = _leaderboard_ranked(dashboard)
     entries = ranked[:LEADERBOARD_TOP_LIMIT]
     ranking_seed = {
         **_latest_releases_seed(dashboard),
@@ -694,12 +708,22 @@ def _score_browser_seed(
         if not _has_reported_score(row):
             facts += " · No score reported"
         pressed = "true" if index == 0 else "false"
+        # The button opens the benchmark's saturation chart here; the link
+        # beside it is the benchmark's own page, which a crawler or a reader
+        # can follow from this list (#1109).
+        href = benchmark_page_path(row["id"])
+        page_link = (
+            f'<a class="score-browse-page" href="{href}">Open the benchmark page</a>'
+            if href
+            else ""
+        )
         content += (
+            '<div class="score-browse-item">'
             '<button class="benchmark-result score-browse-result" '
             f'type="button" aria-pressed="{pressed}">'
             f'<span class="benchmark-result-name">{esc(row["name"])}</span>'
             f'<span class="benchmark-result-facts">{esc(facts)}</span>'
-            "</button>"
+            f"</button>{page_link}</div>"
         )
     if not rows:
         content = (
@@ -745,13 +769,19 @@ def _score_ranking_seed(
         label = SOURCE_LABELS.get(row["source"], row["source"])
         count = _metric_label(summary["numeric_count"], "data point")
         width = summary["numeric_count"] / maximum * 100
+        href = _benchmark_page_href(row["id"])
+        page_link = (
+            f'<a class="score-ranking-page" href="{href}">Open the benchmark page</a>'
+            if href
+            else ""
+        )
         ranking += (
             '<li class="leaderboard-top-row">'
             f'<span class="leaderboard-top-rank">{rank:02}</span>'
             '<span class="leaderboard-top-name">'
             '<button class="score-ranking-link" type="button" aria-pressed="false">'
             f"<span>{esc(row['name'])}</span>"
-            f"<small>{esc(label + ' · ' + value + suffix)}</small></button></span>"
+            f"<small>{esc(label + ' · ' + value + suffix)}</small></button>{page_link}</span>"
             '<span class="leaderboard-top-bar"><span class="leaderboard-top-bar-fill" '
             f'style="width:{width:.1f}%"></span></span>'
             f'<span class="leaderboard-top-count">{esc(count)}</span></li>'
@@ -977,6 +1007,19 @@ LIBRARY_DIRECTIONS_OPEN = (
 )
 
 
+def _library_newest(catalog_index: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The rows the Library seeds, in the live list's "Newest" order.
+
+    Release date descending, then name and key ascending by code point
+    (libraryCompare in app.js). Two stable sorts keep the tie-breakers
+    ascending while the date runs descending.
+    """
+    by_name = sorted(catalog_index, key=lambda record: (record["name"], record.get("key") or ""))
+    return sorted(by_name, key=lambda record: record.get("released") or "", reverse=True)[
+        :LIBRARY_SEED_ROWS
+    ]
+
+
 def _library_seed(
     catalog_index: list[dict[str, Any]], taxonomy: dict[str, Any] | None
 ) -> dict[str, str]:
@@ -1007,13 +1050,7 @@ def _library_seed(
             f'<h3 class="library-direction-heading">{esc(group["name"])}</h3>{links}</div>'
         )
     names = {category["id"]: category["name"] for category in taxonomy["categories"]}
-    # The live list's "Newest" order: release date descending, then name and key
-    # ascending by code point (libraryCompare in app.js). Two stable sorts keep
-    # the tie-breakers ascending while the date runs descending.
-    by_name = sorted(catalog_index, key=lambda record: (record["name"], record.get("key") or ""))
-    newest = sorted(by_name, key=lambda record: record.get("released") or "", reverse=True)[
-        :LIBRARY_SEED_ROWS
-    ]
+    newest = _library_newest(catalog_index)
     rows = ""
     for record in newest:
         direction = record.get("library_direction")
@@ -1553,6 +1590,39 @@ def _direction_trends_seed(
             )
         ),
     }
+
+
+def _leaderboard_ranked(dashboard: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every "Most documented" row in rank order; the seed shows the first few."""
+    board = dashboard.get("model_card_leaderboard") or {}
+    return [entry for entry in (board.get("entries") or []) if (entry.get("card_count") or 0) > 0]
+
+
+def view_item_lists(
+    dashboard: dict[str, Any], catalog_index: list[dict[str, Any]]
+) -> dict[str, tuple[str, list[tuple[str, str]]]]:
+    """Each ranked list a view seeds, as (list name, [(benchmark, page path)]).
+
+    For the view's ItemList JSON-LD (#1109). Built from the same rows, in the
+    same order, as the seed, so the structured data names exactly the
+    benchmarks the page links to: the leaderboard's "Most documented" rows
+    with a catalog page, and the Library's newest rows.
+    """
+    lists: dict[str, tuple[str, list[tuple[str, str]]]] = {}
+    top = [
+        (str(entry.get("name") or ""), f"/benchmarks/{entry['benchmark_id']}/")
+        for entry in _leaderboard_ranked(dashboard)[:LEADERBOARD_TOP_LIMIT]
+        if entry.get("benchmark_id")
+    ]
+    if top:
+        lists["leaderboard"] = ("Most documented benchmarks", top)
+    newest = [
+        (str(record["name"]), f"/benchmarks/{record['slug']}/")
+        for record in _library_newest(catalog_index)
+    ]
+    if newest:
+        lists["library"] = ("Newest benchmarks", newest)
+    return lists
 
 
 def view_seeds(

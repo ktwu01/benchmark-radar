@@ -1,0 +1,11 @@
+{
+  "title": "Your agent harness should repair itself: Akshay Pachaar on Opik's trace-to-fix loop",
+  "title_zh": "让 Agent 外壳自我修复：Akshay Pachaar 介绍 Opik 的追踪到修复闭环",
+  "description": "Akshay Pachaar (@akshay_pachaar) argues in a Comet ML-sponsored X article that agent observability breaks when platforms stop at traces and leave diagnosis, code fixes, and regression tests manual. We summarize Opik's four-layer stack (Tracing, Ollie, Test Suites, Agent Sandbox), verify its open-source repo claims, and note where benchmark evidence is missing.",
+  "published": "2026-12-19",
+  "tags": ["agent observability", "Opik", "agent evals", "regression testing", "harness"],
+  "sources": [
+    {"title": "Akshay Pachaar (@akshay_pachaar), \"Your Agent Harness Should Repair Itself\" (X article, sponsored by Comet ML), 2026-06-08", "url": "https://x.com/akshay_pachaar/status/2064051835636498924"},
+    {"title": "Comet ML, Opik open-source repository (Apache-2.0)", "url": "https://github.com/comet-ml/opik"}
+  ]
+}

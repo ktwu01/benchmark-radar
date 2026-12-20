@@ -16,10 +16,11 @@ from typing import Any
 import yaml
 
 from .blog_lead import _GREEK
-from .catalog import CatalogError
+from .catalog import CatalogError, slugify
 from .catalog_names import plain_name
 
 DEFAULT_SLUGS_PATH = Path("data/catalog/benchmark_slugs.yml")
+DEFAULT_LEGACY_SLUGS_PATH = Path("data/catalog/legacy_benchmark_slugs.yml")
 MAX_SLUG_LENGTH = 60
 
 _SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -280,10 +281,19 @@ def resolve_benchmark_slugs(
 
 
 def apply_benchmark_slugs(
-    records: list[dict[str, Any]], slugs: dict[str, str]
+    records: list[dict[str, Any]],
+    slugs: dict[str, str],
+    legacy: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Attach the resolved immutable slug to every record."""
-    return [{**record, "slug": slugs[str(record["key"])]} for record in records]
+    """Attach the resolved immutable slug, and any former slugs, to every record."""
+    result = []
+    for record in records:
+        row = {**record, "slug": slugs[str(record["key"])]}
+        previous = former_slugs(row, legacy or {})
+        if previous:
+            row["former_slugs"] = previous
+        result.append(row)
+    return result
 
 
 def write_benchmark_slugs(slugs: dict[str, str], path: Path = DEFAULT_SLUGS_PATH) -> Path:
@@ -309,3 +319,55 @@ def write_benchmark_slugs(slugs: dict[str, str], path: Path = DEFAULT_SLUGS_PATH
         newline="\n",
     )
     return path
+
+
+def load_legacy_benchmark_slugs(path: Path = DEFAULT_LEGACY_SLUGS_PATH) -> dict[str, str]:
+    """The frozen key -> slug map of pages from before #1537 (#1106)."""
+    if not path.exists():
+        return {}
+    try:
+        payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        raise CatalogError(f"{path}: cannot read legacy benchmark slugs: {exc}") from exc
+    mapping = payload.get("benchmarks") if isinstance(payload, dict) else None
+    if payload.get("schema_version") != 1 or not isinstance(mapping, dict):
+        raise CatalogError(f"{path}: expected legacy slugs schema_version 1 with a benchmarks map")
+    for key, slug in mapping.items():
+        if not isinstance(key, str) or not isinstance(slug, str) or not slug:
+            raise CatalogError(f"{path}: invalid legacy slug entry {key!r}: {slug!r}")
+    return dict(mapping)
+
+
+def former_slugs(record: dict[str, Any], legacy: dict[str, str]) -> list[str]:
+    """Slugs a record was published under before its current one (#1106).
+
+    Its page from before #1537 (``legacy``, by key) and, for a record renamed
+    by #1589, the address its former key gave it.
+    """
+    slugs = [
+        legacy.get(str(record["key"])),
+        *(slugify(str(k)) for k in record.get("former_keys") or []),
+    ]
+    return [slug for slug in dict.fromkeys(slugs) if slug and slug != record.get("slug")]
+
+
+def legacy_benchmark_slugs(records: list[dict[str, Any]]) -> dict[str, str]:
+    """Each former slug to the key of the record it now forwards to.
+
+    A former slug that is another record's live slug, or that two records
+    claim, is left alone: the live page keeps its address.
+    """
+    live = {str(record.get("slug")) for record in records}
+    legacy: dict[str, str] = {}
+    shared: set[str] = set()
+    for record in records:
+        key = str(record.get("key") or "")
+        if not key:
+            continue
+        for slug in record.get("former_slugs") or []:
+            if slug in live:
+                continue
+            if slug in legacy and legacy[slug] != key:
+                shared.add(slug)
+            legacy.setdefault(slug, key)
+    return {slug: key for slug, key in legacy.items() if slug not in shared}

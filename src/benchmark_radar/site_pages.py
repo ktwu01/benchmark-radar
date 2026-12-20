@@ -45,6 +45,7 @@ from .bfe import (
 )
 from .cards import benchmark_card_url
 from .catalog import ARTIFACT_KEYED_SOURCES, slugify
+from .catalog_slugs import legacy_benchmark_slugs
 from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
 from .feed import SITE_URL
 from .site_links import resource_link
@@ -58,6 +59,18 @@ SWE_GUIDE_PATH = "/guides/swe/"
 # Lowercase, digits, and the two separators the shard writers use. Nothing
 # else has ever appeared in a slug, and nothing else is safe in a URL.
 _SAFE_SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
+
+
+def benchmark_page_path(slug: Any) -> str | None:
+    """The path of `slug`'s benchmark page, or None when no page is written for it.
+
+    For views that link to benchmark pages (#1109): a page exists only for a
+    slug this module accepts, so a link is never made to one it would refuse.
+    """
+    if isinstance(slug, str) and _SAFE_SLUG.fullmatch(slug):
+        return f"/benchmarks/{slug}/"
+    return None
+
 
 _DESCRIPTION_LIMIT = 160
 
@@ -1462,6 +1475,18 @@ def write_benchmark_pages(
                 ),
                 encoding="utf-8",
             )
+    # Addresses from before the name-based slugs (#1537) forward too (#1106).
+    pages = [{**(shard.get("record") or {}), "slug": slug} for slug, shard in loaded]
+    current = {str(page["key"]): (page["slug"], page) for page in pages if page.get("key")}
+    for former, key in sorted(legacy_benchmark_slugs(pages).items()):
+        slug, record = current[key]
+        if (staging / former).exists():
+            continue
+        (staging / former).mkdir(parents=True)
+        (staging / former / "index.html").write_text(
+            _forward_html(slug, _text(record, "name") or slug, context.primary_by_slug.get(slug)),
+            encoding="utf-8",
+        )
 
     entries.sort(key=lambda item: (item[0].lower(), item[1]))
     (staging / "index.html").write_text(

@@ -1,0 +1,46 @@
+<p><em>Original author: Akshay Pachaar (<a href="https://x.com/akshay_pachaar">@akshay_pachaar</a>, co-founder of Daily Dose of Data Science). Source: <a href="https://x.com/akshay_pachaar/status/2134273676266844426">his X post on production agent eval techniques</a>, December 19, 2026. This is a summary in our words, not a copy. The post is a practitioner checklist without cited studies or benchmark numbers, and it links to his <a href="https://x.com/akshay_pachaar/status/2064051835636498924">June 8 article on Opik</a> (which is sponsored by Comet ML). Switch to 中文 for the Chinese version.</em></p>
+<p><strong>The takeaway:</strong> shipping an AI agent to real users requires more than a single accuracy score — it takes a toolbox covering error logs, deterministic checks, trajectories, and live monitoring. Pachaar's one rule you can apply immediately is simple: <strong>never let an agent grade its own work</strong>. An agent checking its own output carries the same blind spots that caused the mistake, and LLM judges tend to rate their own model family's outputs higher. His fix is a separate judge — ideally a different model — in a fresh context that sees only the task, the rubric, and the final result.</p>
+<h2>The 15 techniques in the post</h2>
+<p>The post lists 15 methods in order, without defining each one in detail. Kept in the author's order and wording:</p>
+<ol>
+<li><strong>Error Analysis</strong> — inspecting real failure traces before picking metrics or building suites.</li>
+<li><strong>Golden Datasets</strong> — curated reference examples with known-good answers or expected behaviors.</li>
+<li><strong>Code-Based Graders</strong> — deterministic checks (assertions, schemas, unit tests, database state) that do not rely on a model.</li>
+<li><strong>LLM-as-a-Judge</strong> — using a language model to score open-ended outputs where exact matching fails.</li>
+<li><strong>Rubric-Based Grading</strong> — scoring against explicit pass/fail criteria instead of vague "rate 1 to 5" prompts.</li>
+<li><strong>Judge Calibration (against human labels)</strong> — measuring how closely an automated judge agrees with human reviewers before trusting it.</li>
+<li><strong>Outcome Verification (end-state checks)</strong> — checking whether the world actually changed as intended, not just whether the agent claimed success.</li>
+<li><strong>Trajectory Evals</strong> — grading the sequence of steps and decisions an agent took, not only the final answer.</li>
+<li><strong>Tool-Call Accuracy</strong> — checking whether the agent chose the right tools with valid arguments.</li>
+<li><strong>pass@k vs pass^k</strong> — separating "can solve at least once in <em>k</em> tries" (<code>pass@k</code>) from "succeeds reliably on all <em>k</em> tries" (<code>pass^k</code>).</li>
+<li><strong>User Simulation (multi-turn)</strong> — testing the agent against simulated users across several back-and-forth turns.</li>
+<li><strong>Agent-as-a-Judge</strong> — letting a grading agent inspect artifacts, run checks, or navigate a trace to score complex outputs.</li>
+<li><strong>Capability vs Regression Evals</strong> — separating harder tasks that measure new progress from locked-in tests that make sure old bugs stay fixed.</li>
+<li><strong>Prompt Injection Red-Teaming</strong> — probing whether untrusted inputs can hijack the agent's instructions or tools.</li>
+<li><strong>Online Evals (on production traces)</strong> — running graders continuously on live traffic after deployment.</li>
+</ol>
+<p><em>Note:</em> the numbered labels above are Pachaar's; the one-line plain-English glosses are ours so readers new to agent evaluation can follow the checklist.</p>
+<h2>The core rule: separate the worker from the judge</h2>
+<p>Pachaar highlights one change teams can make immediately:</p>
+<ul>
+<li><strong>Do not let the working agent mark its own homework.</strong> Checking its own output reuses the same reasoning path and blind spots that produced the error.</li>
+<li><strong>Watch out for model self-preference.</strong> LLM judges tend to score generations from the same model higher than outputs from other models.</li>
+<li><strong>Isolate the judge context.</strong> Run a separate judge — ideally a different model — in a clean context containing only the task, the rubric, and the final result. Pachaar claims this alone surfaces failures the agent previously marked as done.</li>
+</ul>
+<p>At the bottom of the post, he points to his June 8 walkthrough of building a self-repairing agent harness using the open-source <a href="https://github.com/comet-ml/opik">Opik</a> repository.</p>
+<h2>What the replies add</h2>
+<p>When we read the thread on December 19 (about 26.1K views, 669 bookmarks, 461 likes, 54 replies), practitioners pushed back on four points that sharpen the checklist:</p>
+<ul>
+<li><strong>Start small, not with all 15.</strong> Tanul Mittal (<a href="https://x.com/soundhumor">@soundhumor</a>) argued: error analysis first, and half the list is optional.</li>
+<li><strong>Splitting models does not fix a bad rubric.</strong> Scott Benson (<a href="https://x.com/skobyn">@skobyn</a>) noted that a judge in a fresh context still scores whatever rubric it is handed — if the working agent wrote the rubric, a different model still grades against the worker's own definition of done.</li>
+<li><strong>Deterministic checks beat judges whenever the state can be verified.</strong> Both kbat (<a href="https://x.com/k6bat">@k6bat</a>) and Gautam Thapa (<a href="https://x.com/gautamthapaHQ">@gautamthapaHQ</a>) emphasized running code and end-state checks first — if an agent claims "refund done", check the ledger before asking another model to judge the text.</li>
+<li><strong>Pair outcome checks with trajectory checks.</strong> Karim Ben Khaled (<a href="https://x.com/kb_boost">@kb_boost</a>) pointed out that an agent can reach the right final state through an action it should never have taken, such as reading an unauthorized or unnecessary table; outcome checks alone pass that run, while trajectory checks catch it.</li>
+</ul>
+<h2>Why it matters for benchmark readers</h2>
+<p>Our reading, not the author's. Two details make this checklist useful alongside public leaderboards:</p>
+<ul>
+<li><strong>"Never self-grade" is a strong default, not a free lunch.</strong> Compare Pachaar's rule with <a href="/blog/warp-agent-evals/">Warp's own coding-agent evals</a>, where self-introspection matched a separate adversarial reviewer on 7 hard tasks at under half the cost. Independent judges catch blind spots, but they add context tokens and latency; teams still have to measure whether the extra accuracy pays for the extra spend on their own workload.</li>
+<li><strong>Single-number scores hide production risk.</strong> Distinguishing <code>pass@k</code> from <code>pass^k</code>, calibrating judges against human labels, and separating outcome checks from trajectory checks are the exact gaps between "high score on a public benchmark" and "safe to run unattended in production." See also <a href="/blog/stanford-cs329z-benchmark-design/">Stanford CS329Z on checking the evaluation protocol before the score</a>.</li>
+</ul>
+<p>Caveats: the post is a short opinionated checklist with no original experiments or cited papers, and its closing link points to a Comet ML–sponsored article on Opik.</p>
+<p><em>Original author: Akshay Pachaar (@akshay_pachaar). Source: <a href="https://x.com/akshay_pachaar/status/2134273676266844426">https://x.com/akshay_pachaar/status/2134273676266844426</a>.</em></p>

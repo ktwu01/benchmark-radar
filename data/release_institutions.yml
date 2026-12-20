@@ -1260,7 +1260,7 @@ papers:
   '2610.38544':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-20'
     institutions: []
   '2610.38568':
     basis: null
@@ -1450,6 +1450,15 @@ papers:
     - Sun Yat-sen University
     - Sun Yat-sen University Cancer Center
     - Monash University
+  '2611.09218':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7225657249
+    retrieved_at: '2026-12-19'
+    institutions:
+    - Nanjing University
+    - Zhejiang University
+    - Microsoft (United States)
+    - Birkbeck, University of London
   '2611.11306':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7225716517
@@ -2294,6 +2303,27 @@ papers:
     - University College London
     - University of Edinburgh
     - University of Cambridge
+  '2612.27739':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.27739
+    retrieved_at: '2026-12-19'
+    institutions:
+    - Data Science Institute, University of Chicago, Chicago, USA
+  '2612.28106':
+    basis: null
+    source_url: null
+    retrieved_at: '2026-12-19'
+    institutions: []
+  '2612.28814':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.28814
+    retrieved_at: '2026-12-19'
+    institutions:
+    - Hong Kong Polytechnic University, Hong Kong, China
+    - LightSpeed, Shenzhen, China
+    - CUHK-Shenzhen, Shenzhen,China
+    - The University of Queensland, Brisbane, Australia
+    - Hong Kong Polytechnic University Shenzhen Research Institute, Shenzhen, China
   '2612.29238':
     basis: null
     source_url: null

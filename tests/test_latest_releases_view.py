@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -43,18 +44,18 @@ def _render(payload: dict) -> dict:
     """What the real renderer draws for the payload, on a minimal DOM (see the harness)."""
     node = shutil.which("node")
     assert node, "Node.js is required for the site behavior tests"
-    with open(FIXTURE.with_name("latest_releases_under_test.json"), "w", encoding="utf-8") as fh:
-        json.dump(payload, fh)
-    try:
+    # A file of its own per call, outside the repo: a shared fixture path let
+    # one test overwrite or delete another's payload under pytest -n (#1660).
+    with tempfile.TemporaryDirectory() as scratch:
+        payload_path = Path(scratch) / "latest_releases_under_test.json"
+        payload_path.write_text(json.dumps(payload), encoding="utf-8")
         result = subprocess.run(
-            [node, "tests/latest_releases_render_harness.mjs", fh.name],
+            [node, "tests/latest_releases_render_harness.mjs", str(payload_path)],
             check=True,
             capture_output=True,
             text=True,
             cwd=ROOT,
         )
-    finally:
-        Path(fh.name).unlink(missing_ok=True)
     return json.loads(result.stdout)
 
 

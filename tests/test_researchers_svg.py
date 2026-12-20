@@ -50,3 +50,24 @@ def test_the_built_strip_keeps_both_definitions_of_st0():
     assert not re.search(r"(?<![\w-])\.st\d+\s*\{", strip)
     assert re.search(r"\.l\d+_st0\{fill:#930084;\}", strip)
     assert re.search(r"\.l\d+_st0\{opacity:0\.3;fill:#E2E4E7;\}", strip)
+
+
+def test_load_svg_preserves_root_class_and_nonzero_viewbox(tmp_path: Path):
+    """Visio/Illustrator exports put inherited styles on the root <svg> and
+    non-zero viewBox origins (e.g. USTC, mittwald); load_svg must keep both."""
+    builder = _builder()
+    sample = tmp_path / "sample.svg"
+    sample.write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 20 100 50" class="st4">'
+        "<style>.st4{fill:none;fill-rule:evenodd}</style>"
+        '<path d="M10 20h10v10z"/>'
+        "</svg>",
+        encoding="utf-8",
+    )
+    inner, w, h = builder.load_svg(sample)
+    assert (w, h) == (100.0, 50.0)
+    assert 'transform="translate(-10,-20)"' in inner
+    assert 'class="st4"' in inner
+    scoped = builder.prefix_classes(inner, "l7_")
+    assert 'class="l7_st4"' in scoped
+    assert ".l7_st4{" in scoped

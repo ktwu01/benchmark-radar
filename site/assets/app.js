@@ -388,6 +388,8 @@ const I18N = {
   en: {},
   zh: {
     "Chart notes": "图表说明",
+    "Resize radar list and daily briefing": "拖动调整今日雷达与每日简报的宽度",
+    "Drag or use arrow keys to resize; double-click to reset": "拖动或按方向键调整宽度；双击恢复默认比例",
     "Chart legend": "图例",
     "Shown / total": "显示数／目录总数",
     "source document": "份来源文档",
@@ -6106,7 +6108,12 @@ function scoreBrowseResultRow(row) {
   button.addEventListener("click", () => {
     openSaturation(row.id);
   });
-  return button;
+  // The button opens the saturation chart here; the link beside it is the
+  // benchmark's own page, as in the seed, so it survives hydration (#1109).
+  return element("div", { className: "score-browse-item" }, [
+    button,
+    element("a", { className: "score-browse-page", text: t("Open the benchmark page"), attrs: { href: `/benchmarks/${row.id}/` } }),
+  ]);
 }
 
 function setScoreFilter(value) {
@@ -6157,7 +6164,12 @@ function renderScoreRanking(rows) {
     });
     return element("li", { className: "leaderboard-top-row" }, [
       element("span", { className: "leaderboard-top-rank", text: String(row.rank).padStart(2, "0") }),
-      element("span", { className: "leaderboard-top-name" }, [button]),
+      // The button opens the score view here; the link is the benchmark's own
+      // page, which a crawler or a reader can follow from this list (#1109).
+      element("span", { className: "leaderboard-top-name" }, [
+        button,
+        element("a", { className: "score-ranking-page", text: t("Open the benchmark page"), attrs: { href: `/benchmarks/${row.id}/` } }),
+      ]),
       element("span", { className: "leaderboard-top-bar" }, [
         element("span", { className: "leaderboard-top-bar-fill", attrs: { style: `width:${((row.summary?.numeric_count || 0) / maximum * 100).toFixed(1)}%` } }),
       ]),
@@ -8512,6 +8524,14 @@ const CATALOG_SOURCE_META = {
       // each run carries its own date, so the date here is the test date.
       "Scores measured by Aider running its own leaderboard benchmark, not numbers reported by the model makers. Each row is one run, so a model tried with two edit formats appears twice. Higher values are better. The date shown is the day the run was made.",
     emptyKey: "Aider recorded no scores for this benchmark.",
+  },
+  mteb: {
+    name: "MTEB",
+    noteKey:
+      // MTEB's registry defines benchmarks but carries no scores; results
+      // live on its leaderboard, which this snapshot does not crawl.
+      "Benchmark definition from MTEB's own registry: its description, tasks and reference. MTEB's registry records no scores; results are on the MTEB leaderboard.",
+    emptyKey: "MTEB's registry records no scores for this benchmark.",
   },
 };
 
