@@ -493,6 +493,8 @@ def test_refresh_rewrites_only_the_claire_entry_and_keeps_records_upstream_dropp
     )
 
     assert result["added"] == ["2601.00003"]
+    assert result["updated"] == 1
+    assert result["changed_columns"] == {"name": 1}
     assert result["newly_carried"] == ["2601.00004"]
     assert not old_csv.exists()
     new_csv = tmp_path / "leaderboard_snapshots" / "claire_radar_benchmarks_2026-12-20.csv"

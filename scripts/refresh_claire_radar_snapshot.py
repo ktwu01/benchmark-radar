@@ -28,6 +28,7 @@ import json
 import re
 import sys
 import textwrap
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -211,7 +212,21 @@ def refresh(
         old_file.unlink()
     registry.write_text(new_text, encoding="utf-8", newline="\n")
 
-    before = {row["benchmark_id"]: row["record_sha256"] for row in previous}
+    before = {row["benchmark_id"]: row for row in previous}
+    changed = [
+        (before[row["benchmark_id"]], row)
+        for row in exported
+        if row["benchmark_id"] in before
+        and before[row["benchmark_id"]]["record_sha256"] != row["record_sha256"]
+    ]
+    # Which exported columns moved, so a reviewer can tell a renamed or
+    # re-reviewed record from one whose upstream object changed only inside.
+    columns = Counter(
+        column
+        for old, new in changed
+        for column in exporter.FIELDS
+        if column not in {"extra_json", "record_sha256"} and old[column] != new[column]
+    )
     return {
         "id": values["id"],
         "previous_id": entry["id"],
@@ -219,11 +234,8 @@ def refresh(
         "crawled_at": crawled_at,
         "upstream": len(upstream_ids),
         "added": sorted(upstream_ids - set(before)),
-        "updated": sum(
-            1
-            for row in exported
-            if row["benchmark_id"] in before and before[row["benchmark_id"]] != row["record_sha256"]
-        ),
+        "updated": len(changed),
+        "changed_columns": dict(columns.most_common()),
         "newly_carried": sorted(carried_ids - already_carried),
         "carried": len(carried_ids),
         "total": len(rows),
@@ -246,6 +258,17 @@ def summary_markdown(result: dict[str, Any]) -> str:
         f"| Kept although upstream no longer lists them | {result['carried']:,} |",
         f"| Snapshot total (was {result['previous_total']:,}) | {result['total']:,} |",
     ]
+    if result["updated"]:
+        moved = ", ".join(
+            f"`{name}` {count:,}" for name, count in result["changed_columns"].items()
+        )
+        lines += [
+            "",
+            "Exported columns that changed: "
+            + (moved or "none")
+            + ". Every other change is inside the upstream record each row embeds "
+            "(`extra_json`), such as its attention counts.",
+        ]
     if result["newly_carried"]:
         lines += [
             "",
