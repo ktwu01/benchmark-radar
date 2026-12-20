@@ -416,6 +416,25 @@ def test_only_the_named_view_is_open(tmp_path):
         assert visible == [open_id]
 
 
+def _award_strip(page: str) -> str:
+    """The opening tag of the paper award strip above the page."""
+    tags = re.findall(r'<aside\b[^>]*\bclass="hf-upvote-banner"[^>]*>', page)
+    assert len(tags) == 1, "expected one paper award strip"
+    return tags[0]
+
+
+def test_only_the_homepage_ships_the_award_strip_showing(tmp_path):
+    """The strip belongs to Today. The script hides it everywhere else, but a page
+    that ships it showing draws it first and moves when the script runs (#947)."""
+    report = _write(tmp_path, _dashboard())
+    home = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "hidden" not in _award_strip(home)
+    assert len(report["paths"]) == len(APP_VIEWS) + len(UTILITY_PAGES)
+    for path in report["paths"]:
+        page = (tmp_path / path.strip("/") / "index.html").read_text(encoding="utf-8")
+        assert re.search(r"\shidden[\s>]", _award_strip(page)), f"{path} ships the strip showing"
+
+
 def test_each_generated_page_marks_its_navigation_entry_current(tmp_path):
     _write(tmp_path, _dashboard())
     ids = {
