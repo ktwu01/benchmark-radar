@@ -6465,7 +6465,7 @@ dialog {
 .view-nav {
   flex-wrap: nowrap;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
   overflow-y: hidden;
 }
@@ -6492,7 +6492,7 @@ dialog {
    width in padding so the bar still fits beside the brand at desktop width. */
 .view-nav button,
 .view-nav a {
-  padding: 0 7px;
+  padding: 0 5px;
 }
 
 .view-nav [hidden] {
