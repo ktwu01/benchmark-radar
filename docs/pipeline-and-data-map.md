@@ -144,6 +144,12 @@ Run these from the repository root, in this order:
    content-versioned archive under `site/data/cli/`. The manifest is published
    on Pages; the complete archive is uploaded to the rolling `cli-data` GitHub
    Release without replacing an earlier versioned asset.
+   The build also compresses `radar.json` with `scripts/build_radar_archive.py`,
+   and after the deploy `publish-radar-archive` uploads it to the rolling
+   `radar-archive` Release as `radar.json.gz` with its `.sha256` (#1610). The
+   asset keeps its name, so its download link is permanent. Neither step can
+   hold back the deploy, and the Pages copy of `radar.json` stays until the
+   Release copy has been seen working.
 4. `benchmark-radar export` writes the full-catalog documentation ranking as JSON,
    CSV, Markdown, and badge files under `site/data/`. It does not write
    `radar.json`; after changing the release signals or the leaderboard code,

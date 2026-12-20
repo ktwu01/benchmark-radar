@@ -1,0 +1,161 @@
+"""The full corpus as a compressed GitHub Release asset (#1610)."""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+_SPEC = importlib.util.spec_from_file_location(
+    "build_radar_archive", ROOT / "scripts" / "build_radar_archive.py"
+)
+archive_script = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(archive_script)
+
+JOBS = yaml.safe_load((ROOT / ".github" / "workflows" / "pages.yml").read_text())["jobs"]
+
+
+def _corpus(tmp_path, text='{"generated_at": "2026-12-20", "items": []}'):
+    source = tmp_path / "radar.json"
+    source.write_text(text, encoding="utf-8")
+    return source
+
+
+def test_the_archive_decompresses_to_the_corpus_and_matches_its_checksum(tmp_path):
+    source = _corpus(tmp_path)
+
+    archive = archive_script.build_archive(source, tmp_path / "out")
+
+    assert archive.name == "radar.json.gz"
+    assert gzip.decompress(archive.read_bytes()) == source.read_bytes()
+    expected, name = (tmp_path / "out" / "radar.json.gz.sha256").read_text().split()
+    assert name == "radar.json.gz"
+    assert expected == hashlib.sha256(archive.read_bytes()).hexdigest()
+    subprocess.run(
+        ["sha256sum", "--check", "radar.json.gz.sha256"], cwd=tmp_path / "out", check=True
+    )
+
+
+def test_an_unchanged_corpus_gives_an_identical_archive(tmp_path):
+    # The publish step skips the upload when the digest is unchanged; a name or
+    # timestamp in the gzip header would defeat that every day.
+    source = _corpus(tmp_path)
+
+    first = archive_script.build_archive(source, tmp_path / "a").read_bytes()
+    second = archive_script.build_archive(source, tmp_path / "b").read_bytes()
+
+    assert first == second
+
+
+def test_the_published_links_name_the_asset_the_workflow_uploads():
+    index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    datasets = [
+        json.loads(block)
+        for block in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', index, flags=re.S
+        )
+    ]
+    [dataset] = [block for block in datasets if block.get("@type") == "Dataset"]
+    links = {entry["contentUrl"] for entry in dataset["distribution"]}
+    assert archive_script.DOWNLOAD_URL in links
+    assert archive_script.DOWNLOAD_URL in (ROOT / "site" / "llms.txt").read_text()
+
+    publish = "\n".join(step.get("run", "") for step in JOBS["publish-radar-archive"]["steps"])
+    assert f"tag={archive_script.RELEASE_TAG}" in publish
+    assert f"radar-archive/{archive_script.ASSET_NAME}" in publish
+
+
+def test_nothing_in_the_deploy_waits_on_the_archive():
+    # A failed compression or upload must never hold back the site.
+    for job in ("deploy", "deploy-retry", "deploy-complete"):
+        assert "publish-radar-archive" not in str(JOBS[job].get("needs", ""))
+    assert JOBS["publish-radar-archive"]["needs"] == "deploy-complete"
+    build_steps = {step.get("name"): step for step in JOBS["build"]["steps"]}
+    for name in (
+        "Compress the full corpus for its Release",
+        "Upload the compressed corpus for publishing",
+    ):
+        assert build_steps[name]["continue-on-error"] is True
+
+
+def _publish(tmp_path, *, release_exists, current_digest):
+    out = tmp_path / "radar-archive"
+    archive_script.build_archive(_corpus(tmp_path), out)
+    digest = "sha256:" + (out / "radar.json.gz.sha256").read_text().split()[0]
+    mock = tmp_path / "bin" / "gh"
+    mock.parent.mkdir()
+    mock.write_text(
+        "#!/usr/bin/env python3\n"
+        "import json, os, sys\n"
+        "from pathlib import Path\n"
+        "args = sys.argv[1:]\n"
+        "with Path(os.environ['CALLS']).open('a') as f:\n"
+        "    f.write(json.dumps(args) + '\\n')\n"
+        "if args[:2] == ['release', 'view'] and '--json' in args:\n"
+        "    print(os.environ['ASSETS'])\n"
+        "elif args[:2] == ['release', 'view']:\n"
+        "    raise SystemExit(0 if os.environ['EXISTS'] == '1' else 1)\n"
+        "elif args[:2] not in (['release', 'create'], ['release', 'upload']):\n"
+        "    raise SystemExit('unexpected gh command')\n"
+    )
+    mock.chmod(0o755)
+    assets = (
+        [{"name": "radar.json.gz", "state": "uploaded", "digest": current_digest(digest)}]
+        if release_exists
+        else []
+    )
+    calls = tmp_path / "calls"
+    script = JOBS["publish-radar-archive"]["steps"][-1]["run"]
+    subprocess.run(
+        ["bash", "-e", "-o", "pipefail", "-c", script],
+        cwd=tmp_path,
+        check=True,
+        env={
+            **os.environ,
+            "PATH": f"{mock.parent}:{os.environ['PATH']}",
+            "GITHUB_REPOSITORY": "example/radar",
+            "GITHUB_SHA": "abc123",
+            "CALLS": str(calls),
+            "EXISTS": "1" if release_exists else "0",
+            "ASSETS": json.dumps({"assets": assets}),
+        },
+    )
+    return [json.loads(line) for line in calls.read_text().splitlines()]
+
+
+def _verbs(calls):
+    return [call[1] for call in calls if call[1] in ("create", "upload")]
+
+
+@pytest.mark.parametrize(
+    ("release_exists", "current_digest", "expected"),
+    [
+        (False, lambda digest: None, ["create", "upload"]),
+        (True, lambda digest: "sha256:" + "0" * 64, ["upload"]),
+        (True, lambda digest: digest, []),
+    ],
+    ids=["first-publish", "changed-corpus", "unchanged-corpus"],
+)
+def test_the_publish_step_uploads_only_a_changed_archive(
+    tmp_path, release_exists, current_digest, expected
+):
+    calls = _publish(tmp_path, release_exists=release_exists, current_digest=current_digest)
+
+    assert _verbs(calls) == expected
+    for call in calls:
+        if call[1] == "create":
+            assert "--latest=false" in call
+        if call[1] == "upload":
+            assert call[2] == "radar-archive"
+            assert "radar-archive/radar.json.gz" in call
+            assert "radar-archive/radar.json.gz.sha256" in call
+            assert "--clobber" in call
