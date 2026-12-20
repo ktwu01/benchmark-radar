@@ -16,10 +16,12 @@ follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License of your contribution
 
-Code you contribute is licensed under the [MIT License](LICENSE). Data you
-contribute (model cards, benchmarks, scores, catalog records) is licensed
-under the [Benchmark Radar Data Terms](LICENSE-CONTENT.md). By opening a PR,
-you also allow Koutian Wu to license that data to others, including for
+Web UI code you contribute under `site/` is licensed under
+[GNU AGPL-3.0-only](site/LICENSE). Other software you contribute (pipeline,
+CLI, query service, generators) is licensed under the [MIT License](LICENSE).
+Data you contribute (model cards, benchmarks, scores, catalog records) is
+licensed under the [Benchmark Radar Data Terms](LICENSE-CONTENT.md). By opening
+a PR, you also allow Koutian Wu to license that data to others, including for
 commercial use. Do not add data you are not allowed to share on these terms.
 
 ## Before you start a PR
