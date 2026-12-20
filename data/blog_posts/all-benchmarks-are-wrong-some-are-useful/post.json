@@ -1,0 +1,51 @@
+{
+  "title": "All Benchmarks Are Wrong, Some Are Useful",
+  "title_zh": "所有基准都是错的，但有些有用",
+  "description": "Every benchmark score is a simplified model of a capability, so it is wrong somewhere. Using Brando Miranda's Stanford defense (Putnam-AXIOM, VeriBench, CertJudge) alongside Benchmarks' First Exam, this post separates a benchmark's ceiling from its validity under that ceiling, gives a five-question check card, and applies the same test to BFE's own labeller.",
+  "published": "2026-12-19",
+  "tags": [
+    "AI benchmarks",
+    "construct validity",
+    "evaluation",
+    "Benchmarks' First Exam",
+    "LLM judges"
+  ],
+  "sources": [
+    {
+      "title": "Brando Miranda, Beyond Benchmark Scores: Toward Trustworthy AI Evaluation in Mathematical Reasoning, Code Verification, and LLM Judges (Stanford CS PhD Defense Slides, 2026-12-10; deposited 2026-12-14)",
+      "url": "https://doi.org/10.25740/qs076nf2423"
+    },
+    {
+      "title": "Brando Miranda, Stanford CS PhD defense recording and audience Q&A (2026-12-10)",
+      "url": "https://youtu.be/TQZpOc5WwTE"
+    },
+    {
+      "title": "Gulati, Miranda, Chen, Xia, Fronsdal, Dumont, Obbad, and Koyejo, Putnam-AXIOM: A Functional & Static Benchmark for Measuring Higher Level Mathematical Reasoning in LLMs (ICML 2025; arXiv:2508.08292v3, 2026-12-07)",
+      "url": "https://arxiv.org/abs/2508.08292"
+    },
+    {
+      "title": "Wu and Shang (2026), Benchmarks' First Exam: 13 Levels of AI Benchmarks (arXiv:2612.02337v2, 2026-12-07)",
+      "url": "https://arxiv.org/abs/2612.02337"
+    },
+    {
+      "title": "Wu et al. (2026), Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation (arXiv:2609.11115)",
+      "url": "https://arxiv.org/abs/2609.11115"
+    },
+    {
+      "title": "George E. P. Box (1976), Science and Statistics, Journal of the American Statistical Association 71(356): 791-799",
+      "url": "https://doi.org/10.1080/01621459.1976.10480949"
+    },
+    {
+      "title": "George E. P. Box (1979), Robustness in the Strategy of Scientific Model Building, in Robustness in Statistics, Academic Press, pp. 201-236",
+      "url": "https://doi.org/10.1016/B978-0-12-438150-6.50018-2"
+    },
+    {
+      "title": "Hamel Husain and Antaripa Saha (2026), Lies, Damned Lies, and AI Benchmarks (X article, 2026-12-17)",
+      "url": "https://x.com/HamelHusain/status/2133598108437316080"
+    },
+    {
+      "title": "Benchmark Radar issue #1566: Paper study proposal for a human audit of the Band 4 count (L9 to L12) in Benchmarks' First Exam",
+      "url": "https://github.com/ktwu01/benchmark-radar/issues/1566"
+    }
+  ]
+}
