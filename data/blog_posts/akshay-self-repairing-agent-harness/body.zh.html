@@ -1,0 +1,38 @@
+<p><em>原作者：Akshay Pachaar（<a href="https://x.com/akshay_pachaar">@akshay_pachaar</a>，Daily Dose of Data Science 联合创始人）。来源：<a href="https://x.com/akshay_pachaar/status/2064051835636498924">他的 X 长文《Your Agent Harness Should Repair Itself》</a>（你的 Agent 外壳应该自我修复），2026 年 6 月 8 日。<strong>赞助声明：</strong>原文末尾明确致谢 Comet ML 赞助本期内容。本文为我们的转述与摘要，并非原文复制，并附我们对 Opik 代码仓库的核对。切换到 English 可阅读英文版。</em></p>
+<p><strong>核心论点：</strong>当 AI agent 在生产环境出错时，大多数可观测性工具只做到展示调用链（span tree）、延迟和 token 成本就停下了。真正解决问题的工作——查清为什么坏、写补丁、验证修复、锁成回归测试——全靠人工，而且每次模型升级都会把这套手工流程重新打开。Pachaar 以 Comet ML 开源的 <a href="https://github.com/comet-ml/opik">Opik</a> 为例，介绍了一套四层架构如何尝试把“追踪到修复”的闭环自动化。<strong>我们的核对：</strong>仓库开源状态、Apache-2.0 协议、一键自托管脚本与星标增长均属实；但原文属于赞助架构介绍，没有给出修复成功率或评审可靠性的评测数据。</p>
+<h2>为什么只给 Trace 的可观测性不够用</h2>
+<p>Pachaar 把生产排障拆成四个环节：</p>
+<ul>
+<li><strong>“发生了什么”</strong>——现有追踪看板已经覆盖。</li>
+<li><strong>“为什么发生”</strong>——靠人逐条翻看 span。</li>
+<li><strong>“怎么修”</strong>——靠人手改提示词或代码。</li>
+<li><strong>“保证以后不再坏”</strong>——靠人手写回归测试。</li>
+</ul>
+<p>随着模型更新不断带来新失效模式、agent 外壳（提示词、工具和检查层）越来越复杂，纯靠人力跟进的排障成本很快会失控。</p>
+<h2>原文介绍的 Opik 四层闭环</h2>
+<p>文章将四个模块连成一条飞轮——<em>追踪 Trace → Ollie 诊断 → Ollie 提修复 diff → 人工审批并在沙箱复测 → 失败案例锁入测试套件</em>：</p>
+<ol>
+<li><strong>第一层：Tracing（追踪）。</strong>用 <code>@opik.track</code> 装饰器自动记录每次模型调用、工具调用和检索步骤，同时保存当时生效的 agent 配置以便复现。原文称开箱支持 LangGraph、CrewAI 及 50 多个框架。</li>
+<li><strong>第二层：Ollie（内置编码 agent）。</strong>无代码权限时，Ollie 可读取完整 span 树解释失败因果链；在项目根目录运行 <code>opik connect</code> 后，它可以读取源码、定位出问题的代码行并提出 diff。改动必须经过开发者明确批准才会生效，随后 Ollie 用原失败输入重跑 agent，流式对比新旧 trace，并把原故障锁成回归用例。</li>
+<li><strong>第三层：Test Suites（测试套件）。</strong>不强求先建标注数据集和浮点指标，而是通过 <code>opik.TestSuite</code> 用自然语言写断言（例如“回复必须包含具体交易细节，而不仅仅是数量”），底层由 Opik 转成 LLM-as-a-judge 的通过/失败检查。每次修完的生产故障都会自动沉淀为新测试。</li>
+<li><strong>第四层：Agent Sandbox（智能体沙箱）。</strong>区别于只改单次提示词的 playground，沙箱在界面里端到端运行完整接入追踪的 agent 图；工程师、PM、领域专家和 QA 可以在不碰 git 的情况下切换提示词、模型或工具，直接看整棵调用链变化，并将通过的 Blueprint 推送至预发环境。</li>
+</ol>
+<p>文章还提到包含 6 种算法的 Agent Optimizer，以及三条命令即可自托管（<code>git clone https://github.com/comet-ml/opik</code>、<code>cd opik</code>、<code>./opik.sh</code>）。</p>
+<h2>我们核对了什么，以及证据停在哪里</h2>
+<table>
+<thead><tr><th>原文说法</th><th>核对方式（2026-12-19）</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>GitHub 全栈开源，星标超过 19.3K（2026 年 6 月）</td><td>通过 GitHub API 查看 <a href="https://github.com/comet-ml/opik">comet-ml/opik</a></td><td>属实：Apache-2.0 协议，持续活跃维护，2026-12-19 星标为 23,673（与半年前 19.3K+ 一致）。</td></tr>
+<tr><td>通过 <code>./opik.sh</code> 自托管启动</td><td>查看仓库根目录文件列表</td><td>根目录确实存在 <code>opik.sh</code>（以及 <code>opik.ps1</code>）。我们未在本地实际启动部署。</td></tr>
+<tr><td>Ollie 能准确诊断并提出有效修复，测试套件可稳定拦住回归</td><td>原文内容</td><td><strong>无基准测试数据：</strong>文中未报告根因定位准确率、补丁采纳率、误报率或与其他平台的横向对比。</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>赞助内容，而非独立评测。</strong>原文章尾明确写明本期由 Comet ML 赞助。</li>
+<li><strong>“自我修复”仍以人工审批为闸门。</strong>Ollie 提出的每份代码 diff 都需要开发者手动确认——这对生产安全很合理，但说明它是人工把关的半自动闭环，而非全自动自愈。</li>
+<li><strong>自然语言断言同样受限于 LLM 评审。</strong>把英文/中文规则转成自动通过/失败降低了写测试的门槛，但若缺少人工校准或确定性代码断言，评审漂移与偏差依然存在。</li>
+</ul>
+<h2>对关注基准测试的读者意味着什么</h2>
+<p>以下是我们的解读，不是原作者的观点。这篇文章反映了评测工具正在从“静态看日志的看板”转向“由 trace 驱动评测与修复的主动闭环”——可以对照阅读 <a href="/blog/zh/braintrust-observability-agent/">Braintrust 的“可观测性 Agent”路线</a> 与 <a href="/blog/zh/warp-agent-evals/">Warp 基于历史 PR 和 trace 搭建评测集的实践</a>。</p>
+<p>把每一次生产故障锁进回归测试，本质上是在围绕真实流量生长出一套私有、动态的基准测试。对落地团队而言，这往往比公开榜单更能指导迭代；但私有回归集和公开基准回答的是不同问题——前者确保<em>你的</em>外壳不再重复昨天的错，而公开基准仍是跨团队透明比较模型能力的基础。</p>
+<p><em>原作者：Akshay Pachaar（@akshay_pachaar），Comet ML 赞助。来源：<a href="https://x.com/akshay_pachaar/status/2064051835636498924">https://x.com/akshay_pachaar/status/2064051835636498924</a>。</em></p>

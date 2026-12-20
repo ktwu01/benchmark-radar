@@ -152,7 +152,11 @@ jobs:
           # last run. Never ran in CI before, which is how the registry drifted
           # to 357 models against models.json's 355 and nothing noticed.
           python scripts/build_logo_registry.py
-          pytest -q
+          # Across every CPU the runner has (#1660). On one, the suite took
+          # about 18 of the build's 21-27 minutes against the 30-minute limit;
+          # the tests only read the built tree and write under tmp_path, so
+          # they run side by side. Every test still has to pass to deploy.
+          pytest -q -n auto
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
