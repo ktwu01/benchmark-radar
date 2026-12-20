@@ -1,15 +1,17 @@
 name: Send email brief
 
-# Issue #977. Once a day, after the radar run has recorded the day's snapshot
-# and Deploy Dashboard has published its brief, send that brief to the Kit
-# subscribers. Setup and recovery: docs/kit-email.md.
+# Issues #977, #979. Once a day, after the radar run has recorded the day's
+# snapshot and Deploy Dashboard has published its brief, send the daily brief
+# to Daily subscribers. On Mondays, also send the 7-day weekly roundup to
+# Weekly subscribers through the same send path and duplicate guard.
+# Setup and recovery: docs/kit-email.md.
 
 on:
   # GitHub starts the 05:00 UTC radar cron 8 to 11 hours late, so a fixed
   # morning cron raced it and failed when it won (2026-12-01). Each finished
   # deploy starts this run instead. A deploy whose commit has no snapshot for
-  # the day stops before the live check, and the email/<date> tag turns every
-  # deploy after the send into a no-op.
+  # the day stops before the live check, and the email/<date> (and Monday
+  # email/weekly/<date>) tags turn every deploy after the send into a no-op.
   workflow_run:
     workflows: [Deploy Dashboard]
     types: [completed]
@@ -24,6 +26,12 @@ on:
         description: Brief date (YYYY-MM-DD). Empty means today in UTC.
         required: false
         type: string
+      cadence:
+        description: daily sends one day's brief; weekly sends the 7-day roundup
+        required: true
+        type: choice
+        options: [daily, weekly]
+        default: daily
       mode:
         description: preview renders only; draft saves to Kit; send schedules it
         required: true
@@ -40,7 +48,7 @@ permissions:
   contents: read
 
 jobs:
-  send:
+  plan:
     # Live sends only from the default branch's own code.
     # A failed Deploy Dashboard run can still have published the site: its
     # CLI-data, Hugging Face and card jobs fail on their own. The live check
@@ -50,31 +58,28 @@ jobs:
       (github.event_name != 'workflow_run' ||
        contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion))
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     permissions:
-      # Pushing the email/<date> tag is the record that a day was sent.
-      contents: write
+      contents: read
       # Reads the triggering deploy's job results.
       actions: read
+    outputs:
+      day: ${{ steps.plan.outputs.day }}
+      mode: ${{ steps.plan.outputs.mode }}
+      cadences: ${{ steps.plan.outputs.cadences }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The deploy's own commit, so the snapshot check below sees what that
           # deploy published and not a newer main that is still deploying.
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-          # The write token stays out of .git/config, so `pip install` never
-          # runs next to it; only the tag step receives it.
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: python -m pip install -e .
 
-      - name: Choose the date and mode
+      - name: Choose the date, cadence and mode
         id: plan
         env:
           INPUT_DATE: ${{ inputs.date }}
+          INPUT_CADENCE: ${{ inputs.cadence }}
           INPUT_MODE: ${{ inputs.mode }}
           DEPLOY_RUN_ID: ${{ github.event.workflow_run.id }}
           GH_TOKEN: ${{ github.token }}
@@ -130,14 +135,54 @@ jobs:
               fi
             fi
           fi
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            cadence="${INPUT_CADENCE:-daily}"
+            case "$cadence" in daily|weekly) ;; *)
+              echo "::error::unknown cadence: $cadence"; exit 1 ;;
+            esac
+            cadences="[\"${cadence}\"]"
+          elif [ "$(date -u -d "$day" +%u)" -eq 1 ]; then
+            # On Mondays, send the daily brief to Daily and the 7-day roundup to Weekly.
+            cadences='["daily", "weekly"]'
+          else
+            cadences='["daily"]'
+          fi
           echo "day=$day" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
-          echo "Brief $day, mode $mode"
+          echo "cadences=$cadences" >> "$GITHUB_OUTPUT"
+          echo "Brief $day, mode $mode, cadences $cadences"
+
+  send:
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.mode != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      # Daily and weekly sends are independent: a weekly fault must not cancel
+      # the daily send, and running one at a time keeps git tag pushes serial.
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        cadence: ${{ fromJSON(needs.plan.outputs.cadences || '["daily"]') }}
+    permissions:
+      # Pushing the email/<date> or email/weekly/<date> tag records the send.
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # The write token stays out of .git/config, so `pip install` never
+          # runs next to it; only the tag step receives it.
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -e .
 
       - name: Require the brief to be live on the site
-        if: steps.plan.outputs.mode != 'off'
         env:
-          DAY: ${{ steps.plan.outputs.day }}
+          DAY: ${{ needs.plan.outputs.day }}
         run: |
           set -euo pipefail
           url="https://benchmark-radar.org/blog/${DAY}/"
@@ -156,30 +201,39 @@ jobs:
           exit 1
 
       - name: Render and check everything except the send
-        if: steps.plan.outputs.mode != 'off'
         env:
-          DAY: ${{ steps.plan.outputs.day }}
-          MODE: ${{ steps.plan.outputs.mode }}
-          KIT_API_KEY: ${{ steps.plan.outputs.mode != 'preview' && secrets.KIT_API_KEY || '' }}
+          DAY: ${{ needs.plan.outputs.day }}
+          CADENCE: ${{ matrix.cadence }}
+          MODE: ${{ needs.plan.outputs.mode }}
+          KIT_API_KEY: ${{ needs.plan.outputs.mode != 'preview' && secrets.KIT_API_KEY || '' }}
           KIT_DAILY_SEGMENT_ID: ${{ vars.KIT_DAILY_SEGMENT_ID }}
           KIT_WEEKLY_SEGMENT_ID: ${{ vars.KIT_WEEKLY_SEGMENT_ID }}
-        run: python -m benchmark_radar.email_brief --date "$DAY" --mode "$MODE" --out email.html --preflight
+        run: >-
+          python -m benchmark_radar.email_brief
+          --date "$DAY" --cadence "$CADENCE" --mode "$MODE"
+          --out "email-${CADENCE}.html" --preflight
 
-      - name: Record the day, or skip a day already recorded
-        if: steps.plan.outputs.mode == 'send'
+      - name: Record the send, or skip one already recorded
+        if: needs.plan.outputs.mode == 'send'
         id: ledger
         env:
-          DAY: ${{ steps.plan.outputs.day }}
+          DAY: ${{ needs.plan.outputs.day }}
+          CADENCE: ${{ matrix.cadence }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           remote="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
-          tag="refs/tags/email/${DAY}"
+          if [ "$CADENCE" = "weekly" ]; then
+            tag_name="email/weekly/${DAY}"
+          else
+            tag_name="email/${DAY}"
+          fi
+          tag="refs/tags/${tag_name}"
           ls_code=0
           git ls-remote --exit-code --tags "$remote" "$tag" >/dev/null || ls_code=$?
           if [ "$ls_code" -eq 0 ]; then
-            echo "email/${DAY} exists: this day was sent or its send is unresolved. Skipping."
+            echo "${tag_name} exists: this send was recorded or is unresolved. Skipping."
             echo "sent=true" >> "$GITHUB_OUTPUT"
             exit 0
           elif [ "$ls_code" -ne 2 ]; then
@@ -187,32 +241,36 @@ jobs:
             exit 1
           fi
           # The tag goes up before Kit is called. If the call then fails or its
-          # answer is lost, the day stays blocked until someone checks Kit and
-          # deletes the tag, so one day can be missed but never mailed twice.
+          # answer is lost, the send stays blocked until someone checks Kit and
+          # deletes the tag, so one send can be missed but never mailed twice.
           # Only a push that reports a new tag counts: "up to date" means
           # another run got there first.
-          git tag "email/${DAY}"
+          git tag "$tag_name"
           result="$(git push --porcelain "$remote" "${tag}:${tag}" 2>&1 || true)"
           if ! grep -q "^\*[[:space:]]*${tag}:${tag}" <<< "$result"; then
-            echo "::error::email/${DAY} was not newly created; nothing was sent"
+            echo "::error::${tag_name} was not newly created; nothing was sent"
             exit 1
           fi
           echo "sent=false" >> "$GITHUB_OUTPUT"
 
       - name: Send or save to Kit
-        if: (steps.plan.outputs.mode == 'draft') || (steps.plan.outputs.mode == 'send' && steps.ledger.outputs.sent == 'false')
+        if: (needs.plan.outputs.mode == 'draft') || (needs.plan.outputs.mode == 'send' && steps.ledger.outputs.sent == 'false')
         env:
-          DAY: ${{ steps.plan.outputs.day }}
-          MODE: ${{ steps.plan.outputs.mode }}
+          DAY: ${{ needs.plan.outputs.day }}
+          CADENCE: ${{ matrix.cadence }}
+          MODE: ${{ needs.plan.outputs.mode }}
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           KIT_DAILY_SEGMENT_ID: ${{ vars.KIT_DAILY_SEGMENT_ID }}
           KIT_WEEKLY_SEGMENT_ID: ${{ vars.KIT_WEEKLY_SEGMENT_ID }}
-        run: python -m benchmark_radar.email_brief --date "$DAY" --mode "$MODE" --out email.html
+        run: >-
+          python -m benchmark_radar.email_brief
+          --date "$DAY" --cadence "$CADENCE" --mode "$MODE"
+          --out "email-${CADENCE}.html"
 
       - name: Keep the rendered email
-        if: always() && steps.plan.outputs.mode != 'off'
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: email-${{ steps.plan.outputs.day }}
-          path: email.html
+          name: email-${{ matrix.cadence }}-${{ needs.plan.outputs.day }}
+          path: email-${{ matrix.cadence }}.html
           if-no-files-found: ignore

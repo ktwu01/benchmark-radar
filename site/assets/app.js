@@ -650,7 +650,7 @@ const I18N = {
     Daily: "每天",
     "the latest each day": "每天最新动态",
     Weekly: "每周",
-    "every Monday": "每周一",
+    "Monday roundup: 7 daily briefs and most-cited new benchmarks": "周一汇总：过去 7 天简报与最多引用的新 benchmark",
     "Download the dataset": "下载数据集",
     "Command-line tool": "命令行工具",
     "RSS feed": "RSS 订阅",

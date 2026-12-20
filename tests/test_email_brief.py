@@ -1,4 +1,4 @@
-"""The daily email: what it renders, who it goes to, and when it refuses (issue #977)."""
+"""Daily and weekly emails: what they render, who they reach, and when they refuse (#977, #979)."""
 
 from __future__ import annotations
 
@@ -18,7 +18,9 @@ from benchmark_radar.email_brief import (
     broadcast_body,
     check_segments,
     create_broadcast,
+    most_cited_new_benchmarks,
     render_email,
+    render_weekly_email,
     segment_ids_for,
 )
 
@@ -56,13 +58,17 @@ def test_a_day_without_briefing_bullets_is_not_sent():
         render_email(_snapshot(bullets=[" ", ""]))
 
 
-@pytest.mark.parametrize(
-    ("day", "expected"),
-    [("2026-10-26", [11, 22]), ("2026-10-27", [11]), ("2026-11-01", [11])],
-)
-def test_weekly_subscribers_get_only_mondays_brief(day, expected):
-    # 2026-10-26 is a Monday; the Weekly segment rides along only then (#979).
-    assert segment_ids_for(day, 11, 22) == expected
+@pytest.mark.parametrize("day", ["2026-10-26", "2026-10-27", "2026-11-01"])
+def test_daily_and_weekly_cadences_target_only_their_own_segments(day):
+    # 2026-10-26 is a Monday: Weekly no longer receives Monday's daily brief (#979).
+    assert segment_ids_for(day, 11, 22) == [11]
+    assert segment_ids_for(day, 11, 22, cadence="daily") == [11]
+    assert segment_ids_for(day, 11, 22, cadence="weekly") == [22]
+
+
+def test_unknown_cadence_is_refused():
+    with pytest.raises(EmailError, match="unsupported email cadence"):
+        segment_ids_for("2026-10-26", 11, 22, cadence="monthly")
 
 
 def test_one_segment_id_for_both_cadences_is_refused():
@@ -202,9 +208,18 @@ def test_the_workflow_records_the_day_before_it_calls_kit():
     assert "github.ref == 'refs/heads/main'" in workflow
     # The key reaches only the two steps that call Kit, and a preview gets none.
     assert workflow.count("secrets.KIT_API_KEY") == 2
-    assert "steps.plan.outputs.mode != 'preview' && secrets.KIT_API_KEY || ''" in workflow
-    # Manual runs default to a preview that touches nothing.
+    assert "needs.plan.outputs.mode != 'preview' && secrets.KIT_API_KEY || ''" in workflow
+    # Manual runs default to a preview of the daily brief, and can select weekly.
+    assert re.search(r"options: \[daily, weekly\]\n\s+default: daily", workflow)
     assert re.search(r"options: \[preview, draft, send\]\n\s+default: preview", workflow)
+    # Mondays schedule both cadences through the same send job; other days run daily only.
+    assert 'cadences=\'["daily", "weekly"]\'' in workflow
+    assert "cadences='[\"daily\"]'" in workflow
+    # Daily and weekly use distinct tags so neither blocks or duplicates the other.
+    assert 'tag_name="email/weekly/${DAY}"' in workflow
+    assert 'tag_name="email/${DAY}"' in workflow
+    assert "fail-fast: false" in workflow
+    assert "max-parallel: 1" in workflow
 
 
 def test_preflight_checks_segments_but_never_creates_a_broadcast(tmp_path, monkeypatch):
@@ -335,3 +350,200 @@ def test_preview_with_lang_zh_links_the_chinese_page(tmp_path, monkeypatch):
     args = ["--date", "2026-10-26", "--snapshots", str(snapshots), "--out", str(out)]
     assert email_brief.main([*args, "--lang", "zh"]) == 0
     assert "/blog/zh/2026-10-26/" in out.read_text(encoding="utf-8")
+
+
+# --- Weekly roundup (issue #979) --------------------------------------------
+
+
+def test_weekly_roundup_for_fixed_committed_week_has_seven_days_and_most_cited_section(
+    tmp_path, monkeypatch
+):
+    """Render the real committed week 2026-12-08..2026-12-14 without Kit secrets."""
+    monkeypatch.delenv("KIT_API_KEY", raising=False)
+    monkeypatch.setattr(email_brief, "_kit", lambda *a, **k: pytest.fail("Kit was called"))
+    out = tmp_path / "weekly.html"
+    code = email_brief.main(
+        ["--date", "2026-12-14", "--cadence", "weekly", "--mode", "preview", "--out", str(out)]
+    )
+    assert code == 0
+    rendered = out.read_text(encoding="utf-8")
+
+    # Seven day lines in chronological order, each linking /blog/<date>/ with a lead finding.
+    expected_days = [f"2026-12-{day:02d}" for day in range(8, 15)]
+    ul_match = re.search(r"<ul[^>]*>(.*?)</ul>", rendered, re.S)
+    assert ul_match is not None
+    day_items = re.findall(r"<li[^>]*>(.*?)</li>", ul_match.group(1), re.S)
+    assert len(day_items) == 7
+    for day, item in zip(expected_days, day_items, strict=True):
+        assert f'href="https://benchmark-radar.org/blog/{day}/"' in item
+        # Each line carries a non-empty lead finding beyond the date link.
+        plain = html.unescape(re.sub(r"<[^>]+>", "", item)).strip()
+        assert ":" in plain and len(plain.split(":", 1)[1].strip()) > 20
+
+    # Most-cited new benchmarks section: an ordered list of linked new releases
+    # with citation counts and links back to the day's brief.
+    headings = re.findall(r"<h2[^>]*>(.*?)</h2>", rendered)
+    assert len(headings) == 2
+    ol_match = re.search(r"<ol[^>]*>(.*?)</ol>", rendered, re.S)
+    assert ol_match is not None
+    bench_items = re.findall(r"<li[^>]*>(.*?)</li>", ol_match.group(1), re.S)
+    assert 1 <= len(bench_items) <= 5
+    for item in bench_items:
+        urls = re.findall(r'href="(https?://[^"]+)"', item)
+        assert len(urls) >= 2
+        assert any("/blog/2026-12-" in url for url in urls)
+        assert re.search(r"\d+", html.unescape(re.sub(r"<[^>]+>", "", item)))
+
+    # Archive link present; Kit's template supplies unsubscribe and postal address once.
+    assert 'href="https://benchmark-radar.org/blog/"' in rendered
+    assert "unsubscribe_url" not in rendered
+    assert "{{ address }}" not in rendered
+
+
+def test_most_cited_new_benchmarks_filters_prior_updates_and_tool_releases():
+    def ev(
+        url: str, title: str, *, source: str = "arXiv", kind: str = "released", score: float = 50
+    ):
+        return {
+            "source": source,
+            "source_id": url,
+            "title": title,
+            "url": url,
+            "published_at": "2026-12-08T00:00:00Z",
+            "event_kind": kind,
+            "categories": [],
+            "metrics": {},
+            "total_score": score,
+        }
+
+    old_url = "https://arxiv.org/abs/2612.00001"
+    old_doi = "https://doi.org/10.48550/arxiv.2612.00001"
+    top_url = "https://arxiv.org/abs/2612.10001"
+    second_url = "https://arxiv.org/abs/2612.10002"
+    gh_release_url = "https://github.com/org/tool/releases/tag/v1.0"
+    updated_url = "https://zenodo.org/records/999"
+
+    prior_day = _snapshot("2026-12-07")
+    prior_day["evidence_items"] = [ev(old_url, "OldBench")]
+
+    day1 = _snapshot("2026-12-08")
+    day1["evidence_items"] = [
+        ev(old_doi, "OldBench"),
+        ev(top_url, "TopBench", score=60),
+        ev(second_url, "SecondBench", score=90),
+        ev(gh_release_url, "Release v1.0", source="GitHub Release"),
+        ev(updated_url, "UpdatedBench", source="Zenodo", kind="updated"),
+    ]
+    day1["briefing"]["citations"] = [
+        {"id": "E001", "title": "OldBench", "url": old_doi, "source": "DataCite"},
+        {"id": "E002", "title": "TopBench", "url": top_url, "source": "arXiv"},
+        {"id": "E003", "title": "SecondBench", "url": second_url, "source": "arXiv"},
+        {"id": "E004", "title": "Release v1.0", "url": gh_release_url, "source": "GitHub Release"},
+        {"id": "E005", "title": "UpdatedBench", "url": updated_url, "source": "Zenodo"},
+    ]
+    day1["questions"] = {
+        "groups": [
+            {
+                "title": "What arrived",
+                "answers": [
+                    {
+                        # Duplicate URL in the same answer counts once.
+                        "cited_evidence": [
+                            {"url": top_url, "title": "TopBench", "source": "arXiv"},
+                            {"url": top_url, "title": "TopBench", "source": "arXiv"},
+                            {"url": old_doi, "title": "OldBench", "source": "DataCite"},
+                        ]
+                    },
+                    {
+                        "cited_evidence": [
+                            {"url": top_url, "title": "TopBench", "source": "arXiv"},
+                        ]
+                    },
+                ],
+            }
+        ]
+    }
+
+    day2 = _snapshot("2026-12-10")
+    day2["evidence_items"] = [
+        ev(top_url, "TopBench", kind="updated", score=65),
+        ev(updated_url, "UpdatedBench", source="Zenodo", kind="updated"),
+    ]
+    day2["briefing"]["citations"] = [
+        {"id": "E001", "title": "TopBench", "url": top_url, "source": "arXiv"},
+        {"id": "E002", "title": "UpdatedBench", "url": updated_url, "source": "Zenodo"},
+    ]
+
+    ranked, total = most_cited_new_benchmarks(
+        [prior_day, day1, day2], start_day="2026-12-08", end_day="2026-12-14", limit=5
+    )
+    assert total == 2
+    assert [entry.title for entry in ranked] == ["TopBench", "SecondBench"]
+    # Includes the Day 3 citation to TopBench even though that sighting was marked updated.
+    assert ranked[0].citations == 4
+    assert ranked[1].citations == 1
+
+
+def test_weekly_roundup_omits_missing_days_and_fails_when_end_day_is_absent():
+    days = [_snapshot("2026-12-08"), _snapshot("2026-12-10"), _snapshot("2026-12-14")]
+    brief = render_weekly_email(days, "2026-12-14")
+    assert brief.cadence == "weekly"
+    assert "/blog/2026-12-08/" in brief.html
+    assert "/blog/2026-12-10/" in brief.html
+    assert "/blog/2026-12-14/" in brief.html
+    assert "/blog/2026-12-09/" not in brief.html
+
+    with pytest.raises(EmailError, match="no committed snapshot"):
+        render_weekly_email(days, "2026-12-13")
+
+
+def test_weekly_preflight_targets_only_weekly_segment_and_never_posts(tmp_path, monkeypatch):
+    snapshots = _write_snapshot(tmp_path)
+    day = json.loads(next(snapshots.glob("*.json")).read_text(encoding="utf-8"))["date"]
+    monkeypatch.setenv("KIT_API_KEY", "key")
+    monkeypatch.setenv("KIT_DAILY_SEGMENT_ID", "11")
+    monkeypatch.setenv("KIT_WEEKLY_SEGMENT_ID", "22")
+    calls = _fake_kit(
+        monkeypatch,
+        [
+            {
+                "segments": [{"id": 11, "name": "Daily"}, {"id": 22, "name": "Weekly"}],
+                "pagination": {"has_next_page": False},
+            }
+        ],
+    )
+    out = tmp_path / "weekly.html"
+    args = [
+        "--date",
+        day,
+        "--cadence",
+        "weekly",
+        "--snapshots",
+        str(snapshots),
+        "--out",
+        str(out),
+        "--mode",
+        "send",
+        "--preflight",
+    ]
+    assert email_brief.main(args) == 0
+    assert [method for method, _, _ in calls] == ["GET"]
+
+    brief = render_weekly_email([_snapshot(day)], day)
+    body = broadcast_body(brief, segment_ids_for(day, 11, 22, cadence="weekly"), send_at=None)
+    assert body["subscriber_filter"] == [{"any": [{"type": "segment", "ids": [22]}]}]
+    assert "Weekly roundup" in body["description"]
+
+
+def test_weekly_chinese_roundup_links_zh_pages_and_refuses_missing_zh():
+    days = [_snapshot("2026-12-13"), _snapshot("2026-12-14")]
+    brief = render_weekly_email(days, "2026-12-14", lang="zh")
+    assert "/blog/zh/2026-12-13/" in brief.html
+    assert "/blog/zh/2026-12-14/" in brief.html
+    assert "第一条发现。" in brief.html
+    assert "First &lt;finding&gt;" not in brief.html
+
+    missing_zh = _snapshot("2026-12-14")
+    del missing_zh["briefing"]["bullets_zh"]
+    with pytest.raises(EmailError, match="bullets_zh"):
+        render_weekly_email([_snapshot("2026-12-13"), missing_zh], "2026-12-14", lang="zh")
