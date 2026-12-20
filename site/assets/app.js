@@ -640,6 +640,7 @@ const I18N = {
     Trend: "趋势",
     Explore: "探索",
     Blog: "博客",
+    "Bench Book": "评测书",
     Talks: "演讲",
     Media: "媒体报道",
     "Get benchmark updates by email": "通过邮件获取 benchmark 更新",
