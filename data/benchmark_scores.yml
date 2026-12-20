@@ -711,6 +711,12 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: artifactbench
+    metric: mrr
+    direction: higher_is_better
+    unit: score
+    min_score: 0
+    max_score: 1
   - benchmark_id: persona_cua_bench
     metric: task_completion
     direction: higher_is_better
@@ -31969,3 +31975,223 @@ results:
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
     cohort: "Table 6 reasoning type: Mixed (ReClor + LogiQA 2.0, 20% sample)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Adamic-Adar"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.005
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Matrix-Factorization"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.052
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Katz"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.198
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Jina-v2-reranker"
+    organization: Jina AI
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.141
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "Jina-v2+graph"
+    organization: Jina AI
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.246
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "BUDDY-style"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.281
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "NeoGNN-style"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.278
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "NCN"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.297
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "NCNC"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.309
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Transductive split: edge-level 80/20, seed 42, every node seen in training; link ranking per test dataset over its positive test models and every model not a known positive for it (about 10^4 candidates, full negatives, no sampling); MRR, Table 2"
+    model: "GATv2Conv"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.299
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Transductive"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Adamic-Adar"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.008
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Matrix-Factorization"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.001
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Katz"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.004
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Jina-v2-reranker"
+    organization: Jina AI
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.144
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "Jina-v2+graph"
+    organization: Jina AI
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.138
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "BUDDY-style"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.163
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "NeoGNN-style"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.194
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "NCN"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.165
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "NCNC"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.173
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: artifactbench
+    instrument: artifactbench_link_ranking
+    protocol: "Inductive split: 80/20 with test models held out of training; link ranking per test dataset over its positive test models and every model not a known positive for it (full negatives, no sampling); MRR, Table 2"
+    model: "GATv2Conv"
+    organization: ArtifactBench authors
+    source_id: artifactbench_paper_2605_16902v2
+    reported_at: 2026-08-09
+    value: 0.181
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Table 2 setting: Inductive (held-out models)"

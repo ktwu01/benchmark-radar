@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1191,
+  "model_count": 1201,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 434
+    "model_reports": 444
   },
   "multiple_sources": 182,
   "organizations": [
@@ -22,6 +22,7 @@
     "Arca",
     "Arcee AI",
     "Arizona State University",
+    "ArtifactBench authors",
     "BIT",
     "Baichuan AI",
     "Baidu",
@@ -44,6 +45,7 @@
     "Inception",
     "InclusionAI",
     "Infera-Neuro",
+    "Jina AI",
     "Jinliang Zheng et al.",
     "KT",
     "Kevin Black et al.",
@@ -1814,6 +1816,94 @@
       ],
       "source_counts": {
         "model_reports": 7
+      }
+    },
+    {
+      "key": "artifactbench-authors-adamic-adar",
+      "model": "Adamic-Adar",
+      "organization": "ArtifactBench authors",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "artifactbench-authors-buddy-style",
+      "model": "BUDDY-style",
+      "organization": "ArtifactBench authors",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "artifactbench-authors-gatv2conv",
+      "model": "GATv2Conv",
+      "organization": "ArtifactBench authors",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "artifactbench-authors-katz",
+      "model": "Katz",
+      "organization": "ArtifactBench authors",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "artifactbench-authors-matrix-factorization",
+      "model": "Matrix-Factorization",
+      "organization": "ArtifactBench authors",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "artifactbench-authors-ncn",
+      "model": "NCN",
+      "organization": "ArtifactBench authors",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "artifactbench-authors-ncnc",
+      "model": "NCNC",
+      "organization": "ArtifactBench authors",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "artifactbench-authors-neognn-style",
+      "model": "NeoGNN-style",
+      "organization": "ArtifactBench authors",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -4840,6 +4930,28 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "jina-ai-jina-v2-graph",
+      "model": "Jina-v2+graph",
+      "organization": "Jina AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "jina-ai-jina-v2-reranker",
+      "model": "Jina-v2-reranker",
+      "organization": "Jina AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
