@@ -312,7 +312,7 @@ def pr_body_markdown(result: dict[str, Any], run_url: str) -> str:
     """The refresh pull request's description, in the repository's PR template."""
     carried = f"Done: {result['carried']:,} records upstream no longer lists stay in the snapshot"
     if result["newly_carried"]:
-        carried += f", {len(result['newly_carried']):,} of them for the first time"
+        carried += f", {len(result['newly_carried']):,} of them newly carried in this refresh"
     return "\n".join(
         [
             "Related to #1661",
