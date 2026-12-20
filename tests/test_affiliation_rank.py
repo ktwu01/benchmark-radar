@@ -76,8 +76,9 @@ def test_only_openalex_names_are_counted(tmp_path):
     signals = ReleaseSignals(
         institutions={
             "2610.00001": {"basis": "openalex_linked_institutions", "institutions": ["MIT"]},
-            # A paper's own spelling is shown, never counted.
+            # A paper's own spelling (HTML or PDF) is shown, never counted.
             "2610.00002": {"basis": "arxiv_html_affiliations", "institutions": ["Shanghai AI Lab"]},
+            "2610.00003": {"basis": "arxiv_pdf_affiliations", "institutions": ["Bespoke Labs"]},
             # Already in the catalog: not counted twice.
             "2605.00002": {
                 "basis": "openalex_linked_institutions",
@@ -269,6 +270,12 @@ def test_papers_are_retried_until_openalex_has_them():
     )
     assert not needs_institution_refresh(
         {"basis": "arxiv_html_affiliations", "retrieved_at": "2026-11-04"}, today
+    )
+    assert not needs_institution_refresh(
+        {"basis": "arxiv_pdf_affiliations", "retrieved_at": "2026-11-04"}, today
+    )
+    assert needs_institution_refresh(
+        {"basis": "arxiv_pdf_affiliations", "retrieved_at": "2026-11-01"}, today
     )
     assert needs_institution_refresh({"basis": None, "retrieved_at": "2026-11-01"}, today)
 

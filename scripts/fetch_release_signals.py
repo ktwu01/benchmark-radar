@@ -4,9 +4,9 @@ Reads the committed snapshots, takes the widest Latest releases window, and for
 each release looks up:
 
 * the institutions behind its arXiv paper: OpenAlex first, else the paper's
-  own arXiv HTML (``benchmark_radar.paper_institutions.lookup``). A paper is
-  retried every few days until OpenAlex has it, because OpenAlex lags new
-  papers;
+  own arXiv HTML, else the first page of its arXiv PDF
+  (``benchmark_radar.paper_institutions.lookup``). A paper is retried every
+  few days until OpenAlex has it, because OpenAlex lags new papers;
 * the GitHub repository its stars come from: size, stars, archived flag and
   dates from the search API (six repositories per call), the repository
   endpoint for any search misses (it follows renames; a 404 means gone), and
@@ -26,7 +26,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from benchmark_radar.http import RequestError, get_json, get_text
+from benchmark_radar.http import RequestError, get_bytes, get_json, get_text
 from benchmark_radar.paper_institutions import lookup
 from benchmark_radar.release_leaderboard import release_signal_targets
 from benchmark_radar.release_signals import (
@@ -56,8 +56,13 @@ def _headers(github: bool = False) -> dict[str, str]:
     return headers
 
 
-def refresh_institutions(papers, rows, *, today, limit, delay):
-    pending = sorted(p for p in papers if needs_institution_refresh(rows.get(p), today))
+def refresh_institutions(papers, rows, *, today, limit, delay, recheck_missing=False):
+    pending = sorted(
+        p
+        for p in papers
+        if needs_institution_refresh(rows.get(p), today)
+        or (recheck_missing and not (rows.get(p) or {}).get("institutions"))
+    )
     looked_up = 0
     for paper in pending[:limit]:
         try:
@@ -65,6 +70,7 @@ def refresh_institutions(papers, rows, *, today, limit, delay):
                 paper,
                 fetch_json=lambda url: get_json(url, headers=_headers(), attempts=2),
                 fetch_text=lambda url: get_text(url, headers=_headers(), attempts=2),
+                fetch_bytes=lambda url: get_bytes(url, headers=_headers(), attempts=2),
             )
         except (RequestError, OSError) as error:
             print(f"warning: {paper}: {error}", file=sys.stderr)
@@ -210,6 +216,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-papers", type=int, default=400)
     parser.add_argument("--max-repos", type=int, default=1500)
     parser.add_argument("--delay", type=float, default=0.5)
+    parser.add_argument(
+        "--recheck-missing",
+        action="store_true",
+        help="Re-read papers with no institutions even when checked within the last 3 days.",
+    )
     args = parser.parse_args(argv)
 
     today = datetime.now(UTC).date()
@@ -220,7 +231,12 @@ def main(argv: list[str] | None = None) -> int:
     repos = {r: row for r, row in current.repos.items() if r in live_repos}
 
     done, pending = refresh_institutions(
-        papers, institutions, today=today, limit=args.max_papers, delay=args.delay
+        papers,
+        institutions,
+        today=today,
+        limit=args.max_papers,
+        delay=args.delay,
+        recheck_missing=args.recheck_missing,
     )
     write_release_institutions(args.institutions, institutions)
     print(f"papers: {len(papers)} in window, {done} of {pending} pending looked up")

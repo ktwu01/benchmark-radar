@@ -632,3 +632,37 @@ def test_the_static_seed_lists_every_held_back_release():
     seed = _latest_releases_seed({"latest_releases_leaderboard": payload})[HELD_BACK_ANCHOR]
     assert seed.count("<li>") == 25
     assert "held-24" in seed
+
+
+@pytest.mark.parametrize(
+    ("basis", "expect_paper_label"),
+    [
+        ("arxiv_pdf_affiliations", True),
+        ("arxiv_html_affiliations", True),
+        ("openalex_linked_institutions", False),
+    ],
+)
+def test_pdf_and_html_institutions_are_labelled_as_written_in_the_paper(basis, expect_paper_label):
+    entry = {
+        "canonical_artifact_id": "artifact:arxiv:2611.05512",
+        "name": "SlackBench",
+        "purpose": "",
+        "release_date": "2026-09-01T00:00:00+00:00",
+        "score": 80,
+        "coverage": 0.75,
+        "confidence": "High",
+        "status": "ranked",
+        "rank": 1,
+        "institutions": ["University of California, Berkeley", "Bespoke Labs"],
+        "institutions_basis": basis,
+        "components": {},
+    }
+    drawn = _render(_payload(entries=[entry]))
+    markup = drawn["default"]["list"]
+    assert "University of California, Berkeley · Bespoke Labs" in markup
+    if expect_paper_label:
+        assert "(as written in the paper)" in markup
+        assert 'title="as written in the paper"' in markup
+    else:
+        assert "(as written in the paper)" not in markup
+        assert 'title="Institutions linked by OpenAlex"' in markup
