@@ -119,7 +119,7 @@ npx skills add ktwu01/benchmark-radar
 - **开发环境：** `python -m pip install -e '.[dev]' && benchmark-radar normalize-catalog`
 - **支持 / 反馈：** [提交 issue](https://github.com/ktwu01/benchmark-radar/issues)
 - **联系：** [@ktwu01](https://github.com/ktwu01)
-- **开源协议：** 网站前端（`site/`）为 [AGPL-3.0](site/LICENSE)；其余代码与数据为 [MIT](LICENSE)；报告与编辑内容见 [CC BY-NC-SA 4.0](LICENSE-CONTENT.md)
+- **开源协议：** 网站前端（`site/`）为 [AGPL-3.0](site/LICENSE)；其余代码为 [MIT](LICENSE)；数据非商业使用免费，使用数据的论文、报告或产品须引用技术报告（arXiv:2609.11115），用到 benchmark 等级分类的还须引用 Benchmarks' First Exam（arXiv:2612.02337），商业使用、转售、批量再分发和自动抓取须获得 Koutian Wu 书面授权；报告与编辑内容见 [CC BY-NC-SA 4.0](LICENSE-CONTENT.md)
 
 ## 加入微信群
 
