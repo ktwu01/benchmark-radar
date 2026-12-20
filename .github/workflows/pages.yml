@@ -421,18 +421,26 @@ jobs:
               --title "Benchmark Radar full corpus" \
               --notes "The complete daily corpus (radar.json), gzip-compressed and replaced on every deploy. Check it with: sha256sum --check radar.json.gz.sha256"
           fi
-          digest="sha256:$(cut -d ' ' -f1 radar-archive/radar.json.gz.sha256)"
-          current="$(
-            gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets \
-              | jq -r '.assets[] | select(.name == "radar.json.gz" and .state == "uploaded") | .digest'
-          )"
-          if [[ "$current" == "$digest" ]]; then
-            echo "radar.json.gz is already current"
-            exit 0
-          fi
-          gh release upload "$tag" \
-            radar-archive/radar.json.gz radar-archive/radar.json.gz.sha256 \
-            --repo "$GITHUB_REPOSITORY" --clobber
+          published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
+          # Each file is compared with its own published digest and replaced
+          # on its own, the archive first. If an upload fails, --clobber has
+          # already removed that asset, so a rerun finds it missing and
+          # uploads just that file: a checksum lost after a good archive
+          # upload is repaired rather than skipped.
+          for name in radar.json.gz radar.json.gz.sha256; do
+            digest="sha256:$(sha256sum "radar-archive/$name" | cut -d ' ' -f1)"
+            current="$(
+              jq -r --arg name "$name" \
+                '.assets[] | select(.name == $name and .state == "uploaded") | .digest' \
+                <<< "$published"
+            )"
+            if [[ "$current" == "$digest" ]]; then
+              echo "$name is already current"
+            else
+              gh release upload "$tag" "radar-archive/$name" \
+                --repo "$GITHUB_REPOSITORY" --clobber
+            fi
+          done
 
   # Issue #671: archive the cards the build drew to the `cards` branch of
   # ktwu01/benchmark-radar-cards, which GitHub Pages also serves at

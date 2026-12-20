@@ -71,7 +71,8 @@ def test_the_published_links_name_the_asset_the_workflow_uploads():
 
     publish = "\n".join(step.get("run", "") for step in JOBS["publish-radar-archive"]["steps"])
     assert f"tag={archive_script.RELEASE_TAG}" in publish
-    assert f"radar-archive/{archive_script.ASSET_NAME}" in publish
+    name = archive_script.ASSET_NAME
+    assert f"for name in {name} {name}.sha256; do" in publish
 
 
 def test_nothing_in_the_deploy_waits_on_the_archive():
@@ -87,10 +88,14 @@ def test_nothing_in_the_deploy_waits_on_the_archive():
         assert build_steps[name]["continue-on-error"] is True
 
 
-def _publish(tmp_path, *, release_exists, current_digest):
+def _publish(tmp_path, *, release_exists, current):
+    """Run the publish step against a fake gh.
+
+    current maps an asset name to "same" (its digest matches the local file),
+    "stale" (a different digest) or is absent (the asset is missing).
+    """
     out = tmp_path / "radar-archive"
     archive_script.build_archive(_corpus(tmp_path), out)
-    digest = "sha256:" + (out / "radar.json.gz.sha256").read_text().split()[0]
     mock = tmp_path / "bin" / "gh"
     mock.parent.mkdir()
     mock.write_text(
@@ -108,11 +113,11 @@ def _publish(tmp_path, *, release_exists, current_digest):
         "    raise SystemExit('unexpected gh command')\n"
     )
     mock.chmod(0o755)
-    assets = (
-        [{"name": "radar.json.gz", "state": "uploaded", "digest": current_digest(digest)}]
-        if release_exists
-        else []
-    )
+    assets = []
+    for name, state in current.items():
+        local = "sha256:" + hashlib.sha256((out / name).read_bytes()).hexdigest()
+        digest = local if state == "same" else "sha256:" + "0" * 64
+        assets.append({"name": name, "state": "uploaded", "digest": digest})
     calls = tmp_path / "calls"
     script = JOBS["publish-radar-archive"]["steps"][-1]["run"]
     subprocess.run(
@@ -132,30 +137,40 @@ def _publish(tmp_path, *, release_exists, current_digest):
     return [json.loads(line) for line in calls.read_text().splitlines()]
 
 
-def _verbs(calls):
-    return [call[1] for call in calls if call[1] in ("create", "upload")]
+GZ, SUM = "radar.json.gz", "radar.json.gz.sha256"
 
 
 @pytest.mark.parametrize(
-    ("release_exists", "current_digest", "expected"),
+    ("release_exists", "current", "uploaded"),
     [
-        (False, lambda digest: None, ["create", "upload"]),
-        (True, lambda digest: "sha256:" + "0" * 64, ["upload"]),
-        (True, lambda digest: digest, []),
+        (False, {}, [GZ, SUM]),
+        (True, {GZ: "stale", SUM: "stale"}, [GZ, SUM]),
+        (True, {GZ: "same", SUM: "same"}, []),
+        # The archive went up but its checksum upload failed: --clobber had
+        # already removed the old checksum, so only the checksum is re-sent.
+        (True, {GZ: "same"}, [SUM]),
+        (True, {GZ: "same", SUM: "stale"}, [SUM]),
+        (True, {SUM: "same"}, [GZ]),
     ],
-    ids=["first-publish", "changed-corpus", "unchanged-corpus"],
+    ids=[
+        "first-publish",
+        "changed-corpus",
+        "unchanged-corpus",
+        "checksum-missing",
+        "checksum-stale",
+        "archive-missing",
+    ],
 )
-def test_the_publish_step_uploads_only_a_changed_archive(
-    tmp_path, release_exists, current_digest, expected
+def test_the_publish_step_replaces_exactly_the_assets_that_differ(
+    tmp_path, release_exists, current, uploaded
 ):
-    calls = _publish(tmp_path, release_exists=release_exists, current_digest=current_digest)
+    calls = _publish(tmp_path, release_exists=release_exists, current=current)
 
-    assert _verbs(calls) == expected
-    for call in calls:
-        if call[1] == "create":
-            assert "--latest=false" in call
-        if call[1] == "upload":
-            assert call[2] == "radar-archive"
-            assert "radar-archive/radar.json.gz" in call
-            assert "radar-archive/radar.json.gz.sha256" in call
-            assert "--clobber" in call
+    creates = [call for call in calls if call[1] == "create"]
+    uploads = [call for call in calls if call[1] == "upload"]
+    assert len(creates) == (0 if release_exists else 1)
+    assert all("--latest=false" in call for call in creates)
+    assert [call[3] for call in uploads] == [f"radar-archive/{name}" for name in uploaded]
+    for call in uploads:
+        assert call[2] == "radar-archive"
+        assert "--clobber" in call
