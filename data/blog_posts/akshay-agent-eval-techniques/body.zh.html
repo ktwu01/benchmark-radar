@@ -1,0 +1,45 @@
+<p><em>原作者：Akshay Pachaar（<a href="https://x.com/akshay_pachaar">@akshay_pachaar</a>，Daily Dose of Data Science 联合创始人）。来源：<a href="https://x.com/akshay_pachaar/status/2134273676266844426">他在 X 上发布的生产环境 Agent 评测技术清单</a>，2026 年 12 月 19 日。本文为我们的转述与摘要，并非原文复制。原帖是一份经验清单，未附研究引用或评测实验数字，文末链接至其 <a href="https://x.com/akshay_pachaar/status/2064051835636498924">6 月 8 日关于 Opik 的文章</a>（该文由 Comet ML 赞助）。切换到 English 可阅读英文版。</em></p>
+<p><strong>一句话结论：</strong>把 AI agent 真正上线给用户用，光看一个准确率分数远远不够，需要从错误日志分析、确定性检查、轨迹评测到线上监控的一整套工具箱。Pachaar 认为今天就能立刻落地的一条原则是：<strong>永远不要让 agent 评测自己的工作</strong>。自己查自己的输出会带着同样的盲区，而且 LLM 评审模型也倾向于给自己同族模型的输出打更高分。他的解法是用独立的评审（最好换另一个模型），在干净上下文里只看任务、评分细则和最终结果。</p>
+<h2>原帖列出的 15 项技术</h2>
+<p>原帖按顺序列出 15 项方法，没有逐项展开定义。下面保留作者的原顺序与名称，并附上我们补充的一句话说明，方便刚接触 agent 评测的读者理解：</p>
+<ol>
+<li><strong>错误分析（Error Analysis）</strong>——在挑指标或搭评测集之前，先人工看真实失败案例。</li>
+<li><strong>黄金数据集（Golden Datasets）</strong>——整理好带有标准答案或预期行为的参考样本。</li>
+<li><strong>代码评分器（Code-Based Graders）</strong>——不依赖模型的确定性检查（断言、schema、单元测试、数据库状态）。</li>
+<li><strong>LLM-as-a-Judge</strong>——对无法精确匹配的开放式输出，用大语言模型打分。</li>
+<li><strong>细则评分（Rubric-Based Grading）</strong>——按明确的通过/不通过条款打分，而不是笼统地“打 1 到 5 分”。</li>
+<li><strong>评审校准（Judge Calibration，对照人工标注）</strong>——在信任自动评审之前，先测它与人工评审的一致性。</li>
+<li><strong>结果验证（Outcome Verification，终态检查）</strong>——检查真实系统状态有没有按预期改变，而不是只看 agent 嘴上说完成了。</li>
+<li><strong>轨迹评测（Trajectory Evals）</strong>——不只看最终答案，还评判 agent 中间每一步的决策与路径。</li>
+<li><strong>工具调用准确率（Tool-Call Accuracy）</strong>——检查 agent 是否选对了工具、传对了参数。</li>
+<li><strong>pass@k 与 pass^k</strong>——区分“试 <em>k</em> 次至少成功一次”（<code>pass@k</code>）和“连试 <em>k</em> 次次次都稳”（<code>pass^k</code>）。</li>
+<li><strong>用户模拟（User Simulation，多轮）</strong>——用模拟用户和 agent 进行多轮来回交互测试。</li>
+<li><strong>Agent-as-a-Judge</strong>——让评审 agent 自己去查产物、跑检查或翻追踪日志，再给复杂结果打分。</li>
+<li><strong>能力评测 vs. 回归评测（Capability vs Regression Evals）</strong>——把测新能力上限的难题，和防止旧 bug 复发的锁定测试分开。</li>
+<li><strong>提示注入红队测试（Prompt Injection Red-Teaming）</strong>——测试不可信输入能否劫持 agent 的指令或工具权限。</li>
+<li><strong>线上评测（Online Evals，基于生产 trace）</strong>——上线后持续对真实生产流量跑自动评测。</li>
+</ol>
+<h2>核心原则：把干活的和打分的拆开</h2>
+<p>Pachaar 重点强调了一条可以马上执行的规则：</p>
+<ul>
+<li><strong>别让干活的 agent 给自己改卷子。</strong>检查自己的输出会沿用当初犯错时的同一套推理路径和盲区。</li>
+<li><strong>警惕模型的自我偏好。</strong>LLM 评审往往会给自己生成的内容打比其他模型更高的分数。</li>
+<li><strong>隔离评审上下文。</strong>用独立评审（最好是不同模型），在全新上下文中只输入任务、评分细则和最终结果。Pachaar 表示，单这一步就能暴露出 agent 之前自己标成“已完成”的失败案例。</li>
+</ul>
+<p>帖末他指向自己 6 月 8 日关于如何用开源项目 <a href="https://github.com/comet-ml/opik">Opik</a> 搭建自修复 agent 外壳的长文。</p>
+<h2>回复区补充了什么</h2>
+<p>我们在 12 月 19 日阅读该帖时（约 2.61 万次浏览、669 次收藏、461 次点赞、54 条回复），一线工程师在评论区提出了四点很有价值的修正与补充：</p>
+<ul>
+<li><strong>先做减法，不必一口气上全套。</strong>Tanul Mittal（<a href="https://x.com/soundhumor">@soundhumor</a>）指出：先把错误分析做好，清单里有一半都是可选项。</li>
+<li><strong>换模型解决不了评分细则本身的问题。</strong>Scott Benson（<a href="https://x.com/skobyn">@skobyn</a>）提醒，独立上下文里的评审照样按拿到的细则打分——如果细则是干活的 agent 自己写的，换个模型也挡不住它按自己的标准判自己合格。</li>
+<li><strong>能用确定性检查的，别先上 LLM 评审。</strong>kbat（<a href="https://x.com/k6bat">@k6bat</a>）和 Gautam Thapa（<a href="https://x.com/gautamthapaHQ">@gautamthapaHQ</a>）都强调优先跑代码和终态核验：agent 说“退款已完成”，得先去查账本，再让模型评其余部分。</li>
+<li><strong>结果检查要和轨迹检查配对。</strong>Karim Ben Khaled（<a href="https://x.com/kb_boost">@kb_boost</a>）指出，agent 可能走了一条不该走的路（例如读了不该碰的数据表）却恰好达到了正确的终态；只查结果会放过，配轨迹评测才能拦住。</li>
+</ul>
+<h2>对关注基准测试的读者意味着什么</h2>
+<p>以下是我们的解读，不是原作者的观点。把这份清单对照公开榜单来看，有两点特别值得留意：</p>
+<ul>
+<li><strong>“绝不自评”是很好的默认红线，但不是零成本的铁律。</strong>对照我们此前整理的 <a href="/blog/zh/warp-agent-evals/">Warp 编码 agent 评测实践</a>：在 7 个困难编码任务上，自我检视的正确率与独立对抗式评审相当，成本却不到一半。独立评审能揪出盲区，也会增加上下文 token 和延迟；具体值不值得，仍要放在自己的任务上测出来。</li>
+<li><strong>单一总分掩盖了生产风险。</strong>区分 <code>pass@k</code> 与 <code>pass^k</code>、拿人工标注校准评审、把终态结果和过程轨迹拆开看，正是“公开榜单分高”与“敢放到生产环境无人值守运行”之间最常见的落差。另见 <a href="/blog/zh/stanford-cs329z-benchmark-design/">Stanford CS329Z：先看评测协议，再看分数</a>。</li>
+</ul>
+<p>需要注意的限制：原帖是一份简短的经验清单，没有原始实验数据或论文引用，文末引出的 Opik 长文属于 Comet ML 赞助内容。</p>
+<p><em>原作者：Akshay Pachaar（@akshay_pachaar）。来源：<a href="https://x.com/akshay_pachaar/status/2134273676266844426">https://x.com/akshay_pachaar/status/2134273676266844426</a>。</em></p>
