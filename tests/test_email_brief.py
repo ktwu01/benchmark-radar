@@ -464,12 +464,23 @@ def test_most_cited_new_benchmarks_filters_prior_updates_and_tool_releases():
         ]
     }
 
+    day2 = _snapshot("2026-12-10")
+    day2["evidence_items"] = [
+        ev(top_url, "TopBench", kind="updated", score=65),
+        ev(updated_url, "UpdatedBench", source="Zenodo", kind="updated"),
+    ]
+    day2["briefing"]["citations"] = [
+        {"id": "E001", "title": "TopBench", "url": top_url, "source": "arXiv"},
+        {"id": "E002", "title": "UpdatedBench", "url": updated_url, "source": "Zenodo"},
+    ]
+
     ranked, total = most_cited_new_benchmarks(
-        [prior_day, day1], start_day="2026-12-08", end_day="2026-12-14", limit=5
+        [prior_day, day1, day2], start_day="2026-12-08", end_day="2026-12-14", limit=5
     )
     assert total == 2
     assert [entry.title for entry in ranked] == ["TopBench", "SecondBench"]
-    assert ranked[0].citations == 3
+    # Includes the Day 3 citation to TopBench even though that sighting was marked updated.
+    assert ranked[0].citations == 4
     assert ranked[1].citations == 1
 
 

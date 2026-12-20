@@ -241,6 +241,19 @@ def most_cited_new_benchmarks(
         elif snap_day <= end_day:
             window.append(snapshot)
 
+    # Determine eligibility from each benchmark's first appearance in the week:
+    # an item first seen as an update is excluded, while a benchmark released
+    # earlier in the week keeps counting later citations even after an update.
+    first_event_kind: dict[str, str] = {}
+    for snapshot in window:
+        for item in snapshot.get("evidence_items") or []:
+            item_url = _safe_url(item.get("url"))
+            if item_url:
+                first_event_kind.setdefault(
+                    _citation_key(item_url),
+                    str(item.get("event_kind") or ""),
+                )
+
     records: dict[str, dict[str, Any]] = {}
 
     def record_citation(
@@ -271,10 +284,10 @@ def most_cited_new_benchmarks(
         source = str((matched or {}).get("source") or entry.get("source") or "").strip()
         if source in _EXCLUDED_SOURCES:
             return
+        if first_event_kind.get(key) == "updated":
+            return
         if matched is not None:
             if not matched.get("recommended", True) or matched.get("suppression_reasons"):
-                return
-            if matched.get("event_kind") == "updated":
                 return
         title = _plain(str((matched or {}).get("title") or entry.get("title") or url)) or url
         score = float((matched or {}).get("total_score") or 0.0)
