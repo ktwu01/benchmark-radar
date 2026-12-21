@@ -5618,7 +5618,10 @@ function catalogDocumentBoard() {
   if (documentBoards.has(registry)) return documentBoards.get(registry);
   const documents = registry.documents.map((doc) => ({
     ...doc, model_card_id: doc.id, model: doc.title,
+    // `organization` groups and filters documents; `source_name` is printed on
+    // one document (#1661).
     organization: doc.organization || catalogSourceMeta(doc.source).name,
+    source_name: doc.organization || documentSourceName(doc),
     url: doc.source_url, reported_benchmarks: doc.benchmarks,
     benchmark_count: doc.benchmarks.length,
   }));
@@ -8562,6 +8565,13 @@ function catalogSourceName(record) {
   return catalogOrigin(record) || catalogSourceMeta(record?.source).name;
 }
 
+// One source document is named by where its own link leads, which can differ
+// from the link its record is keyed by.
+function documentSourceName(document) {
+  return (ARTIFACT_KEYED_SOURCES.has(document.source) && linkProvider(document.source_url)) ||
+    catalogSourceMeta(document.source).name;
+}
+
 function catalogSourceMeta(source) {
   return (
     CATALOG_SOURCE_META[source] || {
@@ -9395,19 +9405,14 @@ function catalogSiblingsBlock(shard) {
 function catalogDocumentsBlock(record) {
   const documents = record.documents || [];
   if (!documents.length) return null;
-  // A document is named by where its own link leads, which can differ from the
-  // link its record is keyed by.
-  const sourceName = (document) =>
-    (ARTIFACT_KEYED_SOURCES.has(document.source) && linkProvider(document.source_url)) ||
-    catalogSourceMeta(document.source).name;
   return element("section", { className: "catalog-block" }, [
     element("h3", { text: t("Source documents") }),
     element("ul", { className: "catalog-artifacts" }, documents.map((document) =>
       element("li", {}, [element("a", {
-        text: document.title || sourceName(document),
+        text: document.title || documentSourceName(document),
         attrs: { href: safeHttpUrl(document.source_url), target: "_blank", rel: "noopener noreferrer" },
       }), element("span", { className: "catalog-sibling-meta", text: [
-        sourceName(document),
+        documentSourceName(document),
         document.published ? formatDate(document.published, { dateStyle: "medium" }) : "",
       ].filter(Boolean).join(" · ") })]),
     )),
@@ -10826,14 +10831,14 @@ function renderBenchmarkFindings(board) {
 function modelCardLabelCounts(board) {
   const labelCounts = new Map();
   for (const card of board.model_cards || []) {
-    const key = `${card.organization} · ${card.model}`;
+    const key = `${card.source_name} · ${card.model}`;
     labelCounts.set(key, (labelCounts.get(key) || 0) + 1);
   }
   return labelCounts;
 }
 
 function cardLabel(card, labelCounts) {
-  const base = `${card.organization} · ${card.model}`;
+  const base = `${card.source_name} · ${card.model}`;
   return labelCounts.get(base) > 1
     ? `${base} (${String(card.document_type).replaceAll("_", " ")})`
     : base;
@@ -11946,7 +11951,7 @@ function modelCardRow(card) {
   const summary = element("summary", { className: "record-summary record-summary-unranked" }, [
     element("div", { className: "record-heading" }, [
       element("div", { className: "signal-meta" }, [
-        element("span", { text: card.organization }),
+        element("span", { text: card.source_name }),
         element("span", { text: String(card.document_type).replaceAll("_", " ") }),
         element("span", {
           text: card.published
