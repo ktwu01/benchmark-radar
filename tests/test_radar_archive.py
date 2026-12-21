@@ -174,3 +174,25 @@ def test_the_publish_step_replaces_exactly_the_assets_that_differ(
     for call in uploads:
         assert call[2] == "radar-archive"
         assert "--clobber" in call
+
+
+def _push_triggers(path: str) -> bool:
+    """Whether a push to main that changes only `path` runs the Pages workflow."""
+    workflow = yaml.safe_load((ROOT / ".github" / "workflows" / "pages.yml").read_text())
+    triggers = workflow.get("on", workflow.get(True))
+    for pattern in triggers["push"]["paths"]:
+        # GitHub filter globs: `**` crosses directories, `*` stops at a slash.
+        parts = re.split(r"(\*\*|\*)", pattern)
+        regex = "".join(
+            ".*" if part == "**" else "[^/]*" if part == "*" else re.escape(part) for part in parts
+        )
+        if re.fullmatch(regex, path):
+            return True
+    return False
+
+
+def test_a_generator_only_change_redeploys_the_archive():
+    # Toby's case on #1694: a later commit that only repairs the compression
+    # script must still rebuild and republish the archive.
+    assert _push_triggers("scripts/build_radar_archive.py")
+    assert not _push_triggers("scripts/some_unrelated_tool.py")

@@ -73,6 +73,9 @@ on:
       - "scripts/generate_saturation_og_image.py"
       # Draws every benchmark's share card into site/cards/.
       - "scripts/render_share_images.py"
+      # Compresses site/data/radar.json into the Release asset. A fix to the
+      # generator alone must redeploy, or the published archive keeps the bug.
+      - "scripts/build_radar_archive.py"
       - "src/benchmark_radar/export.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
