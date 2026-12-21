@@ -7007,6 +7007,16 @@ function renderLibrary() {
     followButton.setAttribute("aria-pressed", String(following));
     followButton.textContent = following ? `★ ${t("Following")}` : `☆ ${t("Follow this direction")}`;
   }
+  const directionFeed = byId("library-direction-feed");
+  if (directionFeed) {
+    directionFeed.hidden = !followable;
+    if (followable) {
+      directionFeed.setAttribute("href", `/feeds/directions/${encodeURIComponent(state.libraryDirection)}.xml`);
+      directionFeed.setAttribute("aria-label", `${t("RSS feed")}: ${state.libraryDirection}`);
+    } else {
+      directionFeed.removeAttribute("href");
+    }
+  }
   renderLibraryDirections();
   const rows = libraryRows();
   const shown = rows.slice(0, state.libraryVisibleLimit);

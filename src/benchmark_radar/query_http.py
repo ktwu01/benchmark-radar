@@ -112,6 +112,7 @@ def create_query_server(
                         "openness",
                         "modality",
                         "source",
+                        "direction",
                         "sort",
                     },
                 )
@@ -141,6 +142,7 @@ def create_query_server(
                     openness=_value(parameters, "openness"),
                     modality=_value(parameters, "modality"),
                     source=_value(parameters, "source"),
+                    direction=_value(parameters, "direction"),
                     sort=_value(parameters, "sort") or "impact",
                 )
 
@@ -180,6 +182,22 @@ def create_query_server(
                     category=_value(parameters, "category"),
                     source=_value(parameters, "source"),
                     recommended=_boolean(parameters, "recommended"),
+                )
+
+            if path == "/api/v1/topic-radar":
+                parameters = _parse_parameters(
+                    request.query,
+                    allowed={"direction", "term", "days", "limit"},
+                    repeatable=frozenset({"direction", "term"}),
+                )
+                directions = parameters.get("direction") or []
+                if not directions:
+                    raise QueryError("direction is required", code="invalid_request", status=400)
+                return service.topic_radar(
+                    directions=directions,
+                    terms=parameters.get("term") or (),
+                    days=_integer(parameters, "days", default=30),
+                    limit=_integer(parameters, "limit", default=50),
                 )
 
             if path == "/api/v1/status":

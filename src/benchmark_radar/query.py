@@ -9,6 +9,7 @@ import math
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -27,6 +28,7 @@ from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
 from .search_impact import UNKNOWN_IMPACT, impact_scores, impact_weighted, search_order_fields
 from .snapshots import REQUIRED_SOURCES, load_snapshots
+from .topic_radar import DEFAULT_LIMIT, DEFAULT_WINDOW_DAYS, build_topic_radar, taxonomy_directions
 from .url_hosts import url_on_host
 from .zenodo_versions import (
     DEFAULT_ZENODO_VERSIONS_PATH,
@@ -1169,6 +1171,12 @@ def _matches_filter(record: dict[str, Any], filters: dict[str, Any]) -> bool:
     sources = filters.get("sources")
     if sources is not None and _filter_value(record.get("source")) not in sources:
         return False
+    direction = filters.get("direction")
+    if direction is not None:
+        wanted = _filter_value(direction)
+        categories = (record.get("library_direction") or {}).get("categories") or []
+        if wanted not in {_filter_value(value) for value in categories}:
+            return False
     return True
 
 
@@ -1752,6 +1760,7 @@ class QueryService:
         openness: str | None = None,
         modality: str | None = None,
         source: str | None = None,
+        direction: str | None = None,
         sources: frozenset[str] | None = None,
         sort: str = "impact",
     ) -> dict[str, Any]:
@@ -1784,6 +1793,7 @@ class QueryService:
                 "openness": openness,
                 "modality": modality,
                 "source": source,
+                "direction": direction,
             }.items()
             if value is not None
         }
@@ -2472,6 +2482,42 @@ class QueryService:
             "data": self._data_summary(scope="radar"),
             "required_citations": required_citations(),
             "results": results,
+        }
+
+    def available_directions(self) -> dict[str, dict[str, Any]]:
+        """Return Library taxonomy directions from the local catalog index."""
+        return taxonomy_directions(self._load_index())
+
+    def topic_radar(
+        self,
+        *,
+        directions: Sequence[str],
+        terms: Sequence[str] = (),
+        days: int = DEFAULT_WINDOW_DAYS,
+        limit: int = DEFAULT_LIMIT,
+    ) -> dict[str, Any]:
+        """Return existing catalog benchmarks and recent Radar updates for a topic (#1591)."""
+        index = self._load_index()
+        snapshots = self._load_snapshots()
+        try:
+            body = build_topic_radar(
+                index,
+                snapshots,
+                directions=directions,
+                terms=terms,
+                days=days,
+                limit=limit,
+            )
+        except ValueError as error:
+            message = str(error)
+            code = "invalid_direction" if "unknown direction" in message else "invalid_request"
+            raise QueryError(message, code=code, status=400) from error
+        return {
+            "schema_version": QUERY_SCHEMA_VERSION,
+            "retrieval_mode": "topic_radar",
+            "data": self._data_summary(scope="all"),
+            "required_citations": required_citations(),
+            **body,
         }
 
     def catalog_sources(self) -> dict[str, Any]:

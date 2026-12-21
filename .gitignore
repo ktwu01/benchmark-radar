@@ -18,6 +18,7 @@ out/
 /site/data/radar-search.json
 /site/data/search/
 /site/feed.xml
+/site/feeds/
 /site/sitemap.xml
 /site/sitemap-records*.xml
 /site/records/
