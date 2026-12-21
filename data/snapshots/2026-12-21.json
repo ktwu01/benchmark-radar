@@ -128371,5 +128371,153 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Google LLC"
+        ],
+        "authors": [
+          "Veni Mohan"
+        ],
+        "blurb": "The new CVDP-Verified release audits the grading machinery behind 872 hardware-coding tasks.",
+        "blurb_zh": "新发布的 CVDP-Verified 对 872 个硬件编码任务背后的评分机制进行了审计。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-21T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "CVDP-Verified: Auditing Verifier Soundness, Automated Harness Repair, and Cross-Family Equivalence Gaps in Hardware LLM Benchmarks",
+        "url": "https://arxiv.org/abs/2612.29579"
+      },
+      {
+        "affiliations": [
+          "The Hong Kong University of Science and Technology",
+          "National University of Singapore"
+        ],
+        "authors": [
+          "Haoran Li",
+          "Yulin Chen",
+          "Yuxuan Liu",
+          "Wenbin Hu",
+          "Huihao Jing",
+          "Haochen Shi",
+          "Sirui Zhang",
+          "Sirui Han",
+          "Shuai Wang",
+          "Yangqiu Song"
+        ],
+        "blurb": "The new Patch-Bench evaluates whether skill-using coding agents complete tasks with only the data and system privileges they need.",
+        "blurb_zh": "新发布的 Patch-Bench 评估使用技能的编码智能体能否仅凭其所需的数据和系统权限完成任务。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-21T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Patch-Bench: Evaluating Data and Privilege Minimization in Skill-Using Agents",
+        "url": "https://arxiv.org/abs/2612.30302"
+      },
+      {
+        "affiliations": [
+          "Human Intelligence"
+        ],
+        "authors": [
+          "Junbo Wang",
+          "Jiaxin Hu",
+          "Wei Chu",
+          "Kuanye Li"
+        ],
+        "blurb": "The new BioVirtualCellBench asks agents with unrestricted code execution to predict quantitative laboratory outcomes from genetic perturbations.",
+        "blurb_zh": "新发布的 BioVirtualCellBench 要求拥有不受限代码执行能力的智能体，根据遗传扰动预测定量实验室结果。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-21T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "BioVirtualCellBench: Can LLM agents predict how cells respond to genetic perturbation?",
+        "url": "https://arxiv.org/abs/2612.30162"
+      },
+      {
+        "affiliations": [
+          "Bar-Ilan University",
+          "OriginAI"
+        ],
+        "authors": [
+          "Aviya Maimon",
+          "Issar Tzachor",
+          "Amir David Nisan Cohen",
+          "Rami Ben-Ari",
+          "Reut Tsarfaty"
+        ],
+        "blurb": "The new study Same Image, Different Ranking constructs controlled multimodal benchmark variants that preserve the image and intended semantic task while changing the textual input and output formulation.",
+        "blurb_zh": "新研究 Same Image, Different Ranking 构建了受控的多模态基准变体：在保留图像和预期语义任务的同时，改变文本输入与输出的表述方式。",
+        "categories": [
+          "benchmark",
+          "evaluation"
+        ],
+        "published_at": "2026-12-21T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Same Image, Different Ranking: Task Formulation Matters in MLLM Evaluation",
+        "url": "https://arxiv.org/abs/2612.29722"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Bruno Nad",
+          "Paulo Sankovic",
+          "Ivan Muzic"
+        ],
+        "blurb": "The new NewsLabs Leaderboard evaluates language models by replaying actual newsroom product requests unchanged.",
+        "blurb_zh": "新发布的 NewsLabs Leaderboard 通过原样重放真实的新闻编辑室产品需求来评估语言模型。",
+        "categories": [
+          "benchmark",
+          "evaluation"
+        ],
+        "published_at": "2026-12-21T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "The NewsLabs Leaderboard: Evaluating Language Models on the Work of Journalists",
+        "url": "https://arxiv.org/abs/2612.30496"
+      },
+      {
+        "affiliations": [
+          "School of Cyber Security, Northwestern Polytechnical University, Xi’an 710072, China",
+          "Research and Development Institute of Northwestern Polytechnical University, Shenzhen 518057, China",
+          "No. 30 Research Institute, China Electronics Technology Group Corporation, Chengdu 610041, China"
+        ],
+        "authors": [
+          "Jinhui Liu",
+          "Kewei Qiang",
+          "Qiang Gao",
+          "Guishan Dong"
+        ],
+        "blurb": "The new RS-RelGround benchmark tests whether models can locate one or several objects in aerial imagery from relational descriptions.",
+        "blurb_zh": "新发布的 RS-RelGround 基准测试模型能否根据关系描述，在航空影像中定位一个或多个物体。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-21T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "RS-RelGround: A Benchmark for Relation-Conditioned Visual Grounding of Single and Multiple Targets in Remote Sensing Images",
+        "url": "https://doi.org/10.3390/rs18244426"
+      }
+    ],
+    "date": "2026-12-21",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.29579",
+      "https://arxiv.org/abs/2612.30302",
+      "https://arxiv.org/abs/2612.30162"
+    ]
+  },
   "since": "2026-12-19T12:27:41.249491+00:00"
 }
