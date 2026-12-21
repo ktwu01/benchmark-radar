@@ -215,13 +215,17 @@ def test_consumer_skill_recovers_a_broken_cli() -> None:
     assert "report what you ran" in text
 
 
-def test_consumer_skill_offers_starter_example_on_setup() -> None:
-    # When setup completes without a specific query, the Skill showcases a starter
-    # example (e.g. popular agent benchmarks) so the user sees immediate results.
+def test_consumer_skill_offers_job_picker_and_diagnostics() -> None:
+    # Issue #522 (R1, R4, R5): after setup without a query, offer concrete jobs
+    # rather than a canned demo query; diagnose PATH/pipx before reinstalling;
+    # keep CLI vocabulary out of published deliverables.
     text = SKILL.read_text(encoding="utf-8")
-    assert "starter use case" in text
-    assert "agent" in text
-    assert "present a concise summary" in text
+    assert "command -v benchmark-radar" in text
+    assert "pipx install" in text
+    assert "wrong_layer" in text
+    assert 'search "agent"' not in text
+    assert "Check prior art" in text
+    assert "Format deliverables for the reader" in text
 
 
 def test_consumer_skill_routes_related_work_to_the_draft_command() -> None:

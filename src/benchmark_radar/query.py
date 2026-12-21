@@ -1965,6 +1965,14 @@ class QueryService:
                 code="invalid_identifier",
                 status=400,
             )
+        if identifier.startswith("radar:"):
+            raise QueryError(
+                f"{identifier!r} is a Radar discovery key, not a catalog benchmark; "
+                "`show` inspects catalog records only — use `search --scope radar` or `recent` "
+                "for Radar leads",
+                code="wrong_layer",
+                status=400,
+            )
         records = self._load_index()["benchmarks"]
         matches = [
             record
