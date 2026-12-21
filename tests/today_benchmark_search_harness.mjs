@@ -109,7 +109,8 @@ state.benchmarkIndexLoaded = true;
 assert.equal(render(), 3);
 assert.match(note(), /1 match every word · 2 share only some/);
 
-// Evidence badges (#1545): show concrete disclosed counts, cap at 3, never print a bare impact score.
+// Evidence badges (#1545): show disclosed positive counts (capped at 3) on both
+// homepage and Saturation rows, omit when absent, and never leak a bare impact score.
 {
   const el = (tag, opts = {}, children = []) => ({
     tag,
@@ -119,20 +120,10 @@ assert.match(note(), /1 match every word · 2 share only some/);
     children: children.filter(Boolean),
     addEventListener() {},
   });
+  const flattenText = (node) =>
+    [node?.text || "", ...(node?.children || []).map(flattenText)].filter(Boolean).join(" ");
   const metricLabel = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`;
-  const rowRenderer = new Function("state", "element", "metricLabel", "catalogSourceName", "t", `
-    ${fn("formatEvidenceCount")}
-    ${fn("benchmarkEvidenceBadges")}
-    ${fn("benchmarkResultRow")}
-    return benchmarkResultRow;
-  `)(
-    { lfrontier: null },
-    el,
-    metricLabel,
-    (r) => r.source,
-    (text) => text,
-  );
-  const rich = rowRenderer({
+  const richRecord = {
     slug: "finqa",
     name: "FinQA",
     source: "model_reports",
@@ -144,23 +135,74 @@ assert.match(note(), /1 match every word · 2 share only some/);
       github_stars: 1402,
       hf_paper_upvotes: 88,
     },
-  }, { inert: true });
-  const badgeBox = rich.children.find((child) => child.className === "benchmark-result-badges");
-  assert(badgeBox, "expected evidence badges on rich record");
-  assert.deepEqual(
-    badgeBox.children.map((child) => child.text),
-    ["6 model cards", "3 models", "★1.4k"],
-  );
-  // Missing signals produce no badge container at all, and impact float never leaks.
-  const bare = rowRenderer({
+  };
+  const bareRecord = {
     slug: "bare",
     name: "Bare Bench",
     source: "claire_radar",
     impact: 0.5,
-  }, { inert: true });
-  assert.equal(
-    bare.children.find((child) => child.className === "benchmark-result-badges"),
-    undefined,
+  };
+  const harness = new Function(
+    "state",
+    "element",
+    "metricLabel",
+    "catalogSourceName",
+    "scoreSourceLabel",
+    "benchmarkDateLabel",
+    "formatDate",
+    "matchesScoreCutoff",
+    "foldName",
+    "latestMatchingModel",
+    "openSaturation",
+    "t",
+    `
+    ${fn("formatEvidenceCount")}
+    ${fn("benchmarkEvidenceBadges")}
+    ${fn("benchmarkResultRow")}
+    ${fn("scoreBrowseResultRow")}
+    return { benchmarkResultRow, scoreBrowseResultRow };
+  `,
+  )(
+    { lfrontier: null, benchmarkModel: "", benchmarkIndex: [richRecord, bareRecord] },
+    el,
+    metricLabel,
+    (r) => r.source,
+    (s) => s,
+    () => "Released",
+    (d) => d,
+    () => true,
+    (v) => String(v || "").toLowerCase(),
+    () => null,
+    () => {},
+    (text) => text,
   );
+
+  for (const renderRow of [
+    (rec) => harness.benchmarkResultRow(rec, { inert: true }),
+    (rec) =>
+      harness.scoreBrowseResultRow({
+        id: rec.slug,
+        name: rec.name,
+        source: rec.source,
+        date: null,
+        summary: { numeric_count: rec.score_count || 0 },
+      }).children[0],
+  ]) {
+    const rich = renderRow(richRecord);
+    const badgeBox = rich.children.find((child) => child.className === "benchmark-result-badges");
+    assert(badgeBox, "expected evidence badges on record with disclosed counts");
+    assert.equal(badgeBox.children.length, 3);
+    assert(badgeBox.children.every((child) => child.text.trim().length > 0));
+    const rendered = flattenText(rich);
+    assert(!rendered.includes("0.91"), "bare impact float must not appear on result row");
+    assert(!rendered.includes("88"), "fourth signal should stay past the 3-badge cap");
+
+    const bare = renderRow(bareRecord);
+    assert.equal(
+      bare.children.find((child) => child.className === "benchmark-result-badges"),
+      undefined,
+    );
+    assert(!flattenText(bare).includes("0.5"));
+  }
 }
 console.log("Today search distinguishes full and partial candidates without changing ranking.");

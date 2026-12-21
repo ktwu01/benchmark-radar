@@ -6150,6 +6150,7 @@ function scoreBrowseResultRow(row) {
       matchesScoreCutoff(row.summary, 100) ? "" : t("No score reported"),
       matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : matchedModel.date_precision === "measurement" ? "Measured" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
     ].filter(Boolean).join(" · ") }),
+    benchmarkEvidenceBadges(record?.impact_counts),
   ]);
   button.addEventListener("click", () => {
     openSaturation(row.id);
