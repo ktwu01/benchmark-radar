@@ -442,8 +442,7 @@ def load_registry(path: Path = DEFAULT_REGISTRY_PATH) -> dict[str, Any]:
             )
         if str(source["document_type"]) not in SOURCE_DOCUMENT_TYPES:
             raise ModelCardRegistryError(
-                f"{label} must use a non-adoption document_type: "
-                f"{', '.join(SOURCE_DOCUMENT_TYPES)}"
+                f"{label} must use a non-adoption document_type: {', '.join(SOURCE_DOCUMENT_TYPES)}"
             )
         key = urlsplit(str(source["url"]))._replace(fragment="").geturl()
         if key in seen_urls:
