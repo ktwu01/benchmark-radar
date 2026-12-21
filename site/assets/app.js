@@ -7017,7 +7017,7 @@ function libraryMatches() {
   ) {
     return prev.result;
   }
-  const result = searchBenchmarkIndex(records, query);
+  const result = searchBenchmarkIndex(records, state.libraryQuery);
   libraryMatches._cache = { records, length: records.length, query, result };
   return result;
 }
