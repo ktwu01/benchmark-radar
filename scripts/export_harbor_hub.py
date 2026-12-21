@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import json
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
@@ -38,6 +39,9 @@ ENDPOINT = "https://api.harborframework.com/functions/v1/api/v1/packages/version
 # The contract version in harbor-framework-client 0.11.0's OpenAPI schema.
 API_VERSION = "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
 PAGE_SIZE = 100
+# Named, like Harbor's own client: the API gateway refuses Python's default
+# "Python-urllib" user agent with HTTP 403.
+USER_AGENT = "benchmark-radar-export/1.0 (+https://benchmark-radar.org)"
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/leaderboard_snapshots/harbor_hub/datasets.json"
@@ -49,10 +53,18 @@ def _page(cursor: str | None) -> dict:
         query["cursor"] = cursor
     request = urllib.request.Request(
         f"{ENDPOINT}?{urllib.parse.urlencode(query)}",
-        headers={"Harbor-API-Version": API_VERSION, "Accept": "application/json"},
+        headers={
+            "Harbor-API-Version": API_VERSION,
+            "Accept": "application/json",
+            "User-Agent": USER_AGENT,
+        },
     )
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return json.load(response)
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        body = error.read().decode("utf-8", "replace")[:500]
+        sys.exit(f"Harbor's API answered HTTP {error.code}: {body}")
 
 
 def main() -> int:
