@@ -52,6 +52,7 @@ REQUIRED_CATALOG_SOURCES = frozenset(
         "artificial_analysis",
         "benchmark_saturation",
         "claire_radar",
+        "harbor_hub",
         "llm_stats",
         "model_reports",
         "mteb",

@@ -22,6 +22,7 @@ SOURCE_LABELS = {
     "benchmark_saturation": "Benchmark Saturation",
     "aider": "Aider",
     "mteb": "MTEB",
+    "harbor_hub": "Harbor Hub",
 }
 
 

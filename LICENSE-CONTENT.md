@@ -64,6 +64,16 @@ it as `LICENSE.txt`; `scripts/reshape_mteb.py` turns them into catalog rows.
 MTEB publishes no NOTICE file. They are used under the Apache License 2.0,
 whose text follows the Aider notice below.
 
+The Harbor Hub dataset list is read from Harbor Hub's public API
+(<https://hub.harborframework.com>, the list `harbor datasets list` shows) by
+`scripts/export_harbor_hub.py` into
+`data/leaderboard_snapshots/harbor_hub/datasets.json`;
+`scripts/reshape_harbor_hub.py` turns it into catalog rows. Each dataset's
+name, description and task count were published to the hub by the
+organization named with it, and each record links its hub page. The hub
+states no licence for this list; the catalog keeps only these short facts and
+the link, and no account identifiers.
+
 The Aider leaderboard scores are read from <https://github.com/Aider-AI/aider>
 (`aider/website/_data/polyglot_leaderboard.yml`, `edit_leaderboard.yml` and
 `refactor_leaderboard.yml`, commit 5dc9490bb35f9729ef2c95d00a19ccd30c26339c).
