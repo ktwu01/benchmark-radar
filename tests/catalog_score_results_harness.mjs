@@ -20,7 +20,7 @@ class Node {
 }
 let language = 'en';
 const document = { createElement: tag => new Node(tag) };
-const functions = ['t', 'element', 'formatDate', 'safeHttpUrl', 'catalogSourceMeta', 'catalogDisplayFactor', 'catalogSourceTable', 'catalogScoreResults', 'catalogScoresBlock', 'artifactKindLabel', 'linkHost', 'catalogResourceLinks', 'catalogOrigin', 'catalogSourceName', 'catalogSiblingsBlock', 'catalogDocumentsBlock'];
+const functions = ['t', 'element', 'formatDate', 'safeHttpUrl', 'catalogSourceMeta', 'catalogDisplayFactor', 'catalogSourceTable', 'catalogScoreResults', 'catalogScoresBlock', 'artifactKindLabel', 'linkHost', 'catalogResourceLinks', 'linkProvider', 'catalogOrigin', 'catalogSourceName', 'catalogSiblingsBlock', 'catalogDocumentsBlock'];
 const render = new Function('document', 'getLang', `
 ${constant('I18N')}
 ${constant('CATALOG_SOURCE_META')}
@@ -87,13 +87,15 @@ assert.equal(render.catalogResourceLinks({provenance: {source_url: 'https://exam
 assert.deepEqual(render.catalogResourceLinks({provenance: {source_url: 'ftp://example.org/evidence'}}), []);
 // A record the external index found is named after its own paper or repository
 // wherever it is listed (#1661); every other source keeps its name.
-const sourceLines = block => all(block, node => node.className === 'catalog-sibling-meta').map(node => node.textContent);
-assert.deepEqual(sourceLines(render.catalogSiblingsBlock({siblings: [
+const sourceNames = block => all(block, node => node.className === 'catalog-sibling-meta').map(node => node.textContent.split(' · ')[0]);
+assert.deepEqual(sourceNames(render.catalogSiblingsBlock({siblings: [
   {slug: 'a', name: 'A', key: 'arxiv:2607.27189', source: 'claire_radar', relation: 'equivalent'},
   {slug: 'b', name: 'B', key: 'llm-stats:b', source: 'llm_stats', relation: 'equivalent'},
-]})), ['arXiv · same benchmark, other source', 'LLM Stats · same benchmark, other source']);
-assert.deepEqual(sourceLines(render.catalogDocumentsBlock({key: 'github:owner/bench', source: 'claire_radar', documents: [
+]})), ['arXiv', 'LLM Stats']);
+// A document is named by its own link, even when the record is keyed by another.
+assert.deepEqual(sourceNames(render.catalogDocumentsBlock({key: 'github:owner/bench', source: 'claire_radar', documents: [
   {title: 'Bench', source: 'claire_radar', source_url: 'https://github.com/owner/bench'},
+  {title: 'Site', source: 'claire_radar', source_url: 'https://example.org/bench'},
   {title: 'Card', source: 'model_reports', source_url: 'https://example.org/card'},
-]})), ['GitHub', 'Model reports']);
+]})), ['GitHub', 'example.org', 'Model reports']);
 console.log('Complete histories, undated zero scores, source partitions, run variants, safe links, and Chinese/English rendering passed.');

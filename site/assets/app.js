@@ -810,7 +810,7 @@ const I18N = {
     "Search benchmarks, tasks, domains…": "搜索benchmark、任务、领域…",
     "{n} benchmarks": "{n} 个benchmark",
     "Model reports": "模型报告",
-    "External arXiv/GitHub/HF index (snapshot)": "arXiv/GitHub/HF 外部索引（快照）",
+    "arXiv/GitHub/HF index (snapshot)": "arXiv/GitHub/HF 索引（快照）",
     "No benchmark in this registry has a score read from a document yet.": "此登记册中还没有任何benchmark有从文档中读到的分数。",
     "What would it take to chart best score against lowest cost?":
       "要把最高分数和最低成本画在一张图上,还差什么?",
@@ -8507,7 +8507,7 @@ const CATALOG_SOURCE_META = {
   claire_radar: {
     // Named for what it indexes (#1661); one record names its own origin, see
     // catalogSourceName below.
-    name: "External arXiv/GitHub/HF index (snapshot)",
+    name: "arXiv/GitHub/HF index (snapshot)",
     noteKey: "Metadata imported from a snapshot of github.com/Claire1217/benchmark-radar. Review status and original evidence remain attached to the source record.",
     emptyKey: "This index recorded no scores for this benchmark.",
   },
@@ -8656,15 +8656,19 @@ function catalogResourceLinks(detail) {
   });
 }
 
-function benchmarkResourceChip(resource) {
-  const host = linkHost(resource.href);
-  const provider = {
+function linkProvider(href) {
+  const host = linkHost(href);
+  return {
     "github.com": "GitHub",
     "huggingface.co": "Hugging Face",
     "arxiv.org": "arXiv",
     "news.ycombinator.com": "Hacker News",
     "semanticscholar.org": "Semantic Scholar",
   }[host] || host;
+}
+
+function benchmarkResourceChip(resource) {
+  const provider = linkProvider(resource.href);
   const chip = sourceChip({ source: provider }, resource.href);
   chip.classList.add("benchmark-resource-link");
   chip.prepend(element("span", { text: resource.label }));
@@ -9391,8 +9395,11 @@ function catalogSiblingsBlock(shard) {
 function catalogDocumentsBlock(record) {
   const documents = record.documents || [];
   if (!documents.length) return null;
+  // A document is named by where its own link leads, which can differ from the
+  // link its record is keyed by.
   const sourceName = (document) =>
-    document.source === record.source ? catalogSourceName(record) : catalogSourceMeta(document.source).name;
+    (ARTIFACT_KEYED_SOURCES.has(document.source) && linkProvider(document.source_url)) ||
+    catalogSourceMeta(document.source).name;
   return element("section", { className: "catalog-block" }, [
     element("h3", { text: t("Source documents") }),
     element("ul", { className: "catalog-artifacts" }, documents.map((document) =>

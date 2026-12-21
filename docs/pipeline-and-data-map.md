@@ -24,7 +24,7 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    at `https://cards.benchmark-radar.org/daily/YYYY-MM-DD/`. To change a card,
    fix the snapshot or the lookup, not the image.
 2. **Benchmark registry snapshots.** `data/leaderboard_snapshots.yml` registers
-   immutable crawl inputs under `data/leaderboard_snapshots/`. The external
+   immutable crawl inputs under `data/leaderboard_snapshots/`. The
    arXiv/GitHub/HF index (`claire_radar_*`, a snapshot of
    `Claire1217/benchmark-radar`) is the one refreshed on a schedule: each week
    `.github/workflows/claire-radar-refresh.yml` runs

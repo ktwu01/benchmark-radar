@@ -21,7 +21,7 @@ SOURCE_LABELS = {
     "opencompass_hub": "OpenCompass Hub",
     # A snapshot of github.com/Claire1217/benchmark-radar, named for what it
     # indexes (#1661). One record names its own origin: see `artifact_origin`.
-    "claire_radar": "External arXiv/GitHub/HF index (snapshot)",
+    "claire_radar": "arXiv/GitHub/HF index (snapshot)",
     "benchmark_saturation": "Benchmark Saturation",
     "aider": "Aider",
     "mteb": "MTEB",

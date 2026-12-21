@@ -431,7 +431,7 @@ _REGISTRY = """schema_version: 1
 
 snapshots:
   - id: claire_radar_2026-10-14
-    source: External arXiv/GitHub/HF index (snapshot)
+    source: arXiv/GitHub/HF index (snapshot)
     crawled_at: "2026-10-14T09:44:51Z"
     description: >-
       The 2026-10-14 export.

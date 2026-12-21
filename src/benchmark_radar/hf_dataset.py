@@ -114,8 +114,8 @@ combines two complementary systems:
 1. **Catalog & Scores**: A curated, normalized cross-registry archive of
    **{catalog_count:,}** benchmark suites and **{scores_count:,}** reported
    model score observations from catalog source providers including
-   LLM Stats, OpenCompass Hub, Artificial Analysis, an external arXiv/GitHub/HF
-   index (snapshot of github.com/Claire1217/benchmark-radar), the Benchmark
+   LLM Stats, OpenCompass Hub, Artificial Analysis, an arXiv/GitHub/HF index
+   (snapshot of github.com/Claire1217/benchmark-radar), the Benchmark
    Saturation study (github.com/evaleval/benchmark-saturation; MIT, notice in
    LICENSE-CONTENT.md), Aider's leaderboards (github.com/Aider-AI/aider;
    Apache-2.0, license in LICENSE-CONTENT.md), MTEB's benchmark registry
