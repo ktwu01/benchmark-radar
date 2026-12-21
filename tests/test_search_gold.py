@@ -20,7 +20,17 @@ class _FakeService:
 
     def search(self, query, *, scope, limit, sort):
         names = self.by_query.get((query, sort), self.by_query.get((query, "*"), []))
-        return {"results": [{"name": name} for name in names[:limit]]}
+        return {"results": [_record(name) for name in names[:limit]]}
+
+
+def _record(name):
+    """A result from "key|name", or from a bare name keyed "k:<name>"."""
+    key, _, display = name.rpartition("|")
+    return {"key": key or f"k:{display}", "name": display}
+
+
+def _catalog(*names):
+    return [_record(name) for name in names]
 
 
 def _gold(expected, depth=3):
@@ -65,7 +75,7 @@ def test_each_status_is_reported_and_nothing_is_dropped():
         ]
     )
 
-    report = rank_report(service, gold, names_in_catalog={"finqa", "deep one"})
+    report = rank_report(service, gold, catalog=_catalog("FinQA", "Deep One"))
     rows = {row["name"]: row for row in report["domains"][0]["expected"]}
 
     assert rows["FinQA"] == {
@@ -84,7 +94,7 @@ def test_catalog_membership_reads_every_record_not_a_search_page():
     class _IndexService(_FakeService):
         def _load_index(self):
             fillers = [{"name": f"HealthBench Variant {n}"} for n in range(30)]
-            return {"benchmarks": [*fillers, {"name": "HealthBench"}]}
+            return {"benchmarks": [*fillers, {"key": "k:HealthBench", "name": "HealthBench"}]}
 
     service = _IndexService({("medical", "*"): ["Other A"]})
     gold = _gold([{"name": "HealthBench", "names": ["HealthBench"]}])
@@ -98,7 +108,7 @@ def test_a_catalog_record_the_query_never_matches_is_not_matched():
     service = _FakeService({("finance", "*"): ["Other A"]})
     gold = _gold([{"name": "HealthBench", "names": ["HealthBench"]}])
 
-    row = rank_report(service, gold, names_in_catalog={"healthbench"})["domains"][0]["expected"][0]
+    row = rank_report(service, gold, catalog=_catalog("HealthBench"))["domains"][0]["expected"][0]
 
     assert row["status"] == "not_matched"
 
@@ -108,7 +118,7 @@ def test_a_plus_variant_is_never_credited_as_the_base_benchmark():
     service = _FakeService({("finance", "*"): ["MBPP+", "Other A", "MBPP"]})
     gold = _gold([{"name": "MBPP", "names": ["MBPP"]}, {"name": "MBPP+", "names": ["MBPP+"]}])
 
-    rows = rank_report(service, gold, names_in_catalog={"mbpp", "mbpp+"})["domains"][0]["expected"]
+    rows = rank_report(service, gold, catalog=_catalog("MBPP", "MBPP+"))["domains"][0]["expected"]
 
     assert [row["ranks"]["impact"] for row in rows] == [3, 1]
 
@@ -117,7 +127,30 @@ def test_the_table_labels_every_row():
     service = _FakeService({("finance", "*"): ["FinQA"]})
     gold = _gold([{"name": "FinQA", "names": ["FinQA"]}, {"name": "Gone", "names": ["Gone"]}])
 
-    table = markdown_table(rank_report(service, gold, names_in_catalog={"finqa"}))
+    table = markdown_table(rank_report(service, gold, catalog=_catalog("FinQA")))
 
     assert "| finance | FinQA | 1 | 1 |" in table
     assert "| finance | Gone | not in catalog | not in catalog |" in table
+
+
+def test_keys_keep_two_benchmarks_with_one_name_apart():
+    # Codex on #1705: a video benchmark is also called "TAU-Bench" and ranked
+    # first for "tau-bench", so a name-only gold entry for the tool-use
+    # benchmark took its rank. An entry with keys matches only its own records.
+    video, tool_use = "arxiv:2608.05699|TAU-Bench", "llm-stats:tau-bench|Tau-bench"
+    service = _FakeService({("finance", "*"): [video, tool_use]})
+    gold = _gold([{"name": "tau-bench", "keys": ["llm-stats:tau-bench"]}])
+
+    row = rank_report(service, gold, catalog=_catalog(video, tool_use))["domains"][0]["expected"][0]
+
+    assert row["ranks"] == {"impact": 2, "relevance": 2}
+
+
+def test_an_entry_needs_keys_or_names(tmp_path):
+    value = yaml.safe_load(GOLD_PATH.read_text(encoding="utf-8"))
+    value["domains"][0]["expected"][0] = {"name": "FinQA"}
+    path = tmp_path / "gold.yml"
+    path.write_text(yaml.safe_dump(value), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="needs keys or names"):
+        load_gold(path)

@@ -78,7 +78,8 @@ case ID or query string from this file.
 `tests/fixtures/search_gold.yml` asks a ranking question the dataset above does
 not: for a one-word domain search such as "finance", how far down do the
 benchmarks a reader expects first actually appear? Each of its ten domains lists
-established benchmarks, with every name one of them appears under across sources.
+established benchmarks, each by the keys of every record it appears under across
+sources.
 
 ```bash
 python scripts/search_gold_report.py          # Markdown table, impact vs relevance
@@ -88,8 +89,10 @@ python scripts/search_gold_report.py --json   # full report
 Each benchmark is `ranked`; `not matched` (in the catalog, and the complete result
 list does not contain it, so no order can surface it); `not in first 200` (the
 window was full, so whether the query matches it is not determined); or
-`not in catalog`, checked against every record in the index with no cutoff. Names
-compare without case or spacing differences but keep punctuation, so "MBPP+" is
-never credited as "MBPP". The script always exits 0. It is a measurement for a pull request
+`not in catalog`, checked against every record in the index with no cutoff. An
+entry in the catalog names its exact record keys, because display names collide:
+the tool-use tau-bench and a video benchmark are both called "TAU-Bench". Only an
+entry with no record yet uses names, compared without case or spacing differences
+but with punctuation kept, so "MBPP+" is never credited as "MBPP". The script always exits 0. It is a measurement for a pull request
 that changes ranking to paste before and after, not a gate, and like the judge set
 it must never be read by the ranking code.

@@ -57,35 +57,57 @@ def load_gold(path: Path) -> dict[str, Any]:
         if not isinstance(expected, list) or not expected:
             raise ValueError(f"{label} expected must be a non-empty array")
         for entry in expected:
-            names = entry.get("names") if isinstance(entry, dict) else None
-            if (
-                not isinstance(entry.get("name"), str)
-                or not isinstance(names, list)
-                or not names
-                or not all(isinstance(name, str) and name.strip() for name in names)
+            if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
+                raise ValueError(f"{label} each expected entry needs a name")
+            selectors = [entry.get(field) for field in ("keys", "names") if field in entry]
+            if not selectors or not all(
+                isinstance(values, list)
+                and values
+                and all(isinstance(value, str) and value.strip() for value in values)
+                for values in selectors
             ):
-                raise ValueError(f"{label} each expected entry needs a name and names")
+                raise ValueError(
+                    f"{label} expected entry {entry['name']!r} needs keys or names, "
+                    "each a non-empty list of strings"
+                )
     return value
 
 
-def _first_rank(results: list[dict[str, Any]], names: set[str]) -> int | None:
+def _selects(entry: dict[str, Any]):
+    """A test for whether a record is this gold entry.
+
+    `keys` names the exact catalog records, so two benchmarks that share a name
+    (the tool-use tau-bench and a video benchmark also called TAU-Bench) are
+    never confused. `names` is only for a benchmark with no catalog record yet,
+    so the report can say it is missing until someone adds it and its keys.
+    """
+    if "keys" in entry:
+        keys = set(entry["keys"])
+        return lambda record: str(record.get("key") or "") in keys
+    names = {_name_key(name) for name in entry["names"]}
+    return lambda record: _name_key(str(record.get("name") or "")) in names
+
+
+def _first_rank(results: list[dict[str, Any]], selects) -> int | None:
     for rank, result in enumerate(results, start=1):
-        if _name_key(str(result.get("name") or "")) in names:
+        if selects(result):
             return rank
     return None
 
 
-def catalog_names(service: QueryService) -> set[str]:
-    """Every catalog record's name, read from the whole index with no cutoff."""
-    index = service._load_index()
-    return {_name_key(str(record.get("name") or "")) for record in index["benchmarks"]}
+def catalog_records(service: QueryService) -> list[dict[str, Any]]:
+    """Every catalog record's key and name, read from the whole index with no cutoff."""
+    return [
+        {"key": record.get("key"), "name": record.get("name")}
+        for record in service._load_index()["benchmarks"]
+    ]
 
 
 def rank_report(
     service: QueryService,
     gold: dict[str, Any],
     sorts: tuple[str, ...] = DEFAULT_SORTS,
-    names_in_catalog: set[str] | None = None,
+    catalog: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Each expected benchmark's rank per sort, or why it has none.
 
@@ -101,8 +123,8 @@ def rank_report(
     Nothing is dropped from the report.
     """
     depth = gold["depth"]
-    if names_in_catalog is None:
-        names_in_catalog = catalog_names(service)
+    if catalog is None:
+        catalog = catalog_records(service)
     domains = []
     for domain in gold["domains"]:
         results = {
@@ -113,11 +135,11 @@ def rank_report(
         }
         rows = []
         for entry in domain["expected"]:
-            names = {_name_key(name) for name in entry["names"]}
-            ranks = {sort: _first_rank(results[sort], names) for sort in sorts}
+            selects = _selects(entry)
+            ranks = {sort: _first_rank(results[sort], selects) for sort in sorts}
             if any(rank is not None for rank in ranks.values()):
                 status = "ranked"
-            elif not names & names_in_catalog:
+            elif not any(selects(record) for record in catalog):
                 status = "missing"
             elif all(len(results[sort]) < depth for sort in sorts):
                 status = "not_matched"
