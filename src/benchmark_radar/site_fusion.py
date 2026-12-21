@@ -1,0 +1,964 @@
+"""The /fusion/ section page: Fusion Benchmark method, audited evidence, and honest limits.
+
+A Fusion Benchmark combines several benchmarks into one composite ranking so no single
+saturated or gamed test decides the leaderboard. This page is generated in the same static
+section-page pattern as /talks/ and /bfe/: shared masthead and footer extracted from
+``site/index.html``, in-place EN + ZH switching via ``blog.js`` (one visible ``<h1>`` per
+language, identical audited numbers across languages), and inline SVG charts requiring no
+client-side fetch.
+
+Every number on this page comes from the post-audit experiments over committed public
+Benchmark Radar datasets (Artificial Analysis 2026-08-25, LLM Stats 2026-08-17, Benchmark
+Saturation study arXiv:2602.16763, curated model cards in ``data/benchmark_scores.yml``, and
+daily discovery/attention snapshots in ``data/snapshots/``).
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from .blog_shell import chrome_i18n_table, extract_site_chrome, render_page
+from .citation import GUIDE_CITE_LEAD, cite_box
+from .feed import SITE_URL
+from .site_shell import breadcrumb_schema, esc, organization_reference, website_reference
+
+FUSION_PATH = "/fusion/"
+FUSION_TITLE = "Fusion Benchmark · Benchmark Radar"
+FUSION_DESCRIPTION = (
+    "Combine several AI benchmarks into one composite so no single saturated or gamed test "
+    "decides the ranking: audited evidence for equal-weight and trimmed-mean fusion, plus "
+    "honest limits and retractions."
+)
+
+_REPO_BLOB = "https://github.com/ktwu01/benchmark-radar/blob/main/"
+_AA_URL = (
+    _REPO_BLOB + "data/leaderboard_snapshots/artificial_analysis_benchmark_scores_2026-08-25.csv"
+)
+_LS_URL = _REPO_BLOB + "data/leaderboard_snapshots/llm_stats_benchmark_scores_2026-08-17.csv"
+_SAT_URL = "https://arxiv.org/abs/2602.16763"
+_SCORES_URL = _REPO_BLOB + "data/benchmark_scores.yml"
+_SNAPS_URL = "https://github.com/ktwu01/benchmark-radar/tree/main/data/snapshots"
+
+
+def _svg_antigaming_chart(lang: str) -> str:
+    """Horizontal bar comparison: Strategic TM-B Top-5 hijack vs Clean 14-benchmark LOBO."""
+    if lang == "zh":
+        aria = "反作弊劫持率与干净基准留一法准确率对比图"
+        lbl_hijack = "定向攻击前5劫持率 (越低越好)"
+        lbl_clean = "14 个留出基准干净相关性 ρ (越高越好)"
+        rows = (
+            ("单一基准 (均值)", 40.6, 0.7014, "#94a3b8"),
+            ("Mean_z_k7 (等权均值)", 28.6, 0.8415, "#64748b"),
+            ("TrimMean_z_k7 (去极值均值)", 0.0, 0.8566, "#0f766e"),
+            ("Median_z_k7 (中位数)", 0.0, 0.8226, "#b45309"),
+        )
+    else:
+        aria = "Strategic Top-5 hijack rate versus clean 14-benchmark LOBO Spearman correlation"
+        lbl_hijack = "Strategic Top-5 hijack (lower is better)"
+        lbl_clean = "Clean 14-bench LOBO ρ (higher is better)"
+        rows = (
+            ("Single benchmark (avg)", 40.6, 0.7014, "#94a3b8"),
+            ("Mean_z_k7", 28.6, 0.8415, "#64748b"),
+            ("TrimMean_z_k7", 0.0, 0.8566, "#0f766e"),
+            ("Median_z_k7", 0.0, 0.8226, "#b45309"),
+        )
+
+    parts = [
+        f'<svg class="fusion-svg" viewBox="0 0 460 220" role="img" aria-label="{esc(aria)}">',
+        '<text x="155" y="16" font-size="10.5" font-weight="600" class="svg-muted">'
+        f"{esc(lbl_hijack)}</text>",
+        '<text x="315" y="16" font-size="10.5" font-weight="600" class="svg-muted">'
+        f"{esc(lbl_clean)}</text>",
+    ]
+    for idx, (name, hijack, clean, color) in enumerate(rows):
+        y = 40 + idx * 44
+        w_h = max(2.0, (hijack / 45.0) * 115.0) if hijack > 0 else 2.0
+        w_c = (clean / 1.0) * 105.0
+        parts.append(
+            f'<text x="4" y="{y + 13}" font-size="11.5" font-weight="600">{esc(name)}</text>'
+        )
+        parts.append(f'<rect x="155" y="{y}" width="115" height="18" rx="3" fill="#e2e8f0"/>')
+        parts.append(f'<rect x="155" y="{y}" width="{w_h:.1f}" height="18" rx="3" fill="{color}"/>')
+        parts.append(
+            f'<text x="{155 + w_h + 5:.1f}" y="{y + 13}" font-size="11" font-weight="600">'
+            f"{hijack:.1f}%</text>"
+        )
+        parts.append(f'<rect x="315" y="{y}" width="105" height="18" rx="3" fill="#e2e8f0"/>')
+        parts.append(f'<rect x="315" y="{y}" width="{w_c:.1f}" height="18" rx="3" fill="{color}"/>')
+        parts.append(
+            f'<text x="{315 + w_c + 4:.1f}" y="{y + 13}" font-size="11" font-weight="600">'
+            f"{clean:.4f}</text>"
+        )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _svg_dilution_chart(lang: str) -> str:
+    """Bar comparison: Exact 1/k dilution null vs Mean_z fusion across k = 1, 2, 3, 5, 7."""
+    if lang == "zh":
+        aria = "不同基准数量 k 下，真实融合与纯 1/k 稀释零假设的前5劫持率对比"
+        leg_null = "纯 1/k 稀释零假设"
+        leg_mean = "Mean_z 真实融合"
+        x_lbl = "融合基准数量 k"
+    else:
+        aria = "Top-5 hijack rate across k = 1 to 7: exact 1/k dilution null versus Mean_z fusion"
+        leg_null = "Exact 1/k dilution null"
+        leg_mean = "Mean_z fusion"
+        x_lbl = "Component benchmarks (k)"
+
+    points = (
+        (1, 70.8, 70.8),
+        (2, 58.8, 51.2),
+        (3, 38.0, 34.8),
+        (5, 29.2, 15.6),
+        (7, 21.2, 10.8),
+    )
+    parts = [
+        f'<svg class="fusion-svg" viewBox="0 0 460 220" role="img" aria-label="{esc(aria)}">',
+        '<rect x="14" y="8" width="12" height="10" rx="2" fill="#cbd5e1"/>',
+        f'<text x="31" y="17" font-size="11" class="svg-muted">{esc(leg_null)}</text>',
+        '<rect x="190" y="8" width="12" height="10" rx="2" fill="#0f766e"/>',
+        f'<text x="207" y="17" font-size="11" font-weight="600">{esc(leg_mean)}</text>',
+        '<line x1="36" y1="175" x2="442" y2="175" stroke="#cbd5e1" stroke-width="1"/>',
+    ]
+    for idx, (k_val, null_pct, mean_pct) in enumerate(points):
+        gx = 56 + idx * 78
+        h_null = (null_pct / 80.0) * 135.0
+        h_mean = (mean_pct / 80.0) * 135.0
+        parts.append(
+            f'<rect x="{gx}" y="{175 - h_null:.1f}" width="24" height="{h_null:.1f}" '
+            'rx="3" fill="#cbd5e1"/>'
+        )
+        parts.append(
+            f'<text x="{gx + 12}" y="{170 - h_null:.1f}" text-anchor="middle" '
+            f'font-size="10" class="svg-muted">{null_pct:.1f}%</text>'
+        )
+        parts.append(
+            f'<rect x="{gx + 27}" y="{175 - h_mean:.1f}" width="24" height="{h_mean:.1f}" '
+            'rx="3" fill="#0f766e"/>'
+        )
+        parts.append(
+            f'<text x="{gx + 39}" y="{170 - h_mean:.1f}" text-anchor="middle" '
+            f'font-size="10" font-weight="600">{mean_pct:.1f}%</text>'
+        )
+        parts.append(
+            f'<text x="{gx + 25}" y="192" text-anchor="middle" font-size="11" font-weight="600">'
+            f"k={k_val}</text>"
+        )
+    parts.append(
+        f'<text x="240" y="212" text-anchor="middle" font-size="10.5" class="svg-muted">'
+        f"{esc(x_lbl)}</text>"
+    )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _en_body() -> str:
+    return f"""<div data-lang-content="en">
+<header class="blog-hero fusion-hero">
+  <p class="fusion-kicker">Benchmark Radar · Methodology &amp; Audited Evidence</p>
+  <h1 class="blog-title">
+    Fusion Benchmark: Combine Multiple Tests So No Single Benchmark Decides the Ranking
+  </h1>
+  <p class="blog-lede">
+    Single AI benchmarks saturate and can be gamed. A <strong>Fusion Benchmark</strong> combines
+    several benchmarks into one standardized composite so frontier models must hold up across
+    multiple tests—without relying on fragile hand-tuned weights.
+  </p>
+</header>
+{cite_box(GUIDE_CITE_LEAD, "audited public snapshot bundle (Dec 2026)")}
+
+<section class="fusion-stats" aria-label="Headline audited numbers">
+  <div class="fusion-stat">
+    <strong>20 / 22</strong>
+    <span class="fusion-stat-label">Equal-weight fusion wins</span>
+    <span class="fusion-stat-sub">
+      AA LOBO (595 models); median Δρ = +0.0423 (+0.1769 narrow k≥2)
+    </span>
+  </div>
+  <div class="fusion-stat">
+    <strong>0.0%</strong>
+    <span class="fusion-stat-label">Strategic Top-5 hijack</span>
+    <span class="fusion-stat-sub">
+      TrimMean_z_k7 vs. 28.6% Mean_z_k7 (TM-B, Rank 6–20 attackers)
+    </span>
+  </div>
+  <div class="fusion-stat">
+    <strong>0.8566</strong>
+    <span class="fusion-stat-label">Clean held-out LOBO ρ</span>
+    <span class="fusion-stat-sub">
+      TrimMean_z_k7 beats Mean_z_k7 (0.8415) on 14 held-out AA tests
+    </span>
+  </div>
+  <div class="fusion-stat">
+    <strong>90%</strong>
+    <span class="fusion-stat-label">Day-7 → Day-45 retention</span>
+    <span class="fusion-stat-sub">
+      Top-20 new repos (n=456, ρ=0.876); 0/20 slow starters broke in
+    </span>
+  </div>
+</section>
+
+<section class="fusion-section">
+  <h2>1. Why Fusion Exists</h2>
+  <p>
+    Relying on a single benchmark fails in two concrete ways. First, once frontier models climb
+    near the ceiling, a saturated benchmark stops separating top models: across Artificial
+    Analysis's 21 deduplicated percentage-scale benchmarks, the <strong>6 saturated tests
+    (SOTA ≥ 0.85)</strong> have roughly <strong>half the top-20 frontier spread</strong> of the
+    <strong>15 unsaturated tests</strong> (median interquartile range <strong>0.0315</strong> vs.
+    <strong>0.0612</strong>). Second, a single test is an easy target for test-set leakage or
+    benchmark-specific overfitting: injecting +15 percentage points on one benchmark lets
+    <strong>70.8%</strong> of Top-5 slots get hijacked under uniform contamination, and pushes
+    <strong>67.7%</strong> of strategic Rank 6–20 attackers into the Top-5.
+  </p>
+  <p>
+    Just as teams combine models rather than betting on one checkpoint, a Fusion Benchmark
+    combines independent tests so any single saturated or compromised component cannot dictate
+    the leaderboard.
+  </p>
+</section>
+
+<section class="fusion-section">
+  <h2>2. How Our Trimmed-Mean Fusion Works</h2>
+  <p>
+    Our experiments tested centrality rank weights, softmax weights, and headroom weights
+    (<code>1 − SOTA</code>). None beat equal weighting. The winning recipe is simple, transparent,
+    and requires zero hand-tuned component weights: <strong><code>TrimMean_z_k7</code></strong>.
+  </p>
+  <ol class="fusion-steps">
+    <li class="fusion-step">
+      <span class="fusion-step-num">1</span>
+      <h3>Select k diverse benchmarks</h3>
+      <p>
+        Start from k = 7 coherent, deduplicated component benchmarks (e.g., AA's dense
+        7-benchmark core).
+      </p>
+    </li>
+    <li class="fusion-step">
+      <span class="fusion-step-num">2</span>
+      <h3>Z-standardize each test</h3>
+      <p>
+        Convert every benchmark's scores to z-scores (mean 0, std 1) so easy and hard scales
+        never distort the mix.
+      </p>
+    </li>
+    <li class="fusion-step">
+      <span class="fusion-step-num">3</span>
+      <h3>Trim 1 high + 1 low</h3>
+      <p>
+        For each model, sort its k z-scores and drop the single highest and single lowest value
+        (keeping the middle k − 2).
+      </p>
+    </li>
+    <li class="fusion-step">
+      <span class="fusion-step-num">4</span>
+      <h3>Average equally</h3>
+      <p>
+        Take the unweighted arithmetic mean of the remaining k − 2 z-scores. Diversity—not
+        clever weights—does the work.
+      </p>
+    </li>
+  </ol>
+  <div class="fusion-formula">
+    <strong>Exact definition (<code>TrimMean_z_k</code>):</strong> For model <em>m</em> across
+    <em>k ≥ 4</em> benchmarks, let
+    <code>z<sub>b</sub>(m) = (s<sub>b</sub>(m) − μ<sub>b</sub>) / σ<sub>b</sub></code> be model
+    <em>m</em>'s standardized score on benchmark <em>b</em>. Sort
+    <code>z<sub>(1)</sub>(m) ≤ … ≤ z<sub>(k)</sub>(m)</code>, discard
+    <code>z<sub>(1)</sub>(m)</code> and <code>z<sub>(k)</sub>(m)</code>, and compute
+    <code>TrimMean_z_k(m) = (1 / (k − 2)) · Σ<sub>j=2..k−1</sub> z<sub>(j)</sub>(m)</code>.
+  </div>
+</section>
+
+<section class="fusion-section">
+  <h2>3. Audited Evidence</h2>
+  <p>
+    Every number below comes from post-audit runs on public Benchmark Radar snapshots, with
+    paired cohorts and explicit baselines.
+  </p>
+
+  <h3>3.1 Diversity Beats Clever Weights (Artificial Analysis LOBO)</h3>
+  <p>
+    Across 22 deduplicated Artificial Analysis benchmarks (595 models) evaluated via
+    leave-one-benchmark-out (LOBO) ranking correlation, equal-weight fusion consistently beats the
+    top-1 benchmark, while both rank weighting and headroom weighting fail to beat equal weights.
+  </p>
+  <div class="fusion-table-wrap">
+    <table class="fusion-table">
+      <thead>
+        <tr>
+          <th>Comparison (AA LOBO, 595 models)</th>
+          <th class="num">Folds</th>
+          <th class="num">Median Δρ</th>
+          <th class="num">Win Rate</th>
+          <th>Takeaway</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="fusion-row-highlight">
+          <td>Equal-weight top-3 vs. top-1 (all 22 reps)</td>
+          <td class="num">22</td>
+          <td class="num">+0.0423</td>
+          <td class="num">20 / 22</td>
+          <td>Fusion beats single-benchmark selection</td>
+        </tr>
+        <tr class="fusion-row-highlight">
+          <td>Equal-weight narrow-category k ≥ 2 vs. raw top-1</td>
+          <td class="num">10</td>
+          <td class="num">+0.1769</td>
+          <td class="num">9 / 14 (all covered)</td>
+          <td>Largest lift inside coherent capability slices</td>
+        </tr>
+        <tr>
+          <td>Linear rank weights vs. equal weight (k ≥ 2)</td>
+          <td class="num">10</td>
+          <td class="num">−0.0181</td>
+          <td class="num">1 / 10</td>
+          <td>Rank weighting hurts; closed as negative</td>
+        </tr>
+        <tr>
+          <td>Headroom weights (1 − SOTA) vs. equal-weight top-5</td>
+          <td class="num">21</td>
+          <td class="num">−0.0041</td>
+          <td class="num">7 / 21</td>
+          <td>Headroom weighting does not beat equal weight</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.2 Anti-Gaming Robustness &amp; Clean-Accuracy Pareto</h3>
+  <p>
+    On AA's dense 7-benchmark complete-case core (<code>N = 424</code> models, 100 Monte Carlo
+    trials), we separate trivial <code>1/k</code> arithmetic dilution from genuine cross-benchmark
+    robustness, test strategic attackers sitting just below the Top-5, and measure clean held-out
+    accuracy across the other <strong>14 AA benchmarks</strong> outside the core.
+  </p>
+  <div class="fusion-charts">
+    <figure class="fusion-figure">
+      <h3>Strategic Anti-Gaming vs. Clean Accuracy</h3>
+      <p class="fusion-figure-sub">
+        TM-B (3 Rank 6–20 attackers, +15 pts on max-headroom benchmark) vs. clean 14-benchmark
+        LOBO ρ.
+      </p>
+      {_svg_antigaming_chart("en")}
+    </figure>
+    <figure class="fusion-figure">
+      <h3>True Fusion vs. Exact 1/k Dilution Null</h3>
+      <p class="fusion-figure-sub">
+        TM-A (20% random models, +15 pts on 1 benchmark): fusion cuts Top-5 hijack to half the
+        pure 1/k null at k = 7.
+      </p>
+      {_svg_dilution_chart("en")}
+    </figure>
+  </div>
+  <div class="fusion-table-wrap">
+    <table class="fusion-table">
+      <thead>
+        <tr>
+          <th>Scheme (k = 7, N = 424)</th>
+          <th class="num">Clean LOBO ρ (14 bms)</th>
+          <th class="num">TM-A Uniform Hijack</th>
+          <th class="num">TM-B Strategic Hijack</th>
+          <th class="num">TM-C 3-of-7 Correlated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Single benchmark (attacked)</td>
+          <td class="num">0.7014</td>
+          <td class="num">70.8%</td>
+          <td class="num">40.6%</td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <td>Exact 1/k dilution null (+15/7 pts on 1 bench)</td>
+          <td class="num">0.7014</td>
+          <td class="num">21.2%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <td><code>Mean_z_k7</code> (equal-weight mean)</td>
+          <td class="num">0.8415</td>
+          <td class="num">10.8%</td>
+          <td class="num">28.6%</td>
+          <td class="num">21.0%</td>
+        </tr>
+        <tr class="fusion-row-highlight">
+          <td><code>TrimMean_z_k7</code> (drop 1 high + 1 low)</td>
+          <td class="num">0.8566</td>
+          <td class="num">11.6%</td>
+          <td class="num">0.0%</td>
+          <td class="num">35.6%</td>
+        </tr>
+        <tr>
+          <td><code>Median_z_k7</code> (median of 7)</td>
+          <td class="num">0.8226</td>
+          <td class="num">17.4%</td>
+          <td class="num">0.0%</td>
+          <td class="num">58.8% (breaks)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Why <code>TrimMean_z_k7</code> is our default:</strong> Under uniform contamination
+    (TM-A), <code>Mean_z_k7</code> cuts Top-5 hijack from <strong>70.8% → 10.8%</strong>—twice as
+    far as pure <code>1/k</code> dilution (<strong>21.2%</strong>). Yet under a realistic
+    strategic attacker just below the Top-5 (TM-B, 3 models ranked 6–20), <code>Mean_z_k7</code>
+    still suffers <strong>28.6%</strong> hijack. <code>TrimMean_z_k7</code> drops strategic
+    hijack to <strong>0.0%</strong> while <em>improving</em> clean held-out accuracy
+    (<strong>0.8566</strong> vs. <strong>0.8415</strong>): robustness without an accuracy tax.
+    Note the honest breakdown boundary: <code>Median_z_k7</code> collapses at 3-of-7 correlated
+    contamination (<strong>58.8%</strong> hijack)—no fusion survives gaming most of its
+    components.
+  </p>
+
+  <h3>3.3 Saturation Compression &amp; Early Staying Power</h3>
+  <div class="fusion-two-col">
+    <div class="fusion-card">
+      <h3>Saturated components lose half their spread</h3>
+      <p>
+        Across AA's 21 deduplicated percentage-scale benchmarks, the <strong>6 saturated
+        benchmarks (SOTA ≥ 0.85)</strong> have a median top-20 frontier IQR of
+        <strong>0.0315</strong> (range <strong>0.0623</strong>), versus <strong>0.0612</strong>
+        (range <strong>0.1259</strong>) for the <strong>15 unsaturated benchmarks</strong>.
+      </p>
+      <p>
+        When one benchmark flattens at the top, fusion keeps frontier rankings anchored to the
+        remaining unsaturated components instead of letting noise near 95% reorder the board.
+      </p>
+    </div>
+    <div class="fusion-card">
+      <h3>Day-7 staying power on new benchmark repos</h3>
+      <p>
+        Why combine early tracking with multi-benchmark fusion over time? Across newly created
+        benchmark repositories in daily snapshots (<code>created_at ≥ 2026-10-01</code>):
+      </p>
+      <p>
+        <strong>Day-7 → Day-30 (n = 629):</strong> Spearman <strong>ρ = 0.900</strong>, Top-20
+        retention <strong>80% (16/20)</strong>.<br>
+        <strong>Day-7 → Day-45 (n = 456):</strong> Spearman <strong>ρ = 0.876</strong>, Top-20
+        retention <strong>90% (18/20)</strong>.<br>
+        <strong>Slow starters (≤ 2★ at Day 7):</strong> <strong>0 / 20</strong> broke into the
+        Top-20.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="fusion-limits" aria-labelledby="fusion-limits-en">
+  <h2 id="fusion-limits-en">4. Honest Limits &amp; What We Retracted</h2>
+  <p class="fusion-limits-lede">
+    Empirical credibility requires publishing what failed alongside what worked. After strict
+    leakage, headroom, and permutation audits, we explicitly reject or bound the following claims:
+  </p>
+  <ul class="fusion-limits-list">
+    <li>
+      <strong>We do NOT claim to predict when a benchmark saturates.</strong> Design-time
+      <code>Saturation Index</code> prediction on the Benchmark Saturation study
+      (<code>n_eff = 60</code> named benchmarks; 46 remaining CSV rows were empty trailing rows)
+      failed in 5-fold cross-validation (<strong>CV R² = −0.062</strong>). At
+      <code>n = 60</code>, 80% statistical power only detects effects <code>|r| ≥ 0.355</code>;
+      a decisive multi-feature test requires roughly <strong>150–200 complete benchmarks</strong>.
+    </li>
+    <li>
+      <strong>Saturation-speed predictability was fully retracted as mathematical coupling.</strong>
+      An initial correlation predicting <code>(top1 − SOTA_at_release) / months</code> from
+      release SOTA and age turned out to be pure shared-variable arithmetic: shuffling
+      <code>top1</code> independently across 200 permutations yielded a null CV
+      <strong>R² = +0.572</strong>, <em>higher</em> than the real data's
+      <strong>+0.489</strong> (and predicting uncoupled <code>top1</code> directly gave
+      <code>R² = −0.054</code>).
+    </li>
+    <li>
+      <strong>6-month SOTA-gain "prediction" was mechanical headroom, and countdown clocks
+      fail.</strong> On LLM Stats (<code>n_test = 60</code> across 44 benchmarks), a 1-feature
+      headroom baseline <code>1 − S₀</code> achieved <strong>MAE = 0.0467</strong> versus
+      <strong>0.0469</strong> for full Pooled Ridge (zero lift from velocity). Exact months-to-85%
+      curve extrapolation (<strong>MAE = 8.05 months</strong> sigmoid,
+      <strong>9.11 months</strong> linear, <code>n = 37</code>) loses badly to a dumb constant
+      8.2-month median (<strong>MAE = 5.02 months</strong>) because step-function capability
+      breakthroughs break slope inversion.
+    </li>
+    <li>
+      <strong>Retrospective evaluation dates &amp; sparse heterogeneous matrices limit
+      scope.</strong> In Artificial Analysis, <strong>25.6% (1,689 / 6,601)</strong> of dated
+      score rows carry a model <code>announcement_date</code> earlier than the benchmark's own
+      release date (retrospective evaluation). Meanwhile, ultra-sparse heterogeneous
+      partial-overlap fusion (additive Rasch on <code>data/benchmark_scores.yml</code>, density
+      <code>1.99%</code>) fails against a single hub (<strong>0 / 8</strong> wins). Fusion
+      evidence is strongest on <strong>dense, coherent multi-benchmark matrices</strong> like
+      Artificial Analysis—not arbitrary sparse unions.
+    </li>
+    <li>
+      <strong>Majority contamination breaks every composite.</strong> If an adversary games 3 of 7
+      correlated benchmarks simultaneously (+10 pts), <code>Median_z_k7</code> breaks down
+      (<strong>58.8%</strong> Top-5 hijack) and <code>TrimMean_z_k7</code> rises to
+      <strong>35.6%</strong>. Fusion raises the cost of gaming; it does not replace private
+      holdouts or contamination audits.
+    </li>
+  </ul>
+</section>
+
+<section class="fusion-section">
+  <h2>5. Data Provenance &amp; Explore Next</h2>
+  <div class="fusion-provenance">
+    All numbers on this page are computed directly from committed public Benchmark Radar files:
+    <ul>
+      <li>
+        <a href="{_AA_URL}" rel="noopener">Artificial Analysis score snapshot (2026-08-25)</a> —
+        25 benchmarks (22 deduplicated reps, 21 percentage-scale, 7-benchmark dense core,
+        595 models).
+      </li>
+      <li>
+        <a href="{_LS_URL}" rel="noopener">LLM Stats score snapshot (2026-08-17)</a> — 679 scored
+        benchmarks, 5,544 score rows.
+      </li>
+      <li>
+        <a href="{_SAT_URL}" rel="noopener">Benchmark Saturation study (arXiv:2602.16763)</a> — 60
+        annotated benchmarks with Saturation Index and release metadata.
+      </li>
+      <li>
+        <a href="{_SCORES_URL}" rel="noopener">
+          Curated model-card score archive (<code>data/benchmark_scores.yml</code>)
+        </a> — protocol-aware scores with true <code>reported_at</code> publication dates.
+      </li>
+      <li>
+        <a href="{_SNAPS_URL}" rel="noopener">
+          Daily discovery &amp; attention snapshots (<code>data/snapshots/</code>)
+        </a> — 145 daily snapshots (2026-07-23 through 2026-12-21) for the Day-7 → Day-30 / Day-45
+        staying-power cohorts.
+      </li>
+    </ul>
+  </div>
+  <div class="fusion-next-links">
+    <a href="/saturation/">Explore Saturation curves →</a>
+    <a href="/leaderboard/">Explore Landscape &amp; Frontier →</a>
+    <a href="/bfe/">Read BFE 13 capability levels →</a>
+    <a href="/cite/">Cite Benchmark Radar →</a>
+  </div>
+</section>
+</div>"""
+
+
+def _zh_body() -> str:
+    return f"""<div data-lang-content="zh" lang="zh-Hans" hidden>
+<header class="blog-hero fusion-hero">
+  <p class="fusion-kicker">Benchmark Radar · 方法与审计证据</p>
+  <h2 class="blog-title" lang="zh-Hans">
+    融合基准（Fusion Benchmark）：组合多个评测，不让单一榜单决定排名
+  </h2>
+  <p class="blog-lede">
+    单一 AI 基准会饱和，也容易被刷榜。<strong>融合基准</strong>把多个评测标准化后合成为
+    一个综合指标，让前沿模型必须同时在多项任务上站得住脚——而且无需脆弱的人工调权。
+  </p>
+</header>
+{cite_box(GUIDE_CITE_LEAD, "经审计的公开快照数据（2026 年 12 月）")}
+
+<section class="fusion-stats" aria-label="核心审计数据">
+  <div class="fusion-stat">
+    <strong>20 / 22</strong>
+    <span class="fusion-stat-label">等权融合胜出折数</span>
+    <span class="fusion-stat-sub">
+      AA 留一法（595 个模型）；中位 Δρ = +0.0423（窄类别 k≥2 为 +0.1769）
+    </span>
+  </div>
+  <div class="fusion-stat">
+    <strong>0.0%</strong>
+    <span class="fusion-stat-label">定向攻击前 5 劫持率</span>
+    <span class="fusion-stat-sub">
+      TrimMean_z_k7 对比 Mean_z_k7 的 28.6%（TM-B，第 6–20 名定向刷榜）
+    </span>
+  </div>
+  <div class="fusion-stat">
+    <strong>0.8566</strong>
+    <span class="fusion-stat-label">干净留出基准相关性 ρ</span>
+    <span class="fusion-stat-sub">
+      在 14 个留出 AA 基准上，TrimMean_z_k7 超过 Mean_z_k7（0.8415）
+    </span>
+  </div>
+  <div class="fusion-stat">
+    <strong>90%</strong>
+    <span class="fusion-stat-label">第 7 天 → 第 45 天留存</span>
+    <span class="fusion-stat-sub">
+      新仓库 Top-20（n=456，ρ=0.876）；第 7 天 ≤2★ 的慢热项目 0/20 进前 20
+    </span>
+  </div>
+</section>
+
+<section class="fusion-section">
+  <h2>1. 为什么要做融合基准</h2>
+  <p>
+    依赖单一基准有两个现实漏洞。第一，当模型逼近满分天花板时，饱和基准会失去区分度：在
+    Artificial Analysis 的 21 个去重百分比尺度基准中，<strong>6 个已饱和基准（SOTA ≥ 0.85）
+    </strong>的前 20 名模型分数离散度只有 <strong>15 个未饱和基准</strong>的一半左右（中位
+    四分位距 IQR <strong>0.0315</strong> 对比 <strong>0.0612</strong>）。第二，单一基准极易
+    被数据污染或针对性过拟合攻破：在单基准上注入 +15 个百分点，随机污染就能劫持
+    <strong>70.8%</strong> 的前 5 席位，第 6–20 名定向刷榜者中有 <strong>67.7%</strong>
+    会冲进前 5。
+  </p>
+  <p>
+    就像模型研发不会只押注单一权重一样，融合基准把多个独立评测组合起来，让任何一个饱和或
+    被污染的子基准都无法单独左右榜单。
+  </p>
+</section>
+
+<section class="fusion-section">
+  <h2>2. 我们的去极值均值融合（TrimMean_z_k7）如何工作</h2>
+  <p>
+    我们实测了中心度排序加权、softmax 加权和余量加权（<code>1 − SOTA</code>），结果无一
+    超过等权融合。真正有效的方法简单、透明且零人工调权：<strong><code>TrimMean_z_k7</code>
+    </strong>。
+  </p>
+  <ol class="fusion-steps">
+    <li class="fusion-step">
+      <span class="fusion-step-num">1</span>
+      <h3>选取 k 个互补基准</h3>
+      <p>从 k = 7 个去重且一致的组件基准出发（例如 AA 稠密 7 基准核心集）。</p>
+    </li>
+    <li class="fusion-step">
+      <span class="fusion-step-num">2</span>
+      <h3>逐基准 Z 标准化</h3>
+      <p>将每个基准分数转为 z-score（均值 0、标准差 1），消除难易尺度差异。</p>
+    </li>
+    <li class="fusion-step">
+      <span class="fusion-step-num">3</span>
+      <h3>去掉 1 高 + 1 低</h3>
+      <p>对每个模型的 k 个 z-score 排序，去掉最高的 1 个和最低的 1 个，保留中间 k − 2 项。</p>
+    </li>
+    <li class="fusion-step">
+      <span class="fusion-step-num">4</span>
+      <h3>等权求平均</h3>
+      <p>对剩余 k − 2 个 z-score 取无权算术平均。真正起作用的是多样性，而非精巧权重。</p>
+    </li>
+  </ol>
+  <div class="fusion-formula">
+    <strong>精确定义（<code>TrimMean_z_k</code>）：</strong>对模型 <em>m</em> 在
+    <em>k ≥ 4</em> 个基准上的分数，先计算标准化分数
+    <code>z<sub>b</sub>(m) = (s<sub>b</sub>(m) − μ<sub>b</sub>) / σ<sub>b</sub></code>；
+    将其排序为 <code>z<sub>(1)</sub>(m) ≤ … ≤ z<sub>(k)</sub>(m)</code> 后，丢弃
+    <code>z<sub>(1)</sub>(m)</code> 与 <code>z<sub>(k)</sub>(m)</code>，计算
+    <code>TrimMean_z_k(m) = (1 / (k − 2)) · Σ<sub>j=2..k−1</sub> z<sub>(j)</sub>(m)</code>。
+  </div>
+</section>
+
+<section class="fusion-section">
+  <h2>3. 经审计的实证结果</h2>
+  <p>
+    以下全部数字均来自公开 Benchmark Radar 快照的后审计实验，采用配对样本与明确基线。
+  </p>
+
+  <h3>3.1 多样性胜过精巧加权（Artificial Analysis 留一法）</h3>
+  <p>
+    在 Artificial Analysis 的 22 个去重基准（595 个模型）留一法（LOBO）排序评估中，等权
+    融合稳定优于单基准第一名，而排序加权和余量加权都未能超越等权。
+  </p>
+  <div class="fusion-table-wrap">
+    <table class="fusion-table">
+      <thead>
+        <tr>
+          <th>对比方案（AA 留一法，595 个模型）</th>
+          <th class="num">折数</th>
+          <th class="num">中位 Δρ</th>
+          <th class="num">胜率</th>
+          <th>结论</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="fusion-row-highlight">
+          <td>等权 Top-3 对比 Top-1（全部 22 个去重基准）</td>
+          <td class="num">22</td>
+          <td class="num">+0.0423</td>
+          <td class="num">20 / 22</td>
+          <td>融合稳定优于单基准</td>
+        </tr>
+        <tr class="fusion-row-highlight">
+          <td>窄类别等权 k ≥ 2 对比全局 Top-1</td>
+          <td class="num">10</td>
+          <td class="num">+0.1769</td>
+          <td class="num">9 / 14（覆盖折）</td>
+          <td>在同能力窄类内提升最大</td>
+        </tr>
+        <tr>
+          <td>线性排序加权对比等权（k ≥ 2）</td>
+          <td class="num">10</td>
+          <td class="num">−0.0181</td>
+          <td class="num">1 / 10</td>
+          <td>排序加权反而变差（负结果）</td>
+        </tr>
+        <tr>
+          <td>余量加权（1 − SOTA）对比等权 Top-5</td>
+          <td class="num">21</td>
+          <td class="num">−0.0041</td>
+          <td class="num">7 / 21</td>
+          <td>余量加权未能超过等权</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.2 反作弊鲁棒性与干净准确率帕累托</h3>
+  <p>
+    在 AA 稠密 7 基准完全重叠集（<code>N = 424</code> 个模型，100 次蒙特卡洛试验）上，我们
+    将纯 <code>1/k</code> 算术稀释与真实跨基准鲁棒性拆开检验，测试第 6–20 名模型的定向
+    刷榜，并在核心集之外的 <strong>14 个 AA 留出基准</strong>上检验干净排序准确率。
+  </p>
+  <div class="fusion-charts">
+    <figure class="fusion-figure">
+      <h3>定向反作弊 vs. 干净留出准确率</h3>
+      <p class="fusion-figure-sub">
+        TM-B（3 个第 6–20 名模型在最大余量基准 +15 分）对比 14 个留出基准干净相关性 ρ。
+      </p>
+      {_svg_antigaming_chart("zh")}
+    </figure>
+    <figure class="fusion-figure">
+      <h3>真实融合 vs. 纯 1/k 稀释零假设</h3>
+      <p class="fusion-figure-sub">
+        TM-A（20% 随机模型在 1 个基准 +15 分）：k = 7 时真实融合将前 5 劫持率压到纯 1/k
+        零假设的一半。
+      </p>
+      {_svg_dilution_chart("zh")}
+    </figure>
+  </div>
+  <div class="fusion-table-wrap">
+    <table class="fusion-table">
+      <thead>
+        <tr>
+          <th>融合方案（k = 7，N = 424）</th>
+          <th class="num">干净留出 ρ（14 基准）</th>
+          <th class="num">TM-A 随机劫持</th>
+          <th class="num">TM-B 定向劫持</th>
+          <th class="num">TM-C 3/7 联动污染</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>单一基准（被污染）</td>
+          <td class="num">0.7014</td>
+          <td class="num">70.8%</td>
+          <td class="num">40.6%</td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <td>纯 1/k 稀释零假设（单基准 +15/7 分）</td>
+          <td class="num">0.7014</td>
+          <td class="num">21.2%</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <td><code>Mean_z_k7</code>（等权均值）</td>
+          <td class="num">0.8415</td>
+          <td class="num">10.8%</td>
+          <td class="num">28.6%</td>
+          <td class="num">21.0%</td>
+        </tr>
+        <tr class="fusion-row-highlight">
+          <td><code>TrimMean_z_k7</code>（去 1 高 + 1 低）</td>
+          <td class="num">0.8566</td>
+          <td class="num">11.6%</td>
+          <td class="num">0.0%</td>
+          <td class="num">35.6%</td>
+        </tr>
+        <tr>
+          <td><code>Median_z_k7</code>（7 项中位数）</td>
+          <td class="num">0.8226</td>
+          <td class="num">17.4%</td>
+          <td class="num">0.0%</td>
+          <td class="num">58.8%（崩溃）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>为什么默认选用 <code>TrimMean_z_k7</code>：</strong>在随机污染（TM-A）下，
+    <code>Mean_z_k7</code> 把前 5 劫持率从 <strong>70.8% 降到 10.8%</strong>，比纯
+    <code>1/k</code> 稀释（<strong>21.2%</strong>）再降一半。但在更现实的定向攻击（TM-B，
+    3 个第 6–20 名模型）下，<code>Mean_z_k7</code> 仍有 <strong>28.6%</strong> 劫持率；
+    <code>TrimMean_z_k7</code> 则将定向劫持压到 <strong>0.0%</strong>，同时干净留出相关性
+    反而高于均值（<strong>0.8566</strong> 对比 <strong>0.8415</strong>），做到鲁棒性零准确率
+    损耗。同时必须说明崩溃边界：在 7 个基准中同时污染 3 个相关基准时，
+    <code>Median_z_k7</code> 会崩溃（<strong>58.8%</strong> 劫持率）——没有任何融合方案能
+    抵御大多数子基准同时被刷榜。
+  </p>
+
+  <h3>3.3 饱和压缩背景与第 7 天留存规律</h3>
+  <div class="fusion-two-col">
+    <div class="fusion-card">
+      <h3>饱和基准的前沿区分度减半</h3>
+      <p>
+        在 AA 的 21 个去重百分比基准中，<strong>6 个饱和基准（SOTA ≥ 0.85）</strong>的前 20
+        名模型中位 IQR 为 <strong>0.0315</strong>（极差 <strong>0.0623</strong>），而
+        <strong>15 个未饱和基准</strong>为 <strong>0.0612</strong>（极差
+        <strong>0.1259</strong>）。
+      </p>
+      <p>
+        当单个基准在顶端趋平时，融合能让排名继续由未饱和子基准锚定，而不是被 95% 附近的噪声
+        打乱。
+      </p>
+    </div>
+    <div class="fusion-card">
+      <h3>新基准仓库的第 7 天留存规律</h3>
+      <p>
+        为什么需要将早期追踪与跨基准融合结合？在每日快照的新建基准仓库
+        （<code>created_at ≥ 2026-10-01</code>）中：
+      </p>
+      <p>
+        <strong>第 7 天 → 第 30 天（n = 629）：</strong>Spearman <strong>ρ = 0.900</strong>，
+        Top-20 留存率 <strong>80%（16/20）</strong>。<br>
+        <strong>第 7 天 → 第 45 天（n = 456）：</strong>Spearman <strong>ρ = 0.876</strong>，
+        Top-20 留存率 <strong>90%（18/20）</strong>。<br>
+        <strong>慢热逆袭（第 7 天 ≤ 2★）：</strong><strong>0 / 20</strong> 挤进 Top-20。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="fusion-limits" aria-labelledby="fusion-limits-zh">
+  <h2 id="fusion-limits-zh">4. 诚实的边界与我们撤回的结论</h2>
+  <p class="fusion-limits-lede">
+    实证可信度不仅来自有效结果，也来自公开写明哪些结论没站住。经过严格的防泄漏、余量消融
+    与置换零检验审计，我们明确界定并撤回以下声称：
+  </p>
+  <ul class="fusion-limits-list">
+    <li>
+      <strong>我们不声称能够预测基准何时饱和。</strong>在 Benchmark Saturation 研究数据
+      （<code>n_eff = 60</code> 个有名称基准，另 46 行为 CSV 尾部空行）上，用设计期特征预测
+      <code>Saturation Index</code> 在 5 折交叉验证中失败（<strong>CV R² = −0.062</strong>）。
+      在 <code>n = 60</code> 下，80% 检验效能只能检出 <code>|r| ≥ 0.355</code> 的强信号；
+      要得出决定性结论需要约 <strong>150–200 个完整基准</strong>。
+    </li>
+    <li>
+      <strong>饱和速度预测结论已作为数学耦合伪影完全撤回。</strong>最初用发布期 SOTA 和月龄
+      预测 <code>(top1 − SOTA_at_release) / months</code> 的高相关性本质上是共享变量的算术
+      耦合：在 200 次打乱 <code>top1</code> 的置换零检验中，随机零模型得到
+      <strong>CV R² = +0.572</strong>，反而高于真实数据的 <strong>+0.489</strong>（直接
+      预测未耦合的 <code>top1</code> 则为 <code>R² = −0.054</code>）。
+    </li>
+    <li>
+      <strong>6 个月 SOTA 涨幅“预测”实为机械余量，精确倒计时失效。</strong>在 LLM Stats
+      （44 个基准，<code>n_test = 60</code>）上，单特征余量 <code>1 − S₀</code> 的
+      <strong>MAE = 0.0467</strong>，与完整 Pooled Ridge（<strong>0.0469</strong>）几乎完全
+      一致。按曲线外推“距 85% 饱和还有几个月”（<code>n = 37</code>：Sigmoid
+      <strong>MAE = 8.05 个月</strong>，线性 <strong>9.11 个月</strong>）显著输给常数 8.2 个
+      月中位数基线（<strong>MAE = 5.02 个月</strong>），因为阶跃式能力突破会击穿斜率倒数
+      外推。
+    </li>
+    <li>
+      <strong>回溯评测日期与超稀疏异质矩阵限制外推范围。</strong>Artificial Analysis 中
+      <strong>25.6%（1,689 / 6,601）</strong>的带日期得分行，其模型
+      <code>announcement_date</code> 早于该基准自身的发布日期（回溯评测）。同时，在超稀疏异
+      质矩阵（<code>data/benchmark_scores.yml</code>，密度 <code>1.99%</code>）上做全局一维
+      Rasch 融合对单核心基准 <strong>0 / 8</strong> 全败。融合证据目前最强于 Artificial
+      Analysis 这类<strong>稠密、同构的多基准矩阵</strong>。
+    </li>
+    <li>
+      <strong>多数子基准同时被刷榜会击穿任何融合。</strong>当攻击者同时在 7 个基准中的 3 个
+      相关基准上刷高 +10 分时，<code>Median_z_k7</code> 崩溃（<strong>58.8%</strong> 劫持
+      率），<code>TrimMean_z_k7</code> 也会升至 <strong>35.6%</strong>。融合显著提高刷榜成
+      本，但不能替代私有留出集和污染审计。
+    </li>
+  </ul>
+</section>
+
+<section class="fusion-section">
+  <h2>5. 公开数据来源与延伸阅读</h2>
+  <div class="fusion-provenance">
+    本页全部统计均可直接从本仓库公开提交的数据文件复现：
+    <ul>
+      <li>
+        <a href="{_AA_URL}" rel="noopener">Artificial Analysis 分数快照（2026-08-25）</a>
+        ——25 个基准（22 个去重代表、21 个百分比尺度、7 基准稠密核心、595 个模型）。
+      </li>
+      <li>
+        <a href="{_LS_URL}" rel="noopener">LLM Stats 分数快照（2026-08-17）</a>
+        ——679 个带分基准、5,544 条分数记录。
+      </li>
+      <li>
+        <a href="{_SAT_URL}" rel="noopener">Benchmark Saturation 研究（arXiv:2602.16763）</a>
+        ——60 个带 Saturation Index 与发布期元数据的基准。
+      </li>
+      <li>
+        <a href="{_SCORES_URL}" rel="noopener">
+          模型卡分数档案（<code>data/benchmark_scores.yml</code>）
+        </a>
+        ——带真实 <code>reported_at</code> 发表日期的协议感知分数。
+      </li>
+      <li>
+        <a href="{_SNAPS_URL}" rel="noopener">
+          每日发现与关注度快照（<code>data/snapshots/</code>）
+        </a>
+        ——145 天每日快照（2026-07-23 至 2026-12-21），用于第 7 天 → 第 30/45 天留存分析。
+      </li>
+    </ul>
+  </div>
+  <div class="fusion-next-links">
+    <a href="/saturation/">查看饱和曲线 →</a>
+    <a href="/leaderboard/">查看全景与前沿 →</a>
+    <a href="/bfe/">查看 BFE 13 级能力分级 →</a>
+    <a href="/cite/">引用 Benchmark Radar →</a>
+  </div>
+</section>
+</div>"""
+
+
+def fusion_body() -> str:
+    return f'<article class="fusion-article">{_en_body()}{_zh_body()}</article>'
+
+
+def fusion_page(dashboard_html: str, app_js: str) -> str:
+    chrome = extract_site_chrome(dashboard_html, active_path=FUSION_PATH)
+    canonical = SITE_URL + FUSION_PATH
+    page = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": canonical,
+        "name": FUSION_TITLE,
+        "url": canonical,
+        "description": FUSION_DESCRIPTION,
+        "inLanguage": ["en", "zh-Hans"],
+        "isPartOf": website_reference(),
+        "about": organization_reference(),
+    }
+    return render_page(
+        title=FUSION_TITLE,
+        description=FUSION_DESCRIPTION,
+        canonical=canonical,
+        body=fusion_body(),
+        chrome=chrome,
+        chrome_i18n=chrome_i18n_table(chrome, app_js),
+        schemas=(
+            page,
+            breadcrumb_schema(
+                ("Benchmark Radar", f"{SITE_URL}/"),
+                ("Fusion Benchmark", canonical),
+                canonical=canonical,
+            ),
+        ),
+        extra_head='<link rel="stylesheet" href="/assets/fusion.css">',
+        view_class="fusion-view",
+    )
+
+
+def write_fusion(
+    site_dir: Path,
+    *,
+    dashboard_html: str | None = None,
+    app_js: str | None = None,
+) -> dict[str, Any]:
+    """Write site/fusion/index.html; return the indexable path list."""
+    if dashboard_html is None:
+        dashboard_html = (site_dir / "index.html").read_text(encoding="utf-8")
+    if app_js is None:
+        app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
+    output = site_dir / FUSION_PATH.strip("/") / "index.html"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(fusion_page(dashboard_html, app_js), encoding="utf-8")
+    return {"paths": [FUSION_PATH], "file": output}
+
+
+__all__ = ["FUSION_PATH", "fusion_body", "fusion_page", "write_fusion"]
