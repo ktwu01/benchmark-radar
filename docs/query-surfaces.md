@@ -52,10 +52,11 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   `filter_excluded_match_count` say how many of each). The payload also carries
   a top-level `decision` (`matches` when at least one candidate covers every
   query token, otherwise `no_confident_match`), a `decision_reason`, and a
-  machine-readable `coverage_window` (crawl start, snapshot span, and
-  publication-year distribution for the searched scope, plus an explicit absence
-  caveat, issue #522 R3), so a caller can abstain without parsing prose or
-  mistaking an empty result for proof of novelty; the raw retrieval score is
+  machine-readable `coverage_window` (per-population `catalog` and/or `radar`
+  counts, crawl start, snapshot span, and publication-year distributions kept
+  separate rather than summed across units, plus `supports_novelty_claim: false`
+  and `absence_caveat`, issue #522 R3), so a caller can abstain without parsing
+  prose or mistaking an empty result for proof of novelty; the raw retrieval score is
   never called confidence. Semantic acceptance belongs to the consuming Agent/Skill,
   which may issue focused query variants and inspect `show` details before
   making a suitability claim.

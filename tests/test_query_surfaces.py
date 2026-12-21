@@ -3431,36 +3431,43 @@ def test_show_accepts_a_slug_from_before_the_slug_migration(tmp_path: Path) -> N
 
 def test_search_exposes_machine_readable_coverage_window(tmp_path: Path) -> None:
     # Issue #522 R3: attach crawl start, snapshot span, and publication-year
-    # counts directly to search responses so absence is never mistaken for novelty.
+    # counts per population so absence is never mistaken for novelty and
+    # catalog records are never summed with Radar discovery artifacts.
     paths = _catalog(tmp_path)
     service = QueryService(paths)
 
     cat = service.search("nonexistent_benchmark_xyz", scope="catalog")
     cw_cat = cat["coverage_window"]
     assert cw_cat["scope"] == "catalog"
-    assert cw_cat["record_count"] == cat["data"]["catalog_count"]
-    assert cw_cat["crawl_start"] is None
-    assert cw_cat["snapshot_span"] is None
+    assert cw_cat["supports_novelty_claim"] is False
+    assert isinstance(cw_cat["absence_caveat"], str) and cw_cat["absence_caveat"].strip()
+    assert "radar" not in cw_cat
+    assert "record_count" not in cw_cat
+    assert cw_cat["catalog"]["record_count"] == cat["data"]["catalog_count"]
     assert (
-        sum(cw_cat["publication_years"].values()) + cw_cat["undated_count"]
-        == cw_cat["record_count"]
+        sum(cw_cat["catalog"]["publication_years"].values()) + cw_cat["catalog"]["undated_count"]
+        == cw_cat["catalog"]["record_count"]
     )
-    assert "novelty" in cw_cat["absence_caveat"]
 
     radar = service.search("nonexistent_benchmark_xyz", scope="radar")
     cw_radar = radar["coverage_window"]
     assert cw_radar["scope"] == "radar"
-    assert cw_radar["crawl_start"] is not None
-    assert cw_radar["snapshot_span"]["start"] == cw_radar["crawl_start"]
-    assert cw_radar["snapshot_span"]["end"] == radar["data"]["latest_date"]
-    assert cw_radar["snapshot_span"]["snapshot_count"] == radar["data"]["snapshot_count"]
+    assert cw_radar["supports_novelty_claim"] is False
+    assert "catalog" not in cw_radar
+    assert cw_radar["radar"]["crawl_start"] is not None
+    assert cw_radar["radar"]["snapshot_span"]["start"] == cw_radar["radar"]["crawl_start"]
+    assert cw_radar["radar"]["snapshot_span"]["end"] == radar["data"]["latest_date"]
+    assert cw_radar["radar"]["snapshot_span"]["snapshot_count"] == radar["data"]["snapshot_count"]
     assert (
-        sum(cw_radar["publication_years"].values()) + cw_radar["undated_count"]
-        == cw_radar["record_count"]
+        sum(cw_radar["radar"]["publication_years"].values()) + cw_radar["radar"]["undated_count"]
+        == cw_radar["radar"]["record_count"]
     )
 
     both = service.search("agent", scope="all")
     cw_all = both["coverage_window"]
     assert cw_all["scope"] == "all"
-    assert cw_all["record_count"] == cw_cat["record_count"] + cw_radar["record_count"]
-    assert cw_all["snapshot_span"] == cw_radar["snapshot_span"]
+    assert cw_all["supports_novelty_claim"] is False
+    assert "record_count" not in cw_all
+    assert "publication_years" not in cw_all
+    assert cw_all["catalog"] == cw_cat["catalog"]
+    assert cw_all["radar"] == cw_radar["radar"]

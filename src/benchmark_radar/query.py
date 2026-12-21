@@ -1717,15 +1717,11 @@ class QueryService:
             **({"synced_at": self.paths.synced_at} if self.paths.synced_at else {}),
         }
 
-    def _coverage_window(self, *, scope: str, candidates: list[dict[str, Any]]) -> dict[str, Any]:
-        """Machine-readable corpus coverage window for search responses (#522 R3).
-
-        An empty or sparse lexical result is evidence about this local window,
-        not proof that no prior work exists in the literature.
-        """
+    @staticmethod
+    def _population_window(records: list[dict[str, Any]]) -> dict[str, Any]:
         year_counts: dict[str, int] = {}
         undated_count = 0
-        for record in candidates:
+        for record in records:
             raw_date = record.get("released") or record.get("published_at")
             match = re.match(r"(\d{4})", str(raw_date or ""))
             if match:
@@ -1733,31 +1729,53 @@ class QueryService:
                 year_counts[year] = year_counts.get(year, 0) + 1
             else:
                 undated_count += 1
-
-        crawl_start: str | None = None
-        snapshot_span: dict[str, Any] | None = None
-        if scope in {"radar", "all"}:
-            snapshots = self._load_snapshots()
-            if snapshots:
-                crawl_start = snapshots[0]["date"]
-                snapshot_span = {
-                    "start": snapshots[0]["date"],
-                    "end": snapshots[-1]["date"],
-                    "snapshot_count": len(snapshots),
-                }
-
         return {
-            "scope": scope,
-            "record_count": len(candidates),
-            "crawl_start": crawl_start,
-            "snapshot_span": snapshot_span,
+            "record_count": len(records),
             "publication_years": dict(sorted(year_counts.items())),
             "undated_count": undated_count,
+        }
+
+    def _coverage_window(
+        self,
+        *,
+        scope: str,
+        catalog_candidates: list[dict[str, Any]],
+        radar_candidates: list[dict[str, Any]],
+    ) -> dict[str, Any]:
+        """Machine-readable corpus coverage window for search responses (#522 R3).
+
+        Catalog benchmark records and Radar discovery artifacts have different
+        units (principle.md) and are always reported separately rather than
+        summed into one count or histogram.
+        """
+        window: dict[str, Any] = {
+            "scope": scope,
+            "supports_novelty_claim": False,
             "absence_caveat": (
                 "An empty or thin result reflects only records in this local corpus window, "
                 "not absence from the literature; do not cite it to support a novelty claim."
             ),
         }
+        if scope in {"catalog", "all"}:
+            window["catalog"] = self._population_window(catalog_candidates)
+        if scope in {"radar", "all"}:
+            snapshots = self._load_snapshots()
+            crawl_start = snapshots[0]["date"] if snapshots else None
+            snapshot_span = (
+                {
+                    "start": snapshots[0]["date"],
+                    "end": snapshots[-1]["date"],
+                    "snapshot_count": len(snapshots),
+                }
+                if snapshots
+                else None
+            )
+            window["radar"] = {
+                **self._population_window(radar_candidates),
+                "crawl_start": crawl_start,
+                "snapshot_span": snapshot_span,
+            }
+        return window
 
     def _data_summary(self, *, scope: str) -> dict[str, Any]:
         value = self._provenance()
@@ -1831,11 +1849,9 @@ class QueryService:
         }
         if sources is not None:
             filters["sources"] = sorted(_filter_value(value) for value in sources)
-        candidates: list[dict[str, Any]] = []
-        if scope in {"catalog", "all"}:
-            candidates.extend(self._catalog_candidates())
-        if scope in {"radar", "all"}:
-            candidates.extend(self._radar_candidates())
+        catalog_candidates = self._catalog_candidates() if scope in {"catalog", "all"} else []
+        radar_candidates = self._radar_candidates() if scope in {"radar", "all"} else []
+        candidates: list[dict[str, Any]] = [*catalog_candidates, *radar_candidates]
 
         corpus = _build_search_corpus(candidates)
         scored: list[tuple[tuple[Any, ...], dict[str, Any]]] = []
@@ -1973,7 +1989,11 @@ class QueryService:
             "full_match_count": full_match_count,
             "partial_match_count": partial_match_count,
             "count": len(results),
-            "coverage_window": self._coverage_window(scope=scope, candidates=candidates),
+            "coverage_window": self._coverage_window(
+                scope=scope,
+                catalog_candidates=catalog_candidates,
+                radar_candidates=radar_candidates,
+            ),
             "data": self._data_summary(scope=scope),
             "required_citations": required_citations(),
             "results": results,
