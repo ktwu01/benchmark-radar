@@ -1509,7 +1509,7 @@ const I18N = {
     "revised version": "修订版本",
     "evaluation harness": "评测框架",
     "release window": "分期版本",
-    "related benchmark": "相关基准",
+    "related benchmark": "相关benchmark",
     "related variant": "相关变体",
     "has a related variant": "存在相关变体",
     "shared resource": "共享资源",
