@@ -1,0 +1,119 @@
+// /card/: paste a benchmark's link, get its share card (issue #1018).
+//
+// src/benchmark_radar/card_page.py writes /data/card-lookup.json, which maps
+// each catalog benchmark's own paper, repository and dataset links to its
+// slug, in catalog.artifact_identifier's spelling. linkKey() gives a pasted
+// link the same spelling. It is more forgiving than the build side: a version
+// suffix, a PDF or HTML view, a Hugging Face paper page, or a path inside a
+// repository still finds the benchmark. Each match shows the card that
+// already exists at /cards/<slug>.png (#671) and opens the same share dialog
+// as a benchmark page.
+
+import { benchmarkCardUrl, openBenchmarkShare } from "./share-card.js";
+
+const LOOKUP_URL = "/data/card-lookup.json";
+const ARXIV_ID = /^(\d{4}\.\d{4,5})(?:v\d+)?$/;
+
+export function linkKey(input) {
+  const text = String(input || "").trim();
+  const bare = text.replace(/^arxiv:\s*/i, "");
+  if (ARXIV_ID.test(bare)) return `arxiv:${bare.match(ARXIV_ID)[1]}`;
+  let url;
+  try {
+    url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  const parts = url.pathname.split("/").filter(Boolean);
+  if (host === "arxiv.org" || host === "export.arxiv.org") {
+    if (!["abs", "pdf", "html"].includes(parts[0]) || !parts[1]) return null;
+    const id = parts[1].replace(/\.pdf$/i, "").match(ARXIV_ID);
+    return id ? `arxiv:${id[1]}` : null;
+  }
+  if (host === "huggingface.co") {
+    if (parts[0] === "papers" && parts[1]) {
+      const id = parts[1].match(ARXIV_ID);
+      return id ? `arxiv:${id[1]}` : null;
+    }
+    if (parts[0] === "datasets" && parts.length >= 3) {
+      return `hf:${parts[1]}/${parts[2]}`.toLowerCase();
+    }
+    return null;
+  }
+  if (host === "github.com" && parts.length >= 2) {
+    return `gh:${parts[0]}/${parts[1].replace(/\.git$/i, "")}`.toLowerCase();
+  }
+  return null;
+}
+
+export function findBenchmarks(lookup, input) {
+  const key = linkKey(input);
+  if (!key) return { key: null, matches: [] };
+  const slugs = lookup?.keys?.[key] || [];
+  return { key, matches: slugs.map((slug) => ({ slug, name: lookup.names?.[slug] || slug })) };
+}
+
+function resultItem({ slug, name }) {
+  const item = document.createElement("li");
+  const image = document.createElement("img");
+  image.src = benchmarkCardUrl(slug);
+  image.alt = `Share card for ${name}`;
+  image.width = 1200;
+  image.height = 630;
+  image.loading = "lazy";
+  const heading = document.createElement("p");
+  const link = document.createElement("a");
+  link.href = `/benchmarks/${slug}/`;
+  link.textContent = name;
+  heading.append(link);
+  const share = document.createElement("button");
+  share.type = "button";
+  share.className = "secondary-link";
+  share.textContent = "Download or share";
+  share.addEventListener("click", () => openBenchmarkShare({ slug, name }));
+  item.append(image, heading, share);
+  return item;
+}
+
+function start(form) {
+  const status = document.querySelector("[data-card-status]");
+  const results = document.querySelector("[data-card-results]");
+  let lookup = null;
+  form.hidden = false;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    results.replaceChildren();
+    const input = new FormData(form).get("link");
+    if (!linkKey(input)) {
+      status.textContent =
+        "Paste an arXiv, Hugging Face or GitHub link, for example https://arxiv.org/abs/2602.16763.";
+      return;
+    }
+    try {
+      lookup ??= await fetch(LOOKUP_URL).then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json();
+      });
+    } catch {
+      status.textContent = "The lookup could not load. Try again in a moment.";
+      return;
+    }
+    const { matches } = findBenchmarks(lookup, input);
+    if (!matches.length) {
+      status.textContent =
+        "That link is not in the catalog yet. Submit your benchmark below, and its card appears once it is added.";
+      return;
+    }
+    status.textContent =
+      matches.length === 1
+        ? `Found ${matches[0].name}.`
+        : `This link belongs to ${matches.length} benchmarks.`;
+    results.replaceChildren(...matches.map(resultItem));
+  });
+}
+
+if (typeof document !== "undefined") {
+  const form = document.querySelector?.("[data-card-lookup]");
+  if (form) start(form);
+}

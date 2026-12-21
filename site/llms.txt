@@ -40,6 +40,7 @@ When an answer, report, or paper uses Benchmark Radar data, cite arXiv:2609.1111
 ## Data
 
 - [radar.json](https://benchmark-radar.org/data/radar.json): the complete daily corpus, including every collected record and its evidence. Large file.
+- [card-lookup.json](https://benchmark-radar.org/data/card-lookup.json): each catalog benchmark's own arXiv, GitHub and Hugging Face links mapped to its slug. [/card/](https://benchmark-radar.org/card/) uses it to find a benchmark's share card from a pasted link.
 - [benchmark-index.json](https://benchmark-radar.org/data/benchmark-index.json): one compact row per benchmark, for search and lookup.
 - [models.json](https://benchmark-radar.org/data/models.json): one record per model seen in the curated cards and the crawled score tables.
 - [leaderboard.json](https://benchmark-radar.org/data/leaderboard.json): the model card adoption ranking as standalone data. Also published as [leaderboard.csv](https://benchmark-radar.org/data/leaderboard.csv) and [leaderboard.md](https://benchmark-radar.org/data/leaderboard.md).

@@ -1305,6 +1305,7 @@ def _directory_html(entries: list[tuple[str, str]], header: str = "", footer: st
     what it tests, who published it, and which scores are on record. The
     interactive dashboard is <a href="{SITE_URL}/saturation/">here</a>.</p>
   <p><a href="{SWE_GUIDE_PATH}">Software engineering benchmark guide</a></p>
+  <p><a href="/card/">Get your benchmark's share card from its link</a></p>
   <p class="count">{count}</p>
   <ul>{links}</ul>
 </main>
@@ -1400,8 +1401,12 @@ def write_benchmark_pages(
     shard_dir: Path = DEFAULT_SHARD_DIR,
     output_dir: Path = DEFAULT_PAGES_DIR,
     bfe_labels_path: Path = LABELS_PATH,
+    card_site_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Render one static page per shard plus the directory page, atomically.
+
+    With card_site_dir, also write /card/ and its link lookup there (#1018),
+    from the shards and site chrome already loaded here.
 
     Fails loudly when the shard directory is missing or empty: an empty build
     must never silently wipe the published benchmark pages.
@@ -1430,21 +1435,23 @@ def write_benchmark_pages(
 
     from .blog_shell import chrome_i18n_table, extract_site_chrome
 
-    dashboard_path = SITE_SOURCE_DIR / "index.html"
-    chrome = extract_site_chrome(
-        dashboard_path.read_text(encoding="utf-8"), active_path="/saturation/"
-    )
-    translations = chrome_i18n_table(
-        chrome, (SITE_SOURCE_DIR / "assets/app.js").read_text(encoding="utf-8")
-    )
-    header = (
-        chrome.header
-        + '<script id="chrome-i18n" type="application/json">'
-        + json.dumps(translations, ensure_ascii=False).replace("<", "\\u003c")
-        + '</script><script src="/assets/clarity.js" defer></script>'
-        + '<script src="/assets/blog.js" defer></script>'
-        + citation_json_script()
-    )
+    dashboard_html = (SITE_SOURCE_DIR / "index.html").read_text(encoding="utf-8")
+    app_js = (SITE_SOURCE_DIR / "assets/app.js").read_text(encoding="utf-8")
+
+    def page_chrome(active_path: str | None) -> tuple[str, str]:
+        chrome = extract_site_chrome(dashboard_html, active_path=active_path)
+        translations = chrome_i18n_table(chrome, app_js)
+        header = (
+            chrome.header
+            + '<script id="chrome-i18n" type="application/json">'
+            + json.dumps(translations, ensure_ascii=False).replace("<", "\\u003c")
+            + '</script><script src="/assets/clarity.js" defer></script>'
+            + '<script src="/assets/blog.js" defer></script>'
+            + citation_json_script()
+        )
+        return header, chrome.footer
+
+    header, footer = page_chrome("/saturation/")
     # The pages are rebuilt from fresh shards on every deploy, so the build
     # day is the snapshot their cite box names.
     snapshot = datetime.now(UTC).date().isoformat()
@@ -1453,7 +1460,7 @@ def write_benchmark_pages(
         page_dir = staging / slug
         page_dir.mkdir(parents=True)
         (page_dir / "index.html").write_text(
-            _page_html(slug, shard, context, header, chrome.footer, snapshot), encoding="utf-8"
+            _page_html(slug, shard, context, header, footer, snapshot), encoding="utf-8"
         )
         name = _text(shard.get("record") or {}, "name") or slug
         entries.append((name, _canonical(slug)))
@@ -1489,11 +1496,16 @@ def write_benchmark_pages(
         )
 
     entries.sort(key=lambda item: (item[0].lower(), item[1]))
-    (staging / "index.html").write_text(
-        _directory_html(entries, header, chrome.footer), encoding="utf-8"
-    )
+    (staging / "index.html").write_text(_directory_html(entries, header, footer), encoding="utf-8")
 
     if output_dir.exists():
         shutil.rmtree(output_dir)
     staging.rename(output_dir)
-    return {"page_count": len(shard_paths), "output_dir": output_dir}
+    report: dict[str, Any] = {"page_count": len(shard_paths), "output_dir": output_dir}
+    if card_site_dir is not None:
+        from .card_page import write_card_page
+
+        # /card/ belongs to no nav section, so none is marked current.
+        card_header, card_footer = page_chrome(None)
+        report["card"] = write_card_page(loaded, card_site_dir, card_header, card_footer, SITE_URL)
+    return report

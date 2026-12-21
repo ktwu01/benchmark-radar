@@ -572,7 +572,7 @@ def main() -> None:
 
         from .site_pages import DEFAULT_SHARD_DIR, write_benchmark_pages
 
-        pages_report = write_benchmark_pages(DEFAULT_SHARD_DIR)
+        pages_report = write_benchmark_pages(DEFAULT_SHARD_DIR, card_site_dir=Path("site"))
 
         oc_report = opencompass["validation"]
         for result in normalized:
@@ -588,6 +588,9 @@ def main() -> None:
             f"shards: {shard_report['shard_count']} files, "
             f"{shard_report['total_bytes'] / 1024:.0f} KiB -> {shard_report['output_dir']}\n"
             f"benchmark pages: {pages_report['page_count']} files -> {pages_report['output_dir']}\n"
+            f"card lookup: {pages_report['card']['key_count']} links, "
+            f"{pages_report['card']['benchmark_count']} benchmarks -> "
+            f"{pages_report['card']['lookup_path']}\n"
             f"identity candidates: {candidates['equivalent_candidate_count']} anchor-backed, "
             f"{candidates['name_only_count']} name-only, "
             f"{candidates['same_source_name_only_count']} same-source name-only "
