@@ -91,6 +91,7 @@ benchmark 目录。每条记录保留自己的分数、评测条件和引用来�
 - **[在本地查询](https://benchmark-radar.org/cli/)** — 安装并使用离线 CLI
 - **[通过 RSS 订阅](https://benchmark-radar.org/feed.xml)** — 每天获取最新的 benchmark 情报
 - **[下载完整数据集](https://huggingface.co/datasets/ktwu01/benchmark-radar)** — benchmark 目录、分数和每日发现记录
+- **[《从零到一理解 AI Benchmark》](https://ai-benchmark-book.com/zh-CN/)** — 开源 14 章定量评测专著，涵盖能力分级（[Benchmarks' First Exam](https://benchmarkfirstexam.com)）、统计检验力、半衰期、数据污染与裁判校准（[English](https://ai-benchmark-book.com/)，[源码](https://github.com/ktwu01/ai-benchmark-book)）
 - **[参与贡献](CONTRIBUTING.md)** — 添加 benchmark、模型卡、信源或修复
 
 如果 Benchmark Radar 对你的论文有帮助，请 **[引用它](https://benchmark-radar.org/cite/)**。引用免费，也是项目得以持续维护的动力。[点个 Star](https://github.com/ktwu01/benchmark-radar) 能让更多做评测的人发现它。

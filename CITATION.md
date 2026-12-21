@@ -45,18 +45,31 @@ Copy the lines above into your reference list.
 Cite this paper as well when your work uses the benchmark level classification.
 
 ```text
-Wu, K., & Shang, E. (2026). Benchmarks' First Exam: 13 levels of AI benchmarks. arXiv:2612.02337. https://arxiv.org/abs/2612.02337
+Wu, K., Shang, E., Xu, J., & Yang, X. (2026). Benchmarks' First Exam: 13 levels of AI benchmarks. arXiv:2612.02337. https://arxiv.org/abs/2612.02337
 ```
 
 ```bibtex
 @misc{wu2026benchmarksfirstexam,
       title={Benchmarks' First Exam: 13 Levels of AI Benchmarks},
-      author={Koutian Wu and Ergan Shang},
+      author={Koutian Wu and Ergan Shang and Jiajun Xu and Xinmei Yang},
       year={2026},
       eprint={2612.02337},
       archivePrefix={arXiv},
       primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2612.02337},
+      url={https://benchmarkfirstexam.com},
+}
+```
+
+## Understanding AI Benchmarks
+
+Open-source companion monograph on evaluation validity, statistical power, saturation half-lives, contamination, and verifiers (<https://ai-benchmark-book.com/>).
+
+```bibtex
+@misc{wu2026understandingaibenchmarks,
+      title={Understanding AI Benchmarks: Quantitative Analysis, Capability Taxonomy, and Evaluation Design},
+      author={Koutian Wu},
+      year={2026},
+      url={https://ai-benchmark-book.com/},
 }
 ```
 
