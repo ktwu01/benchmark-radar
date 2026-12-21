@@ -390,7 +390,9 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
     from .catalog_institutions import apply_benchmark_institutions, load_benchmark_institutions
     from .catalog_overrides import (
         apply_llm_stats_identity_overrides,
+        apply_opencompass_overrides,
         load_llm_stats_identity_overrides,
+        load_opencompass_overrides,
     )
 
     directory = normalized_path.parent
@@ -408,6 +410,11 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
             overrides = load_llm_stats_identity_overrides(population, overrides_path)
             # Apply all registered rows, as the production adapter requires.
             enriched = apply_llm_stats_identity_overrides(population, overrides)
+            records = [row for row in enriched if row["key"] == record["key"]]
+        opencompass_path = directory / "opencompass_overrides.yml"
+        if record.get("source") == "opencompass_hub" and opencompass_path.exists():
+            overrides = load_opencompass_overrides(population, opencompass_path)
+            enriched = apply_opencompass_overrides(population, overrides)
             records = [row for row in enriched if row["key"] == record["key"]]
         steps = [("benchmark_dates.yml", load_benchmark_dates, apply_benchmark_dates)]
         if record.get("source") != "opencompass_hub":

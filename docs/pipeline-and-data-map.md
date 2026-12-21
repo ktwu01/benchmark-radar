@@ -32,7 +32,10 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    opens a pull request. The refresh replaces the snapshot with a new dated one
    and keeps every record upstream no longer lists (#1661). The reviewed
    join rules are `data/catalog/identity.yml` and
-   `data/catalog/llm_stats_identity_overrides.yml`. Cited release and first-score
+   `data/catalog/llm_stats_identity_overrides.yml`, and reviewed publishers
+   for OpenCompass hub records, which replace the scraped hub publisher only
+   with a cited reason, live in `data/catalog/opencompass_overrides.yml`
+   (#599). Cited release and first-score
    dates missing from the crawls live in `data/catalog/benchmark_dates.yml`,
    keyed by exact source record. Numeric first-score evidence only verifies a
    date; it does not supply a highest score or merge records. Benchmark authors
