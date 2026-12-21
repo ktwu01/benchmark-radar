@@ -12,8 +12,8 @@ import pytest
 from benchmark_radar.card_page import (
     CARD_PAGE_PATH,
     card_lookup,
+    link_groups,
     lookup_key,
-    own_links,
     write_card_page,
 )
 from benchmark_radar.catalog import artifact_identifier
@@ -65,6 +65,7 @@ def test_each_own_link_maps_to_every_benchmark_that_cites_it():
         "hf:openai/mrcr": ["mrcr"],
         "hf:rippleripple/mmir": ["mmir"],
     }
+    assert lookup["linked"] == {}
     assert set(lookup["names"]) == {"ax-b", "copa", "mmir", "mrcr", "accel", "ssp"}
 
 
@@ -90,7 +91,7 @@ OWN = {"kind": "paper", "url": "https://arxiv.org/abs/2507.08538", "declared": T
 CITED = {"kind": "paper", "url": "https://arxiv.org/abs/2005.14165"}
 
 
-def test_declared_links_beat_the_citations_kept_beside_them():
+def test_declared_links_are_own_and_the_rest_are_listed_not_dropped():
     record = _record(
         OWN,
         CITED,
@@ -103,32 +104,44 @@ def test_declared_links_beat_the_citations_kept_beside_them():
         {"kind": "repo", "url": "https://github.com/booydar/babilong"},
     )
 
-    assert own_links(record) == {
-        "arxiv:2507.08538",
-        "hf:rmt-team/babilong",
-        "gh:booydar/babilong",
-    }
+    own, linked = link_groups(record)
+
+    assert own == {"arxiv:2507.08538", "hf:rmt-team/babilong", "gh:booydar/babilong"}
+    assert linked == {"arxiv:2005.14165", "hf:facebook/babi_qa"}
 
 
-def test_unmarked_papers_count_only_through_the_release_document():
-    # Several papers and none declared: citations around an unnamed own paper.
+def test_unmarked_papers_are_own_only_through_the_release_document():
     mine = {"kind": "paper", "url": "https://arxiv.org/abs/2410.05363"}
     other = {"kind": "paper", "url": "https://arxiv.org/abs/2408.02718"}
 
-    assert own_links(_record(other, mine, released="https://arxiv.org/abs/2410.05363v2")) == {
-        "arxiv:2410.05363"
-    }
-    assert own_links(_record(other, mine)) == set()
-    assert own_links(_record(mine)) == {"arxiv:2410.05363"}
+    assert link_groups(_record(other, mine, released="https://arxiv.org/abs/2410.05363v2")) == (
+        {"arxiv:2410.05363"},
+        {"arxiv:2408.02718"},
+    )
+    assert link_groups(_record(other, mine)) == (set(), {"arxiv:2410.05363", "arxiv:2408.02718"})
+    assert link_groups(_record(mine)) == ({"arxiv:2410.05363"}, set())
 
 
-def test_several_unmarked_datasets_all_count():
+def test_several_unmarked_datasets_are_all_own():
     datasets = [
         {"kind": "dataset", "url": f"https://huggingface.co/datasets/livebench/{name}"}
         for name in ("coding", "math")
     ]
 
-    assert own_links(_record(*datasets)) == {"hf:livebench/coding", "hf:livebench/math"}
+    assert link_groups(_record(*datasets)) == (
+        {"hf:livebench/coding", "hf:livebench/math"},
+        set(),
+    )
+
+
+def test_a_badge_url_falls_back_to_the_stored_paper_id():
+    badge = {
+        "kind": "paper",
+        "id": "arxiv:2511.20272",
+        "url": "https://img.shields.io/badge/Paper-arXiv:2511.20272-b31b1b.svg",
+    }
+
+    assert link_groups(_record(badge)) == ({"arxiv:2511.20272"}, set())
 
 
 def test_write_card_page_writes_the_page_and_its_lookup(tmp_path):
@@ -221,8 +234,31 @@ def test_a_shared_link_returns_every_benchmark_and_a_miss_returns_none():
         {"slug": "ax-b", "name": "AX-b"},
         {"slug": "copa", "name": "COPA"},
     ]
-    assert found[1] == {"key": "arxiv:2601.99999", "matches": []}
-    assert found[2] == {"key": None, "matches": []}
+    assert found[0]["linked"] == []
+    assert found[1] == {"key": "arxiv:2601.99999", "matches": [], "linked": []}
+    assert found[2] == {"key": None, "matches": [], "linked": []}
+
+
+def test_a_listed_link_is_found_after_the_benchmarks_that_own_it():
+    lookup = {
+        "keys": {"arxiv:2506.21182": ["mteb"]},
+        "linked": {"arxiv:2210.07316": ["mieb", "mteb"], "arxiv:2506.21182": ["mteb"]},
+        "names": {"mteb": "MTEB", "mieb": "MIEB"},
+    }
+
+    found = _node(
+        f"import {{ findBenchmarks }} from {json.dumps(MODULE)};"
+        f"const lookup = {json.dumps(lookup)};"
+        "console.log(JSON.stringify(["
+        "findBenchmarks(lookup, 'https://arxiv.org/abs/2210.07316'),"
+        "findBenchmarks(lookup, 'https://arxiv.org/abs/2506.21182')]));"
+    )
+
+    assert found[0]["matches"] == []
+    assert [item["slug"] for item in found[0]["linked"]] == ["mieb", "mteb"]
+    # A benchmark that owns a link is not repeated among those that list it.
+    assert [item["slug"] for item in found[1]["matches"]] == ["mteb"]
+    assert found[1]["linked"] == []
 
 
 def test_the_catalog_build_writes_the_card_page():

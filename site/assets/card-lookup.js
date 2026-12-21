@@ -4,8 +4,10 @@
 // each catalog benchmark's own paper, repository and dataset links to its
 // slug. linkKey() is card_page.lookup_key's rule, so a version suffix, a PDF
 // or HTML view, a Hugging Face paper page, or a path inside a repository finds
-// the benchmark whichever of these spellings its own link uses. Each match
-// shows the card that
+// the benchmark whichever of these spellings its own link uses. A link a
+// benchmark names as its own comes first; one it only lists (a paper its
+// README cites, say) follows with a note, so nothing it lists is hidden.
+// Each match shows the card that
 // already exists at /cards/<slug>.png (#671) and opens the same share dialog
 // as a benchmark page.
 
@@ -49,12 +51,14 @@ export function linkKey(input) {
 
 export function findBenchmarks(lookup, input) {
   const key = linkKey(input);
-  if (!key) return { key: null, matches: [] };
-  const slugs = lookup?.keys?.[key] || [];
-  return { key, matches: slugs.map((slug) => ({ slug, name: lookup.names?.[slug] || slug })) };
+  if (!key) return { key: null, matches: [], linked: [] };
+  const entry = (slug) => ({ slug, name: lookup.names?.[slug] || slug });
+  const own = lookup?.keys?.[key] || [];
+  const linked = (lookup?.linked?.[key] || []).filter((slug) => !own.includes(slug));
+  return { key, matches: own.map(entry), linked: linked.map(entry) };
 }
 
-function resultItem({ slug, name }) {
+function resultItem({ slug, name }, note = "") {
   const item = document.createElement("li");
   const image = document.createElement("img");
   image.src = benchmarkCardUrl(slug);
@@ -67,6 +71,11 @@ function resultItem({ slug, name }) {
   link.href = `/benchmarks/${slug}/`;
   link.textContent = name;
   heading.append(link);
+  if (note) {
+    const small = document.createElement("small");
+    small.textContent = ` ${note}`;
+    heading.append(small);
+  }
   const share = document.createElement("button");
   share.type = "button";
   share.className = "secondary-link";
@@ -106,17 +115,27 @@ function start(form) {
       return;
     }
     if (submission !== latest) return;
-    const { matches } = findBenchmarks(lookup, input);
-    if (!matches.length) {
+    const { matches, linked } = findBenchmarks(lookup, input);
+    if (!matches.length && !linked.length) {
       status.textContent =
         "That link is not in the catalog yet. Submit your benchmark below, and its card appears once it is added.";
       return;
     }
-    status.textContent =
-      matches.length === 1
-        ? `Found ${matches[0].name}.`
-        : `This link belongs to ${matches.length} benchmarks.`;
-    results.replaceChildren(...matches.map(resultItem));
+    if (matches.length) {
+      status.textContent =
+        matches.length === 1
+          ? `Found ${matches[0].name}.`
+          : `This link belongs to ${matches.length} benchmarks.`;
+    } else {
+      const count =
+        linked.length === 1 ? "1 benchmark links" : `${linked.length} benchmarks link`;
+      status.textContent = `No benchmark names this link as its own, but ${count} to it.`;
+    }
+    const note = "links to this, but does not name it as its own";
+    results.replaceChildren(
+      ...matches.map((match) => resultItem(match)),
+      ...linked.map((match) => resultItem(match, note)),
+    );
   });
 }
 

@@ -14,12 +14,13 @@ one rule on both sides, so whatever spelling a benchmark's own link uses, the
 same paper, repository or dataset pasted any other way finds it. It is looser
 than catalog.artifact_identifier on purpose: that parser decides identity, and
 rejects a path inside a repository, while a lookup only has to recognise a
-link. A record's artifacts are its own links whatever kind the importer gave
-them (model-report importers call a Hugging Face dataset a website), with one
-exception that own_links handles: OpenCompass also keeps papers and datasets
-its README only cites. Evidence links live elsewhere in the record and never
-count. One link can belong to several benchmarks (a suite paper, a monorepo),
-and the page shows all of them.
+link. Every artifact a record lists is looked up, whatever kind the importer
+gave it (model-report importers call a Hugging Face dataset a website).
+link_groups labels each as the record's own or as one it only lists, such as
+a paper an OpenCompass README cites, and the page shows both, its own first,
+so no listed link is hidden. Evidence links live elsewhere in the record and
+never count. One link can belong to several benchmarks (a suite paper, a
+monorepo), and the page shows all of them.
 
 A link that is not in the catalog gets no card: the page points to the
 add-a-benchmark form instead of drawing one for a record nobody has reviewed.
@@ -75,51 +76,81 @@ def lookup_key(link: str) -> str | None:
     return None
 
 
-def own_links(record: dict[str, Any]) -> set[str]:
-    """The lookup keys of the links a record names as its own.
+def _artifact_key(artifact: dict[str, Any]) -> str | None:
+    """An artifact's key from its URL, else from its stored id.
 
-    Each kind (paper, repository, dataset) is judged on its own. If the
+    A few URLs are evidence locators rather than the link itself (a shields.io
+    badge, identifiers.org, a trailing full stop) while the id still names the
+    paper, as in VKnowU's arxiv:2511.20272.
+    """
+    if key := lookup_key(str(artifact.get("url") or "")):
+        return key
+    identifier = str(artifact.get("id") or "").strip()
+    if identifier.lower().startswith("arxiv:"):
+        return lookup_key(identifier)
+    if re.fullmatch(r"(?:gh|hf):[^/\s]+/[^/\s]+", identifier, flags=re.IGNORECASE):
+        return identifier.lower()
+    return None
+
+
+def link_groups(record: dict[str, Any]) -> tuple[set[str], set[str]]:
+    """A record's link keys, split into its own and the others it lists.
+
+    Nothing is dropped: every link a record lists is in one group or the
+    other, and the page shows both, its own first. The split only decides the
+    label. Each kind (paper, repository, dataset) is judged on its own. If the
     importer marked any artifact of a kind as ``declared`` (an OpenCompass hub
-    card links to it), only declared ones of that kind count: the rest are
-    README citations. Without a mark, one artifact counts, and so do several
-    repositories or datasets (LiveBench's eight datasets are all its own).
-    Several unmarked papers are citations around an unnamed paper of the
-    record's own, so only the one its release date was read from counts, if
-    it is among them.
+    card links to it), the declared ones are its own and the rest are listed:
+    a README can cite GPT-3, or an older paper of the same benchmark. Without
+    a mark, one artifact is its own, and so are several repositories or
+    datasets (LiveBench's eight datasets). Of several unmarked papers, the one
+    the release date was read from is its own and the rest are listed.
     """
     by_kind: dict[str, list[tuple[dict[str, Any], str]]] = {}
     for artifact in record.get("artifacts") or []:
-        if key := lookup_key(str(artifact.get("url") or "")):
+        if key := _artifact_key(artifact):
             by_kind.setdefault(str(artifact.get("kind") or ""), []).append((artifact, key))
     released = lookup_key(str((record.get("released_reference") or {}).get("source_url") or ""))
-    keys: set[str] = set()
+    own: set[str] = set()
+    every: set[str] = set()
     for kind, entries in by_kind.items():
+        every.update(key for _, key in entries)
         if any(artifact.get("declared") for artifact, _ in entries):
-            keys.update(key for artifact, key in entries if artifact.get("declared"))
+            own.update(key for artifact, key in entries if artifact.get("declared"))
         elif kind == "paper" and len({key for _, key in entries}) > 1:
-            keys.update(key for _, key in entries if key == released)
+            own.update(key for _, key in entries if key == released)
         else:
-            keys.update(key for _, key in entries)
-    return keys
+            own.update(key for _, key in entries)
+    return own, every - own
 
 
 def card_lookup(loaded: list[tuple[str, dict[str, Any]]]) -> dict[str, Any]:
-    """Map each benchmark's own link keys to the slugs that cite them."""
-    keys: dict[str, list[str]] = {}
+    """Map each link key to the benchmarks that name it as their own
+    (``keys``) and to those that only list it (``linked``)."""
+    own_by_key: dict[str, list[str]] = {}
+    linked_by_key: dict[str, list[str]] = {}
     names: dict[str, str] = {}
     for slug, shard in loaded:
         record = shard.get("record") or {}
-        mine = own_links(record)
-        if not mine:
+        own, linked = link_groups(record)
+        if not own and not linked:
             continue
         names[slug] = str(record.get("name") or slug)
-        for key in mine:
-            keys.setdefault(key, []).append(slug)
-    for slugs in keys.values():
-        slugs.sort(key=lambda slug: (names[slug].lower(), slug))
+        for key in own:
+            own_by_key.setdefault(key, []).append(slug)
+        for key in linked:
+            linked_by_key.setdefault(key, []).append(slug)
+
+    def ordered(groups: dict[str, list[str]]) -> dict[str, list[str]]:
+        return {
+            key: sorted(slugs, key=lambda slug: (names[slug].lower(), slug))
+            for key, slugs in sorted(groups.items())
+        }
+
     return {
-        "schema_version": 1,
-        "keys": dict(sorted(keys.items())),
+        "schema_version": 2,
+        "keys": ordered(own_by_key),
+        "linked": ordered(linked_by_key),
         "names": dict(sorted(names.items())),
     }
 
@@ -197,7 +228,7 @@ def write_card_page(
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(card_page_html(header, footer, site_url), encoding="utf-8")
     return {
-        "key_count": len(lookup["keys"]),
+        "key_count": len(set(lookup["keys"]) | set(lookup["linked"])),
         "benchmark_count": len(lookup["names"]),
         "lookup_path": lookup_path,
         "page_path": page,
