@@ -2,10 +2,10 @@
 //
 // src/benchmark_radar/card_page.py writes /data/card-lookup.json, which maps
 // each catalog benchmark's own paper, repository and dataset links to its
-// slug, in catalog.artifact_identifier's spelling. linkKey() gives a pasted
-// link the same spelling. It is more forgiving than the build side: a version
-// suffix, a PDF or HTML view, a Hugging Face paper page, or a path inside a
-// repository still finds the benchmark. Each match shows the card that
+// slug. linkKey() is card_page.lookup_key's rule, so a version suffix, a PDF
+// or HTML view, a Hugging Face paper page, or a path inside a repository finds
+// the benchmark whichever of these spellings its own link uses. Each match
+// shows the card that
 // already exists at /cards/<slug>.png (#671) and opens the same share dialog
 // as a benchmark page.
 
@@ -80,9 +80,13 @@ function start(form) {
   const status = document.querySelector("[data-card-status]");
   const results = document.querySelector("[data-card-results]");
   let lookup = null;
+  let latest = 0;
   form.hidden = false;
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    // The first submission waits for the lookup download; a later one may
+    // finish first. Only the newest submission may write the page.
+    const submission = ++latest;
     results.replaceChildren();
     const input = new FormData(form).get("link");
     if (!linkKey(input)) {
@@ -96,9 +100,12 @@ function start(form) {
         return response.json();
       });
     } catch {
-      status.textContent = "The lookup could not load. Try again in a moment.";
+      if (submission === latest) {
+        status.textContent = "The lookup could not load. Try again in a moment.";
+      }
       return;
     }
+    if (submission !== latest) return;
     const { matches } = findBenchmarks(lookup, input);
     if (!matches.length) {
       status.textContent =

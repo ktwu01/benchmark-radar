@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from benchmark_radar.card_page import CARD_PAGE_PATH, card_lookup, write_card_page
+from benchmark_radar.card_page import CARD_PAGE_PATH, card_lookup, lookup_key, write_card_page
 from benchmark_radar.catalog import artifact_identifier
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,13 @@ LOADED = [
         ),
     ),
     ("no-links", _shard("No Links", ("website", "https://example.org"))),
+    # Model-report importers call a Hugging Face dataset a website.
+    ("mrcr", _shard("MRCR", ("website", "https://huggingface.co/datasets/openai/mrcr"))),
+    (
+        "accel",
+        _shard("Accelerate Bench", ("repo", "https://github.com/Org/Accel/blob/main/README.md")),
+    ),
+    ("ssp", _shard("ScreenSpot Pro", ("paper", "https://huggingface.co/papers/2504.07981"))),
 ]
 
 
@@ -46,10 +53,13 @@ def test_each_own_link_maps_to_every_benchmark_that_cites_it():
 
     assert lookup["keys"] == {
         "arxiv:1905.00537": ["ax-b", "copa"],
+        "arxiv:2504.07981": ["ssp"],
         "gh:eric-ai-lab/mmir": ["mmir"],
+        "gh:org/accel": ["accel"],
+        "hf:openai/mrcr": ["mrcr"],
         "hf:rippleripple/mmir": ["mmir"],
     }
-    assert lookup["names"] == {"ax-b": "AX-b", "copa": "COPA", "mmir": "MMIR"}
+    assert set(lookup["names"]) == {"ax-b", "copa", "mmir", "mrcr", "accel", "ssp"}
 
 
 def test_evidence_links_do_not_count():
@@ -72,7 +82,7 @@ def test_write_card_page_writes_the_page_and_its_lookup(tmp_path):
     assert '<link rel="canonical" href="https://example.org/card/">' in page
     assert "/assets/card-lookup.js" in page
     assert "issues/new?template=submit-benchmark.yml" in page
-    assert report["benchmark_count"] == 3
+    assert report["benchmark_count"] == 6
 
 
 def _node(script):
@@ -90,7 +100,9 @@ def _node(script):
     return json.loads(result.stdout)
 
 
-BUILD_SPELLINGS = [
+# Strict spellings that catalog.artifact_identifier also accepts: the lookup
+# keeps the catalog's spelling for them.
+STRICT = [
     "https://arxiv.org/abs/2602.16763",
     "https://arxiv.org/abs/2602.16763v4",
     "https://arxiv.org/pdf/2602.16763v2.pdf",
@@ -99,40 +111,40 @@ BUILD_SPELLINGS = [
     "https://www.github.com/openai/simple-evals",
     "https://huggingface.co/datasets/rippleripple/MMIR",
 ]
+# Every case, strict or not, goes through both the build (lookup_key) and the
+# browser (linkKey): one rule on both sides is what makes any spelling of a
+# benchmark's link find it.
+CASES = {
+    **{url: artifact_identifier(url) for url in STRICT},
+    "2602.16763": "arxiv:2602.16763",
+    "arXiv:2602.16763v2": "arxiv:2602.16763",
+    "arxiv.org/abs/2602.16763": "arxiv:2602.16763",
+    "https://arxiv.org/html/2602.16763v1": "arxiv:2602.16763",
+    "https://export.arxiv.org/abs/2602.16763": "arxiv:2602.16763",
+    "https://huggingface.co/papers/2602.16763": "arxiv:2602.16763",
+    "https://huggingface.co/datasets/RippleRipple/MMIR/viewer/default": "hf:rippleripple/mmir",
+    "https://github.com/Eric-AI-Lab/MMIR/tree/main/data": "gh:eric-ai-lab/mmir",
+    "https://github.com/Org/Accel/blob/main/README.md": "gh:org/accel",
+    "  https://github.com/Eric-AI-Lab/MMIR  ": "gh:eric-ai-lab/mmir",
+    "https://example.org/paper": None,
+    "https://huggingface.co/rippleripple/some-model": None,
+    "https://huggingface.co/spaces/org/demo": None,
+    "https://github.com/Eric-AI-Lab": None,
+    "https://arxiv.org/list/cs.AI/recent": None,
+    "not a link": None,
+    "": None,
+}
 
 
-def test_a_pasted_link_gets_the_same_key_as_the_build():
-    keys = _node(
+def test_the_build_and_the_browser_give_every_link_the_same_key():
+    browser = _node(
         f"import {{ linkKey }} from {json.dumps(MODULE)};"
-        f"console.log(JSON.stringify({json.dumps(BUILD_SPELLINGS)}.map(linkKey)));"
+        f"console.log(JSON.stringify({json.dumps(list(CASES))}.map(linkKey)));"
     )
+    build = [lookup_key(link) for link in CASES]
 
-    assert keys == [artifact_identifier(url) for url in BUILD_SPELLINGS]
-
-
-def test_forgiving_spellings_still_find_the_benchmark():
-    cases = {
-        "2602.16763": "arxiv:2602.16763",
-        "arXiv:2602.16763v2": "arxiv:2602.16763",
-        "arxiv.org/abs/2602.16763": "arxiv:2602.16763",
-        "https://arxiv.org/html/2602.16763v1": "arxiv:2602.16763",
-        "https://huggingface.co/papers/2602.16763": "arxiv:2602.16763",
-        "https://huggingface.co/datasets/RippleRipple/MMIR/viewer/default": "hf:rippleripple/mmir",
-        "https://github.com/Eric-AI-Lab/MMIR/tree/main/data": "gh:eric-ai-lab/mmir",
-        "  https://github.com/Eric-AI-Lab/MMIR  ": "gh:eric-ai-lab/mmir",
-        "https://example.org/paper": None,
-        "https://huggingface.co/rippleripple/some-model": None,
-        "https://github.com/Eric-AI-Lab": None,
-        "not a link": None,
-        "": None,
-    }
-
-    keys = _node(
-        f"import {{ linkKey }} from {json.dumps(MODULE)};"
-        f"console.log(JSON.stringify({json.dumps(list(cases))}.map(linkKey)));"
-    )
-
-    assert dict(zip(cases, keys, strict=True)) == cases
+    assert dict(zip(CASES, build, strict=True)) == CASES
+    assert dict(zip(CASES, browser, strict=True)) == CASES
 
 
 def test_a_shared_link_returns_every_benchmark_and_a_miss_returns_none():
@@ -160,3 +172,39 @@ def test_the_catalog_build_writes_the_card_page():
     # outside the pages directory a caller asked for.
     source = (ROOT / "src" / "benchmark_radar" / "cli.py").read_text()
     assert 'write_benchmark_pages(DEFAULT_SHARD_DIR, card_site_dir=Path("site"))' in source
+
+
+def test_only_the_newest_submission_writes_the_page():
+    # The first submission waits on the lookup download; if a second one
+    # finishes first, the first must not overwrite it when it lands.
+    lookup = card_lookup(LOADED)
+    script = (
+        "let handler; const status = {textContent: ''};"
+        "const results = {items: [], replaceChildren(...xs) { this.items = xs; }};"
+        "const form = {hidden: true, value: '', addEventListener(_, h) { handler = h; }};"
+        "globalThis.FormData = class {"
+        " constructor(f) { this.v = f.value; } get() { return this.v; } };"
+        "const make = (tag) => ({tag, children: [], append(...xs) { this.children.push(...xs); },"
+        " addEventListener() {}, set textContent(t) { this.text = t; },"
+        " get textContent() { return this.text; }});"
+        "globalThis.document = {createElement: make, querySelector(sel) {"
+        " return {'[data-card-lookup]': form, '[data-card-status]': status,"
+        " '[data-card-results]': results}[sel] || null; }};"
+        "const pending = [];"
+        "globalThis.fetch = () => new Promise((resolve) => pending.push(resolve));"
+        f"await import({json.dumps(MODULE)});"
+        "const submit = (value) => { form.value = value;"
+        " return handler({preventDefault() {}}); };"
+        "const first = submit('https://arxiv.org/abs/1905.00537');"
+        "const second = submit('https://github.com/Eric-AI-Lab/MMIR');"
+        f"const body = {json.dumps(lookup)};"
+        "const reply = {ok: true, json: async () => body};"
+        "pending[1](reply); await second;"
+        "pending[0](reply); await first;"
+        "const names = results.items.map((li) => li.children[1].children[0].text);"
+        "console.log(JSON.stringify({status: status.textContent, names}));"
+    )
+
+    page = _node(script)
+
+    assert page == {"status": "Found MMIR.", "names": ["MMIR"]}

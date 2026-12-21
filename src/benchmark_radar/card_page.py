@@ -7,12 +7,18 @@ writes a lookup from each benchmark's own paper, repository and dataset links
 to its slug, and the page that resolves a pasted link through it
 (site/assets/card-lookup.js).
 
-Keys are `catalog.artifact_identifier` spellings (arxiv:<id>, gh:<owner>/<repo>,
-hf:<owner>/<dataset>), computed from each artifact's URL rather than read from
-its stored id, which is not always in that spelling. Only a benchmark's own
-artifacts count, never evidence links, so a link resolves to the benchmark it
-belongs to. One link can belong to several benchmarks (a suite paper, a
-monorepo), and the page shows all of them.
+Keys are arxiv:<id>, gh:<owner>/<repo> and hf:<owner>/<dataset>, computed by
+lookup_key from each artifact's URL rather than read from its stored id, which
+is not always in that spelling. lookup_key and linkKey in card-lookup.js are
+one rule on both sides, so whatever spelling a benchmark's own link uses, the
+same paper, repository or dataset pasted any other way finds it. It is looser
+than catalog.artifact_identifier on purpose: that parser decides identity, and
+rejects a path inside a repository, while a lookup only has to recognise a
+link. Every entry of a record's artifacts is its own link, whatever kind the
+importer gave it (model-report importers call a Hugging Face dataset a
+website); evidence links live elsewhere in the record and never count. One
+link can belong to several benchmarks (a suite paper, a monorepo), and the
+page shows all of them.
 
 A link that is not in the catalog gets no card: the page points to the
 add-a-benchmark form instead of drawing one for a record nobody has reviewed.
@@ -22,19 +28,50 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 from typing import Any
-
-from .catalog import artifact_identifier
+from urllib.parse import urlsplit
 
 CARD_PAGE_PATH = "/card/"
 LOOKUP_PATH = "data/card-lookup.json"
 SUBMIT_URL = "https://github.com/ktwu01/benchmark-radar/issues/new?template=submit-benchmark.yml"
-_OWN_ARTIFACT_KINDS = frozenset({"paper", "repo", "dataset"})
+_ARXIV_ID = re.compile(r"(\d{4}\.\d{4,5})(?:v\d+)?")
+_SCHEME = re.compile(r"[a-z][a-z0-9+.-]*://", re.IGNORECASE)
 _DESCRIPTION = (
     "Paste your benchmark's arXiv, Hugging Face or GitHub link and get its "
     "Benchmark Radar share card, ready to download or post."
 )
+
+
+def lookup_key(link: str) -> str | None:
+    """The lookup key of a paper, repository or dataset link; linkKey in JS."""
+    text = str(link or "").strip()
+    bare = re.sub(r"^arxiv:\s*", "", text, flags=re.IGNORECASE)
+    if match := _ARXIV_ID.fullmatch(bare):
+        return f"arxiv:{match.group(1)}"
+    try:
+        parsed = urlsplit(text if _SCHEME.match(text) else f"https://{text}")
+        host = (parsed.hostname or "").lower().removeprefix("www.")
+    except ValueError:
+        return None
+    parts = [part for part in parsed.path.split("/") if part]
+    if host in ("arxiv.org", "export.arxiv.org"):
+        if len(parts) < 2 or parts[0] not in ("abs", "pdf", "html"):
+            return None
+        match = _ARXIV_ID.fullmatch(re.sub(r"\.pdf$", "", parts[1], flags=re.IGNORECASE))
+        return f"arxiv:{match.group(1)}" if match else None
+    if host == "huggingface.co":
+        if len(parts) >= 2 and parts[0] == "papers":
+            match = _ARXIV_ID.fullmatch(parts[1])
+            return f"arxiv:{match.group(1)}" if match else None
+        if len(parts) >= 3 and parts[0] == "datasets":
+            return f"hf:{parts[1]}/{parts[2]}".lower()
+        return None
+    if host == "github.com" and len(parts) >= 2:
+        repo = re.sub(r"\.git$", "", parts[1], flags=re.IGNORECASE)
+        return f"gh:{parts[0]}/{repo}".lower()
+    return None
 
 
 def card_lookup(loaded: list[tuple[str, dict[str, Any]]]) -> dict[str, Any]:
@@ -46,8 +83,7 @@ def card_lookup(loaded: list[tuple[str, dict[str, Any]]]) -> dict[str, Any]:
         mine = {
             key
             for artifact in record.get("artifacts") or []
-            if artifact.get("kind") in _OWN_ARTIFACT_KINDS
-            and (key := artifact_identifier(str(artifact.get("url") or "")))
+            if (key := lookup_key(str(artifact.get("url") or "")))
         }
         if not mine:
             continue
