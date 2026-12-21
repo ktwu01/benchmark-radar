@@ -811,6 +811,7 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
     from .catalog import build_benchmark_index
     from .catalog_evidence import attach_evidence
     from .catalog_identity import apply_inherited_identity, load_identity
+    from .catalog_related import build_related_index, related_for_record
     from .catalog_shards import build_shard
     from .library_directions import (
         assign_library_directions,
@@ -862,11 +863,13 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
             directions_by_key=directions,
             signals_by_key=signals,
         )
+        related_index = build_related_index(population)
         shard = build_shard(
             record,
             identity=identity,
             series_by_key=series_by_key,
             observations_by_key={key: observations} if observations else {},
+            related=related_for_record(record, identity.siblings_for(key), related_index),
         )
     except QueryError:
         raise

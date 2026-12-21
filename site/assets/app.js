@@ -1506,7 +1506,15 @@ const I18N = {
     "related split": "相关子集",
     "same framework": "同一框架",
     "introduced in the same paper": "出自同一篇论文",
+    "revised version": "修订版本",
+    "evaluation harness": "评测框架",
+    "release window": "分期版本",
+    "related benchmark": "相关基准",
+    "related variant": "相关变体",
     "has a related variant": "存在相关变体",
+    "shared paper or repo": "共享论文或仓库",
+    "same category": "同类目",
+    "reviewed": "已审阅",
     "Related records": "相关记录",
     "Independent audits": "独立审计",
     "Independent audit": "独立审计",
@@ -9342,17 +9350,33 @@ function catalogScoreResults(source, rows) {
 // related record the reader may have been looking for, and each link selects
 // that record's own shard rather than folding it into this one.
 function catalogSiblingsBlock(shard) {
-  const siblings = shard.siblings || [];
-  if (!siblings.length) return null;
+  const equivalent = (shard.siblings || []).filter((sibling) => sibling.relation === "equivalent");
+  const related = Array.isArray(shard.related)
+    ? shard.related
+    : (shard.siblings || []).filter((sibling) => sibling.relation !== "equivalent");
+  const seenSlugs = new Set();
+  const entries = [];
+  for (const sibling of [...equivalent, ...related]) {
+    if (!sibling || !sibling.slug || seenSlugs.has(sibling.slug)) continue;
+    seenSlugs.add(sibling.slug);
+    entries.push(sibling);
+  }
+  if (!entries.length) return null;
   const relationLabel = (relation) =>
     ({
       equivalent: t("same benchmark, other source"),
       "variant:split_sibling": t("related split"),
       "variant:framework_sibling": t("same framework"),
       "variant:introduced_in": t("introduced in the same paper"),
-      "variant:of": t("has a related variant"),
-    })[relation] || String(relation).replaceAll("_", " ");
-  const items = siblings.map((sibling) => {
+      "variant:version_refinement": t("revised version"),
+      "variant:auto_judge_harness": t("evaluation harness"),
+      "variant:version_split": t("release window"),
+      "variant:related": t("related benchmark"),
+      "variant:of": t("related variant"),
+      shared_artifact: t("shared paper or repo"),
+      shared_category: t("same category"),
+    })[relation] || String(relation).replace(/^variant:/, "").replaceAll("_", " ");
+  const items = entries.map((sibling) => {
     const link = element("button", {
       className: "catalog-sibling-link",
       text: sibling.name,
@@ -9363,12 +9387,23 @@ function catalogSiblingsBlock(shard) {
       renderAdoptionFrontier(catalogDocumentBoard());
       writeUrl("push");
     });
+    const metaParts = [
+      catalogSourceMeta(sibling.source).name,
+      relationLabel(sibling.relation),
+      sibling.basis === "reviewed" ? t("reviewed") : "",
+    ].filter(Boolean);
     return element("li", {}, [
       link,
       element("span", {
         className: "catalog-sibling-meta",
-        text: `${catalogSourceMeta(sibling.source).name} · ${relationLabel(sibling.relation)}`,
+        text: metaParts.join(" · "),
       }),
+      sibling.note
+        ? element("p", {
+            className: "catalog-sibling-meta",
+            text: sibling.note,
+          })
+        : null,
     ]);
   });
   return element("section", { className: "catalog-block" }, [
