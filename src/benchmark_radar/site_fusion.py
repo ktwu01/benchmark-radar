@@ -640,9 +640,9 @@ def _en_body(coverage: dict[str, Any] | None = None) -> str:
     still suffers <strong>28.6%</strong> hijack. <code>TrimMean_z_k7</code> drops strategic
     hijack to <strong>0.0%</strong> while <em>improving</em> clean held-out accuracy
     (<strong>0.8566</strong> vs. <strong>0.8415</strong>): robustness without an accuracy tax.
-    Note the honest breakdown boundary: <code>Median_z_k7</code> collapses at 3-of-7 correlated
-    contamination (<strong>58.8%</strong> hijack)—no fusion survives gaming most of its
-    components.
+    Note the honest breakdown boundary: <code>Median_z_k7</code> already collapses at 3-of-7
+    correlated contamination (a 42.9% minority, <strong>58.8%</strong> hijack), and no fusion
+    survives coordinated gaming across a large share of its components.
   </p>
 
   <h3>3.3 Saturation Compression &amp; Early Staying Power</h3>
@@ -723,11 +723,11 @@ def _en_body(coverage: dict[str, Any] | None = None) -> str:
       Artificial Analysis—not arbitrary sparse unions.
     </li>
     <li>
-      <strong>Majority contamination breaks every composite.</strong> If an adversary games 3 of 7
-      correlated benchmarks simultaneously (+10 pts), <code>Median_z_k7</code> breaks down
-      (<strong>58.8%</strong> Top-5 hijack) and <code>TrimMean_z_k7</code> rises to
-      <strong>35.6%</strong>. Fusion raises the cost of gaming; it does not replace private
-      holdouts or contamination audits.
+      <strong>Correlated multi-benchmark contamination breaks fusion even below a majority.</strong>
+      If an adversary games 3 of 7 correlated benchmarks simultaneously (42.9% of the composite,
+      +10 pts), <code>Median_z_k7</code> breaks down (<strong>58.8%</strong> Top-5 hijack) and
+      <code>TrimMean_z_k7</code> rises to <strong>35.6%</strong>. Fusion raises the cost of gaming;
+      it does not replace private holdouts or contamination audits.
     </li>
   </ul>
 </section>
@@ -1029,9 +1029,9 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
     3 个第 6–20 名模型）下，<code>Mean_z_k7</code> 仍有 <strong>28.6%</strong> 劫持率；
     <code>TrimMean_z_k7</code> 则将定向劫持压到 <strong>0.0%</strong>，同时干净留出相关性
     反而高于均值（<strong>0.8566</strong> 对比 <strong>0.8415</strong>），做到鲁棒性零准确率
-    损耗。同时必须说明崩溃边界：在 7 个 benchmark 中同时污染 3 个相关项时，
-    <code>Median_z_k7</code> 会崩溃（<strong>58.8%</strong> 劫持率）——没有任何融合方案能
-    抵御大多数子项同时被刷榜。
+    损耗。同时必须说明崩溃边界：即使只污染 7 个 benchmark 中的 3 个相关项（占比 42.9%，
+    尚未过半），<code>Median_z_k7</code> 就已崩溃（<strong>58.8%</strong> 劫持率）——没有任何
+    融合方案能抵御大比例相关子项同时被刷榜。
   </p>
 
   <h3>3.3 饱和压缩背景与第 7 天留存规律</h3>
@@ -1105,10 +1105,10 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
       Artificial Analysis 这类<strong>稠密、同构的多 benchmark 矩阵</strong>。
     </li>
     <li>
-      <strong>多数子项同时被刷榜会击穿任何融合。</strong>当攻击者同时在 7 个 benchmark 中的
-      3 个相关项上刷高 +10 分时，<code>Median_z_k7</code> 崩溃（<strong>58.8%</strong> 劫持
-      率），<code>TrimMean_z_k7</code> 也会升至 <strong>35.6%</strong>。融合显著提高刷榜成
-      本，但不能替代私有留出集和污染审计。
+      <strong>多 benchmark 联动污染甚至在未过半时就会击穿融合。</strong>当攻击者同时在 7 个
+      benchmark 中的 3 个相关项（占比 42.9%）上刷高 +10 分时，<code>Median_z_k7</code> 崩溃
+      （<strong>58.8%</strong> 劫持率），<code>TrimMean_z_k7</code> 也会升至
+      <strong>35.6%</strong>。融合显著提高刷榜成本，但不能替代私有留出集和污染审计。
     </li>
   </ul>
 </section>
