@@ -619,6 +619,15 @@ def apply_opencompass_overrides(
             "role": row["publisher"]["role"],
             "locator": f"{overrides.source_path}#benchmarks.{benchmark_id}.publisher",
         }
+        # The review travels with the record, as the llm-stats path's does, so
+        # the benchmark page links its evidence and the offline archive, which
+        # ships shards but not this YAML, keeps it.
+        merged["identity_override"] = {
+            "source": "reviewed_opencompass_override",
+            "source_path": str(overrides.source_path),
+            "evidence": [{"url": row["evidence_url"], "claim": row["note"].strip()}],
+            "note": row["note"].strip(),
+        }
         resolved.append(merged)
     missing = sorted(set(overrides.by_benchmark_id) - seen)
     if missing:

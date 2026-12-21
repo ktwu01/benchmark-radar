@@ -36,12 +36,35 @@ def test_mteb_is_credited_to_the_mteb_organization(records) -> None:
     assert mteb["publisher"]["name"] == "MTEB"
     assert mteb["publisher"]["role"] == "maintainer"
     assert mteb["publisher"]["locator"].endswith("#benchmarks.2034.publisher")
-    # Only the publisher changes, and only for reviewed records.
-    assert {k: v for k, v in mteb.items() if k != "publisher"} == {
-        k: v for k, v in scraped.items() if k != "publisher"
+    # Only the publisher and the review behind it change, and only for
+    # reviewed records.
+    reviewed = {"publisher", "identity_override"}
+    assert {k: v for k, v in mteb.items() if k not in reviewed} == {
+        k: v for k, v in scraped.items() if k not in reviewed
     }
     untouched = [r for r in records if str(r["source_benchmark_id"]) != "2034"]
     assert [r for r in enriched if str(r["source_benchmark_id"]) != "2034"] == untouched
+
+
+def test_the_page_links_the_review_behind_the_credit(records) -> None:
+    # The evidence rides on the record, so the page, and an installed archive
+    # that ships shards but not the YAML, can show where the credit came from.
+    from benchmark_radar.site_pages import _makers_answer
+
+    overrides = load_opencompass_overrides(records, DEFAULT_OPENCOMPASS_OVERRIDES_PATH)
+    mteb = _by_id(apply_opencompass_overrides(records, overrides), "2034")
+
+    evidence = mteb["identity_override"]["evidence"]
+    assert [item["url"] for item in evidence] == [
+        "https://github.com/ktwu01/benchmark-radar/issues/599"
+    ]
+    assert "https://github.com/ktwu01/benchmark-radar/issues/599" in (_makers_answer(mteb) or "")
+
+
+def test_editing_the_overrides_redeploys_the_site() -> None:
+    workflow = yaml.safe_load(Path(".github/workflows/pages.yml").read_text(encoding="utf-8"))
+    triggers = workflow.get("on") or workflow.get(True)
+    assert str(DEFAULT_OPENCOMPASS_OVERRIDES_PATH) in triggers["push"]["paths"]
 
 
 def _write(tmp_path: Path, rows: dict) -> Path:

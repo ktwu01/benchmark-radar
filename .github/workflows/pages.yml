@@ -45,6 +45,7 @@ on:
       - "data/catalog/benchmark_slugs.yml"
       - "data/catalog/legacy_benchmark_slugs.yml"
       - "data/catalog/llm_stats_identity_overrides.yml"
+      - "data/catalog/opencompass_overrides.yml"
       - "data/catalog/claire_library_categories.json"
       - "data/catalog/claire_library_signals.json"
       - "data/catalog/library_direction_reviews.yml"
