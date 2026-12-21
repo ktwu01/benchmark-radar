@@ -51,6 +51,10 @@ DEFAULT_REGISTRY_PATH = Path("data/model_cards.yml")
 # spot-checked on the shipped one.
 _REQUIRED_BENCHMARK_FIELDS = ("id", "name", "domain", "caveat")
 _REQUIRED_CARD_FIELDS = ("id", "organization", "model", "url", "benchmarks")
+# Documents that cite benchmarks without being a lab's report on its own model:
+# a benchmark publisher's leaderboard, or a third party's evaluation paper. Their
+# score rows stay citable; they never count as an adoption.
+SOURCE_DOCUMENT_TYPES = ("benchmark_leaderboard", "evaluation_paper")
 _REQUIRED_SOURCE_DOCUMENT_FIELDS = ("id", "name", "publisher", "url", "document_type", "benchmarks")
 
 
@@ -436,9 +440,10 @@ def load_registry(path: Path = DEFAULT_REGISTRY_PATH) -> dict[str, Any]:
             raise ModelCardRegistryError(
                 f"{label} references unknown benchmarks: {', '.join(unknown)}"
             )
-        if str(source["document_type"]) != "benchmark_leaderboard":
+        if str(source["document_type"]) not in SOURCE_DOCUMENT_TYPES:
             raise ModelCardRegistryError(
-                f"{label} must use non-adoption document_type 'benchmark_leaderboard'"
+                f"{label} must use a non-adoption document_type: "
+                f"{', '.join(SOURCE_DOCUMENT_TYPES)}"
             )
         key = urlsplit(str(source["url"]))._replace(fragment="").geturl()
         if key in seen_urls:

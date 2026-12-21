@@ -7,7 +7,7 @@ from typing import Any
 
 # Documents that publish a benchmark's own results or stand in for its
 # registry page; they do not show that anyone else reported the benchmark.
-NON_REPORT_DOCUMENT_TYPES = frozenset({"benchmark_leaderboard", "registry_page"})
+NON_REPORT_DOCUMENT_TYPES = frozenset({"benchmark_leaderboard", "evaluation_paper", "registry_page"})
 
 
 def attach_evidence(
