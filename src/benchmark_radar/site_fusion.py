@@ -84,13 +84,13 @@ _SOURCE_LABELS: dict[str, tuple[str, str, str, str]] = {
         "Artificial Analysis",
         "Artificial Analysis",
         "Dense shared-protocol matrix (LOBO 22-rep & k=7 anti-gaming core)",
-        "稠密同协议矩阵（22 基准留一法与 k=7 反作弊核心）",
+        "稠密同协议矩阵（22 benchmark 留一法与 k=7 反作弊核心）",
     ),
     "aider": (
         "Aider",
         "Aider",
         "Coding leaderboard (3 benchmarks; below k=7 composite size)",
-        "编程榜单（3 个基准，低于 k=7 复合规模）",
+        "编程榜单（3 个 benchmark，低于 k=7 复合规模）",
     ),
 }
 
@@ -196,7 +196,7 @@ def _render_catalog_coverage(lang: str, coverage: dict[str, Any] | None) -> str:
         return f"""  <h3>3.0 起点：完整统一目录覆盖与入选边界</h3>
   <p>
     按照 Benchmark Radar 的全量语料原则，我们不直接从 22 个或 7 个子集讲起，而是先从当前构建的
-    <strong>{total:,} 条统一目录基准记录（{n_src} 个来源）</strong>完整盘点。其中
+    <strong>{total:,} 条统一目录 benchmark 记录（{n_src} 个来源）</strong>完整盘点。其中
     <strong>{with_sc:,} 条</strong>带有数值模型得分（共 <strong>{obs:,} 条</strong>得分观测），
     <strong>{ge10:,} 条</strong>覆盖 ≥10 个模型，仅 <strong>{ge100:,} 条</strong>覆盖 ≥100 个模型
     ——且主要集中在 Artificial Analysis。其余记录全部完整保留在
@@ -270,11 +270,11 @@ def _render_catalog_coverage(lang: str, coverage: dict[str, Any] | None) -> str:
 def _svg_antigaming_chart(lang: str) -> str:
     """Horizontal bar comparison: Strategic TM-B Top-5 hijack vs Clean 14-benchmark LOBO."""
     if lang == "zh":
-        aria = "反作弊劫持率与干净基准留一法准确率对比图"
+        aria = "反作弊劫持率与干净 benchmark 留一法准确率对比图"
         lbl_hijack = "定向攻击前5劫持率 (越低越好)"
-        lbl_clean = "14 个留出基准干净相关性 ρ (越高越好)"
+        lbl_clean = "14 个留出 benchmark 干净相关性 ρ (越高越好)"
         rows = (
-            ("单一基准 (均值)", 40.6, 0.7014, "#94a3b8"),
+            ("单一 benchmark (均值)", 40.6, 0.7014, "#94a3b8"),
             ("Mean_z_k7 (等权均值)", 28.6, 0.8415, "#64748b"),
             ("TrimMean_z_k7 (去极值均值)", 0.0, 0.8566, "#0f766e"),
             ("Median_z_k7 (中位数)", 0.0, 0.8226, "#b45309"),
@@ -323,10 +323,10 @@ def _svg_antigaming_chart(lang: str) -> str:
 def _svg_dilution_chart(lang: str) -> str:
     """Bar comparison: Exact 1/k dilution null vs Mean_z fusion across k = 1, 2, 3, 5, 7."""
     if lang == "zh":
-        aria = "不同基准数量 k 下，真实融合与纯 1/k 稀释零假设的前5劫持率对比"
+        aria = "不同 benchmark 数量 k 下，真实融合与纯 1/k 稀释零假设的前5劫持率对比"
         leg_null = "纯 1/k 稀释零假设"
         leg_mean = "Mean_z 真实融合"
-        x_lbl = "融合基准数量 k"
+        x_lbl = "融合 benchmark 数量 k"
     else:
         aria = "Top-5 hijack rate across k = 1 to 7: exact 1/k dilution null versus Mean_z fusion"
         leg_null = "Exact 1/k dilution null"
@@ -795,11 +795,11 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
 <header class="blog-hero fusion-hero">
   <p class="fusion-kicker">Benchmark Radar · 方法与审计证据</p>
   <h2 class="blog-title" lang="zh-Hans">
-    融合基准（Fusion Benchmark）：组合多个评测，不让单一榜单决定排名
+    融合 benchmark（Fusion Benchmark）：组合多个评测，不让单一榜单决定排名
   </h2>
   <p class="blog-lede">
-    单一 AI 基准会饱和，也容易被刷榜。<strong>融合基准</strong>把多个评测标准化后合成为
-    一个综合指标，让前沿模型必须同时在多项任务上站得住脚——而且无需脆弱的人工调权。
+    单一 AI benchmark 会饱和，也容易被刷榜。<strong>融合 benchmark</strong> 把多个评测标准化后
+    合成为一个综合指标，让前沿模型必须同时在多项任务上站得住脚——而且无需脆弱的人工调权。
   </p>
 </header>
 {cite_box(GUIDE_CITE_LEAD, "经审计的公开快照数据（2026 年 12 月）")}
@@ -821,9 +821,9 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
   </div>
   <div class="fusion-stat">
     <strong>0.8566</strong>
-    <span class="fusion-stat-label">干净留出基准相关性 ρ</span>
+    <span class="fusion-stat-label">干净留出相关性 ρ</span>
     <span class="fusion-stat-sub">
-      在 14 个留出 AA 基准上，TrimMean_z_k7 超过 Mean_z_k7（0.8415）
+      在 14 个留出 AA benchmark 上，TrimMean_z_k7 超过 Mean_z_k7（0.8415）
     </span>
   </div>
   <div class="fusion-stat">
@@ -836,19 +836,19 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
 </section>
 
 <section class="fusion-section">
-  <h2>1. 为什么要做融合基准</h2>
+  <h2>1. 为什么要做融合 benchmark</h2>
   <p>
-    依赖单一基准有两个现实漏洞。第一，当模型逼近满分天花板时，饱和基准会失去区分度：在
-    Artificial Analysis 的 21 个去重百分比尺度基准中，<strong>6 个已饱和基准（SOTA ≥ 0.85）
-    </strong>的前 20 名模型分数离散度只有 <strong>15 个未饱和基准</strong>的一半左右（中位
-    四分位距 IQR <strong>0.0315</strong> 对比 <strong>0.0612</strong>）。第二，单一基准极易
-    被数据污染或针对性过拟合攻破：在单基准上注入 +15 个百分点，随机污染就能劫持
-    <strong>70.8%</strong> 的前 5 席位，第 6–20 名定向刷榜者中有 <strong>67.7%</strong>
-    会冲进前 5。
+    依赖单一 benchmark 有两个现实漏洞。第一，当模型逼近满分天花板时，饱和的 benchmark 会失
+    去区分度：在 Artificial Analysis 的 21 个去重百分比尺度 benchmark 中，<strong>6 个已饱和
+    benchmark（SOTA ≥ 0.85）</strong>的前 20 名模型分数离散度只有 <strong>15 个未饱和
+    benchmark</strong> 的一半左右（中位四分位距 IQR <strong>0.0315</strong> 对比
+    <strong>0.0612</strong>）。第二，单一 benchmark 极易被数据污染或针对性过拟合攻破：在单个
+    benchmark 上注入 +15 个百分点，随机污染就能劫持 <strong>70.8%</strong> 的前 5 席位，第
+    6–20 名定向刷榜者中有 <strong>67.7%</strong> 会冲进前 5。
   </p>
   <p>
-    就像模型研发不会只押注单一权重一样，融合基准把多个独立评测组合起来，让任何一个饱和或
-    被污染的子基准都无法单独左右榜单。
+    就像模型研发不会只押注单一权重一样，融合 benchmark 把多个独立评测组合起来，让任何一个饱
+    和或被污染的子项都无法单独左右榜单。
   </p>
 </section>
 
@@ -862,13 +862,13 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
   <ol class="fusion-steps">
     <li class="fusion-step">
       <span class="fusion-step-num">1</span>
-      <h3>选取 k 个互补基准</h3>
-      <p>从 k = 7 个去重且一致的组件基准出发（例如 AA 稠密 7 基准核心集）。</p>
+      <h3>选取 k 个互补 benchmark</h3>
+      <p>从 k = 7 个去重且一致的组件出发（例如 AA 稠密 7 项核心集）。</p>
     </li>
     <li class="fusion-step">
       <span class="fusion-step-num">2</span>
-      <h3>逐基准 Z 标准化</h3>
-      <p>将每个基准分数转为 z-score（均值 0、标准差 1），消除难易尺度差异。</p>
+      <h3>逐项 Z 标准化</h3>
+      <p>将每个 benchmark 分数转为 z-score（均值 0、标准差 1），消除难易尺度差异。</p>
     </li>
     <li class="fusion-step">
       <span class="fusion-step-num">3</span>
@@ -883,7 +883,7 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
   </ol>
   <div class="fusion-formula">
     <strong>精确定义（<code>TrimMean_z_k</code>）：</strong>对模型 <em>m</em> 在
-    <em>k ≥ 4</em> 个基准上的分数，先计算标准化分数
+    <em>k ≥ 4</em> 个 benchmark 上的分数，先计算标准化分数
     <code>z<sub>b</sub>(m) = (s<sub>b</sub>(m) − μ<sub>b</sub>) / σ<sub>b</sub></code>；
     将其排序为 <code>z<sub>(1)</sub>(m) ≤ … ≤ z<sub>(k)</sub>(m)</code> 后，丢弃
     <code>z<sub>(1)</sub>(m)</code> 与 <code>z<sub>(k)</sub>(m)</code>，计算
@@ -901,8 +901,8 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
 
   <h3>3.1 多样性胜过精巧加权（限定补充：Artificial Analysis 留一法）</h3>
   <p>
-    在 Artificial Analysis 的 22 个去重基准（595 个模型）留一法（LOBO）排序评估中，等权
-    融合稳定优于单基准第一名，而排序加权和余量加权都未能超越等权。
+    在 Artificial Analysis 的 22 个去重 benchmark（595 个模型）留一法（LOBO）排序评估中，
+    等权融合稳定优于单一第一名，而排序加权和余量加权都未能超越等权。
   </p>
   <div class="fusion-table-wrap">
     <table class="fusion-table">
@@ -917,11 +917,11 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
       </thead>
       <tbody>
         <tr class="fusion-row-highlight">
-          <td>等权 Top-3 对比 Top-1（全部 22 个去重基准）</td>
+          <td>等权 Top-3 对比 Top-1（全部 22 个去重项）</td>
           <td class="num">22</td>
           <td class="num">+0.0423</td>
           <td class="num">20 / 22</td>
-          <td>融合稳定优于单基准</td>
+          <td>融合稳定优于单一 benchmark</td>
         </tr>
         <tr class="fusion-row-highlight">
           <td>窄类别等权 k ≥ 2 对比全局 Top-1</td>
@@ -950,23 +950,24 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
 
   <h3>3.2 反作弊鲁棒性与干净准确率帕累托</h3>
   <p>
-    在 AA 稠密 7 基准完全重叠集（<code>N = 424</code> 个模型，100 次蒙特卡洛试验）上，我们
-    将纯 <code>1/k</code> 算术稀释与真实跨基准鲁棒性拆开检验，测试第 6–20 名模型的定向
-    刷榜，并在核心集之外的 <strong>14 个 AA 留出基准</strong>上检验干净排序准确率。
+    在 AA 稠密 7 项 benchmark 完全重叠集（<code>N = 424</code> 个模型，100 次蒙特卡洛试验）
+    上，我们将纯 <code>1/k</code> 算术稀释与真实跨 benchmark 鲁棒性拆开检验，测试第 6–20 名
+    模型的定向刷榜，并在核心集之外的 <strong>14 个 AA 留出 benchmark</strong> 上检验干净排序
+    准确率。
   </p>
   <div class="fusion-charts">
     <figure class="fusion-figure">
       <h3>定向反作弊 vs. 干净留出准确率</h3>
       <p class="fusion-figure-sub">
-        TM-B（3 个第 6–20 名模型在最大余量基准 +15 分）对比 14 个留出基准干净相关性 ρ。
+        TM-B（3 个第 6–20 名模型在最大余量项 +15 分）对比 14 个留出项干净相关性 ρ。
       </p>
       {_svg_antigaming_chart("zh")}
     </figure>
     <figure class="fusion-figure">
       <h3>真实融合 vs. 纯 1/k 稀释零假设</h3>
       <p class="fusion-figure-sub">
-        TM-A（20% 随机模型在 1 个基准 +15 分）：k = 7 时真实融合将前 5 劫持率压到纯 1/k
-        零假设的一半。
+        TM-A（20% 随机模型在 1 项 +15 分）：k = 7 时真实融合将前 5 劫持率压到纯 1/k 零假设
+        的一半。
       </p>
       {_svg_dilution_chart("zh")}
     </figure>
@@ -976,7 +977,7 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
       <thead>
         <tr>
           <th>融合方案（k = 7，N = 424）</th>
-          <th class="num">干净留出 ρ（14 基准）</th>
+          <th class="num">干净留出 ρ（14 项）</th>
           <th class="num">TM-A 随机劫持</th>
           <th class="num">TM-B 定向劫持</th>
           <th class="num">TM-C 3/7 联动污染</th>
@@ -984,14 +985,14 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
       </thead>
       <tbody>
         <tr>
-          <td>单一基准（被污染）</td>
+          <td>单一 benchmark（被污染）</td>
           <td class="num">0.7014</td>
           <td class="num">70.8%</td>
           <td class="num">40.6%</td>
           <td class="num">—</td>
         </tr>
         <tr>
-          <td>纯 1/k 稀释零假设（单基准 +15/7 分）</td>
+          <td>纯 1/k 稀释零假设（单项 +15/7 分）</td>
           <td class="num">0.7014</td>
           <td class="num">21.2%</td>
           <td class="num">—</td>
@@ -1028,30 +1029,30 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
     3 个第 6–20 名模型）下，<code>Mean_z_k7</code> 仍有 <strong>28.6%</strong> 劫持率；
     <code>TrimMean_z_k7</code> 则将定向劫持压到 <strong>0.0%</strong>，同时干净留出相关性
     反而高于均值（<strong>0.8566</strong> 对比 <strong>0.8415</strong>），做到鲁棒性零准确率
-    损耗。同时必须说明崩溃边界：在 7 个基准中同时污染 3 个相关基准时，
+    损耗。同时必须说明崩溃边界：在 7 个 benchmark 中同时污染 3 个相关项时，
     <code>Median_z_k7</code> 会崩溃（<strong>58.8%</strong> 劫持率）——没有任何融合方案能
-    抵御大多数子基准同时被刷榜。
+    抵御大多数子项同时被刷榜。
   </p>
 
   <h3>3.3 饱和压缩背景与第 7 天留存规律</h3>
   <div class="fusion-two-col">
     <div class="fusion-card">
-      <h3>饱和基准的前沿区分度减半</h3>
+      <h3>饱和 benchmark 的前沿区分度减半</h3>
       <p>
-        在 AA 的 21 个去重百分比基准中，<strong>6 个饱和基准（SOTA ≥ 0.85）</strong>的前 20
-        名模型中位 IQR 为 <strong>0.0315</strong>（极差 <strong>0.0623</strong>），而
-        <strong>15 个未饱和基准</strong>为 <strong>0.0612</strong>（极差
-        <strong>0.1259</strong>）。
+        在 AA 的 21 个去重百分比 benchmark 中，<strong>6 个饱和 benchmark（SOTA ≥ 0.85）
+        </strong>的前 20 名模型中位 IQR 为 <strong>0.0315</strong>（极差
+        <strong>0.0623</strong>），而 <strong>15 个未饱和 benchmark</strong> 为
+        <strong>0.0612</strong>（极差 <strong>0.1259</strong>）。
       </p>
       <p>
-        当单个基准在顶端趋平时，融合能让排名继续由未饱和子基准锚定，而不是被 95% 附近的噪声
-        打乱。
+        当单个 benchmark 在顶端趋平时，融合能让排名继续由未饱和子项锚定，而不是被 95% 附近
+        的噪声打乱。
       </p>
     </div>
     <div class="fusion-card">
-      <h3>新基准仓库的第 7 天留存规律</h3>
+      <h3>新 benchmark 仓库的第 7 天留存规律</h3>
       <p>
-        为什么需要将早期追踪与跨基准融合结合？在每日快照的新建基准仓库
+        为什么需要将早期追踪与跨 benchmark 融合结合？在每日快照的新建 benchmark 仓库
         （<code>created_at ≥ 2026-10-01</code>）中：
       </p>
       <p>
@@ -1073,11 +1074,11 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
   </p>
   <ul class="fusion-limits-list">
     <li>
-      <strong>我们不声称能够预测基准何时饱和。</strong>在 Benchmark Saturation 研究数据
-      （<code>n_eff = 60</code> 个有名称基准，另 46 行为 CSV 尾部空行）上，用设计期特征预测
-      <code>Saturation Index</code> 在 5 折交叉验证中失败（<strong>CV R² = −0.062</strong>）。
+      <strong>我们不声称能够预测 benchmark 何时饱和。</strong>在 Benchmark Saturation 研究数据
+      （<code>n_eff = 60</code> 个有名称 benchmark，另 46 行为 CSV 尾部空行）上，用设计期特征
+      预测 <code>Saturation Index</code> 在 5 折交叉验证中失败（<strong>CV R² = −0.062</strong>）。
       在 <code>n = 60</code> 下，80% 检验效能只能检出 <code>|r| ≥ 0.355</code> 的强信号；
-      要得出决定性结论需要约 <strong>150–200 个完整基准</strong>。
+      要得出决定性结论需要约 <strong>150–200 个完整 benchmark</strong>。
     </li>
     <li>
       <strong>饱和速度预测结论已作为数学耦合伪影完全撤回。</strong>最初用发布期 SOTA 和月龄
@@ -1088,7 +1089,7 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
     </li>
     <li>
       <strong>6 个月 SOTA 涨幅“预测”实为机械余量，精确倒计时失效。</strong>在 LLM Stats
-      （44 个基准，<code>n_test = 60</code>）上，单特征余量 <code>1 − S₀</code> 的
+      （44 个 benchmark，<code>n_test = 60</code>）上，单特征余量 <code>1 − S₀</code> 的
       <strong>MAE = 0.0467</strong>，与完整 Pooled Ridge（<strong>0.0469</strong>）几乎完全
       一致。按曲线外推“距 85% 饱和还有几个月”（<code>n = 37</code>：Sigmoid
       <strong>MAE = 8.05 个月</strong>，线性 <strong>9.11 个月</strong>）显著输给常数 8.2 个
@@ -1098,14 +1099,14 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
     <li>
       <strong>回溯评测日期与超稀疏异质矩阵限制外推范围。</strong>Artificial Analysis 中
       <strong>25.6%（1,689 / 6,601）</strong>的带日期得分行，其模型
-      <code>announcement_date</code> 早于该基准自身的发布日期（回溯评测）。同时，在超稀疏异
-      质矩阵（<code>data/benchmark_scores.yml</code>，密度 <code>1.99%</code>）上做全局一维
-      Rasch 融合对单核心基准 <strong>0 / 8</strong> 全败。融合证据目前最强于 Artificial
-      Analysis 这类<strong>稠密、同构的多基准矩阵</strong>。
+      <code>announcement_date</code> 早于该 benchmark 自身的发布日期（回溯评测）。同时，在超稀
+      疏异质矩阵（<code>data/benchmark_scores.yml</code>，密度 <code>1.99%</code>）上做全局
+      一维 Rasch 融合对单核心 benchmark <strong>0 / 8</strong> 全败。融合证据目前最强于
+      Artificial Analysis 这类<strong>稠密、同构的多 benchmark 矩阵</strong>。
     </li>
     <li>
-      <strong>多数子基准同时被刷榜会击穿任何融合。</strong>当攻击者同时在 7 个基准中的 3 个
-      相关基准上刷高 +10 分时，<code>Median_z_k7</code> 崩溃（<strong>58.8%</strong> 劫持
+      <strong>多数子项同时被刷榜会击穿任何融合。</strong>当攻击者同时在 7 个 benchmark 中的
+      3 个相关项上刷高 +10 分时，<code>Median_z_k7</code> 崩溃（<strong>58.8%</strong> 劫持
       率），<code>TrimMean_z_k7</code> 也会升至 <strong>35.6%</strong>。融合显著提高刷榜成
       本，但不能替代私有留出集和污染审计。
     </li>
@@ -1122,25 +1123,28 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
     从公开提交的数据文件直接复现：
     <ul>
       <li>
-        <strong>7 基准稠密核心与排除项：</strong>在
+        <strong>7 项稠密核心与排除项：</strong>在
         <a href="{_AA_URL}" rel="noopener">Artificial Analysis（2026-08-25）</a> 中排除 4 个
         非 [0, 1] 尺度或重复变体行（<code>GDPval-AA v2 (Elo)</code>、<code>AA-Briefcase</code>、
         <code>AA-Omniscience Non-Hallucination Rate</code>、<code>Terminal-Bench v2.1</code>），
-        保留 21 个百分比尺度基准。覆盖最密的 7 个构成完全重叠核心（<code>N = 424</code> 个模型）：
-        <code>{"、".join(_DENSE7_IDS)}</code>；其余 14 个百分比基准构成干净留出留一法测试集。
-        蒙特卡洛试验使用固定随机种子 <code>seed = 20261221</code>（每配置 <code>100</code> 次）。
+        保留 21 个百分比尺度 benchmark。覆盖最密的 7 个构成完全重叠核心（<code>N = 424</code>
+        个模型）：<code>{"、".join(_DENSE7_IDS)}</code>；其余 14 个百分比 benchmark 构成干净留出
+        留一法测试集。蒙特卡洛试验使用固定随机种子 <code>seed = 20261221</code>（每配置
+        <code>100</code> 次）。
       </li>
       <li>
-        <a href="/data/benchmark-index.json">统一目录索引（<code>benchmark-index.json</code>）</a>
-        ——第 3.0 节报告的全量多来源基准目录。
+        <a href="/data/benchmark-index.json">
+          统一目录索引（<code>benchmark-index.json</code>）
+        </a>
+        ——第 3.0 节报告的全量多来源 benchmark 目录。
       </li>
       <li>
         <a href="{_LS_URL}" rel="noopener">LLM Stats 分数快照（2026-08-17）</a>
-        ——679 个带分基准、5,544 条分数记录。
+        ——679 个带分 benchmark、5,544 条分数记录。
       </li>
       <li>
         <a href="{_SAT_URL}" rel="noopener">Benchmark Saturation 研究（arXiv:2602.16763）</a>
-        ——60 个带 Saturation Index 与发布期元数据的基准。
+        ——60 个带 Saturation Index 与发布期元数据的 benchmark。
       </li>
       <li>
         <a href="{_SCORES_URL}" rel="noopener">

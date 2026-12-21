@@ -65,7 +65,7 @@ def test_fusion_ships_bilingual_en_zh_with_matching_audited_numbers(fusion: str)
     )
     assert chrome_i18n_match is not None
     chrome_i18n = json.loads(chrome_i18n_match.group(1))
-    assert chrome_i18n.get("Fusion") == "融合基准"
+    assert chrome_i18n.get("Fusion") == "融合"
 
     en_block = fusion.split('data-lang-content="en"', 1)[1].split('data-lang-content="zh"', 1)[0]
     zh_block = fusion.split('data-lang-content="zh"', 1)[1]
@@ -133,7 +133,7 @@ def test_fusion_accounts_for_full_unified_catalog_when_index_exists(tmp_path: Pa
     en_block = rendered.split('data-lang-content="en"', 1)[1].split('data-lang-content="zh"', 1)[0]
     zh_block = rendered.split('data-lang-content="zh"', 1)[1]
     assert "4 benchmark records across 3 sources" in en_block
-    assert "4 条统一目录基准记录（3 个来源）" in zh_block
+    assert "4 条统一目录 benchmark 记录（3 个来源）" in zh_block
     for source_label in ("CLAIRE Radar", "Artificial Analysis"):
         assert source_label in en_block
         assert source_label in zh_block
