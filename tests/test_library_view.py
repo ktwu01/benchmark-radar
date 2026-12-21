@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from benchmark_radar.app_seeds import _library_seed
+from benchmark_radar.site_shell import SOURCE_LABELS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,7 +42,7 @@ def test_seed_publishes_crawlable_direction_links_and_newest_rows():
         },
         {
             "slug": "new",
-            "key": "k:new",
+            "key": "github:owner/new",
             "name": "New Bench",
             "source": "claire_radar",
             "released": "2026-10-01",
@@ -60,6 +61,11 @@ def test_seed_publishes_crawlable_direction_links_and_newest_rows():
     assert "Old &lt;Bench&gt;" in rows
     # Every filed direction, as the live row shows it, not only the primary.
     assert "Math Reasoning · Science" in rows
+    # The new record is named after its own repository, not the index that
+    # found it (#1661); the other keeps its importer.
+    assert " · GitHub</p>" in rows
+    assert SOURCE_LABELS["claire_radar"] not in rows
+    assert SOURCE_LABELS["model_reports"] in rows
     assert "2 of 2 benchmarks" in status
 
 

@@ -44,12 +44,18 @@ from .bfe import (
     labels_by_record,
 )
 from .cards import benchmark_card_url
-from .catalog import ARTIFACT_KEYED_SOURCES, slugify
+from .catalog import slugify
 from .catalog_slugs import legacy_benchmark_slugs
 from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
 from .feed import SITE_URL
 from .site_links import resource_link
-from .site_shell import SHARE_CARD_META, SOURCE_LABELS, share_card_meta, website_reference
+from .site_shell import (
+    SHARE_CARD_META,
+    SOURCE_LABELS,
+    artifact_origin,
+    share_card_meta,
+    website_reference,
+)
 
 DEFAULT_SHARD_DIR = Path("site/data/benchmarks")
 DEFAULT_PAGES_DIR = Path("site/benchmarks")
@@ -246,21 +252,6 @@ def _source_label(record: dict[str, Any]) -> str | None:
     if not source:
         return None
     return SOURCE_LABELS.get(source, source.replace("_", " "))
-
-
-_ARTIFACT_ORIGINS = {"arxiv": "arXiv", "github": "GitHub", "huggingface": "Hugging Face"}
-
-
-def _artifact_origin(record: dict[str, Any]) -> str | None:
-    """Where a record named after its own link comes from (#1589).
-
-    A record keyed by its arXiv paper, GitHub repository or Hugging Face
-    dataset names that origin rather than the feed that found it.
-    """
-    if _text(record, "source") not in ARTIFACT_KEYED_SOURCES:
-        return None
-    kind = (_text(record, "key") or "").partition(":")[0]
-    return _ARTIFACT_ORIGINS.get(kind)
 
 
 def _category_words(record: dict[str, Any]) -> str:
@@ -578,7 +569,7 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     status = openness.get("status")
     if isinstance(status, str) and status:
         facts.append(("Openness", status))
-    origin = _artifact_origin(record)
+    origin = artifact_origin(record)
     label = _source_label(record)
     if origin:
         facts.append(("Source", origin))
@@ -1125,7 +1116,7 @@ def _reported_by_section(slug: str, shard: dict[str, Any], context: CatalogConte
     members.sort(key=lambda member: (member["slug"] != primary, member["slug"]))
     items = []
     for member in members:
-        label = _artifact_origin(member) or _source_label(member)
+        label = artifact_origin(member) or _source_label(member)
         suffix = f" · {_esc(label)}" if label else ""
         name = _esc(str(member.get("name") or member["slug"]))
         if member["slug"] == slug:

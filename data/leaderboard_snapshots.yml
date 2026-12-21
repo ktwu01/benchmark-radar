@@ -136,11 +136,11 @@ snapshots:
       score: benchmark_score
 
   - id: claire_radar_2026-10-14
-    source: Claire Radar
+    source: External arXiv/GitHub/HF index (snapshot)
     source_url: https://github.com/Claire1217/benchmark-radar
     crawled_at: "2026-10-14T09:44:51Z"
     description: >-
-      Immutable export of the complete Claire Radar benchmark corpus at upstream
+      Immutable export of the complete Claire1217/benchmark-radar corpus at upstream
       commit 522482b200274cf0b6d656df9fc4cd061f5fac23 (data/benchmarks.json,
       2,291 records), plus the 156 records of the 2026-09-25 export that the
       upstream rolling window no longer lists, carried forward byte for byte by
