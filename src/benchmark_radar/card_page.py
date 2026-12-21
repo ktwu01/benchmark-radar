@@ -63,7 +63,7 @@ def lookup_key(link: str) -> str | None:
             return None
         match = _ARXIV_ID.fullmatch(re.sub(r"\.pdf$", "", parts[1], flags=re.IGNORECASE))
         return f"arxiv:{match.group(1)}" if match else None
-    if host == "huggingface.co":
+    if host in ("huggingface.co", "hf.co"):  # hf.co is its short domain
         if len(parts) >= 2 and parts[0] == "papers":
             match = _ARXIV_ID.fullmatch(parts[1])
             return f"arxiv:{match.group(1)}" if match else None

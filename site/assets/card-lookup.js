@@ -33,7 +33,7 @@ export function linkKey(input) {
     const id = parts[1].replace(/\.pdf$/i, "").match(ARXIV_ID);
     return id ? `arxiv:${id[1]}` : null;
   }
-  if (host === "huggingface.co") {
+  if (host === "huggingface.co" || host === "hf.co") {  // hf.co: its short domain
     if (parts[0] === "papers" && parts[1]) {
       const id = parts[1].match(ARXIV_ID);
       return id ? `arxiv:${id[1]}` : null;

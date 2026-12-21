@@ -194,6 +194,8 @@ CASES = {
     "https://export.arxiv.org/abs/2602.16763": "arxiv:2602.16763",
     "https://huggingface.co/papers/2602.16763": "arxiv:2602.16763",
     "https://huggingface.co/datasets/RippleRipple/MMIR/viewer/default": "hf:rippleripple/mmir",
+    "https://hf.co/datasets/shaghayegh/stylistic-bias": "hf:shaghayegh/stylistic-bias",
+    "https://hf.co/papers/2602.16763": "arxiv:2602.16763",
     "https://github.com/Eric-AI-Lab/MMIR/tree/main/data": "gh:eric-ai-lab/mmir",
     "https://github.com/Org/Accel/blob/main/README.md": "gh:org/accel",
     "  https://github.com/Eric-AI-Lab/MMIR  ": "gh:eric-ai-lab/mmir",
