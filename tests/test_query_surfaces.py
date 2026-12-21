@@ -3471,3 +3471,25 @@ def test_search_exposes_machine_readable_coverage_window(tmp_path: Path) -> None
     assert "publication_years" not in cw_all
     assert cw_all["catalog"] == cw_cat["catalog"]
     assert cw_all["radar"] == cw_radar["radar"]
+
+    # Creation-dated Radar deposits use their source publication year when
+    # present, and count as undated rather than current-year when absent.
+    assert (
+        QueryService._publication_year(
+            {
+                "published_at": "2026-11-07T00:00:00Z",
+                "published_basis": "created",
+                "published_source_value": "2020-12",
+            }
+        )
+        == "2020"
+    )
+    assert (
+        QueryService._publication_year(
+            {
+                "published_at": "2026-11-07T00:00:00Z",
+                "published_basis": "created",
+            }
+        )
+        is None
+    )

@@ -1682,6 +1682,16 @@ class QueryService:
                     "url": item.get("url"),
                     "artifact_urls": list(item.get("artifact_urls") or []),
                     "published_at": item.get("published_at"),
+                    **(
+                        {"published_basis": item["published_basis"]}
+                        if item.get("published_basis")
+                        else {}
+                    ),
+                    **(
+                        {"published_source_value": item["published_source_value"]}
+                        if item.get("published_source_value")
+                        else {}
+                    ),
                     "updated_at": item.get("updated_at"),
                     "score": item.get("total_score"),
                     "recommended": item.get("recommended", False),
@@ -1718,14 +1728,23 @@ class QueryService:
         }
 
     @staticmethod
-    def _population_window(records: list[dict[str, Any]]) -> dict[str, Any]:
+    def _publication_year(record: dict[str, Any]) -> str | None:
+        """Extract a 4-digit publication year without mistaking deposit-creation timestamps."""
+        if record.get("published_basis") == "created":
+            source_value = record.get("published_source_value")
+            match = re.match(r"(\d{4})", str(source_value or "").strip())
+            return match.group(1) if match else None
+        raw_date = record.get("released") or record.get("published_at")
+        match = re.match(r"(\d{4})", str(raw_date or "").strip())
+        return match.group(1) if match else None
+
+    @classmethod
+    def _population_window(cls, records: list[dict[str, Any]]) -> dict[str, Any]:
         year_counts: dict[str, int] = {}
         undated_count = 0
         for record in records:
-            raw_date = record.get("released") or record.get("published_at")
-            match = re.match(r"(\d{4})", str(raw_date or ""))
-            if match:
-                year = match.group(1)
+            year = cls._publication_year(record)
+            if year:
                 year_counts[year] = year_counts.get(year, 0) + 1
             else:
                 undated_count += 1
