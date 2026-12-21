@@ -40,6 +40,11 @@ LOOKUP_PATH = "data/card-lookup.json"
 SUBMIT_URL = "https://github.com/ktwu01/benchmark-radar/issues/new?template=submit-benchmark.yml"
 _ARXIV_ID = re.compile(r"(\d{4}\.\d{4,5})(?:v\d+)?")
 _SCHEME = re.compile(r"[a-z][a-z0-9+.-]*://", re.IGNORECASE)
+# Pages under a Hugging Face dataset. After datasets/<name>, one of these
+# means a legacy one-part name (squad/viewer), not an owner and a name.
+HF_DATASET_PAGES = frozenset(
+    {"viewer", "tree", "blob", "resolve", "raw", "discussions", "commits", "edit", "settings"}
+)
 _DESCRIPTION = (
     "Paste your benchmark's arXiv, Hugging Face or GitHub link and get its "
     "Benchmark Radar share card, ready to download or post."
@@ -67,7 +72,10 @@ def lookup_key(link: str) -> str | None:
         if len(parts) >= 2 and parts[0] == "papers":
             match = _ARXIV_ID.fullmatch(parts[1])
             return f"arxiv:{match.group(1)}" if match else None
-        if len(parts) >= 3 and parts[0] == "datasets":
+        if len(parts) >= 2 and parts[0] == "datasets":
+            # Legacy datasets have one-part names (squad, financial_phrasebank).
+            if len(parts) == 2 or parts[2] in HF_DATASET_PAGES:
+                return f"hf:{parts[1]}".lower()
             return f"hf:{parts[1]}/{parts[2]}".lower()
         return None
     if host == "github.com" and len(parts) >= 2:

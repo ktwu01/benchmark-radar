@@ -15,6 +15,11 @@ import { benchmarkCardUrl, openBenchmarkShare } from "./share-card.js";
 
 const LOOKUP_URL = "/data/card-lookup.json";
 const ARXIV_ID = /^(\d{4}\.\d{4,5})(?:v\d+)?$/;
+// card_page.HF_DATASET_PAGES: after datasets/<name>, one of these means a
+// legacy one-part name (squad/viewer), not an owner and a name.
+const HF_DATASET_PAGES = new Set([
+  "viewer", "tree", "blob", "resolve", "raw", "discussions", "commits", "edit", "settings",
+]);
 
 export function linkKey(input) {
   const text = String(input || "").trim();
@@ -38,7 +43,11 @@ export function linkKey(input) {
       const id = parts[1].match(ARXIV_ID);
       return id ? `arxiv:${id[1]}` : null;
     }
-    if (parts[0] === "datasets" && parts.length >= 3) {
+    if (parts[0] === "datasets" && parts.length >= 2) {
+      // Legacy datasets have one-part names (squad, financial_phrasebank).
+      if (parts.length === 2 || HF_DATASET_PAGES.has(parts[2])) {
+        return `hf:${parts[1]}`.toLowerCase();
+      }
       return `hf:${parts[1]}/${parts[2]}`.toLowerCase();
     }
     return null;
