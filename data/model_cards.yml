@@ -11456,7 +11456,7 @@ model_cards:
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-fable-and-mythos-5-1", "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf"]
     benchmarks: [terminal_bench_science, terminal_bench, frontierswe, gdpval, osworld, hle, automationbench, cursor_bench, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, frontiercode, critpt, arxivmath, programbench, draco, chartography, benchcad, gdp_pdf, office_qa_pro, harvey_lab, aa_briefcase, toolathlon_verified, arc_agi, arc_agi_2, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, proteingym_hard, protein_design, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, firefox_147_exploit_development, exploitgym, securebio_vct, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
-    tracker_benchmarks: [terminal_bench_science, gdpval, osworld, hle, automationbench, cursor_bench]
+    tracker_benchmarks: [terminal_bench, terminal_bench_science, gdpval, osworld, hle, automationbench, cursor_bench]
 
   - id: jw_meta_muse_voice_transcribe
     organization: "Meta"
@@ -11564,7 +11564,7 @@ model_cards:
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-opus-5-5", "https://www.anthropic.com/claude-opus-5-5-system-card", "https://www.anthropic.com/claude/opus", "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf"]
     benchmarks: [terminal_bench, frontierswe, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, arxivmath, programbench, draco, benchcad, office_qa_pro, harvey_lab, toolathlon_verified, aa_briefcase, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
-    tracker_benchmarks: [cursor_bench]
+    tracker_benchmarks: [terminal_bench, cursor_bench]
 
   - id: jw_anthropic_claude_sonnet_5_5
     organization: "Anthropic"
@@ -11578,7 +11578,7 @@ model_cards:
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-sonnet-5-5", "https://www.anthropic.com/claude-sonnet-5-5-system-card", "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"]
     benchmarks: [terminal_bench, frontierswe, frontiercode, hle, chartography, cursor_bench, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, terminal_bench_science, arxivmath, programbench, draco, wandr, benchcad, office_qa_pro, harvey_lab, gdpval, aa_briefcase, toolathlon_verified, automationbench, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
-    tracker_benchmarks: [hle, chartography, cursor_bench, osworld]
+    tracker_benchmarks: [terminal_bench, hle, chartography, cursor_bench, osworld]
 
   - id: jw_openai_gpt_6_1_sol
     organization: "OpenAI"
@@ -11645,7 +11645,7 @@ model_cards:
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-haiku-5-5", "https://www.anthropic.com/claude-haiku-5-5-system-card", "https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf"]
     benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, frontierswe, chartography, frontiercode, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench_science, programbench, draco, wandr, benchcad, office_qa_pro, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena, gray_swan_red_teaming_arenas]
-    tracker_benchmarks: [hle, gdpval, aa_briefcase, chartography, osworld]
+    tracker_benchmarks: [terminal_bench, hle, gdpval, aa_briefcase, chartography, osworld]
 
   - id: jw_meta_muse_wonder_muse_wonder_full
     organization: "Meta"
@@ -11795,7 +11795,7 @@ model_cards:
     basis: official+tracker
     source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/", "https://deepmind.google/models/evals-methodology/gemini-4-carbon", "https://deepmind.google/models/gemini/"]
     benchmarks: [terminal_bench, frontierswe, swe_sweep, agents_last_exam, vending_bench, blueprint_bench_2, graphwalks, riemannbench, terminal_bench_science, exploitgym, osworld, automationbench, aa_intelligence_index, vals_index, chartography, cwe_bench, sec_bench_pro]
-    tracker_benchmarks: [swe_sweep, agents_last_exam, vending_bench, blueprint_bench_2, graphwalks, riemannbench, terminal_bench_science, exploitgym]
+    tracker_benchmarks: [terminal_bench, swe_sweep, agents_last_exam, vending_bench, blueprint_bench_2, graphwalks, riemannbench, terminal_bench_science, exploitgym]
 
   - id: jw_openai_gpt_6_cyber
     organization: "OpenAI"
@@ -11835,7 +11835,7 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://www.anthropic.com/claude-fable-and-mythos-5-2", "https://www.anthropic.com/claude/mythos"]
-    benchmarks: [frontiercode, terminal_bench, frontierswe, automationbench, terminal_bench_science, cyscenariobench, cve_rediscovery, de_novo_binder_design, wandr, osworld, robodojo_sim, aa_briefcase, remote_labor_index, hle, chartography, benchcad, fermat_s_last_theorem_formalization, aav_capsid_modeling]
+    benchmarks: [frontiercode, frontierswe, automationbench, terminal_bench_science, cyscenariobench, cve_rediscovery, de_novo_binder_design, wandr, osworld, robodojo_sim, aa_briefcase, remote_labor_index, hle, chartography, benchcad, fermat_s_last_theorem_formalization, aav_capsid_modeling]
 
   - id: jw_meta_muse_ember
     organization: "Meta"
