@@ -8,8 +8,8 @@ description: >-
   catalog is reported as missing, so a catalog gap stays visible. The list is
   a reviewed judgment and is not complete: unlisted results are unjudged.
 
-# Ranks are read from the first `depth` results; a benchmark found deeper is
-# reported as beyond it, never dropped.
+# Ranks are read from the first `depth` results. A benchmark outside them is
+# reported as such, never dropped, and is not assumed to match the query.
 depth: 200
 
 domains:

@@ -52,13 +52,9 @@ def test_duplicate_domain_ids_are_rejected(tmp_path):
 def test_each_status_is_reported_and_nothing_is_dropped():
     service = _FakeService(
         {
-            # The domain search: FinQA ranks differently per sort; three fillers
-            # fill the depth, so a matched record below them is beyond depth.
+            # FinQA ranks differently per sort; three fillers fill the window.
             ("finance", "impact"): ["Other A", "finqa", "Other B", "Deep One"],
             ("finance", "relevance"): ["FinQA", "Other A", "Other B", "Deep One"],
-            # Name lookups that decide between missing and in-catalog.
-            ("Deep One", "relevance"): ["Deep One"],
-            ("FinanceBench", "relevance"): [],
         }
     )
     gold = _gold(
@@ -69,21 +65,28 @@ def test_each_status_is_reported_and_nothing_is_dropped():
         ]
     )
 
-    rows = {row["name"]: row for row in rank_report(service, gold)["domains"][0]["expected"]}
+    report = rank_report(service, gold, names_in_catalog={"finqa", "deep one"})
+    rows = {row["name"]: row for row in report["domains"][0]["expected"]}
 
     assert rows["FinQA"] == {
         "name": "FinQA",
         "status": "ranked",
         "ranks": {"impact": 2, "relevance": 1},
     }
-    assert rows["Deep One"]["status"] == "beyond_depth"
+    # The window was full, so this says nothing about whether "finance" matches it.
+    assert rows["Deep One"]["status"] == "outside_window"
     assert rows["FinanceBench"]["status"] == "missing"
 
 
-def test_a_catalog_record_the_query_never_matches_is_not_matched():
-    service = _FakeService(
-        {("finance", "*"): ["Other A"], ("HealthBench", "relevance"): ["HealthBench"]}
-    )
+def test_catalog_membership_reads_every_record_not_a_search_page():
+    # Codex on #1705: HealthBench's own record ranked 21st for its name, so a
+    # 20-result name search called an existing record "not in catalog".
+    class _IndexService(_FakeService):
+        def _load_index(self):
+            fillers = [{"name": f"HealthBench Variant {n}"} for n in range(30)]
+            return {"benchmarks": [*fillers, {"name": "HealthBench"}]}
+
+    service = _IndexService({("medical", "*"): ["Other A"]})
     gold = _gold([{"name": "HealthBench", "names": ["HealthBench"]}])
 
     row = rank_report(service, gold)["domains"][0]["expected"][0]
@@ -91,11 +94,30 @@ def test_a_catalog_record_the_query_never_matches_is_not_matched():
     assert row["status"] == "not_matched"
 
 
+def test_a_catalog_record_the_query_never_matches_is_not_matched():
+    service = _FakeService({("finance", "*"): ["Other A"]})
+    gold = _gold([{"name": "HealthBench", "names": ["HealthBench"]}])
+
+    row = rank_report(service, gold, names_in_catalog={"healthbench"})["domains"][0]["expected"][0]
+
+    assert row["status"] == "not_matched"
+
+
+def test_a_plus_variant_is_never_credited_as_the_base_benchmark():
+    # Codex on #1705: stripping punctuation made "MBPP+" rank as "MBPP".
+    service = _FakeService({("finance", "*"): ["MBPP+", "Other A", "MBPP"]})
+    gold = _gold([{"name": "MBPP", "names": ["MBPP"]}, {"name": "MBPP+", "names": ["MBPP+"]}])
+
+    rows = rank_report(service, gold, names_in_catalog={"mbpp", "mbpp+"})["domains"][0]["expected"]
+
+    assert [row["ranks"]["impact"] for row in rows] == [3, 1]
+
+
 def test_the_table_labels_every_row():
-    service = _FakeService({("finance", "*"): ["FinQA"], ("Gone", "relevance"): []})
+    service = _FakeService({("finance", "*"): ["FinQA"]})
     gold = _gold([{"name": "FinQA", "names": ["FinQA"]}, {"name": "Gone", "names": ["Gone"]}])
 
-    table = markdown_table(rank_report(service, gold))
+    table = markdown_table(rank_report(service, gold, names_in_catalog={"finqa"}))
 
     assert "| finance | FinQA | 1 | 1 |" in table
     assert "| finance | Gone | not in catalog | not in catalog |" in table

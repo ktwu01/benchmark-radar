@@ -85,8 +85,11 @@ python scripts/search_gold_report.py          # Markdown table, impact vs releva
 python scripts/search_gold_report.py --json   # full report
 ```
 
-Each benchmark is `ranked`, `not matched` (in the catalog, but the query does not
-match it, so no order can surface it), beyond the first 200 results, or
-`not in catalog`. The script always exits 0. It is a measurement for a pull request
+Each benchmark is `ranked`; `not matched` (in the catalog, and the complete result
+list does not contain it, so no order can surface it); `not in first 200` (the
+window was full, so whether the query matches it is not determined); or
+`not in catalog`, checked against every record in the index with no cutoff. Names
+compare without case or spacing differences but keep punctuation, so "MBPP+" is
+never credited as "MBPP". The script always exits 0. It is a measurement for a pull request
 that changes ranking to paste before and after, not a gate, and like the judge set
 it must never be read by the ranking code.

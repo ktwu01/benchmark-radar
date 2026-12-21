@@ -23,8 +23,12 @@ DEFAULT_SORTS = ("impact", "relevance")
 
 
 def _name_key(name: str) -> str:
-    """Case- and punctuation-blind spelling, so "GSM8k" and "GSM8K" agree."""
-    return re.sub(r"[^0-9a-z]+", "", name.casefold())
+    """Case- and spacing-blind spelling, so "GSM8k" and "GSM8K" agree.
+
+    Punctuation is kept: "MBPP+" and "HumanEval+" are other benchmarks than
+    "MBPP" and "HumanEval", so a gold entry matches only the spellings it lists.
+    """
+    return re.sub(r"\s+", " ", name.casefold()).strip()
 
 
 def load_gold(path: Path) -> dict[str, Any]:
@@ -71,26 +75,34 @@ def _first_rank(results: list[dict[str, Any]], names: set[str]) -> int | None:
     return None
 
 
-def _in_catalog(service: QueryService, names: set[str], spellings: list[str]) -> bool:
-    """Whether any record carries one of the names, whatever its domain rank."""
-    for spelling in spellings:
-        results = service.search(spelling, scope="catalog", limit=20, sort="relevance")
-        if _first_rank(results["results"], names) is not None:
-            return True
-    return False
+def catalog_names(service: QueryService) -> set[str]:
+    """Every catalog record's name, read from the whole index with no cutoff."""
+    index = service._load_index()
+    return {_name_key(str(record.get("name") or "")) for record in index["benchmarks"]}
 
 
 def rank_report(
-    service: QueryService, gold: dict[str, Any], sorts: tuple[str, ...] = DEFAULT_SORTS
+    service: QueryService,
+    gold: dict[str, Any],
+    sorts: tuple[str, ...] = DEFAULT_SORTS,
+    names_in_catalog: set[str] | None = None,
 ) -> dict[str, Any]:
     """Each expected benchmark's rank per sort, or why it has none.
 
-    `status` is `ranked` (found within `depth`), `not_matched` (in the catalog,
-    but the query does not match it, so no order can surface it), `beyond_depth`
-    (matched, but below the first `depth` results) or `missing` (no record
-    carries any of its names). Nothing is dropped from the report.
+    `status` is one of:
+
+    - `ranked`: found within the first `depth` results;
+    - `not_matched`: in the catalog, and every sort returned fewer than `depth`
+      results, so the full result list is known and the query does not match it;
+    - `outside_window`: in the catalog but not in the first `depth` results of a
+      full window, so whether the query matches it is not determined;
+    - `missing`: no catalog record carries any of its names.
+
+    Nothing is dropped from the report.
     """
     depth = gold["depth"]
+    if names_in_catalog is None:
+        names_in_catalog = catalog_names(service)
     domains = []
     for domain in gold["domains"]:
         results = {
@@ -105,18 +117,19 @@ def rank_report(
             ranks = {sort: _first_rank(results[sort], names) for sort in sorts}
             if any(rank is not None for rank in ranks.values()):
                 status = "ranked"
-            elif not _in_catalog(service, names, entry["names"]):
+            elif not names & names_in_catalog:
                 status = "missing"
             elif all(len(results[sort]) < depth for sort in sorts):
                 status = "not_matched"
             else:
-                status = "beyond_depth"
+                status = "outside_window"
             rows.append({"name": entry["name"], "status": status, "ranks": ranks})
         domains.append({"id": domain["id"], "query": domain["query"], "expected": rows})
     return {"name": gold["name"], "depth": depth, "sorts": list(sorts), "domains": domains}
 
 
 _LABELS = {"missing": "not in catalog", "not_matched": "not matched"}
+# An outside-window row is labelled per sort, since one sort may still rank it.
 
 
 def markdown_table(report: dict[str, Any]) -> str:
@@ -134,7 +147,7 @@ def markdown_table(report: dict[str, Any]) -> str:
                 cells = [
                     str(row["ranks"][sort])
                     if row["ranks"][sort] is not None
-                    else f">{report['depth']}"
+                    else f"not in first {report['depth']}"
                     for sort in sorts
                 ]
             lines.append(f"| {domain['query']} | {row['name']} | " + " | ".join(cells) + " |")
