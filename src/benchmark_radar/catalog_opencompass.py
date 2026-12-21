@@ -41,7 +41,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .catalog import CATALOG_SCHEMA_VERSION, CatalogError, slugify
+from .catalog import CATALOG_SCHEMA_VERSION, CatalogError, artifact_identifier, slugify
 from .leaderboard_snapshots import DEFAULT_SNAPSHOTS_PATH, load_snapshots
 
 OPENCOMPASS_SOURCE = "opencompass_hub"
@@ -121,6 +121,30 @@ def _declared_paper_first(artifacts: list[dict[str, Any]], card: dict[str, str])
     artifacts[: len(papers)] = papers
 
 
+_CARD_LINK_FIELDS = ("paper_url", "github_url", "official_website_url", "detail_download_urls")
+_URL = re.compile(r"https?://[^\s|,;]+")
+
+
+def _mark_card_declared(artifacts: list[dict[str, Any]], card: dict[str, str]) -> None:
+    """Mark each artifact the hub card itself links to as ``declared``.
+
+    Round 2 also keeps papers and datasets the README only cites (GPT-3 in an
+    evaluation-harness fork, facebook/babi_qa in BABILong). The card's paper,
+    GitHub, website and download links name the benchmark's own, so
+    card_page.py can tell its own links from citations (#1018). Every artifact
+    is still kept.
+    """
+    declared = {
+        identifier
+        for field in _CARD_LINK_FIELDS
+        for url in _URL.findall(card.get(field) or "")
+        if (identifier := artifact_identifier(url.rstrip(".)")))
+    }
+    for item in artifacts:
+        if artifact_identifier(str(item.get("url") or "")) in declared:
+            item["declared"] = True
+
+
 def _artifacts(record: dict[str, Any], card: dict[str, str]) -> list[dict[str, Any]]:
     """Paper, repo and dataset links with the locator each was read from."""
     evidence = record.get("identity_evidence") or {}
@@ -144,6 +168,7 @@ def _artifacts(record: dict[str, Any], card: dict[str, str]) -> list[dict[str, A
                 }
             )
     _declared_paper_first(artifacts, card)
+    _mark_card_declared(artifacts, card)
     return artifacts
 
 

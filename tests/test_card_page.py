@@ -9,7 +9,13 @@ from pathlib import Path
 
 import pytest
 
-from benchmark_radar.card_page import CARD_PAGE_PATH, card_lookup, lookup_key, write_card_page
+from benchmark_radar.card_page import (
+    CARD_PAGE_PATH,
+    card_lookup,
+    lookup_key,
+    own_links,
+    write_card_page,
+)
 from benchmark_radar.catalog import artifact_identifier
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +77,58 @@ def test_evidence_links_do_not_count():
     }
 
     assert set(card_lookup([("suite", shard)])["keys"]) == {"arxiv:2601.00001"}
+
+
+def _record(*artifacts, released=None):
+    record = {"artifacts": [dict(artifact) for artifact in artifacts]}
+    if released:
+        record["released_reference"] = {"source_url": released}
+    return record
+
+
+OWN = {"kind": "paper", "url": "https://arxiv.org/abs/2507.08538", "declared": True}
+CITED = {"kind": "paper", "url": "https://arxiv.org/abs/2005.14165"}
+
+
+def test_declared_links_beat_the_citations_kept_beside_them():
+    record = _record(
+        OWN,
+        CITED,
+        {
+            "kind": "dataset",
+            "url": "https://huggingface.co/datasets/RMT-team/babilong",
+            "declared": True,
+        },
+        {"kind": "dataset", "url": "https://huggingface.co/datasets/facebook/babi_qa"},
+        {"kind": "repo", "url": "https://github.com/booydar/babilong"},
+    )
+
+    assert own_links(record) == {
+        "arxiv:2507.08538",
+        "hf:rmt-team/babilong",
+        "gh:booydar/babilong",
+    }
+
+
+def test_unmarked_papers_count_only_through_the_release_document():
+    # Several papers and none declared: citations around an unnamed own paper.
+    mine = {"kind": "paper", "url": "https://arxiv.org/abs/2410.05363"}
+    other = {"kind": "paper", "url": "https://arxiv.org/abs/2408.02718"}
+
+    assert own_links(_record(other, mine, released="https://arxiv.org/abs/2410.05363v2")) == {
+        "arxiv:2410.05363"
+    }
+    assert own_links(_record(other, mine)) == set()
+    assert own_links(_record(mine)) == {"arxiv:2410.05363"}
+
+
+def test_several_unmarked_datasets_all_count():
+    datasets = [
+        {"kind": "dataset", "url": f"https://huggingface.co/datasets/livebench/{name}"}
+        for name in ("coding", "math")
+    ]
+
+    assert own_links(_record(*datasets)) == {"hf:livebench/coding", "hf:livebench/math"}
 
 
 def test_write_card_page_writes_the_page_and_its_lookup(tmp_path):
