@@ -257,6 +257,12 @@ CC BY-NC-SA 4.0, as stated in the
   33,735 census labels, a blind second labeller on 1,500 records, the agreement
   between them, and the rubric. They join to v0.16.0 records by `record_id`, not to
   the live export in `data/`.
+- [Understanding AI Benchmarks: Quantitative Analysis, Capability Taxonomy,
+  and Evaluation Design](https://ai-benchmark-book.com)
+  is an open-source 14-chapter quantitative monograph
+  ([简体中文](https://ai-benchmark-book.com/zh-CN/),
+  [code and calculators](https://github.com/ktwu01/ai-benchmark-book))
+  built on Benchmark Radar and Benchmarks' First Exam.
 
 ## Citation
 

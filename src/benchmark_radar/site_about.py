@@ -79,9 +79,16 @@ _ELSEWHERE: tuple[tuple[str, str, str], ...] = (
         "How the catalog is collected, scored, and kept current, written up on arXiv.",
     ),
     (
-        "Benchmarks' First Exam (BFE 1.0)",
+        "Benchmarks' First Exam (BFE 1.1)",
         "https://benchmarkfirstexam.com/",
-        "Thirteen-level taxonomy (L0–L12) and census of 33,735 Benchmark Radar records.",
+        "Thirteen-level taxonomy (L0–L12), 33,735-record census, "
+        "and 121-card frontier model audit.",
+    ),
+    (
+        "Understanding AI Benchmarks",
+        "https://ai-benchmark-book.com/",
+        "Fourteen-chapter open monograph on benchmark validity, capability levels, "
+        "saturation, contamination, and verifiers.",
     ),
     (
         "Download the full dataset",

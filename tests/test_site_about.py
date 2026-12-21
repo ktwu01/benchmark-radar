@@ -108,6 +108,8 @@ def test_about_links_out_to_the_project_and_the_build_log(about: str):
     for url in (
         "https://github.com/ktwu01/benchmark-radar",
         "https://arxiv.org/abs/2609.11115",
+        "https://benchmarkfirstexam.com/",
+        "https://ai-benchmark-book.com/",
         "https://koutian.is-a.dev/year-archive/",
         "https://scholar.google.com/citations?user=s9w1k-cAAAAJ&amp;hl=en",
     ):
