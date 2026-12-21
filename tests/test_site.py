@@ -1386,6 +1386,8 @@ def test_static_html_references_existing_local_assets():
         "library/",
         "models/",
         "benchmarks/",
+        "bfe/",
+        "fusion/",
     }
     missing = []
     for reference in parser.local_refs:

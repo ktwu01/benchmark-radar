@@ -638,6 +638,7 @@ const I18N = {
     Leaderboard: "排行榜",
     Trends: "趋势",
     Trend: "趋势",
+    Fusion: "融合",
     Explore: "探索",
     Blog: "博客",
     "Bench Book": "评测书",

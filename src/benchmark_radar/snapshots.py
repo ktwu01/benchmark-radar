@@ -61,6 +61,7 @@ from .science_domains import science_domains_for_record
 from .search_index import source_record_key, write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
+from .site_fusion import write_fusion
 from .site_not_found import write_not_found
 from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
@@ -2318,6 +2319,10 @@ def rebuild_dashboard(
             page_exists=lambda bid: (benchmark_shard_dir / f"{bid}.json").is_file(),
         )
         page_entries.extend((path, None) for path in bfe["paths"])
+        # /fusion/ summarizes audited empirical results on frozen public snapshots,
+        # so like /bfe/ and /talks/ it is listed without a daily snapshot lastmod.
+        fusion = write_fusion(sitemap_output.parent)
+        page_entries.extend((path, None) for path in fusion["paths"])
         # 404.html wears the same chrome; it is never listed in the sitemap.
         write_not_found(sitemap_output.parent)
         # The feed, blog and sitemap read the same published history as the
