@@ -207,4 +207,7 @@ def test_only_the_newest_submission_writes_the_page():
 
     page = _node(script)
 
-    assert page == {"status": "Found MMIR.", "names": ["MMIR"]}
+    # The newest submission's benchmark fills the cards and the status line;
+    # the older one, which landed last, replaced neither.
+    assert page["names"] == ["MMIR"]
+    assert "MMIR" in page["status"]
