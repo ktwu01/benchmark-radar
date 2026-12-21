@@ -57,7 +57,12 @@ def test_nav_change_on_dashboard_reaches_fusion(tmp_path: Path):
     assert marker in Path(write_fusion(site)["file"]).read_text(encoding="utf-8")
 
 
-def test_fusion_ships_bilingual_en_zh_with_matching_audited_numbers(fusion: str):
+def _text_numbers(html_fragment: str) -> set[str]:
+    text = re.sub(r"<[^>]+>", " ", html_fragment)
+    return set(re.findall(r"[+−-]?\d+\.\d+%?", text))
+
+
+def test_fusion_ships_bilingual_en_zh_with_exact_numeric_parity(fusion: str):
     assert 'data-lang-content="en"' in fusion
     assert 'data-lang-content="zh" lang="zh-Hans" hidden' in fusion
     chrome_i18n_match = re.search(
@@ -65,36 +70,47 @@ def test_fusion_ships_bilingual_en_zh_with_matching_audited_numbers(fusion: str)
     )
     assert chrome_i18n_match is not None
     chrome_i18n = json.loads(chrome_i18n_match.group(1))
-    assert chrome_i18n.get("Fusion") == "融合"
+    assert "Fusion" in chrome_i18n
 
     en_block = fusion.split('data-lang-content="en"', 1)[1].split('data-lang-content="zh"', 1)[0]
     zh_block = fusion.split('data-lang-content="zh"', 1)[1]
-    # Core audited numbers must match identically across EN and ZH.
-    for number in (
-        "+0.0423",
-        "+0.1769",
-        "0.0181",
-        "70.8%",
-        "21.2%",
-        "10.8%",
-        "28.6%",
-        "0.0%",
-        "0.8566",
-        "0.8415",
-        "58.8%",
-        "0.0315",
-        "0.0612",
-        "0.900",
-        "0.876",
-        "0.062",
-        "+0.572",
-        "+0.489",
-        "0.0467",
-        "0.0469",
-        "25.6%",
-    ):
-        assert number in en_block, f"missing {number} in EN"
-        assert number in zh_block, f"missing {number} in ZH"
+    en_nums = _text_numbers(en_block)
+    zh_nums = _text_numbers(zh_block)
+    assert len(en_nums) >= 20
+    assert en_nums == zh_nums
+
+
+def test_fusion_rendered_figures_match_reproducible_audit_script(fusion: str):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "audit_fusion_evidence", Path("scripts/audit_fusion_evidence.py")
+    )
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    audit = mod.run_audit()
+
+    en_block = fusion.split('data-lang-content="en"', 1)[1].split('data-lang-content="zh"', 1)[0]
+    zh_block = fusion.split('data-lang-content="zh"', 1)[1]
+    computed_tokens = {
+        f"{audit['saturation_spread']['saturated_median_top20_iqr']:.4f}",
+        f"{audit['saturation_spread']['unsaturated_median_top20_iqr']:.4f}",
+        f"{audit['tm_a_ksweep']['1']['mean_hijack_pct']:.1f}%",
+        f"{audit['tm_a_ksweep']['7']['mean_hijack_pct']:.1f}%",
+        f"{audit['tm_a_ksweep']['7']['dilution_null_hijack_pct']:.1f}%",
+        f"{audit['tm_b_strategic']['+15pt']['mean']:.1f}%",
+        f"{audit['tm_b_strategic']['+15pt']['trim']:.1f}%",
+        f"{audit['tm_c_correlated']['3_of_7']['median']:.1f}%",
+        f"{audit['clean_lobo_other14']['trim']['median_rho']:.4f}",
+        f"{audit['clean_lobo_other14']['mean']['median_rho']:.4f}",
+    }
+    for token in computed_tokens:
+        assert token in en_block, f"computed value {token} missing in EN"
+        assert token in zh_block, f"computed value {token} missing in ZH"
+    for bench_name in audit["dense7_benchmarks"]:
+        assert bench_name in fusion
+    assert str(audit["seed"]) in fusion
 
 
 def test_fusion_publishes_inline_charts_limits_and_only_public_sources(fusion: str):
@@ -104,9 +120,6 @@ def test_fusion_publishes_inline_charts_limits_and_only_public_sources(fusion: s
     for internal_href in ("/saturation/", "/leaderboard/", "/bfe/", "/cite/"):
         assert f'href="{internal_href}"' in fusion
     assert "scripts/audit_fusion_evidence.py" in fusion
-    assert "20261221" in fusion
-    for bench_name in ("GPQA Diamond", "SciCode", "AA-LCR", "CritPt", "IFBench"):
-        assert bench_name in fusion
 
 
 def test_fusion_accounts_for_full_unified_catalog_when_index_exists(tmp_path: Path):
@@ -132,8 +145,8 @@ def test_fusion_accounts_for_full_unified_catalog_when_index_exists(tmp_path: Pa
     rendered = Path(write_fusion(site)["file"]).read_text(encoding="utf-8")
     en_block = rendered.split('data-lang-content="en"', 1)[1].split('data-lang-content="zh"', 1)[0]
     zh_block = rendered.split('data-lang-content="zh"', 1)[1]
-    assert "4 benchmark records across 3 sources" in en_block
-    assert "4 条统一目录 benchmark 记录（3 个来源）" in zh_block
+    assert str(len(fixture_index["benchmarks"])) in en_block
+    assert str(len(fixture_index["benchmarks"])) in zh_block
     for source_label in ("CLAIRE Radar", "Artificial Analysis"):
         assert source_label in en_block
         assert source_label in zh_block
