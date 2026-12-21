@@ -1717,6 +1717,48 @@ class QueryService:
             **({"synced_at": self.paths.synced_at} if self.paths.synced_at else {}),
         }
 
+    def _coverage_window(self, *, scope: str, candidates: list[dict[str, Any]]) -> dict[str, Any]:
+        """Machine-readable corpus coverage window for search responses (#522 R3).
+
+        An empty or sparse lexical result is evidence about this local window,
+        not proof that no prior work exists in the literature.
+        """
+        year_counts: dict[str, int] = {}
+        undated_count = 0
+        for record in candidates:
+            raw_date = record.get("released") or record.get("published_at")
+            match = re.match(r"(\d{4})", str(raw_date or ""))
+            if match:
+                year = match.group(1)
+                year_counts[year] = year_counts.get(year, 0) + 1
+            else:
+                undated_count += 1
+
+        crawl_start: str | None = None
+        snapshot_span: dict[str, Any] | None = None
+        if scope in {"radar", "all"}:
+            snapshots = self._load_snapshots()
+            if snapshots:
+                crawl_start = snapshots[0]["date"]
+                snapshot_span = {
+                    "start": snapshots[0]["date"],
+                    "end": snapshots[-1]["date"],
+                    "snapshot_count": len(snapshots),
+                }
+
+        return {
+            "scope": scope,
+            "record_count": len(candidates),
+            "crawl_start": crawl_start,
+            "snapshot_span": snapshot_span,
+            "publication_years": dict(sorted(year_counts.items())),
+            "undated_count": undated_count,
+            "absence_caveat": (
+                "An empty or thin result reflects only records in this local corpus window, "
+                "not absence from the literature; do not cite it to support a novelty claim."
+            ),
+        }
+
     def _data_summary(self, *, scope: str) -> dict[str, Any]:
         value = self._provenance()
         if scope in {"catalog", "all"}:
@@ -1931,6 +1973,7 @@ class QueryService:
             "full_match_count": full_match_count,
             "partial_match_count": partial_match_count,
             "count": len(results),
+            "coverage_window": self._coverage_window(scope=scope, candidates=candidates),
             "data": self._data_summary(scope=scope),
             "required_citations": required_citations(),
             "results": results,
