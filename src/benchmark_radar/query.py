@@ -377,6 +377,7 @@ def _trace_snapshot_row(
 def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dict[str, Any]:
     """Replay reviewed enrichment before comparing with the stored source record."""
     from .catalog import CatalogError
+    from .catalog_audits import apply_benchmark_audits, load_benchmark_audits
     from .catalog_authors import apply_benchmark_authors, load_benchmark_authors
     from .catalog_dates import apply_benchmark_dates, load_benchmark_dates
     from .catalog_institutions import apply_benchmark_institutions, load_benchmark_institutions
@@ -411,6 +412,7 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
                     apply_benchmark_institutions,
                 ),
             ]
+        steps.append(("benchmark_audits.yml", load_benchmark_audits, apply_benchmark_audits))
         for filename, load, apply in steps:
             path = directory / filename
             if path.exists():

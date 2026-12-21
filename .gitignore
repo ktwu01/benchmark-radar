@@ -88,6 +88,8 @@ graphify-out/
 !/data/catalog/benchmark_slugs.yml
 # Slugs pages had before #1537, frozen so old addresses forward (#1106).
 !/data/catalog/legacy_benchmark_slugs.yml
+# Independent audits are reviewed, cited findings, not derivations (#1547).
+!/data/catalog/benchmark_audits.yml
 
 # Written by the same `benchmark-radar normalize-catalog` run as the ignored
 # catalog above, from the same committed crawl CSVs, and rebuilt by pages.yml on
