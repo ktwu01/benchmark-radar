@@ -461,6 +461,9 @@ def _trace_record_changes(
         "institutions",
         "institutions_reference",
         "identity_override",
+        # A record's first audit or its last one adds or removes the whole
+        # field, which the key intersection above cannot see (#1547).
+        "audits",
     }
     if record.get("identity_override") or normalized.get("identity_override"):
         fields |= {

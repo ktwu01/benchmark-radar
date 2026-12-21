@@ -11,6 +11,7 @@ from benchmark_radar.catalog_audits import (
     apply_benchmark_audits,
     load_benchmark_audits,
 )
+from benchmark_radar.query import _trace_record_changes
 
 RECORDS = [
     {"key": "llm-stats:example", "name": "Example", "score_count": 3},
@@ -109,3 +110,19 @@ def test_the_audit_form_asks_for_a_link_and_a_specific_finding():
         field["id"] for field in form["body"] if field.get("validations", {}).get("required")
     }
     assert required == {"benchmark", "audit_url", "auditor", "finding"}
+
+
+@pytest.mark.parametrize(
+    ("stored", "published"),
+    [
+        ({"key": "llm-stats:example"}, {"key": "llm-stats:example", "audits": [audit()]}),
+        ({"key": "llm-stats:example", "audits": [audit()]}, {"key": "llm-stats:example"}),
+    ],
+    ids=["first audit added", "last audit removed"],
+)
+def test_trace_reports_an_audit_that_appears_or_disappears(tmp_path, stored, published):
+    # Codex on #1712: with no `audits` key on one side, a key-intersection
+    # comparison saw no change, so stale audit evidence traced as unchanged.
+    changes = _trace_record_changes(stored, published, tmp_path / "normalized.json")
+
+    assert [change["field"] for change in changes] == ["audits"]
