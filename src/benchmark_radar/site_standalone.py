@@ -43,6 +43,7 @@ class StandalonePage(NamedTuple):
 STANDALONE_PAGES: tuple[StandalonePage, ...] = (
     StandalonePage("guides/swe.html", "/guides/swe/", "guide-view"),
     StandalonePage("logos.html", "/logos.html", "logos-view"),
+    StandalonePage("arena.html", "/arena/", "arena-view"),
 )
 
 
