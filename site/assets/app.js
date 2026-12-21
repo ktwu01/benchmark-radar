@@ -8797,6 +8797,14 @@ const CATALOG_SOURCE_META = {
       "Dataset listed on Harbor Hub, the registry the Harbor agent evaluation framework runs datasets from: its description, versions and task counts. Harbor Hub lists no scores.",
     emptyKey: "Harbor Hub lists no scores for this dataset.",
   },
+  evalscope: {
+    name: "EvalScope",
+    noteKey:
+      // EvalScope's registry describes the benchmarks it can run; it carries
+      // no scores, which come from running EvalScope against a model.
+      "Benchmark description from EvalScope's own registry: its overview, tags, dataset and paper. EvalScope's registry records no scores.",
+    emptyKey: "EvalScope's registry records no scores for this benchmark.",
+  },
 };
 
 // A record named after its own arXiv paper, GitHub repository or Hugging Face

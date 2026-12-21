@@ -786,13 +786,15 @@ def test_every_published_catalog_source_is_required() -> None:
     # Codex review on #1359: a stale index missing only claire_radar or
     # benchmark_saturation must warn too; claire_radar alone is most rows.
     # Aider joined in #1366, so a rebuild that loses it warns as well, and
-    # MTEB's benchmark registry joined in #810, and Harbor Hub in #478.
+    # MTEB's benchmark registry joined in #810, Harbor Hub in #478, and
+    # EvalScope's registry in #360.
     assert PUBLISHED_REQUIRED_SOURCES == {
         "aider",
         "artificial_analysis",
         "benchmark_saturation",
         "claire_radar",
         "harbor_hub",
+        "evalscope",
         "llm_stats",
         "model_reports",
         "mteb",
