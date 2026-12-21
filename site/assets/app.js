@@ -1508,6 +1508,12 @@ const I18N = {
     "introduced in the same paper": "出自同一篇论文",
     "has a related variant": "存在相关变体",
     "Related records": "相关记录",
+    "model card": "份模型卡",
+    "model cards": "份模型卡",
+    "models": "个模型",
+    "model": "个模型",
+    "downloads": "次下载",
+    "HF upvotes": "HF 点赞",
     "Independent audits": "独立审计",
     "Independent audit": "独立审计",
     "Receipt": "凭证",
@@ -5966,6 +5972,43 @@ function opennessChip(status) {
   });
 }
 
+function formatEvidenceCount(value) {
+  const count = Number(value);
+  if (!Number.isFinite(count) || count <= 0) return "";
+  if (count >= 1000000) return `${(count / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (count >= 1000) return `${(count / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  return Math.round(count).toLocaleString();
+}
+
+// Disclosed evidence badges for a catalog search row (#1545): concrete counts
+// the record actually carries, never a bare impact score and never filler for
+// missing signals.
+function benchmarkEvidenceBadges(counts) {
+  if (!counts || typeof counts !== "object") return null;
+  const labels = [];
+  if (counts.lab_reports > 0) {
+    labels.push(metricLabel(counts.lab_reports, "model card", "model cards"));
+  }
+  if (counts.scored_models > 0) {
+    labels.push(metricLabel(counts.scored_models, "model", "models"));
+  }
+  if (counts.github_stars > 0) {
+    labels.push(`★${formatEvidenceCount(counts.github_stars)}`);
+  }
+  if (counts.hf_paper_upvotes > 0) {
+    labels.push(`▲${formatEvidenceCount(counts.hf_paper_upvotes)} ${t("HF upvotes")}`);
+  }
+  if (counts.hf_dataset_downloads > 0) {
+    labels.push(`${formatEvidenceCount(counts.hf_dataset_downloads)} ${t("downloads")}`);
+  }
+  if (!labels.length) return null;
+  return element(
+    "span",
+    { className: "benchmark-result-badges" },
+    labels.slice(0, 3).map((label) => element("span", { className: "benchmark-evidence-badge", text: label })),
+  );
+}
+
 function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
   // The name is the scanning target, and the count is the measure. Publisher,
   // size, openness and the source chip printed on every row -- three of them
@@ -5980,6 +6023,7 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
   const facts = record.score_count
     ? metricLabel(record.score_count, "reported score", "reported scores")
     : t("no scores collected");
+  const badges = benchmarkEvidenceBadges(record.impact_counts);
   const button = element("button", {
     className: "benchmark-result",
     attrs: {
@@ -5994,6 +6038,7 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
       className: "benchmark-result-facts",
       text: `${catalogSourceName(record)} · ${facts}`,
     }),
+    badges,
   ]);
   if (inert) {
     button.disabled = true;

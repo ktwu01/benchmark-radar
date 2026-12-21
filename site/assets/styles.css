@@ -5536,6 +5536,25 @@ footer {
   color: var(--muted);
 }
 
+.benchmark-result-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.1rem;
+}
+
+.benchmark-evidence-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.42rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--muted);
+  background: var(--bg);
+}
+
 /* A crawled record of a benchmark the registry above already names. The rule
    is a relationship marker, not a warning: the row is real evidence and stays
    as readable as any other. Colour alone would carry the whole meaning, so the

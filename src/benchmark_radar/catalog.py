@@ -30,7 +30,7 @@ from .catalog_snapshot_adapters import (
     adapt_catalog_row,
 )
 from .score_summary import score_summary
-from .search_impact import impact_scores, search_order_fields
+from .search_impact import impact_counts, impact_scores, search_order_fields
 
 CATALOG_SCHEMA_VERSION = 1
 
@@ -950,8 +950,9 @@ BENCHMARK_SEARCH_FIELDS = (
     "has_repo",
     "has_dataset",
     "score_count",
-    # Search order (#1545): the same values QueryService orders by.
+    # Search order and evidence badges (#1545): computed once in Python.
     "impact",
+    "impact_counts",
     "primary_direction",
 )
 
@@ -985,10 +986,12 @@ def with_search_order(index: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows = []
     for record in index:
         fields = search_order_fields(record, impact.get(str(record.get("key"))))
+        counts = impact_counts(record)
         rows.append(
             {
                 **record,
                 "impact": fields["impact"],
+                **({"impact_counts": counts} if counts else {}),
                 "primary_direction": fields["primary_direction"],
             }
         )

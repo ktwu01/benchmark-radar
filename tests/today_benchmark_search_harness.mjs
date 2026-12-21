@@ -108,4 +108,59 @@ state.benchmarkIndex = [full, ...partial];
 state.benchmarkIndexLoaded = true;
 assert.equal(render(), 3);
 assert.match(note(), /1 match every word · 2 share only some/);
+
+// Evidence badges (#1545): show concrete disclosed counts, cap at 3, never print a bare impact score.
+{
+  const el = (tag, opts = {}, children = []) => ({
+    tag,
+    className: opts.className || "",
+    text: opts.text || "",
+    attrs: opts.attrs || {},
+    children: children.filter(Boolean),
+    addEventListener() {},
+  });
+  const metricLabel = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`;
+  const rowRenderer = new Function("state", "element", "metricLabel", "catalogSourceName", "t", `
+    ${fn("formatEvidenceCount")}
+    ${fn("benchmarkEvidenceBadges")}
+    ${fn("benchmarkResultRow")}
+    return benchmarkResultRow;
+  `)(
+    { lfrontier: null },
+    el,
+    metricLabel,
+    (r) => r.source,
+    (text) => text,
+  );
+  const rich = rowRenderer({
+    slug: "finqa",
+    name: "FinQA",
+    source: "model_reports",
+    score_count: 10,
+    impact: 0.91,
+    impact_counts: {
+      lab_reports: 6,
+      scored_models: 3,
+      github_stars: 1402,
+      hf_paper_upvotes: 88,
+    },
+  }, { inert: true });
+  const badgeBox = rich.children.find((child) => child.className === "benchmark-result-badges");
+  assert(badgeBox, "expected evidence badges on rich record");
+  assert.deepEqual(
+    badgeBox.children.map((child) => child.text),
+    ["6 model cards", "3 models", "★1.4k"],
+  );
+  // Missing signals produce no badge container at all, and impact float never leaks.
+  const bare = rowRenderer({
+    slug: "bare",
+    name: "Bare Bench",
+    source: "claire_radar",
+    impact: 0.5,
+  }, { inert: true });
+  assert.equal(
+    bare.children.find((child) => child.className === "benchmark-result-badges"),
+    undefined,
+  );
+}
 console.log("Today search distinguishes full and partial candidates without changing ranking.");

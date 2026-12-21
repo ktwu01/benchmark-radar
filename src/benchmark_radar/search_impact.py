@@ -78,6 +78,20 @@ def impact_signals(record: dict[str, Any]) -> dict[str, float]:
     }
 
 
+def impact_counts(record: dict[str, Any]) -> dict[str, int]:
+    """Positive raw integer counts disclosed by a record, for search evidence badges (#1545).
+
+    Missing or zero values are left out so search rows never show filler badges
+    or a bare numeric impact score.
+    """
+    counts: dict[str, int] = {}
+    for name, value in impact_signals(record).items():
+        count = int(round(value))
+        if count > 0:
+            counts[name] = count
+    return counts
+
+
 def primary_direction(record: dict[str, Any]) -> str | None:
     """The record's primary library direction, such as ``finance-legal``."""
     direction = record.get("library_direction") or {}
