@@ -72,3 +72,21 @@ is not loaded by product code or CI. A human or LLM reviewer runs every case thr
 the same `QueryService`, then judges leading candidates, status honesty, and match
 evidence using the shared rubric. The ranking implementation must never branch on a
 case ID or query string from this file.
+
+## Domain gold list (#1545)
+
+`tests/fixtures/search_gold.yml` asks a ranking question the dataset above does
+not: for a one-word domain search such as "finance", how far down do the
+benchmarks a reader expects first actually appear? Each of its ten domains lists
+established benchmarks, with every name one of them appears under across sources.
+
+```bash
+python scripts/search_gold_report.py          # Markdown table, impact vs relevance
+python scripts/search_gold_report.py --json   # full report
+```
+
+Each benchmark is `ranked`, `not matched` (in the catalog, but the query does not
+match it, so no order can surface it), beyond the first 200 results, or
+`not in catalog`. The script always exits 0. It is a measurement for a pull request
+that changes ranking to paste before and after, not a gate, and like the judge set
+it must never be read by the ranking code.

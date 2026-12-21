@@ -1,0 +1,124 @@
+schema_version: 1
+name: benchmark-radar-domain-gold-v1
+description: >-
+  Established benchmarks a reader expects near the top of a one-word domain
+  search (#1545). This measures ordering, not matching: each entry lists the
+  names one benchmark appears under across sources, and the report prints the
+  rank of its first record under each sort. An entry with no record in the
+  catalog is reported as missing, so a catalog gap stays visible. The list is
+  a reviewed judgment and is not complete: unlisted results are unjudged.
+
+# Ranks are read from the first `depth` results; a benchmark found deeper is
+# reported as beyond it, never dropped.
+depth: 200
+
+domains:
+  - id: finance
+    query: finance
+    intent: Find the main benchmarks for evaluating models on financial tasks.
+    expected:
+      - name: FinQA
+        names: [FinQA]
+      - name: Finance Agent
+        names: [Finance Agent]
+      - name: FinanceBench
+        names: [FinanceBench]
+      - name: ConvFinQA
+        names: [ConvFinQA]
+      - name: TAT-QA
+        names: [TAT-QA]
+
+  - id: math
+    query: math
+    intent: Find the main math reasoning benchmarks.
+    expected:
+      - name: MATH
+        names: [MATH]
+      - name: GSM8K
+        names: [GSM8K]
+      - name: AIME
+        names: [AIME]
+      - name: MATH-500
+        names: [MATH-500]
+
+  - id: coding
+    query: coding
+    intent: Find the main code generation and software engineering benchmarks.
+    expected:
+      - name: HumanEval
+        names: [HumanEval]
+      - name: SWE-bench Verified
+        names: [SWE-bench Verified]
+      - name: LiveCodeBench
+        names: [LiveCodeBench]
+      - name: MBPP
+        names: [MBPP]
+
+  - id: medical
+    query: medical
+    intent: Find the main medical question answering and clinical benchmarks.
+    expected:
+      - name: MedQA
+        names: [MedQA, USMLE / MedQA]
+      - name: HealthBench
+        names: [HealthBench]
+      - name: PubMedQA
+        names: [PubMedQA]
+      - name: MedMCQA
+        names: [MedMCQA]
+
+  - id: legal
+    query: legal
+    intent: Find the main legal reasoning benchmarks.
+    expected:
+      - name: LegalBench
+        names:
+          - LegalBench
+          - "LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models"
+      - name: CaseHOLD
+        names: [CaseHOLD]
+
+  - id: science
+    query: science
+    intent: Find the main science question answering benchmarks.
+    expected:
+      - name: GPQA Diamond
+        names: [GPQA Diamond]
+      - name: ScienceQA
+        names: [ScienceQA]
+
+  - id: multilingual
+    query: multilingual
+    intent: Find the main multilingual evaluation benchmarks.
+    expected:
+      - name: MMMLU
+        names: [MMMLU]
+      - name: MGSM
+        names: [MGSM]
+
+  - id: tool-use
+    query: tool use
+    intent: Find the main tool and function calling benchmarks.
+    expected:
+      - name: tau-bench
+        names: [tau-bench]
+      - name: BFCL
+        names: [BFCL]
+
+  - id: multimodal
+    query: multimodal
+    intent: Find the main multimodal understanding benchmarks.
+    expected:
+      - name: MMMU
+        names: [MMMU]
+      - name: MathVista
+        names: [MathVista]
+
+  - id: long-context
+    query: long context
+    intent: Find the main long-context benchmarks.
+    expected:
+      - name: RULER
+        names: [RULER]
+      - name: LongBench
+        names: [LongBench]

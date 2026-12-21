@@ -1,0 +1,101 @@
+"""The domain gold list and its rank report (#1545)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+import yaml
+
+from benchmark_radar.search_gold import load_gold, markdown_table, rank_report
+
+GOLD_PATH = Path("tests/fixtures/search_gold.yml")
+
+
+class _FakeService:
+    """Returns fixed result lists, so the report logic is tested without a catalog."""
+
+    def __init__(self, by_query: dict[tuple[str, str], list[str]]):
+        self.by_query = by_query
+
+    def search(self, query, *, scope, limit, sort):
+        names = self.by_query.get((query, sort), self.by_query.get((query, "*"), []))
+        return {"results": [{"name": name} for name in names[:limit]]}
+
+
+def _gold(expected, depth=3):
+    return {
+        "name": "test",
+        "depth": depth,
+        "domains": [{"id": "d", "query": "finance", "intent": "x", "expected": expected}],
+    }
+
+
+def test_the_committed_gold_list_loads_and_covers_ten_domains():
+    gold = load_gold(GOLD_PATH)
+
+    assert len(gold["domains"]) >= 10
+    assert all(domain["expected"] for domain in gold["domains"])
+
+
+def test_duplicate_domain_ids_are_rejected(tmp_path):
+    # A repeated id would make two queries read as one row when ranks are compared.
+    value = yaml.safe_load(GOLD_PATH.read_text(encoding="utf-8"))
+    value["domains"][1]["id"] = value["domains"][0]["id"]
+    path = tmp_path / "gold.yml"
+    path.write_text(yaml.safe_dump(value), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="unique"):
+        load_gold(path)
+
+
+def test_each_status_is_reported_and_nothing_is_dropped():
+    service = _FakeService(
+        {
+            # The domain search: FinQA ranks differently per sort; three fillers
+            # fill the depth, so a matched record below them is beyond depth.
+            ("finance", "impact"): ["Other A", "finqa", "Other B", "Deep One"],
+            ("finance", "relevance"): ["FinQA", "Other A", "Other B", "Deep One"],
+            # Name lookups that decide between missing and in-catalog.
+            ("Deep One", "relevance"): ["Deep One"],
+            ("FinanceBench", "relevance"): [],
+        }
+    )
+    gold = _gold(
+        [
+            {"name": "FinQA", "names": ["FinQA"]},
+            {"name": "Deep One", "names": ["Deep One"]},
+            {"name": "FinanceBench", "names": ["FinanceBench"]},
+        ]
+    )
+
+    rows = {row["name"]: row for row in rank_report(service, gold)["domains"][0]["expected"]}
+
+    assert rows["FinQA"] == {
+        "name": "FinQA",
+        "status": "ranked",
+        "ranks": {"impact": 2, "relevance": 1},
+    }
+    assert rows["Deep One"]["status"] == "beyond_depth"
+    assert rows["FinanceBench"]["status"] == "missing"
+
+
+def test_a_catalog_record_the_query_never_matches_is_not_matched():
+    service = _FakeService(
+        {("finance", "*"): ["Other A"], ("HealthBench", "relevance"): ["HealthBench"]}
+    )
+    gold = _gold([{"name": "HealthBench", "names": ["HealthBench"]}])
+
+    row = rank_report(service, gold)["domains"][0]["expected"][0]
+
+    assert row["status"] == "not_matched"
+
+
+def test_the_table_labels_every_row():
+    service = _FakeService({("finance", "*"): ["FinQA"], ("Gone", "relevance"): []})
+    gold = _gold([{"name": "FinQA", "names": ["FinQA"]}, {"name": "Gone", "names": ["Gone"]}])
+
+    table = markdown_table(rank_report(service, gold))
+
+    assert "| finance | FinQA | 1 | 1 |" in table
+    assert "| finance | Gone | not in catalog | not in catalog |" in table
