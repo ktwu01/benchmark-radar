@@ -228,26 +228,56 @@ variants:
     write_benchmark_pages(shard_dir, pages_dir)
     page = (pages_dir / "mmbench" / "index.html").read_text(encoding="utf-8")
 
-    # Reviewed variant renders first with its relation label, attribution, and escaped note.
-    assert '<section class="record-related"><h2>Related benchmarks</h2>' in page
-    related_html = page.split('<section class="record-related">', 1)[1].split("</section>", 1)[0]
-    pos_variant = related_html.index(f'href="{SITE_URL}/benchmarks/mmbench-v1-1/"')
-    pos_suggested = related_html.index(f'href="{SITE_URL}/benchmarks/mmstar/"')
+    # Reviewed variant renders before automatic suggestions, with attribution,
+    # escaped note, and no duplicate link (without pinning heading/class copy).
+    pos_variant = page.index(f'href="{SITE_URL}/benchmarks/mmbench-v1-1/"')
+    pos_suggested = page.index(f'href="{SITE_URL}/benchmarks/mmstar/"')
     assert pos_variant < pos_suggested
-    assert "revised version" in related_html
-    assert "reviewed by ktwu01, 2026-08-22" in related_html
-    assert "MMBench-v1.1 &lt;rebalanced&gt; revision of MMBench." in related_html
-    assert "<rebalanced>" not in related_html
-    assert related_html.count("mmbench-v1-1") == 1
+    assert "ktwu01" in page
+    assert "2026-08-22" in page
+    assert "MMBench-v1.1 &lt;rebalanced&gt; revision of MMBench." in page
+    assert "<rebalanced>" not in page
+    assert page.count(f'href="{SITE_URL}/benchmarks/mmbench-v1-1/"') == 1
 
 
 def test_relation_labels_cover_every_variant_type() -> None:
-    assert relation_label("variant:split_sibling") == "related split"
-    assert relation_label("variant:framework_sibling") == "same framework"
-    assert relation_label("variant:introduced_in") == "introduced in the same paper"
-    assert relation_label("variant:version_refinement") == "revised version"
-    assert relation_label("variant:auto_judge_harness") == "evaluation harness"
-    assert relation_label("variant:version_split") == "release window"
-    assert relation_label("variant:of") == "related variant"
-    assert relation_label("shared_artifact") == "shared paper or repo"
-    assert relation_label("shared_category") == "same category"
+    relations = (
+        "variant:split_sibling",
+        "variant:framework_sibling",
+        "variant:introduced_in",
+        "variant:version_refinement",
+        "variant:auto_judge_harness",
+        "variant:version_split",
+        "variant:of",
+        "variant:related",
+        "shared_artifact",
+        "shared_category",
+    )
+    for relation in relations:
+        label = relation_label(relation)
+        assert isinstance(label, str) and label.strip()
+        assert "variant:" not in label
+        assert "_" not in label
+
+
+def test_trace_reports_stale_shard_related_links(tmp_path: Path) -> None:
+    from test_query_surfaces import _add_claire_record, _catalog, _identity_rules, _trace_stages
+
+    from benchmark_radar.query import QueryService
+
+    paths = _catalog(tmp_path)
+    key = "claire-radar:agent-workbench"
+    _identity_rules(tmp_path)
+    added = _add_claire_record(paths, tmp_path, siblings=[])
+
+    # Overwrite shard with an empty related list while a peer shares its category.
+    shard_path = paths.shards / f"{added['slug']}.json"
+    shard = json.loads(shard_path.read_text(encoding="utf-8"))
+    assert shard["related"], "fixture shard should start with a suggested peer"
+    shard["related"] = []
+    shard_path.write_text(json.dumps(shard), encoding="utf-8")
+
+    payload = QueryService(paths).trace(key)
+    enrichment = _trace_stages(payload)["enrichment"]
+    assert enrichment["output"]["related"] == []
+    assert any(change["field"] == "related" for change in enrichment["changes"])

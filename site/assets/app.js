@@ -1512,7 +1512,7 @@ const I18N = {
     "related benchmark": "相关基准",
     "related variant": "相关变体",
     "has a related variant": "存在相关变体",
-    "shared paper or repo": "共享论文或仓库",
+    "shared resource": "共享资源",
     "same category": "同类目",
     "reviewed": "已审阅",
     "Related records": "相关记录",
@@ -9373,7 +9373,7 @@ function catalogSiblingsBlock(shard) {
       "variant:version_split": t("release window"),
       "variant:related": t("related benchmark"),
       "variant:of": t("related variant"),
-      shared_artifact: t("shared paper or repo"),
+      shared_artifact: t("shared resource"),
       shared_category: t("same category"),
     })[relation] || String(relation).replace(/^variant:/, "").replaceAll("_", " ");
   const items = entries.map((sibling) => {

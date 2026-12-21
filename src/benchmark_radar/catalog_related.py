@@ -86,7 +86,7 @@ VARIANT_RELATION_LABELS: dict[str, str] = {
 }
 
 SUGGESTED_RELATION_LABELS: dict[str, str] = {
-    "shared_artifact": "shared paper or repo",
+    "shared_artifact": "shared resource",
     "shared_category": "same category",
 }
 

@@ -2321,6 +2321,7 @@ class QueryService:
             enrichment = {
                 "record": shard_record.copy(),
                 "scores_by_source": shard.get("scores_by_source", {}),
+                "related": shard.get("related", []),
             }
             if not shard_record_valid:
                 enrichment_changes.append(
@@ -2363,6 +2364,17 @@ class QueryService:
                     for change in _trace_field_changes(shard_record, rebuilt["shard"]["record"])
                     if change["field"] not in reported
                 )
+                rebuilt_related = rebuilt["shard"].get("related", [])
+                if "related" in shard or rebuilt_related:
+                    shard_related = shard.get("related")
+                    if _canon(shard_related) != _canon(rebuilt_related):
+                        enrichment_changes.append(
+                            {
+                                "field": "related",
+                                "before": shard_related,
+                                "after": rebuilt_related,
+                            }
+                        )
         add_stage(
             "enrichment",
             enrichment,
