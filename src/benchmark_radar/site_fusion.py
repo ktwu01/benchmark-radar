@@ -15,6 +15,8 @@ daily discovery/attention snapshots in ``data/snapshots/``).
 
 from __future__ import annotations
 
+import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +34,7 @@ FUSION_DESCRIPTION = (
 )
 
 _REPO_BLOB = "https://github.com/ktwu01/benchmark-radar/blob/main/"
+_AUDIT_SCRIPT_URL = _REPO_BLOB + "scripts/audit_fusion_evidence.py"
 _AA_URL = (
     _REPO_BLOB + "data/leaderboard_snapshots/artificial_analysis_benchmark_scores_2026-08-25.csv"
 )
@@ -39,6 +42,229 @@ _LS_URL = _REPO_BLOB + "data/leaderboard_snapshots/llm_stats_benchmark_scores_20
 _SAT_URL = "https://arxiv.org/abs/2602.16763"
 _SCORES_URL = _REPO_BLOB + "data/benchmark_scores.yml"
 _SNAPS_URL = "https://github.com/ktwu01/benchmark-radar/tree/main/data/snapshots"
+
+_SOURCE_LABELS: dict[str, tuple[str, str, str, str]] = {
+    "claire_radar": (
+        "CLAIRE Radar",
+        "CLAIRE Radar",
+        "Registry & discovery metadata only (no numeric model scores)",
+        "仅含索引与发现元数据（无数值模型得分）",
+    ),
+    "model_reports": (
+        "Model reports",
+        "模型报告（Model reports）",
+        "Ultra-sparse curated model-card matrix (1.99% density; Rasch 0/8)",
+        "超稀疏模型卡矩阵（密度 1.99%；Rasch 0/8）",
+    ),
+    "llm_stats": (
+        "LLM Stats",
+        "LLM Stats",
+        "Broad score catalog; 6-month headroom & countdown audit",
+        "广覆盖分数目录；用于 6 个月余量与倒计时审计",
+    ),
+    "opencompass_hub": (
+        "OpenCompass Hub",
+        "OpenCompass Hub",
+        "Registry & openness metadata only (no numeric model scores)",
+        "仅含索引与开放性元数据（无数值模型得分）",
+    ),
+    "mteb": (
+        "MTEB",
+        "MTEB",
+        "Embedding benchmark registry metadata (no per-model matrix)",
+        "向量评测索引元数据（无逐模型得分矩阵）",
+    ),
+    "benchmark_saturation": (
+        "Benchmark Saturation",
+        "Benchmark Saturation",
+        "SOTA timeline study (arXiv:2602.16763; design-time audit n=60)",
+        "SOTA 时间线研究（arXiv:2602.16763；设计期审计 n=60）",
+    ),
+    "artificial_analysis": (
+        "Artificial Analysis",
+        "Artificial Analysis",
+        "Dense shared-protocol matrix (LOBO 22-rep & k=7 anti-gaming core)",
+        "稠密同协议矩阵（22 基准留一法与 k=7 反作弊核心）",
+    ),
+    "aider": (
+        "Aider",
+        "Aider",
+        "Coding leaderboard (3 benchmarks; below k=7 composite size)",
+        "编程榜单（3 个基准，低于 k=7 复合规模）",
+    ),
+}
+
+_DENSE7_IDS = (
+    "GPQA Diamond",
+    "Humanity’s Last Exam",
+    "SciCode",
+    "AA-LCR",
+    "CritPt",
+    "AA-Omniscience Accuracy",
+    "IFBench",
+)
+
+
+def _catalog_coverage(site_dir: Path) -> dict[str, Any] | None:
+    """Summarize full-catalog per-source coverage from site/data/benchmark-index.json."""
+    index_path = site_dir / "data" / "benchmark-index.json"
+    if not index_path.is_file():
+        return None
+    payload = json.loads(index_path.read_text(encoding="utf-8"))
+    rows = payload.get("benchmarks") or []
+    if not rows:
+        return None
+    counts = Counter(str(row.get("source") or "unknown") for row in rows)
+    sources = []
+    for source in sorted(counts, key=lambda s: (-counts[s], s)):
+        sub = [row for row in rows if str(row.get("source") or "unknown") == source]
+        sources.append(
+            {
+                "source": source,
+                "records": len(sub),
+                "with_scores": sum(1 for r in sub if (r.get("score_count") or 0) > 0),
+                "score_observations": sum(int(r.get("score_count") or 0) for r in sub),
+                "ge10_models": sum(1 for r in sub if len(r.get("scored_models") or []) >= 10),
+                "ge100_models": sum(1 for r in sub if len(r.get("scored_models") or []) >= 100),
+            }
+        )
+    return {
+        "total_records": len(rows),
+        "source_count": len(sources),
+        "with_scores": sum(s["with_scores"] for s in sources),
+        "score_observations": sum(s["score_observations"] for s in sources),
+        "ge10_models": sum(s["ge10_models"] for s in sources),
+        "ge100_models": sum(s["ge100_models"] for s in sources),
+        "sources": sources,
+    }
+
+
+def _render_catalog_coverage(lang: str, coverage: dict[str, Any] | None) -> str:
+    """Render full-catalog per-source coverage table before scoped dense-core results."""
+    if coverage is None:
+        if lang == "zh":
+            return (
+                '<p class="fusion-note">完整目录覆盖统计在构建 '
+                "<code>site/data/benchmark-index.json</code> 后自动写入；所有目录记录均可在 "
+                '<a href="/saturation/">饱和度浏览器</a> 与 '
+                '<a href="/data/benchmark-index.json">完整目录 JSON</a> 中查阅。</p>'
+            )
+        return (
+            '<p class="fusion-note">Full-catalog coverage counts are computed automatically from '
+            "<code>site/data/benchmark-index.json</code> during site builds; every record stays "
+            'inspectable in the <a href="/saturation/">Saturation browser</a> and '
+            '<a href="/data/benchmark-index.json">unified catalog JSON</a>.</p>'
+        )
+
+    total = coverage["total_records"]
+    n_src = coverage["source_count"]
+    with_sc = coverage["with_scores"]
+    obs = coverage["score_observations"]
+    ge10 = coverage["ge10_models"]
+    ge100 = coverage["ge100_models"]
+    body_rows = []
+    for item in coverage["sources"]:
+        src = item["source"]
+        en_lbl, zh_lbl, en_note, zh_note = _SOURCE_LABELS.get(
+            src,
+            (src, src, "Catalog source", "目录来源"),
+        )
+        label = zh_lbl if lang == "zh" else en_lbl
+        note = zh_note if lang == "zh" else en_note
+        cls = ' class="fusion-row-highlight"' if src == "artificial_analysis" else ""
+        body_rows.append(
+            f"<tr{cls}>"
+            f"<td>{esc(label)}</td>"
+            f'<td class="num">{item["records"]:,}</td>'
+            f'<td class="num">{item["with_scores"]:,}</td>'
+            f'<td class="num">{item["score_observations"]:,}</td>'
+            f'<td class="num">{item["ge10_models"]:,}</td>'
+            f'<td class="num">{item["ge100_models"]:,}</td>'
+            f"<td>{esc(note)}</td>"
+            "</tr>"
+        )
+    if lang == "zh":
+        total_row = (
+            f"<tr><td><strong>统一目录合计（{n_src} 个来源）</strong></td>"
+            f'<td class="num"><strong>{total:,}</strong></td>'
+            f'<td class="num"><strong>{with_sc:,}</strong></td>'
+            f'<td class="num"><strong>{obs:,}</strong></td>'
+            f'<td class="num"><strong>{ge10:,}</strong></td>'
+            f'<td class="num"><strong>{ge100:,}</strong></td>'
+            "<td>无静默删除；全部记录保留在目录与饱和页中</td></tr>"
+        )
+        return f"""  <h3>3.0 起点：完整统一目录覆盖与入选边界</h3>
+  <p>
+    按照 Benchmark Radar 的全量语料原则，我们不直接从 22 个或 7 个子集讲起，而是先从当前构建的
+    <strong>{total:,} 条统一目录基准记录（{n_src} 个来源）</strong>完整盘点。其中
+    <strong>{with_sc:,} 条</strong>带有数值模型得分（共 <strong>{obs:,} 条</strong>得分观测），
+    <strong>{ge10:,} 条</strong>覆盖 ≥10 个模型，仅 <strong>{ge100:,} 条</strong>覆盖 ≥100 个模型
+    ——且主要集中在 Artificial Analysis。其余记录全部完整保留在
+    <a href="/saturation/">饱和度目录浏览器</a>与
+    <a href="/data/benchmark-index.json">benchmark-index.json</a> 中可供核查；下文 3.1 与 3.2
+    的稠密矩阵实验是在这一全量盘点下明确限定范围的补充实证。
+  </p>
+  <div class="fusion-table-wrap">
+    <table class="fusion-table">
+      <thead>
+        <tr>
+          <th>目录来源</th>
+          <th class="num">目录记录</th>
+          <th class="num">有分记录</th>
+          <th class="num">得分观测</th>
+          <th class="num">≥10 模型</th>
+          <th class="num">≥100 模型</th>
+          <th>融合入选状态与作用</th>
+        </tr>
+      </thead>
+      <tbody>
+        {"".join(body_rows)}
+        {total_row}
+      </tbody>
+    </table>
+  </div>"""
+
+    total_row = (
+        f"<tr><td><strong>Unified catalog total ({n_src} sources)</strong></td>"
+        f'<td class="num"><strong>{total:,}</strong></td>'
+        f'<td class="num"><strong>{with_sc:,}</strong></td>'
+        f'<td class="num"><strong>{obs:,}</strong></td>'
+        f'<td class="num"><strong>{ge10:,}</strong></td>'
+        f'<td class="num"><strong>{ge100:,}</strong></td>'
+        "<td>Zero silent drops; all records stay inspectable in catalog &amp; "
+        "/saturation/</td></tr>"
+    )
+    return f"""  <h3>3.0 Full Catalog Coverage &amp; Experiment Eligibility</h3>
+  <p>
+    Following Benchmark Radar's full-corpus principle, we start from the entire unified catalog of
+    <strong>{total:,} benchmark records across {n_src} sources</strong> before scoping any
+    dense-matrix experiment. Across all sources, <strong>{with_sc:,} records</strong> carry numeric
+    score observations (<strong>{obs:,}</strong> observations total), <strong>{ge10:,}</strong>
+    cover at least 10 scored models, and only <strong>{ge100:,}</strong> cover 100 or more models—
+    concentrated in Artificial Analysis. Every record outside the dense experiments remains
+    inspectable in the <a href="/saturation/">Saturation catalog browser</a> and
+    <a href="/data/benchmark-index.json">benchmark-index.json</a>; sections 3.1 and 3.2 below are
+    explicitly scoped supplements on the dense Artificial Analysis subset.
+  </p>
+  <div class="fusion-table-wrap">
+    <table class="fusion-table">
+      <thead>
+        <tr>
+          <th>Catalog Source</th>
+          <th class="num">Records</th>
+          <th class="num">With Scores</th>
+          <th class="num">Score Obs.</th>
+          <th class="num">≥10 Models</th>
+          <th class="num">≥100 Models</th>
+          <th>Fusion Eligibility &amp; Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        {"".join(body_rows)}
+        {total_row}
+      </tbody>
+    </table>
+  </div>"""
 
 
 def _svg_antigaming_chart(lang: str) -> str:
@@ -154,7 +380,7 @@ def _svg_dilution_chart(lang: str) -> str:
     return "".join(parts)
 
 
-def _en_body() -> str:
+def _en_body(coverage: dict[str, Any] | None = None) -> str:
     return f"""<div data-lang-content="en">
 <header class="blog-hero fusion-hero">
   <p class="fusion-kicker">Benchmark Radar · Methodology &amp; Audited Evidence</p>
@@ -275,11 +501,13 @@ def _en_body() -> str:
 <section class="fusion-section">
   <h2>3. Audited Evidence</h2>
   <p>
-    Every number below comes from post-audit runs on public Benchmark Radar snapshots, with
-    paired cohorts and explicit baselines.
+    Every number below comes from post-audit runs on public Benchmark Radar snapshots, starting
+    from the full unified catalog and clearly scoping each dense-matrix supplement with paired
+    cohorts and explicit baselines.
   </p>
+{_render_catalog_coverage("en", coverage)}
 
-  <h3>3.1 Diversity Beats Clever Weights (Artificial Analysis LOBO)</h3>
+  <h3>3.1 Diversity Beats Clever Weights (Scoped Supplement: Artificial Analysis LOBO)</h3>
   <p>
     Across 22 deduplicated Artificial Analysis benchmarks (595 models) evaluated via
     leave-one-benchmark-out (LOBO) ranking correlation, equal-weight fusion consistently beats the
@@ -505,14 +733,31 @@ def _en_body() -> str:
 </section>
 
 <section class="fusion-section">
-  <h2>5. Data Provenance &amp; Explore Next</h2>
+  <h2>5. Reproducibility, Data Provenance &amp; Explore Next</h2>
   <div class="fusion-provenance">
-    All numbers on this page are computed directly from committed public Benchmark Radar files:
+    All dense-matrix and saturation-spread numbers on this page are directly reproducible by
+    running
+    <a href="{_AUDIT_SCRIPT_URL}" rel="noopener">
+      <code>python3 scripts/audit_fusion_evidence.py</code>
+    </a>
+    against committed public Benchmark Radar files:
     <ul>
       <li>
-        <a href="{_AA_URL}" rel="noopener">Artificial Analysis score snapshot (2026-08-25)</a> —
-        25 benchmarks (22 deduplicated reps, 21 percentage-scale, 7-benchmark dense core,
-        595 models).
+        <strong>Dense 7-benchmark core &amp; exclusions:</strong> from
+        <a href="{_AA_URL}" rel="noopener">Artificial Analysis (2026-08-25)</a>, we exclude 4
+        non-unit or duplicate-variant rows (<code>GDPval-AA v2 (Elo)</code>,
+        <code>AA-Briefcase</code>, <code>AA-Omniscience Non-Hallucination Rate</code>,
+        <code>Terminal-Bench v2.1</code>), leaving 21 percentage-scale benchmarks. The 7 densest
+        form the complete-case core (<code>N = 424</code> models):
+        <code>{", ".join(_DENSE7_IDS)}</code>; the remaining 14 unit-scale benchmarks form the
+        clean held-out LOBO test set. Monte Carlo trials use fixed
+        <code>seed = 20261221</code> (<code>100</code> trials per configuration).
+      </li>
+      <li>
+        <a href="/data/benchmark-index.json">
+          Unified catalog index (<code>benchmark-index.json</code>)
+        </a>
+        — full multi-source benchmark population reported in Section 3.0.
       </li>
       <li>
         <a href="{_LS_URL}" rel="noopener">LLM Stats score snapshot (2026-08-17)</a> — 679 scored
@@ -545,7 +790,7 @@ def _en_body() -> str:
 </div>"""
 
 
-def _zh_body() -> str:
+def _zh_body(coverage: dict[str, Any] | None = None) -> str:
     return f"""<div data-lang-content="zh" lang="zh-Hans" hidden>
 <header class="blog-hero fusion-hero">
   <p class="fusion-kicker">Benchmark Radar · 方法与审计证据</p>
@@ -649,10 +894,12 @@ def _zh_body() -> str:
 <section class="fusion-section">
   <h2>3. 经审计的实证结果</h2>
   <p>
-    以下全部数字均来自公开 Benchmark Radar 快照的后审计实验，采用配对样本与明确基线。
+    以下全部数字均来自公开 Benchmark Radar 快照的后审计实验：先从完整统一目录出发，再明确
+    限定稠密矩阵补充实验的样本范围与对照基线。
   </p>
+{_render_catalog_coverage("zh", coverage)}
 
-  <h3>3.1 多样性胜过精巧加权（Artificial Analysis 留一法）</h3>
+  <h3>3.1 多样性胜过精巧加权（限定补充：Artificial Analysis 留一法）</h3>
   <p>
     在 Artificial Analysis 的 22 个去重基准（595 个模型）留一法（LOBO）排序评估中，等权
     融合稳定优于单基准第一名，而排序加权和余量加权都未能超越等权。
@@ -866,13 +1113,26 @@ def _zh_body() -> str:
 </section>
 
 <section class="fusion-section">
-  <h2>5. 公开数据来源与延伸阅读</h2>
+  <h2>5. 可复现脚本、公开数据来源与延伸阅读</h2>
   <div class="fusion-provenance">
-    本页全部统计均可直接从本仓库公开提交的数据文件复现：
+    本页的稠密核心与饱和度离散统计均可在仓库根目录运行
+    <a href="{_AUDIT_SCRIPT_URL}" rel="noopener">
+      <code>python3 scripts/audit_fusion_evidence.py</code>
+    </a>
+    从公开提交的数据文件直接复现：
     <ul>
       <li>
-        <a href="{_AA_URL}" rel="noopener">Artificial Analysis 分数快照（2026-08-25）</a>
-        ——25 个基准（22 个去重代表、21 个百分比尺度、7 基准稠密核心、595 个模型）。
+        <strong>7 基准稠密核心与排除项：</strong>在
+        <a href="{_AA_URL}" rel="noopener">Artificial Analysis（2026-08-25）</a> 中排除 4 个
+        非 [0, 1] 尺度或重复变体行（<code>GDPval-AA v2 (Elo)</code>、<code>AA-Briefcase</code>、
+        <code>AA-Omniscience Non-Hallucination Rate</code>、<code>Terminal-Bench v2.1</code>），
+        保留 21 个百分比尺度基准。覆盖最密的 7 个构成完全重叠核心（<code>N = 424</code> 个模型）：
+        <code>{"、".join(_DENSE7_IDS)}</code>；其余 14 个百分比基准构成干净留出留一法测试集。
+        蒙特卡洛试验使用固定随机种子 <code>seed = 20261221</code>（每配置 <code>100</code> 次）。
+      </li>
+      <li>
+        <a href="/data/benchmark-index.json">统一目录索引（<code>benchmark-index.json</code>）</a>
+        ——第 3.0 节报告的全量多来源基准目录。
       </li>
       <li>
         <a href="{_LS_URL}" rel="noopener">LLM Stats 分数快照（2026-08-17）</a>
@@ -906,11 +1166,16 @@ def _zh_body() -> str:
 </div>"""
 
 
-def fusion_body() -> str:
-    return f'<article class="fusion-article">{_en_body()}{_zh_body()}</article>'
+def fusion_body(coverage: dict[str, Any] | None = None) -> str:
+    return f'<article class="fusion-article">{_en_body(coverage)}{_zh_body(coverage)}</article>'
 
 
-def fusion_page(dashboard_html: str, app_js: str) -> str:
+def fusion_page(
+    dashboard_html: str,
+    app_js: str,
+    *,
+    catalog_coverage: dict[str, Any] | None = None,
+) -> str:
     chrome = extract_site_chrome(dashboard_html, active_path=FUSION_PATH)
     canonical = SITE_URL + FUSION_PATH
     page = {
@@ -928,7 +1193,7 @@ def fusion_page(dashboard_html: str, app_js: str) -> str:
         title=FUSION_TITLE,
         description=FUSION_DESCRIPTION,
         canonical=canonical,
-        body=fusion_body(),
+        body=fusion_body(catalog_coverage),
         chrome=chrome,
         chrome_i18n=chrome_i18n_table(chrome, app_js),
         schemas=(
@@ -955,9 +1220,12 @@ def write_fusion(
         dashboard_html = (site_dir / "index.html").read_text(encoding="utf-8")
     if app_js is None:
         app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
+    coverage = _catalog_coverage(site_dir)
     output = site_dir / FUSION_PATH.strip("/") / "index.html"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(fusion_page(dashboard_html, app_js), encoding="utf-8")
+    output.write_text(
+        fusion_page(dashboard_html, app_js, catalog_coverage=coverage), encoding="utf-8"
+    )
     return {"paths": [FUSION_PATH], "file": output}
 
 

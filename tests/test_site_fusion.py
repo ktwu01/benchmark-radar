@@ -103,3 +103,39 @@ def test_fusion_publishes_inline_charts_limits_and_only_public_sources(fusion: s
     assert "vendor-data-qc" not in fusion.lower()
     for internal_href in ("/saturation/", "/leaderboard/", "/bfe/", "/cite/"):
         assert f'href="{internal_href}"' in fusion
+    assert "scripts/audit_fusion_evidence.py" in fusion
+    assert "20261221" in fusion
+    for bench_name in ("GPQA Diamond", "SciCode", "AA-LCR", "CritPt", "IFBench"):
+        assert bench_name in fusion
+
+
+def test_fusion_accounts_for_full_unified_catalog_when_index_exists(tmp_path: Path):
+    site = _site(tmp_path)
+    (site / "data").mkdir(parents=True)
+    fixture_index = {
+        "benchmarks": [
+            {"source": "claire_radar", "score_count": 0, "scored_models": []},
+            {"source": "claire_radar", "score_count": 0, "scored_models": []},
+            {
+                "source": "artificial_analysis",
+                "score_count": 250,
+                "scored_models": [f"m{i}" for i in range(120)],
+            },
+            {
+                "source": "model_reports",
+                "score_count": 15,
+                "scored_models": [f"m{i}" for i in range(12)],
+            },
+        ]
+    }
+    (site / "data" / "benchmark-index.json").write_text(json.dumps(fixture_index), encoding="utf-8")
+    rendered = Path(write_fusion(site)["file"]).read_text(encoding="utf-8")
+    en_block = rendered.split('data-lang-content="en"', 1)[1].split('data-lang-content="zh"', 1)[0]
+    zh_block = rendered.split('data-lang-content="zh"', 1)[1]
+    assert "4 benchmark records across 3 sources" in en_block
+    assert "4 条统一目录基准记录（3 个来源）" in zh_block
+    for source_label in ("CLAIRE Radar", "Artificial Analysis"):
+        assert source_label in en_block
+        assert source_label in zh_block
+    assert "/data/benchmark-index.json" in en_block
+    assert "/data/benchmark-index.json" in zh_block
