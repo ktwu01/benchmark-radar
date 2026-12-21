@@ -823,12 +823,9 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
     catalog_dir = root / "data" / "catalog"
     try:
         identity = load_identity(population, catalog_dir / "identity.yml")
+        resolved_population = apply_inherited_identity(population, identity)
         record = next(
-            (
-                row
-                for row in apply_inherited_identity(population, identity)
-                if row.get("key") == key
-            ),
+            (row for row in resolved_population if row.get("key") == key),
             None,
         )
         if record is None:
@@ -863,7 +860,7 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
             directions_by_key=directions,
             signals_by_key=signals,
         )
-        related_index = build_related_index(population)
+        related_index = build_related_index(resolved_population)
         shard = build_shard(
             record,
             identity=identity,
