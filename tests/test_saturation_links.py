@@ -105,6 +105,7 @@ const opened = [];
 const row = new Function(
   "element", "state", "t", "openSaturation", "foldName", "latestMatchingModel",
   "scoreSourceLabel", "benchmarkDateLabel", "formatDate", "matchesScoreCutoff",
+  "benchmarkEvidenceBadges",
   `${body}; return scoreBrowseResultRow;`,
 )(
   make,
@@ -113,6 +114,7 @@ const row = new Function(
   (id) => opened.push(id),
   (text) => text, () => null, () => "LLM Stats", () => "Published", () => "Jan 1, 2025",
   () => true,
+  () => null,
 );
 const walk = (node, inButton, out) => {
   if (node.tag === "a") out.links.push([node.attrs.href, inButton]);
