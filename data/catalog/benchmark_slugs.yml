@@ -3396,6 +3396,7 @@ benchmarks:
   model-reports:complexconstraints: complexconstraints-2
   model-reports:computer_use_safety: computer-use-safety-internal
   model-reports:converse: converse
+  model-reports:convfinqa: convfinqa
   model-reports:cooperbench: cooperbench
   model-reports:coopeval: coopeval
   model-reports:corpfin: corpfin
@@ -3498,6 +3499,8 @@ benchmarks:
   model-reports:fd_bench: fd-bench
   model-reports:fermat_s_last_theorem_formalization: fermats-last-theorem-formalization
   model-reports:finance_agent: finance-agent-2
+  model-reports:financebench: financebench
+  model-reports:finben: finben
   model-reports:finsearchcomp: finsearchcomp
   model-reports:firefox_147_exploit_development: firefox-147-exploit-development-internal
   model-reports:flashinfer_bench: flashinfer-bench
@@ -3916,6 +3919,7 @@ benchmarks:
   model-reports:tacit_knowledge_and_troubleshooting: tacit-knowledge-and-troubleshooting
   model-reports:tamas: tamas
   model-reports:tarantubench: tarantubench
+  model-reports:tat_qa: tat-qa
   model-reports:tau2_bench: tau2-bench
   model-reports:tau3_banking: tau3-banking-3
   model-reports:tau3_bench: tau3-bench-2
