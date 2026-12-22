@@ -537,6 +537,27 @@ def test_opencompass_lists_the_card_declared_paper_first() -> None:
     assert len(records) == 461
 
 
+def test_opencompass_marks_the_links_its_card_declares() -> None:
+    """Round 2 keeps README citations; the card's own links are marked (#1018)."""
+    from benchmark_radar.catalog_opencompass import normalize_opencompass
+
+    records = {r["name"]: r for r in normalize_opencompass()["source_records"]}
+
+    def declared(name: str, kind: str) -> dict[str, bool]:
+        return {
+            a["url"]: bool(a.get("declared"))
+            for a in records[name]["artifacts"]
+            if a["kind"] == kind
+        }
+
+    harness = declared("lm-evaluation-harness", "paper")
+    assert harness["https://arxiv.org/abs/2507.08538"] is True
+    assert harness["https://arxiv.org/abs/2005.14165"] is False  # GPT-3, cited
+    babilong = declared("BABILong", "dataset")
+    assert babilong["https://huggingface.co/datasets/RMT-team/babilong"] is True
+    assert babilong["https://huggingface.co/datasets/facebook/babi_qa"] is False
+
+
 def test_index_has_one_row_per_source_record(normalized: dict) -> None:
     """Merging two sources into one row is a claim identity.yml has to make."""
     from benchmark_radar.catalog import build_benchmark_index

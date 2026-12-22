@@ -10,6 +10,9 @@ build/
 .env
 out/
 /site/data/radar.json
+# Written by normalize-catalog with the benchmark pages (#1018).
+/site/data/card-lookup.json
+/site/card/
 /site/data/radar-bootstrap.json
 /site/data/radar-trends.json
 /site/data/radar-window-*.json

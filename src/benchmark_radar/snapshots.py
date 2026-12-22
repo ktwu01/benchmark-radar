@@ -22,6 +22,7 @@ from .attention import fetch_attention_feeds
 from .benchmark_attention import merge_benchmark_attention
 from .benchmark_scores import DEFAULT_SCORES_PATH, load_scores, score_progression
 from .blog import write_blog
+from .card_page import CARD_PAGE_PATH
 from .corpus import (
     ArtifactAliases,
     artifact_alias_map,
@@ -2306,6 +2307,9 @@ def rebuild_dashboard(
         write_standalone_pages(sitemap_output.parent)
         if (sitemap_output.parent / SWE_GUIDE_PATH.strip("/") / "index.html").is_file():
             page_entries.append((SWE_GUIDE_PATH, None))
+        # /card/ is written by normalize-catalog with the benchmark pages (#1018).
+        if (sitemap_output.parent / CARD_PAGE_PATH.strip("/") / "index.html").is_file():
+            page_entries.append((CARD_PAGE_PATH, None))
         # /talks/ is written before the sitemap looks for it on disk.
         write_talks(sitemap_output.parent)
         page_entries.extend(talk_page_entries(sitemap_output.parent))
