@@ -14,32 +14,38 @@ from .url_hosts import url_on_host
 
 SOURCE = "model_reports"
 AGENT_STUDIES_TAGS_PATH = Path("data/external/agent_studies_cybersecurity_tags.json")
+# The study's titles for a benchmark's own artifacts. Its other sources can be
+# about something else: a leaderboard, a system card, a part of a repository.
+_AGENT_STUDIES_ARTIFACTS = frozenset({"Repository", "Code", "Dataset"})
 
 
 # Provenance a compiled-source card carries into every document built from it.
 COMPILED_KEYS = ("compiled_from", "compiled_as_of", "basis", "tracker_only")
 
 
-def apply_radar_keys(
+def apply_radar_identity(
     records: list[dict[str, Any]], path: Path = AGENT_STUDIES_TAGS_PATH
 ) -> list[dict[str, Any]]:
-    """Name the Radar record of each benchmark that was reviewed against Agent Studies.
+    """Name what Radar can know a benchmark by that was reviewed against Agent Studies.
 
-    The registry can cite another page than the study does, so a link alone does
-    not tie the two together (#1591).
+    The registry holds one link per benchmark. The study also gives its paper,
+    repository and dataset, and has a Radar record of its own (#1591).
     """
     tags = json.loads(path.read_text(encoding="utf-8"))
-    study = tags["source"]["study_id"]
-    radar_keys = {
-        f"model-reports:{row['registry_id']}": f"radar:agent studies:{study}:{row['id']}"
+    study = json.loads(path.with_name(Path(tags["source"]["snapshot"]).name).read_text("utf-8"))
+    sources = {row["id"]: row["sources"] for row in study["records"]}
+    identity = {
+        f"model-reports:{row['registry_id']}": {
+            "radar_keys": [f"radar:agent studies:{tags['source']['study_id']}:{row['id']}"],
+            "radar_links": [
+                source["url"]
+                for position, source in enumerate(sources[row["id"]])
+                if position == 0 or source["title"] in _AGENT_STUDIES_ARTIFACTS
+            ],
+        }
         for row in tags["records"]
     }
-    return [
-        {**record, "radar_keys": [radar_keys[record["key"]]]}
-        if record["key"] in radar_keys
-        else record
-        for record in records
-    ]
+    return [{**record, **identity.get(record["key"], {})} for record in records]
 
 
 def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[str, Any]:

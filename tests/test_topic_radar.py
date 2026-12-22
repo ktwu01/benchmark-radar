@@ -1113,11 +1113,13 @@ def test_radar_update_matches_the_same_paper_or_page(
 
 def test_radar_update_matches_the_benchmark_a_reviewer_tied_it_to(tmp_path: Path) -> None:
     # ExploitGym: Agent Studies links the paper, and the registry the repository.
+    # CyberBinGym: the registry links the paper, and Agent Studies the repository.
     paths, index_payload, _ = _sample_fixture(tmp_path)
     record = index_payload["benchmarks"][0]
     shard_path = paths.shards / f"{record['slug']}.json"
     shard = json.loads(shard_path.read_text(encoding="utf-8"))
     shard["record"]["radar_keys"] = ["radar:agent studies:cybersecurity-agent-benchmarks:gym"]
+    shard["record"]["radar_links"] = ["https://github.com/sunblaze-ucb/gym"]
     shard_path.write_text(json.dumps(shard), encoding="utf-8")
     items = [
         {
@@ -1126,16 +1128,25 @@ def test_radar_update_matches_the_benchmark_a_reviewer_tied_it_to(tmp_path: Path
         }
         for study in ("cybersecurity-agent-benchmarks", "another-study")
     ]
+    items.append(
+        {
+            **_paper("GitHub Organization", "sunblaze-ucb/gym", "2026-12-20T00:00:00Z"),
+            "url": "https://github.com/sunblaze-ucb/gym",
+            "artifact_urls": [],
+        }
+    )
     result = build_topic_radar(
         index_payload,
         _history({"2026-12-20": items}),
         catalog_anchors=_anchors(paths, index_payload),
         directions=["cybersecurity"],
     )
-    assert [
-        (item["source_id"], item["matched_catalog_keys"])
-        for item in result["radar_updates"]["items"]
-    ] == [("cybersecurity-agent-benchmarks:gym", [record["key"]])]
+    assert {
+        item["source_id"]: item["matched_catalog_keys"] for item in result["radar_updates"]["items"]
+    } == {
+        "cybersecurity-agent-benchmarks:gym": [record["key"]],
+        "sunblaze-ucb/gym": [record["key"]],
+    }
 
 
 def test_every_match_is_retrievable_past_two_hundred(tmp_path: Path) -> None:

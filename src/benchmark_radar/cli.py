@@ -390,7 +390,7 @@ def main() -> None:
             load_benchmark_institutions,
         )
         from .catalog_opencompass import normalize_opencompass
-        from .catalog_reports import apply_radar_keys, normalize_reports
+        from .catalog_reports import apply_radar_identity, normalize_reports
         from .leaderboard_snapshots import DEFAULT_SNAPSHOTS_PATH
         from .leaderboard_snapshots import load_snapshots as load_crawl_snapshots
         from .model_cards import load_registry
@@ -475,7 +475,7 @@ def main() -> None:
                 enriched["source_records"], audit_facts
             )
             if result["validation"]["source"] == "model_reports":
-                enriched["source_records"] = apply_radar_keys(enriched["source_records"])
+                enriched["source_records"] = apply_radar_identity(enriched["source_records"])
             enriched_normalized.append(enriched)
 
         # Assign immutable SEO slugs across the combined enriched population

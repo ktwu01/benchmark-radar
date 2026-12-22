@@ -411,7 +411,8 @@ def load_catalog_anchors(
     links are in the record's detail shard, so a dataset or repository the record
     declares is matched as well as the link the record came from. For some records
     only the attention signals name the repository, joined by exact identity. A
-    record that was reviewed against Agent Studies names its Radar record.
+    record that was reviewed against Agent Studies names its Radar record there, and
+    the paper, repository and dataset that the study gives.
     """
     wanted = set(directions)
     anchors: dict[str, set[str]] = {}
@@ -428,6 +429,7 @@ def load_catalog_anchors(
             record.get("source_url"),
             (record.get("released_reference") or {}).get("source_url"),
             *(artifact.get("url") for artifact in detail.get("artifacts") or []),
+            *(detail.get("radar_links") or []),
         ]
         anchors[str(record["key"])] = _anchors(links).union(*map(_page_anchor, links))
         # Already in anchor form: "gh:owner/repo", or several joined by commas.
@@ -618,12 +620,8 @@ def _radar_records(
         {**snap, "evidence_items": [dict(item) for item in snap.get("evidence_items") or []]}
         for snap in published_snapshots
     ]
-    # Only the shared identity is used here, not the list of member records, so
-    # the check that keeps removed records out of that list is not needed.
     annotate_deposits(
-        (item for snap in published_snapshots for item in snap["evidence_items"]),
-        version_map,
-        removed=lambda _record: False,
+        (item for snap in published_snapshots for item in snap["evidence_items"]), version_map
     )
     records: dict[str, _RadarRecord] = {}
     # The earliest date per arXiv paper, from the sources that list preprints.
