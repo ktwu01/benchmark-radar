@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 from .benchmark_scores import score_progression
@@ -12,10 +13,33 @@ from .score_summary import score_summary
 from .url_hosts import url_on_host
 
 SOURCE = "model_reports"
+AGENT_STUDIES_TAGS_PATH = Path("data/external/agent_studies_cybersecurity_tags.json")
 
 
 # Provenance a compiled-source card carries into every document built from it.
 COMPILED_KEYS = ("compiled_from", "compiled_as_of", "basis", "tracker_only")
+
+
+def apply_radar_keys(
+    records: list[dict[str, Any]], path: Path = AGENT_STUDIES_TAGS_PATH
+) -> list[dict[str, Any]]:
+    """Name the Radar record of each benchmark that was reviewed against Agent Studies.
+
+    The registry can cite another page than the study does, so a link alone does
+    not tie the two together (#1591).
+    """
+    tags = json.loads(path.read_text(encoding="utf-8"))
+    study = tags["source"]["study_id"]
+    radar_keys = {
+        f"model-reports:{row['registry_id']}": f"radar:agent studies:{study}:{row['id']}"
+        for row in tags["records"]
+    }
+    return [
+        {**record, "radar_keys": [radar_keys[record["key"]]]}
+        if record["key"] in radar_keys
+        else record
+        for record in records
+    ]
 
 
 def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[str, Any]:

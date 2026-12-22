@@ -7,6 +7,8 @@ from pathlib import Path
 
 import yaml
 
+from benchmark_radar.catalog_reports import apply_radar_keys
+
 ROOT = Path(__file__).resolve().parents[1]
 TAG_PATH = ROOT / "data/external/agent_studies_cybersecurity_tags.json"
 STUDY_PATH = ROOT / "data/external/agent_studies_cybersecurity_benchmarks.json"
@@ -49,3 +51,14 @@ def test_every_agent_studies_cybersecurity_benchmark_has_structured_tags():
         assert all(tag.count(":") == 1 for tag in entry["tags"])
         assert all(tag.split(":", 1)[0] in dimensions for tag in entry["tags"])
         assert all(value for values in entry["dimensions"].values() for value in values)
+
+
+def test_every_reviewed_benchmark_names_its_agent_studies_record():
+    # The key a Radar sighting of the entry has: source, study and entry id.
+    tags = json.loads(TAG_PATH.read_text(encoding="utf-8"))["records"]
+    records = [{"key": f"model-reports:{entry['registry_id']}"} for entry in tags]
+    keyed = apply_radar_keys([*records, {"key": "model-reports:unrelated"}], TAG_PATH)
+    assert [record.get("radar_keys") for record in keyed] == [
+        *([f"radar:agent studies:cybersecurity-agent-benchmarks:{entry['id']}"] for entry in tags),
+        None,
+    ]

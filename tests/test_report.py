@@ -91,6 +91,17 @@ def test_report_labels_a_created_fallback_with_no_source_date():
     )
 
 
+def test_report_labels_a_date_that_is_not_the_publication_day():
+    fields = {"title": "Bench", "published_at": datetime(2024, 3, 1, tzinfo=UTC)}
+    activity = _record(1, **fields, published_basis="activity")
+    month = _record(2, **fields, published_basis="month", published_source_value="2024-03")
+
+    report = render_markdown(_run([activity, month]))
+
+    assert "Published: `2024-03-01` (dated by latest activity;" in report
+    assert "Published: `2024-03-01` (month only; source date was `2024-03`)" in report
+
+
 def test_source_health_names_each_connectors_collection_method():
     # Issue #174: every row of the Source health table looked the same at a
     # glance, so a stalled RSS feed and a broken search API read as identical

@@ -1726,6 +1726,8 @@ class QueryService:
                     "url": item.get("url"),
                     "artifact_urls": list(item.get("artifact_urls") or []),
                     "published_at": item.get("published_at"),
+                    # Says when that date is not the publication day.
+                    "published_basis": item.get("published_basis"),
                     "updated_at": item.get("updated_at"),
                     "score": item.get("total_score"),
                     "recommended": item.get("recommended", False),

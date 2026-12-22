@@ -116,6 +116,14 @@ def test_a_deposit_date_is_not_shown_as_a_plain_publication_date():
     assert "source publication_date was 2020-12" in page_html("github/o/r", item)
 
 
+def test_a_date_that_is_not_the_publication_day_says_so():
+    item = _github("o/r", published_at="2024-03-01T00:00:00+00:00")
+    activity = page_html("github/o/r", {**item, "published_basis": "activity"})
+    month = {**item, "published_basis": "month", "published_source_value": "2024-03"}
+    assert "2024-03-01 (dated by latest activity;" in activity
+    assert "2024-03-01 (month only; source date was 2024-03)" in page_html("github/o/r", month)
+
+
 def test_an_inferred_deposit_date_claims_no_source_value():
     # #1166: a sighting committed before #1151 has its basis read from the
     # date, and the depositor's value was never stored.

@@ -28,6 +28,10 @@ def _published_detail(item: RadarItem) -> str:
                 f"source publication_date was `{item.published_source_value}`)"
             )
         return f"{published} (dated by deposition created; no publication_date supplied)"
+    if item.published_basis == "activity":
+        return f"{published} (dated by latest activity; no publication date supplied)"
+    if item.published_basis == "month":
+        return f"{published} (month only; source date was `{item.published_source_value}`)"
     return published
 
 

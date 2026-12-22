@@ -7,7 +7,7 @@ A topic radar lets a researcher pick one or more Library directions (such as
 
 - existing catalog benchmarks in those directions (separate from Radar), and
 - recent Radar observations that share an exact artifact link with one of those
-  benchmarks.
+  benchmarks, or that a reviewer tied to one.
 
 Radar records carry no direction of their own, so a record that only matches a
 subtopic term is listed apart, as one whose direction is not assigned.
@@ -138,15 +138,18 @@ def classify_catalog_freshness(
 
 
 def _arxiv_id(item: dict[str, Any]) -> str | None:
-    """The arXiv identifier of a paper, without its version."""
+    """The arXiv identifier of a paper, without its version.
+
+    None when the record links several and is on none of their pages: Semantic
+    Scholar gives one record both 2507.06506 and 2608.04311, two versions of a work.
+    """
     if item.get("source") not in _PAPER_SOURCES:
         return None
-    ids = [
-        anchor.removeprefix("arxiv:")
-        for anchor in _radar_anchors(item)
-        if _ARXIV_ANCHOR_RE.match(anchor)
-    ]
-    return min(ids, default=None)
+    for anchors in (_anchors([item.get("url")]), _radar_anchors(item)):
+        ids = [anchor for anchor in anchors if _ARXIV_ANCHOR_RE.match(anchor)]
+        if len(ids) == 1:
+            return ids[0].removeprefix("arxiv:")
+    return None
 
 
 def _arxiv_month(item: dict[str, Any]) -> str | None:
@@ -254,8 +257,11 @@ def _publication_date(item: dict[str, Any]) -> str | None:
         return None
     # Dated by its creation, as its own date was unusable (#1016), or by its
     # latest activity, as the source gave no publication date.
-    if str(item.get("published_basis") or "").strip().casefold() in {"created", "activity"}:
+    basis = str(item.get("published_basis") or "").strip().casefold()
+    if basis in {"created", "activity"}:
         return None
+    if basis == "month":
+        return str(item["published_at"])[:7]
     if _is_later_deposit_version(item):
         return None
     return item.get("published_at") if _parse_iso_date(item.get("published_at")) else None
@@ -270,7 +276,7 @@ def _date_basis(source: Any, value: str | None) -> str | None:
     if value is None:
         return None
     if re.fullmatch(r"\d{4}-\d{2}", value):
-        return "arxiv_identifier_month"
+        return "arxiv_identifier_month" if source in _PAPER_SOURCES else "source_month"
     stamp = _parse_timestamp(value)
     if (
         source in _PREPRINT_SOURCES
@@ -358,13 +364,13 @@ def _radar_anchors(item: dict[str, Any]) -> set[str]:
     return _anchors([item.get("url"), *(item.get("artifact_urls") or [])])
 
 
-def _match_anchors(item: dict[str, Any]) -> set[str]:
-    """What can tie a Radar record to a benchmark: its artifacts and its own page.
+def _match_anchors(record: _RadarRecord) -> set[str]:
+    """What can tie a Radar record to a benchmark: its key, its artifacts and its own page.
 
     The other pages it links are left out, because two benchmarks can share a
     project page.
     """
-    return _radar_anchors(item) | _page_anchor(item.get("url"))
+    return {record.key, *_radar_anchors(record.item), *_page_anchor(record.item.get("url"))}
 
 
 def _in_directions(record: dict[str, Any], directions: set[str]) -> bool:
@@ -380,7 +386,8 @@ def load_catalog_anchors(
     The index row says only whether a paper, repository or dataset exists. Their
     links are in the record's detail shard, so a dataset or repository the record
     declares is matched as well as the link the record came from. For some records
-    only the attention signals name the repository, joined by exact identity.
+    only the attention signals name the repository, joined by exact identity. A
+    record that was reviewed against Agent Studies names its Radar record.
     """
     wanted = set(directions)
     anchors: dict[str, set[str]] = {}
@@ -402,6 +409,7 @@ def load_catalog_anchors(
         # Already in anchor form: "gh:owner/repo", or several joined by commas.
         repositories = (record.get("attention_signals") or {}).get("repository")
         anchors[str(record["key"])].update(repositories.split(",") if repositories else ())
+        anchors[str(record["key"])].update(detail.get("radar_keys") or ())
     return anchors
 
 
@@ -622,7 +630,7 @@ def _radar_records(
             known = papers.get(_arxiv_id(record.item))
             record.published_at = _earliest_publication([], record.published_at, known)
     return [
-        (record, _match_anchors(record.item))
+        (record, _match_anchors(record))
         for record in records.values()
         if _parse_iso_date(record.event_date) >= window_start
     ]
@@ -840,6 +848,7 @@ _FRESHNESS_LABELS = {
 _DATE_BASIS_NOTES = {
     "arxiv_announcement": " (arXiv announcement)",
     "arxiv_identifier_month": " (month in the arXiv identifier)",
+    "source_month": " (the source gives only the month)",
 }
 
 

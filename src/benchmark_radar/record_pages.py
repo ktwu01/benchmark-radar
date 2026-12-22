@@ -180,6 +180,10 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
                 published += " (dated by deposition created; source publication_date not recorded)"
             else:
                 published += " (dated by deposition created; no publication_date supplied)"
+        elif item.get("published_basis") == "activity":
+            published += " (dated by latest activity; no publication date supplied)"
+        elif item.get("published_basis") == "month":
+            published += f" (month only; source date was {item.get('published_source_value')})"
         facts.append(("Published", _esc(published)))
     seen = _day(item.get("snapshot_date"))
     if seen:

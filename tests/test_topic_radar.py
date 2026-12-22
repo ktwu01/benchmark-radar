@@ -676,6 +676,37 @@ def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
             "2026-12-05",
             id="activity-in-place-of-a-publication-date",
         ),
+        pytest.param(  # PrimeVul: Agent Studies gives only the month of publication.
+            {
+                "source": "Agent Studies",
+                "source_id": "cybersecurity-agent-benchmarks:primevul",
+                "title": "Harness benchmark",
+                "url": "https://arxiv.org/pdf/2403.18624",
+                "event_kind": "updated",
+                "published_at": "2024-03-01T00:00:00Z",
+                "published_basis": "month",
+                "published_source_value": "2024-03",
+                "updated_at": "2026-12-04T00:00:00Z",
+            },
+            "older_newly_added",
+            "2024-03",
+            "2026-12-05",
+            id="month-only-publication-date",
+        ),
+        pytest.param(  # Semantic Scholar joins two arXiv papers in one record.
+            {
+                **_paper("Semantic Scholar", "e9d0a9c8", "2026-12-04T00:00:00Z"),
+                "url": "https://www.semanticscholar.org/paper/e9d0a9c8",
+                "artifact_urls": [
+                    "https://arxiv.org/abs/2612.04311",
+                    "https://doi.org/10.48550/arXiv.2507.06506",
+                ],
+            },
+            "newly_published",
+            "2026-12-04T00:00:00Z",
+            "2026-12-05",
+            id="two-arxiv-identifiers",
+        ),
         pytest.param(  # The journal version of a paper that is a year older.
             _paper("Semantic Scholar", "2512.01234", "2026-12-04T00:00:00Z"),
             "older_newly_added",
@@ -1029,6 +1060,33 @@ def test_radar_update_matches_the_same_paper_or_page(
         (item["source_id"], item["matched_catalog_keys"])
         for item in result["radar_updates"]["items"]
     ] == [("same", [record["key"]])]
+
+
+def test_radar_update_matches_the_benchmark_a_reviewer_tied_it_to(tmp_path: Path) -> None:
+    # ExploitGym: Agent Studies links the paper, and the registry the repository.
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    record = index_payload["benchmarks"][0]
+    shard_path = paths.shards / f"{record['slug']}.json"
+    shard = json.loads(shard_path.read_text(encoding="utf-8"))
+    shard["record"]["radar_keys"] = ["radar:agent studies:cybersecurity-agent-benchmarks:gym"]
+    shard_path.write_text(json.dumps(shard), encoding="utf-8")
+    items = [
+        {
+            **_paper("Agent Studies", f"{study}:gym", "2026-12-20T00:00:00Z"),
+            "url": "https://arxiv.org/pdf/2612.11086",
+        }
+        for study in ("cybersecurity-agent-benchmarks", "another-study")
+    ]
+    result = build_topic_radar(
+        index_payload,
+        _history({"2026-12-20": items}),
+        catalog_anchors=_anchors(paths, index_payload),
+        directions=["cybersecurity"],
+    )
+    assert [
+        (item["source_id"], item["matched_catalog_keys"])
+        for item in result["radar_updates"]["items"]
+    ] == [("cybersecurity-agent-benchmarks:gym", [record["key"]])]
 
 
 def test_every_match_is_retrievable_past_two_hundred(tmp_path: Path) -> None:

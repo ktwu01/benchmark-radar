@@ -3023,6 +3023,12 @@ function recordFactEntries(item) {
 // A sighting committed before #1151 has its basis read from the date itself
 // at rebuild (#1166); the depositor's value was not stored, so none is named.
 function publishedDateNote(item) {
+  if (item.published_basis === "activity") {
+    return " (dated by latest activity; no publication date supplied)";
+  }
+  if (item.published_basis === "month") {
+    return ` (month only; source date was ${item.published_source_value})`;
+  }
   if (item.published_basis !== "created") return "";
   if (item.published_source_value) {
     return ` (dated by deposition created; source publication_date was ${item.published_source_value})`;

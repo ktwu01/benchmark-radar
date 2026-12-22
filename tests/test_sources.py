@@ -148,7 +148,7 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
                     "id": "alpha",
                     "name": "AlphaBench",
                     "summary": "An agent benchmark.",
-                    "publishDate": "2026-07-03",
+                    "publishDate": "2026-07",
                     "updated": "2026-07-04",
                     "sources": [
                         {"title": "Paper", "url": "https://arxiv.org/abs/2607.00001"},
@@ -220,7 +220,8 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
         datetime(2026, 7, 4, tzinfo=UTC),
         "activity",
     )
-    assert alpha.published_basis is None
+    # Only the month is known, so its first day is no publication day.
+    assert (alpha.published_basis, alpha.published_source_value) == ("month", "2026-07")
 
     # Distinct primary URLs and keeping secondary citations out of artifact_urls
     # ensure records from the same study or citing each other never collapse.

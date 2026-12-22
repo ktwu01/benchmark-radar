@@ -294,8 +294,11 @@ def fetch_agent_studies(
                 ),
                 default=None,
             )
-            published_basis = None if published else "activity"
-            published = published or activity
+            published_basis = published_value = None
+            if published is None:
+                published, published_basis = activity, "activity"
+            elif re.fullmatch(r"\d{4}-\d{2}", str(row["publishDate"]).strip()):
+                published_basis, published_value = "month", str(row["publishDate"]).strip()
             if published is None or activity is None:
                 continue
             source_id = f"{slug}:{record_id}"
@@ -338,6 +341,7 @@ def fetch_agent_studies(
                 published_at=published,
                 updated_at=activity,
                 published_basis=published_basis,
+                published_source_value=published_value,
                 summary=clean_card_text(str(row.get("summary") or "")),
                 event_kind="updated" if activity > published else "released",
                 authors=authors,

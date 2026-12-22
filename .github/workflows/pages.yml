@@ -48,6 +48,8 @@ on:
       - "data/catalog/claire_library_categories.json"
       - "data/catalog/claire_library_signals.json"
       - "data/catalog/library_direction_reviews.yml"
+      # Ties Agent Studies records to their benchmarks in the direction feeds (#1591).
+      - "data/external/agent_studies_cybersecurity_tags.json"
       # BFE labels and the frozen card census behind /bfe/ and the level block on
       # benchmark pages (site_bfe.py, site_pages.py).
       - "data/bfe/**"
