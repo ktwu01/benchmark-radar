@@ -6770,6 +6770,13 @@ dialog {
   font: inherit;
 }
 
+/* A link in the same row, centred the way a button centres its own label. */
+a.library-saved-toggle:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .library-saved-toggle[aria-pressed="true"] {
   border-color: var(--blue);
   color: var(--blue-deep);

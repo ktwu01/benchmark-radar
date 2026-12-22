@@ -276,8 +276,12 @@ def _prepare_radar_window(
         {**snap, "evidence_items": [dict(item) for item in snap.get("evidence_items") or []]}
         for snap in published_snapshots
     ]
+    # Only the shared identity is used here, not the list of member records, so
+    # the check that keeps removed records out of that list is not needed.
     annotate_deposits(
-        (item for snap in published_snapshots for item in snap["evidence_items"]), version_map
+        (item for snap in published_snapshots for item in snap["evidence_items"]),
+        version_map,
+        removed=lambda _record: False,
     )
     ordered_snapshots = sorted(published_snapshots, key=lambda snap: str(snap.get("date") or ""))
     first_seen_by_identity: dict[str, date] = {}
@@ -408,14 +412,16 @@ def build_topic_radar(
     radar_matches: list[dict[str, Any]] = []
     unassigned_matches: list[dict[str, Any]] = []
     for key, snap_date, item, item_anchors in prepared_items:
+        matched_catalog_keys = sorted(
+            {key for anchor in item_anchors for key in anchor_to_catalog_keys.get(anchor, ())}
+        )
+        if not cleaned_terms and not matched_catalog_keys:
+            continue
         first_seen = first_seen_by_identity.get(key, snap_date)
         freshness = classify_radar_freshness(item, first_seen_date=first_seen, window_days=days)
         event_date = _event_date(item, freshness=freshness, first_seen=first_seen)
         if _parse_iso_date(event_date) < window_start:
             continue
-        matched_catalog_keys = sorted(
-            {key for anchor in item_anchors for key in anchor_to_catalog_keys.get(anchor, ())}
-        )
         # A subtopic narrows the direction: a term must appear in the record or
         # in the catalog benchmark it belongs to.
         text = f"{item.get('title') or ''} {item.get('summary') or ''}"
@@ -424,8 +430,6 @@ def build_topic_radar(
             *(term for match in matched_catalog_keys for term in catalog_term_hits[match]),
         }
         if cleaned_terms and not found:
-            continue
-        if not cleaned_terms and not matched_catalog_keys:
             continue
         section = radar_matches if matched_catalog_keys else unassigned_matches
         section.append(
