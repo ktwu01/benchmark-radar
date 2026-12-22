@@ -25,26 +25,34 @@ const links = (node) => [
   ...(node.tag === "a" ? [node.attrs.href] : []),
   ...node.children.flatMap(links),
 ];
-const names = ["metricLabel", "benchmarkResultRow", "libraryRow"];
+const names = ["metricLabel", "benchmarkResultRow", "libraryRow", "scoreBrowseResultRow"];
 const lib = new Function(
   "element", "t", "catalogSourceName", "recordSourceLabel", "libraryArtifactLinks",
   "librarySignalFact", "formatDate", "state", "starPrompt", "librarySavedSlugs",
   "setLibrarySaved", "renderLibrary", "selectFrontier", "setView", "renderSaturation",
+  "foldName", "latestMatchingModel", "benchmarkDateLabel", "matchesScoreCutoff", "openSaturation",
+  "benchmarkEvidenceBadges", "catalogDocumentBoard", "renderAdoptionFrontier", "renderBenchmarkSearch",
+  "writeUrl",
   `let libraryStarPrompt = null;\n${names.map(fn).join("\n")}\nreturn {${names.join(",")}};`,
 )(
   element, (key) => key, () => "Source", () => "Source", () => [], () => null,
-  (value) => value, { lfrontier: "" }, () => null, () => new Set(), () => {}, () => {},
-  () => {}, () => {}, () => {},
+  (value) => value, { lfrontier: "", benchmarkIndex: [], benchmarkModel: "" }, () => null,
+  () => new Set(), () => {}, () => {}, () => {}, () => {}, () => {},
+  (value) => String(value || "").toLowerCase(), () => null, () => "Released", () => true, () => {},
+  // Evidence badges (#1545) are their own feature; rows here carry none.
+  () => null, () => {}, () => {}, () => {}, () => {},
 );
 
 const records = JSON.parse(process.argv[2]);
 const out = records.map((record) => {
   const result = lib.benchmarkResultRow(record);
   const row = lib.libraryRow(record, new Map(), new Set());
+  const saturation = lib.scoreBrowseResultRow({ id: record.slug, name: record.name, record, summary: null, date: null });
   return {
     slug: record.slug,
     result: flatten(result),
     library: flatten(row),
+    saturation: flatten(saturation),
     libraryLinks: links(row),
     label: record.audit_count
       ? lib.metricLabel(record.audit_count, "independent audit", "independent audits")
