@@ -115,7 +115,10 @@ with Path(os.environ["CALLS"]).open("a") as f:
     f.write(json.dumps(args) + "\\n")
 def save():
     state.write_text(json.dumps(assets))
+uploaded = any('"upload"' in line for line in open(os.environ["CALLS"]))
 if args[:2] == ["release", "view"] and "--json" in args:
+    if uploaded and os.environ.get("FAIL_LISTING_AFTER_UPLOAD"):
+        raise SystemExit("listing failed")
     print(json.dumps({"assets": assets}))
 elif args[:2] == ["release", "view"]:
     raise SystemExit(0 if os.environ["EXISTS"] == "1" else 1)
@@ -131,7 +134,7 @@ elif args[:2] == ["release", "upload"]:
     number = int(os.environ["NEXT_ID"]) + len(open(os.environ["CALLS"]).readlines())
     assets.append({
         "name": path.name,
-        "state": "uploaded",
+        "state": os.environ.get("STAGED_STATE") or "uploaded",
         "digest": "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest(),
         "apiUrl": f"https://api.github.com/repos/example/radar/releases/assets/{number}",
     })
@@ -151,7 +154,7 @@ else:
 """
 
 
-def _publish(tmp_path, *, release_exists, current, fail_upload=None):
+def _publish(tmp_path, *, release_exists, current, fail_upload=None, **faults):
     """Run the publish step against a fake gh that keeps the release's assets.
 
     current maps an asset name to "same" (its digest matches the local file),
@@ -194,6 +197,7 @@ def _publish(tmp_path, *, release_exists, current, fail_upload=None):
             "NEXT_ID": "100",
             "EXISTS": "1" if release_exists else "0",
             "FAIL_UPLOAD": fail_upload or "",
+            **faults,
         },
     )
     published = {asset["name"]: asset["digest"] for asset in json.loads(state.read_text())}
@@ -260,6 +264,25 @@ def test_a_failed_upload_leaves_the_live_asset_in_place(tmp_path, failing):
     assert failing in published
     assert published[failing] != local[failing]  # still the previous file
     assert f"{failing}.next" not in published
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [{"FAIL_LISTING_AFTER_UPLOAD": "1"}, {"STAGED_STATE": "starter"}],
+    ids=["listing-fails", "staged-asset-not-ready"],
+)
+def test_the_live_asset_stays_until_the_staged_one_is_listed(tmp_path, fault):
+    # A failed or incomplete listing after the upload must stop the step
+    # before the live asset is deleted, never rename into an empty id.
+    current = {GZ: "stale", SUM: "stale"}
+    calls, published, local, code = _publish(
+        tmp_path, release_exists=True, current=current, **fault
+    )
+
+    assert code != 0
+    assert published[GZ] != local[GZ]  # the previous archive, still live
+    assert not [call for call in calls if call[1:2] == ["delete-asset"]]
+    assert not [call for call in calls if call[0] == "api"]
 
 
 def _push_triggers(path: str) -> bool:

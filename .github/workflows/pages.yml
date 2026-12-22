@@ -435,12 +435,14 @@ jobs:
               --title "Benchmark Radar full corpus" \
               --notes "The complete daily corpus (radar.json), gzip-compressed and replaced on every deploy. Check it with: sha256sum --check radar.json.gz.sha256"
           fi
-          assets() { gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets; }
-          # The value of field $2 for the uploaded asset named $1, or nothing.
+          # The value of field $2 for the uploaded asset named $1 in the listing
+          # $published, or nothing. The listing is read by a plain assignment,
+          # so a failed `gh release view` stops the step under set -e rather
+          # than reaching jq as empty input.
           field() {
             jq -r --arg name "$1" --arg field "$2" \
               '.assets[] | select(.name == $name and .state == "uploaded") | .[$field]' \
-              <<< "$(assets)"
+              <<< "$published"
           }
           staging="$(mktemp -d)"
           # Each file is compared with its own published digest and replaced on
@@ -453,6 +455,7 @@ jobs:
           # finds the digest still differs and tries again.
           for name in radar.json.gz radar.json.gz.sha256; do
             digest="sha256:$(sha256sum "radar-archive/$name" | cut -d ' ' -f1)"
+            published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
             if [[ "$(field "$name" digest)" == "$digest" ]]; then
               echo "$name is already current"
               continue
@@ -460,7 +463,14 @@ jobs:
             cp "radar-archive/$name" "$staging/$name.next"
             gh release upload "$tag" "$staging/$name.next" \
               --repo "$GITHUB_REPOSITORY" --clobber
+            published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
             next="$(field "$name.next" apiUrl)"
+            # The live asset is deleted only once the staged one is listed with
+            # a real asset id to rename.
+            if [[ ! "$next" =~ /releases/assets/[0-9]+$ ]]; then
+              echo "::error::$name.next is not listed after its upload; $name is left in place" >&2
+              exit 1
+            fi
             if [[ -n "$(field "$name" apiUrl)" ]]; then
               gh release delete-asset "$tag" "$name" --repo "$GITHUB_REPOSITORY" --yes
             fi
