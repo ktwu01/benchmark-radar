@@ -11,6 +11,7 @@ from benchmark_radar.feed import SITE_URL
 from benchmark_radar.site_standalone import (
     PAGES_SOURCE_DIR,
     STANDALONE_PAGES,
+    _output_path,
     write_standalone_pages,
 )
 
@@ -31,8 +32,8 @@ def pages(tmp_path: Path) -> dict[str, str]:
     site = _site(tmp_path)
     write_standalone_pages(site)
     return {
-        "/guides/swe/": (site / "guides/swe/index.html").read_text(encoding="utf-8"),
-        "/logos.html": (site / "logos.html").read_text(encoding="utf-8"),
+        page.path: _output_path(site, page.path).read_text(encoding="utf-8")
+        for page in STANDALONE_PAGES
     }
 
 

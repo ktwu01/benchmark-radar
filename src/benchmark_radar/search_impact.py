@@ -27,6 +27,7 @@ file, so the CLI, HTTP and site searches share one order (docs/query-surfaces.md
 
 from __future__ import annotations
 
+import re
 from bisect import bisect_left, bisect_right
 from collections.abc import Iterable
 from typing import Any
@@ -47,6 +48,16 @@ UNKNOWN_IMPACT = 0.5
 # out of the top 20 behind famous general benchmarks; 0.5 is the largest weight
 # that keeps every case in tests/fixtures/search_relevance.yml.
 IMPACT_WEIGHT = 0.5
+
+
+# Records whose own name marks them as vendor-internal evaluations that outside
+# readers cannot run (#1545).
+_INTERNAL_MARKER = re.compile(r"\(\s*internal\s*\)", re.IGNORECASE)
+
+
+def is_internal_benchmark(record: dict[str, Any]) -> bool:
+    """Whether a benchmark's own name marks it as vendor-internal (#1545)."""
+    return bool(_INTERNAL_MARKER.search(str(record.get("name") or "")))
 
 
 def impact_weighted(retrieval_score: float, impact: float) -> float:

@@ -381,6 +381,7 @@ def main() -> None:
             write_benchmark_index,
             write_catalog,
         )
+        from .catalog_audits import apply_benchmark_audits, load_benchmark_audits
         from .catalog_authors import apply_benchmark_authors, load_benchmark_authors
         from .catalog_dates import apply_benchmark_dates, load_benchmark_dates
         from .catalog_evidence import attach_evidence, document_registry
@@ -430,6 +431,7 @@ def main() -> None:
         date_facts = load_benchmark_dates(raw_records)
         author_facts = load_benchmark_authors(raw_records)
         institution_facts = load_benchmark_institutions(raw_records)
+        audit_facts = load_benchmark_audits(raw_records)
         from .catalog_overrides import (
             apply_llm_stats_identity_overrides,
             load_llm_stats_identity_overrides,
@@ -447,8 +449,8 @@ def main() -> None:
         # facts are applied before source records, the index, and shards are
         # written so the product actually receives them.
         overrides = load_llm_stats_identity_overrides(raw_records)
-        opencompass["source_records"] = apply_benchmark_dates(
-            opencompass["source_records"], date_facts
+        opencompass["source_records"] = apply_benchmark_audits(
+            apply_benchmark_dates(opencompass["source_records"], date_facts), audit_facts
         )
         enriched_normalized = []
         for result in normalized:
@@ -468,6 +470,9 @@ def main() -> None:
             )
             enriched["source_records"] = apply_benchmark_institutions(
                 enriched["source_records"], institution_facts
+            )
+            enriched["source_records"] = apply_benchmark_audits(
+                enriched["source_records"], audit_facts
             )
             enriched_normalized.append(enriched)
 
@@ -572,7 +577,7 @@ def main() -> None:
 
         from .site_pages import DEFAULT_SHARD_DIR, write_benchmark_pages
 
-        pages_report = write_benchmark_pages(DEFAULT_SHARD_DIR)
+        pages_report = write_benchmark_pages(DEFAULT_SHARD_DIR, card_site_dir=Path("site"))
 
         oc_report = opencompass["validation"]
         for result in normalized:
@@ -588,6 +593,9 @@ def main() -> None:
             f"shards: {shard_report['shard_count']} files, "
             f"{shard_report['total_bytes'] / 1024:.0f} KiB -> {shard_report['output_dir']}\n"
             f"benchmark pages: {pages_report['page_count']} files -> {pages_report['output_dir']}\n"
+            f"card lookup: {pages_report['card']['key_count']} links, "
+            f"{pages_report['card']['benchmark_count']} benchmarks -> "
+            f"{pages_report['card']['lookup_path']}\n"
             f"identity candidates: {candidates['equivalent_candidate_count']} anchor-backed, "
             f"{candidates['name_only_count']} name-only, "
             f"{candidates['same_source_name_only_count']} same-source name-only "

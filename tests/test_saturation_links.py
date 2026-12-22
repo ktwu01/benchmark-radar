@@ -104,7 +104,7 @@ const make = (tag, options = {}, children = []) => ({
 const opened = [];
 const row = new Function(
   "element", "state", "t", "openSaturation", "foldName", "latestMatchingModel",
-  "scoreSourceLabel", "benchmarkDateLabel", "formatDate", "matchesScoreCutoff",
+  "recordSourceLabel", "benchmarkDateLabel", "formatDate", "matchesScoreCutoff",
   "benchmarkEvidenceBadges",
   `${body}; return scoreBrowseResultRow;`,
 )(

@@ -1205,3 +1205,25 @@ def test_reviewed_licenses_take_spdx_casing(tmp_path):
         "MIT",
         "CC-BY-4.0",
     )
+
+
+def test_an_evaluation_paper_is_citable_but_never_an_adopter(tmp_path):
+    # A third party's paper scoring other labs' models (benchmark-radar-paper#125)
+    # must not add a lab or an adoption, but its score rows need a document to cite.
+    paper = {
+        "id": "third_party_eval",
+        "name": "A third-party evaluation",
+        "publisher": "Some Lab",
+        "document_type": "evaluation_paper",
+        "url": "https://example.com/eval-paper",
+        "benchmarks": ["beta"],
+    }
+    path = write_registry(tmp_path, minimal_registry(source_documents=[paper]))
+    entries = {e["benchmark_id"]: e for e in adoption_rank(load_registry(path))["entries"]}
+
+    assert entries["beta"]["organization_count"] == 1
+
+    paper["document_type"] = "technical_report"
+    path = write_registry(tmp_path, minimal_registry(source_documents=[paper]))
+    with pytest.raises(ModelCardRegistryError, match="non-adoption document_type"):
+        load_registry(path)
