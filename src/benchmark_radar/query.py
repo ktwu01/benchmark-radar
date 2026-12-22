@@ -2524,7 +2524,7 @@ class QueryService:
             anchors = load_catalog_anchors(
                 index, self.paths.shards, directions=[str(value).strip() for value in directions]
             )
-        except (OSError, KeyError, TypeError, AttributeError, json.JSONDecodeError) as error:
+        except (OSError, KeyError, TypeError, AttributeError, ValueError) as error:
             raise QueryError(
                 f"cannot read benchmark detail shards from {self.paths.shards}: "
                 f"{type(error).__name__}: {error}",

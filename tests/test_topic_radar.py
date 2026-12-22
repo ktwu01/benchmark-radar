@@ -282,45 +282,15 @@ def test_freshness_distinguishes_newly_published_older_added_updated_and_unverif
         == "release_date_unknown"
     )
 
-    assert (
-        classify_radar_freshness(
-            {"event_kind": "released", "published_at": "2026-12-18T00:00:00Z"},
-            first_seen_date=as_of,
-            window_days=30,
+    def radar(published_at: str | None, *, revised: bool = False) -> str:
+        return classify_radar_freshness(
+            published_at=published_at, first_seen_date=as_of, revised=revised, window_days=30
         )
-        == "newly_published"
-    )
-    assert (
-        classify_radar_freshness(
-            {"event_kind": "released", "published_at": "2024-01-15T00:00:00Z"},
-            first_seen_date=as_of,
-            window_days=30,
-        )
-        == "older_newly_added"
-    )
-    assert (
-        classify_radar_freshness(
-            {"event_kind": "updated", "published_at": "2024-01-15T00:00:00Z"},
-            first_seen_date=as_of,
-            window_days=30,
-        )
-        == "updated"
-    )
-    # Creation-dated Zenodo deposits without a source publication date must not
-    # be mislabelled as newly published.
-    assert (
-        classify_radar_freshness(
-            {
-                "event_kind": "released",
-                "published_at": "2026-12-19T00:00:00Z",
-                "published_basis": "created",
-                "published_source_value": None,
-            },
-            first_seen_date=as_of,
-            window_days=30,
-        )
-        == "date_unverified"
-    )
+
+    assert radar("2026-12-18T00:00:00Z") == "newly_published"
+    assert radar("2024-01-15T00:00:00Z") == "older_newly_added"
+    assert radar("2026-12-18T00:00:00Z", revised=True) == "updated"
+    assert radar(None) == "date_unverified"
 
 
 def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_terms(
@@ -414,38 +384,136 @@ def test_a_dataset_and_a_space_of_one_name_stay_two_records() -> None:
     assert len({item["key"] for item in items}) == 2
 
 
-def test_a_revision_the_source_calls_discovered_is_an_update() -> None:
-    # Kaggle's list gives only the last update, as both dates of a "discovered"
-    # event (neisse/livebench-llm-benchmark, seen since 2026-08-29).
-    def seen(updated: str) -> dict:
-        return {
-            "source": "Kaggle Dataset",
-            "source_id": "neisse/livebench-llm-benchmark",
-            "title": "LiveBench LLM benchmark",
-            "url": "https://www.kaggle.com/datasets/neisse/livebench-llm-benchmark",
-            "event_kind": "discovered",
-            "published_at": updated,
-            "updated_at": updated,
-        }
+# Each case is a source's real behaviour: (event_kind, published_at, updated_at)
+# per day, then what the record is and whether the last day announces it again.
+@pytest.mark.parametrize(
+    ("source", "sightings", "freshness", "published_at", "announced_again"),
+    [
+        pytest.param(
+            "Hugging Face",
+            [
+                ("released", "2026-12-18T13:11:05Z", "2026-12-19T07:20:07Z"),
+                ("updated", "2026-12-18T13:11:05Z", "2026-12-19T07:20:07Z"),
+            ],
+            "newly_published",
+            "2026-12-18T13:11:05Z",
+            False,
+            id="only-the-label-changed",
+        ),
+        pytest.param(
+            "GitHub Organization",
+            [
+                ("released", "2026-12-19T05:41:27Z", "2026-12-19T06:00:00Z"),
+                ("released", "2026-12-19T05:41:27Z", "2026-12-20T14:24:35Z"),
+            ],
+            "updated",
+            "2026-12-19T05:41:27Z",
+            True,
+            id="a-revision-still-labelled-released",
+        ),
+        pytest.param(
+            "Kaggle Dataset",
+            [
+                ("discovered", "2026-12-19T05:40:00Z", "2026-12-19T05:40:00Z"),
+                ("discovered", "2026-12-19T23:15:46Z", "2026-12-19T23:15:46Z"),
+            ],
+            "updated",
+            None,
+            True,
+            id="a-revision-later-on-the-first-day",
+        ),
+        pytest.param(
+            "arXiv",
+            [
+                ("released", "2026-08-05T04:00:00Z", "2026-08-05T04:00:00Z"),
+                ("updated", "2026-12-20T05:00:00Z", "2026-12-20T05:00:00Z"),
+            ],
+            "updated",
+            "2026-08-05T04:00:00Z",
+            True,
+            id="a-replacement-keeps-the-original-date",
+        ),
+        pytest.param(
+            "arXiv",
+            [("updated", "2026-12-20T05:00:00Z", "2026-12-20T05:00:00Z")],
+            "updated",
+            None,
+            True,
+            id="a-paper-first-seen-as-a-replacement",
+        ),
+        pytest.param(
+            "Zenodo",
+            [("updated", "2026-12-20T00:00:00Z", "2026-12-20T11:49:29Z")],
+            "newly_published",
+            "2026-12-20T00:00:00Z",
+            True,
+            id="a-new-deposit-labelled-updated",
+        ),
+    ],
+)
+def test_a_record_is_updated_only_when_its_source_time_moves(
+    source: str,
+    sightings: list[tuple[str, str, str]],
+    freshness: str,
+    published_at: str | None,
+    announced_again: bool,
+) -> None:
+    days = {
+        f"2026-12-{19 + offset}": [
+            {
+                "source": source,
+                "source_id": "owner/livebench",
+                "title": "LiveBench",
+                "url": "https://example.org/owner/livebench",
+                "event_kind": kind,
+                "published_at": published,
+                "updated_at": updated,
+            }
+        ]
+        for offset, (kind, published, updated) in enumerate(sightings)
+    }
 
-    def entry(days: dict[str, list[dict]]) -> tuple[str, str]:
+    def last(history: dict[str, list[dict]]) -> tuple[dict, str | None]:
         payload = build_topic_radar(
             {"benchmarks": []},
-            _history(days),
+            _history(history),
             catalog_anchors={},
             directions=["composite-index"],
             terms=["LiveBench"],
         )
-        [item] = payload["radar_direction_not_assigned"]["items"]
+        items = payload["radar_direction_not_assigned"]["items"]
         guid = ET.fromstring(render_topic_radar_rss(payload)).findtext("./channel/item/guid")
-        return item["freshness"], guid
+        return (items[0] if items else {}), guid
 
-    first = {"2026-12-01": [seen("2026-12-01T01:00:00Z")]}
-    second = {**first, "2026-12-20": [seen("2026-12-20T01:00:00Z")]}
-    third = {**second, "2026-12-21": [seen("2026-12-21T01:00:00Z")]}
-    assert entry(first)[0] == "date_unverified"
-    assert entry(second)[0] == entry(third)[0] == "updated"
-    assert len({entry(days)[1] for days in (first, second, third)}) == 3
+    entry, guid = last(days)
+    assert (entry["freshness"], entry["published_at"]) == (freshness, published_at)
+    _, earlier_guid = last(dict(list(days.items())[:-1]))
+    assert (guid != earlier_guid) is announced_again
+
+
+def test_a_date_that_is_not_the_publication_date_is_not_shown_as_one() -> None:
+    created = "2026-12-19T09:30:00Z"
+    deposit = {
+        "source": "Zenodo",
+        "source_id": "24530550",
+        "title": "Exploitation deposit",
+        "url": "https://zenodo.org/records/24530550",
+        "event_kind": "released",
+        "published_at": created,
+        "published_basis": "created",
+        "published_source_value": "2016",
+        "updated_at": created,
+    }
+    payload = build_topic_radar(
+        {"benchmarks": []},
+        _history({"2026-12-19": [deposit]}),
+        catalog_anchors={},
+        directions=["cybersecurity"],
+        terms=["exploitation"],
+    )
+    [item] = payload["radar_direction_not_assigned"]["items"]
+    assert (item["freshness"], item["published_at"]) == ("date_unverified", None)
+    assert created not in render_topic_radar_rss(payload)
 
 
 def test_an_unchanged_sighting_is_not_recent_activity() -> None:
@@ -684,3 +752,24 @@ def test_write_direction_feeds_is_deterministic_and_valid_rss(tmp_path: Path) ->
     )
     refined_xml = render_topic_radar_rss(refined)
     ET.fromstring(refined_xml)
+
+    # Only a published feed names its own address: a local export of a refined
+    # radar must not send a reader to the feed without its terms.
+    self_link = "./channel/{http://www.w3.org/2005/Atom}link"
+    published = root.find(self_link)
+    assert published is not None
+    assert published.get("href").endswith("/feeds/directions/cybersecurity.xml")
+    assert ET.fromstring(refined_xml).find(self_link) is None
+
+
+def test_a_detail_shard_of_another_benchmark_is_rejected(tmp_path: Path) -> None:
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    key = next(iter(_anchors(paths, index_payload)))
+    record = next(row for row in index_payload["benchmarks"] if row["key"] == key)
+    shard_path = paths.shards / f"{record['slug']}.json"
+    shard = json.loads(shard_path.read_text(encoding="utf-8"))
+    shard["record"]["key"] = "another:benchmark"
+    shard_path.write_text(json.dumps(shard), encoding="utf-8")
+    with pytest.raises(QueryError) as error:
+        QueryService(paths).topic_radar(directions=["cybersecurity"])
+    assert error.value.code == "invalid_data"

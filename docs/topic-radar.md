@@ -30,7 +30,7 @@ https://benchmark-radar.org/feeds/directions/cybersecurity.xml
 
 A feed announces a Radar record once when Benchmark Radar first observes it, and once more for each update its source publishes. Observing the same unchanged record on a later day adds nothing.
 
-You can also click **RSS feed** next to **Follow this direction** on [/library/?dir=cybersecurity](https://benchmark-radar.org/library/?dir=cybersecurity). Each feed item states its layer (`Catalog` or `Radar`), its freshness status, its publication date, and when Benchmark Radar added or first observed it.
+You can also click **RSS feed** next to **Follow this direction** on [/library/?dir=cybersecurity](https://benchmark-radar.org/library/?dir=cybersecurity). Each feed item states its layer (`Catalog` or `Radar`), its freshness status and its publication date when one is known. A Radar item also gives the day Benchmark Radar first observed it. A catalog item gives the day its source was last collected, because the catalog records no first-added date.
 
 ### 3. Save and run a refined CLI topic radar
 
@@ -55,6 +55,8 @@ benchmark-radar watch run cyber
 benchmark-radar watch run cyber --json
 benchmark-radar watch run cyber --rss > cyber-radar.xml
 ```
+
+The exported file keeps your terms and names no subscription address, because only the feeds of whole directions are published.
 
 Manage saved radars with `benchmark-radar watch list` and `benchmark-radar watch delete <name>`, or run an ad-hoc radar without saving:
 
@@ -82,10 +84,10 @@ Catalog records and daily Radar observations are reported in separate sections a
 | `catalog` | `release_date_unknown` | No verified `released` date is recorded. |
 | Radar sections | `newly_published` | First seen within the window, with a publication date no more than one window before that day. |
 | Radar sections | `older_newly_added` | First seen within the window, but published earlier than that. |
-| Radar sections | `updated` | The source reports an update, or a date later than the day Radar first saw the record. |
-| Radar sections | `date_unverified` | No verified publication date. This includes deposits dated only by their creation, and Kaggle datasets, whose listing gives only the last update. |
+| Radar sections | `updated` | The source changed the record after Radar first saw it, or Radar first saw it as a new version of an older arXiv paper. `revised_at` is the time the source gives for that change. |
+| Radar sections | `date_unverified` | No verified publication date, so `published_at` is empty. This includes deposits dated only by their creation, and Kaggle datasets, whose listing gives only the last update. |
 
-A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same unchanged record again is not an event.
+A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same version again is not an event, even if the source then labels it differently. `published_at` is the earliest publication date any sighting gave; the date of an arXiv replacement is not one.
 
 ## What a subtopic term does
 

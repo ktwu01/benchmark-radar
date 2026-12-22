@@ -578,7 +578,7 @@ def _print_radar_section(heading: str, section: dict[str, Any]) -> None:
         f"updated={counts['updated']}, date unverified={counts['date_unverified']}):"
     )
     for idx, item in enumerate(section["items"], start=1):
-        updated = f"  updated={item['event_date']}" if item["freshness"] == "updated" else ""
+        updated = f"  updated={item['revised_at']}" if item["revised_at"] else ""
         print(
             f"{idx:>3}. {item['title']}  [{item['freshness']}]  "
             f"published={item.get('published_at') or 'unverified'}  "
@@ -593,7 +593,7 @@ def _print_topic_radar(payload: dict[str, Any]) -> None:
     terms = f" · terms: {', '.join(topic['terms'])}" if topic["terms"] else ""
     print(f"Topic radar: {labels}{terms} (window: {topic['window_start']} .. {topic['as_of']})")
     if payload.get("feed_urls"):
-        print("RSS feeds: " + ", ".join(payload["feed_urls"]))
+        print("RSS feeds of the whole direction: " + ", ".join(payload["feed_urls"]))
     if payload.get("library_urls"):
         print("Library views: " + ", ".join(payload["library_urls"]))
     catalog = payload["catalog"]
@@ -641,7 +641,7 @@ def _print_saved_radar(payload: dict[str, Any]) -> None:
         f"days={entry['days']} limit={entry['limit']}"
     )
     if payload.get("feed_urls"):
-        print("RSS feeds: " + ", ".join(payload["feed_urls"]))
+        print("RSS feeds of the whole direction: " + ", ".join(payload["feed_urls"]))
 
 
 def _print_deleted_radar(payload: dict[str, Any]) -> None:
