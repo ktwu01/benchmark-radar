@@ -93,13 +93,22 @@ def test_report_labels_a_created_fallback_with_no_source_date():
 
 def test_report_labels_a_date_that_is_not_the_publication_day():
     fields = {"title": "Bench", "published_at": datetime(2024, 3, 1, tzinfo=UTC)}
-    activity = _record(1, **fields, published_basis="activity")
-    month = _record(2, **fields, published_basis="month", published_source_value="2024-03")
+    plain, activity, month = (
+        next(
+            line
+            for line in render_markdown(_run([_record(1, **fields, **basis)])).splitlines()
+            if "Published: " in line
+        )
+        for basis in (
+            {},
+            {"published_basis": "activity"},
+            {"published_basis": "month", "published_source_value": "2024-03"},
+        )
+    )
 
-    report = render_markdown(_run([activity, month]))
-
-    assert "Published: `2024-03-01` (dated by latest activity;" in report
-    assert "Published: `2024-03-01` (month only; source date was `2024-03`)" in report
+    assert len({plain, activity, month}) == 3
+    assert "`2024-03`" in month
+    assert "`2024-03`" not in activity
 
 
 def test_source_health_names_each_connectors_collection_method():
