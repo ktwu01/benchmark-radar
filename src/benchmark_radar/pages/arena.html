@@ -10,19 +10,35 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/record-page.css">
   <title>Bench Arena by Benchmark Radar</title>
+  <style>
+    .arena-view .arena-strip { margin: 0 0 40px; padding: 10px 16px; border: 1px solid #CBD5E1; border-radius: 8px; background: #F1F5F9; color: #334155; font-size: 14px; text-align: center; }
+    .arena-view .arena-hero { max-width: 760px; margin: 0 auto; text-align: center; }
+    .arena-view .arena-eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #475569; }
+    .arena-view .arena-hero h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; }
+    .arena-view .arena-routes { margin: 0 0 12px; font-size: 18px; }
+    .arena-view .arena-sub { margin: 0 0 32px; color: #475569; }
+    .arena-view .arena-primary { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; max-width: 720px; height: clamp(72px, calc(72px + (100vw - 640px) * 0.2), 92px); margin: 0 auto; border-radius: 12px; background: #0F172A; color: #fff; font-size: 28px; font-weight: 700; text-decoration: none; }
+    .arena-view .arena-primary:hover, .arena-view .arena-primary:focus-visible { background: #1E293B; color: #fff; }
+    .arena-view .arena-secondary { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: min(100%, 360px); height: 52px; margin-top: 20px; padding: 0 24px; border: 2px solid #0F172A; border-radius: 10px; color: #0F172A; font-size: 17px; font-weight: 600; text-decoration: none; }
+    .arena-view .arena-tertiary { margin: 16px 0 0; }
+    .arena-view .arena-micro { margin: 16px 0 0; font-size: 14px; color: #64748B; }
+    .arena-view .arena-ref { margin: 28px 0 0; font-size: 14px; color: #64748B; }
+  </style>
 </head>
 <body>
 <main>
-  <h1>Bench Arena</h1>
-  <p>Bench Arena is part of Benchmark Radar.</p>
-  <p>Benchmark Radar is the search engine for AI benchmarks and evals: a daily-updated corpus of benchmark, evaluation, and dataset signals from arXiv, GitHub, Hugging Face, OpenAlex, OpenReview, Semantic Scholar, Hacker News, and first-party lab feeds.</p>
-  <ul>
-    <li>Official site: <a href="/">benchmark-radar.org</a></li>
-    <li>Paper: <a href="https://arxiv.org/abs/2609.11115">arXiv:2609.11115</a></li>
-    <li>Contact: <a href="mailto:k@benchmark-radar.org">k@benchmark-radar.org</a></li>
-  </ul>
-  <p>Note on similar names: benchmark-radar.com is a separate site and a separate repository. It is not Benchmark Radar.</p>
-  <p><a href="/">Search benchmarks</a> · <a href="/cite/">Cite us</a></p>
+  <p class="arena-strip">Bench Arena is part of Benchmark Radar (.org). benchmark-radar.com is a separate, unaffiliated repository.</p>
+  <section class="arena-hero">
+    <p class="arena-eyebrow">OFFICIAL .ORG ENTRY · arXiv:2609.11115</p>
+    <h1>Bench Arena: Search AI Benchmarks Before You Trust a Leaderboard</h1>
+    <p class="arena-routes">Routes to the Benchmark Radar search engine at benchmark-radar.org.</p>
+    <p class="arena-sub">Daily-updated corpus of benchmark, evaluation, and dataset signals from arXiv, GitHub, Hugging Face, OpenAlex, OpenReview, Semantic Scholar, Hacker News, and first-party lab feeds.</p>
+    <a class="arena-primary" href="https://benchmark-radar.org/">Search benchmarks</a>
+    <a class="arena-secondary" href="mailto:k@benchmark-radar.org?subject=Eval%20audit%20request%20%E2%80%94%20Bench%20Arena&amp;body=Organization%20%2F%20lab%3A%0A%0ABenchmark%20or%20model%20suite%3A%0A%0AScope%3A%0A%0AReference%20URL%20or%20arXiv%20ID%3A%0A">Request eval audit</a>
+    <p class="arena-tertiary"><a href="/cite/">Cite paper</a></p>
+    <p class="arena-micro">Audit sends your scope to k@benchmark-radar.org for coverage and source verification.</p>
+    <p class="arena-ref">benchmark-radar.org · <a href="https://arxiv.org/abs/2609.11115">arXiv:2609.11115</a> · <a href="mailto:k@benchmark-radar.org">k@benchmark-radar.org</a></p>
+  </section>
 </main>
 </body>
 </html>
