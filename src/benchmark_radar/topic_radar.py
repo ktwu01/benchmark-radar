@@ -65,6 +65,8 @@ _ARXIV_ANNOUNCEMENT_LAG = timedelta(days=4)
 # Zenodo numbers a deposit and its first version together. Of the deposits seen
 # from 2026-11-22 to 2026-12-21, all but one were at most 3 or at least 100 apart.
 _ZENODO_LATER_VERSION_GAP = 100
+# Reviewed kinds of a repository that holds more than the benchmark it is named for.
+_BROADER_REPOSITORY_KINDS = {"harness_only", "monorepo_subdir"}
 _RADAR_FRESHNESS = ("newly_published", "older_newly_added", "updated", "date_unverified")
 
 
@@ -402,6 +404,31 @@ def _in_directions(record: dict[str, Any], directions: set[str]) -> bool:
     return not directions.isdisjoint(categories)
 
 
+def _record_detail(record: dict[str, Any], shard_dir: Path) -> dict[str, Any]:
+    shard = json.loads((shard_dir / f"{record['slug']}.json").read_text(encoding="utf-8"))
+    detail = shard["record"]
+    if detail.get("key") != record["key"]:
+        raise ValueError(
+            f"detail shard {record['slug']}.json does not match catalog key {record['key']}"
+        )
+    return detail
+
+
+def _signal_repositories(record: dict[str, Any]) -> set[str]:
+    """The repository of the record's attention signals, when it is the benchmark's own.
+
+    The signals count the stars of a repository. For an LLM Stats benchmark that can
+    be a harness that runs it, such as lm-evaluation-harness for AIME 2024, and a
+    reviewed repository, or a review that found none, is better evidence anyway.
+    """
+    signals = record.get("attention_signals") or {}
+    if record.get("repo_resolution_status") or signals.get("join") == "llm_stats_id":
+        return set()
+    # Already in anchor form: "gh:owner/repo", or several joined by commas.
+    repositories = signals.get("repository")
+    return set(repositories.split(",")) if repositories else set()
+
+
 def load_catalog_anchors(
     index_payload: dict[str, Any], shard_dir: Path, *, directions: Iterable[str]
 ) -> dict[str, set[str]]:
@@ -413,29 +440,36 @@ def load_catalog_anchors(
     only the attention signals name the repository, joined by exact identity. A
     record that was reviewed against Agent Studies names its Radar record there, and
     the paper, repository, dataset and website that the study gives.
+
+    A repository reviewed as a harness or a monorepo that holds a benchmark, such as
+    openai/simple-evals, identifies none: its releases are about other things too.
     """
     wanted = set(directions)
+    records = index_payload.get("benchmarks") or []
+    broader = _anchors(
+        artifact.get("url")
+        for record in records
+        if record.get("repo_kind") in _BROADER_REPOSITORY_KINDS
+        for artifact in _record_detail(record, shard_dir).get("artifacts") or []
+        if artifact.get("kind") == "repo"
+    )
     anchors: dict[str, set[str]] = {}
-    for record in index_payload.get("benchmarks") or []:
+    for record in records:
         if not _in_directions(record, wanted):
             continue
-        shard = json.loads((shard_dir / f"{record['slug']}.json").read_text(encoding="utf-8"))
-        detail = shard["record"]
-        if detail.get("key") != record["key"]:
-            raise ValueError(
-                f"detail shard {record['slug']}.json does not match catalog key {record['key']}"
-            )
+        detail = _record_detail(record, shard_dir)
         links = [
             record.get("source_url"),
             (record.get("released_reference") or {}).get("source_url"),
             *(artifact.get("url") for artifact in detail.get("artifacts") or []),
             *(detail.get("radar_links") or []),
         ]
-        anchors[str(record["key"])] = _anchors(links).union(*map(_page_anchor, links))
-        # Already in anchor form: "gh:owner/repo", or several joined by commas.
-        repositories = (record.get("attention_signals") or {}).get("repository")
-        anchors[str(record["key"])].update(repositories.split(",") if repositories else ())
-        anchors[str(record["key"])].update(detail.get("radar_keys") or ())
+        links = [link for link in links if link and _anchor(str(link)) not in broader]
+        anchors[str(record["key"])] = {
+            *_anchors(links).union(*map(_page_anchor, links)),
+            *(_signal_repositories(record) - broader),
+            *(detail.get("radar_keys") or ()),
+        }
     return anchors
 
 
@@ -481,6 +515,8 @@ class _RadarRecord:
     # The source's own time of the latest revision since Radar first saw the
     # record, or None. A record first seen as a new version has one too.
     revised_at: str | None
+    # The source that gave that time.
+    revised_by: str | None
     published_at: str | None
 
     @classmethod
@@ -493,13 +529,15 @@ class _RadarRecord:
     ) -> _RadarRecord:
         item = _latest_version(items)
         stamp = _source_stamp(item)
+        revised = stamp is not None and _is_new_version(item, paper_published)
         return cls(
             key=key,
             item=item,
             first_seen=min(_first_seen(row, snapshot_date) for row in items),
             snapshot_date=snapshot_date,
             stamp=stamp,
-            revised_at=stamp[1] if stamp and _is_new_version(item, paper_published) else None,
+            revised_at=stamp[1] if revised else None,
+            revised_by=item.get("source") if revised else None,
             published_at=_earliest_publication(items),
         )
 
@@ -508,6 +546,13 @@ class _RadarRecord:
         """When the latest event happened; seeing the same version again is none."""
         first_seen = self.first_seen.isoformat()
         return max(self.revised_at or first_seen, first_seen)
+
+    @property
+    def revised_basis(self) -> str | None:
+        """What ``revised_at`` states. DataCite gives the registration of a version's DOI."""
+        if self.revised_by == "DataCite":
+            return "doi_registration"
+        return _date_basis(self.revised_by, self.revised_at)
 
     def see(self, items: list[dict[str, Any]], snapshot_date: date) -> None:
         """Add a later day's sighting.
@@ -536,7 +581,7 @@ class _RadarRecord:
             older = from_datacite and self.item.get("source") != "DataCite"
             revised = False
         if stamp and revised:
-            self.revised_at = stamp[1]
+            self.revised_at, self.revised_by = stamp[1], item.get("source")
         if stamp and not older:
             self.stamp = stamp
         self.published_at = _earliest_publication(items, self.published_at)
@@ -808,7 +853,7 @@ def build_topic_radar(
                 "published_at": record.published_at,
                 "published_basis": _date_basis(item.get("source"), record.published_at),
                 "revised_at": record.revised_at,
-                "revised_basis": _date_basis(item.get("source"), record.revised_at),
+                "revised_basis": record.revised_basis,
                 "first_seen_date": record.first_seen.isoformat(),
                 "snapshot_date": record.snapshot_date.isoformat(),
                 "freshness": classify_radar_freshness(
@@ -890,6 +935,7 @@ _DATE_BASIS_NOTES = {
     "arxiv_announcement": " (arXiv announcement)",
     "arxiv_identifier_month": " (month in the arXiv identifier)",
     "source_month": " (the source gives only the month)",
+    "doi_registration": " (DOI registration)",
 }
 
 

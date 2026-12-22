@@ -21,6 +21,7 @@ from benchmark_radar.topic_radar import (
     classify_catalog_freshness,
     classify_radar_freshness,
     load_catalog_anchors,
+    radar_date_text,
     render_topic_radar_rss,
     write_direction_feeds,
 )
@@ -968,7 +969,24 @@ def test_the_same_version_from_another_source_is_no_revision(sources) -> None:
         {"2026-12-03": [first], "2026-12-07": [again], "2026-12-09": [newer]}
     )
     assert (revised["freshness"], revised["revised_at"]) == ("updated", "2026-12-09T10:00:00Z")
+    assert revised["revised_basis"] == "doi_registration"
     assert new_guid != guid
+
+
+def test_the_registration_of_a_doi_is_not_shown_as_the_time_of_a_change() -> None:
+    # 25145229, a second version that only DataCite listed.
+    row = _datacite(99000500, 99000000, "2026-12-12T10:00:00Z")
+    entry, guid = _only_entry({"2026-12-13": [row]})
+    assert (entry["freshness"], entry["revised_basis"]) == ("updated", "doi_registration")
+    note = radar_date_text(entry, "revised").removeprefix(entry["revised_at"])
+    assert "DOI" in note
+    # Zenodo's own row of that version does not turn the registration into a change.
+    zenodo = _zenodo(99000500, 99000000, "2026-12-11T10:00:00Z")
+    later, same_guid = _only_entry({"2026-12-13": [row], "2026-12-14": [zenodo]})
+    assert (later["revised_basis"], same_guid) == ("doi_registration", guid)
+    # A change that Zenodo dates has no such note.
+    direct, _ = _only_entry({"2026-12-13": [zenodo]})
+    assert (direct["freshness"], direct["revised_basis"]) == ("updated", "source_date")
 
 
 @pytest.mark.parametrize(
@@ -1104,6 +1122,37 @@ def test_radar_update_matches_a_repository_only_the_attention_signals_name(tmp_p
     record["attention_signals"] = {"repository": "gh:example/other,gh:example/undated-sec"}
     paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
     assert matched() == [[key]]
+
+    # AIME 2024: the signals count the stars of a harness that runs the benchmark,
+    # and the review found no repository of its own.
+    record["attention_signals"]["join"] = "llm_stats_id"
+    paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
+    assert matched() == []
+    record["attention_signals"]["join"] = "claire_record_id"
+    record["repo_resolution_status"] = "not_found"
+    paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
+    assert matched() == []
+
+
+@pytest.mark.parametrize("kind", ["benchmark_source", "harness_only", "monorepo_subdir"])
+def test_a_harness_or_monorepo_identifies_no_benchmark(tmp_path: Path, kind: str) -> None:
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    reviewed, other = index_payload["benchmarks"][:2]
+    reviewed.update(repo_kind=kind, repo_resolution_status="resolved")
+    # The other record gets the same repository from an unreviewed source.
+    other["attention_signals"] = {"repository": "gh:openai/simple-evals", "join": "artifact:hf:a/b"}
+    shard_path = paths.shards / f"{reviewed['slug']}.json"
+    shard = json.loads(shard_path.read_text(encoding="utf-8"))
+    link = "https://github.com/openai/simple-evals"
+    paper = "https://arxiv.org/abs/2411.04368"
+    shard["record"]["artifacts"] = [{"kind": "repo", "url": link}, {"kind": "paper", "url": paper}]
+    shard_path.write_text(json.dumps(shard), encoding="utf-8")
+
+    anchors = _anchors(paths, index_payload)
+    assert "arxiv:2411.04368" in anchors[reviewed["key"]]
+    own = {"gh:openai/simple-evals", "page:github.com/openai/simple-evals"}
+    found = own & (anchors[reviewed["key"]] | anchors[other["key"]])
+    assert found == (own if kind == "benchmark_source" else set())
 
 
 @pytest.mark.parametrize(
