@@ -66,7 +66,7 @@ Manage saved radars with `benchmark-radar watch list` and `benchmark-radar watch
 benchmark-radar watch run --direction cybersecurity --term ctf --days 14
 ```
 
-`--days 30` covers 30 dates, the latest data date included, as in the Library. Each section lists 50 entries by default and prints how many more match. `--limit` and `--days` have no upper bound, so passing the printed total lists every match.
+`--days 30` covers 30 dates and ends on the latest date in the local data, usually that of the last daily snapshot. The direction trends in the Library end on the day its own source was last collected, which can be weeks earlier, so the two can count different releases for the same number of days. Each section lists 50 entries by default and prints how many more match. `--limit` and `--days` have no upper bound, so passing the printed total lists every match.
 
 The same read-only contract is exposed over local HTTP (`benchmark-radar serve`) at:
 
@@ -95,6 +95,6 @@ A Radar record is listed when its latest event falls inside the window: its firs
 
 ## What a subtopic term does
 
-A term narrows the direction. A catalog benchmark must contain it, and a Radar update must contain it or belong to a benchmark that does. For a catalog benchmark, the name, aliases, description, direction and categories are searched; for a Radar record, the title and summary. The activity tags of the Agent Studies list are not, so a benchmark that uses your word in none of these fields is missed: add a second term for it.
+A term narrows the direction. A catalog benchmark must contain it, and a Radar update must contain it or belong to a benchmark that does. For a catalog benchmark, the name, aliases, description, categories and all its Library directions are searched; for a Radar record, the title and summary. The activity tags of the Agent Studies list are not, so a benchmark that uses your word in none of these fields is missed: add a second term for it.
 
 Radar records have no direction of their own. `radar_updates` lists only the ones that share an exact paper, repository or dataset link with a benchmark in the direction. With terms, `radar_direction_not_assigned` lists the other Radar records that contain a term, because a new benchmark appears there before the catalog files it. A common word such as "vulnerability" also brings in papers from other fields, so this section is kept apart and is labelled in the CLI and in `--rss` output. The published feeds use no terms and never include it.

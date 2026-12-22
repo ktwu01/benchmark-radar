@@ -228,7 +228,9 @@ def _publication_date(item: dict[str, Any]) -> str | None:
     if month and _is_after_month(item, month):
         return month
     if source in {"arXiv", "Hugging Face Papers"} and _is_new_version(item):
-        return month
+        # The arXiv API, unlike the feed, dates the first version and the update apart.
+        dated_apart = item.get("updated_at") not in {None, item.get("published_at")}
+        return item["published_at"] if source == "arXiv" and dated_apart else month
     # DataCite's date is when the DOI was registered.
     if source == "DataCite":
         return month
@@ -312,6 +314,8 @@ def _catalog_text(record: dict[str, Any]) -> str:
     ]
     parts.extend(str(value) for value in (record.get("aliases") or []))
     parts.extend(str(value) for value in (record.get("categories") or []))
+    # A benchmark filed under two directions is found by the second one too.
+    parts.extend((record.get("library_direction") or {}).get("categories") or [])
     return " ".join(part for part in parts if part)
 
 
@@ -498,7 +502,7 @@ def taxonomy_directions(index_payload: dict[str, Any]) -> dict[str, dict[str, An
 
 
 def _window_start(as_of_date: date, days: int) -> date:
-    """First day of a window of ``days`` dates ending today, as the Library counts them."""
+    """First day of a window of ``days`` dates ending on ``as_of_date``."""
     return as_of_date - timedelta(days=min(days - 1, (as_of_date - date.min).days))
 
 

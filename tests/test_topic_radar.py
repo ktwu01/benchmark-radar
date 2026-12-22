@@ -351,6 +351,16 @@ def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_te
         )
 
 
+def test_a_term_finds_a_secondary_direction(tmp_path: Path) -> None:
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    record = next(row for row in index_payload["benchmarks"] if row["name"] == "PatchBench")
+    record["primary_direction"] = "cybersecurity"
+    record["library_direction"]["categories"] = ["cybersecurity", "finance-legal"]
+    paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
+    result = QueryService(paths).topic_radar(directions=["cybersecurity"], terms=["finance legal"])
+    assert [item["name"] for item in result["catalog"]["items"]] == ["PatchBench"]
+
+
 def test_a_term_narrows_the_direction(tmp_path: Path) -> None:
     paths, _, _ = _sample_fixture(tmp_path)
     service = QueryService(paths)
@@ -604,6 +614,19 @@ def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
             "2026-10",
             "2026-12-05",
             id="hugging-face-papers-revision",
+        ),
+        pytest.param(  # The arXiv API gives both dates.
+            _paper(
+                "arXiv",
+                "2607.18300",
+                "2026-07-23T18:00:00Z",
+                event_kind="updated",
+                updated_at="2026-12-04T10:00:00Z",
+            ),
+            "updated",
+            "2026-07-23T18:00:00Z",
+            "2026-12-05",
+            id="arxiv-api-revision",
         ),
         pytest.param(  # GoodCodeBench: listed as version 2, with both dates.
             _paper(
@@ -988,9 +1011,7 @@ def test_search_direction_and_topic_radar_parity_between_service_and_http(tmp_pa
     assert exc_info.value.code == "invalid_direction"
 
 
-def test_a_window_counts_the_same_days_as_the_library() -> None:
-    # As in library_directions.direction_focus_records: a release is new while its age
-    # in days is below the window length.
+def test_a_window_of_n_days_covers_n_dates() -> None:
     as_of = date(2026, 12, 21)
     for released, days, expected in (
         ("2026-11-08", 44, "newly_published"),
