@@ -1,11 +1,11 @@
-import math
-import statistics
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from release_repo_findings import disagreement_lines  # noqa: E402
+from release_repo_findings import disagreement_lines, fit_disagreements  # noqa: E402
 
 
 def _pair(repo: str, upvotes: int, stars: int) -> tuple[str, dict, int, int]:
@@ -13,82 +13,91 @@ def _pair(repo: str, upvotes: int, stars: int) -> tuple[str, dict, int, int]:
     return repo, entry, upvotes, stars
 
 
-# Stars roughly track upvotes, except one paper nobody has starred yet and one
-# tool that spread on GitHub.
+# Stars roughly track upvotes, except one paper with almost no stars and one
+# repository with far more stars than its paper's upvotes.
 STEADY = [(3, 4), (5, 5), (8, 7), (12, 13), (20, 19), (30, 33), (45, 41), (70, 75), (100, 96)]
 PAIRS = [
     *(_pair(f"o/steady-{upvotes}", upvotes, stars) for upvotes, stars in STEADY),
-    _pair("o/read-not-starred", 60, 1),
-    _pair("o/starred-not-read", 2, 900),
+    _pair("o/few-stars", 60, 1),
+    _pair("o/many-stars", 2, 900),
 ]
 
 
-def _sections(lines: list[str]) -> tuple[list[str], list[str]]:
-    """Split the output into the paper-first and repo-first item lines."""
-    headers = [i for i, line in enumerate(lines) if not line.startswith("  - ")]
-    paper_first = lines[headers[1] + 1 : headers[2]]
-    repo_first = lines[headers[2] + 1 :]
-    return paper_first, repo_first
+def _repos(rows: list[tuple]) -> list[str]:
+    return [row[2] for row in rows]
 
 
-def _order(items: list[str]) -> list[str]:
-    return [item.split("(github.com/")[1].split(")")[0] for item in items]
+def test_each_side_starts_with_the_largest_gap():
+    _, _, below, _, above = fit_disagreements(PAIRS)
+
+    assert _repos(below)[0] == "o/few-stars"
+    assert _repos(above)[0] == "o/many-stars"
+    assert [abs(row[0]) for row in below] == sorted((abs(row[0]) for row in below), reverse=True)
+    assert [row[0] for row in above] == sorted((row[0] for row in above), reverse=True)
 
 
-def test_each_side_starts_with_the_largest_disagreement():
-    paper_first, repo_first = _sections(disagreement_lines(PAIRS, 10))
+def test_every_pair_lands_in_exactly_one_group():
+    _, _, below, on, above = fit_disagreements(PAIRS)
 
-    assert _order(paper_first)[0] == "o/read-not-starred"
-    assert _order(repo_first)[0] == "o/starred-not-read"
-
-
-def test_every_pair_lands_on_exactly_one_side_when_nothing_is_cut():
-    paper_first, repo_first = _sections(disagreement_lines(PAIRS, 0))
-
-    listed = _order(paper_first) + _order(repo_first)
-    assert sorted(listed) == sorted(repo for repo, *_ in PAIRS)
+    assert sorted(_repos(below) + _repos(on) + _repos(above)) == sorted(r for r, *_ in PAIRS)
 
 
-def test_a_limit_keeps_the_largest_gaps_and_reports_what_it_left_out():
-    full_paper, full_repo = _sections(disagreement_lines(PAIRS, 0))
+def test_pairs_exactly_on_the_line_are_kept_and_listed():
+    pairs = [_pair(f"o/exact-{n}", n, n) for n in range(4)]
+
+    _, _, below, on, above = fit_disagreements(pairs)
+    listed = "\n".join(disagreement_lines(pairs, 0))
+
+    assert (below, above) == ([], [])
+    assert _repos(on) == [r for r, *_ in pairs]
+    assert all(f"github.com/{repo}" in listed for repo, *_ in pairs)
+
+
+def test_a_limit_keeps_the_largest_gaps_and_still_counts_the_rest():
+    _, _, below, _, above = fit_disagreements(PAIRS)
     lines = disagreement_lines(PAIRS, 1)
-    paper_first, repo_first = _sections(lines)
+    items = [line for line in lines if line.startswith("  - ")]
 
-    assert _order(paper_first) == _order(full_paper)[:1]
-    assert _order(repo_first) == _order(full_repo)[:1]
-    # The headers still count every repository on each side.
-    assert f"of {len(full_paper)}" in lines[1]
-    assert f"of {len(full_repo)}" in lines[3]
+    assert len(items) == 2
+    assert f"github.com/{_repos(below)[0]}" in items[0]
+    assert f"github.com/{_repos(above)[0]}" in items[1]
+    assert any(f"of {len(below)}" in line for line in lines)
+    assert any(f"of {len(above)}" in line for line in lines)
 
 
-def test_a_line_names_the_release_date_and_institutions():
-    repo, entry, upvotes, stars = _pair("o/read-not-starred", 60, 1)
+def test_a_line_names_dates_and_institutions():
+    repo, entry, upvotes, stars = _pair("o/few-stars", 60, 1)
     entry["institutions"] = ["Keep, Beijing, China", "Peking University"]
+    entry["repository_created"] = "2025-09-22"
 
     item = next(
         line
         for line in disagreement_lines([*PAIRS[:-2], (repo, entry, upvotes, stars)], 0)
-        if "o/read-not-starred" in line
+        if "o/few-stars" in line
     )
 
     assert "2026-12-01" in item and "T05:00" not in item
+    assert "2025-09-22" in item
     assert "Keep, Beijing, China; Peking University" in item
 
 
-def test_the_expected_star_count_is_never_negative():
+def test_the_predicted_star_count_is_never_negative():
     # Stars below upvotes everywhere give the line a negative intercept, so at
-    # zero upvotes it would expect fewer than zero stars.
+    # zero upvotes it would predict fewer than zero stars.
     pairs = [_pair("o/none", 0, 0), *(_pair(f"o/p{u}", u, u // 3) for u in (2, 5, 9, 20, 40, 80))]
-    xs = [math.log1p(upvotes) for _, _, upvotes, _ in pairs]
-    ys = [math.log1p(stars) for _, _, _, stars in pairs]
-    assert statistics.linear_regression(xs, ys).intercept < 0
 
-    item = next(line for line in disagreement_lines(pairs, 0) if "o/none" in line)
+    intercept, _, below, on, above = fit_disagreements(pairs)
 
-    assert "expects -" not in item
+    assert intercept < 0
+    assert all(row[1] >= 0 for row in below + on + above)
 
 
-def test_too_few_or_identical_pairs_say_why_instead_of_failing():
-    assert len(disagreement_lines(PAIRS[:2], 10)) == 1
-    same_upvotes = [_pair(f"o/r{i}", 7, i) for i in range(4)]
-    assert len(disagreement_lines(same_upvotes, 10)) == 1
+@pytest.mark.parametrize(
+    "pairs",
+    [PAIRS[:2], [_pair(f"o/r{i}", 7, i) for i in range(4)]],
+    ids=["too-few-pairs", "one-upvote-count"],
+)
+def test_no_line_gives_a_reason_instead_of_failing(pairs):
+    with pytest.raises(ValueError):
+        fit_disagreements(pairs)
+    assert len(disagreement_lines(pairs, 10)) == 1

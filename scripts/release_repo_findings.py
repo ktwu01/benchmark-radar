@@ -9,8 +9,10 @@ disappear, and how far the two attention signals agree.
 With --disagreements it also lists where the two signals disagree most (#1134):
 the repositories furthest below and above a least-squares line of log(1 + stars)
 on log(1 + Hugging Face paper upvotes), fitted to the same pairs as the
-correlation. Below the line are paper-first benchmarks (read, not yet starred);
-above it are repo-first ones (starred, with few paper upvotes).
+correlation. Below the line are paper-first benchmarks (fewer stars than their
+paper's upvotes predict); above it are repo-first ones (more stars than that).
+Both counts are cumulative, and a repository can be older than its paper, so a
+gap describes the two totals, not where the attention came from.
 
 Every figure is a description of the Latest releases cohort on the date the
 repository facts were retrieved, not a quality judgement of any benchmark.
@@ -55,42 +57,58 @@ def _pearson_log(pairs: list[tuple[float, float]]) -> float | None:
     return cov / var if var else None
 
 
-def disagreement_lines(attention: list[tuple[str, dict, int, int]], limit: int) -> list[str]:
-    """Rank (repo, entry, upvotes, stars) by distance from the log-log fit.
+ON_LINE = 1e-9  # a residual this close to zero is on the line, not on either side
 
-    The two lists show the ``limit`` largest gaps on each side (all of them
-    when ``limit`` is 0) and say how many repositories each side holds.
+
+def fit_disagreements(attention: list[tuple[str, dict, int, int]]) -> tuple:
+    """Fit log(1 + stars) on log(1 + upvotes) and split the pairs by side.
+
+    Takes (repo, entry, upvotes, stars) and returns (intercept, slope, below,
+    on, above). Each row is (residual, expected stars, repo, entry, upvotes,
+    stars); below and above are sorted largest gap first, so every pair is in
+    exactly one of the three lists. Raises ValueError when no line can be fitted.
     """
     if len(attention) < 3:
-        return ["Disagreements: not enough pairs to fit a line."]
+        raise ValueError("not enough pairs to fit a line.")
     xs = [math.log1p(upvotes) for _, _, upvotes, _ in attention]
     ys = [math.log1p(stars) for _, _, _, stars in attention]
     try:
         slope, intercept = statistics.linear_regression(xs, ys)
     except statistics.StatisticsError:
-        return ["Disagreements: every pair has the same upvote count, so no line can be fitted."]
-    ranked = sorted(
-        (
-            (y - (intercept + slope * x), intercept + slope * x, repo, entry, upvotes, stars)
-            for (repo, entry, upvotes, stars), x, y in zip(attention, xs, ys, strict=True)
-        ),
-        key=lambda row: (row[0], row[2]),
-    )
-    below = [row for row in ranked if row[0] < 0]
-    above = sorted((row for row in ranked if row[0] > 0), key=lambda row: (-row[0], row[2]))
+        raise ValueError(
+            "every pair has the same upvote count, so no line can be fitted."
+        ) from None
+    rows = []
+    for (repo, entry, upvotes, stars), x, y in zip(attention, xs, ys, strict=True):
+        fitted = intercept + slope * x
+        # A line with a negative intercept predicts fewer than zero stars at zero
+        # upvotes; nobody can have fewer than zero, so the prediction shows zero.
+        rows.append((y - fitted, max(math.expm1(fitted), 0.0), repo, entry, upvotes, stars))
+    below = sorted((row for row in rows if row[0] < -ON_LINE), key=lambda row: (row[0], row[2]))
+    above = sorted((row for row in rows if row[0] > ON_LINE), key=lambda row: (-row[0], row[2]))
+    on = sorted((row for row in rows if abs(row[0]) <= ON_LINE), key=lambda row: row[2])
+    return intercept, slope, below, on, above
+
+
+def disagreement_lines(attention: list[tuple[str, dict, int, int]], limit: int) -> list[str]:
+    """Describe the pairs furthest from the line, ``limit`` per side (0: all)."""
+    try:
+        intercept, slope, below, on, above = fit_disagreements(attention)
+    except ValueError as reason:
+        return [f"Disagreements: {reason}"]
 
     def line(row: tuple) -> str:
-        _, fitted, repo, entry, upvotes, stars = row
-        # A line with a negative intercept expects fewer than zero stars at zero
-        # upvotes; nobody can have fewer than zero, so show zero.
-        expected = max(math.expm1(fitted), 0.0)
+        residual, expected, repo, entry, upvotes, stars = row
+        created = entry.get("repository_created")
         # The board keeps a paper's first three institutions; names can contain
         # commas ("Keep, Beijing, China"), so they are joined with semicolons.
         institutions = "; ".join(entry.get("institutions") or []) or "none recorded"
         return (
-            f"  - {entry['name']} (github.com/{repo}), released "
-            f"{str(entry['release_date'])[:10]}: {upvotes} upvote{'' if upvotes == 1 else 's'}, "
-            f"{stars}★ where the line expects {expected:.0f}★. "
+            f"  - {entry['name']} (github.com/{repo}"
+            + (f", created {str(created)[:10]}" if created else "")
+            + f"), released {str(entry['release_date'])[:10]}: "
+            f"{upvotes} upvote{'' if upvotes == 1 else 's'}, {stars}★; the line predicts "
+            f"{expected:.0f}★ (log gap {residual:+.2f}). "
             f"Institutions shown on Latest releases: {institutions}."
         )
 
@@ -98,12 +116,27 @@ def disagreement_lines(attention: list[tuple[str, dict, int, int]], limit: int) 
         shown = rows if limit == 0 else rows[:limit]
         return [f"{title}: {len(shown)} of {len(rows)} shown."] + [line(row) for row in shown]
 
-    return [
-        f"Fit over {len(attention)} pairs: log(1 + stars) = {intercept:.2f} "
-        f"{'-' if slope < 0 else '+'} {abs(slope):.2f} × log(1 + upvotes).",
-        *section("Paper-first (fewer stars than the line expects), largest gap first", below),
-        *section("Repo-first (more stars than the line expects), largest gap first", above),
+    lines = [
+        f"Fit over {len(below) + len(on) + len(above)} pairs: log(1 + stars) = {intercept:.2f} "
+        f"{'-' if slope < 0 else '+'} {abs(slope):.2f} × log(1 + upvotes); "
+        f"{len(below)} below the line, {len(above)} above it, {len(on)} on it.",
+        "Stars are each repository's total on the date its facts were retrieved, including "
+        "any from before the paper; upvotes are the paper's total on the last day a snapshot "
+        "recorded them.",
+        *section(
+            "Paper-first: fewer stars than the line predicts from the paper's upvotes, "
+            "largest gap first",
+            below,
+        ),
+        *section(
+            "Repo-first: more stars than the line predicts from the paper's upvotes, "
+            "largest gap first",
+            above,
+        ),
     ]
+    if on:
+        lines += section("On the line: as many stars as it predicts", on)
+    return lines
 
 
 def findings(window: str, snapshot_dir: Path, disagreements: int | None = None) -> list[str]:
@@ -144,7 +177,9 @@ def findings(window: str, snapshot_dir: Path, disagreements: int | None = None) 
             (top_inst if in_top else other_inst).append(value)
         upvotes = (entry["components"].get("hf_paper_upvotes") or {}).get("value")
         if upvotes is not None:
-            attention.append((repo, entry, upvotes, value))
+            # The creation date shows when a repository is older than its paper.
+            dated = {**entry, "repository_created": row.get("created_at")}
+            attention.append((repo, dated, upvotes, value))
 
     sizes = sorted(row["size_kb"] for row in checked.values())
     one_day = sum(row.get("pushed_at") == row.get("created_at") for row in checked.values())
