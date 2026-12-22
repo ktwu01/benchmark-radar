@@ -1,7 +1,7 @@
 <div align="left">
 <!-- Trust row (issue #553): only badges whose target page works. The OpenSSF
-Scorecard badge stays out until the Scorecard API publishes a result for this
-repository, and the Best Practices badge until the project is registered. -->
+Best Practices badge stays out until the project is registered. -->
+  <a href="https://scorecard.dev/viewer/?uri=github.com/ktwu01/benchmark-radar"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/ktwu01/benchmark-radar/badge"></a>
   <a href="https://github.com/ktwu01/benchmark-radar/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ktwu01/benchmark-radar/actions/workflows/ci.yml/badge.svg"></a>
 
 [中文](README.zh-CN.md)
