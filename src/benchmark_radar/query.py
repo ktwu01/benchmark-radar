@@ -1791,6 +1791,12 @@ class QueryService:
                 code="invalid_scope",
                 status=400,
             )
+        if direction is not None and scope == "radar":
+            raise QueryError(
+                "direction applies to catalog records only; use a topic radar for Radar records",
+                code="invalid_filter",
+                status=400,
+            )
         if limit < 1 or limit > 200:
             raise QueryError(
                 "limit must be between 1 and 200",

@@ -21,6 +21,7 @@ Catalog records and Radar observations are never summed into one count.
 
 from __future__ import annotations
 
+import calendar
 import json
 import os
 import re
@@ -38,7 +39,7 @@ from .catalog import artifact_identifier
 from .corpus import observation_identity
 from .feed import ATOM_NAMESPACE, SITE_URL
 from .rubric import hide_copies_of_present_originals
-from .zenodo_versions import VersionMap, annotate_deposits
+from .zenodo_versions import VersionMap, annotate_deposits, own_zenodo_record
 
 TOPIC_RADAR_SCHEMA_VERSION = 1
 DEFAULT_DIRECTION_FEEDS_DIR = Path("site/feeds/directions")
@@ -46,9 +47,16 @@ DEFAULT_WINDOW_DAYS = 30
 DEFAULT_LIMIT = 50
 RADAR_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 _ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
-_ARXIV_ID_RE = re.compile(r"^(\d{2})(\d{2})\.\d{4,5}")
+_ARXIV_ANCHOR_RE = re.compile(r"^arxiv:(\d{2})(\d{2})\.")
+# Sources whose records are papers, so an arXiv link on one is the paper itself.
+_PAPER_SOURCES = frozenset(
+    {"arXiv", "DataCite", "Hugging Face Papers", "OpenAlex", "Semantic Scholar", "XBsleepy"}
+)
 # A paper submitted on the last day of a month is announced early in the next.
 _ARXIV_ANNOUNCEMENT_LAG = timedelta(days=4)
+# Zenodo numbers a deposit and its first version together. Of the deposits seen
+# from 2026-11-22 to 2026-12-21, all but one were at most 3 or at least 100 apart.
+_ZENODO_LATER_VERSION_GAP = 100
 _RADAR_FRESHNESS = ("newly_published", "older_newly_added", "updated", "date_unverified")
 _WORD_BOUNDARY_CACHE: dict[str, re.Pattern[str]] = {}
 
@@ -133,45 +141,79 @@ def classify_catalog_freshness(
 
 
 def _arxiv_month(item: dict[str, Any]) -> str | None:
-    """The month a paper was first submitted, as its identifier states it."""
-    match = _ARXIV_ID_RE.match(str(item.get("source_id") or ""))
-    return f"20{match.group(1)}-{match.group(2)}" if match else None
+    """The month a paper was first submitted, as its arXiv identifier states it."""
+    if item.get("source") not in _PAPER_SOURCES:
+        return None
+    months = [
+        f"20{match.group(1)}-{match.group(2)}"
+        for anchor in _radar_anchors(item)
+        if (match := _ARXIV_ANCHOR_RE.match(anchor))
+    ]
+    return min(months, default=None)
 
 
-def _is_arxiv_replacement(item: dict[str, Any]) -> bool:
-    """arXiv announced a new version, so the stored date is not the paper's own.
+def _is_after_month(item: dict[str, Any], month: str | None) -> bool:
+    """The item is dated after the month its paper was submitted in."""
+    dated = _parse_iso_date(item.get("published_at"))
+    if month is None or dated is None:
+        return False
+    return (dated - _ARXIV_ANNOUNCEMENT_LAG).isoformat()[:7] > month
 
-    The connector labels only some of these "updated". The others are found by
-    their identifier: its month is over before the paper was announced.
+
+def _is_later_deposit_version(item: dict[str, Any]) -> bool:
+    """The item is a new version of a Zenodo deposit that already existed."""
+    deposit = str(item.get("record_identity") or "").removeprefix("zenodo-deposit:")
+    record = own_zenodo_record(item)
+    if not (deposit.isdigit() and record):
+        return False
+    return int(record) - int(deposit) >= _ZENODO_LATER_VERSION_GAP
+
+
+def _is_new_version(item: dict[str, Any]) -> bool:
+    """The item announces a new version of something published earlier.
+
+    The connectors label only some of these "updated", so the identifier decides.
     """
-    if item.get("source") != "arXiv":
-        return False
-    if item.get("event_kind") == "updated":
+    source = item.get("source")
+    if source == "arXiv" and item.get("event_kind") == "updated":
         return True
-    month, announced = _arxiv_month(item), _parse_iso_date(item.get("published_at"))
-    if month is None or announced is None:
-        return False
-    return (announced - _ARXIV_ANNOUNCEMENT_LAG).isoformat()[:7] > month
+    if source in {"arXiv", "Hugging Face Papers"}:
+        return _is_after_month(item, _arxiv_month(item))
+    return _is_later_deposit_version(item)
 
 
 def _publication_date(item: dict[str, Any]) -> str | None:
     """The item's publication date, or None when ``published_at`` holds another date.
 
-    For a new version of an arXiv paper only the month is known.
+    A date, or only a month when the arXiv identifier is all that states one.
     """
     source = item.get("source")
+    month = _arxiv_month(item)
+    if month and (_is_after_month(item, month) or _is_new_version(item)):
+        return month
+    # DataCite's date is when the DOI was registered.
+    if source == "DataCite":
+        return month
     # Kaggle's list gives only the last update, which fills both date fields.
     if source == "Kaggle Dataset":
         return None
-    if _is_arxiv_replacement(item):
-        return _arxiv_month(item)
     # Until 2026-08-26 these two stored the last change here, and no updated_at.
     if source in {"GitHub", "Hugging Face"} and not item.get("updated_at"):
         return None
     # A deposit dated by its creation, as its own date was unusable (#1016).
     if str(item.get("published_basis") or "").strip().casefold() == "created":
         return None
+    if _is_new_version(item):
+        return None
     return item.get("published_at") if _parse_iso_date(item.get("published_at")) else None
+
+
+def _latest_publication_day(value: str | None) -> date | None:
+    """The day of a publication date, or the last day of a month."""
+    if value and re.fullmatch(r"\d{4}-\d{2}", value):
+        year, month = int(value[:4]), int(value[5:])
+        return date(year, month, calendar.monthrange(year, month)[1])
+    return _parse_iso_date(value)
 
 
 def classify_radar_freshness(
@@ -184,7 +226,7 @@ def classify_radar_freshness(
     """Distinguish newly published releases, older newly added items, and updates."""
     if revised:
         return "updated"
-    published = _parse_iso_date(published_at)
+    published = _latest_publication_day(published_at)
     if published is None:
         return "date_unverified"
     if (first_seen_date - published).days < window_days:
@@ -290,9 +332,23 @@ class _RadarRecord:
     snapshot_date: date
     stamp: tuple[datetime, str] | None
     # The source's own time of the latest revision since Radar first saw the
-    # record, or None. A paper first seen as an arXiv replacement has one too.
+    # record, or None. A record first seen as a new version has one too.
     revised_at: str | None
     published_at: str | None
+
+    @classmethod
+    def first(cls, key: str, items: list[dict[str, Any]], snapshot_date: date) -> _RadarRecord:
+        item = _latest_version(items)
+        stamp = _source_stamp(item)
+        return cls(
+            key=key,
+            item=item,
+            first_seen=min(_first_seen(row, snapshot_date) for row in items),
+            snapshot_date=snapshot_date,
+            stamp=stamp,
+            revised_at=stamp[1] if stamp and _is_new_version(item) else None,
+            published_at=_earliest_publication(items),
+        )
 
     @property
     def event_date(self) -> str:
@@ -300,31 +356,46 @@ class _RadarRecord:
         first_seen = self.first_seen.isoformat()
         return max(self.revised_at or first_seen, first_seen)
 
-    def see(self, item: dict[str, Any], snapshot_date: date) -> None:
-        """Add a later sighting.
+    def see(self, items: list[dict[str, Any]], snapshot_date: date) -> None:
+        """Add a later day's sighting.
 
         Only a later source time makes it a revision. The source's label does
         not: Hugging Face calls an unchanged repository "released" one day and
         "updated" the next, Zenodo calls almost every new deposit "updated",
         and Kaggle calls each revision "discovered".
         """
+        item = _latest_version(items)
         stamp = _source_stamp(item)
         older = bool(stamp and self.stamp and stamp[0] < self.stamp[0])
         if stamp and self.stamp and stamp[0] > self.stamp[0]:
             self.revised_at = stamp[1]
         if stamp and not older:
             self.stamp = stamp
-        published = _publication_date(item)
-        if published:
-            # The earliest one, but a full date says more than a month.
-            self.published_at = min(
-                (self.published_at or published, published),
-                key=lambda value: (_parse_iso_date(value) is None, value),
-            )
-        self.first_seen = min(self.first_seen, _first_seen(item, snapshot_date))
+        self.published_at = _earliest_publication(items, self.published_at)
+        self.first_seen = min(self.first_seen, *(_first_seen(row, snapshot_date) for row in items))
         self.snapshot_date = snapshot_date
         if not older:  # An older version of a deposit does not replace a newer one.
             self.item = item
+
+
+def _latest_version(items: list[dict[str, Any]]) -> dict[str, Any]:
+    """The newest of one record's rows in a snapshot, whatever order they are in."""
+
+    def rank(item: dict[str, Any]) -> tuple[datetime, str, str]:
+        stamp = _source_stamp(item)
+        return (
+            stamp[0] if stamp else datetime.min.replace(tzinfo=UTC),
+            str(item.get("source")),
+            str(item.get("source_id")),
+        )
+
+    return max(items, key=rank)
+
+
+def _earliest_publication(items: list[dict[str, Any]], known: str | None = None) -> str | None:
+    dates = [value for value in (known, *map(_publication_date, items)) if value]
+    # A full date says more than a month.
+    return min(dates, key=lambda value: (_parse_iso_date(value) is None, value), default=None)
 
 
 def _catalog_as_of_date(index_payload: dict[str, Any], snapshots: Sequence[dict[str, Any]]) -> date:
@@ -382,21 +453,14 @@ def _radar_records(
         snap_date = _parse_iso_date(snapshot.get("date"))
         if snap_date is None:
             continue
+        sightings: dict[str, list[dict[str, Any]]] = {}
         for item in snapshot["evidence_items"]:
-            key = _radar_key(item)
+            sightings.setdefault(_radar_key(item), []).append(item)
+        for key, items in sightings.items():
             if key in records:
-                records[key].see(item, snap_date)
-                continue
-            stamp = _source_stamp(item)
-            records[key] = _RadarRecord(
-                key=key,
-                item=item,
-                first_seen=_first_seen(item, snap_date),
-                snapshot_date=snap_date,
-                stamp=stamp,
-                revised_at=stamp[1] if stamp and _is_arxiv_replacement(item) else None,
-                published_at=_publication_date(item),
-            )
+                records[key].see(items, snap_date)
+            else:
+                records[key] = _RadarRecord.first(key, items, snap_date)
     return [
         (record, _radar_anchors(record.item))
         for record in records.values()

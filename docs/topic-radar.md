@@ -14,6 +14,8 @@ benchmark-radar search "vulnerability" --direction cybersecurity
 benchmark-radar search "reverse engineering" --direction cybersecurity --json
 ```
 
+`--direction` filters catalog records. Radar records have no direction, so `--scope radar` rejects it and `--scope all` returns catalog records only; use a topic radar (below) for Radar updates.
+
 ### 2. Subscribe to the cybersecurity RSS feed
 
 Every Library direction publishes a deterministic RSS 2.0 feed at:
@@ -84,10 +86,10 @@ Catalog records and daily Radar observations are reported in separate sections a
 | `catalog` | `release_date_unknown` | No verified `released` date is recorded. |
 | Radar sections | `newly_published` | First seen within the window, with a publication date less than one window before that day. |
 | Radar sections | `older_newly_added` | First seen within the window, but published earlier than that. |
-| Radar sections | `updated` | The source changed the record after Radar first saw it, or Radar first saw it as a new version of an older arXiv paper. `revised_at` is the time the source gives for that change. |
-| Radar sections | `date_unverified` | No verified publication date, so `published_at` is empty. This includes deposits dated only by their creation, and Kaggle datasets, whose listing gives only the last update. |
+| Radar sections | `updated` | The source changed the record after Radar first saw it, or Radar first saw it as a new version of an older arXiv paper or Zenodo deposit. `revised_at` is the time the source gives for that change. |
+| Radar sections | `date_unverified` | No verified publication date, so `published_at` is empty. This includes deposits dated only by their creation, DataCite records, whose date is the DOI registration, and Kaggle datasets, whose listing gives only the last update. |
 
-A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same version again is not an event, even if the source then labels it differently. `published_at` is the earliest publication date any sighting gave; the date of an arXiv replacement is not one. For a paper seen only through a new version, `published_at` is the month in its arXiv identifier, such as `2026-08`.
+A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same version again is not an event, even if the source then labels it differently. `published_at` is the earliest publication date any sighting gave; the date of a new version is not one. For an arXiv paper seen only through a new version, `published_at` is the month in its arXiv identifier, such as `2026-08`.
 
 ## What a subtopic term does
 

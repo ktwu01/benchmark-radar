@@ -492,44 +492,135 @@ def test_a_record_is_updated_only_when_its_source_time_moves(
     assert (guid != earlier_guid) is announced_again
 
 
-def test_an_older_arxiv_paper_is_not_newly_published() -> None:
-    # HarnessOpt-Bench: discovered in August, then a December announcement of a
-    # new version that the connector labelled "released". The second paper was
-    # submitted on the last day of a month and announced on the next day.
-    def paper(arxiv_id: str, announced: str, discovered: str) -> dict:
-        return {
-            "source": "arXiv",
-            "source_id": arxiv_id,
-            "title": f"Harness paper {arxiv_id}",
-            "url": f"https://arxiv.org/abs/{arxiv_id}",
-            "event_kind": "released",
-            "published_at": announced,
-            "updated_at": announced,
-            "discovered_at": discovered,
-        }
+def _zenodo(record: int, concept: int, published: str) -> dict:
+    doi = "https://doi.org/10.5281/zenodo."
+    return {
+        "source": "Zenodo",
+        "source_id": str(record),
+        "title": "Harness deposit",
+        "url": f"https://zenodo.org/records/{record}",
+        "event_kind": "updated",
+        "published_at": published,
+        "published_basis": "publication_date",
+        "updated_at": published,
+        "version_of": {f"{doi}{record}": f"{doi}{concept}"},
+    }
 
+
+def _paper(source: str, arxiv_id: str, published: str, **extra: str) -> dict:
+    link = f"https://arxiv.org/abs/{arxiv_id}"
+    return {
+        "source": source,
+        "source_id": arxiv_id,
+        "title": "Harness paper",
+        "url": link if source == "arXiv" else f"https://example.org/{arxiv_id}",
+        "artifact_urls": [link],
+        "event_kind": "released",
+        "published_at": published,
+        "updated_at": published,
+        **extra,
+    }
+
+
+def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
     payload = build_topic_radar(
         {"benchmarks": []},
-        _history(
-            {
-                "2026-12-03": [
-                    paper("2608.06301", "2026-12-02T05:00:00Z", "2026-08-07T09:00:00Z"),
-                    paper("2611.30001", "2026-12-01T05:00:00Z", "2026-12-03T09:00:00Z"),
-                ]
-            }
-        ),
+        _history(days),
         catalog_anchors={},
         directions=["agentic-coding"],
         terms=["harness"],
     )
-    fields = ("freshness", "published_at", "first_seen_date", "event_date")
-    assert {
-        item["source_id"]: tuple(item[field] for field in fields)
-        for item in payload["radar_direction_not_assigned"]["items"]
-    } == {
-        "2608.06301": ("updated", "2026-08", "2026-08-07", "2026-12-02T05:00:00Z"),
-        "2611.30001": ("newly_published", "2026-12-01T05:00:00Z", "2026-12-03", "2026-12-03"),
-    }
+    [entry] = payload["radar_direction_not_assigned"]["items"]
+    guid = ET.fromstring(render_topic_radar_rss(payload)).findtext("./channel/item/guid")
+    return entry, guid
+
+
+# What each source's date means for a record first seen on 2026-12-05.
+@pytest.mark.parametrize(
+    ("item", "freshness", "published_at", "first_seen"),
+    [
+        pytest.param(  # HarnessOpt-Bench: found in August, a new version in December.
+            _paper(
+                "arXiv", "2608.06301", "2026-12-02T05:00:00Z", discovered_at="2026-08-07T09:00:00Z"
+            ),
+            "updated",
+            "2026-08",
+            "2026-08-07",
+            id="arxiv-new-version-labelled-released",
+        ),
+        pytest.param(  # Submitted on the last day of a month, announced on the next.
+            _paper("arXiv", "2611.30001", "2026-12-01T05:00:00Z"),
+            "newly_published",
+            "2026-12-01T05:00:00Z",
+            "2026-12-05",
+            id="arxiv-month-end",
+        ),
+        pytest.param(  # OcuBench: published 2026-10-07, revised on 2026-11-21.
+            _paper("Hugging Face Papers", "2610.10703", "2026-11-21T09:00:00Z"),
+            "updated",
+            "2026-10",
+            "2026-12-05",
+            id="hugging-face-papers-revision",
+        ),
+        pytest.param(  # The journal version of a paper that is a year older.
+            _paper("Semantic Scholar", "2512.01234", "2026-12-04T00:00:00Z"),
+            "older_newly_added",
+            "2025-12",
+            "2026-12-05",
+            id="journal-version",
+        ),
+        pytest.param(
+            {
+                "source": "DataCite",
+                "source_id": "10.1234/old",
+                "title": "Harness dataset",
+                "url": "https://doi.org/10.1234/old",
+                "event_kind": "released",
+                "published_at": "2026-12-04T00:00:00Z",
+                "updated_at": "2026-12-04T00:00:00Z",
+            },
+            "date_unverified",
+            None,
+            "2026-12-05",
+            id="doi-registration",
+        ),
+        pytest.param(
+            _zenodo(99000001, 99000000, "2026-12-04T00:00:00Z"),
+            "newly_published",
+            "2026-12-04T00:00:00Z",
+            "2026-12-05",
+            id="first-version-of-a-deposit",
+        ),
+        pytest.param(
+            _zenodo(99000001, 98000000, "2026-12-04T00:00:00Z"),
+            "updated",
+            None,
+            "2026-12-05",
+            id="later-version-of-a-deposit",
+        ),
+    ],
+)
+def test_only_a_first_publication_is_newly_published(
+    item: dict, freshness: str, published_at: str | None, first_seen: str
+) -> None:
+    entry, _ = _only_entry({"2026-12-05": [item]})
+    assert (entry["freshness"], entry["published_at"], entry["first_seen_date"]) == (
+        freshness,
+        published_at,
+        first_seen,
+    )
+
+
+def test_two_versions_in_one_snapshot_read_the_same_in_any_order() -> None:
+    # As records 23638189 and 23646908 of one deposit did on 2026-10-25. The ids here
+    # are not real, so the committed version map says nothing about them.
+    first = _zenodo(99000001, 99000000, "2026-12-03T00:00:00Z")
+    second = _zenodo(99000005, 99000000, "2026-12-04T00:00:00Z")
+    forward = _only_entry({"2026-12-05": [first, second]})
+    assert forward == _only_entry({"2026-12-05": [second, first]})
+    entry, _ = forward
+    assert entry["source_id"] == "99000005"
+    assert (entry["freshness"], entry["revised_at"]) == ("newly_published", None)
 
 
 def test_a_date_that_is_not_the_publication_date_is_not_shown_as_one() -> None:
@@ -850,6 +941,13 @@ def test_write_direction_feeds_is_deterministic_and_valid_rss(tmp_path: Path) ->
     assert published is not None
     assert published.get("href").endswith("/feeds/directions/cybersecurity.xml")
     assert ET.fromstring(refined_xml).find(self_link) is None
+
+
+def test_a_direction_cannot_filter_radar_records(tmp_path: Path) -> None:
+    paths, _, _ = _sample_fixture(tmp_path)
+    with pytest.raises(QueryError) as error:
+        QueryService(paths).search("vulnerability", scope="radar", direction="cybersecurity")
+    assert error.value.code == "invalid_filter"
 
 
 def test_a_detail_shard_of_another_benchmark_is_rejected(tmp_path: Path) -> None:
