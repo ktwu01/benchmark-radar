@@ -121,10 +121,10 @@ def classify_catalog_freshness(
     released = _parse_iso_date(record.get("released"))
     if released is None:
         return "release_date_unknown"
-    if (as_of_date - released).days <= window_days:
+    if (as_of_date - released).days < window_days:
         return "newly_published"
     collected = _parse_iso_date(record.get("collected_at"))
-    if collected is not None and (as_of_date - collected).days <= window_days:
+    if collected is not None and (as_of_date - collected).days < window_days:
         return "older_recently_collected"
     return "established"
 
@@ -164,7 +164,7 @@ def classify_radar_freshness(
     published = _parse_iso_date(published_at)
     if published is None:
         return "date_unverified"
-    if (first_seen_date - published).days <= window_days:
+    if (first_seen_date - published).days < window_days:
         return "newly_published"
     return "older_newly_added"
 
@@ -319,7 +319,8 @@ def taxonomy_directions(index_payload: dict[str, Any]) -> dict[str, dict[str, An
 
 
 def _window_start(as_of_date: date, days: int) -> date:
-    return as_of_date - timedelta(days=min(days, (as_of_date - date.min).days))
+    """First day of a window of ``days`` dates ending today, as the Library counts them."""
+    return as_of_date - timedelta(days=min(days - 1, (as_of_date - date.min).days))
 
 
 def _radar_records(

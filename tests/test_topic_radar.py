@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import threading
 import urllib.request
@@ -538,8 +539,8 @@ def test_an_unchanged_sighting_is_not_recent_activity() -> None:
         )
         return payload["radar_direction_not_assigned"]["total_matching"]
 
-    assert total(30) == 0  # The window opens on 2026-11-21.
-    assert total(31) == 1
+    assert total(31) == 0  # 31 dates open on 2026-11-21.
+    assert total(32) == 1
     assert total(10**9) == 1
 
 
@@ -658,6 +659,48 @@ def test_search_direction_and_topic_radar_parity_between_service_and_http(tmp_pa
     with pytest.raises(QueryError) as exc_info:
         service.topic_radar(directions=["unknown-dir"])
     assert exc_info.value.code == "invalid_direction"
+
+
+def test_a_window_counts_the_same_days_as_the_library() -> None:
+    # As in library_directions.direction_focus_records: a release is new while its age
+    # in days is below the window length.
+    as_of = date(2026, 12, 21)
+    for released, days, expected in (
+        ("2026-11-08", 44, "newly_published"),
+        ("2026-11-07", 44, "established"),
+        ("2026-12-21", 1, "newly_published"),
+    ):
+        status = classify_catalog_freshness(
+            {"released": released}, as_of_date=as_of, window_days=days
+        )
+        assert status == expected, (released, days)
+
+
+def test_exported_rss_is_utf8_whatever_stdout_uses(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    paths, _, _ = _sample_fixture(tmp_path)
+    redirected = io.BytesIO()
+    monkeypatch.setattr("sys.stdout", io.TextIOWrapper(redirected, encoding="cp1252"))
+    code = run_query_cli(
+        [
+            "watch",
+            "run",
+            "--direction",
+            "cybersecurity",
+            "--rss",
+            "--data-dir",
+            str(tmp_path / "home"),
+            "--index",
+            str(paths.index),
+            "--shards",
+            str(paths.shards),
+            "--snapshots",
+            str(paths.snapshots),
+        ]
+    )
+    assert code == 0
+    assert "—" in ET.fromstring(redirected.getvalue()).findtext("./channel/title")
 
 
 def test_cli_watch_save_list_run_rss_and_delete(

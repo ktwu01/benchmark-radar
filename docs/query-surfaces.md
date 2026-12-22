@@ -91,8 +91,9 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   `GET /api/v1/topic-radar`) for reusable topic monitoring by Library direction
   and optional subtopic terms (issue #1591). Catalog benchmarks and recent Radar
   updates are returned in separate sections and never summed into one count;
-  every entry distinguishes newly published benchmarks from older benchmarks
-  newly added, recent updates, and records with unverified release dates. Saved
+  a Radar entry reads as newly published, older but newly added, updated, or
+  without a verified date. A catalog entry cannot say when it was added, because
+  the catalog records only when its source was last collected. Saved
   watch configurations live in the CLI user data directory and never enter
   `QueryService`. See `docs/topic-radar.md` for setup steps and the worked
   cybersecurity example.

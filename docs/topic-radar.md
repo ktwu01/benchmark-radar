@@ -28,7 +28,7 @@ For cybersecurity, subscribe directly to:
 https://benchmark-radar.org/feeds/directions/cybersecurity.xml
 ```
 
-A feed announces a Radar record once when Benchmark Radar first observes it, and once more for each update its source publishes. Observing the same unchanged record on a later day adds nothing.
+A feed lists each Radar record once, at its latest event: the day Benchmark Radar first observed it, or its source's latest update. A new event appears as a new entry in your reader, and observing the same unchanged record on a later day adds nothing. If a source updates a record twice between two daily builds, only the later update is listed. A feed holds the 50 latest Radar entries and 50 catalog entries, and says how many match in total.
 
 You can also click **RSS feed** next to **Follow this direction** on [/library/?dir=cybersecurity](https://benchmark-radar.org/library/?dir=cybersecurity). Each feed item states its layer (`Catalog` or `Radar`), its freshness status and its publication date when one is known. A Radar item also gives the day Benchmark Radar first observed it. A catalog item gives the day its source was last collected, because the catalog records no first-added date.
 
@@ -64,7 +64,7 @@ Manage saved radars with `benchmark-radar watch list` and `benchmark-radar watch
 benchmark-radar watch run --direction cybersecurity --term ctf --days 14
 ```
 
-Each section lists 50 entries by default and prints how many more match. `--limit` and `--days` have no upper bound, so passing the printed total lists every match.
+`--days 30` covers 30 dates, the latest data date included, as in the Library. Each section lists 50 entries by default and prints how many more match. `--limit` and `--days` have no upper bound, so passing the printed total lists every match.
 
 The same read-only contract is exposed over local HTTP (`benchmark-radar serve`) at:
 
@@ -82,7 +82,7 @@ Catalog records and daily Radar observations are reported in separate sections a
 | `catalog` | `older_recently_collected` | Original `released` date is older than the window, while `collected_at` is inside the window. The record is either new to the catalog or its source was refreshed: `collected_at` is the date of the source's last collection, and the catalog records no first-added date. |
 | `catalog` | `established` | Released before the window and not collected inside it, or with no collection date. |
 | `catalog` | `release_date_unknown` | No verified `released` date is recorded. |
-| Radar sections | `newly_published` | First seen within the window, with a publication date no more than one window before that day. |
+| Radar sections | `newly_published` | First seen within the window, with a publication date less than one window before that day. |
 | Radar sections | `older_newly_added` | First seen within the window, but published earlier than that. |
 | Radar sections | `updated` | The source changed the record after Radar first saw it, or Radar first saw it as a new version of an older arXiv paper. `revised_at` is the time the source gives for that change. |
 | Radar sections | `date_unverified` | No verified publication date, so `published_at` is empty. This includes deposits dated only by their creation, and Kaggle datasets, whose listing gives only the last update. |

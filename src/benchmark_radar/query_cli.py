@@ -562,6 +562,16 @@ def _radar_store(args: argparse.Namespace) -> SavedRadarStore:
     return SavedRadarStore(root)
 
 
+def _write_utf8(document: str) -> None:
+    """Write a document that declares UTF-8, whatever encoding stdout has.
+
+    Redirected to a file on Windows, stdout uses the system code page.
+    """
+    sys.stdout.flush()
+    sys.stdout.buffer.write(document.encode("utf-8"))
+    sys.stdout.buffer.flush()
+
+
 def _print_rest_of_section(section: dict[str, Any]) -> None:
     hidden = section["total_matching"] - section["count"]
     if hidden:
@@ -789,7 +799,7 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
                     payload["saved_radar"] = saved_config["name"]
                 if args.rss:
                     _warn_missing_sources(coverage_warning())
-                    print(render_topic_radar_rss(payload), end="")
+                    _write_utf8(render_topic_radar_rss(payload))
                     print(cite_reminder(), file=sys.stderr)
                     return 0
                 printer = _print_json if args.json else _print_topic_radar
