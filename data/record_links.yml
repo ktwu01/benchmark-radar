@@ -61,12 +61,14 @@ records:
 
   - source: Zenodo
     source_id: "24862646"
-    requested_by: "The author, Eleftherios C. Vamvakas, in the issue and in his reply there on 2026-12-17"
+    requested_by: "The author, Eleftherios C. Vamvakas, in the issue, in his reply there on 2026-12-17, and again on 2026-12-22"
     issue: 1502
     # The record's description as Zenodo serves it since the author's update of
-    # 2026-12-09 (API "updated" 2026-12-09T12:56:56Z), with its HTML entities
-    # decoded and cut where the crawler's clean_card_text cuts it. He asked for
-    # the record to be refreshed, not removed, and plans no further change.
+    # 2026-12-22 (API "updated" 2026-12-22T19:36:31Z), cut where the crawler's
+    # clean_card_text cuts it, then with its HTML entities decoded and its
+    # whitespace collapsed. He asked again on 2026-12-22 for the record to
+    # follow his latest description; the 2026-12-17 refresh carried the
+    # 2026-12-09 version. summary_was stays the text the sighting carries.
     summary_was: >-
       The methods and feasibility of practice of evidence-based transfusion
       medicine at both the clinical and policy levels have been the focus of
@@ -85,31 +87,29 @@ records:
     summary: >-
       Eleftherios C. Vamvakas — Research Summary, Policy Contributions &
       Academic Career Full Name & Citations: Eleftherios C. Vamvakas
-      (Eleftherios Christos Vamvakas, Eleftherios Vamvakas, E. C. Vamvakas),
-      MD, PhD, MPH, MPA (https://orcid.org/0009-0007-4153-5270) Overview &
-      Recognition Dr. Vamvakas' research focused on integrating and evaluating
-      the evidence on thecomposite risks of allogeneic blood transfusion to
-      support public-policy decision-making. It quantified andranked the
-      disparate risks of transfusion, so as to: Advocate the implementation of
-      interventions for enhancing blood safety in the order of the number of
-      transfusion-related deaths that each intervention is expected to prevent
-      ( Blood 2009;113:3406–17); and Base decisions on empirical evidence from
-      systematically appraised studies, to maximize the resulting safety
-      improvement and to dispel myths and resolve long-standing controversies
-      vis-à-vis measures to enhance blood safety ( Transf Med Rev
-      2004;18:267–78; Transfusion 2009;49:1037–42). Dr. Vamvakas has been
-      recognized with the Boerhaave Medal from Leiden University, appointed as
-      the Rita & Taft Schreiber Endowed Chair in Transfusion Medicine at
-      Cedars-Sinai Medical Center, and ranked among the top 0.4% of global
-      scientists in Cardiovascular System and Hematology (Career Data
-      2020-2026, Stanford University/Elsevier bibliometric registry).
-      Transfusion-Related Immunomodulation (TRIM), Red Blood Cell Storage &
-      Universal Leukoreduction His research evaluated the clinical impacts of
-      TRIM and the RBC storage lesion, frequently challenging assumptions
-      regarding the TRIM effects of non-white-blood-cell (WBC)-reduced RBCs
-      andlinking adverse outcomes like cancer recurrence or postoperative
-      bacterial infection to confounding variables ( Blood 2001;97:1180–95;
-      Blood Rev 2007;21:327–48; Transfusion 1995;35:760–8, 2010;50:600–10).
+      (Eleftherios Christos Vamvakas, Eleftherios Vamvakas, E. C. Vamvakas, E.
+      Vamvakas), MD, PhD, MPH, MPA (https://orcid.org/0009-0007-4153-5270)
+      Overview & Recognition Dr. Vamvakas' research focused on integrating and
+      evaluating the evidence on the composite risks of allogeneic blood
+      transfusion to support public-policy decision-making. It quantified and
+      ranked the disparate risks of transfusion, so as to: Advocate the
+      implementation of interventions for enhancing blood safety in the order of
+      the number of transfusion-related deaths that each intervention is
+      expected to prevent ( Blood 2009;113:3406–17); and Base decisions on
+      empirical evidence from systematically appraised studies, to maximize the
+      resulting safety improvement and to dispel myths and resolve long-standing
+      controversies vis-à-vis measures to enhance blood safety ( Transf Med Rev
+      2004;18:267–78; Transfusion 2009;49:1037–42). Dr. Eleftherios C. Vamvakas
+      has been recognized with the Boerhaave Medal from Leiden University and
+      appointed as the Rita & Taft Schreiber Endowed Chair in Transfusion
+      Medicine at Cedars-Sinai Medical Center. He is ranked among the top 0.37%
+      of global scientists in Cardiovascular System and Hematology (Career Data
+      2020-2026, Stanford University/Elsevier bibliometric registry ); and he is
+      listed by ScholarGPS as a 2024-2026 Highly Ranked Scholar - Lifetime
+      (defined as top 0.05% of scholars in the Specialty worldwide) in the
+      Specialty of Blood (0.004% in 2026), ranked #1 in Blood Transfusion
+      (0.0004%), #1 in White Blood Cell (0.003%), and #2 in Transfusion Medicine
+      (0.01%).
 
   - source: Hugging Face Papers
     source_id: "2610.22444"
