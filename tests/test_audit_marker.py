@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+from benchmark_radar.app_seeds import _score_browser_seed
 from benchmark_radar.catalog import BENCHMARK_SEARCH_FIELDS, benchmark_search_payload
 from benchmark_radar.site_pages import _audits_section
 
@@ -79,10 +80,13 @@ def test_audited_rows_show_their_count_and_unaudited_rows_show_nothing_extra():
     )
     assert plain["label"] is None
     for row in (one, two):
-        # The count is what the row adds, in both renderers.
+        # The count is what the row adds, in every renderer: Home, Library and
+        # Saturation.
         assert row["label"] in row["result"]
         assert row["label"] in row["library"]
+        assert row["label"] in row["saturation"]
         assert row["result"].replace(row["label"], "").rstrip(" ·") == plain["result"].rstrip(" ·")
+    assert all("audit" not in plain[view] for view in ("result", "library", "saturation"))
     assert one["label"] != two["label"]
     assert "2" in two["label"]
     # Nothing is added to a row without audits.
@@ -94,3 +98,24 @@ def test_the_library_marker_links_to_the_pages_audits_section():
     assert "/benchmarks/alpha/#audits" in row["libraryLinks"]
     section = _audits_section("Alpha", {"audits": [_audit(1)]})
     assert 'id="audits"' in section
+
+
+def test_saturations_seed_marks_audited_benchmarks_like_its_renderer():
+    # The seed readers see before scripts run carries the same marker (#1547).
+    def seed_facts(audit_count: int) -> str:
+        record = {
+            "slug": "alpha",
+            "key": "k:alpha",
+            "name": "Alpha",
+            "source": "model_reports",
+            "audit_count": audit_count,
+        }
+        html = "".join(_score_browser_seed({}, [record], 100).values())
+        return html.split('class="benchmark-result-facts">', 1)[1].split("</span>", 1)[0]
+
+    plain, one, two = seed_facts(0), seed_facts(1), seed_facts(2)
+    [row] = _rows([{"key": "k:alpha", "slug": "alpha", "name": "Alpha", "audit_count": 2}])
+    assert "audit" not in plain
+    assert one.startswith(plain) and two.startswith(plain)
+    assert one != two
+    assert two.endswith(row["label"])

@@ -6392,6 +6392,10 @@ function scoreBrowseResultRow(row) {
     element("span", { className: "benchmark-result-facts", text: [recordSourceLabel(row.record),
       row.date ? `${t(benchmarkDateLabel(row))} ${formatDate(row.date, { dateStyle: "medium" })}` : t("Date unknown"),
       matchesScoreCutoff(row.summary, 100) ? "" : t("No score reported"),
+      // Cited third-party findings, as on Home and Library rows (#1547).
+      row.record?.audit_count
+        ? metricLabel(row.record.audit_count, "independent audit", "independent audits")
+        : "",
       matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : matchedModel.date_precision === "measurement" ? "Measured" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
     ].filter(Boolean).join(" · ") }),
     state.benchmarkQuery ? benchmarkEvidenceBadges(record?.impact_counts) : null,
