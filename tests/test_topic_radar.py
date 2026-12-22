@@ -473,6 +473,17 @@ def test_a_dataset_and_a_space_of_one_name_stay_two_records() -> None:
             False,
             id="a-paper-listed-the-next-day-in-another-category",
         ),
+        pytest.param(  # As 2607.00711 on 2026-10-05, over a month after its last version.
+            "arXiv",
+            [
+                ("released", "2026-11-15T05:00:00Z", "2026-11-15T05:00:00Z"),
+                ("released", "2026-12-20T05:00:00Z", "2026-12-20T05:00:00Z"),
+            ],
+            "older_newly_added",
+            "2026-11-15T05:00:00Z",
+            False,
+            id="a-paper-listed-weeks-later-with-the-same-text",
+        ),
         pytest.param(  # 2611.25249: submitted, then dated by arXiv's listing.
             "XBsleepy",
             [
@@ -592,14 +603,12 @@ def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
 @pytest.mark.parametrize(
     ("item", "freshness", "published_at", "first_seen"),
     [
-        pytest.param(  # HarnessOpt-Bench: found in August, a new version in December.
-            _paper(
-                "arXiv", "2608.06301", "2026-12-02T05:00:00Z", discovered_at="2026-08-07T09:00:00Z"
-            ),
-            "updated",
-            "2026-08",
-            "2026-08-07",
-            id="arxiv-new-version-labelled-released",
+        pytest.param(  # RealICU: from May, with one version, and now in another category.
+            _paper("arXiv", "2605.13542", "2026-12-04T05:00:00Z"),
+            "older_newly_added",
+            "2026-05",
+            "2026-12-05",
+            id="arxiv-older-paper-listed-as-released",
         ),
         pytest.param(  # Submitted on the last day of a month, announced on the next.
             _paper("arXiv", "2611.30001", "2026-12-01T05:00:00Z"),
@@ -881,8 +890,8 @@ def test_a_hugging_face_date_after_the_paper_existed_is_a_later_version() -> Non
     }
 
 
-def test_an_old_arxiv_number_listed_as_released_is_a_later_version() -> None:
-    # 2609.03203: version 1 is from September 2, but Radar first saw a later version.
+def test_an_old_arxiv_number_listed_as_released_shows_only_its_month() -> None:
+    # 2609.03203: version 1 is from September 2, which this listing does not say.
     days = {
         "2026-09-04": [_paper("arXiv", "2609.04410", "2026-09-04T04:00:00Z")],
         "2026-09-22": [
@@ -904,7 +913,7 @@ def test_an_old_arxiv_number_listed_as_released_is_a_later_version() -> None:
         for item in items
     } == {
         "2609.04410": ("newly_published", "2026-09-04T04:00:00Z", None),
-        "2609.03203": ("updated", "2026-09", "2026-09-22T04:00:00Z"),
+        "2609.03203": ("newly_published", "2026-09", None),
         "2609.22212": ("newly_published", "2026-09-22T04:00:00Z", None),
     }
 

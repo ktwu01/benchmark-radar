@@ -12,6 +12,7 @@ Search the public catalog for `cybersecurity`, `security`, a subtopic such as `v
 
 - Web: [Benchmark Radar search](https://benchmark-radar.org/?q=cybersecurity)
 - CLI: `benchmark-radar search --query cybersecurity --limit 50`
+- To follow new and updated cybersecurity benchmarks by RSS or with a saved watch, see [Setting up a topic radar](topic-radar.md).
 - A working example is [CyberGym](https://benchmark-radar.org/benchmarks/cybergym/), which is an existing catalog record and is now shown alongside the backfilled records.
 
 The `security` domain is a discovery label, not a quality ranking. Each benchmark page retains its canonical source link and release date when the study supplied a complete `YYYY-MM-DD` date; partial or missing dates remain unset.

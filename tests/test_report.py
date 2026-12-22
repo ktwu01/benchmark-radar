@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 
 from benchmark_radar.models import RadarItem, RadarRun, SourceHealth
-from benchmark_radar.report import render_markdown
+from benchmark_radar.report import _published_detail, render_markdown
 
 
 def test_report_contains_evidence_and_health():
@@ -94,11 +94,7 @@ def test_report_labels_a_created_fallback_with_no_source_date():
 def test_report_labels_a_date_that_is_not_the_publication_day():
     fields = {"title": "Bench", "published_at": datetime(2024, 3, 1, tzinfo=UTC)}
     plain, activity, month = (
-        next(
-            line
-            for line in render_markdown(_run([_record(1, **fields, **basis)])).splitlines()
-            if "Published: " in line
-        )
+        _published_detail(_record(1, **fields, **basis))
         for basis in (
             {},
             {"published_basis": "activity"},

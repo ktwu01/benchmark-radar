@@ -184,8 +184,8 @@ def _is_later_deposit_version(item: dict[str, Any]) -> bool:
     return int(record) - int(deposit) >= _ZENODO_LATER_VERSION_GAP
 
 
-def _is_new_version(item: dict[str, Any], paper_published: str | None = None) -> bool:
-    """The item announces a new version of something published earlier.
+def _is_dated_later(item: dict[str, Any], paper_published: str | None = None) -> bool:
+    """The item's date is not that of the first version, which is older.
 
     The connectors label only some of these "updated", so the identifier decides,
     or an earlier date that Radar already has for the same paper.
@@ -207,6 +207,17 @@ def _is_new_version(item: dict[str, Any], paper_published: str | None = None) ->
     return _is_later_deposit_version(item)
 
 
+def _is_new_version(item: dict[str, Any], paper_published: str | None = None) -> bool:
+    """The item is shown to be a new version of something published earlier.
+
+    arXiv's feed lists an older paper as "released" for some new versions, but also
+    when it joins another category (2605.13542), so only the "updated" label is proof.
+    """
+    if item.get("source") == "arXiv":
+        return item.get("event_kind") == "updated"
+    return _is_dated_later(item, paper_published)
+
+
 def _same_text(item: dict[str, Any], other: dict[str, Any]) -> bool:
     return all(
         str(item.get(field) or "").split() == str(other.get(field) or "").split()
@@ -219,16 +230,17 @@ def _is_listed_again(
 ) -> bool:
     """The item is the version already seen, although its date is later.
 
-    arXiv lists a paper again the next day when it is added to another category,
-    under the same "released" label as a new paper and with the same text. Of the
-    562 such rows from 2026-07-29 to 2026-12-21 whose version could be told, 538
-    were no new version. XBsleepy takes over that listing date when its link does
-    not name a version.
+    arXiv lists a paper again when it is added to another category, under the same
+    "released" label as a new paper. Without a changed title or abstract nothing
+    tells such a listing from a new version. XBsleepy takes over that listing date
+    when its link does not name a version.
     """
     source = item.get("source")
     if source == "XBsleepy":
         return not _LATER_ARXIV_VERSION_RE.search(str(item.get("url") or ""))
-    if source in {"arXiv", "Hugging Face Papers"} and item.get("event_kind") != "updated":
+    if source == "arXiv":
+        return item.get("event_kind") != "updated" and _same_text(item, last_item)
+    if source == "Hugging Face Papers":
         return (stamp.date() - last_date).days <= 1 and _same_text(item, last_item)
     return False
 
@@ -242,7 +254,7 @@ def _publication_date(item: dict[str, Any]) -> str | None:
     month = _arxiv_month(item)
     if month and _is_after_month(item, month):
         return month
-    if source in {"arXiv", "Hugging Face Papers"} and _is_new_version(item):
+    if source in {"arXiv", "Hugging Face Papers"} and _is_dated_later(item):
         # The arXiv API, unlike the feed, dates the first version and the update apart.
         dated_apart = item.get("updated_at") not in {None, item.get("published_at")}
         return item["published_at"] if source == "arXiv" and dated_apart else month
