@@ -53,13 +53,13 @@ _LATER_ARXIV_VERSION_RE = re.compile(r"arxiv\.org/abs/\d{4}\.\d{4,5}v(?!1$)\d+$"
 _PAPER_SOURCES = frozenset(
     {"arXiv", "DataCite", "Hugging Face Papers", "OpenAlex", "Semantic Scholar", "XBsleepy"}
 )
+_PREPRINT_SOURCES = frozenset({"arXiv", "Hugging Face Papers", "XBsleepy"})
 # A paper submitted on the last day of a month is announced early in the next.
 _ARXIV_ANNOUNCEMENT_LAG = timedelta(days=4)
 # Zenodo numbers a deposit and its first version together. Of the deposits seen
 # from 2026-11-22 to 2026-12-21, all but one were at most 3 or at least 100 apart.
 _ZENODO_LATER_VERSION_GAP = 100
 _RADAR_FRESHNESS = ("newly_published", "older_newly_added", "updated", "date_unverified")
-_WORD_BOUNDARY_CACHE: dict[str, re.Pattern[str]] = {}
 
 
 def _parse_iso_date(value: Any) -> date | None:
@@ -89,13 +89,8 @@ def _parse_timestamp(value: Any) -> datetime | None:
 
 
 def _term_pattern(term: str) -> re.Pattern[str]:
-    normalized = " ".join(term.strip().casefold().split())
-    pattern = _WORD_BOUNDARY_CACHE.get(normalized)
-    if pattern is None:
-        escaped = re.escape(normalized).replace(r"\ ", r"[\s_-]+")
-        pattern = re.compile(rf"(?<![a-z0-9]){escaped}(?![a-z0-9])", re.IGNORECASE)
-        _WORD_BOUNDARY_CACHE[normalized] = pattern
-    return pattern
+    escaped = re.escape(term.casefold()).replace(r"\ ", r"[\s_-]+")
+    return re.compile(rf"(?<![a-z0-9]){escaped}(?![a-z0-9])", re.IGNORECASE)
 
 
 def _normalize_terms(terms: Sequence[str]) -> list[str]:
@@ -112,10 +107,8 @@ def _normalize_terms(terms: Sequence[str]) -> list[str]:
     return cleaned
 
 
-def _matched_terms(text: str, terms: Sequence[str]) -> list[str]:
-    if not terms or not text:
-        return []
-    return [term for term in terms if _term_pattern(term).search(text)]
+def _matched_terms(text: str, patterns: Mapping[str, re.Pattern[str]]) -> list[str]:
+    return [term for term, pattern in patterns.items() if pattern.search(text)]
 
 
 def classify_catalog_freshness(
@@ -141,16 +134,22 @@ def classify_catalog_freshness(
     return "established"
 
 
-def _arxiv_month(item: dict[str, Any]) -> str | None:
-    """The month a paper was first submitted, as its arXiv identifier states it."""
+def _arxiv_id(item: dict[str, Any]) -> str | None:
+    """The arXiv identifier of a paper, without its version."""
     if item.get("source") not in _PAPER_SOURCES:
         return None
-    months = [
-        f"20{match.group(1)}-{match.group(2)}"
+    ids = [
+        anchor.removeprefix("arxiv:")
         for anchor in _radar_anchors(item)
-        if (match := _ARXIV_ANCHOR_RE.match(anchor))
+        if _ARXIV_ANCHOR_RE.match(anchor)
     ]
-    return min(months, default=None)
+    return min(ids, default=None)
+
+
+def _arxiv_month(item: dict[str, Any]) -> str | None:
+    """The month a paper was first submitted, as its arXiv identifier states it."""
+    paper = _arxiv_id(item)
+    return f"20{paper[:2]}-{paper[2:4]}" if paper else None
 
 
 def _is_after_month(item: dict[str, Any], month: str | None) -> bool:
@@ -170,16 +169,23 @@ def _is_later_deposit_version(item: dict[str, Any]) -> bool:
     return int(record) - int(deposit) >= _ZENODO_LATER_VERSION_GAP
 
 
-def _is_new_version(item: dict[str, Any]) -> bool:
+def _is_new_version(item: dict[str, Any], paper_published: str | None = None) -> bool:
     """The item announces a new version of something published earlier.
 
-    The connectors label only some of these "updated", so the identifier decides.
+    The connectors label only some of these "updated", so the identifier decides,
+    or an earlier date that Radar already has for the same paper.
     """
     source = item.get("source")
     if source == "arXiv" and item.get("event_kind") == "updated":
         return True
     if source in {"arXiv", "Hugging Face Papers"} and _is_after_month(item, _arxiv_month(item)):
         return True
+    # Hugging Face gives some papers the date of a later version. For all 942
+    # papers with one version from 2026-11-01 to 2026-12-21 it gave the first.
+    if source == "Hugging Face Papers":
+        dated, known = map(_parse_iso_date, (item.get("published_at"), paper_published))
+        if dated and known and dated > known:
+            return True
     # XBsleepy links the version it lists, such as 2612.07307v2.
     if _LATER_ARXIV_VERSION_RE.search(str(item.get("url") or "")):
         return True
@@ -252,7 +258,7 @@ def _date_basis(source: Any, value: str | None) -> str | None:
         return "arxiv_identifier_month"
     stamp = _parse_timestamp(value)
     if (
-        source in {"arXiv", "XBsleepy"}
+        source in _PREPRINT_SOURCES
         and stamp is not None
         and stamp.hour in {4, 5}
         and stamp.minute == stamp.second == 0
@@ -329,7 +335,8 @@ def load_catalog_anchors(
 
     The index row says only whether a paper, repository or dataset exists. Their
     links are in the record's detail shard, so a dataset or repository the record
-    declares is matched as well as the link the record came from.
+    declares is matched as well as the link the record came from. For some records
+    only the attention signals name the repository, joined by exact identity.
     """
     wanted = set(directions)
     anchors: dict[str, set[str]] = {}
@@ -349,6 +356,9 @@ def load_catalog_anchors(
                 *(artifact.get("url") for artifact in detail.get("artifacts") or []),
             ]
         )
+        # Already in anchor form: "gh:owner/repo", or several joined by commas.
+        repositories = (record.get("attention_signals") or {}).get("repository")
+        anchors[str(record["key"])].update(repositories.split(",") if repositories else ())
     return anchors
 
 
@@ -390,7 +400,13 @@ class _RadarRecord:
     published_at: str | None
 
     @classmethod
-    def first(cls, key: str, items: list[dict[str, Any]], snapshot_date: date) -> _RadarRecord:
+    def first(
+        cls,
+        key: str,
+        items: list[dict[str, Any]],
+        snapshot_date: date,
+        paper_published: str | None,
+    ) -> _RadarRecord:
         item = _latest_version(items)
         stamp = _source_stamp(item)
         return cls(
@@ -399,7 +415,7 @@ class _RadarRecord:
             first_seen=min(_first_seen(row, snapshot_date) for row in items),
             snapshot_date=snapshot_date,
             stamp=stamp,
-            revised_at=stamp[1] if stamp and _is_new_version(item) else None,
+            revised_at=stamp[1] if stamp and _is_new_version(item, paper_published) else None,
             published_at=_earliest_publication(items),
         )
 
@@ -450,8 +466,8 @@ def _latest_version(items: list[dict[str, Any]]) -> dict[str, Any]:
     return max(items, key=rank)
 
 
-def _earliest_publication(items: list[dict[str, Any]], known: str | None = None) -> str | None:
-    dates = [value for value in (known, *map(_publication_date, items)) if value]
+def _earliest_publication(items: list[dict[str, Any]], *known: str | None) -> str | None:
+    dates = [value for value in (*known, *map(_publication_date, items)) if value]
     # A full date says more than a month.
     return min(dates, key=lambda value: (_parse_iso_date(value) is None, value), default=None)
 
@@ -507,6 +523,8 @@ def _radar_records(
         removed=lambda _record: False,
     )
     records: dict[str, _RadarRecord] = {}
+    # The earliest date per arXiv paper, from the sources that list preprints.
+    papers: dict[str, str] = {}
     for snapshot in sorted(published_snapshots, key=lambda snap: str(snap.get("date") or "")):
         snap_date = _parse_iso_date(snapshot.get("date"))
         if snap_date is None:
@@ -514,11 +532,22 @@ def _radar_records(
         sightings: dict[str, list[dict[str, Any]]] = {}
         for item in snapshot["evidence_items"]:
             sightings.setdefault(_radar_key(item), []).append(item)
+            if item.get("source") in _PREPRINT_SOURCES and (paper := _arxiv_id(item)):
+                if dated := _earliest_publication([item], papers.get(paper)):
+                    papers[paper] = dated
         for key, items in sightings.items():
             if key in records:
                 records[key].see(items, snap_date)
             else:
-                records[key] = _RadarRecord.first(key, items, snap_date)
+                on_hub = items[0].get("source") == "Hugging Face Papers"
+                known = papers.get(_arxiv_id(items[0])) if on_hub else None
+                records[key] = _RadarRecord.first(key, items, snap_date, known)
+    for record in records.values():
+        # arXiv can make a paper public weeks after its submission, so only the
+        # source that can give a later version's date takes the earlier one.
+        if record.item.get("source") == "Hugging Face Papers":
+            known = papers.get(_arxiv_id(record.item))
+            record.published_at = _earliest_publication([], record.published_at, known)
     return [
         (record, _radar_anchors(record.item))
         for record in records.values()
@@ -565,6 +594,7 @@ def build_topic_radar(
         raise ValueError("at least one direction is required")
 
     cleaned_terms = _normalize_terms(terms)
+    patterns = {term: _term_pattern(term) for term in cleaned_terms}
     direction_set = set(normalized_directions)
     as_of_date = _as_of_date or _catalog_as_of_date(index_payload, snapshots)
     window_start = _window_start(as_of_date, days)
@@ -584,7 +614,7 @@ def build_topic_radar(
     catalog_matches: list[dict[str, Any]] = []
     catalog_counts: Counter[str] = Counter()
     for record in direction_benchmarks:
-        hits = _matched_terms(_catalog_text(record), cleaned_terms)
+        hits = _matched_terms(_catalog_text(record), patterns)
         catalog_term_hits[str(record.get("key") or "")] = hits
         if cleaned_terms and not hits:
             continue
@@ -638,7 +668,7 @@ def build_topic_radar(
         # in the catalog benchmark it belongs to.
         text = f"{item.get('title') or ''} {item.get('summary') or ''}"
         found = {
-            *_matched_terms(text, cleaned_terms),
+            *_matched_terms(text, patterns),
             *(term for match in matched_catalog_keys for term in catalog_term_hits[match]),
         }
         if cleaned_terms and not found:

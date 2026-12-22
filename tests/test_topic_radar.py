@@ -752,6 +752,33 @@ def test_an_announcement_is_not_given_as_the_publication_date(
     assert (entry["revised_at"], entry["revised_basis"]) == (None, None)
 
 
+def test_hugging_face_date_of_a_later_version_is_not_the_publication_date() -> None:
+    # 2612.07307: submitted on December 4. Hugging Face gives version 2's date.
+    hub = _paper("Hugging Face Papers", "2612.07307", "2026-12-08T00:00:00Z")
+    listed = _paper("XBsleepy", "2612.07307", "2026-12-04T11:20:05Z")
+
+    def hub_entry(days: dict[str, list[dict]]) -> tuple[str, str, str | None]:
+        items = build_topic_radar(
+            _NO_BENCHMARKS,
+            _history(days),
+            catalog_anchors={},
+            directions=["agentic-coding"],
+            terms=["harness"],
+        )["radar_direction_not_assigned"]["items"]
+        [entry] = [item for item in items if item["source"] == "Hugging Face Papers"]
+        return entry["freshness"], entry["published_at"], entry["revised_at"]
+
+    revision = ("updated", "2026-12-04T11:20:05Z", "2026-12-08T00:00:00Z")
+    assert hub_entry({"2026-12-08": [listed], "2026-12-11": [hub]}) == revision
+    assert hub_entry({"2026-12-11": [hub, listed]}) == revision
+    # An earlier date that arrives later corrects the date, and announces nothing.
+    assert hub_entry({"2026-12-11": [hub], "2026-12-12": [listed]}) == (
+        "newly_published",
+        "2026-12-04T11:20:05Z",
+        None,
+    )
+
+
 def test_two_versions_in_one_snapshot_read_the_same_in_any_order() -> None:
     # As records 23638189 and 23646908 of one deposit did on 2026-10-25. The ids here
     # are not real, so the committed version map says nothing about them.
@@ -834,6 +861,34 @@ def test_radar_update_matches_a_dataset_only_the_detail_shard_declares(tmp_path:
 
     by_id = {item["source_id"]: item for item in result["radar_updates"]["items"]}
     assert by_id["Example/PatchBench"]["matched_catalog_keys"] == ["model-reports:patchbench"]
+
+
+def test_radar_update_matches_a_repository_only_the_attention_signals_name(tmp_path: Path) -> None:
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    snapshot_path = paths.snapshots / "2026-12-20.json"
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    repository = {
+        "source": "GitHub",
+        "source_id": "Example/Undated-Sec",
+        "title": "undated-sec",
+        "url": "https://github.com/Example/Undated-Sec",
+        "event_kind": "updated",
+        "published_at": "2026-12-01T00:00:00Z",
+        "updated_at": "2026-12-20T00:00:00Z",
+    }
+    snapshot["evidence_items"].append({**snapshot["evidence_items"][0], **repository})
+    snapshot_path.write_text(json.dumps(snapshot), encoding="utf-8")
+
+    def matched() -> list[list[str]]:
+        items = QueryService(paths).topic_radar(directions=["cybersecurity"])["radar_updates"]
+        return [i["matched_catalog_keys"] for i in items["items"] if i["title"] == "undated-sec"]
+
+    assert matched() == []
+    key = "model-reports:undated_sec"
+    record = next(row for row in index_payload["benchmarks"] if row["key"] == key)
+    record["attention_signals"] = {"repository": "gh:example/other,gh:example/undated-sec"}
+    paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
+    assert matched() == [[key]]
 
 
 def test_every_match_is_retrievable_past_two_hundred(tmp_path: Path) -> None:
