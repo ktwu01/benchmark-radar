@@ -788,8 +788,9 @@ benchmarks:
     unit: percent
 
   # Benchmarks linked to their reporting cards in #1698. A card that names the
-  # metric (DeepSeek's EM, Pass@1, ACC) sets it; where the card names none, a QA
-  # or multiple-choice set takes accuracy and anything else a plain score.
+  # metric (DeepSeek's EM, Pass@1, ACC) sets it. Where the card names none
+  # (Qwen3.5, Kimi K3), the identity stays a generic score on the printed 0-100
+  # scale rather than a metric inferred from the kind of task.
   - benchmark_id: deepplanning
     metric: score
     direction: higher_is_better
@@ -799,39 +800,39 @@ benchmarks:
     direction: higher_is_better
     unit: percent
   - benchmark_id: global_piqa
-    metric: accuracy
+    metric: score
     direction: higher_is_better
     unit: percent
   - benchmark_id: polymath
-    metric: accuracy
+    metric: score
     direction: higher_is_better
     unit: percent
   - benchmark_id: we_math
-    metric: accuracy
+    metric: score
     direction: higher_is_better
     unit: percent
   - benchmark_id: hallusionbench
-    metric: accuracy
+    metric: score
     direction: higher_is_better
     unit: percent
   - benchmark_id: mmlongbench_doc
-    metric: accuracy
+    metric: score
     direction: higher_is_better
     unit: percent
   - benchmark_id: ai2d
-    metric: accuracy
+    metric: score
     direction: higher_is_better
     unit: percent
   - benchmark_id: lingoqa
-    metric: accuracy
+    metric: score
     direction: higher_is_better
     unit: percent
   - benchmark_id: slake
-    metric: accuracy
+    metric: score
     direction: higher_is_better
     unit: percent
   - benchmark_id: pmc_vqa
-    metric: accuracy
+    metric: score
     direction: higher_is_better
     unit: percent
   - benchmark_id: chinese_simpleqa
