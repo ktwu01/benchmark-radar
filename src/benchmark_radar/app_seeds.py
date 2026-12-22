@@ -37,7 +37,7 @@ from .model_scores import (
     shared_average,
 )
 from .site_pages import benchmark_page_path
-from .site_shell import SOURCE_LABELS, esc
+from .site_shell import SOURCE_LABELS, esc, record_source_label
 
 
 def _signed(value: int) -> str:
@@ -657,6 +657,7 @@ def _catalog_score_rows(catalog_index: list[dict[str, Any]]) -> list[dict[str, A
             "id": record["slug"],
             "name": record["name"],
             "source": record["source"],
+            "source_label": record_source_label(record),
             "summary": _browser_score_summary(record),
             "date": _benchmark_date(record),
         }
@@ -701,7 +702,7 @@ def _score_browser_seed(
     shown = rows[:50]
     content = ""
     for index, row in enumerate(shown):
-        label = SOURCE_LABELS.get(row["source"], row["source"])
+        label = row["source_label"]
         dated, basis = row["date"]
         date_label = f"{basis} {_medium_date(dated)}" if dated else "Date unknown"
         facts = f"{label} · {date_label}"
@@ -766,7 +767,7 @@ def _score_ranking_seed(
         value = _display_value(summary["display_max"])
         unit = summary.get("unit")
         suffix = "%" if unit == "percent" else f" {unit}" if unit else ""
-        label = SOURCE_LABELS.get(row["source"], row["source"])
+        label = row["source_label"]
         count = _metric_label(summary["numeric_count"], "data point")
         width = summary["numeric_count"] / maximum * 100
         href = _benchmark_page_href(row["id"])
@@ -1068,7 +1069,7 @@ def _library_seed(
         # The first three institutions behind the record's paper (#1120).
         if record.get("institutions"):
             facts.append(" · ".join(str(name) for name in record["institutions"][:3]))
-        facts.append(SOURCE_LABELS.get(record["source"], record["source"]))
+        facts.append(record_source_label(record))
         # The same artifact and star facts the live row shows.
         facts.extend(
             label

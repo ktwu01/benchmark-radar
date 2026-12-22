@@ -811,6 +811,7 @@ const I18N = {
     "Search benchmarks, tasks, domains…": "搜索benchmark、任务、领域…",
     "{n} benchmarks": "{n} 个benchmark",
     "Model reports": "模型报告",
+    "arXiv/GitHub/HF index (snapshot)": "arXiv/GitHub/HF 索引（快照）",
     "No benchmark in this registry has a score read from a document yet.": "此登记册中还没有任何benchmark有从文档中读到的分数。",
     "What would it take to chart best score against lowest cost?":
       "要把最高分数和最低成本画在一张图上,还差什么?",
@@ -2185,7 +2186,10 @@ function readUrl() {
   state.lq = params.get("lq") || "";
   state.lrq = params.get("lrq") || "";
   state.ldomain = params.get("ldomain") || "";
+  // The filter's value is the printed name, so a link shared before this source
+  // was renamed (#1661) still selects it.
   state.lorg = params.get("lorg") || "";
+  if (state.lorg === "Claire Radar") state.lorg = CATALOG_SOURCE_META.claire_radar.name;
   state.lera = params.get("lera") || "";
   state.lwindow = LATEST_WINDOWS.includes(params.get("lwindow")) ? params.get("lwindow") : "";
   state.lscore = scoreCutoff(params.get("lscore"));
@@ -5615,7 +5619,10 @@ function catalogDocumentBoard() {
   if (documentBoards.has(registry)) return documentBoards.get(registry);
   const documents = registry.documents.map((doc) => ({
     ...doc, model_card_id: doc.id, model: doc.title,
+    // `organization` groups and filters documents; `source_name` is printed on
+    // one document (#1661).
     organization: doc.organization || catalogSourceMeta(doc.source).name,
+    source_name: doc.organization || documentSourceName(doc),
     url: doc.source_url, reported_benchmarks: doc.benchmarks,
     benchmark_count: doc.benchmarks.length,
   }));
@@ -6023,6 +6030,11 @@ function scoreSourceLabel(source) {
   return t(catalogSourceMeta(source).name);
 }
 
+// One record's row names the record's own origin where it has one (#1661).
+function recordSourceLabel(record) {
+  return t(catalogSourceName(record));
+}
+
 function scoreCutoff(value) {
   // Steps of 10 from 10 to 100, where 100 keeps every scored benchmark.
   // Range is checked before snapping, so an out-of-range value falls back
@@ -6101,7 +6113,7 @@ function scoreBrowseResultRow(row) {
     attrs: { type: "button", "aria-pressed": row.id === state.lfrontier ? "true" : "false" },
   }, [
     element("span", { className: "benchmark-result-name", text: row.name }),
-    element("span", { className: "benchmark-result-facts", text: [scoreSourceLabel(row.source),
+    element("span", { className: "benchmark-result-facts", text: [recordSourceLabel(row.record),
       row.date ? `${t(benchmarkDateLabel(row))} ${formatDate(row.date, { dateStyle: "medium" })}` : t("Date unknown"),
       matchesScoreCutoff(row.summary, 100) ? "" : t("No score reported"),
       matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : matchedModel.date_precision === "measurement" ? "Measured" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
@@ -6159,7 +6171,7 @@ function renderScoreRanking(rows) {
       attrs: { type: "button", "aria-pressed": row.id === state.lfrontier ? "true" : "false" },
     }, [
       element("span", { text: row.name }),
-      element("small", { text: `${scoreSourceLabel(row.source)} · ${scoreSummaryLabel(row.summary)}` }),
+      element("small", { text: `${recordSourceLabel(row.record)} · ${scoreSummaryLabel(row.summary)}` }),
     ]);
     button.addEventListener("click", () => {
       openSaturation(row.id);
@@ -6952,7 +6964,7 @@ function libraryRow(record, names, saved) {
           attrs: { title: t("Institutions linked by OpenAlex") },
         })
       : null,
-    element("span", { text: scoreSourceLabel(record.source) }),
+    element("span", { text: recordSourceLabel(record) }),
     ...libraryArtifactLinks(record),
     librarySignalFact(record),
   ];
@@ -8497,9 +8509,11 @@ const CATALOG_SOURCE_META = {
     emptyKey: "The OpenCompass hub card records no scores for this benchmark.",
   },
   claire_radar: {
-    name: "Claire Radar",
-    noteKey: "Metadata imported from Claire Radar. Review status and original evidence remain attached to the source record.",
-    emptyKey: "Claire Radar recorded no scores for this benchmark.",
+    // Named for what it indexes (#1661); one record names its own origin, see
+    // catalogSourceName below.
+    name: "arXiv/GitHub/HF index (snapshot)",
+    noteKey: "Metadata imported from a snapshot of github.com/Claire1217/benchmark-radar. Review status and original evidence remain attached to the source record.",
+    emptyKey: "This index recorded no scores for this benchmark.",
   },
   artificial_analysis: {
     name: "Artificial Analysis",
@@ -8539,7 +8553,7 @@ const CATALOG_SOURCE_META = {
 
 // A record named after its own arXiv paper, GitHub repository or Hugging Face
 // dataset (#1589) names that origin, not the feed that found it. Mirrors
-// site_pages._artifact_origin.
+// site_shell.artifact_origin.
 const ARTIFACT_KEYED_SOURCES = new Set(["claire_radar"]);
 const ARTIFACT_ORIGINS = { arxiv: "arXiv", github: "GitHub", huggingface: "Hugging Face" };
 
@@ -8550,6 +8564,13 @@ function catalogOrigin(record) {
 
 function catalogSourceName(record) {
   return catalogOrigin(record) || catalogSourceMeta(record?.source).name;
+}
+
+// One source document is named by where its own link leads, which can differ
+// from the link its record is keyed by.
+function documentSourceName(document) {
+  return (ARTIFACT_KEYED_SOURCES.has(document.source) && linkProvider(document.source_url)) ||
+    catalogSourceMeta(document.source).name;
 }
 
 function catalogSourceMeta(source) {
@@ -8646,15 +8667,19 @@ function catalogResourceLinks(detail) {
   });
 }
 
-function benchmarkResourceChip(resource) {
-  const host = linkHost(resource.href);
-  const provider = {
+function linkProvider(href) {
+  const host = linkHost(href);
+  return {
     "github.com": "GitHub",
     "huggingface.co": "Hugging Face",
     "arxiv.org": "arXiv",
     "news.ycombinator.com": "Hacker News",
     "semanticscholar.org": "Semantic Scholar",
   }[host] || host;
+}
+
+function benchmarkResourceChip(resource) {
+  const provider = linkProvider(resource.href);
   const chip = sourceChip({ source: provider }, resource.href);
   chip.classList.add("benchmark-resource-link");
   chip.prepend(element("span", { text: resource.label }));
@@ -9368,7 +9393,7 @@ function catalogSiblingsBlock(shard) {
       link,
       element("span", {
         className: "catalog-sibling-meta",
-        text: `${catalogSourceMeta(sibling.source).name} · ${relationLabel(sibling.relation)}`,
+        text: `${catalogSourceName(sibling)} · ${relationLabel(sibling.relation)}`,
       }),
     ]);
   });
@@ -9385,10 +9410,10 @@ function catalogDocumentsBlock(record) {
     element("h3", { text: t("Source documents") }),
     element("ul", { className: "catalog-artifacts" }, documents.map((document) =>
       element("li", {}, [element("a", {
-        text: document.title || catalogSourceMeta(document.source).name,
+        text: document.title || documentSourceName(document),
         attrs: { href: safeHttpUrl(document.source_url), target: "_blank", rel: "noopener noreferrer" },
       }), element("span", { className: "catalog-sibling-meta", text: [
-        catalogSourceMeta(document.source).name,
+        documentSourceName(document),
         document.published ? formatDate(document.published, { dateStyle: "medium" }) : "",
       ].filter(Boolean).join(" · ") })]),
     )),
@@ -10807,14 +10832,14 @@ function renderBenchmarkFindings(board) {
 function modelCardLabelCounts(board) {
   const labelCounts = new Map();
   for (const card of board.model_cards || []) {
-    const key = `${card.organization} · ${card.model}`;
+    const key = `${card.source_name} · ${card.model}`;
     labelCounts.set(key, (labelCounts.get(key) || 0) + 1);
   }
   return labelCounts;
 }
 
 function cardLabel(card, labelCounts) {
-  const base = `${card.organization} · ${card.model}`;
+  const base = `${card.source_name} · ${card.model}`;
   return labelCounts.get(base) > 1
     ? `${base} (${String(card.document_type).replaceAll("_", " ")})`
     : base;
@@ -11927,7 +11952,7 @@ function modelCardRow(card) {
   const summary = element("summary", { className: "record-summary record-summary-unranked" }, [
     element("div", { className: "record-heading" }, [
       element("div", { className: "signal-meta" }, [
-        element("span", { text: card.organization }),
+        element("span", { text: card.source_name }),
         element("span", { text: String(card.document_type).replaceAll("_", " ") }),
         element("span", {
           text: card.published
