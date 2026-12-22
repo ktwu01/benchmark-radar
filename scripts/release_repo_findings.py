@@ -58,11 +58,13 @@ def _pearson_log(pairs: list[tuple[float, float]]) -> float | None:
 
 
 # Why Latest releases lists a release without ranking it, in the site's words
-# (LIMITED_REASONS in site/assets/app.js).
-HELD_BACK = {
+# (LIMITED_REASONS in site/assets/app.js); "default" covers a release with no
+# recorded reason, which the board leaves unranked for lack of fresh signal.
+UNRANKED = {
     "placeholder_repository": "the repository has no code or data yet",
     "repository_archived": "the repository is archived",
     "repository_unavailable": "the repository is no longer available",
+    "default": "not enough fresh durable signal to rank",
 }
 
 
@@ -121,8 +123,10 @@ def disagreement_lines(attention: list[tuple[str, dict, int, int]], limit: int) 
         # The board keeps a paper's first three institutions; names can contain
         # commas ("Keep, Beijing, China"), so they are joined with semicolons.
         institutions = "; ".join(entry.get("institutions") or []) or "none recorded"
-        reason = entry.get("limited_reason")
-        held = f" Held back on Latest releases: {HELD_BACK.get(reason, reason)}." if reason else ""
+        # The site's own test for a ranked row (latestReleaseRow in app.js).
+        ranked = entry.get("status") == "ranked" and entry.get("rank")
+        reason = UNRANKED.get(entry.get("limited_reason") or "", UNRANKED["default"])
+        held = "" if ranked else f" Not ranked on Latest releases: {reason}."
         return (
             f"  - {entry['name']} (github.com/{repo}"
             + (f", created {str(created)[:10]}" if created else "")
