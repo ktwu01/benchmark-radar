@@ -25,6 +25,7 @@ SOURCE_LABELS = {
     "benchmark_saturation": "Benchmark Saturation",
     "aider": "Aider",
     "mteb": "MTEB",
+    "harbor_hub": "Harbor Hub",
 }
 
 _ARTIFACT_ORIGINS = {"arxiv": "arXiv", "github": "GitHub", "huggingface": "Hugging Face"}

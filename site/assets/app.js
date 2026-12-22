@@ -8790,6 +8790,13 @@ const CATALOG_SOURCE_META = {
       "Benchmark definition from MTEB's own registry: its description, tasks and reference. MTEB's registry records no scores; results are on the MTEB leaderboard.",
     emptyKey: "MTEB's registry records no scores for this benchmark.",
   },
+  harbor_hub: {
+    name: "Harbor Hub",
+    noteKey:
+      // Harbor Hub lists published agent-evaluation datasets, not results.
+      "Dataset listed on Harbor Hub, the registry the Harbor agent evaluation framework runs datasets from: its description, versions and task counts. Harbor Hub lists no scores.",
+    emptyKey: "Harbor Hub lists no scores for this dataset.",
+  },
 };
 
 // A record named after its own arXiv paper, GitHub repository or Hugging Face

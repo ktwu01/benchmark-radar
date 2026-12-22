@@ -448,3 +448,32 @@ snapshots:
     columns:
       benchmark_id: benchmark_id
       benchmark_name: name
+  - id: harbor_hub_2026-12-21
+    source: Harbor Hub
+    source_url: https://hub.harborframework.com
+    crawled_at: "2026-12-21T20:35:48Z"
+    description: >-
+      Every public dataset on Harbor Hub, the registry the Harbor agent
+      evaluation framework (harbor-framework/harbor) runs datasets from: 544
+      datasets from 272 publishing organizations, in 1,230 published
+      versions, read from the hub's public dataset list
+      (api.harborframework.com, /v1/packages/versions?type=dataset, the call
+      `harbor datasets list` makes) by scripts/export_harbor_hub.py into
+      harbor_hub/datasets.json, and reshaped by scripts/reshape_harbor_hub.py:
+      one record per dataset, keyed by its hub reference organization/name,
+      with the current version's description, every version's task count
+      and hub publication time, and the dataset's hub page as the source
+      link. The publisher's account id is left out. Hub publication times
+      are not release dates, so none is published, and the hub lists no
+      scores. A dataset other sources also record, such as Terminal-Bench,
+      stays its own record for identity review. Requested in #478.
+    benchmark_file: leaderboard_snapshots/harbor_hub_benchmarks_2026-12-21.csv
+    benchmark_sha256: a89030b3559aaf21bf3b3c1fd5667748305834f5c859df16759656f011ce6fa0
+    benchmark_count: 544
+    score_series_policy: observed_only
+    benchmark_columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name
+    columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name
