@@ -57,6 +57,15 @@ def _pearson_log(pairs: list[tuple[float, float]]) -> float | None:
     return cov / var if var else None
 
 
+# Why Latest releases lists a release without ranking it, in the site's words
+# (LIMITED_REASONS in site/assets/app.js).
+HELD_BACK = {
+    "placeholder_repository": "the repository has no code or data yet",
+    "repository_archived": "the repository is archived",
+    "repository_unavailable": "the repository is no longer available",
+}
+
+
 def reading_date(signal: dict, newest_snapshot: str) -> str:
     """The date a board signal's value was read.
 
@@ -112,13 +121,15 @@ def disagreement_lines(attention: list[tuple[str, dict, int, int]], limit: int) 
         # The board keeps a paper's first three institutions; names can contain
         # commas ("Keep, Beijing, China"), so they are joined with semicolons.
         institutions = "; ".join(entry.get("institutions") or []) or "none recorded"
+        reason = entry.get("limited_reason")
+        held = f" Held back on Latest releases: {HELD_BACK.get(reason, reason)}." if reason else ""
         return (
             f"  - {entry['name']} (github.com/{repo}"
             + (f", created {str(created)[:10]}" if created else "")
             + f"), released {str(entry['release_date'])[:10]}: "
             f"{upvotes} upvote{'' if upvotes == 1 else 's'}, {stars}★; the line predicts "
             f"{expected:.0f}★ (log gap {residual:+.2f}). "
-            f"Institutions shown on Latest releases: {institutions}."
+            f"Institutions shown on Latest releases: {institutions}.{held}"
         )
 
     def section(title: str, rows: list) -> list[str]:

@@ -6,6 +6,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from release_repo_findings import (  # noqa: E402
+    HELD_BACK,
     disagreement_lines,
     fit_disagreements,
     reading_date,
@@ -83,6 +84,19 @@ def test_a_line_names_dates_and_institutions():
     assert "2026-12-01" in item and "T05:00" not in item
     assert "2025-09-22" in item
     assert "Keep, Beijing, China; Peking University" in item
+
+
+def test_a_held_back_repository_says_why():
+    repo, entry, upvotes, stars = _pair("o/few-stars", 60, 1)
+    entry["limited_reason"] = "placeholder_repository"
+    pairs = [*PAIRS[:-2], (repo, entry, upvotes, stars)]
+
+    lines = disagreement_lines(pairs, 0)
+    held = next(line for line in lines if "o/few-stars" in line)
+    steady = next(line for line in lines if "o/steady-3)" in line)
+
+    assert HELD_BACK["placeholder_repository"] in held
+    assert HELD_BACK["placeholder_repository"] not in steady
 
 
 def test_the_output_gives_the_range_of_upvote_reading_dates():
