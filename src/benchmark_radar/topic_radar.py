@@ -51,6 +51,9 @@ _ARXIV_ANCHOR_RE = re.compile(r"^arxiv:(\d{2})(\d{2})\.")
 _ARXIV_DOI_RE = re.compile(
     r"https?://(?:dx\.)?doi\.org/10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE
 )
+_ZENODO_LINK_RE = re.compile(
+    r"zenodo\.org/records?/(\d+)(?![^/?#])|10\.5281/zenodo\.(\d+)", re.IGNORECASE
+)
 _LATER_ARXIV_VERSION_RE = re.compile(r"arxiv\.org/abs/\d{4}\.\d{4,5}v(?!1$)\d+$")
 # Sources whose records are papers, so an arXiv link on one is the paper itself.
 _PAPER_SOURCES = frozenset(
@@ -181,6 +184,9 @@ def _is_later_deposit_version(item: dict[str, Any]) -> bool:
     record = own_zenodo_record(item)
     if not (deposit.isdigit() and record):
         return False
+    # The deposit's own number is listed with its versions, but is none of them.
+    if any(int(deposit) < int(known) < int(record) for known in item.get("deposit_records") or ()):
+        return True
     return int(record) - int(deposit) >= _ZENODO_LATER_VERSION_GAP
 
 
@@ -351,9 +357,11 @@ def _catalog_text(record: dict[str, Any]) -> str:
 
 
 def _anchor(url: str) -> str | None:
-    """The artifact a link names. arXiv also registers a DOI for each paper."""
+    """The artifact a link names, also when the link is a DOI of arXiv or Zenodo."""
     if match := _ARXIV_DOI_RE.match(url.strip()):
         return f"arxiv:{match.group(1)}"
+    if match := _ZENODO_LINK_RE.search(url):
+        return f"zenodo:{match.group(1) or match.group(2)}"
     return artifact_identifier(url)
 
 
@@ -379,10 +387,14 @@ def _radar_anchors(item: dict[str, Any]) -> set[str]:
 def _match_anchors(record: _RadarRecord) -> set[str]:
     """What can tie a Radar record to a benchmark: its key, its artifacts and its own page.
 
+    A Zenodo deposit counts with all its versions, as a benchmark can link any of them.
+
     The other pages it links are left out, because two benchmarks can share a
     project page.
     """
-    return {record.key, *_radar_anchors(record.item), *_page_anchor(record.item.get("url"))}
+    item = record.item
+    versions = {f"zenodo:{version}" for version in item.get("deposit_records") or ()}
+    return {record.key, *versions, *_radar_anchors(item), *_page_anchor(item.get("url"))}
 
 
 def _in_directions(record: dict[str, Any], directions: set[str]) -> bool:

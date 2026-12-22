@@ -927,7 +927,47 @@ def test_two_versions_in_one_snapshot_read_the_same_in_any_order() -> None:
     assert forward == _only_entry({"2026-12-05": [second, first]})
     entry, _ = forward
     assert entry["source_id"] == "99000005"
-    assert (entry["freshness"], entry["revised_at"]) == ("newly_published", None)
+    # The second is a later version, although the two ids are close.
+    assert (entry["freshness"], entry["published_at"], entry["revised_at"]) == (
+        "updated",
+        "2026-12-03T00:00:00Z",
+        "2026-12-04T00:00:00Z",
+    )
+
+
+@pytest.mark.parametrize(
+    "declared",
+    [
+        "https://zenodo.org/records/99000001",
+        "https://zenodo.org/record/99000001/files/data.zip",
+        "https://doi.org/10.5281/zenodo.99000005",
+        "https://doi.org/10.5281/zenodo.99000000",  # The DOI of all versions.
+    ],
+)
+def test_a_new_version_of_a_deposit_matches_a_link_to_any_version(
+    tmp_path: Path, declared: str
+) -> None:
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    record = index_payload["benchmarks"][0]
+    record["source_url"] = declared
+    result = build_topic_radar(
+        index_payload,
+        _history(
+            {
+                "2026-12-05": [_zenodo(99000001, 99000000, "2026-12-03T00:00:00Z")],
+                "2026-12-19": [
+                    _zenodo(99000005, 99000000, "2026-12-18T00:00:00Z"),
+                    _zenodo(99000010, 99000009, "2026-12-18T00:00:00Z"),
+                ],
+            }
+        ),
+        catalog_anchors=_anchors(paths, index_payload),
+        directions=["cybersecurity"],
+    )
+    assert [
+        (item["source_id"], item["freshness"], item["matched_catalog_keys"])
+        for item in result["radar_updates"]["items"]
+    ] == [("99000005", "updated", [record["key"]])]
 
 
 def test_a_date_that_is_not_the_publication_date_is_not_shown_as_one() -> None:
