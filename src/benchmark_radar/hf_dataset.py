@@ -114,12 +114,13 @@ combines two complementary systems:
 1. **Catalog & Scores**: A curated, normalized cross-registry archive of
    **{catalog_count:,}** benchmark suites and **{scores_count:,}** reported
    model score observations from catalog source providers including
-   LLM Stats, OpenCompass Hub, Artificial Analysis, Claire Radar, the Benchmark
+   LLM Stats, OpenCompass Hub, Artificial Analysis, an arXiv/GitHub/HF index
+   (snapshot of github.com/Claire1217/benchmark-radar), the Benchmark
    Saturation study (github.com/evaleval/benchmark-saturation; MIT, notice in
    LICENSE-CONTENT.md), Aider's leaderboards (github.com/Aider-AI/aider;
    Apache-2.0, license in LICENSE-CONTENT.md), MTEB's benchmark registry
-   (github.com/embeddings-benchmark/mteb; Apache-2.0), and model technical
-   reports.
+   (github.com/embeddings-benchmark/mteb; Apache-2.0), Harbor Hub's public
+   dataset list (hub.harborframework.com), and model technical reports.
 2. **Radar Discoveries**: A 24/7 automated intelligence pipeline tracking emerging
    papers, code repositories, datasets, and community attention across 37+ sources,
    capturing **{artifacts_count:,}** research artifacts and **{observations_count:,}**

@@ -15,19 +15,23 @@ class Node {
   set textContent(value) { this.ownText = value; }
   get textContent() { return this.ownText + this.children.map(child => child.textContent).join(' '); }
   append(child) { this.children.push(child); }
+  addEventListener() {}
   setAttribute(key, value) { this.attrs[key] = value; }
 }
 let language = 'en';
 const document = { createElement: tag => new Node(tag) };
-const functions = ['t', 'element', 'formatDate', 'safeHttpUrl', 'catalogSourceMeta', 'catalogDisplayFactor', 'catalogSourceTable', 'catalogScoreResults', 'catalogScoresBlock', 'artifactKindLabel', 'linkHost', 'catalogResourceLinks'];
+const functions = ['t', 'element', 'formatDate', 'safeHttpUrl', 'catalogSourceMeta', 'catalogDisplayFactor', 'catalogSourceTable', 'catalogScoreResults', 'catalogScoresBlock', 'artifactKindLabel', 'linkHost', 'catalogResourceLinks', 'linkProvider', 'catalogOrigin', 'catalogSourceName', 'documentSourceName', 'catalogSiblingsBlock', 'catalogDocumentsBlock', 'catalogDocumentBoard', 'modelCardLabelCounts', 'cardLabel'];
 const render = new Function('document', 'getLang', `
 ${constant('I18N')}
 ${constant('CATALOG_SOURCE_META')}
+${source.match(/const ARTIFACT_KEYED_SOURCES = .*;\nconst ARTIFACT_ORIGINS = .*;/)[0]}
 const dateValue = value => Date.parse(value);
 const catalogScoreChart = () => null;
+const documentBoards = new WeakMap();
+const state = {catalogDocuments: null};
 const infoDisclosure = text => element('details', {text});
 ${functions.map(fn).join('\n')}
-return {catalogScoreResults, catalogScoresBlock, catalogResourceLinks};
+return {catalogScoreResults, catalogScoresBlock, catalogResourceLinks, catalogSiblingsBlock, catalogDocumentsBlock, catalogDocumentBoard, modelCardLabelCounts, cardLabel, state};
 `)(document, () => language);
 const all = (node, predicate) => [node, ...node.children.flatMap(child => all(child, predicate))].filter(predicate);
 const rows = Array.from({length: 1100}, (_, i) => ({
@@ -83,4 +87,32 @@ assert(links.every(link => link.label && link.kind));
 assert.equal(JSON.stringify(resources), input, 'rendering does not change source records');
 assert.equal(render.catalogResourceLinks({provenance: {source_url: 'https://example.org/evidence'}})[0].label, 'Original evidence');
 assert.deepEqual(render.catalogResourceLinks({provenance: {source_url: 'ftp://example.org/evidence'}}), []);
+// A record the external index found is named after its own paper or repository
+// wherever it is listed (#1661); every other source keeps its name.
+const sourceNames = block => all(block, node => node.className === 'catalog-sibling-meta').map(node => node.textContent.split(' · ')[0]);
+assert.deepEqual(sourceNames(render.catalogSiblingsBlock({siblings: [
+  {slug: 'a', name: 'A', key: 'arxiv:2607.27189', source: 'claire_radar', relation: 'equivalent'},
+  {slug: 'b', name: 'B', key: 'llm-stats:b', source: 'llm_stats', relation: 'equivalent'},
+]})), ['arXiv', 'LLM Stats']);
+// A document is named by its own link, even when the record is keyed by another.
+assert.deepEqual(sourceNames(render.catalogDocumentsBlock({key: 'github:owner/bench', source: 'claire_radar', documents: [
+  {title: 'Bench', source: 'claire_radar', source_url: 'https://github.com/owner/bench'},
+  {title: 'Site', source: 'claire_radar', source_url: 'https://example.org/bench'},
+  {title: 'Card', source: 'model_reports', source_url: 'https://example.org/card'},
+]})), ['GitHub', 'example.org', 'Model reports']);
+// The document registry groups and filters by the whole source, and prints each
+// document under its own link's source.
+render.state.catalogDocuments = {
+  document_count: 2, organizations: {claire_radar: 1, 'Example Lab': 1},
+  documents: [
+    {id: 'found', title: 'Bench', source: 'claire_radar', source_url: 'https://arxiv.org/abs/2610.07423', benchmarks: []},
+    {id: 'card', title: 'Model', source: 'model_reports', organization: 'Example Lab', source_url: 'https://example.org/card', benchmarks: []},
+  ],
+  entries: [{organizations: ['claire_radar', 'Example Lab'], document_count: 2, document_ids: ['found', 'card']}],
+};
+const board = render.catalogDocumentBoard();
+const [found, card] = board.entries[0].adopters;
+assert.deepEqual([found, card].map(item => render.cardLabel(item, render.modelCardLabelCounts(board))), ['arXiv · Bench', 'Example Lab · Model']);
+assert(!Object.keys(board.organizations).includes('arXiv'));
+for (const item of [found, card]) assert(board.organizations[item.organization] === 1 && board.entries[0].organizations.includes(item.organization));
 console.log('Complete histories, undated zero scores, source partitions, run variants, safe links, and Chinese/English rendering passed.');

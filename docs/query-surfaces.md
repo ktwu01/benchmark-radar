@@ -34,8 +34,10 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   are ordered first by the number of missing query tokens, so full matches rank
   above partial ones (issue #1457). Within that, the default `impact` order
   (issue #1545, `search_order_key`) puts exact name matches first, then records
-  matched by name or whose primary direction holds every query word, then
-  BM25F weighted by the record's impact score (0.75x to 1.25x); `--sort relevance` (HTTP
+  matched by name or whose primary direction holds every query word, with
+  vendor-internal records (`(internal)` in the name) placed after public
+  benchmarks within each topic tier (never hidden), then BM25F weighted by the
+  record's impact score (0.75x to 1.25x); `--sort relevance` (HTTP
   `sort=relevance`) orders by BM25F alone and `--sort recent` by date. The
   impact score (`search_impact.py`) averages the percentiles of the signals a
   record discloses (GitHub stars, HF paper upvotes, HF dataset downloads,

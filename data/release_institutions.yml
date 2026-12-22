@@ -2303,6 +2303,12 @@ papers:
     - University College London
     - University of Edinburgh
     - University of Cambridge
+  '2612.25872':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7252632587
+    retrieved_at: '2026-12-21'
+    institutions:
+    - University of Technology Sydney
   '2612.27739':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.27739
@@ -2330,9 +2336,8 @@ papers:
     retrieved_at: '2026-12-19'
     institutions: []
   '2612.29327':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.29327
-    retrieved_at: '2026-12-18'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7252906554
+    retrieved_at: '2026-12-21'
     institutions:
-    - Mohamed Bin Zayed University of Artificial Intelligence
-    - Inception42, UAE
+    - Mohamed bin Zayed University of Artificial Intelligence
