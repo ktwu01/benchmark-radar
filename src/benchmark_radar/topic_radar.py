@@ -569,7 +569,7 @@ class _RadarRecord:
         snapshot_date: date,
         paper_published: str | None,
     ) -> _RadarRecord:
-        item = _latest_version(items)
+        item = latest_version(items)
         stamp = _source_stamp(item)
         revised = stamp is not None and _is_new_version(item, paper_published)
         return cls(
@@ -604,7 +604,7 @@ class _RadarRecord:
         repository "released" one day and "updated" the next, Zenodo calls almost
         every new deposit "updated", and Kaggle calls each revision "discovered".
         """
-        item = _latest_version(items)
+        item = latest_version(items)
         stamp = _source_stamp(item)
         version, known = _deposit_version(item), _deposit_version(self.item)
         # DataCite's time is the registration of a DOI. It says nothing about a
@@ -633,7 +633,7 @@ class _RadarRecord:
             self.item = item
 
 
-def _latest_version(items: list[dict[str, Any]]) -> dict[str, Any]:
+def latest_version(items: list[dict[str, Any]]) -> dict[str, Any]:
     """The newest of one record's rows in a snapshot, whatever order they are in."""
 
     def rank(item: dict[str, Any]) -> tuple[int, bool, datetime, str, str]:

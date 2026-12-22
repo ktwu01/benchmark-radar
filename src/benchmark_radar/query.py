@@ -39,6 +39,7 @@ from .topic_radar import (
     DEFAULT_LIMIT,
     DEFAULT_WINDOW_DAYS,
     build_topic_radar,
+    latest_version,
     load_catalog_anchors,
     taxonomy_directions,
 )
@@ -2187,15 +2188,20 @@ class QueryService:
         # identifier. A record that exists only in the normalized source rows
         # must still trace in a checkout without data/snapshots, where loading
         # Radar would raise data_unavailable before any stage is reported.
-        radar_matches = (
-            []
-            if catalog is not None or normalized_row is not None
-            else [
-                row
-                for row in self._radar_candidates()
-                if identifier in {str(row.get("key")), str(row.get("source_id"))}
-            ]
+        radar_rows = (
+            [] if catalog is not None or normalized_row is not None else self._radar_candidates()
         )
+        # A topic radar names a Zenodo deposit, not one of its versions, and
+        # shows the latest one.
+        versions = [
+            row for row in radar_rows if identifier == f"radar:{row.get('record_identity')}"
+        ]
+        radar_matches = [latest_version(versions)] if versions else []
+        radar_matches += [
+            row
+            for row in radar_rows
+            if identifier in {str(row.get("key")), str(row.get("source_id"))}
+        ]
         if len(radar_matches) > 1:
             raise QueryError(
                 "ambiguous Radar source identifier; use a full Radar key: "

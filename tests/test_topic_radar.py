@@ -1292,6 +1292,28 @@ def test_radar_update_matches_the_same_paper_or_page(
     ] == [("same", [record["key"]])]
 
 
+def test_every_key_of_a_watch_can_be_traced(tmp_path: Path) -> None:
+    # A watch names a Zenodo deposit by one key, which search has per version.
+    paths, _, snapshots = _sample_fixture(tmp_path)
+    for snapshot, record in zip(snapshots, (99000001, 99000500), strict=True):
+        deposit = _zenodo(record, 99000000, f"{snapshot['date']}T00:00:00Z")
+        snapshot["evidence_items"].append({**snapshot["evidence_items"][0], **deposit})
+        path = paths.snapshots / f"{snapshot['date']}.json"
+        path.write_text(json.dumps(snapshot), encoding="utf-8")
+
+    service = QueryService(paths)
+    result = service.topic_radar(directions=["cybersecurity"], terms=["harness", "vulnerability"])
+    entries = [
+        entry
+        for section in ("catalog", "radar_updates", "radar_direction_not_assigned")
+        for entry in result[section]["items"]
+    ]
+    traced = {entry["key"]: service.trace(entry["key"]) for entry in entries}
+    assert {trace["status"] for trace in traced.values()} == {"present"}
+    stages = traced["radar:zenodo-deposit:99000000"]["stages"]
+    assert "99000500" in {(stage["output"] or {}).get("source_id") for stage in stages}
+
+
 def test_a_folder_of_a_repository_matches_only_as_that_page(tmp_path: Path) -> None:
     # Agent Studies gives SecRespond's folder in a repository for other things too.
     paths, index_payload, _ = _sample_fixture(tmp_path)
