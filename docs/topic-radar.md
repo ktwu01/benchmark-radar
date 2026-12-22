@@ -87,10 +87,10 @@ Catalog records and daily Radar observations are reported in separate sections a
 | Radar sections | `updated` | The source changed the record after Radar first saw it, or Radar first saw it as a new version of an older arXiv paper. `revised_at` is the time the source gives for that change. |
 | Radar sections | `date_unverified` | No verified publication date, so `published_at` is empty. This includes deposits dated only by their creation, and Kaggle datasets, whose listing gives only the last update. |
 
-A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same version again is not an event, even if the source then labels it differently. `published_at` is the earliest publication date any sighting gave; the date of an arXiv replacement is not one.
+A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same version again is not an event, even if the source then labels it differently. `published_at` is the earliest publication date any sighting gave; the date of an arXiv replacement is not one. For a paper seen only through a new version, `published_at` is the month in its arXiv identifier, such as `2026-08`.
 
 ## What a subtopic term does
 
-A term narrows the direction. A catalog benchmark must contain it, and a Radar update must contain it or belong to a benchmark that does.
+A term narrows the direction. A catalog benchmark must contain it, and a Radar update must contain it or belong to a benchmark that does. Names and descriptions are searched. The activity tags of the Agent Studies list are not, so a benchmark whose description does not use your word is missed: add a second term for it.
 
 Radar records have no direction of their own. `radar_updates` lists only the ones that share an exact paper, repository or dataset link with a benchmark in the direction. With terms, `radar_direction_not_assigned` lists the other Radar records that contain a term, because a new benchmark appears there before the catalog files it. A common word such as "vulnerability" also brings in papers from other fields, so this section is kept apart and is labelled in the CLI and in `--rss` output. The published feeds use no terms and never include it.

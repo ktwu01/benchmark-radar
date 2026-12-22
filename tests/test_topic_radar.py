@@ -492,6 +492,46 @@ def test_a_record_is_updated_only_when_its_source_time_moves(
     assert (guid != earlier_guid) is announced_again
 
 
+def test_an_older_arxiv_paper_is_not_newly_published() -> None:
+    # HarnessOpt-Bench: discovered in August, then a December announcement of a
+    # new version that the connector labelled "released". The second paper was
+    # submitted on the last day of a month and announced on the next day.
+    def paper(arxiv_id: str, announced: str, discovered: str) -> dict:
+        return {
+            "source": "arXiv",
+            "source_id": arxiv_id,
+            "title": f"Harness paper {arxiv_id}",
+            "url": f"https://arxiv.org/abs/{arxiv_id}",
+            "event_kind": "released",
+            "published_at": announced,
+            "updated_at": announced,
+            "discovered_at": discovered,
+        }
+
+    payload = build_topic_radar(
+        {"benchmarks": []},
+        _history(
+            {
+                "2026-12-03": [
+                    paper("2608.06301", "2026-12-02T05:00:00Z", "2026-08-07T09:00:00Z"),
+                    paper("2611.30001", "2026-12-01T05:00:00Z", "2026-12-03T09:00:00Z"),
+                ]
+            }
+        ),
+        catalog_anchors={},
+        directions=["agentic-coding"],
+        terms=["harness"],
+    )
+    fields = ("freshness", "published_at", "first_seen_date", "event_date")
+    assert {
+        item["source_id"]: tuple(item[field] for field in fields)
+        for item in payload["radar_direction_not_assigned"]["items"]
+    } == {
+        "2608.06301": ("updated", "2026-08", "2026-08-07", "2026-12-02T05:00:00Z"),
+        "2611.30001": ("newly_published", "2026-12-01T05:00:00Z", "2026-12-03", "2026-12-03"),
+    }
+
+
 def test_a_date_that_is_not_the_publication_date_is_not_shown_as_one() -> None:
     created = "2026-12-19T09:30:00Z"
     deposit = {
@@ -679,7 +719,11 @@ def test_a_window_counts_the_same_days_as_the_library() -> None:
 def test_exported_rss_is_utf8_whatever_stdout_uses(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    paths, _, _ = _sample_fixture(tmp_path)
+    paths, _, snapshots = _sample_fixture(tmp_path)
+    latest = snapshots[-1]
+    item = next(row for row in latest["evidence_items"] if row["source"] == "arXiv")
+    item["title"] = "Évaluation 評価"
+    (paths.snapshots / f"{latest['date']}.json").write_text(json.dumps(latest), encoding="utf-8")
     redirected = io.BytesIO()
     monkeypatch.setattr("sys.stdout", io.TextIOWrapper(redirected, encoding="cp1252"))
     code = run_query_cli(
@@ -688,6 +732,8 @@ def test_exported_rss_is_utf8_whatever_stdout_uses(
             "run",
             "--direction",
             "cybersecurity",
+            "--term",
+            "vulnerability",
             "--rss",
             "--data-dir",
             str(tmp_path / "home"),
@@ -700,7 +746,8 @@ def test_exported_rss_is_utf8_whatever_stdout_uses(
         ]
     )
     assert code == 0
-    assert "—" in ET.fromstring(redirected.getvalue()).findtext("./channel/title")
+    titles = ET.fromstring(redirected.getvalue()).findall("./channel/item/title")
+    assert any(item["title"] in title.text for title in titles)
 
 
 def test_cli_watch_save_list_run_rss_and_delete(

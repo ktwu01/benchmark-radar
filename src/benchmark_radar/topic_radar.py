@@ -46,6 +46,9 @@ DEFAULT_WINDOW_DAYS = 30
 DEFAULT_LIMIT = 50
 RADAR_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 _ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
+_ARXIV_ID_RE = re.compile(r"^(\d{2})(\d{2})\.\d{4,5}")
+# A paper submitted on the last day of a month is announced early in the next.
+_ARXIV_ANNOUNCEMENT_LAG = timedelta(days=4)
 _RADAR_FRESHNESS = ("newly_published", "older_newly_added", "updated", "date_unverified")
 _WORD_BOUNDARY_CACHE: dict[str, re.Pattern[str]] = {}
 
@@ -129,19 +132,39 @@ def classify_catalog_freshness(
     return "established"
 
 
+def _arxiv_month(item: dict[str, Any]) -> str | None:
+    """The month a paper was first submitted, as its identifier states it."""
+    match = _ARXIV_ID_RE.match(str(item.get("source_id") or ""))
+    return f"20{match.group(1)}-{match.group(2)}" if match else None
+
+
 def _is_arxiv_replacement(item: dict[str, Any]) -> bool:
-    """arXiv announced a new version: the paper is older, and its only date is today's."""
-    return item.get("source") == "arXiv" and item.get("event_kind") == "updated"
+    """arXiv announced a new version, so the stored date is not the paper's own.
+
+    The connector labels only some of these "updated". The others are found by
+    their identifier: its month is over before the paper was announced.
+    """
+    if item.get("source") != "arXiv":
+        return False
+    if item.get("event_kind") == "updated":
+        return True
+    month, announced = _arxiv_month(item), _parse_iso_date(item.get("published_at"))
+    if month is None or announced is None:
+        return False
+    return (announced - _ARXIV_ANNOUNCEMENT_LAG).isoformat()[:7] > month
 
 
 def _publication_date(item: dict[str, Any]) -> str | None:
-    """The item's publication date, or None when ``published_at`` holds another date."""
+    """The item's publication date, or None when ``published_at`` holds another date.
+
+    For a new version of an arXiv paper only the month is known.
+    """
     source = item.get("source")
     # Kaggle's list gives only the last update, which fills both date fields.
     if source == "Kaggle Dataset":
         return None
     if _is_arxiv_replacement(item):
-        return None
+        return _arxiv_month(item)
     # Until 2026-08-26 these two stored the last change here, and no updated_at.
     if source in {"GitHub", "Hugging Face"} and not item.get("updated_at"):
         return None
@@ -241,6 +264,12 @@ def _radar_key(item: dict[str, Any]) -> str:
     return f"radar:{str(item.get('source') or '').casefold()}:{observation_identity(item)}"
 
 
+def _first_seen(item: dict[str, Any], snapshot_date: date) -> date:
+    """The day Radar discovered the item, which can precede its first snapshot row."""
+    discovered = _parse_iso_date(item.get("discovered_at"))
+    return min(discovered, snapshot_date) if discovered else snapshot_date
+
+
 def _source_stamp(item: dict[str, Any]) -> tuple[datetime, str] | None:
     """The latest moment the source says the item changed, parsed and as written."""
     stamps = [
@@ -287,7 +316,12 @@ class _RadarRecord:
             self.stamp = stamp
         published = _publication_date(item)
         if published:
-            self.published_at = min(self.published_at or published, published)
+            # The earliest one, but a full date says more than a month.
+            self.published_at = min(
+                (self.published_at or published, published),
+                key=lambda value: (_parse_iso_date(value) is None, value),
+            )
+        self.first_seen = min(self.first_seen, _first_seen(item, snapshot_date))
         self.snapshot_date = snapshot_date
         if not older:  # An older version of a deposit does not replace a newer one.
             self.item = item
@@ -357,7 +391,7 @@ def _radar_records(
             records[key] = _RadarRecord(
                 key=key,
                 item=item,
-                first_seen=snap_date,
+                first_seen=_first_seen(item, snap_date),
                 snapshot_date=snap_date,
                 stamp=stamp,
                 revised_at=stamp[1] if stamp and _is_arxiv_replacement(item) else None,
