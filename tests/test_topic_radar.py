@@ -1040,14 +1040,43 @@ def test_write_direction_feeds_is_deterministic_and_valid_rss(tmp_path: Path) ->
     assert ET.fromstring(refined_xml).find(self_link) is None
 
 
-def test_search_finds_records_without_a_direction_as_the_library_does(tmp_path: Path) -> None:
+def test_unclassified_search_finds_the_catalog_records_the_library_lists(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     paths, index_payload, _ = _sample_fixture(tmp_path)
-    record = next(row for row in index_payload["benchmarks"] if row["name"] == "PatchBench")
+    record = next(row for row in index_payload["benchmarks"] if row["name"] == "LegacyCTF")
     record["library_direction"] = None
     paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
-    found = QueryService(paths).search("PatchBench", direction="unclassified")["results"]
-    assert [row["name"] for row in found] == ["PatchBench"]
-    assert not QueryService(paths).search("PatchBench", direction="cybersecurity")["results"]
+    service = QueryService(paths)
+
+    def kinds(payload: dict) -> list[tuple[str, str]]:
+        return [(row["kind"], row["key"]) for row in payload["results"]]
+
+    # The name is also in Radar, whose records have no direction to be missing.
+    assert {kind for kind, _ in kinds(service.search("LegacyCTF", scope="all"))} == {
+        "catalog",
+        "radar",
+    }
+    expected = [("catalog", record["key"])]
+    for scope in ("catalog", "all"):
+        assert kinds(service.search("LegacyCTF", scope=scope, direction="unclassified")) == expected
+    assert not service.search("LegacyCTF", scope="all", direction="cybersecurity")["results"]
+
+    files = ["--index", str(paths.index), "--shards", str(paths.shards)]
+    files += ["--snapshots", str(paths.snapshots)]
+    options = ["--scope", "all", "--direction", "unclassified", "--json"]
+    assert run_query_cli(["search", "LegacyCTF", *files, *options]) == 0
+    assert kinds(json.loads(capsys.readouterr().out)) == expected
+
+    server = create_query_server(service, host="127.0.0.1", port=0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{server.server_address[1]}/api/v1/search"
+        with urllib.request.urlopen(f"{url}?q=LegacyCTF&scope=all&direction=unclassified") as resp:
+            assert kinds(json.loads(resp.read())) == expected
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 def test_a_direction_cannot_filter_radar_records(tmp_path: Path) -> None:

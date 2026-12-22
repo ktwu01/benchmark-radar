@@ -1191,6 +1191,9 @@ def _matches_filter(record: dict[str, Any], filters: dict[str, Any]) -> bool:
         return False
     direction = filters.get("direction")
     if direction is not None:
+        # Radar records have no direction, which is not the same as "unclassified".
+        if record.get("kind") == "radar":
+            return False
         wanted = _filter_value(direction)
         # The Library lists a record without a direction as "unclassified".
         categories = (record.get("library_direction") or {}).get("categories") or ["unclassified"]
