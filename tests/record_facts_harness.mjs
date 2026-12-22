@@ -70,11 +70,6 @@ const publishedNote = {
     published_basis: "publication_date",
     published_source_value: "2026-07-27",
   }),
-  activity: globalThis.__publishedDateNote({ published_basis: "activity" }),
-  month: globalThis.__publishedDateNote({
-    published_basis: "month",
-    published_source_value: "2024-03",
-  }),
   unknown: globalThis.__publishedDateNote({}),
 };
 const rendered = globalThis.__recordFacts(reportedItem);

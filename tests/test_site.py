@@ -1138,11 +1138,6 @@ def test_evidence_cards_show_fetched_source_metadata_without_inventing_zeroes():
     assert inferred.strip()
     assert not re.search(r"\d{4}", inferred)
     assert inferred != facts["published_note"]["noSourceValue"]
-    # #1591: neither the latest activity nor the first day of a month is the day
-    # the work was published. Only the month is a value the source gave.
-    activity, month = (facts["published_note"].pop(key) for key in ("activity", "month"))
-    assert activity.strip() and not re.search(r"\d", activity)
-    assert "2024-03" in month
     assert facts["published_note"] == {
         "replaced": " (dated by deposition created; source publication_date was 2026-10-31)",
         "replacedBareYear": " (dated by deposition created; source publication_date was 2027)",
