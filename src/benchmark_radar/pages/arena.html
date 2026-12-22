@@ -17,16 +17,12 @@
     .arena-view .arena-hero h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; }
     .arena-view .arena-routes { margin: 0 0 12px; font-size: 18px; }
     .arena-view .arena-sub { margin: 0 0 32px; color: #475569; }
-    .arena-view .arena-primary { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; max-width: 720px; height: 92px; margin: 0 auto; border-radius: 12px; background: #0F172A; color: #fff; font-size: 28px; font-weight: 700; text-decoration: none; }
+    .arena-view .arena-primary { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; max-width: 720px; height: clamp(72px, calc(72px + (100vw - 640px) * 0.2), 92px); margin: 0 auto; border-radius: 12px; background: #0F172A; color: #fff; font-size: 28px; font-weight: 700; text-decoration: none; }
     .arena-view .arena-primary:hover, .arena-view .arena-primary:focus-visible { background: #1E293B; color: #fff; }
-    .arena-view .arena-secondary { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 260px; height: 52px; margin-top: 20px; padding: 0 24px; border: 2px solid #0F172A; border-radius: 10px; color: #0F172A; font-size: 17px; font-weight: 600; text-decoration: none; }
+    .arena-view .arena-secondary { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: min(100%, 360px); height: 52px; margin-top: 20px; padding: 0 24px; border: 2px solid #0F172A; border-radius: 10px; color: #0F172A; font-size: 17px; font-weight: 600; text-decoration: none; }
     .arena-view .arena-tertiary { margin: 16px 0 0; }
     .arena-view .arena-micro { margin: 16px 0 0; font-size: 14px; color: #64748B; }
     .arena-view .arena-ref { margin: 28px 0 0; font-size: 14px; color: #64748B; }
-    @media (max-width: 640px) {
-      .arena-view .arena-primary { height: 72px; max-width: none; }
-      .arena-view .arena-secondary { width: 100%; }
-    }
   </style>
 </head>
 <body>
