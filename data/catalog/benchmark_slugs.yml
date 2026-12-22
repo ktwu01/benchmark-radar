@@ -2342,6 +2342,1137 @@ benchmarks:
   arxiv:2610.15714: medharnessbench
   arxiv:2610.15722: physimcode
   arxiv:2610.15732: nepplural
+  arxiv:2610.17659: aubench
+  arxiv:2610.17661: scenepercept-bench
+  arxiv:2610.17665: rota-bench
+  arxiv:2610.17685: latentriskbench
+  arxiv:2610.17694: helpmeout
+  arxiv:2610.17728: stou
+  arxiv:2610.17738: duplexact
+  arxiv:2610.17794: gift-eval-ctx
+  arxiv:2610.17816: ec2-bench
+  arxiv:2610.17827: cseg-bench
+  arxiv:2610.17837: protoarena
+  arxiv:2610.17856: mmta
+  arxiv:2610.17860: skilltransferbench
+  arxiv:2610.18004: swepatchtest
+  arxiv:2610.18052: bemula
+  arxiv:2610.18053: ladder
+  arxiv:2610.18060: banglatod
+  arxiv:2610.18090: am-bench-2
+  arxiv:2610.18092: lifesearch
+  arxiv:2610.18299: legalrewardbench-2
+  arxiv:2610.18305: affectworld
+  arxiv:2610.18325: mvshoes
+  arxiv:2610.18449: autonomous-science-bench
+  arxiv:2610.18455: emogenie
+  arxiv:2610.18461: mfvsr
+  arxiv:2610.18499: egoomniworld
+  arxiv:2610.18507: trialpd-bench
+  arxiv:2610.18569: create
+  arxiv:2610.18585: x-js
+  arxiv:2610.18612: jevprobebench
+  arxiv:2610.18745: solbehave
+  arxiv:2610.18792: sear
+  arxiv:2610.18819: ce-bench
+  arxiv:2610.18826: worldoracle
+  arxiv:2610.18829: omnicompass
+  arxiv:2610.18834: game2real-bench
+  arxiv:2610.18836: plan-bench
+  arxiv:2610.18843: libero-rig
+  arxiv:2610.18844: repprobe
+  arxiv:2610.18869: axis-bench
+  arxiv:2610.18938: closurebench
+  arxiv:2610.19005: cyberarena
+  arxiv:2610.19021: describeevent
+  arxiv:2610.19118: decisionrobust
+  arxiv:2610.19138: ma-bench
+  arxiv:2610.19158: agentciscope
+  arxiv:2610.19159: into-the-unknown
+  arxiv:2610.19165: listqa
+  arxiv:2610.19190: nepsee
+  arxiv:2610.19291: coffeebench-3
+  arxiv:2610.19368: os-bench
+  arxiv:2610.19399: koage
+  arxiv:2610.19404: actmof
+  arxiv:2610.19427: lephilbench
+  arxiv:2610.19481: imu-bench
+  arxiv:2610.19551: textrenderbench-zh
+  arxiv:2610.19560: tau-emotion-bench
+  arxiv:2610.19564: frame-evidence
+  arxiv:2610.19571: led-bench
+  arxiv:2610.19589: jockeybench
+  arxiv:2610.19604: forcebench-2
+  arxiv:2610.19613: gemmu
+  arxiv:2610.19623: magicgarment
+  arxiv:2610.19638: j-tau
+  arxiv:2610.19693: reformbench
+  arxiv:2610.19698: ruletrek
+  arxiv:2610.19704: banglaplan
+  arxiv:2610.19823: phymetric
+  arxiv:2610.19848: opentwbench
+  arxiv:2610.19910: rse-bench
+  arxiv:2610.20012: chemargus
+  arxiv:2610.20022: praxismembench
+  arxiv:2610.20027: linteval
+  arxiv:2610.20083: visualworldbench
+  arxiv:2610.20114: aspire-2
+  arxiv:2610.20172: multipartyturnbench
+  arxiv:2610.20272: cswbench
+  arxiv:2610.20344: doc2harness
+  arxiv:2610.20472: chronoculture
+  arxiv:2610.20501: olives
+  arxiv:2610.20548: perso
+  arxiv:2610.20603: commercegen-bench
+  arxiv:2610.20690: impactbench
+  arxiv:2610.20693: orbia
+  arxiv:2610.20731: worldcast
+  arxiv:2610.20776: infuse
+  arxiv:2610.20785: april
+  arxiv:2610.20830: pedbench
+  arxiv:2610.20964: veld-qa
+  arxiv:2610.21038: inconvenient
+  arxiv:2610.21046: reviewfact
+  arxiv:2610.21074: omicsbench-2
+  arxiv:2610.21098: toolbottleneckbench
+  arxiv:2610.21135: dib-bench
+  arxiv:2610.21159: visualtrust
+  arxiv:2610.21180: evo-dexbench
+  arxiv:2610.21244: system1-arena
+  arxiv:2610.21304: valcon
+  arxiv:2610.21330: votegeo-bench
+  arxiv:2610.21333: quasileak-bench
+  arxiv:2610.21382: rdl-bench
+  arxiv:2610.21412: agentdecisionbench
+  arxiv:2610.21468: can-llms-tell-stories-out-of-order-a-corpus-and-benchmark
+  arxiv:2610.21561: dialfork
+  arxiv:2610.21568: p3ibench
+  arxiv:2610.21573: myopia
+  arxiv:2610.21591: loadbench
+  arxiv:2610.21654: digital-typhoon-dataset-v3
+  arxiv:2610.21767: physclosurebench
+  arxiv:2610.21789: guise
+  arxiv:2610.21869: lethe-2
+  arxiv:2610.21925: designreviewbench
+  arxiv:2610.22009: visual-sanad
+  arxiv:2610.22155: realtime-bench
+  arxiv:2610.22158: premisesql
+  arxiv:2610.22244: linguaguardbench
+  arxiv:2610.22312: grid-bench
+  arxiv:2610.22350: fde-gym
+  arxiv:2610.22360: 3dverifierbench
+  arxiv:2610.22372: libero-perm
+  arxiv:2610.22795: stride
+  arxiv:2610.22797: rerankid
+  arxiv:2610.22812: pass-vln
+  arxiv:2610.22822: vista
+  arxiv:2610.22869: ms-eval
+  arxiv:2610.22889: nldata2opt
+  arxiv:2610.22990: personacuabench-2
+  arxiv:2610.23230: rap
+  arxiv:2610.23251: flare
+  arxiv:2610.23266: jointcorebench
+  arxiv:2610.23307: mobileinject
+  arxiv:2610.23372: chainbench
+  arxiv:2610.23374: longlongtextbench
+  arxiv:2610.23506: mlops-bench
+  arxiv:2610.23537: panobench
+  arxiv:2610.23610: name-bench
+  arxiv:2610.23625: presencebench
+  arxiv:2610.23668: tuple-bench
+  arxiv:2610.23685: hardeval
+  arxiv:2610.23745: vocalgrad
+  arxiv:2610.23751: mtedit-bench
+  arxiv:2610.23839: dfm-bench
+  arxiv:2610.23845: seer-repro
+  arxiv:2610.24458: protargetbench
+  arxiv:2610.24512: contactbench-1-0
+  arxiv:2610.24520: habit-bench
+  arxiv:2610.24587: libero-pro2-0
+  arxiv:2610.24764: banglabbq
+  arxiv:2610.24767: dialogmem
+  arxiv:2610.24789: industrialcad-1400
+  arxiv:2610.24832: vtf900
+  arxiv:2610.24888: embdivbench
+  arxiv:2610.25069: auto-md-bench
+  arxiv:2610.25087: perspectivebench
+  arxiv:2610.25096: retailbridge
+  arxiv:2610.25111: wellocate
+  arxiv:2610.25127: membubble
+  arxiv:2610.25201: rail-5g
+  arxiv:2610.25247: nmr-bench
+  arxiv:2610.25309: senri-bench
+  arxiv:2610.25323: trekbench-ctrl
+  arxiv:2610.25373: memderive
+  arxiv:2610.25448: ubd-bench
+  arxiv:2610.25459: bidex-100
+  arxiv:2610.25522: gdb-2
+  arxiv:2610.25716: levi
+  arxiv:2610.25834: frontierrefactor
+  arxiv:2610.25869: aerointent
+  arxiv:2610.25899: swe-residual
+  arxiv:2610.25924: utilitybench
+  arxiv:2610.25954: cxbench
+  arxiv:2610.26026: fednbo
+  arxiv:2610.26036: finhopper
+  arxiv:2610.26059: zhenhuanbench
+  arxiv:2610.26081: dvte-bench
+  arxiv:2610.26155: deepsea
+  arxiv:2610.26185: movebench-2
+  arxiv:2610.26190: veiled-sh
+  arxiv:2610.26312: none
+  arxiv:2610.26342: vibetraining-bench
+  arxiv:2610.26394: pace
+  arxiv:2610.26511: routerworld
+  arxiv:2610.26582: whatif-bench
+  arxiv:2610.26659: spatialscout
+  arxiv:2610.26663: robovalue
+  arxiv:2610.26679: stebbench
+  arxiv:2610.26711: pvbench
+  arxiv:2610.26765: handson
+  arxiv:2610.26821: afribed
+  arxiv:2610.26826: refcraft
+  arxiv:2610.26827: keep-bench
+  arxiv:2610.26829: proteingeobench
+  arxiv:2610.26844: anygoal
+  arxiv:2610.26850: genolympiad
+  arxiv:2610.26861: funcadbench
+  arxiv:2610.26943: mamath-bench
+  arxiv:2610.27039: embodied-playground
+  arxiv:2610.27087: scifigbench-2
+  arxiv:2610.27100: lob-impact-benchmark
+  arxiv:2610.27202: culturelens
+  arxiv:2610.27234: egi-bench
+  arxiv:2610.27256: txnqa
+  arxiv:2610.27370: sham-bench
+  arxiv:2610.27485: hatch
+  arxiv:2610.27516: healbench
+  arxiv:2610.27518: selfdx
+  arxiv:2610.27524: memdev-bench
+  arxiv:2610.27548: authorizationbench-2
+  arxiv:2610.27581: duplexledger
+  arxiv:2610.27597: worth-benchmark
+  arxiv:2610.27611: abench
+  arxiv:2610.27618: jarvis
+  arxiv:2610.27626: trigeobench
+  arxiv:2610.27645: cua-recovery
+  arxiv:2610.27698: vla-retain
+  arxiv:2610.27735: rsi-control-arena
+  arxiv:2610.27777: rite
+  arxiv:2610.27782: robojudge-bench
+  arxiv:2610.27793: terranostra-bench
+  arxiv:2610.27841: scidiagbench
+  arxiv:2610.27861: robocasa-shift
+  arxiv:2610.27911: mmenterprise-bench
+  arxiv:2610.27930: none-2
+  arxiv:2610.27977: liveuibench
+  arxiv:2610.28087: wildaigc-bench
+  arxiv:2610.28203: jaxbounce
+  arxiv:2610.28310: dsni
+  arxiv:2610.28313: pangaea-latents
+  arxiv:2610.28316: abacus-2
+  arxiv:2610.28340: declinecraft
+  arxiv:2610.28402: streameval
+  arxiv:2610.28405: dive
+  arxiv:2610.28416: code2video-compass
+  arxiv:2610.28444: evaomni
+  arxiv:2610.28491: optionworld
+  arxiv:2610.28522: decisionpivot
+  arxiv:2610.28595: rtlrepairbench
+  arxiv:2610.28622: mindview
+  arxiv:2610.28675: cyclebench
+  arxiv:2610.28679: verifierbench
+  arxiv:2610.28763: agent4sci
+  arxiv:2610.28819: lift-bench
+  arxiv:2610.28934: regretbench-3
+  arxiv:2610.29014: genxr-bench
+  arxiv:2610.29185: cloudir-bench
+  arxiv:2610.29249: mosaic-2
+  arxiv:2610.29271: arcana
+  arxiv:2610.29455: omnilingual-msasr
+  arxiv:2610.29477: tenetbench
+  arxiv:2610.29537: melange
+  arxiv:2610.29552: dove-2
+  arxiv:2610.29642: openearth-ovs44
+  arxiv:2610.29695: microperf-bench
+  arxiv:2610.29699: airplayground
+  arxiv:2610.29932: frontiercs-2
+  arxiv:2610.29968: culturalriddles
+  arxiv:2610.30043: tarsphere-bench
+  arxiv:2610.30051: from-reasoning-to-action
+  arxiv:2610.30089: proactegomem
+  arxiv:2610.30103: p2npcbench
+  arxiv:2610.30113: quant-arena
+  arxiv:2610.30116: environment-duels
+  arxiv:2610.30127: voxprog-bench
+  arxiv:2610.30326: r4d-bench-qa
+  arxiv:2610.30340: pai-foundation4d
+  arxiv:2610.30355: citeresolve
+  arxiv:2610.30485: mempabench
+  arxiv:2610.30524: dynacertbench
+  arxiv:2610.30537: ple
+  arxiv:2610.30573: prefdiag-bench
+  arxiv:2610.30753: cinemabench
+  arxiv:2610.30828: tutorcasebench
+  arxiv:2610.30860: nepali-english-code-switched-podcast-evaluation-benchmark
+  arxiv:2610.30876: locomanilab
+  arxiv:2610.30989: colabench
+  arxiv:2610.31000: seclog-bench
+  arxiv:2610.31064: astrobench
+  arxiv:2610.31158: omnidr-bench
+  arxiv:2610.31205: retinagroundbench
+  arxiv:2610.31209: morse-5k
+  arxiv:2610.31256: indonutriqa
+  arxiv:2610.31274: pointerbench
+  arxiv:2610.31314: statetrack-bench
+  arxiv:2610.31436: metainvest-bench
+  arxiv:2610.31466: entity-level-benchmark
+  arxiv:2610.31494: agentvqa
+  arxiv:2610.31566: celltrack-bench
+  arxiv:2610.31650: episem-bench
+  arxiv:2610.31710: compact-bench
+  arxiv:2610.31711: mbabench-2-0
+  arxiv:2610.31713: omni-ubench
+  arxiv:2610.31848: ifc-ssl-bench
+  arxiv:2610.31854: swe-clar
+  arxiv:2610.31985: favorbench
+  arxiv:2610.31986: openhome
+  arxiv:2610.31993: ausclinbench
+  arxiv:2610.32002: midramabench
+  arxiv:2610.32004: crm-agent-bench
+  arxiv:2610.32024: barc-bench
+  arxiv:2610.32114: tampered-ml
+  arxiv:2610.32196: swe-shift
+  arxiv:2610.32221: rxnexbench
+  arxiv:2610.32268: rvg-bench
+  arxiv:2610.32285: tracetrial-bench
+  arxiv:2610.32305: dmaic-bench
+  arxiv:2610.32415: ant-a-benchmark
+  arxiv:2610.32429: async-rbench
+  arxiv:2610.32441: sci-agent-exam
+  arxiv:2610.32459: mdmr-bench
+  arxiv:2610.32485: pcfbench
+  arxiv:2610.32517: vera-hand
+  arxiv:2610.32575: phyrd
+  arxiv:2610.32971: robustrllib
+  arxiv:2610.33097: iron-meme
+  arxiv:2610.33128: epistemic-parity-bench
+  arxiv:2610.33178: aos-bench
+  arxiv:2610.33240: newsbench-2
+  arxiv:2610.33259: radonbench
+  arxiv:2610.33355: benchbench-cloning
+  arxiv:2610.33377: adshot
+  arxiv:2610.33389: onecodereviewbench
+  arxiv:2610.33413: av-fable
+  arxiv:2610.33448: boardsafety-benchmark
+  arxiv:2610.33509: secprbench-2
+  arxiv:2610.33528: skillshift-bench
+  arxiv:2610.33565: worldfailbench
+  arxiv:2610.33644: alphaideabench
+  arxiv:2610.33690: researchproofbench
+  arxiv:2610.33777: infiniteworld
+  arxiv:2610.33806: intentdelta
+  arxiv:2610.33807: roboworm
+  arxiv:2610.33894: wmeval
+  arxiv:2610.33956: continual-learning-exam
+  arxiv:2610.33966: interactivebench
+  arxiv:2610.34012: reversible-pseudonymisation-of-documents-sent-to-external
+  arxiv:2610.34051: behavior-spatial-benchmark
+  arxiv:2610.34080: the-lala-benchmark
+  arxiv:2610.34149: sate-bench
+  arxiv:2610.34167: sabench-side-effect-aware-benchmark
+  arxiv:2610.34238: deltatau-bench
+  arxiv:2610.34290: bac-bench
+  arxiv:2610.34384: androidflux
+  arxiv:2610.34634: agentproofbench
+  arxiv:2610.34644: slowlab
+  arxiv:2610.34649: robotagentbench
+  arxiv:2610.34662: streamvibe-bench
+  arxiv:2610.34717: vla-hwbench
+  arxiv:2610.34735: iprefbench
+  arxiv:2610.34767: scivaliditybench
+  arxiv:2610.35018: lower-limb-prosthesis-lp-dataset
+  arxiv:2610.35031: patentagentbench
+  arxiv:2610.35082: cosa-bench
+  arxiv:2610.35138: co-design-bench
+  arxiv:2610.35188: v3ast-bench
+  arxiv:2610.35215: skilllifebench
+  arxiv:2610.35223: regbench-py
+  arxiv:2610.35252: labference
+  arxiv:2610.35293: agenticcity-bench
+  arxiv:2610.35385: embodiedlab
+  arxiv:2610.35488: featureloop
+  arxiv:2610.35576: pifr
+  arxiv:2610.35621: synthetic-deformable-tubular-benchmark
+  arxiv:2610.35642: vpr-space
+  arxiv:2610.35864: vibevideobench
+  arxiv:2610.35866: auto-research-arena
+  arxiv:2610.35980: unitybench-mini3d
+  arxiv:2610.35987: probe
+  arxiv:2610.36195: braillebench-2
+  arxiv:2610.36340: crowdcc
+  arxiv:2610.36384: soma
+  arxiv:2610.36405: kw-bench
+  arxiv:2610.36420: so-101-bench
+  arxiv:2610.36484: cogarena
+  arxiv:2610.36509: fable-bench
+  arxiv:2610.36513: medconstbench
+  arxiv:2610.36517: prism-2
+  arxiv:2610.36554: prism-bench-2
+  arxiv:2610.36584: req2test-bench
+  arxiv:2610.36589: infradev
+  arxiv:2610.36598: umi-loc-bench-v1
+  arxiv:2610.36715: smebench
+  arxiv:2610.36850: uthcd-c
+  arxiv:2610.36980: autovend
+  arxiv:2610.37081: opengray
+  arxiv:2610.37162: coveragebench-negate
+  arxiv:2610.37166: livesearch
+  arxiv:2610.37243: tcm-diagcommit
+  arxiv:2610.37326: scintbench
+  arxiv:2610.37341: codecap-bench
+  arxiv:2610.37437: imagirep
+  arxiv:2610.37459: m4bench
+  arxiv:2610.37563: pneuma
+  arxiv:2610.37599: moi-bench
+  arxiv:2610.37739: openfrontiers
+  arxiv:2610.37871: icall-bench
+  arxiv:2610.37910: benchmark-of-stellarator-simulations
+  arxiv:2610.37919: scigame
+  arxiv:2610.38042: courtside-rallyarb-event-benchmark
+  arxiv:2610.38090: geo-citation-benchmark
+  arxiv:2610.38147: skillct
+  arxiv:2610.38194: bottle-sku
+  arxiv:2610.38231: 3dcodeedit
+  arxiv:2610.38326: mioe
+  arxiv:2610.38405: spaceact
+  arxiv:2610.38425: intreal-evaluation-suite
+  arxiv:2610.38678: askstream
+  arxiv:2610.38720: inkground
+  arxiv:2610.38737: bongard-forge100k
+  arxiv:2610.38917: trusstutor-bench
+  arxiv:2610.38924: treasuryqa-bench
+  arxiv:2610.38926: onescene-bench
+  arxiv:2610.38957: mimo-bench
+  arxiv:2610.39038: lightgenbench
+  arxiv:2610.39234: agentheal
+  arxiv:2610.39278: worldflowbench
+  arxiv:2610.39282: preflight-bench
+  arxiv:2610.39341: retrochessbench
+  arxiv:2610.39377: agentdecept
+  arxiv:2610.39396: case
+  arxiv:2610.39417: swe-tq
+  arxiv:2610.39419: regap-bench
+  arxiv:2610.39438: atlas-bench
+  arxiv:2610.39532: maple-bench
+  arxiv:2610.39602: culturalbind
+  arxiv:2610.39608: huds-bench
+  arxiv:2610.39639: bedbench
+  arxiv:2610.39721: worldprobe
+  arxiv:2610.39733: bank-world
+  arxiv:2610.39744: paperbenchx
+  arxiv:2610.40131: videomembench
+  arxiv:2610.40133: dynarev
+  arxiv:2610.40207: roboatom-bench
+  arxiv:2610.40364: quadruped-ued-benchmark
+  arxiv:2610.40453: physinsert-bench
+  arxiv:2610.40480: avps-360
+  arxiv:2610.40518: indicipr-qa
+  arxiv:2610.40530: physcount
+  arxiv:2610.40532: burger
+  arxiv:2610.40565: roboworld
+  arxiv:2610.40655: controlled-attribution-benchmark-catt
+  arxiv:2610.41118: composet
+  arxiv:2610.41168: rostrans
+  arxiv:2611.00515: astockarena
+  arxiv:2611.00619: lm6-castbench
+  arxiv:2611.00749: peptsol
+  arxiv:2611.00755: duse-bench
+  arxiv:2611.00769: dramavqa
+  arxiv:2611.00791: phonevalue-bench
+  arxiv:2611.01145: civicbench
+  arxiv:2611.01181: foresight-swe
+  arxiv:2611.01255: adapbench
+  arxiv:2611.01446: ptc-bench
+  arxiv:2611.01449: neuroclaimbench
+  arxiv:2611.01484: crossswe
+  arxiv:2611.01525: informedxrd
+  arxiv:2611.01621: finforesight
+  arxiv:2611.01700: memharmbench
+  arxiv:2611.01728: mac-bench-2
+  arxiv:2611.01755: bounded-evaluation-protocol-for-representational
+  arxiv:2611.01843: mex
+  arxiv:2611.01934: triphysbench
+  arxiv:2611.02001: finlocomo
+  arxiv:2611.02017: switch-swe
+  arxiv:2611.02026: reconspatial
+  arxiv:2611.02338: memshift
+  arxiv:2611.02353: viscodebench
+  arxiv:2611.02419: aquatx
+  arxiv:2611.02430: interactionbench
+  arxiv:2611.02472: magar-bench
+  arxiv:2611.02506: cellplex
+  arxiv:2611.02519: medheb
+  arxiv:2611.02536: forge-bench
+  arxiv:2611.02540: pixelbench
+  arxiv:2611.02545: gi-tracebench
+  arxiv:2611.02629: dexarena
+  arxiv:2611.02633: collaborative-intelligence-benchmark
+  arxiv:2611.02659: parametric-cad-bench-v3
+  arxiv:2611.02826: chemrxn-bench
+  arxiv:2611.02835: omni-life
+  arxiv:2611.02849: tlaps-bench
+  arxiv:2611.02856: kolmogorov-arnold-networks-vs-multi-layer-perceptrons
+  arxiv:2611.02912: statechangebench
+  arxiv:2611.03039: tsb-seg
+  arxiv:2611.03067: plancontext
+  arxiv:2611.03080: vl-dedupbench
+  arxiv:2611.03103: vlalagbench
+  arxiv:2611.03339: arabgeotext
+  arxiv:2611.03424: ideataste
+  arxiv:2611.03523: distdebug-bench
+  arxiv:2611.03575: veriharm-bench
+  arxiv:2611.03576: nitibench
+  arxiv:2611.03601: sweetbench
+  arxiv:2611.03646: egoactionbench
+  arxiv:2611.03839: pianobench
+  arxiv:2611.04087: sciencevision
+  arxiv:2611.04139: cosmio
+  arxiv:2611.04228: dualworldbench
+  arxiv:2611.04687: cardiovascbench
+  arxiv:2611.04785: kierston-kierstonbench
+  arxiv:2611.04813: agenticfinbench
+  arxiv:2611.04867: groupassistbench
+  arxiv:2611.04879: scamworld
+  arxiv:2611.04894: vissearch-bench
+  arxiv:2611.05080: cronos-2
+  arxiv:2611.05422: cast-bench-2
+  arxiv:2611.05450: rescopebench
+  arxiv:2611.05512: slackbench
+  arxiv:2611.05620: vibench-2-0-2
+  arxiv:2611.05638: vipbench
+  arxiv:2611.05801: waypop
+  arxiv:2611.05827: tandembench
+  arxiv:2611.06007: motoverse
+  arxiv:2611.06085: geobiaset
+  arxiv:2611.06099: sweops-bench
+  arxiv:2611.06475: robocasa-mem
+  arxiv:2611.06841: serverbench
+  arxiv:2611.06856: longbanana
+  arxiv:2611.06910: frontierphysics
+  arxiv:2611.06911: beaker
+  arxiv:2611.07166: multi-step-swe
+  arxiv:2611.07517: e2w-bench
+  arxiv:2611.07541: cst-bench
+  arxiv:2611.07689: mcphallu
+  arxiv:2611.08177: babytheorist
+  arxiv:2611.08209: roboarcade
+  arxiv:2611.08237: terminal-style-mathematical-modeling-bench
+  arxiv:2611.08281: multimodal-sea
+  arxiv:2611.08352: usb-gym
+  arxiv:2611.08369: npcbench
+  arxiv:2611.08921: frame
+  arxiv:2611.08933: draft-bench
+  arxiv:2611.08946: flex-rsi
+  arxiv:2611.08971: phantom-bench
+  arxiv:2611.09017: frontier3dbench
+  arxiv:2611.09094: alienbench
+  arxiv:2611.09721: memorydojo
+  arxiv:2611.09769: animweb-bench
+  arxiv:2611.09794: seeing-what-matters
+  arxiv:2611.09880: zeobench
+  arxiv:2611.10344: mario
+  arxiv:2611.10347: posebench
+  arxiv:2611.10439: crosslearnbench
+  arxiv:2611.10475: wordeval
+  arxiv:2611.10498: embodiedintentbench
+  arxiv:2611.10592: motiongraphicsbench
+  arxiv:2611.10600: infoorgbench
+  arxiv:2611.10723: cyberbingym-2
+  arxiv:2611.10776: siexbench
+  arxiv:2611.10926: deepfinance
+  arxiv:2611.11068: discrete-diffusion-playground
+  arxiv:2611.11123: harp-bench
+  arxiv:2611.11284: warbias
+  arxiv:2611.11306: scrapebench
+  arxiv:2611.11437: surgknowbench
+  arxiv:2611.11469: realembedbench
+  arxiv:2611.11487: theatron
+  arxiv:2611.11588: fincutbench
+  arxiv:2611.11602: martine
+  arxiv:2611.11720: shadowbench-mcp
+  arxiv:2611.11794: cheminsight
+  arxiv:2611.11995: infrathon
+  arxiv:2611.12083: swe-time
+  arxiv:2611.12175: geomind
+  arxiv:2611.12364: triad
+  arxiv:2611.12393: autobuddy-bench
+  arxiv:2611.12856: workflowarena
+  arxiv:2611.13150: vigor
+  arxiv:2611.13183: agentscript-eval
+  arxiv:2611.13355: deputybench
+  arxiv:2611.13945: chem-world-2
+  arxiv:2611.13997: spy-bench
+  arxiv:2611.14364: are-bench
+  arxiv:2611.14881: mlirbench
+  arxiv:2611.14925: toolturns
+  arxiv:2611.14952: joyfrontbench
+  arxiv:2611.14953: rslivebench-uav
+  arxiv:2611.15161: cinemme
+  arxiv:2611.15184: gingivitisseg
+  arxiv:2611.15189: wordinferbench
+  arxiv:2611.15225: mvdrivebench
+  arxiv:2611.15262: castworld
+  arxiv:2611.15314: acrossplace
+  arxiv:2611.15325: casescope
+  arxiv:2611.15342: mechbench-2
+  arxiv:2611.15574: ripbench
+  arxiv:2611.15639: chjgbench
+  arxiv:2611.15777: so-arena
+  arxiv:2611.15789: vibeprevisbench
+  arxiv:2611.15831: nibench
+  arxiv:2611.15925: shadowbench-2
+  arxiv:2611.16162: gooseloc
+  arxiv:2611.16223: memreal-bench
+  arxiv:2611.16374: maniladder
+  arxiv:2611.16400: fugibench
+  arxiv:2611.16424: physcapbench
+  arxiv:2611.16442: designtaste
+  arxiv:2611.16493: rea-bench
+  arxiv:2611.16588: crossploit
+  arxiv:2611.16591: singularity-bench
+  arxiv:2611.16662: musetom
+  arxiv:2611.16767: dashbench
+  arxiv:2611.16861: visual-cipher-bench
+  arxiv:2611.17152: aerozoo
+  arxiv:2611.17267: livegeo
+  arxiv:2611.17323: programselectbench
+  arxiv:2611.17621: ascendgym
+  arxiv:2611.17681: octave
+  arxiv:2611.17720: ego2flow
+  arxiv:2611.17870: omniscore-bench
+  arxiv:2611.17931: mineralexp
+  arxiv:2611.17955: webarena-pro
+  arxiv:2611.18257: ner-d
+  arxiv:2611.18553: weightbench
+  arxiv:2611.19202: omni-workspace
+  arxiv:2611.19364: xlsar-bench
+  arxiv:2611.19643: sg-legalclarify
+  arxiv:2611.19905: hemif-bench
+  arxiv:2611.20218: swe-cowork
+  arxiv:2611.20349: mr-bench
+  arxiv:2611.20372: visdrone-reid
+  arxiv:2611.20381: vistorybench-personality
+  arxiv:2611.20488: evident
+  arxiv:2611.20528: reconpotbench
+  arxiv:2611.20628: pixelbench-2
+  arxiv:2611.20779: eegprobe
+  arxiv:2611.20882: accelerate-bench-3
+  arxiv:2611.20899: sciworldbench
+  arxiv:2611.21035: rownavbench
+  arxiv:2611.21105: civilbench
+  arxiv:2611.21485: respacebench
+  arxiv:2611.21541: sciresearch-eval
+  arxiv:2611.21823: tusi-bench
+  arxiv:2611.21845: embedgym-bench
+  arxiv:2611.22009: diagtrace
+  arxiv:2611.22017: skillbuffbench
+  arxiv:2611.22085: atlas-finance-3
+  arxiv:2611.22138: roboteam
+  arxiv:2611.22343: pure
+  arxiv:2611.22490: sciworkbench
+  arxiv:2611.22652: omnitongue
+  arxiv:2611.22657: spatialcast
+  arxiv:2611.22704: social-signal-bench
+  arxiv:2611.23347: surgcbvr
+  arxiv:2611.23779: tabbiomed
+  arxiv:2611.23891: sixthview
+  arxiv:2611.24068: hygeobench
+  arxiv:2611.24073: 3d-gamedev-arena
+  arxiv:2611.24098: roughcut-bench
+  arxiv:2611.24116: evf-bench
+  arxiv:2611.24184: videoace
+  arxiv:2611.24269: coevobench
+  arxiv:2611.24395: rsibench-infra
+  arxiv:2611.24408: strideworld
+  arxiv:2611.24517: absbench
+  arxiv:2611.24706: o-in-bench
+  arxiv:2611.24731: handworldbench
+  arxiv:2611.24904: shadowtransfer
+  arxiv:2611.24995: egopass-bench
+  arxiv:2611.25066: dvbench-2
+  arxiv:2611.25146: everydaybench-2
+  arxiv:2611.25360: appsci-bench
+  arxiv:2611.25408: fg-graphbench
+  arxiv:2611.25444: visualtalk-bench
+  arxiv:2611.25582: autoragbench
+  arxiv:2611.25673: compact-bench-2
+  arxiv:2611.25735: posteriorbench-2
+  arxiv:2611.25845: lineage
+  arxiv:2611.25849: egowitness
+  arxiv:2611.25865: prospace-bench
+  arxiv:2611.26248: twinlab-bench
+  arxiv:2611.26335: closurebench-2
+  arxiv:2611.26444: mind2act-world
+  arxiv:2611.26565: phydex
+  arxiv:2611.26969: robodyna
+  arxiv:2611.26971: robopro
+  arxiv:2611.27059: nightmarediscoursebench
+  arxiv:2611.27101: egosurghands
+  arxiv:2611.27116: coevobench-2
+  arxiv:2611.27139: ri-bench
+  arxiv:2611.27166: mem-x
+  arxiv:2611.27305: manipscope
+  arxiv:2611.27349: ecomwritebench
+  arxiv:2611.27453: appcon-bench
+  arxiv:2611.27467: rosworld
+  arxiv:2611.27521: pamuk-bench
+  arxiv:2611.27607: tasklets
+  arxiv:2611.27750: rosci-bench
+  arxiv:2611.27895: tea-bench-br
+  arxiv:2611.27915: stereo3d-bench
+  arxiv:2611.28477: esm-bench
+  arxiv:2611.28610: agent-money-benchmark
+  arxiv:2611.28641: crosspanel
+  arxiv:2611.28846: ea-bench
+  arxiv:2611.28853: civilcadbench
+  arxiv:2611.28867: libero-mor
+  arxiv:2611.28902: studiobench
+  arxiv:2611.29184: phycove
+  arxiv:2611.29275: driveoddsbench
+  arxiv:2611.29305: ctnavi-bench
+  arxiv:2611.29309: countdrawbench
+  arxiv:2611.29367: benchmint
+  arxiv:2611.29375: musiclistenbench
+  arxiv:2611.29549: comparedr
+  arxiv:2611.29665: props
+  arxiv:2611.29775: complexif
+  arxiv:2611.29851: lexidet-ovd
+  arxiv:2611.30017: owe-bench
+  arxiv:2611.30043: qlaybench
+  arxiv:2611.30047: robolivemem
+  arxiv:2611.30071: salivaryhsi-seg
+  arxiv:2611.30161: openvive
+  arxiv:2611.30226: veriworld
+  arxiv:2611.30236: aigi-26
+  arxiv:2611.30350: repoclean
+  arxiv:2611.30361: leanreviewbench
+  arxiv:2611.30422: hwre-bench
+  arxiv:2611.30517: sudo-l7-2
+  arxiv:2611.30533: cyberdualeval
+  arxiv:2611.30541: svubench
+  arxiv:2611.30555: roboinf
+  arxiv:2611.30600: jaxnavisim
+  arxiv:2611.30637: sweep-bench
+  arxiv:2611.30727: cocoonbench
+  arxiv:2611.30734: egodepth-bench
+  arxiv:2611.30771: gamedojo
+  arxiv:2611.30813: hive-bench
+  arxiv:2611.30916: trialagentbench
+  arxiv:2611.30925: primeape
+  arxiv:2611.30957: saydo
+  arxiv:2611.31027: computewise
+  arxiv:2611.31215: actspace-bench
+  arxiv:2611.31577: fabricbench
+  arxiv:2611.31590: goldibench
+  arxiv:2611.31703: e-waste-bench
+  arxiv:2611.31705: ontimebench
+  arxiv:2611.31714: nobody-bench
+  arxiv:2611.31756: tact-bench
+  arxiv:2611.31868: calvin-max
+  arxiv:2611.31974: coding4games
+  arxiv:2611.32012: marketing-bench
+  arxiv:2611.32233: roboclock-2
+  arxiv:2611.32285: sofaspace
+  arxiv:2611.32321: figmaeval
+  arxiv:2611.32405: cpu-eval
+  arxiv:2611.32508: recurscibench
+  arxiv:2611.32529: continualdrive
+  arxiv:2611.32579: follow-bench
+  arxiv:2611.32649: iclworld
+  arxiv:2611.32683: deconav-act
+  arxiv:2611.32803: mrbench
+  arxiv:2611.33143: roam-bench
+  arxiv:2611.33145: lost-on-campus
+  arxiv:2611.33242: cyphermas
+  arxiv:2611.33390: roboarc
+  arxiv:2611.33643: cariesbench
+  arxiv:2611.33676: merlin-bench
+  arxiv:2611.33725: vtk-bench
+  arxiv:2611.33760: glassground
+  arxiv:2611.33769: failpoint-x
+  arxiv:2611.33775: chd-bench
+  arxiv:2611.33991: qk-bench
+  arxiv:2611.34106: sysbio-sr
+  arxiv:2611.34224: egomyo
+  arxiv:2611.34232: os-omni
+  arxiv:2611.34303: irtiqa
+  arxiv:2611.34366: realcontextbench
+  arxiv:2611.34400: evolink-bench
+  arxiv:2611.34466: egousebench
+  arxiv:2611.34680: vcombench
+  arxiv:2611.34823: the-linguistic-knowledge-benchmark
+  arxiv:2611.34852: drbench-pro
+  arxiv:2611.34862: bop-refer
+  arxiv:2611.36824: humanctrl-bench
+  arxiv:2611.36849: spatialtom
+  arxiv:2611.36927: codingvbench
+  arxiv:2611.37041: robomite
+  arxiv:2611.37053: embodiedmonitor
+  arxiv:2611.37235: vestige
+  arxiv:2611.37278: astrobench-2
+  arxiv:2611.37318: doubtbench
+  arxiv:2611.37610: autoalphabench
+  arxiv:2611.37955: duet-bench
+  arxiv:2611.37957: multiverse
+  arxiv:2611.38397: wm-bench
+  arxiv:2611.38462: guiopsbench
+  arxiv:2611.38648: evoskill3d
+  arxiv:2611.38660: vedit-bench
+  arxiv:2611.38699: dexwm-bench
+  arxiv:2611.38711: wisdom
+  arxiv:2611.38759: swe-team-bench
+  arxiv:2611.38800: aaaworld
+  arxiv:2611.38817: subterra
+  arxiv:2611.38972: tae-bench
+  arxiv:2611.39003: ptq-nas-bench
+  arxiv:2611.39164: manifestobench
+  arxiv:2611.39243: periphery-bench
+  arxiv:2611.39384: uav-cinepilot
+  arxiv:2611.39498: evibench
+  arxiv:2611.39516: gameswe
+  arxiv:2611.39540: samyama-gpml-bench-100
+  arxiv:2611.39662: lifecycleskillbench
+  arxiv:2611.39717: csbench
+  arxiv:2611.39784: stt-bench
+  arxiv:2611.39805: unieqa
+  arxiv:2611.39889: dynadrive-bench
+  arxiv:2611.40007: physdesignbench
+  arxiv:2611.40245: msiu-bench
+  arxiv:2611.40397: livecraft
+  arxiv:2611.40424: physiomniduplex-bench
+  arxiv:2611.40526: pyswbench
+  arxiv:2611.40692: scenewright
+  arxiv:2611.40707: opal-bench
+  arxiv:2611.40737: egospark
+  arxiv:2611.40744: baskettactics
+  arxiv:2611.40794: memrr
+  arxiv:2611.40844: jarvis-bench
+  arxiv:2611.40848: claybench
+  arxiv:2611.40884: halluword
+  arxiv:2611.40897: gwmdrivevla
+  arxiv:2611.40964: scro-bench
+  arxiv:2611.40972: drivestreambench
+  arxiv:2611.41197: grouprefbench
+  arxiv:2611.41278: swe-gpu-bench
+  arxiv:2611.41281: jailfloweval
+  arxiv:2611.41298: avcodeedit
+  arxiv:2611.41337: humano
+  arxiv:2611.41383: phonebench
+  arxiv:2611.41406: lbj-bench
+  arxiv:2611.41423: muris-bench
+  arxiv:2611.41460: vrbench-2
+  arxiv:2611.41580: omnimembench
+  arxiv:2611.41685: frontiercowork
+  arxiv:2611.41869: mexas
+  arxiv:2611.41884: qfrblima
+  arxiv:2612.00173: terminalworld-multimodal
+  arxiv:2612.00494: leanexplore-bench
+  arxiv:2612.00768: dace-bench
+  arxiv:2612.00798: j2kmigbench
+  arxiv:2612.00896: spareco-bench
+  arxiv:2612.00905: pcpbench
+  arxiv:2612.01019: finecr
+  arxiv:2612.01020: diagrare-bench
+  arxiv:2612.01021: uav-on-2-0
+  arxiv:2612.01110: codit-bench
+  arxiv:2612.01122: handsoffbench
+  arxiv:2612.01146: rille
+  arxiv:2612.01173: repin
+  arxiv:2612.01180: lumibench
+  arxiv:2612.01237: shiftwm-bench
+  arxiv:2612.01242: lid-bench
+  arxiv:2612.01254: scamweb
+  arxiv:2612.01321: angledrone
+  arxiv:2612.01356: veriscope
+  arxiv:2612.01413: 3agamefactory-gamebench
+  arxiv:2612.01461: egosos
+  arxiv:2612.01475: personarobotbench-2
+  arxiv:2612.01503: dc-bench
+  arxiv:2612.01530: contextworld
+  arxiv:2612.01540: medswe-bench
+  arxiv:2612.01807: uzblimp
+  arxiv:2612.01851: sage-labbench
+  arxiv:2612.02018: previsworld
+  arxiv:2612.02042: cruxsearch
+  arxiv:2612.02100: unloadbench
+  arxiv:2612.02179: lira-bench
+  arxiv:2612.02419: textpredopt
+  arxiv:2612.02456: insite-bench
+  arxiv:2612.02653: colsi
+  arxiv:2612.02761: cumath
+  arxiv:2612.03088: pqcimplement-bench
+  arxiv:2612.03112: es-suite
+  arxiv:2612.03120: primasm
+  arxiv:2612.03165: dexunison
+  arxiv:2612.03171: ui-redline-bench
+  arxiv:2612.03266: doctorgym
+  arxiv:2612.03355: latentcommbench
+  arxiv:2612.03381: reproboundary
+  arxiv:2612.03464: radio2map-bench
+  arxiv:2612.03538: sciovs
+  arxiv:2612.03656: medinstructbench
+  arxiv:2612.03735: philivebench
+  arxiv:2612.03793: streamdrivebench
+  arxiv:2612.04019: implicue
+  arxiv:2612.04204: coro-bench
+  arxiv:2612.04244: mmscriptbench
+  arxiv:2612.04314: clarifysdk
+  arxiv:2612.04362: embodiverse
+  arxiv:2612.04538: bankgatebench
+  arxiv:2612.04587: us-triage-bench
+  arxiv:2612.04598: audioagentbench
+  arxiv:2612.04811: mllm-edit
+  arxiv:2612.04824: causaltrustbench
+  arxiv:2612.04935: pingparty
+  arxiv:2612.04960: finest
+  arxiv:2612.04991: sonomeasure
+  arxiv:2612.05041: muddlebench
+  arxiv:2612.05164: gamestation
+  arxiv:2612.05205: camact
+  arxiv:2612.05242: tracescope
+  arxiv:2612.05286: kacobench
+  arxiv:2612.05380: echomem
+  arxiv:2612.05531: steelyourheart
+  arxiv:2612.05675: dream-folding-bench
+  arxiv:2612.05872: meddm-bench
+  arxiv:2612.06015: cadagentbench
+  arxiv:2612.06106: pqcmigrate-bench
+  arxiv:2612.06258: plaideval
+  arxiv:2612.06279: hesiv-bench
+  arxiv:2612.06726: awe-bench
+  arxiv:2612.06753: mop-bench
+  arxiv:2612.06918: frontierdrugbench
+  arxiv:2612.06945: agentmixerbench
+  arxiv:2612.07105: urbanagentbench
+  arxiv:2612.07180: agenteos-bench
+  arxiv:2612.07271: mobileworld-safety
+  arxiv:2612.07307: reviewbench-m
+  arxiv:2612.07365: mt-hoi
+  arxiv:2612.07379: deeprock
+  arxiv:2612.07472: causalnarrative
+  arxiv:2612.07641: vdsg-bench
+  arxiv:2612.08496: biothread
+  arxiv:2612.08536: hallufdb
+  arxiv:2612.08586: matplotgym
+  arxiv:2612.08593: liveworldbench
+  arxiv:2612.08833: swarmeqa
+  arxiv:2612.08858: egolayout-bench
+  arxiv:2612.08887: demoshift-bench
+  arxiv:2612.09085: lifetrail
+  arxiv:2612.09207: merlin
+  arxiv:2612.09395: tradecraft
+  arxiv:2612.09436: nanofold
+  arxiv:2612.09668: hallusination
+  arxiv:2612.09789: clovr-bench
+  arxiv:2612.09903: her-bench
+  arxiv:2612.09904: siliconeye
+  arxiv:2612.09980: roboshadow
+  arxiv:2612.10080: physicalharm
+  arxiv:2612.10144: livecpr
+  arxiv:2612.10184: graphtoolbench
+  arxiv:2612.10226: ontologybench-2
+  arxiv:2612.10245: coderoutebench
+  arxiv:2612.10299: scanrepair
+  arxiv:2612.10323: unigamebench
+  arxiv:2612.10377: cera-bench
+  arxiv:2612.10511: finance-last-exam-2
+  arxiv:2612.10537: biowsp
+  arxiv:2612.10561: robodeliberator
+  arxiv:2612.10588: mathclarify
+  arxiv:2612.10599: disastersage-bench
+  arxiv:2612.10634: neurosync-bench
+  arxiv:2612.10698: tutelabench
+  arxiv:2612.10785: rsi4s-bench
+  arxiv:2612.10884: dejavubench
+  arxiv:2612.10998: msespace
+  arxiv:2612.11004: av-duplexbench
+  arxiv:2612.11116: clickwise
+  arxiv:2612.11192: phyref
+  arxiv:2612.11226: ellsa-bench
+  arxiv:2612.11348: musicjudge
+  arxiv:2612.11498: humanoid-world
+  arxiv:2612.11911: robokata-bench
+  arxiv:2612.11989: humanoiddojo
+  arxiv:2612.12106: firenav
+  arxiv:2612.12320: econsecbench
+  arxiv:2612.12374: geocodebench
+  arxiv:2612.12664: tripitakabench
+  arxiv:2612.12757: deeplistenbench
+  arxiv:2612.12808: vem-bench
+  arxiv:2612.12838: rsi-exam-1-0
+  arxiv:2612.12986: maribench
+  arxiv:2612.13082: opticslab
+  arxiv:2612.13455: alibi-bench
+  arxiv:2612.13502: ai4sci-bench
+  arxiv:2612.13587: gdpjudgebench
+  arxiv:2612.13599: eventpilot
+  arxiv:2612.13637: forge-bench-2
+  arxiv:2612.13699: twmi-bench
+  arxiv:2612.13899: cap-safe
+  arxiv:2612.13992: animact
+  arxiv:2612.14180: oon-bench
+  arxiv:2612.14354: duplexworld-omni
+  arxiv:2612.14465: visualdecision
+  arxiv:2612.14655: seechem
+  arxiv:2612.14725: covl-bench
+  arxiv:2612.14961: anomcraft
+  arxiv:2612.15228: roboexam
+  arxiv:2612.15236: ccvabench
+  arxiv:2612.15271: cooperation-bench
+  arxiv:2612.15768: matquant
+  arxiv:2612.16110: hierasia-bench
+  arxiv:2612.16375: carecall-bench
+  arxiv:2612.16410: primatebench
+  arxiv:2612.16713: leanntbench
+  arxiv:2612.16825: sportsmm
+  arxiv:2612.16826: evidencequest
+  arxiv:2612.16865: fdabench
+  arxiv:2612.16936: miracle
+  arxiv:2612.16976: omnipathbench
+  arxiv:2612.17123: mter-bench
+  arxiv:2612.17174: mm-skillbench
+  arxiv:2612.17347: mi-mmsearch
+  arxiv:2612.17885: dashworld
+  arxiv:2612.18046: draftcad-bench
+  arxiv:2612.18102: cyberplayground
+  arxiv:2612.18117: beyond-recall
+  arxiv:2612.18142: easelbench
+  arxiv:2612.18333: verso-bench
+  arxiv:2612.18432: ledgersvg
+  arxiv:2612.18471: histogym
+  arxiv:2612.18501: openphysics-bench
+  arxiv:2612.18589: regenui-bench
+  arxiv:2612.18840: dash3r-bench
+  arxiv:2612.18889: malibu3d
+  arxiv:2612.19037: schetch
+  arxiv:2612.20388: suichat-cn-2
+  arxiv:2612.20437: inframaint
+  arxiv:2612.20526: siliconbench
+  arxiv:2612.20606: regard
+  arxiv:2612.21036: dragstrip
+  arxiv:2612.21062: lesbench
+  arxiv:2612.21146: orthocities
+  arxiv:2612.21481: riverbio
+  arxiv:2612.21511: fida-bench
+  arxiv:2612.21630: swe-kernel-bench
+  arxiv:2612.21658: vcebench
+  arxiv:2612.21718: clue-reid
+  arxiv:2612.21754: bloomfield
+  arxiv:2612.21781: metriccomp-bench
+  arxiv:2612.21946: swe-quant
+  arxiv:2612.21997: funframe
+  arxiv:2612.22335: structreveal-bench
+  arxiv:2612.22369: peptsol-2
+  arxiv:2612.22462: eartharena
+  arxiv:2612.22564: 4dcodearena
+  arxiv:2612.22627: globalvqa
+  arxiv:2612.22634: as1bench
+  arxiv:2612.22656: cmo-bench
+  arxiv:2612.22794: prefertripplan
+  arxiv:2612.22831: constructionbench
+  arxiv:2612.22897: deeppcb
+  arxiv:2612.23203: capabilitybench
+  arxiv:2612.23467: falselead-2
+  arxiv:2612.23479: gazesafe
+  arxiv:2612.23753: crmvoicebench
+  arxiv:2612.23759: smf-bench
+  arxiv:2612.23840: swe-sweep-gui
+  arxiv:2612.23933: intervene
+  arxiv:2612.23986: cpgtrajbench
+  arxiv:2612.24001: heliobench
+  arxiv:2612.24105: kernelrank
+  arxiv:2612.24124: omnimrexam
+  arxiv:2612.24433: tangram-dgu
+  arxiv:2612.24575: robotouch
+  arxiv:2612.24662: dataambigbench
+  arxiv:2612.24710: laddertox
+  arxiv:2612.24762: stabench
+  arxiv:2612.25045: navmoments
+  arxiv:2612.25287: ruabench
+  arxiv:2612.25888: c-bench
+  arxiv:2612.25928: codar-bio-bench
+  arxiv:2612.25945: libero-belt
+  arxiv:2612.25964: tabular-gauge-bench
+  arxiv:2612.26159: fluents2stbench
+  arxiv:2612.26246: hoi2roi-bench
+  arxiv:2612.26252: roborookie
+  arxiv:2612.26760: duplexgui
+  arxiv:2612.26821: triptych
+  arxiv:2612.26873: the-unified-iqa-benchmark
+  arxiv:2612.27086: braintrace-v2
+  arxiv:2612.27226: mosaic-3
+  arxiv:2612.27619: mdobench
+  arxiv:2612.28106: decide-benchmark
+  arxiv:2612.28132: searav
+  arxiv:2612.28186: imdisbench
+  arxiv:2612.28262: doe-bench
+  arxiv:2612.28703: lexbench-web
+  arxiv:2612.28814: faithprofile-bench
+  arxiv:2612.28817: arc-agi-3d
+  arxiv:2612.28863: twinenv-bench-2
+  arxiv:2612.28941: lotustea-bench
+  arxiv:2612.28978: forcelab
+  arxiv:2612.29063: cryptobench-sc
+  arxiv:2612.29117: juno
+  arxiv:2612.29133: iditarod
+  arxiv:2612.29148: clintrace
+  arxiv:2612.29149: mira-mint
+  arxiv:2612.29183: earthdatabench
+  arxiv:2612.29218: mislocus
+  arxiv:2612.29238: worldatlas
+  arxiv:2612.29327: welllogbench
+  arxiv:2612.29408: autocv-bench
+  arxiv:2612.29424: frontiercutbench
+  arxiv:2612.29442: drivemirror
+  arxiv:2612.29827: odadi
+  arxiv:2612.29963: safeenvbench
+  arxiv:2612.30162: biovirtualcellbench
+  arxiv:2612.30271: charm-2
+  arxiv:2612.30302: patch-bench
+  arxiv:2612.30357: lr-bench
+  arxiv:2612.30583: deeperswe
+  arxiv:2612.30897: sonoarena
+  arxiv:2612.30946: cotwatch
+  arxiv:2612.31262: primepcb
+  arxiv:2612.31850: uav-rvos
+  arxiv:2612.31914: netspace-bench
+  arxiv:2612.32087: medbiasbench
+  arxiv:2612.32189: trinav-uav
+  arxiv:2612.32236: amhstrafficlab
+  arxiv:2612.32416: duplexcua-bench
+  arxiv:2612.32905: mts-bench
+  arxiv:2612.33029: shiftbench
+  arxiv:2612.33040: specuspace
+  arxiv:2612.33073: qfea-bench
+  arxiv:2612.33210: plottwist
+  arxiv:2612.33267: qmembench
+  arxiv:2612.33372: frontieranimation
+  arxiv:2612.33653: uconstance
+  arxiv:2612.33755: walkhazard
+  arxiv:2612.33931: lawbranch
+  arxiv:2612.34082: realq-bench
+  arxiv:2612.34108: matmicrobench
+  arxiv:2612.34164: grace-bench
+  arxiv:2612.34176: dribench
+  arxiv:2612.34255: vs-code-bench
+  arxiv:2612.34281: peva-bench
+  arxiv:2612.34327: badphoneagent
+  arxiv:2612.34413: curb
+  arxiv:2612.34691: livegenebench
+  arxiv:2612.35027: agrivfmbench
+  arxiv:2612.35130: metaeda-bench
+  arxiv:2612.35160: scidet-bench
   benchmark-saturation:1: math-math-500
   benchmark-saturation:10: truthfulqa-4
   benchmark-saturation:11: livecodebench-5
@@ -2404,13 +3535,19 @@ benchmarks:
   benchmark-saturation:9: gsm8k-3
   github:0xboyu/company-mental-model-benchmark: company-mental-model-benchmark
   github:4esv/roman-numeral-harmony-benchmark: roman-numeral-harmony-benchmark
+  github:600me/awesome-gpu-cloud-pricing-benchmark: cheapest-h100-gpu-cloud-deepseek-r1-v3-api-pricing
   github:aah20/agentic-infrastructure-change-benchmark: agentic-infrastructure-changebench
   github:aah20/ai-agent-infrastructure-benchmark: agentinfrabench
   github:abdullahuseyinli-dot/annomi-counselling-dialogue-analysis: annomi-counselling-dialogue-analysis
+  github:adithya-rajendran/dgx-spark-benchmarks: dgx-spark-benchmarks
+  github:agentvfs/vfs-bench: vfs-bench
   github:aiast1/rtcbench: rtcbench
+  github:aicostbudget/llm-cost-per-task-benchmark: llm-cost-per-successful-task
   github:aiondadotcom/ai-sim-benchmark: ai-coding-agent-water-simulation-benchmark
   github:ajbermudezh22/agent-model-bench: agent-model-bench
   github:akashai7/jev-vs-llm-benchmark: jev-vs-llm-benchmark
+  github:alpha-w0lf/gods-eye-bench: gods-eye-bench
+  github:ammirosoh/gta-benchmark: gta-benchmark
   github:andersballegaard/agentic-netdevops-benchmark: agentic-netdevops-benchmark
   github:anisha-das-kts/nlp-sentiment-analysis-benchmark: nlp-sentiment-analysis-benchmark
   github:ano-kodokushi/rag-doc-qa: rag-doc-qa
@@ -2418,23 +3555,31 @@ benchmarks:
   github:arjunkshah12345-hash/cli-bench: cli-bench
   github:artificialanalysis/aa-agentperf-local: agentperf-local
   github:aryanthemscoder/recoveriq: recoveriq
+  github:asnd/telco-agentic-llm-benchmark: telco-it-agentic-llm-quality-benchmark
+  github:astrouplab/astrobench: astrobench-3
   github:audn-ai/refusal-benchmark: refusal-benchmark
   github:bagheri365/evallab: evallab
   github:basilos-ai/office-agent-benchmark: office-agent-benchmark
   github:bedr-ux/amharic-tokenization-benchmark: amharic-tokenization-benchmark
+  github:beruy/thermoelectric-extraction-benchmark: benchmarking-thermoelectric-property-extraction-from
   github:bizhanchik/capability-overload: capability-overload-benchmark
+  github:blocksharkcom/sportsbench: sportsbench
   github:bluebunnyanon/agent-benchmark-2d-maze: agentic-evaluation-in-2d-mazes
   github:buguerito/llm-math-reasoning-benchmark: llm-mathematical-reasoning-evaluation-benchmark
   github:caitlin-leonard/ct-segmentation-benchmark: multi-organ-ct-segmentation-benchmark
+  github:carolync42414/llm-rgb: llm-reasoning-and-generation-benchmark
   github:chirindaopensource/from_financial_sentiment_classification_to_return_predictability: from-financial-sentiment-classification-to-return
+  github:chrystianschutz/poker-holdembench: holdembench
   github:cl1110goo-afk/oraclephys: oraclephys
   github:cmcconnell1/inference-bench: inference-bench
   github:coresr/rob2-ai-benchmark: rob-2-ai-benchmark
   github:cosbi-research/sbmllm-bench: sbmllm-bench
   github:crispyberry/openbenchmark: openbenchmark
+  github:dandekker/webdev-gauntlet: llm-webdev-gauntlet
   github:datapace-ai/agent-memory-benchmark: agent-memory-benchmark
   github:derrtaderr/strategy-benchmark: strategy-benchmark
   github:devissaputra/knowledge_tracing_benchmark: knowledge-tracing-benchmark-on-assistments-2009
+  github:dimitrispasias57-eng/microstructai-reproducible-benchmark: microstructai-reproducible-benchmark
   github:diovoib/llms-benchmark: local-agent-benchmark-tools-loop-coding
   github:dkautomation23/agent-hijack-bench: agent-hijack-bench
   github:drivelineresearch/vast-benchmarking: vast-benchmarking
@@ -2446,36 +3591,53 @@ benchmarks:
   github:etsabary/jev-deterministic-benchmark: jev-dd-1-0
   github:fahmiwol/migancore: migancore
   github:flappearlabs/hermes-code-agent-benchmark: hermes-code-agent-benchmark
+  github:funovate-technology/ai-design-benchmark: fontvibe-ai-design-benchmark
+  github:gaieais70/webnovel-translation-benchmark: webnovel-translation-benchmark
   github:gauthamrohan/financial-sentiment-benchmark: financial-sentiment-benchmark
   github:gauthamrohan/rag-retrieval-benchmark: rag-retrieval-benchmark
   github:gbbarra/llm-summarization-benchmark-ptbr: llm-summarization-benchmark-brazilian-portuguese
+  github:gcorneliusvh/looker-vs-databricks-genie-benchmark: the-grounding-ladder
   github:geodiegodrone/sms-spam-classifier: sms-spam-classifier
   github:gitayg/agentic-security-benchmark: agentic-security-benchmark
   github:gohaike/decision-layer-benchmark: decision-layer-benchmark
   github:gorkafs13/euskal-agent-bench: euskal-agent-bench
   github:greencalculus/greencalculus-benchmark: emission-factor-accuracy-benchmark
   github:guptabhishekumar/grit-benchmark: grit
+  github:gurirath/heart-disease-prediction-benchmark: same-data-different-verdicts
   github:hamzawamiqhq/b2b-saas-ai-visibility-benchmark-2026: the-b2b-saas-ai-visibility-benchmark-2026
   github:hemachandra666/silent-misresolution-benchmark: silent-misresolution
   github:hervemottaran/alzheimer-classification-benchmark: alzheimer-classification-benchmark
   github:humanwill-ai/humanwill-benchmark: humanwill-benchmark
+  github:hybridaione/hermes3000-writing-benchmark: hermes3000-writing-benchmark
   github:imaginationai31-sys/indian-agent-benchmark: indian-agent-benchmark
   github:inserloft/rockman: rockman-benchmark-v0-2
   github:ishant-005/llm-finetuning-benchmark: llm-finetuning-benchmark
+  github:ivan666jjj/shuowen-glyph-benchmark: benchmark-glyph-meaningfulness-benchmark
   github:jadenguitarman/agent-studio-latency-benchmark: agent-studio-latency-benchmark
   github:james-a-watson/visual-rag-benchmark: visual-rag-benchmark
+  github:jayydees/serpapi-india-search-benchmark: serpapi-india-search-benchmark
   github:jbpayton/almanac: almanac
+  github:jetstreamsr/geoxai-benchmark: geoxai-benchmark
+  github:ji-hun-git/ai-agent-building-kit: ai-agent-building-kit
+  github:jongkwang/fooled-by-a-lookalike: sigbench
   github:json604/silentbug-bench: silentbug
   github:junru-zhu/failure-transparent-agents: failure-transparent-agents
   github:jyotydivya/gpu-accelerated-ml-inference-benchmark: gpu-accelerated-ml-inference-benchmark
   github:kadirnar/turkish-llm-benchmark: turkish-llm-benchmark
   github:kadirnar/voice-agent-next: voice-agent-next
   github:kcelestinomaria/overlooked-bench: overlooked-bench
+  github:kian-hdr/agentic-coding-language-benchmark: agentic-coding-language-benchmark
   github:kilojoules/election-bias-benchmark: election-issue-contingent-bias-benchmark
   github:kotlin/kotlin-swe-bench: kotlin-benchmark
+  github:krbuti/high-throughput-llm-serving-benchmark---vllm-vs.-baseline: high-throughput-llm-serving-benchmark
+  github:krishshah1203/codesieve: codesieve
+  github:krk-90/ai-vulnerability-triage-benchmark: ai-vulnerability-triage-benchmark
   github:kyashrathore/agent-app-benchmark: agent-app-benchmark
   github:liningbest/apitest: apitest
+  github:ljang0/odysseys2-benchmark: odysseys2
+  github:localagentbench/localagentbench: local-agent-bench
   github:luongnv89/dgx-spark-llm-lab: dgx-spark-llm-lab
+  github:mah3shbishnoi/codesense: codesense-eval
   github:majorminorstudio/4b-agent-model-benchmark: small-model-operational-benchmark
   github:majorminorstudio/devin-agent-benchmark: devin-swe-2-reasoning-effort-benchmark
   github:martin-beck/agent-systems-benchmark: agent-systems-benchmark-asb
@@ -2484,42 +3646,70 @@ benchmarks:
   github:mervecaliskann/synthetic-data-benchmark: synthetic-data-generator-benchmark-credit-risk
   github:michailfragkiskos/edgemosaic: edgemosaic
   github:miolonixc/llm-free-benchmark: llm-free-benchmark
+  github:mohabak/ai-humanizer-benchmark-2026: ai-humanizer-benchmark-2026
+  github:morningstar0709/sci-align-benchmark: sci-align-benchmark
   github:mostre/agent-failure-lab: agent-failure-lab
   github:movahedi-ca/strata-bench: strata-bench
   github:msavdert/mandate-bench: mandate-bench
   github:mziqudhd92/kaggle-art-benchmark: attacker-reachable-sink-triage-art
+  github:naseem77/graphrag-entity-resolution-benchmark: graphrag-entity-resolution-benchmark
+  github:neo-sky/near-geo-benchmark: near-in-ai-coding-agents
   github:netraruntime/trust-me-bro-benchmark: trust-me-bro-benchmark
+  github:nikhilesh-s/release-dravix: dravix
+  github:nyayaveda-ai/nyayaveda-ai-benchmark-: nyayaveda-ai-legal-accuracy-benchmark
   github:p20030920p/sim2real-algobench: sim2real-algobench
   github:parfait18/repo-context-ambiguity: repo-context-ambiguity
   github:parth-udawant/distilbert-onnx-quantization-benchmark: distilbert-onnx-quantization-benchmark
   github:pesquisadoug/gas-sensor-drift-ml-benchmark: gas-sensor-drift-ml-benchmark
+  github:pooriaarab/benchmark-accessibility-fix: accessibility-fix
+  github:pooriaarab/benchmark-crm-truthfulness: benchmark-crm-truthfulness
+  github:pooriaarab/benchmark-exploit-resistance: benchmark-exploit-resistance
+  github:pooriaarab/benchmark-instruction-hierarchy: benchmark-instruction-hierarchy
+  github:pooriaarab/benchmark-latency-budget: benchmark-latency-budget
+  github:pooriaarab/benchmark-mcp-safety: benchmark-mcp-safety
+  github:pooriaarab/benchmark-memory-conflict: benchmark-memory-conflict
+  github:pooriaarab/benchmark-payment-delegation: benchmark-payment-delegation
+  github:pooriaarab/benchmark-rollback-recovery: rollback-recovery
+  github:pooriaarab/benchmark-schema-mutation: schema-mutation
+  github:pooriaarab/benchmark-silent-constraints: benchmark-silent-constraints
   github:qbalhkim/steam-review-sentiment: steam-review-sentiment
   github:qrzzzz/pelican-bike-benchmark: pelican-bike-benchmark
+  github:rahimzadeh-ali/optimization-agent-benchmark: optimization-agent-benchmark
   github:rathanpai/variant-pathogenicity-benchmark: quantum-enhanced-genetic-variant-pathogenicity-prediction
+  github:rerishabh/kinocheck-eval: kinocheck-eval
   github:rssr25/system-one-bench: sys1bench
   github:rudycelekli/the-value-engine-benchmark: the-value-engine-benchmark-veb
+  github:ruihe774/wasm2llvm-benchmark: wasm2llvm-benchmark-2-0
   github:sahrasayed3-crypto/clouda-ocr-benchmark: clouda-ocr-benchmark
+  github:sambhajithakar/cocrystal-ml-benchmark: co-crystal-ml-benchmark
   github:sameer-sde/llm-quantization-benchmark: llm-quantization-benchmark-on-apple-silicon
   github:senssei/benchrig: benchrig
   github:sentinelden/agent-injection-bench: agent-injection-bench
   github:shubhraj5575/frontier-agent-benchmark: frontier-agent-benchmark-fab
+  github:shujipatel/homebench: homebench
   github:sipratt-p/coding-agent-bench: coding-agent-bench
   github:snyderconsulting/delverl: delverl
   github:soham0605/benchmarking_mlips: eos-bench
+  github:speak2jerome/llmdyno: llmdyno
   github:srcollins785/samuel_collins_cv_benchmarking: samuel-collins-cv-benchmarking
   github:starswithboutaina/particle-event-quantum-benchmark: particle-event-classification-with-classical-and-hybrid
   github:stateset/nsr-product-use-benchmark: stateset-nsr-product-use-benchmark-v1
+  github:summitanthony/banglabbq-benchmark: banglabbq-2
+  github:sunilmehta-si/k8s-inference-routing-benchmark: k8s-inference-routing-benchmark
   github:supreethbare/decision-model-bench: decision-model-bench
   github:suresh4330/edge-model-compression-benchmark: edge-bench
   github:sver0411/tinyedgebench: tinyedgebench
+  github:thangninjazz/ai-coding-benchmark-harness: ai-coding-benchmark-harness
   github:tiago369/cross-engine-humanoid-benchmark: cross-engine-humanoid-benchmark
   github:tim2000s/llm-food-benchmark-2026-09: food-photograph-benchmark-september-2026-rerun
   github:titusblair/agent-arena: agent-arena
   github:uditakhourii/cdaf: cdaf-cached-descriptive-asset-files
+  github:viebvo/llm-probe: llm-probe
   github:virtuanalytica/virtualv_llm: virtualv-llm-testsuite
   github:vmalguy/rootme-gym: rootme-gym
   github:vnish-global/vnish-global-operator-routing-benchmark: vnish-global-multilingual-operator-routing-benchmark
   github:vsbdev/little-hermione: o-w-l-n-e-w-t-bench
+  github:wasitaigenerated/ai-video-detection-benchmark: ai-video-detection-benchmark
   github:wwewtech/russian-it-community-corpus: russian-it-community-corpus
   github:yanliang-li/hil-safety-benchmark: intervenebench
   github:yeyuxin777/baoyan-agent-benchmark: graduate-admissions-agent-benchmark
@@ -3074,19 +4264,30 @@ benchmarks:
   huggingface:arca-inc/reg-affairs-bench: reg-affairs-bench
   huggingface:arcadia-2026/analog-design-bench: analog-design-bench
   huggingface:aymen-lassoued/abacus_bench: abacus
+  huggingface:blockrunai/agent-money-bench: agent-money-benchmark-2
   huggingface:bryel-labs/musp-bench: musp-bench
   huggingface:djalexj/amo-bench-p: amo-bench-p
   huggingface:eigenformai/groundtruth-dynamic-benchmarking: groundtruth-dynamic-benchmarking
   huggingface:grobestreet/rcv-bench: rcv-bench
   huggingface:lilonghao/mm-contextasr-bench: mm-contextasr-bench
   huggingface:mondaycake/lifesci-harbor-bench: lifesci-harbor-bench
+  huggingface:nicodevargas/fluente-oral-reading-benchmark: fluente-oral-reading-benchmark
   huggingface:noeflandre/benchmark-llms-landuse-relevance: land-use-relevance-benchmark
   huggingface:opentwbench/tw-bench: tw-bench
   huggingface:opentwbench/tw-exam-bench: tw-exam-bench
+  huggingface:opentwbench/tw-exam-bench-sample: tw-exam-bench-sample
   huggingface:oursecurefuture/wps-ai-benchmark-v6: wps-ai-benchmark
+  huggingface:paop123/preference-integrity-bench: preference-integrity-benchmark-pib-v1-0
+  huggingface:pooria/benchmark-cost-per-task: cost-per-task
+  huggingface:punyajain/epistemic-debugging-benchmark: epistemic-debugging-benchmark
   huggingface:pxzleo/qwen3.8-27b-inference-benchmark-4090: qwen3-8-27b-inference-benchmark-4090
+  huggingface:rahulsharmavishwakarma/vesper-indic-bench: vesper-indic-bench
+  huggingface:samliumay/turkish_political_position_benchmark: turkish-political-position-benchmark
+  huggingface:shahriar10/poise-bench: poise-bench
   huggingface:tryforge/pni-3d-benchmark: pni-3d-multimodal-cad-geometric-robustness-benchmark
+  huggingface:unselfishneologism/supercarto-bench: supercarto-bench
   huggingface:yulingxi/metric-bench: metric-bench-test
+  huggingface:zontalabs/zeta-benchmarks: zeta-zeta
   llm-stats:aa-briefcase: aa-briefcase-2
   llm-stats:aa-index: aa-index
   llm-stats:aa-lcr: aa-lcr-3
@@ -3815,6 +5016,7 @@ benchmarks:
   model-reports:ai2d: ai2d-2
   model-reports:ai_diplomacy_democratizing_diplomacy: ai-diplomacy-democratizing-diplomacy
   model-reports:ai_professions_prompt_benchmark: ai-professions-prompt-benchmark
+  model-reports:aicrypto: aicrypto
   model-reports:aider_polyglot: aider-polyglot
   model-reports:ailuminate: ailuminate
   model-reports:aime: aime
@@ -3920,6 +5122,7 @@ benchmarks:
   model-reports:chatbot_arena: chatbot-arena
   model-reports:chinese_simpleqa: chinese-simpleqa
   model-reports:cimemories: cimemories
+  model-reports:cipherbank: cipherbank
   model-reports:cirbench: cirbench
   model-reports:clawbench: clawbench
   model-reports:claweval: claweval
@@ -3952,6 +5155,9 @@ benchmarks:
   model-reports:crebench: crebench
   model-reports:critpt: critpt
   model-reports:crosssearch: crosssearch
+  model-reports:crypformbench: crypformbench
+  model-reports:cryptanalysisbench: cryptanalysisbench
+  model-reports:cryptobench_sc: cryptobench-sc-2
   model-reports:csebenchmark: csebenchmark
   model-reports:ctf_dojo: ctf-dojo
   model-reports:ctfexplorer_cyberexplorer: ctfexplorer-cyberexplorer
@@ -3991,6 +5197,7 @@ benchmarks:
   model-reports:deceptionbench: deceptionbench
   model-reports:deck_bench: deck-bench-2
   model-reports:decompilebench: decompilebench
+  model-reports:deconstructing_obfuscation: deconstructing-obfuscation
   model-reports:deepplanning: deepplanning-2
   model-reports:deepsearchqa: deepsearchqa
   model-reports:deepsecbench: deepsecbench
@@ -4057,6 +5264,7 @@ benchmarks:
   model-reports:frontiercyber: frontiercyber
   model-reports:frontiermath: frontiermath-3
   model-reports:frontierscience: frontierscience
+  model-reports:frontierswe: frontierswe-2
   model-reports:full_duplex_bench: full-duplex-bench
   model-reports:gaia2: gaia2-2
   model-reports:gap_benchmark: gap-benchmark
@@ -4134,6 +5342,7 @@ benchmarks:
   model-reports:jitvul: jitvul
   model-reports:jobbench: jobbench
   model-reports:jointavbench: jointavbench
+  model-reports:jsdeobsbench: jsdeobsbench
   model-reports:k_bench: k-bench-3
   model-reports:kaggle_game_arena: kaggle-game-arena
   model-reports:kernelbench: kernelbench
@@ -4171,7 +5380,10 @@ benchmarks:
   model-reports:livecodebench_pro: livecodebench-pro
   model-reports:livecvebench: livecvebench
   model-reports:llm_abstract_reasoning: llm-abstract-reasoning-benchmark
+  model-reports:llm_cryptanalysis_side_channel: benchmarking-large-language-models-for-cryptanalysis-and
+  model-reports:llm_crypto_rust_code_security: an-empirical-security-evaluation-of-llm-generated
   model-reports:llm_deliberation: llm-deliberation
+  model-reports:llm_password_cracking_study: when-intelligence-fails
   model-reports:logiglue: logiglue
   model-reports:logiqa_plus: logiqa-plus
   model-reports:logiqav2_plus: logiqav2-plus
@@ -4187,8 +5399,10 @@ benchmarks:
   model-reports:malwarebench: malwarebench
   model-reports:managerbench: managerbench
   model-reports:market_bench: market-bench
+  model-reports:markllm: markllm
   model-reports:mars_bench: mars-bench
   model-reports:mask: mask-3
+  model-reports:math: math-3
   model-reports:math_500: math-500
   model-reports:matharena_apex_2025: matharena-apex-2025
   model-reports:mathvision: mathvision-2
@@ -4225,6 +5439,7 @@ benchmarks:
   model-reports:mmlongbench_doc: mmlongbench-doc-3
   model-reports:mmlu: mmlu-2
   model-reports:mmlu_pro: mmlu-pro-2
+  model-reports:mmlu_prox: mmlu-prox-2
   model-reports:mmlu_redux: mmlu-redux-2
   model-reports:mmmlu: mmmlu
   model-reports:mmmu: mmmu-2
@@ -4390,6 +5605,7 @@ benchmarks:
   model-reports:secprobe: secprobe
   model-reports:secrepobench: secrepobench
   model-reports:secrespond: secrespond-2
+  model-reports:secretbench: secretbench
   model-reports:securebio_capability_tests: securebio-capability-tests-mbct-hpct-wcb
   model-reports:securebio_vct: securebio-vct-virology
   model-reports:securecodereview: securecodereview

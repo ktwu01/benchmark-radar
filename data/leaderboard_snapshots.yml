@@ -135,23 +135,23 @@ snapshots:
       rank: rank
       score: benchmark_score
 
-  - id: claire_radar_2026-10-14
+  - id: claire_radar_2026-12-22
     source: arXiv/GitHub/HF index (snapshot)
     source_url: https://github.com/Claire1217/benchmark-radar
-    crawled_at: "2026-10-14T09:44:51Z"
+    crawled_at: "2026-12-22T12:18:27Z"
     description: >-
-      Immutable export of the complete Claire1217/benchmark-radar corpus at upstream
-      commit 522482b200274cf0b6d656df9fc4cd061f5fac23 (data/benchmarks.json,
-      2,291 records), plus the 156 records of the 2026-09-25 export that the
-      upstream rolling window no longer lists, carried forward byte for byte by
-      scripts/export_claire_radar_snapshot.py --carry-forward. The original
-      object is embedded and hashed in each row. Review and display states
-      remain record-level provenance: accepted, deferred, excluded and
+      Immutable export of the complete Claire1217/benchmark-radar corpus at
+      upstream commit ae72ef1d32a884e2aee7481b1aaa9a78118412d5
+      (data/benchmarks.json, 3,492 records), plus the 156 records of earlier
+      exports that the upstream rolling window no longer lists, carried forward
+      byte for byte by scripts/export_claire_radar_snapshot.py --carry-forward.
+      The original object is embedded and hashed in each row. Review and display
+      states remain record-level provenance: accepted, deferred, excluded and
       unreviewed records all remain inspectable. Exact source ids are retained;
       similar names are not merged.
-    benchmark_file: leaderboard_snapshots/claire_radar_benchmarks_2026-10-14.csv
-    benchmark_sha256: 5ad20a5b953e93b2f05b0b53be731f48d88fa84d8667800551df67bdd8077af0
-    benchmark_count: 2447
+    benchmark_file: leaderboard_snapshots/claire_radar_benchmarks_2026-12-22.csv
+    benchmark_sha256: 92b918e455a9e0f1b76f958b751150d2325e2bb42e75afd16dbfbb97b391b7fb
+    benchmark_count: 3648
     score_series_policy: observed_only
     catalog_adapter: claire_radar_v1
     adapter_options:
