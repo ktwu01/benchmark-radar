@@ -1192,7 +1192,8 @@ def _matches_filter(record: dict[str, Any], filters: dict[str, Any]) -> bool:
     direction = filters.get("direction")
     if direction is not None:
         wanted = _filter_value(direction)
-        categories = (record.get("library_direction") or {}).get("categories") or []
+        # The Library lists a record without a direction as "unclassified".
+        categories = (record.get("library_direction") or {}).get("categories") or ["unclassified"]
         if wanted not in {_filter_value(value) for value in categories}:
             return False
     return True

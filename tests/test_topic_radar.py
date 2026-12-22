@@ -1040,6 +1040,16 @@ def test_write_direction_feeds_is_deterministic_and_valid_rss(tmp_path: Path) ->
     assert ET.fromstring(refined_xml).find(self_link) is None
 
 
+def test_search_finds_records_without_a_direction_as_the_library_does(tmp_path: Path) -> None:
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    record = next(row for row in index_payload["benchmarks"] if row["name"] == "PatchBench")
+    record["library_direction"] = None
+    paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
+    found = QueryService(paths).search("PatchBench", direction="unclassified")["results"]
+    assert [row["name"] for row in found] == ["PatchBench"]
+    assert not QueryService(paths).search("PatchBench", direction="cybersecurity")["results"]
+
+
 def test_a_direction_cannot_filter_radar_records(tmp_path: Path) -> None:
     paths, _, _ = _sample_fixture(tmp_path)
     with pytest.raises(QueryError) as error:

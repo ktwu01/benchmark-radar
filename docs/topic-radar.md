@@ -6,7 +6,7 @@ Benchmark Radar covers both **existing catalog benchmarks** and **daily Radar up
 
 ### 1. Inspect existing cybersecurity benchmarks
 
-- **Web:** open [/library/?dir=cybersecurity](https://benchmark-radar.org/library/?dir=cybersecurity) to browse catalog records filed under **Cybersecurity & CTF** (including the Agent Studies cybersecurity corpus and companion sources), filter by keyword, or click **Follow this direction**.
+- **Web:** open [/library/?dir=cybersecurity](https://benchmark-radar.org/library/?dir=cybersecurity) to browse catalog records filed under **Cybersecurity & CTF** (the Agent Studies cybersecurity corpus and companion sources, except SEVRA-Bench, which is filed under `agent-security` and `agentic-coding`), filter by keyword, or click **Follow this direction**.
 - **CLI:** narrow local catalog search to the direction:
 
 ```bash
@@ -14,7 +14,7 @@ benchmark-radar search "vulnerability" --direction cybersecurity
 benchmark-radar search "reverse engineering" --direction cybersecurity --json
 ```
 
-`--direction` filters catalog records. Radar records have no direction, so `--scope radar` rejects it and `--scope all` returns catalog records only; use a topic radar (below) for Radar updates.
+`--direction` filters catalog records. As in the Library, `--direction unclassified` finds those without a direction. Radar records have no direction, so `--scope radar` rejects it and `--scope all` returns catalog records only; use a topic radar (below) for Radar updates.
 
 ### 2. Subscribe to the cybersecurity RSS feed
 
