@@ -1,0 +1,33 @@
+# Independent audits of catalog records (#1547). Hand-edited, reviewed.
+#
+# An audit is a published, specific finding about a benchmark by someone other
+# than its authors: a paper, a blog post, or a GitHub issue with reproduction
+# steps. Benchmark Radar does not grade benchmarks; it shows these findings on
+# the record's page so a reader can check them (principle.md, "No quality
+# judgement is not no judgement").
+#
+# Key each entry by the record's catalog key (`source:id`, as in
+# benchmark-index.json). Model-report benchmarks may also keep audits in
+# data/model_cards.yml; an audit listed in both places is shown once.
+#
+# Every audit needs:
+#   auditor     who published the finding
+#   audit_date  when it was published (ISO date)
+#   audit_url   where it is published (HTTPS)
+#   finding     what it found, in one or two sentences a reader can check
+# and may list `receipts`: HTTPS links to data, code or issues that reproduce it.
+#
+# Example:
+#   llm-stats:example-bench:
+#     - auditor: Jane Doe (University)
+#       audit_date: 2026-12-01
+#       audit_url: https://example.org/example-bench-audit
+#       finding: >-
+#         12 of 500 test items have incorrect reference answers.
+#       receipts:
+#         - https://github.com/example/example-bench/issues/42
+#
+# Suggested through the "Submit an audit" issue form.
+schema_version: 1
+
+benchmarks: {}

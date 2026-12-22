@@ -93,7 +93,7 @@ const hosts = {};
 const opened = [];
 const render = new Function(
   "element", "replaceChildren", "byId", "state", "t", "openSaturation",
-  "scoreSourceLabel", "scoreSummaryLabel", "metricLabel", "BENCHMARK_SEARCH_LIMIT",
+  "recordSourceLabel", "scoreSummaryLabel", "metricLabel", "BENCHMARK_SEARCH_LIMIT",
   `${body}; return renderScoreRanking;`,
 )(
   make,

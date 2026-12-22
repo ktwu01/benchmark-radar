@@ -1,0 +1,62 @@
+<p><em>原作者：Amrut（<a href="https://x.com/amrutavhad">@amrutavhad</a>），他在 X 主页上介绍自己在 sovranoAI 做“面向 AI 和机器人的人类数据与评测”。来源：X 长文<a href="https://x.com/amrutavhad/status/2134954178707665359">《Evals &amp; Human Data in 2027》</a>，2026 年 12 月 21 日发布，配文“goodbye 2026”。本文是我们的转述和摘要，并非原文复制。我们没有转载他的六张配图（一张 Harness Leaderboard 图、一张 Epoch AI 评审表，以及三篇论文和一场教程幻灯片里的图），想看请读原文。2026 年 12 月 21 日，我们按文中链接逐项核对了数字；文末表格列出哪些对得上、哪些没法核对。切换到 English 可阅读英文版。</em></p>
+<p><strong>一句话结论：</strong>模型生成答案越来越强，难点于是转到“判断答案对不对”。Amrut 预测，2027 年评测和人类数据不再是发布会 PPT 的最后一页，而会成为瓶颈。他的证据是对最近几周的一次年终盘点：同一个模型换一套外围软件，得分从 12.6% 变成 48.3%；同一项评测重复跑，结果从 58% 到 77%；九个 AI 评审有同样的盲区；平均分更高的模型，可靠性反而更差。他自己说很多预测“大概会错”，但支撑预测的证据大多核对得上。</p>
+
+<h2>第一部分：一个分数没有看上去那么多信息</h2>
+<p><strong>分数只是冰山一角。</strong>Eugene Yan 在 NeurIPS 2026 评测研讨会的<a href="https://eugeneyan.com/speaking/neurips-2026">主题演讲</a>里说，我们“大多只盯着一个汇总后的分数”，而这“只是冰山一角”。模型做的工作越来越宽、越来越长，我们却还是把它压成一个数字。这个数字藏住了评分程序的错误、重跑能不能得到同样结果，以及超时或资源上限怎样改变了结果。</p>
+<p><strong>Harness 占了 benchmark 的一半。</strong>Harness 是包在模型外面的那层软件：提示词、工具、答案提取方式和各种设置。Hugging Face 上的 <a href="https://huggingface.co/spaces/harness-hub/harness-leaderboard">Harness Leaderboard</a> 固定模型，只换编程 agent 的 harness。12 月 13 日，Joel Niklaus <a href="https://x.com/joelniklaus/status/2132143276354666674">发帖</a>说，同一个模型（Inkling 2 Mini，最高推理档）在同样 195 个编程任务上，用 Mistral Vibe 得 12.6%，用 OpenCode 得 48.3%，权重不变，分数差了将近四倍。12 月 17 日，团队<a href="https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har">发布了 Oppi</a>：一个约 400 行的 Pi harness 插件，专修他们在超过 15 万条 agent 轨迹里找到的问题，比如编辑操作只回一句“success”、长输出在报错之前被截断、工具报错不说明缺了哪个参数。Oppi 得分 53.6%，Pi 原本是 50.4%，排名从并列第 5 升到并列第 1。没换模型，只是把管道修好了。</p>
+<p><strong>跑一次不算测量。</strong>在同一场演讲里，Eugene Yan 讲了 LiveMCPBench：一个工具调用评测，95 个任务用同一个 agent、同一个评审跑了 23 次，最好一次 77%，最差一次 58%。他举的例子是：你改了 harness，分数从 77% 掉到 58%，于是改回去；可这次下降也许本来就只是噪声。Amrut 的预测：2027 年，发布评测结果却没有重复运行和置信区间，会被人追问。</p>
+<p><strong>公开 benchmark 是起点，不是你的产品评测。</strong>Amrut 引用了 Hamel Husain 和 Antaripa Saha 的《Lies, Damned Lies, and AI Benchmarks》，我们在<a href="/blog/hamel-lies-damned-lies-ai-benchmarks/">《先读轨迹，再信分数》</a>里已经摘要并核对过：<a href="/benchmarks/deepswe/">DeepSWE</a> 的评分程序因为缺了“invalid”一词就判一条合理的警告不通过；<a href="/benchmarks/osworld/">OSWorld</a> 有个读电池电量的任务，在没有电池的虚拟机里根本做不到；<a href="/benchmarks/rteb-code-v1/">RTEB</a> 有错误的标准答案；Epoch AI 把列出的 19 个 benchmark 中的 12 个评为“Flawed”（有缺陷），包括 <a href="/benchmarks/swe-bench-verified/">SWE-bench Verified</a>、<a href="/benchmarks/terminal-bench/">Terminal-Bench</a> 4.0 和 <a href="/benchmarks/humanitys-last-exam/">Humanity's Last Exam</a>。他们的建议，Amrut 说想“贴在墙上”：信一个 benchmark 之前，花一小时读轨迹。他的预测是，“我们读过轨迹”这句话，会把“知道模型怎么做事”的团队和“只知道模型考几分”的团队区分开。</p>
+<p><strong>加更多 AI 评审，修不好一份烂评分标准。</strong>现在由 AI 模型给 benchmark 打分、给训练提供奖励，所以它们依据的评分标准（rubric）很关键。<a href="https://arxiv.org/abs/2612.22475">《Rubric-as-a-Variable》</a>有控制地改写评分条目，让九个 LLM 评审和五名人类标注者评判 4,875 条数据。两类改写，即把几项检查塞进一条、把一条标准写得更笼统，让评审相对人类的错误率几乎翻倍。而且评审会一起犯错：在五名人类意见一致的条目上，九个评审投票取多数，只消掉了与人类分歧的约一半；如果它们的错误相互独立，应该能消掉 82% 到 89%。大家共有的错误，加再多评审也去不掉。更让人清醒的细节是：人类自己重评同一条数据时，有 8.6% 的判断会翻转，是 AI 评审重跑时的 2.6 到 3.1 倍。所以人类标注不自动等于标准答案。Amrut 预计，买家不仅会问数据是谁标的，还会问这些标注者和自己前后一致的比例有多高。</p>
+
+<h2>第二部分：稀缺的数据得靠“造”</h2>
+<p><strong>你的数据仓库不是油田。</strong>Ethan Mollick 12 月 17 日<a href="https://x.com/emollick/status/2133381635244687798">发帖</a>说，“数据是新石油”那个时代让很多公司在大模型时代仍然高估了自家数据。Amrut 同意：真正稀缺的往往是没人写下来的东西，比如专家判断一个答案为什么错，或者熟手走完一套混乱流程的每一步。这种数据得造出来，挖不出来。</p>
+<p><strong>合成数据便宜，但需要人类来锚定。</strong><a href="https://arxiv.org/abs/2611.16895">《Human or Synthetic?》</a>在相同美元预算下比较了人类偏好数据和合成偏好数据。合成数据只要 200 到 400 美元就能达到很高的胜率；在“有用性”任务上，人类数据要到约 100 倍的预算才追平，在摘要任务上则始终没追平。同一篇论文还发现，一个广泛使用的人类偏好数据集明显不如另一个。另一面，<a href="https://www.nature.com/articles/s41586-024-07566-y">Nature 2024 年的“模型崩溃”论文</a>发现，不加区分地用模型生成的文本训练，会造成不可逆的缺陷，而来自真实人类交互的数据会“越来越有价值”。Amrut 的理解是：合成数据能放大分布的中间部分，边缘处“什么算好”仍要由人来定。</p>
+<p><strong>视频能帮机器人，但离不开真实遥操作。</strong><a href="https://arxiv.org/abs/2612.07098">Isaac 0.5</a> 用了多达一百万小时的通用视频训练。通用视频从 1,000 小时加到一百万小时后，要达到同一个训练损失目标所需的遥操作数据（由人远程操控机器人采集）从 5,884 小时降到 28 小时，减少了 210 倍。但关键在它的图注：“只有在有动作数据打底的情况下，视频才能替代遥操作。”遥操作极少时，再多视频也几乎没用。便宜的视频能让昂贵的机器人数据走得更远，但替代不了它。</p>
+<p><strong>你只有一次部署机会。</strong>在悉尼举办的 NeurIPS 2026 教程<a href="https://adamwhite.ca/neurips2026-tutorial/">《Empirical Design in Reinforcement Learning for Physical AI》</a>上，一张讲在模拟污水处理厂测试强化学习 agent 的幻灯片写着：“你只有一次部署机会。agent 学习的时候，工厂照常运转。”教程页面指出，在一个逼真的工业模拟器上，好几种常用算法比一个简单基线还差，而这类挑战“很少出现在标准 benchmark 里”。在 benchmark 里可以重来；在工厂里，一次失败是有代价的。</p>
+<p><strong>世界模型能把策略排对，判断却仍可能是错的。</strong><a href="https://arxiv.org/abs/2612.26425">《Correlation Is Not Agreement》</a>把世界模型里“想象”的运行和 Franka 机器人的真实试验一一配对。一个世界模型把三个策略的排名排得和真实情况完全一致，但单次判定错了 46%，成功率低估了 43 个百分点。几乎所有错误都是把真实的成功渲染成了干净利落的失败。闭环条件下，它与真实结果的一致率只有 48% 到 52%，低于两次真实运行之间的 71%。模拟适合做初筛，最终裁判仍是真机器人。</p>
+<p><strong>数学有编译器，大多数工作没有。</strong>9 月，OpenAI <a href="https://openai.com/index/navier-stokes-solution/">公布</a>了一个内部系统给出的 Navier–Stokes 问题证明，并附上 Lean 形式化；Lean 是一种能让计算机检查证明的语言，所以验证比发现便宜得多。可“这条合同条款能不能接受”“这个机器人的抓取安不安全”没有 Lean。在这些领域，得由懂行的人定义什么算对，Amrut 预计这种判断会更值钱。</p>
+
+<h2>第三部分：钱会花在哪里</h2>
+<p><strong>哪个模型能放心交给它干活？</strong>Eugene Yan 演讲里的例子用的是 ThinkingBox（Radar 记录：<a href="/benchmarks/thinkingbox-bench/">Thinkingbox-Bench</a>），约 500 个业务任务，每个跑 20 次。按平均通过率，GPT-5.4 以 65% 对 58% 胜过 GPT-6 Astra；按“20 次全部通过”算，顺序反过来：GPT-6 Astra 有 231 个任务每次都过，GPT-5.4 只有 128 个。平均分赢的模型，不一定是你愿意托付工作的那个。</p>
+<p><strong>钱的去向。</strong>Epoch AI 的<a href="https://epoch.ai/gradient-updates/state-of-rl-envs">强化学习环境问答</a>采访了来自环境创业公司、新兴实验室和前沿实验室的 18 个人。文中引用 The Information 2025 年 9 月的报道：Anthropic 曾讨论在一年内为这类环境花费超过 10 亿美元；并称构建任务和环境“已成为扩展能力的关键瓶颈”。受访者认为企业工作流是增长方向，并把抵御奖励作弊（不解决问题也能拿高分）列为最重要的质量标准。Amrut 对 2027 年花钱方向的猜测是：写得好的评分标准、难以钻空子的环境、能说清输出错在哪的领域专家、多次运行的可靠性检查，以及每个分数是怎么得出的记录。</p>
+<p><strong>一个小玩笑。</strong>Harness 排行榜变得很快：12 月 17 日 Oppi 还是并列第一，到 12 月 20 日 Amrut 看到第一已经换成了 goose。一周前对“最好的 harness”的印象，可能已经过时。</p>
+
+<h2>在 Radar 上看分数时，这意味着什么</h2>
+<p>Radar 给每个报告的分数都标了来源。把 Amrut 的笔记落到实处，就是对任何一个分数都问五个问题：</p>
+<div class="blog-panel">
+  <h3>看 benchmark 分数时的五个问题</h3>
+  <ol>
+    <li><strong>用的是哪个 harness？</strong>同样的权重能从 12.6% 变到 48.3%。不写 harness 的分数只说了一半。</li>
+    <li><strong>跑了几次？</strong>19 个百分点的差距可以完全落在一项评测的噪声里。找重复运行和置信区间。</li>
+    <li><strong>谁打的分，依据什么标准？</strong>有共同盲区的 AI 评审会彼此同意，但不一定接近真相。</li>
+    <li><strong>看平均，还是看每次都过？</strong>“每次都通过”的可靠性排名，可能和平均分排名正好相反。</li>
+    <li><strong>有人读过轨迹吗？</strong>在相信一个接近饱和的分数之前，先看记录页和它链接的审查。</li>
+  </ol>
+</div>
+
+<h2>我们核对了什么</h2>
+<table>
+<thead><tr><th>文中的说法</th><th>来源</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>“冰山一角”；LiveMCPBench 95 个任务、23 次运行，最高 77%，最低 58%</td><td><a href="https://eugeneyan.com/speaking/neurips-2026">Eugene Yan 演讲页面</a></td><td>一致。幻灯片上是 76.8% 和 57.9%。</td></tr>
+<tr><td>同一模型、195 个任务：Mistral Vibe 12.6%，OpenCode 48.3%</td><td><a href="https://x.com/joelniklaus/status/2132143276354666674">Joel Niklaus，12 月 13 日</a></td><td>一致。模型为 Inkling 2 Mini，最高推理档；共 20 个 harness，其中 15 个超过 40%。</td></tr>
+<tr><td>读了 15 万多条轨迹；Oppi 约 400 行；50.4% 到 53.6%；从并列第 5 到并列第 1</td><td><a href="https://x.com/joelniklaus/status/2133681706318299572">Joel Niklaus，12 月 17 日</a>；<a href="https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har">Oppi 博客</a></td><td>一致，但有两点细节。博客描述的是一个“包含超过 15 万条轨迹”的数据集，没说人工读了多少条。Oppi 作为独立 harness 上榜，原版 Pi 的分数不变。提升是在 Terminal-Bench 2.1 和 DeepSWE v1.1 上、对所有模型和推理档取的平均。</td></tr>
+<tr><td>Hamel 和 Saha 的 DeepSWE、OSWorld、RTEB 例子；Epoch 将 19 个中的 12 个评为“Flawed”</td><td><a href="/blog/hamel-lies-damned-lies-ai-benchmarks/">我们之前的核对</a></td><td>与我们 12 月 20 日的核对一致。</td></tr>
+<tr><td>Rubric-as-a-Variable：9 个评审、5 名标注者、4,875 条；约 50% 对 82–89%；8.6% 翻转，2.6–3.1 倍</td><td><a href="https://arxiv.org/abs/2612.22475">arXiv:2612.22475</a>，12 月 14 日</td><td>与摘要一致。240 个任务是中文任务。</td></tr>
+<tr><td>Mollick 谈“数据是新石油”</td><td><a href="https://x.com/emollick/status/2133381635244687798">X 帖子，12 月 17 日</a></td><td>一致。</td></tr>
+<tr><td>合成数据 200–400 美元即达高胜率；人类数据在有用性上要约 100 倍预算才追平</td><td><a href="https://arxiv.org/abs/2611.16895">arXiv:2611.16895</a></td><td>一致。摘要还指出，在摘要任务上人类数据始终没追平。</td></tr>
+<tr><td>模型崩溃：不可逆缺陷；人类交互数据“越来越有价值”</td><td><a href="https://www.nature.com/articles/s41586-024-07566-y">Nature，2024</a></td><td>与摘要一致。</td></tr>
+<tr><td>Isaac 0.5：遥操作从 5,884 小时降到 28 小时，210.3 倍；关于“有动作数据打底”的图注</td><td><a href="https://arxiv.org/abs/2612.07098">arXiv:2612.07098</a></td><td>一致，图 10 的图注也对得上。论文补充说，相邻的实测点把这个倍数限定在 83 到 300 倍之间。</td></tr>
+<tr><td>“你只有一次部署机会”幻灯片；常用算法不如简单基线</td><td><a href="https://adamwhite.ca/neurips2026-tutorial/">教程页面</a>及原文中的幻灯片照片</td><td>幻灯片文字与照片一致。页面本身的说法是“董事会只批准了一次 RL 部署”。</td></tr>
+<tr><td>世界模型：46% 判定错误，低估 43 个百分点，48–52% 对 71%</td><td><a href="https://arxiv.org/abs/2612.26425">arXiv:2612.26425</a>，12 月 16 日</td><td>一致。基于三个策略的 419 次真实试验。</td></tr>
+<tr><td>OpenAI 的 Navier–Stokes 证明及 Lean 形式化</td><td><a href="https://openai.com/index/navier-stokes-solution/">OpenAI，9 月 8 日</a></td><td>一致。Lean 形式化同样由 OpenAI 的模型完成；页面没有引用外部人工审查，并表示 OpenAI 不打算申领千禧年大奖。</td></tr>
+<tr><td>ThinkingBox：约 500 个任务 × 20 次；平均 65% 对 58%；全过 231 对 128</td><td><a href="https://eugeneyan.com/speaking/neurips-2026">Eugene Yan 演讲页面</a></td><td>一致。231 和 128 分别占任务的 46% 和 25%。</td></tr>
+<tr><td>Epoch AI：18 名受访者；Anthropic 10 亿美元以上的报道；企业工作流；奖励作弊</td><td><a href="https://epoch.ai/gradient-updates/state-of-rl-envs">Epoch AI 问答</a></td><td>一致。该问答发布于 2026 年 1 月 12 日，10 亿美元来自 2025 年 9 月的媒体报道，不是公开披露的预算。</td></tr>
+<tr><td>12 月 20 日 goose 在 Harness Leaderboard 排第一</td><td>实时排行榜</td><td>未核对。榜单一直在变，我们看不到 12 月 20 日的状态。</td></tr>
+</tbody>
+</table>
+
+<div class="blog-caveat">
+  <strong>需要注意：</strong>作者本人做人类数据和评测，文末还向搭建或采购这类服务的人表示“私信开放”，所以“人类判断成为瓶颈”也正是他的业务方向。文中预测是他的个人判断，他自己也说很多大概会错。大部分证据各自只来自一篇论文、一场演讲或一个排行榜，其中不少是最近两周的新结果，还没有被复现。上面的五个问题是我们的解读，不是他的。
+</div>
+<p><em>原作者：Amrut（@amrutavhad）。来源：<a href="https://x.com/amrutavhad/status/2134954178707665359">https://x.com/amrutavhad/status/2134954178707665359</a>。</em></p>

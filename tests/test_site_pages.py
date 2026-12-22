@@ -199,8 +199,7 @@ def test_page_shows_importer_original_evidence_and_review_status(tmp_path):
     )
     page = _page_text(output, "alpha-bench")
 
-    assert "Importer" in page
-    assert "Claire Radar" in page
+    assert f"<dt>Importer</dt><dd>{SOURCE_LABELS['claire_radar']}</dd>" in page
     assert "Original evidence" in page
     assert 'href="https://example.org/original-record"' in page
     assert "Review status" in page
@@ -1118,7 +1117,7 @@ def test_renamed_record_forwards_its_former_address_and_names_its_origin(tmp_pat
 
     page = _page_text(output, "arxiv-2610-07423")
     assert "<dt>Source</dt><dd>arXiv</dd>" in page
-    assert "Claire Radar" not in page.split("</header>", 1)[1]
+    assert SOURCE_LABELS["claire_radar"] not in page
     assert "<dt>Importer</dt>" in _page_text(output, "alpha-bench")
 
 

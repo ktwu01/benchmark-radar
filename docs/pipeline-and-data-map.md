@@ -24,8 +24,9 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    at `https://cards.benchmark-radar.org/daily/YYYY-MM-DD/`. To change a card,
    fix the snapshot or the lookup, not the image.
 2. **Benchmark registry snapshots.** `data/leaderboard_snapshots.yml` registers
-   immutable crawl inputs under `data/leaderboard_snapshots/`. The Claire Radar
-   snapshot is the one refreshed on a schedule: each week
+   immutable crawl inputs under `data/leaderboard_snapshots/`. The
+   arXiv/GitHub/HF index (`claire_radar_*`, a snapshot of
+   `Claire1217/benchmark-radar`) is the one refreshed on a schedule: each week
    `.github/workflows/claire-radar-refresh.yml` runs
    `scripts/refresh_claire_radar_snapshot.py` on upstream's newest commit and
    opens a pull request. The refresh replaces the snapshot with a new dated one
@@ -42,6 +43,12 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    `data/catalog/benchmark_institutions.yml`, keyed the same way. They are the
    institutions OpenAlex links to that paper's authorships, read by
    `scripts/fetch_openalex_institutions.py`, and never replace `publisher`.
+   Independent audits live in `data/catalog/benchmark_audits.yml`, keyed by
+   exact source record (`catalog_audits.py`, issue #1547). Each is a published,
+   cited finding a maintainer reviewed, suggested through the "Submit an audit"
+   issue form; it adds to the record's audits block and changes no score, date
+   or identity. Model-report benchmarks may also keep audits in
+   `data/model_cards.yml`.
    Immutable benchmark URL slugs live in `data/catalog/benchmark_slugs.yml`,
    keyed by exact source record (`catalog_slugs.py`, issue #1537). Once
    assigned from a record's normalized name and frozen by
@@ -144,6 +151,12 @@ Run these from the repository root, in this order:
    content-versioned archive under `site/data/cli/`. The manifest is published
    on Pages; the complete archive is uploaded to the rolling `cli-data` GitHub
    Release without replacing an earlier versioned asset.
+   The build also compresses `radar.json` with `scripts/build_radar_archive.py`,
+   and after the deploy `publish-radar-archive` uploads it to the rolling
+   `radar-archive` Release as `radar.json.gz` with its `.sha256` (#1610). The
+   asset keeps its name, so its download link is permanent. Neither step can
+   hold back the deploy, and the Pages copy of `radar.json` stays until the
+   Release copy has been seen working.
 4. `benchmark-radar export` writes the full-catalog documentation ranking as JSON,
    CSV, Markdown, and badge files under `site/data/`. It does not write
    `radar.json`; after changing the release signals or the leaderboard code,

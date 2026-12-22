@@ -16,8 +16,11 @@ part of that request: say you are installing the CLI from the official repositor
 told you not to install anything.
 
 1. Check availability with `benchmark-radar status --json`.
-2. If the command is missing or exits before returning a JSON status response, the CLI
-   is missing or broken. Install it:
+2. If the command is missing or exits before returning a JSON status response, diagnose
+   which binary is resolving on `PATH` first (`command -v benchmark-radar` on macOS/Linux,
+   `where benchmark-radar` on Windows) so a broken shadowed script (such as a stale
+   `/opt/homebrew/bin/benchmark-radar` outranking `~/.local/bin/benchmark-radar`) does not
+   loop reinstalls. If the CLI is missing or broken, install it:
 
    ```bash
    python -m pip install 'git+https://github.com/ktwu01/benchmark-radar.git'
@@ -29,8 +32,15 @@ told you not to install anything.
    python -m pip install --force-reinstall 'git+https://github.com/ktwu01/benchmark-radar.git'
    ```
 
-   Install into the Python environment whose `pip` the user's shell resolves. If that
-   environment is externally managed and refuses the install, say which environment
+   Install into the Python environment whose `pip` the user's shell resolves. On
+   externally managed Python environments (PEP 668, such as Homebrew Python on macOS),
+   prefer an isolated install with `pipx`:
+
+   ```bash
+   pipx install 'git+https://github.com/ktwu01/benchmark-radar.git'
+   ```
+
+   If `pipx` is unavailable and the environment refuses `pip`, say which environment
    failed and what would fix it rather than forcing the package in.
 
 3. If the CLI reports `not_initialized`, run `benchmark-radar init --json`; that
@@ -40,27 +50,33 @@ told you not to install anything.
    to stay offline or retain a fixed local version. If sync fails, report it instead
    of silently presenting stale data as current.
 
-When the user asks only to set up Benchmark Radar (or after installing without a
-specific benchmark query), finish the steps above and report the data version. Then
-provide an immediate starter use case so the user can see it in action right away
-without having to formulate a query: automatically search for recent or popular agent
-benchmarks (for example, `benchmark-radar search "agent" --scope catalog --json` or
-recent Radar evidence), present a concise summary of top results as an example showcase,
-and show how the user can query further (e.g., searching by specific task domain,
-inspecting details with `show`, or tracking recent evidence).
+When the user asks only to set up Benchmark Radar (or installs without a specific
+question), finish the steps above, report the local `data_version`, and offer four
+concrete jobs instead of running a canned demo query:
+
+1. **Check prior art for a benchmark idea** (`related-work` or focused catalog + Radar search)
+2. **See what landed recently in a topic** (`recent --json` or `search --sort recent --json`)
+3. **Inspect one known benchmark** (`show "<key-or-slug>" --json`)
+4. **Check local data health and coverage** (`status --json`)
+
+Skip this job picker whenever the user already arrived with a question.
 
 ## Choose the smallest command
 
 - Discover records:
   `benchmark-radar search --query "<query>" --scope catalog|radar|all --json`
   (the query may also be positional: `benchmark-radar search "<query>" ...`)
-- Inspect one known key or slug:
+- Inspect one known **catalog** key or slug (`show` is catalog-only; passing a
+  `radar:` key returns `wrong_layer` — use `search --scope radar` or `recent` for
+  Radar leads):
   `benchmark-radar show "<identifier>" --json`
 - Inspect the newest Radar evidence:
   `benchmark-radar recent --json`
 - Draft a cited related-work section for a paper:
   `benchmark-radar related-work "<Label>=<query>" ... --json`
-- Check local data and provenance:
+- Check local data and provenance (report `catalog.count` for normalized catalog
+  records and `radar.snapshot_count` for daily discovery snapshots; never cite the
+  README's cumulative crawl-sighting badge as the number of distinct benchmarks):
   `benchmark-radar status --json`
 - Start the local HTTP interface only when requested:
   `benchmark-radar serve --host 127.0.0.1 --port 8765`
@@ -131,6 +147,23 @@ records and their match reasons. Preserve the reported `data_version`,
 `retrieval_mode`, and query provenance. Distinguish catalog records from Radar
 evidence, and do not turn search results into a recommendation unless the user asked
 for one.
+
+## Format deliverables for the reader
+
+When producing output a human will read or publish (a paper draft, comparison table,
+or survey), render provenance in the destination's native convention rather than
+leaking CLI vocabulary into the prose:
+
+- **Academic prose / LaTeX:** cite works normally and mark sources not read in full
+  with a single legend (e.g., a dagger in the references), never inline tags such as
+  `[verified]` or `[listing]`.
+- **Comparison tables:** carry provenance in a dedicated column separating catalog
+  records from unverified Radar leads.
+- **Chat answers:** state provenance in plain sentences, keeping internal field names
+  (`search_status`, `retrieval_score`, `idf_coverage`) for methods or limitations
+  notes rather than sprinkling them through the argument.
+- **Markdown wrapping:** soft-wrap paragraphs (one line per paragraph) rather than
+  hard-wrapping at 72 columns, which breaks pasting and creates noisy diffs.
 
 ## Draft a related-work section
 

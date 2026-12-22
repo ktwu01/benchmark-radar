@@ -22,6 +22,7 @@ from .attention import fetch_attention_feeds
 from .benchmark_attention import merge_benchmark_attention
 from .benchmark_scores import DEFAULT_SCORES_PATH, load_scores, score_progression
 from .blog import write_blog
+from .card_page import CARD_PAGE_PATH
 from .corpus import (
     ArtifactAliases,
     artifact_alias_map,
@@ -61,6 +62,7 @@ from .science_domains import science_domains_for_record
 from .search_index import source_record_key, write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
+from .site_fusion import write_fusion
 from .site_not_found import write_not_found
 from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
@@ -2305,6 +2307,9 @@ def rebuild_dashboard(
         write_standalone_pages(sitemap_output.parent)
         if (sitemap_output.parent / SWE_GUIDE_PATH.strip("/") / "index.html").is_file():
             page_entries.append((SWE_GUIDE_PATH, None))
+        # /card/ is written by normalize-catalog with the benchmark pages (#1018).
+        if (sitemap_output.parent / CARD_PAGE_PATH.strip("/") / "index.html").is_file():
+            page_entries.append((CARD_PAGE_PATH, None))
         # /talks/ is written before the sitemap looks for it on disk.
         write_talks(sitemap_output.parent)
         page_entries.extend(talk_page_entries(sitemap_output.parent))
@@ -2318,6 +2323,10 @@ def rebuild_dashboard(
             page_exists=lambda bid: (benchmark_shard_dir / f"{bid}.json").is_file(),
         )
         page_entries.extend((path, None) for path in bfe["paths"])
+        # /fusion/ summarizes audited empirical results on frozen public snapshots,
+        # so like /bfe/ and /talks/ it is listed without a daily snapshot lastmod.
+        fusion = write_fusion(sitemap_output.parent)
+        page_entries.extend((path, None) for path in fusion["paths"])
         # 404.html wears the same chrome; it is never listed in the sitemap.
         write_not_found(sitemap_output.parent)
         # The feed, blog and sitemap read the same published history as the

@@ -292,6 +292,9 @@ leaderboards, each dated by the day it ran. Thank you for keeping every run publ
 The [MTEB](https://github.com/embeddings-benchmark/mteb) registry (Apache-2.0)
 adds every benchmark it defines, from BEIR and ViDoRe to its language suites,
 as its maintainer suggested. Thank you for describing each one so carefully.
+[Harbor Hub](https://hub.harborframework.com) adds every public dataset its
+agent evaluation framework runs, from Terminal-Bench to new task suites. Thank
+you for keeping the list open.
 
 A special thank you to [Xiaopai Liu](https://github.com/liuxiaopai-ai)
 ([@bourneliu66](https://x.com/bourneliu66)) for the shout-out on X, and to his
