@@ -186,19 +186,29 @@ def _is_new_version(item: dict[str, Any]) -> bool:
     return _is_later_deposit_version(item)
 
 
-def _is_listed_again(item: dict[str, Any], stamp: datetime, last_date: date) -> bool:
-    """The item is a version already seen, although its date is later.
+def _same_text(item: dict[str, Any], other: dict[str, Any]) -> bool:
+    return all(
+        str(item.get(field) or "").split() == str(other.get(field) or "").split()
+        for field in ("title", "summary")
+    )
+
+
+def _is_listed_again(
+    item: dict[str, Any], stamp: datetime, last_item: dict[str, Any], last_date: date
+) -> bool:
+    """The item is the version already seen, although its date is later.
 
     arXiv lists a paper again the next day when it is added to another category,
-    under the same "released" label as a new paper: 548 of the 585 such rows from
-    2026-08-01 to 2026-12-21 whose version could be told. XBsleepy takes over
-    that listing date when its link does not name a version.
+    under the same "released" label as a new paper and with the same text. Of the
+    562 such rows from 2026-07-29 to 2026-12-21 whose version could be told, 538
+    were no new version. XBsleepy takes over that listing date when its link does
+    not name a version.
     """
     source = item.get("source")
     if source == "XBsleepy":
         return not _LATER_ARXIV_VERSION_RE.search(str(item.get("url") or ""))
     if source in {"arXiv", "Hugging Face Papers"} and item.get("event_kind") != "updated":
-        return (stamp.date() - last_date).days <= 1
+        return (stamp.date() - last_date).days <= 1 and _same_text(item, last_item)
     return False
 
 
@@ -228,6 +238,27 @@ def _publication_date(item: dict[str, Any]) -> str | None:
     if _is_later_deposit_version(item):
         return None
     return item.get("published_at") if _parse_iso_date(item.get("published_at")) else None
+
+
+def _date_basis(source: Any, value: str | None) -> str | None:
+    """What a record's date states: arXiv's feed dates the announcement, not the version.
+
+    The feed gives midnight in New York, 04:00 or 05:00 UTC. XBsleepy copies that
+    date when it does not have the submission time.
+    """
+    if value is None:
+        return None
+    if re.fullmatch(r"\d{4}-\d{2}", value):
+        return "arxiv_identifier_month"
+    stamp = _parse_timestamp(value)
+    if (
+        source in {"arXiv", "XBsleepy"}
+        and stamp is not None
+        and stamp.hour in {4, 5}
+        and stamp.minute == stamp.second == 0
+    ):
+        return "arxiv_announcement"
+    return "source_date"
 
 
 def _latest_publication_day(value: str | None) -> date | None:
@@ -393,7 +424,7 @@ class _RadarRecord:
             stamp
             and self.stamp
             and stamp[0] > self.stamp[0]
-            and not _is_listed_again(item, stamp[0], self.stamp[0].date())
+            and not _is_listed_again(item, stamp[0], self.item, self.stamp[0].date())
         ):
             self.revised_at = stamp[1]
         if stamp and not older:
@@ -441,11 +472,11 @@ def _catalog_as_of_date(index_payload: dict[str, Any], snapshots: Sequence[dict[
 
 def taxonomy_directions(index_payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """Return ``{direction_id: category_meta}`` from the catalog's Library taxonomy."""
-    taxonomy = index_payload.get("library_taxonomy") or {}
-    categories = taxonomy.get("categories") or []
+    taxonomy = index_payload.get("library_taxonomy")
+    categories = taxonomy.get("categories") if isinstance(taxonomy, dict) else None
     return {
         str(category["id"]): dict(category)
-        for category in categories
+        for category in (categories if isinstance(categories, list) else [])
         if isinstance(category, dict) and category.get("id")
     }
 
@@ -526,7 +557,7 @@ def build_topic_radar(
         value = str(raw).strip()
         if not value:
             continue
-        if known_directions and value not in known_directions:
+        if value not in known_directions:
             raise ValueError(f"unknown direction {value!r}")
         if value not in normalized_directions:
             normalized_directions.append(value)
@@ -623,7 +654,9 @@ def build_topic_radar(
                 "event_kind": item.get("event_kind"),
                 "event_date": record.event_date,
                 "published_at": record.published_at,
+                "published_basis": _date_basis(item.get("source"), record.published_at),
                 "revised_at": record.revised_at,
+                "revised_basis": _date_basis(item.get("source"), record.revised_at),
                 "first_seen_date": record.first_seen.isoformat(),
                 "snapshot_date": record.snapshot_date.isoformat(),
                 "freshness": classify_radar_freshness(
@@ -699,6 +732,20 @@ _FRESHNESS_LABELS = {
     "release_date_unknown": "Release date unknown",
     "date_unverified": "Release date unverified",
 }
+
+
+_DATE_BASIS_NOTES = {
+    "arxiv_announcement": " (arXiv announcement)",
+    "arxiv_identifier_month": " (month in the arXiv identifier)",
+}
+
+
+def radar_date_text(entry: dict[str, Any], event: str) -> str:
+    """The entry's "published" or "revised" date, with what it states when not that day."""
+    value = entry[f"{event}_at"]
+    if value is None:
+        return "unverified"
+    return f"{value}{_DATE_BASIS_NOTES.get(entry[f'{event}_basis'], '')}"
 
 
 def _radar_guid(entry: dict[str, Any]) -> str:
@@ -786,11 +833,11 @@ def topic_radar_rss_tree(
         details = [
             f"Status: {freshness_label}",
             f"Source: {entry.get('source') or 'unknown'}",
-            f"Published: {entry.get('published_at') or 'unverified'}",
+            f"Published: {radar_date_text(entry, 'published')}",
             f"First seen by Benchmark Radar: {entry.get('first_seen_date')}",
         ]
         if entry["revised_at"]:
-            details.append(f"Updated: {entry['revised_at']}")
+            details.append(f"Updated: {radar_date_text(entry, 'revised')}")
         if entry.get("matched_terms"):
             details.append(f"Subtopic terms: {', '.join(entry['matched_terms'])}")
         ET.SubElement(item, "description").text = "; ".join(details) + "."

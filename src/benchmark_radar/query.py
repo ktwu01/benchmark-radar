@@ -1801,6 +1801,13 @@ class QueryService:
                 code="invalid_filter",
                 status=400,
             )
+        if direction is not None and _filter_value(direction) not in {
+            "unclassified",
+            *self.available_directions(),
+        }:
+            raise QueryError(
+                f"unknown direction {direction!r}", code="invalid_direction", status=400
+            )
         if limit < 1 or limit > 200:
             raise QueryError(
                 "limit must be between 1 and 200",
@@ -2517,7 +2524,13 @@ class QueryService:
 
     def available_directions(self) -> dict[str, dict[str, Any]]:
         """Return Library taxonomy directions from the local catalog index."""
-        return taxonomy_directions(self._load_index())
+        directions = taxonomy_directions(self._load_index())
+        if not directions:
+            raise QueryError(
+                f"benchmark index at {self.paths.index} has no Library directions",
+                code="invalid_data",
+            )
+        return directions
 
     def topic_radar(
         self,
@@ -2528,6 +2541,7 @@ class QueryService:
         limit: int = DEFAULT_LIMIT,
     ) -> dict[str, Any]:
         """Return existing catalog benchmarks and recent Radar updates for a topic (#1591)."""
+        self.available_directions()
         index = self._load_index()
         snapshots = self._load_snapshots()
         try:

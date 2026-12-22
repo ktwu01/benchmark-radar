@@ -14,7 +14,7 @@ benchmark-radar search "vulnerability" --direction cybersecurity
 benchmark-radar search "reverse engineering" --direction cybersecurity --json
 ```
 
-`--direction` filters catalog records. As in the Library, `--direction unclassified` finds those without a direction. Radar records have no direction, so `--scope radar` rejects it and `--scope all` returns catalog records only; use a topic radar (below) for Radar updates.
+`--direction` filters catalog records. As in the Library, `--direction unclassified` finds those without a direction. A direction the Library does not have is an error. Radar records have no direction, so `--scope radar` rejects it and `--scope all` returns catalog records only; use a topic radar (below) for Radar updates.
 
 ### 2. Subscribe to the cybersecurity RSS feed
 
@@ -89,7 +89,9 @@ Catalog records and daily Radar observations are reported in separate sections a
 | Radar sections | `updated` | The source changed the record after Radar first saw it, or Radar first saw it as a new version of an older arXiv paper or Zenodo deposit. `revised_at` is the time the source gives for that change. |
 | Radar sections | `date_unverified` | No verified publication date, so `published_at` is empty. This includes deposits dated only by their creation, DataCite records whose only date is the DOI registration, and Kaggle datasets, whose listing gives only the last update. |
 
-A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same version again is not an event, even if the source then labels it differently, or if arXiv lists the paper again the next day under another category. `published_at` is the earliest publication date any sighting gave; the date of a new version is not one. When a source gives no usable date for an arXiv paper, as with a new version or a DataCite record of the paper, `published_at` is the month in its arXiv identifier, such as `2026-08`, and that month counts as its last day.
+A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same version again is not an event, even if the source then labels it differently, or if arXiv lists the paper again the next day under another category with the same title and abstract. `published_at` is the earliest publication date any sighting gave; the date of a new version is not one. When a source gives no usable date for an arXiv paper, as with a new version or a DataCite record of the paper, `published_at` is the month in its arXiv identifier, such as `2026-08`, and that month counts as its last day.
+
+`published_basis` and `revised_basis` say what the two dates state. `arxiv_announcement` is the day arXiv announced that version, usually one to four days after its submission, because the arXiv feed gives no submission date. `arxiv_identifier_month` is the month described above, and `source_date` is a date the source itself gives. The CLI and RSS name the first two beside the date.
 
 ## What a subtopic term does
 

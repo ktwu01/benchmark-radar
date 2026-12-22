@@ -35,6 +35,7 @@ from .topic_radar import (
 )
 from .topic_radar import (
     SavedRadarStore,
+    radar_date_text,
     render_topic_radar_rss,
 )
 
@@ -588,10 +589,10 @@ def _print_radar_section(heading: str, section: dict[str, Any]) -> None:
         f"updated={counts['updated']}, date unverified={counts['date_unverified']}):"
     )
     for idx, item in enumerate(section["items"], start=1):
-        updated = f"  updated={item['revised_at']}" if item["revised_at"] else ""
+        updated = f"  updated={radar_date_text(item, 'revised')}" if item["revised_at"] else ""
         print(
             f"{idx:>3}. {item['title']}  [{item['freshness']}]  "
-            f"published={item.get('published_at') or 'unverified'}  "
+            f"published={radar_date_text(item, 'published')}  "
             f"first_seen={item['first_seen_date']}{updated}  {item.get('url') or item['key']}"
         )
     _print_rest_of_section(section)
@@ -728,7 +729,7 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
                 printer = _print_json if args.json else _print_search
             elif args.command == "watch" and args.watch_command == "save":
                 known = service.available_directions()
-                unknown = [d for d in args.directions if known and d.strip() not in known]
+                unknown = [d for d in args.directions if d.strip() not in known]
                 if unknown:
                     raise QueryError(
                         f"unknown direction(s): {', '.join(unknown)}",

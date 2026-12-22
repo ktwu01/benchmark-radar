@@ -25,6 +25,16 @@ from benchmark_radar.topic_radar import (
     write_direction_feeds,
 )
 
+_NO_BENCHMARKS = {
+    "benchmarks": [],
+    "library_taxonomy": {
+        "categories": [
+            {"id": direction, "name": direction}
+            for direction in ("agentic-coding", "composite-index", "cybersecurity", "speech-audio")
+        ]
+    },
+}
+
 
 def _sample_fixture(tmp_path: Path) -> tuple[QueryPaths, dict, list[dict]]:
     index_path = tmp_path / "benchmark-index.json"
@@ -371,7 +381,7 @@ def test_a_dataset_and_a_space_of_one_name_stay_two_records() -> None:
     dataset = {**hub, "url": f"https://huggingface.co/datasets/{hub['source_id']}"}
     space = {**hub, "url": f"https://huggingface.co/spaces/{hub['source_id']}"}
     result = build_topic_radar(
-        {"benchmarks": []},
+        _NO_BENCHMARKS,
         _history({"2026-12-19": [dataset], "2026-12-20": [dataset, space]}),
         catalog_anchors={},
         directions=["speech-audio"],
@@ -509,7 +519,7 @@ def test_a_record_is_updated_only_when_its_source_time_moves(
 
     def last(history: dict[str, list[dict]]) -> tuple[dict, str | None]:
         payload = build_topic_radar(
-            {"benchmarks": []},
+            _NO_BENCHMARKS,
             _history(history),
             catalog_anchors={},
             directions=["composite-index"],
@@ -557,7 +567,7 @@ def _paper(source: str, arxiv_id: str, published: str, **extra: str) -> dict:
 
 def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
     payload = build_topic_radar(
-        {"benchmarks": []},
+        _NO_BENCHMARKS,
         _history(days),
         catalog_anchors={},
         directions=["agentic-coding"],
@@ -708,6 +718,40 @@ def test_a_version_named_in_a_later_link_is_a_revision() -> None:
     assert (entry["freshness"], entry["revised_at"]) == ("updated", "2026-12-02T12:01:07Z")
 
 
+def test_a_paper_listed_the_next_day_with_new_text_is_a_revision() -> None:
+    # 2505.11146: versions 3 and 4 were announced on two days in a row.
+    first = _paper("arXiv", "2505.11146", "2026-08-11T04:00:00Z")
+    second = _paper("arXiv", "2505.11146", "2026-08-12T04:00:00Z", title="Renamed harness paper")
+    entry, guid = _only_entry({"2026-08-11": [first], "2026-08-12": [second]})
+    _, earlier_guid = _only_entry({"2026-08-11": [first]})
+    assert (entry["freshness"], entry["revised_at"]) == ("updated", "2026-08-12T04:00:00Z")
+    assert guid != earlier_guid
+    # The feed gives the day of the announcement, and no date at all for version 1.
+    assert (entry["published_at"], entry["published_basis"], entry["revised_basis"]) == (
+        "2025-05",
+        "arxiv_identifier_month",
+        "arxiv_announcement",
+    )
+
+
+@pytest.mark.parametrize(
+    ("source", "published", "basis"),
+    [
+        ("arXiv", "2026-12-04T05:00:00Z", "arxiv_announcement"),
+        ("arXiv", "2026-12-03T00:00:00Z", "source_date"),  # A reviewed backfill row.
+        ("XBsleepy", "2026-12-04T05:00:00Z", "arxiv_announcement"),
+        ("XBsleepy", "2026-12-03T14:28:38Z", "source_date"),
+        ("Hugging Face Papers", "2026-12-03T00:00:00Z", "source_date"),
+    ],
+)
+def test_an_announcement_is_not_given_as_the_publication_date(
+    source: str, published: str, basis: str
+) -> None:
+    entry, _ = _only_entry({"2026-12-05": [_paper(source, "2612.07307", published)]})
+    assert (entry["published_at"], entry["published_basis"]) == (published, basis)
+    assert (entry["revised_at"], entry["revised_basis"]) == (None, None)
+
+
 def test_two_versions_in_one_snapshot_read_the_same_in_any_order() -> None:
     # As records 23638189 and 23646908 of one deposit did on 2026-10-25. The ids here
     # are not real, so the committed version map says nothing about them.
@@ -734,7 +778,7 @@ def test_a_date_that_is_not_the_publication_date_is_not_shown_as_one() -> None:
         "updated_at": created,
     }
     payload = build_topic_radar(
-        {"benchmarks": []},
+        _NO_BENCHMARKS,
         _history({"2026-12-19": [deposit]}),
         catalog_anchors={},
         directions=["cybersecurity"],
@@ -758,7 +802,7 @@ def test_an_unchanged_sighting_is_not_recent_activity() -> None:
 
     def total(days: int) -> int:
         payload = build_topic_radar(
-            {"benchmarks": []},
+            _NO_BENCHMARKS,
             history,
             catalog_anchors={},
             directions=["cybersecurity"],
@@ -826,7 +870,7 @@ def test_rss_announces_a_record_again_only_when_its_source_changes(tmp_path: Pat
         return {
             item.findtext("link"): (item.findtext("guid"), item.findtext("pubDate"))
             for item in root.findall("./channel/item")
-            if item.findtext("title").startswith("[Radar")
+            if item.findtext("guid").startswith("radar:")
         }
 
     before = entries(snapshots)
@@ -1084,6 +1128,29 @@ def test_a_direction_cannot_filter_radar_records(tmp_path: Path) -> None:
     with pytest.raises(QueryError) as error:
         QueryService(paths).search("vulnerability", scope="radar", direction="cybersecurity")
     assert error.value.code == "invalid_filter"
+
+
+def test_a_direction_the_library_does_not_have_is_rejected(tmp_path: Path) -> None:
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+
+    def codes() -> set[str]:
+        service = QueryService(paths)
+        errors = set()
+        for call in (
+            lambda: service.search("vulnerability", direction="security"),
+            lambda: service.topic_radar(directions=["security"]),
+        ):
+            with pytest.raises(QueryError) as error:
+                call()
+            errors.add(error.value.code)
+        return errors
+
+    assert codes() == {"invalid_direction"}
+    # An index without the taxonomy cannot tell, so it says that instead.
+    for taxonomy in (None, [], {"categories": []}):
+        index_payload["library_taxonomy"] = taxonomy
+        paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
+        assert codes() == {"invalid_data"}
 
 
 def test_a_detail_shard_of_another_benchmark_is_rejected(tmp_path: Path) -> None:
