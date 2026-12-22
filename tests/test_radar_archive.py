@@ -88,6 +88,23 @@ def test_nothing_in_the_deploy_waits_on_the_archive():
         assert build_steps[name]["continue-on-error"] is True
 
 
+def test_pages_drops_the_full_corpus_only_once_its_archive_is_uploaded():
+    # #1610: the Release serves radar.json, so the Pages copy goes, but only
+    # after the compressed copy is uploaded for publishing and before the Pages
+    # artifact is taken; a failed compression or upload keeps it on Pages.
+    steps = JOBS["build"]["steps"]
+    names = [step.get("name") for step in steps]
+    upload = steps[names.index("Upload the compressed corpus for publishing")]
+    drop = steps[names.index("Remove the full corpus from Pages artifact")]
+    assert drop["run"].split() == ["rm", "site/data/radar.json"]
+    assert drop["if"] == f"${{{{ steps.{upload['id']}.outcome == 'success' }}}}"
+    assert (
+        names.index("Upload the compressed corpus for publishing")
+        < names.index("Remove the full corpus from Pages artifact")
+        < names.index("Upload Pages artifact")
+    )
+
+
 def _publish(tmp_path, *, release_exists, current):
     """Run the publish step against a fake gh.
 

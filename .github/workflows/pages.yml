@@ -185,12 +185,13 @@ jobs:
           fi
       # The full corpus as a compressed Release asset (#1610), which
       # publish-radar-archive uploads after the deploy. Both steps may fail
-      # without holding back the site, and site/data/radar.json stays on Pages
-      # until the Release copy has been seen working.
+      # without holding back the site; the Pages copy of site/data/radar.json is
+      # removed below only once the compressed copy is on its way.
       - name: Compress the full corpus for its Release
         continue-on-error: true
         run: python scripts/build_radar_archive.py site/data/radar.json radar-archive/
       - name: Upload the compressed corpus for publishing
+        id: upload-radar-archive
         if: ${{ hashFiles('radar-archive/radar.json.gz') != '' }}
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -229,6 +230,13 @@ jobs:
       # duplicate JSONL (issue #682).
       - name: Remove Hugging Face export from Pages artifact
         run: rm -r site/data/hf_dataset
+      # The full corpus downloads from the radar-archive Release (#1610), and no
+      # page fetches it (tests/no_monolith_routes_harness.mjs), so the Pages copy
+      # only spent the bandwidth cap. On a day the compressed copy was not built
+      # or not uploaded it stays, so today's corpus always has somewhere to be.
+      - name: Remove the full corpus from Pages artifact
+        if: ${{ steps.upload-radar-archive.outcome == 'success' }}
+        run: rm site/data/radar.json
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload Pages artifact

@@ -1365,14 +1365,10 @@ def test_static_html_references_existing_local_assets():
     # Pages generates these from validated source data before upload. Their
     # generators and rendered structure have dedicated tests, while this check
     # remains about static assets that must exist in a clean checkout.
-    # radar.json is the dashboard bundle the "Download the dataset" link points
-    # at. Pages writes it during the build, before the artifact upload, so the
-    # published link resolves; it is absent from a clean checkout by design.
     # The view paths are this same document republished by app_pages.py, also
     # during the build.
     generated_assets = {
         "feed.xml",
-        "data/radar.json",
         "blog/",
         "leaderboard/",
         "saturation/",

@@ -146,9 +146,10 @@ def test_structured_data_describes_a_searchable_site_and_a_dataset():
     assert website["potentialAction"]["query-input"] == "required name=search_term_string"
 
     dataset = next(block for block in blocks if block["@type"] == "Dataset")
-    assert dataset["url"].endswith("/data/radar.json")
     distributions = [entry["contentUrl"] for entry in dataset["distribution"]]
     assert dataset["url"] in distributions
+    # The full corpus is not on Pages (#1610), so nothing may point there.
+    assert all("benchmark-radar.org/data/radar.json" not in url for url in distributions)
     assert dataset["license"].endswith("/LICENSE-CONTENT.md")
     # Google's Dataset feature reads isPartOf as membership in a larger dataset;
     # a WebSite parent triggers `Invalid object type for field "isPartOf"` (#944).
