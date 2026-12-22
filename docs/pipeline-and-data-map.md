@@ -89,7 +89,8 @@ sources below, run the generators in order, and measure the rebuilt outputs.
      do. Placeholders and unknowns are rechecked daily, others weekly. A
      missing row or a null field means unknown, never a hold-back.
      `scripts/release_repo_findings.py` reproduces the cohort statistics from
-     these files without the network.
+     these files without the network; with `--disagreements` it also lists
+     where Hugging Face paper upvotes and GitHub stars disagree most (#1134).
 
    `snapshots.rebuild_dashboard` reads both through
    `release_signals.load_release_signals`, then `affiliation_rank` counts

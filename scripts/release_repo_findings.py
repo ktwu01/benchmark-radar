@@ -6,11 +6,17 @@ concentrate, how many new repositories never get one, how a linked paper and
 the institutions behind it relate to stars, how many repositories go quiet or
 disappear, and how far the two attention signals agree.
 
+With --disagreements it also lists where the two signals disagree most (#1134):
+the repositories furthest below and above a least-squares line of log(1 + stars)
+on log(1 + Hugging Face paper upvotes), fitted to the same pairs as the
+correlation. Below the line are paper-first benchmarks (read, not yet starred);
+above it are repo-first ones (starred, with few paper upvotes).
+
 Every figure is a description of the Latest releases cohort on the date the
 repository facts were retrieved, not a quality judgement of any benchmark.
 Counts are of distinct repositories unless a line says otherwise.
 
-    python scripts/release_repo_findings.py [--window 90d]
+    python scripts/release_repo_findings.py [--window 90d] [--disagreements [N]]
 """
 
 from __future__ import annotations
@@ -49,7 +55,58 @@ def _pearson_log(pairs: list[tuple[float, float]]) -> float | None:
     return cov / var if var else None
 
 
-def findings(window: str, snapshot_dir: Path) -> list[str]:
+def disagreement_lines(attention: list[tuple[str, dict, int, int]], limit: int) -> list[str]:
+    """Rank (repo, entry, upvotes, stars) by distance from the log-log fit.
+
+    The two lists show the ``limit`` largest gaps on each side (all of them
+    when ``limit`` is 0) and say how many repositories each side holds.
+    """
+    if len(attention) < 3:
+        return ["Disagreements: not enough pairs to fit a line."]
+    xs = [math.log1p(upvotes) for _, _, upvotes, _ in attention]
+    ys = [math.log1p(stars) for _, _, _, stars in attention]
+    try:
+        slope, intercept = statistics.linear_regression(xs, ys)
+    except statistics.StatisticsError:
+        return ["Disagreements: every pair has the same upvote count, so no line can be fitted."]
+    ranked = sorted(
+        (
+            (y - (intercept + slope * x), intercept + slope * x, repo, entry, upvotes, stars)
+            for (repo, entry, upvotes, stars), x, y in zip(attention, xs, ys, strict=True)
+        ),
+        key=lambda row: (row[0], row[2]),
+    )
+    below = [row for row in ranked if row[0] < 0]
+    above = sorted((row for row in ranked if row[0] > 0), key=lambda row: (-row[0], row[2]))
+
+    def line(row: tuple) -> str:
+        _, fitted, repo, entry, upvotes, stars = row
+        # A line with a negative intercept expects fewer than zero stars at zero
+        # upvotes; nobody can have fewer than zero, so show zero.
+        expected = max(math.expm1(fitted), 0.0)
+        # The board keeps a paper's first three institutions; names can contain
+        # commas ("Keep, Beijing, China"), so they are joined with semicolons.
+        institutions = "; ".join(entry.get("institutions") or []) or "none recorded"
+        return (
+            f"  - {entry['name']} (github.com/{repo}), released "
+            f"{str(entry['release_date'])[:10]}: {upvotes} upvote{'' if upvotes == 1 else 's'}, "
+            f"{stars}★ where the line expects {expected:.0f}★. "
+            f"Institutions shown on Latest releases: {institutions}."
+        )
+
+    def section(title: str, rows: list) -> list[str]:
+        shown = rows if limit == 0 else rows[:limit]
+        return [f"{title}: {len(shown)} of {len(rows)} shown."] + [line(row) for row in shown]
+
+    return [
+        f"Fit over {len(attention)} pairs: log(1 + stars) = {intercept:.2f} "
+        f"{'-' if slope < 0 else '+'} {abs(slope):.2f} × log(1 + upvotes).",
+        *section("Paper-first (fewer stars than the line expects), largest gap first", below),
+        *section("Repo-first (more stars than the line expects), largest gap first", above),
+    ]
+
+
+def findings(window: str, snapshot_dir: Path, disagreements: int | None = None) -> list[str]:
     signals = load_release_signals()
     counts = institution_counts(paper_institutions(signals))
     top = {name for name, _ in counts.most_common(TOP_INSTITUTIONS)}
@@ -77,7 +134,7 @@ def findings(window: str, snapshot_dir: Path) -> list[str]:
     def share(fraction: float) -> float:
         return sum(stars[: max(1, round(len(stars) * fraction))]) / total
 
-    paper, no_paper, top_inst, other_inst, pairs = [], [], [], [], []
+    paper, no_paper, top_inst, other_inst, attention = [], [], [], [], []
     for repo, row in checked.items():
         entry, value = repos[repo], row["stars_at_check"]
         has_paper = bool(entry.get("institutions")) or "arxiv" in entry["canonical_artifact_id"]
@@ -87,12 +144,14 @@ def findings(window: str, snapshot_dir: Path) -> list[str]:
             (top_inst if in_top else other_inst).append(value)
         upvotes = (entry["components"].get("hf_paper_upvotes") or {}).get("value")
         if upvotes is not None:
-            pairs.append((upvotes, value))
+            attention.append((repo, entry, upvotes, value))
 
     sizes = sorted(row["size_kb"] for row in checked.values())
     one_day = sum(row.get("pushed_at") == row.get("created_at") for row in checked.values())
+    pairs = [(upvotes, value) for _, _, upvotes, value in attention]
     r = _pearson_log(pairs)
     hundred = sum(s >= 100 for s in stars)
+    extra = [] if disagreements is None else disagreement_lines(attention, disagreements)
     return [
         f"Window {window}: {len(entries)} releases, {len(repos)} distinct GitHub repositories, "
         f"facts retrieved {', '.join(str(d) for d in retrieved if d)}.",
@@ -113,6 +172,7 @@ def findings(window: str, snapshot_dir: Path) -> list[str]:
         f"Paper with other institutions: {_summary(other_inst)}.",
         "Hugging Face paper upvotes vs GitHub stars, log-log Pearson r: "
         + (f"{r:.2f} (n={len(pairs)})." if r is not None else "not enough pairs."),
+        *extra,
     ]
 
 
@@ -120,9 +180,20 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--window", default="90d", choices=["7d", "30d", "90d"])
     parser.add_argument("--snapshots", type=Path, default=Path("data/snapshots"))
+    parser.add_argument(
+        "--disagreements",
+        type=int,
+        nargs="?",
+        const=10,
+        metavar="N",
+        help="also list the N repositories furthest below and above the upvotes-stars "
+        "line (default 10; 0 lists every one)",
+    )
     args = parser.parse_args(argv)
-    for line in findings(args.window, args.snapshots):
-        print(f"- {line}")
+    if args.disagreements is not None and args.disagreements < 0:
+        parser.error("--disagreements takes 0 or a positive count")
+    for line in findings(args.window, args.snapshots, args.disagreements):
+        print(line if line.startswith("  ") else f"- {line}")
     return 0
 
 
