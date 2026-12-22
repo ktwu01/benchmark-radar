@@ -2194,7 +2194,9 @@ class QueryService:
         # A topic radar names a Zenodo deposit, not one of its versions, and
         # shows the latest one.
         versions = [
-            row for row in radar_rows if identifier == f"radar:{row.get('record_identity')}"
+            row
+            for row in radar_rows
+            if row.get("record_identity") and identifier == f"radar:{row['record_identity']}"
         ]
         radar_matches = [latest_version(versions)] if versions else []
         radar_matches += [

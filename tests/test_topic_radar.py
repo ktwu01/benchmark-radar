@@ -1312,6 +1312,9 @@ def test_every_key_of_a_watch_can_be_traced(tmp_path: Path) -> None:
     assert {trace["status"] for trace in traced.values()} == {"present"}
     stages = traced["radar:zenodo-deposit:99000000"]["stages"]
     assert "99000500" in {(stage["output"] or {}).get("source_id") for stage in stages}
+    # No other record stands in for a deposit that does not exist.
+    for unknown in ("radar:zenodo-deposit:98000000", "radar:None", "radar:"):
+        assert service.trace(unknown)["status"] == "missing"
 
 
 def test_a_folder_of_a_repository_matches_only_as_that_page(tmp_path: Path) -> None:
