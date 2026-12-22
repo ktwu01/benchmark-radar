@@ -81,6 +81,18 @@ def test_a_line_names_dates_and_institutions():
     assert "Keep, Beijing, China; Peking University" in item
 
 
+def test_the_output_gives_the_range_of_upvote_reading_dates():
+    # A reading carried forward from a day without a new one keeps its older date.
+    days = ["2026-12-21", "2026-12-14", "2026-12-20"]
+    pairs = []
+    for i, (repo, entry, upvotes, stars) in enumerate(PAIRS):
+        pairs.append((repo, {**entry, "upvotes_measured": days[i % 3]}, upvotes, stars))
+
+    text = "\n".join(disagreement_lines(pairs, 1))
+
+    assert "2026-12-14" in text and "2026-12-21" in text
+
+
 def test_the_predicted_star_count_is_never_negative():
     # Stars below upvotes everywhere give the line a negative intercept, so at
     # zero upvotes it would predict fewer than zero stars.

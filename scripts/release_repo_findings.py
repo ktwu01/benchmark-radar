@@ -116,13 +116,22 @@ def disagreement_lines(attention: list[tuple[str, dict, int, int]], limit: int) 
         shown = rows if limit == 0 else rows[:limit]
         return [f"{title}: {len(shown)} of {len(rows)} shown."] + [line(row) for row in shown]
 
+    # A missing date sorts first as "".
+    dates = sorted(str(entry.get("upvotes_measured") or "")[:10] for _, entry, _, _ in attention)
+    if not dates[0]:
+        when = "on dates not all recorded here"
+    elif dates[0] == dates[-1]:
+        when = f"read on {dates[0]}"
+    else:
+        when = f"read between {dates[0]} and {dates[-1]}"
     lines = [
         f"Fit over {len(below) + len(on) + len(above)} pairs: log(1 + stars) = {intercept:.2f} "
         f"{'-' if slope < 0 else '+'} {abs(slope):.2f} × log(1 + upvotes); "
         f"{len(below)} below the line, {len(above)} above it, {len(on)} on it.",
         "Stars are each repository's total on the date its facts were retrieved, including "
-        "any from before the paper; upvotes are the paper's total on the last day a snapshot "
-        "recorded them.",
+        "any from before the paper. Upvotes are each paper's latest successful reading, "
+        f"{when}; a paper not re-read in a snapshot (a failed or paused request, or one "
+        "past that day's request budget) keeps its previous reading and date.",
         *section(
             "Paper-first: fewer stars than the line predicts from the paper's upvotes, "
             "largest gap first",
@@ -178,7 +187,14 @@ def findings(window: str, snapshot_dir: Path, disagreements: int | None = None) 
         upvotes = (entry["components"].get("hf_paper_upvotes") or {}).get("value")
         if upvotes is not None:
             # The creation date shows when a repository is older than its paper.
-            dated = {**entry, "repository_created": row.get("created_at")}
+            # A fresh upvote reading was taken in the latest snapshot; a stale one
+            # was carried forward from the date it was last read successfully.
+            signal = entry["components"].get("hf_paper_upvotes") or {}
+            dated = {
+                **entry,
+                "repository_created": row.get("created_at"),
+                "upvotes_measured": signal.get("last_successful_date") or board["generated_at"],
+            }
             attention.append((repo, dated, upvotes, value))
 
     sizes = sorted(row["size_kb"] for row in checked.values())
