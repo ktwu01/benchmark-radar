@@ -2343,6 +2343,7 @@ def rebuild_dashboard(
                 json.loads(catalog_index_path.read_text(encoding="utf-8")),
                 published,
                 feed_output.parent / "feeds" / "directions",
+                shard_dir=benchmark_shard_dir,
             )
         # One page per collection day, plus the blog's own feed. Built from the
         # same validated snapshots the dashboard is, in the same run, so a

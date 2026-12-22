@@ -19,6 +19,7 @@ from benchmark_radar.topic_radar import (
     build_topic_radar,
     classify_catalog_freshness,
     classify_radar_freshness,
+    load_catalog_anchors,
     render_topic_radar_rss,
     write_direction_feeds,
 )
@@ -120,9 +121,18 @@ def _sample_fixture(tmp_path: Path) -> tuple[QueryPaths, dict, list[dict]]:
         ],
     }
     index_path.write_text(json.dumps(index_payload), encoding="utf-8")
+    # As in the real build, the index row carries no artifact links: a record's
+    # paper, repository and dataset are only in its detail shard.
+    artifacts = {
+        "patchbench": [
+            {"kind": "paper", "url": "https://arxiv.org/abs/2609.04075"},
+            {"kind": "dataset", "url": "https://huggingface.co/datasets/Example/PatchBench"},
+        ]
+    }
     for record in index_payload["benchmarks"]:
+        detail = {**record, "artifacts": artifacts.get(record["slug"], [])}
         (shards_dir / f"{record['slug']}.json").write_text(
-            json.dumps({"record": record}), encoding="utf-8"
+            json.dumps({"record": detail}), encoding="utf-8"
         )
 
     def _evidence_item(**fields: object) -> dict:
@@ -223,6 +233,10 @@ def _sample_fixture(tmp_path: Path) -> tuple[QueryPaths, dict, list[dict]]:
     return paths, index_payload, snapshots
 
 
+def _anchors(paths: QueryPaths, index_payload: dict) -> dict[str, set[str]]:
+    return load_catalog_anchors(index_payload, paths.shards, directions=["cybersecurity"])
+
+
 def test_freshness_distinguishes_newly_published_older_added_updated_and_unverified() -> None:
     as_of = date(2026, 12, 20)
     assert (
@@ -239,7 +253,17 @@ def test_freshness_distinguishes_newly_published_older_added_updated_and_unverif
             as_of_date=as_of,
             window_days=30,
         )
-        == "older_newly_added"
+        == "older_recently_collected"
+    )
+    # Released before an 80-day window and collected inside it, although the two
+    # dates are less than 80 days apart (arxiv:2608.03070).
+    assert (
+        classify_catalog_freshness(
+            {"released": "2026-08-04", "collected_at": "2026-10-14"},
+            as_of_date=as_of,
+            window_days=80,
+        )
+        == "older_recently_collected"
     )
     assert (
         classify_catalog_freshness(
@@ -302,10 +326,12 @@ def test_freshness_distinguishes_newly_published_older_added_updated_and_unverif
 def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_terms(
     tmp_path: Path,
 ) -> None:
-    _, index_payload, snapshots = _sample_fixture(tmp_path)
+    paths, index_payload, snapshots = _sample_fixture(tmp_path)
+    anchors = _anchors(paths, index_payload)
     result = build_topic_radar(
         index_payload,
         snapshots,
+        catalog_anchors=anchors,
         directions=["cybersecurity"],
         terms=["vulnerability", "exploitation"],
         days=30,
@@ -315,7 +341,7 @@ def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_te
     assert result["catalog"]["total_matching"] == 2
     assert result["catalog"]["summary_counts"] == {
         "newly_published": 1,
-        "older_newly_added": 1,
+        "older_recently_collected": 1,
         "established": 0,
         "release_date_unknown": 0,
     }
@@ -338,7 +364,84 @@ def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_te
     assert by_id["10.5281/zenodo.12345"]["freshness"] == "date_unverified"
 
     with pytest.raises(ValueError, match="unknown direction"):
-        build_topic_radar(index_payload, snapshots, directions=["nonexistent"])
+        build_topic_radar(
+            index_payload, snapshots, catalog_anchors=anchors, directions=["nonexistent"]
+        )
+
+
+def test_radar_update_matches_a_dataset_only_the_detail_shard_declares(tmp_path: Path) -> None:
+    paths, index_payload, snapshots = _sample_fixture(tmp_path)
+    snapshots[-1]["evidence_items"].append(
+        {
+            **snapshots[-1]["evidence_items"][0],
+            "source": "Hugging Face",
+            "source_id": "Example/PatchBench",
+            "title": "PatchBench",
+            "summary": "",
+            "url": "https://huggingface.co/datasets/Example/PatchBench",
+        }
+    )
+    (paths.snapshots / "2026-12-20.json").write_text(json.dumps(snapshots[-1]), encoding="utf-8")
+
+    result = QueryService(paths).topic_radar(directions=["cybersecurity"])
+
+    by_id = {item["source_id"]: item for item in result["radar_updates"]["items"]}
+    assert by_id["Example/PatchBench"]["matched_catalog_keys"] == ["model-reports:patchbench"]
+
+
+def test_every_match_is_retrievable_past_two_hundred(tmp_path: Path) -> None:
+    paths, index_payload, snapshots = _sample_fixture(tmp_path)
+    template = snapshots[-1]["evidence_items"][0]
+    snapshots[-1]["evidence_items"] = [
+        {**template, "source_id": f"2612.{n:05d}", "url": f"https://arxiv.org/abs/2612.{n:05d}"}
+        for n in range(250)
+    ]
+    (paths.snapshots / "2026-12-20.json").write_text(json.dumps(snapshots[-1]), encoding="utf-8")
+    service = QueryService(paths)
+    query = {"directions": ["cybersecurity"], "terms": ["vulnerability"]}
+
+    first = service.topic_radar(**query)["radar_updates"]
+    assert first["count"] == len(first["items"]) < first["total_matching"] == 250
+
+    everything = service.topic_radar(**query, limit=first["total_matching"])["radar_updates"]
+    assert len({item["source_id"] for item in everything["items"]}) == 250
+
+
+def test_rss_announces_a_record_again_only_when_its_source_changes(tmp_path: Path) -> None:
+    paths, index_payload, snapshots = _sample_fixture(tmp_path)
+    anchors = _anchors(paths, index_payload)
+
+    def entries(history: list[dict]) -> dict[str, tuple[str, str]]:
+        payload = build_topic_radar(
+            index_payload,
+            history,
+            catalog_anchors=anchors,
+            directions=["cybersecurity"],
+            terms=["vulnerability", "exploitation"],
+        )
+        root = ET.fromstring(render_topic_radar_rss(payload))
+        return {
+            item.findtext("link"): (item.findtext("guid"), item.findtext("pubDate"))
+            for item in root.findall("./channel/item")
+            if item.findtext("title").startswith("[Radar")
+        }
+
+    before = entries(snapshots)
+    assert len(before) == 4
+
+    # The next day's collection observes the same records, unchanged.
+    next_day = {**snapshots[-1], "date": "2026-12-21", "generated_at": "2026-12-21T06:00:00Z"}
+    assert entries([*snapshots, next_day]) == before
+
+    # One repository publishes a new revision: only that entry is new.
+    repo = "https://github.com/example/legacy-ctf"
+    revised = [
+        {**item, "updated_at": "2026-12-21T02:00:00Z"} if item["url"] == repo else item
+        for item in next_day["evidence_items"]
+    ]
+    after = entries([*snapshots, {**next_day, "evidence_items": revised}])
+    assert {url for url in after if after[url] != before[url]} == {repo}
+    assert after[repo][0] != before[repo][0]
 
 
 def test_search_direction_and_topic_radar_parity_between_service_and_http(tmp_path: Path) -> None:
@@ -450,11 +553,11 @@ def test_cli_watch_save_list_run_rss_and_delete(
 
 
 def test_write_direction_feeds_is_deterministic_and_valid_rss(tmp_path: Path) -> None:
-    _, index_payload, snapshots = _sample_fixture(tmp_path)
+    paths, index_payload, snapshots = _sample_fixture(tmp_path)
     out_a = tmp_path / "feeds_a"
     out_b = tmp_path / "feeds_b"
-    report_a = write_direction_feeds(index_payload, snapshots, out_a)
-    report_b = write_direction_feeds(index_payload, snapshots, out_b)
+    report_a = write_direction_feeds(index_payload, snapshots, out_a, shard_dir=paths.shards)
+    report_b = write_direction_feeds(index_payload, snapshots, out_b, shard_dir=paths.shards)
     assert report_a["directions"] == ["cybersecurity", "finance-legal"]
     assert report_a["feed_count"] == report_b["feed_count"] == 2
     xml_a = (out_a / "cybersecurity.xml").read_text(encoding="utf-8")
@@ -466,7 +569,11 @@ def test_write_direction_feeds_is_deterministic_and_valid_rss(tmp_path: Path) ->
 
     # render_topic_radar_rss works cleanly when terms refine the feed.
     refined = build_topic_radar(
-        index_payload, snapshots, directions=["cybersecurity"], terms=["vulnerability"]
+        index_payload,
+        snapshots,
+        catalog_anchors=_anchors(paths, index_payload),
+        directions=["cybersecurity"],
+        terms=["vulnerability"],
     )
     refined_xml = render_topic_radar_rss(refined)
     ET.fromstring(refined_xml)

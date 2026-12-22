@@ -34,7 +34,13 @@ from .search_impact import (
     search_order_fields,
 )
 from .snapshots import REQUIRED_SOURCES, load_snapshots
-from .topic_radar import DEFAULT_LIMIT, DEFAULT_WINDOW_DAYS, build_topic_radar, taxonomy_directions
+from .topic_radar import (
+    DEFAULT_LIMIT,
+    DEFAULT_WINDOW_DAYS,
+    build_topic_radar,
+    load_catalog_anchors,
+    taxonomy_directions,
+)
 from .url_hosts import url_on_host
 from .zenodo_versions import (
     DEFAULT_ZENODO_VERSIONS_PATH,
@@ -2522,9 +2528,20 @@ class QueryService:
         index = self._load_index()
         snapshots = self._load_snapshots()
         try:
+            anchors = load_catalog_anchors(
+                index, self.paths.shards, directions=[str(value).strip() for value in directions]
+            )
+        except (OSError, KeyError, TypeError, AttributeError, json.JSONDecodeError) as error:
+            raise QueryError(
+                f"cannot read benchmark detail shards from {self.paths.shards}: "
+                f"{type(error).__name__}: {error}",
+                code="invalid_data",
+            ) from error
+        try:
             body = build_topic_radar(
                 index,
                 snapshots,
+                catalog_anchors=anchors,
                 directions=directions,
                 terms=terms,
                 days=days,

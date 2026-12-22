@@ -562,6 +562,12 @@ def _radar_store(args: argparse.Namespace) -> SavedRadarStore:
     return SavedRadarStore(root)
 
 
+def _print_rest_of_section(section: dict[str, Any]) -> None:
+    hidden = section["total_matching"] - section["count"]
+    if hidden:
+        print(f"     {hidden} more match; add --limit {section['total_matching']} to list them all")
+
+
 def _print_topic_radar(payload: dict[str, Any]) -> None:
     topic = payload["topic"]
     labels = ", ".join(entry["name"] for entry in topic["direction_labels"])
@@ -577,7 +583,7 @@ def _print_topic_radar(payload: dict[str, Any]) -> None:
         f"\nCatalog ({catalog['total_matching']} matching of "
         f"{catalog['direction_total']} in direction; "
         f"newly published={cs['newly_published']}, "
-        f"older newly added={cs['older_newly_added']}, "
+        f"older recently collected={cs['older_recently_collected']}, "
         f"established={cs['established']}, date unknown={cs['release_date_unknown']}):"
     )
     for idx, item in enumerate(catalog["items"], start=1):
@@ -585,6 +591,7 @@ def _print_topic_radar(payload: dict[str, Any]) -> None:
             f"{idx:>3}. {item['name']}  [{item['freshness']}]  "
             f"released={item.get('released') or 'unknown'}  {item.get('url') or item['key']}"
         )
+    _print_rest_of_section(catalog)
     radar = payload["radar_updates"]
     rs = radar["summary_counts"]
     print(
@@ -600,6 +607,7 @@ def _print_topic_radar(payload: dict[str, Any]) -> None:
             f"published={item.get('published_at') or 'unverified'}  "
             f"first_seen={item['first_seen_date']}  {item.get('url') or item['key']}"
         )
+    _print_rest_of_section(radar)
 
 
 def _print_saved_radars(payload: dict[str, Any]) -> None:

@@ -28,6 +28,8 @@ For cybersecurity, subscribe directly to:
 https://benchmark-radar.org/feeds/directions/cybersecurity.xml
 ```
 
+A feed announces a Radar record once when Benchmark Radar first observes it, and once more for each update its source publishes. Observing the same unchanged record on a later day adds nothing.
+
 You can also click **RSS feed** next to **Follow this direction** on [/library/?dir=cybersecurity](https://benchmark-radar.org/library/?dir=cybersecurity). Each feed item states its layer (`Catalog` or `Radar`), its freshness status, its publication date, and when Benchmark Radar added or first observed it.
 
 ### 3. Save and run a refined CLI topic radar
@@ -60,6 +62,8 @@ Manage saved radars with `benchmark-radar watch list` and `benchmark-radar watch
 benchmark-radar watch run --direction cybersecurity --term ctf --days 14
 ```
 
+Each section lists 50 entries by default and prints how many more match. `--limit` has no upper bound, so passing the printed total lists every match.
+
 The same read-only contract is exposed over local HTTP (`benchmark-radar serve`) at:
 
 ```text
@@ -73,8 +77,8 @@ Catalog records and daily Radar observations are reported in separate sections a
 | Section | `freshness` value | Meaning |
 | --- | --- | --- |
 | `catalog` | `newly_published` | Original `released` date is within the radar window. |
-| `catalog` | `older_newly_added` | Original `released` date is older than the window, while `collected_at` is inside the window (an older benchmark recently added to the catalog). |
-| `catalog` | `established` | Existing benchmark released before the window. |
+| `catalog` | `older_recently_collected` | Original `released` date is older than the window, while `collected_at` is inside the window. The record is either new to the catalog or its source was refreshed: `collected_at` is the date of the source's last collection, and the catalog records no first-added date. |
+| `catalog` | `established` | Released before the window and not collected inside it, or with no collection date. |
 | `catalog` | `release_date_unknown` | No verified `released` date is recorded. |
 | `radar_updates` | `newly_published` | Release event whose verified publication date is within the window of `first_seen_date`. |
 | `radar_updates` | `older_newly_added` | Older benchmark (`published_at` earlier than `first_seen_date - window`) newly discovered or backfilled into Radar. |
