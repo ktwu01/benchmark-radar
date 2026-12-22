@@ -294,7 +294,7 @@ function applyStaticI18n() {
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     if (node.dataset.i18nEn === undefined) {
       node.dataset.i18nEn = node.textContent;
-      if (node.querySelector("a,strong,em,code")) {
+      if (node.childElementCount > 0 && node.querySelector("a,strong,em,code")) {
         staticI18nMarkup.set(node, node.cloneNode(true));
       }
     }
@@ -1794,7 +1794,13 @@ function applyDashboardData(data, requestSequence) {
       ? state.trendsDataLoaded || isTrendsPayload
       : isTrendsPayload;
   if (payloadHasObservations(data)) {
-    state.observations = null;
+    const keepSearchObservations =
+      previousRevision === nextRevision
+      && state.searchData
+      && state.observationsSource === state.searchData;
+    if (!keepSearchObservations) {
+      state.observations = null;
+    }
   }
   return true;
 }
@@ -2095,9 +2101,18 @@ function replaceChildren(target, children) {
 function formatDate(value, options = { dateStyle: "long" }) {
   if (!value) return t("Unknown");
   const withTime = value.length === 10 ? `${value}T00:00:00Z` : value;
-  return new Intl.DateTimeFormat(getLang() === "zh" ? "zh" : "en", { timeZone: "UTC", ...options }).format(
-    new Date(withTime),
-  );
+  const locale = getLang() === "zh" ? "zh" : "en";
+  const cache = formatDate._formatters || (formatDate._formatters = new Map());
+  const optionKeys = Object.keys(options);
+  const key = optionKeys.length === 1 && optionKeys[0] === "dateStyle"
+    ? `${locale}\u0000${options.dateStyle}`
+    : `${locale}\u0000${JSON.stringify(options)}`;
+  let formatter = cache.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...options });
+    cache.set(key, formatter);
+  }
+  return formatter.format(new Date(withTime));
 }
 
 function shorten(value, max = 190) {
@@ -2384,6 +2399,7 @@ function writeUrl(mode = "replace") {
     window.history.pushState(historyState, "", url);
     return;
   }
+  if (url === current && !historyState && !previousUtility) return;
   window.history.replaceState(historyState, "", url);
 }
 
@@ -3682,18 +3698,39 @@ function validTodayDate() {
 
 function renderTodayDateOptions() {
   if (!state.data) return;
+  const select = byId("today-date");
+  const dates = state.data.facets.dates;
+  const currentLang = getLang();
+  const prev = renderTodayDateOptions._last;
+  if (
+    prev &&
+    prev.select === select &&
+    prev.dates === dates &&
+    prev.datesLength === dates.length &&
+    prev.lang === currentLang &&
+    (select.options?.length ?? select.children?.length ?? 0) > 0
+  ) {
+    select.value = state.todayDate;
+    return;
+  }
   replaceChildren(
-    byId("today-date"),
+    select,
     [
       option("all", t("All dates"), state.todayDate === "all"),
       option("30d", t("Past 30 days"), state.todayDate === "30d"),
       option("60d", t("Past 60 days"), state.todayDate === "60d"),
       option("90d", t("Past 90 days"), state.todayDate === "90d"),
-      ...[...state.data.facets.dates].reverse().map((date) =>
+      ...[...dates].reverse().map((date) =>
         option(date, formatDate(date, { dateStyle: "medium" }), date === state.todayDate),
       ),
     ],
   );
+  renderTodayDateOptions._last = {
+    select,
+    dates,
+    datesLength: dates.length,
+    lang: currentLang,
+  };
 }
 
 // The search box reads the daily feed: titles, summaries and source names of
@@ -3964,9 +4001,10 @@ function renderToday({ resultsOnly = false } = {}) {
   // and the order. The raw total repeated what the breakdown already adds up
   // to, and the attention noun lost its verb now that it stands beside
   // "normal" instead of a sentence.
-  const evidenceCount = observations.filter(
-    (item) => item.observation_kind === "evidence",
-  ).length;
+  let evidenceCount = 0;
+  for (let i = 0; i < observations.length; i += 1) {
+    if (observations[i].observation_kind === "evidence") evidenceCount += 1;
+  }
   const attentionCount = observations.length - evidenceCount;
   byId("today-breakdown").textContent =
     `${evidenceCount} ${t("normal")} · ${attentionCount} ${t("attention")}`;
@@ -4711,8 +4749,15 @@ function releaseAgeHours(item) {
   const released = item.published_at || item.updated_at;
   const reference = item.snapshot_generated_at;
   if (!released || !reference) return Number.POSITIVE_INFINITY;
-  const hours = (new Date(reference).getTime() - new Date(released).getTime()) / 3_600_000;
-  return Number.isFinite(hours) ? Math.max(0, hours) : Number.POSITIVE_INFINITY;
+  const cache = releaseAgeHours._cache || (releaseAgeHours._cache = new WeakMap());
+  const cached = cache.get(item);
+  if (cached && cached.released === released && cached.reference === reference) {
+    return cached.hours;
+  }
+  const hours = (Date.parse(reference) - Date.parse(released)) / 3_600_000;
+  const result = Number.isFinite(hours) ? Math.max(0, hours) : Number.POSITIVE_INFINITY;
+  cache.set(item, { released, reference, hours: result });
+  return result;
 }
 
 const RELEASE_FRESH_HOURS = 24;
@@ -4809,7 +4854,7 @@ function allObservations() {
 
 function sortObservations(observations) {
   return observations.sort((a, b) => {
-    const dateOrder = String(b.snapshot_date).localeCompare(String(a.snapshot_date));
+    const dateOrder = compareCodeUnits(String(b.snapshot_date), String(a.snapshot_date));
     if (dateOrder) return dateOrder;
     // A release outranks every non-release from the same day, whatever the
     // priority score says, and a fresher release outranks an older one.
@@ -4830,7 +4875,7 @@ function sortObservations(observations) {
     // Attention rows carry no priority, so within a day they order by the
     // event timestamp the row displays, keeping the visible order consistent
     // with the "Sort: Date ↓" caption.
-    const timeOrder = String(eventTimestamp(b)).localeCompare(String(eventTimestamp(a)));
+    const timeOrder = compareCodeUnits(String(eventTimestamp(b)), String(eventTimestamp(a)));
     if (timeOrder) return timeOrder;
     // Rows that tie on everything above would otherwise keep their input
     // order, which differs between radar.json and radar-search.json, so the
@@ -4890,42 +4935,96 @@ function populateSelect(target, values, label, selected) {
 }
 
 function syncFilters() {
-  const observations = allObservations();
-  populateSelect(
-    byId("kind-filter"),
-    state.data.facets.kinds,
-    "kinds",
-    state.kind,
-  );
-  populateSelect(
-    byId("category-filter"),
-    [...new Set(observations.flatMap((item) => shownCategories(item.categories)))].sort(),
-    "categories",
-    state.category,
-  );
-  populateSelect(
-    byId("source-filter"),
-    [...new Set(observations.map((item) => item.source))].sort(),
-    "sources",
-    state.source,
-  );
-  populateSelect(
-    byId("organization-filter"),
-    [
-      ...new Set(
-        observations.flatMap((item) => item.organizations || []),
-      ),
-    ].sort(),
-    "organizations",
-    state.organization,
-  );
-  populateSelect(
-    byId("event-filter"),
-    [...new Set(observations.map((item) => item.event_kind))].sort(),
-    "events",
-    state.event,
-  );
+  const drawer = byId("filters-drawer");
+  const drawerOpen = drawer ? !drawer.hidden : true;
+  const kindEl = byId("kind-filter");
+  const categoryEl = byId("category-filter");
+  const sourceEl = byId("source-filter");
+  const orgEl = byId("organization-filter");
+  const eventEl = byId("event-filter");
   byId("search-filter").value = state.q;
+  // The secondary filter drawer starts collapsed; populating 17k+ <option>
+  // nodes into #organization-filter while hidden bloats the DOM and slows
+  // every style recalculation and tab/language switch (#953). Keep only the
+  // active value in each closed <select> so .value reads back identically,
+  // and populate the full option lists when the drawer opens.
+  if (!drawerOpen) {
+    const ensureClosedSelect = (select, label, selected) => {
+      if (!select) return;
+      const expected = selected ? 2 : 1;
+      const optionCount = select.options?.length ?? select.children?.length ?? 0;
+      if (optionCount === expected && select.value === selected) return;
+      populateSelect(select, selected ? [selected] : [], label, selected);
+    };
+    ensureClosedSelect(kindEl, "kinds", state.kind);
+    ensureClosedSelect(categoryEl, "categories", state.category);
+    ensureClosedSelect(sourceEl, "sources", state.source);
+    ensureClosedSelect(orgEl, "organizations", state.organization);
+    ensureClosedSelect(eventEl, "events", state.event);
+    syncFilters._last = null;
+    return;
+  }
+  const observations = allObservations();
+  const kinds = state.data.facets.kinds;
+  const prev = syncFilters._last;
+  if (
+    prev &&
+    prev.observations === observations &&
+    prev.observationsLength === observations.length &&
+    prev.kinds === kinds &&
+    prev.kindEl === kindEl &&
+    (kindEl.options?.length ?? kindEl.children?.length ?? 0) > 0
+  ) {
+    kindEl.value = state.kind;
+    categoryEl.value = state.category;
+    sourceEl.value = state.source;
+    orgEl.value = state.organization;
+    eventEl.value = state.event;
+    return;
+  }
+  const facetCache = syncFilters._facets || (syncFilters._facets = new WeakMap());
+  let facets = facetCache.get(observations);
+  if (!facets || facets.length !== observations.length) {
+    const categories = new Set();
+    const sources = new Set();
+    const organizations = new Set();
+    const events = new Set();
+    for (let i = 0; i < observations.length; i += 1) {
+      const item = observations[i];
+      const cats = item.categories;
+      if (cats && cats.length) {
+        for (let j = 0; j < cats.length; j += 1) {
+          const cat = cats[j];
+          if (cat && !PLACEHOLDER_CATEGORIES.has(String(cat))) categories.add(cat);
+        }
+      }
+      sources.add(item.source);
+      const orgs = item.organizations;
+      if (orgs && orgs.length) {
+        for (let j = 0; j < orgs.length; j += 1) organizations.add(orgs[j]);
+      }
+      events.add(item.event_kind);
+    }
+    facets = {
+      length: observations.length,
+      categories: [...categories].sort(),
+      sources: [...sources].sort(),
+      organizations: [...organizations].sort(),
+      events: [...events].sort(),
+    };
+    facetCache.set(observations, facets);
+  }
+  populateSelect(kindEl, kinds, "kinds", state.kind);
+  populateSelect(categoryEl, facets.categories, "categories", state.category);
+  populateSelect(sourceEl, facets.sources, "sources", state.source);
+  populateSelect(orgEl, facets.organizations, "organizations", state.organization);
+  populateSelect(eventEl, facets.events, "events", state.event);
+  syncFilters._last = {
+    observations,
+    observationsLength: observations.length,
+    kinds,
+    kindEl,
+  };
 }
 
 // The trigger badge counts the secondary filters currently narrowing the
@@ -4948,6 +5047,9 @@ function closeFiltersDrawer() {
   if (!drawer.hidden) {
     drawer.hidden = true;
     byId("filters-toggle").setAttribute("aria-expanded", "false");
+    // Drop the 17k+ organization <option> nodes when the drawer closes so
+    // they do not slow subsequent page style recalculations (#953).
+    if (state.data) syncFilters();
   }
 }
 
@@ -4961,16 +5063,39 @@ function closeFiltersDrawer() {
 // The release still ranks by its own downloads, and the card still shows the
 // repository's stars.
 function observationAttention(item) {
+  const metrics = item.metrics;
+  if (!metrics) return -1;
   const repositoryStars =
     item.source === "GitHub Release" || String(item.parser_version || "").startsWith("github-releases/");
-  const keys = repositoryStars ? ["likes", "downloads", "points"] : ["stars", "likes", "downloads", "points"];
-  const values = keys
-    .map((key) => item.metrics?.[key])
-    .filter((value) => typeof value === "number" && Number.isFinite(value) && value >= 0);
-  return values.length ? values.reduce((sum, value) => sum + value, 0) : -1;
+  let sum = 0;
+  let count = 0;
+  if (!repositoryStars) {
+    const stars = metrics.stars;
+    if (typeof stars === "number" && Number.isFinite(stars) && stars >= 0) {
+      sum += stars;
+      count += 1;
+    }
+  }
+  const likes = metrics.likes;
+  if (typeof likes === "number" && Number.isFinite(likes) && likes >= 0) {
+    sum += likes;
+    count += 1;
+  }
+  const downloads = metrics.downloads;
+  if (typeof downloads === "number" && Number.isFinite(downloads) && downloads >= 0) {
+    sum += downloads;
+    count += 1;
+  }
+  const points = metrics.points;
+  if (typeof points === "number" && Number.isFinite(points) && points >= 0) {
+    sum += points;
+    count += 1;
+  }
+  return count ? sum : -1;
 }
 
 function filteredObservations() {
+  const observations = allObservations();
   const query = state.q.trim().toLowerCase();
   const sourceLower = state.source.trim().toLowerCase();
   const range = todayDateRange();
@@ -4978,10 +5103,36 @@ function filteredObservations() {
   // with the same substring test over the same text (#1183).
   const indexed = searchIndexActive();
   const indexMatches = indexed && query ? state.searchData.matches.get(query) : null;
+  const cacheKey = [
+    state.todayDate,
+    state.todaySort,
+    query,
+    state.kind,
+    state.category,
+    sourceLower,
+    state.organization,
+    state.event,
+    range ? range.start : "",
+    range ? range.end : "",
+    indexed ? "1" : "0",
+  ].join("\u0000");
+  const prev = filteredObservations._cache;
+  if (
+    prev &&
+    prev.key === cacheKey &&
+    prev.observations === observations &&
+    prev.length === observations.length &&
+    prev.first === observations[0] &&
+    prev.last === observations[observations.length - 1] &&
+    prev.indexMatches === indexMatches &&
+    prev.indexSize === (indexMatches ? indexMatches.size : -1)
+  ) {
+    return prev.result.slice();
+  }
   const matchesQuery = (item) => (indexed
     ? Boolean(indexMatches?.has(item.search_row))
     : `${item.title} ${item.summary} ${item.source}`.toLowerCase().includes(query));
-  const matches = allObservations().filter((item) => {
+  const matches = observations.filter((item) => {
     return (
       (state.todayDate === "all" || (range
         ? item.snapshot_date >= range.start && item.snapshot_date <= range.end
@@ -4995,20 +5146,66 @@ function filteredObservations() {
     );
   });
   const records = todayIsMultiDate() ? latestObservationsByRecord(matches) : matches;
-  return records.sort((a, b) => {
-    if (state.todaySort !== "newest") {
+  // Precompute parsed timestamps and attention totals once per record (O(N))
+  // rather than on every comparator call (O(N log N)) to avoid blocking INP
+  // across 40k+ archive rows (#953).
+  const sortKeyCache = filteredObservations._sortKeys || (filteredObservations._sortKeys = new WeakMap());
+  const attentionSort = state.todaySort !== "newest";
+  const keyed = new Array(records.length);
+  for (let i = 0; i < records.length; i += 1) {
+    const item = records[i];
+    const rawTs = eventTimestamp(item);
+    let entry = sortKeyCache.get(item);
+    if (
+      !entry ||
+      entry.rawTs !== rawTs ||
+      entry.snapshotDate !== item.snapshot_date ||
+      entry.metrics !== item.metrics ||
+      entry.eventKind !== item.event_kind ||
+      entry.source !== item.source ||
+      entry.parserVersion !== item.parser_version
+    ) {
+      entry = {
+        rawTs,
+        snapshotDate: item.snapshot_date,
+        metrics: item.metrics,
+        eventKind: item.event_kind,
+        source: item.source,
+        parserVersion: item.parser_version,
+        release: isRelease(item) ? 1 : 0,
+        attention: observationAttention(item),
+        timestamp: Date.parse(rawTs) || Date.parse(item.snapshot_date) || 0,
+      };
+      sortKeyCache.set(item, entry);
+    }
+    keyed[i] = { item, entry };
+  }
+  keyed.sort((a, b) => {
+    if (attentionSort) {
       // Activity totals cover a repository's whole life, and any commit makes
       // it an "updated" row for the day. Without this tier, old datasets with
       // 250k downloads led Today on 138 of 140 top-10 slots over 14 days
       // (issue #1056), burying every benchmark released that day (#332).
-      const releaseOrder = Number(isRelease(b)) - Number(isRelease(a));
+      const releaseOrder = b.entry.release - a.entry.release;
       if (releaseOrder) return releaseOrder;
-      const attentionOrder = observationAttention(b) - observationAttention(a);
+      const attentionOrder = b.entry.attention - a.entry.attention;
       if (attentionOrder) return attentionOrder;
     }
-    const timestamp = (item) => Date.parse(eventTimestamp(item)) || Date.parse(item.snapshot_date) || 0;
-    return timestamp(b) - timestamp(a);
+    return b.entry.timestamp - a.entry.timestamp;
   });
+  const result = new Array(keyed.length);
+  for (let i = 0; i < keyed.length; i += 1) result[i] = keyed[i].item;
+  filteredObservations._cache = {
+    key: cacheKey,
+    observations,
+    length: observations.length,
+    first: observations[0],
+    last: observations[observations.length - 1],
+    indexMatches,
+    indexSize: indexMatches ? indexMatches.size : -1,
+    result,
+  };
+  return result.slice();
 }
 
 // Generated utility pages ship their sheet already open so it is useful before
@@ -6822,18 +7019,62 @@ function libraryCompare(sort) {
 // saved filters apply to both.
 function libraryMatches() {
   const records = state.benchmarkIndex || [];
-  return state.libraryQuery ? searchBenchmarkIndex(records, state.libraryQuery) : records;
+  const query = state.libraryQuery;
+  if (!query) return records;
+  const prev = libraryMatches._cache;
+  if (
+    prev &&
+    prev.records === records &&
+    prev.length === records.length &&
+    prev.query === query
+  ) {
+    return prev.result;
+  }
+  const result = searchBenchmarkIndex(records, state.libraryQuery);
+  libraryMatches._cache = { records, length: records.length, query, result };
+  return result;
 }
 
 function libraryRows() {
+  const matches = libraryMatches();
   const saved = state.librarySaved ? librarySavedSlugs() : null;
   const followed = state.libraryFollowing ? libraryFollowedDirections() : null;
-  const rows = libraryMatches().filter(
+  const savedKey = saved ? [...saved].sort().join("\u0000") : "";
+  const followedKey = followed ? [...followed].sort().join("\u0000") : "";
+  const prev = libraryRows._cache;
+  if (
+    prev &&
+    prev.matches === matches &&
+    prev.length === matches.length &&
+    prev.direction === state.libraryDirection &&
+    prev.sort === state.librarySort &&
+    prev.query === state.libraryQuery &&
+    prev.saved === Boolean(saved) &&
+    prev.savedKey === savedKey &&
+    prev.following === Boolean(followed) &&
+    prev.followedKey === followedKey
+  ) {
+    return prev.result.slice();
+  }
+  const rows = matches.filter(
     (record) => libraryInDirection(record, state.libraryDirection)
       && (!saved || saved.has(record.key))
       && (!followed || libraryInFollowed(record, followed)),
   );
-  return state.libraryQuery ? rows : rows.sort(libraryCompare(state.librarySort));
+  const result = state.libraryQuery ? rows : rows.sort(libraryCompare(state.librarySort));
+  libraryRows._cache = {
+    matches,
+    length: matches.length,
+    direction: state.libraryDirection,
+    sort: state.librarySort,
+    query: state.libraryQuery,
+    saved: Boolean(saved),
+    savedKey,
+    following: Boolean(followed),
+    followedKey,
+    result,
+  };
+  return result.slice();
 }
 
 function libraryDirectionCounts() {
@@ -12432,12 +12673,20 @@ function railDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
   const sameYear = date.getUTCFullYear() === new Date().getUTCFullYear();
-  return date.toLocaleDateString(getLang() === "zh" ? "zh-CN" : "en-GB", {
-    day: "numeric",
-    month: "short",
-    ...(sameYear ? {} : { year: "numeric" }),
-    timeZone: "UTC",
-  });
+  const locale = getLang() === "zh" ? "zh-CN" : "en-GB";
+  const key = `${locale}\u0000${sameYear ? "1" : "0"}`;
+  const cache = railDate._formatters || (railDate._formatters = new Map());
+  let formatter = cache.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, {
+      day: "numeric",
+      month: "short",
+      ...(sameYear ? {} : { year: "numeric" }),
+      timeZone: "UTC",
+    });
+    cache.set(key, formatter);
+  }
+  return formatter.format(date);
 }
 
 // The source is the first thing a reader checks on a card, so it is a chip
@@ -13473,6 +13722,7 @@ function bindEvents() {
     const drawer = byId("filters-drawer");
     drawer.hidden = !drawer.hidden;
     byId("filters-toggle").setAttribute("aria-expanded", String(!drawer.hidden));
+    if (state.data) syncFilters();
   });
   document.addEventListener("click", (event) => {
     if (byId("filters-drawer").hidden) return;
