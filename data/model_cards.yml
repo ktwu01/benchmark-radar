@@ -3529,7 +3529,11 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. It
+      duplicates the existing bfcl benchmark: the one release that reported it,
+      Qwen3.5-397B-A17B, is recorded on qwen3_5_model_card as bfcl with instrument
+      bfcl_v4, so it is not linked a second time; whether it should become an
+      alias of bfcl waits on the version rule (#1698).
 
   - id: big_bench_audio
     name: "Big Bench Audio"
@@ -10685,7 +10689,6 @@ model_cards:
       - osworld
       # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
       # the card labels three rows AI2D_TEST, SUNRGBD and Nuscene.
-      - bfcl_v4
       - deepplanning
       - nova_63
       - global_piqa
