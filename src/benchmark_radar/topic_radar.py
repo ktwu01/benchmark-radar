@@ -26,6 +26,7 @@ import json
 import os
 import re
 import tempfile
+import unicodedata
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
@@ -46,6 +47,9 @@ DEFAULT_DIRECTION_FEEDS_DIR = Path("site/feeds/directions")
 DEFAULT_WINDOW_DAYS = 30
 DEFAULT_LIMIT = 50
 RADAR_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
+_WORD_GAP_RE = re.compile(r"[\s_\-\u2010-\u2015\u2212]+")
+# Lower-case Latin letters and digits, for word limits. Chinese has none.
+_LATIN = "a-z0-9\u00e0-\u00f6\u00f8-\u024f"
 _ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
 _ARXIV_ANCHOR_RE = re.compile(r"^arxiv:(\d{2})(\d{2})\.")
 _ARXIV_DOI_RE = re.compile(
@@ -103,9 +107,17 @@ def _parse_timestamp(value: Any) -> datetime | None:
         return None
 
 
+def _folded(text: str) -> str:
+    """Text as terms are compared: without case, full-width forms or soft hyphens."""
+    return unicodedata.normalize("NFKC", text).casefold().replace("\u00ad", "")
+
+
 def _term_pattern(term: str) -> re.Pattern[str]:
-    escaped = re.escape(term.casefold()).replace(r"\ ", r"[\s_-]+")
-    return re.compile(rf"(?<![a-z0-9]){escaped}(?![a-z0-9])", re.IGNORECASE)
+    """The term as whole words, which a space, an underscore or any dash can join."""
+    folded = _folded(term)
+    words = [re.escape(word) for word in _WORD_GAP_RE.split(folded) if word]
+    escaped = _WORD_GAP_RE.pattern.join(words) or re.escape(folded)
+    return re.compile(rf"(?<![{_LATIN}]){escaped}(?![{_LATIN}])")
 
 
 def _normalize_terms(terms: Sequence[str]) -> list[str]:
@@ -123,7 +135,10 @@ def _normalize_terms(terms: Sequence[str]) -> list[str]:
 
 
 def _matched_terms(text: str, patterns: Mapping[str, re.Pattern[str]]) -> list[str]:
-    return [term for term, pattern in patterns.items() if pattern.search(text)]
+    if not patterns:
+        return []
+    folded = _folded(text)
+    return [term for term, pattern in patterns.items() if pattern.search(folded)]
 
 
 def classify_catalog_freshness(

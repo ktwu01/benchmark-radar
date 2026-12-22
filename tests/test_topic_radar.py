@@ -362,6 +362,33 @@ def test_a_term_finds_a_secondary_direction(tmp_path: Path) -> None:
     assert [item["name"] for item in result["catalog"]["items"]] == ["PatchBench"]
 
 
+@pytest.mark.parametrize(
+    ("term", "text", "found"),
+    [
+        # 2026-12-21: a German summary that has the exact word.
+        ("schließt", "Der Datensatz schließt eine Lücke.", True),
+        ("SCHLIESST", "Der Datensatz schließt eine Lücke.", True),
+        ("évaluation", "Une e\u0301valuation des mode\u0300les.", True),
+        ("valuation", "Une évaluation des modèles.", False),
+        ("漏洞", "面向漏洞检测的基准", True),
+        ("reverse engineering", "Reverse\u2011Engineering tasks", True),
+        ("human-AI", "A human\u2013AI study", True),
+        ("zero-day", "Finding zero day flaws", True),
+        ("ctf", "Benchmarks on CTFs", False),
+    ],
+)
+def test_a_term_is_found_however_the_text_writes_it(term: str, text: str, found: bool) -> None:
+    item = {**_doi("10.1234/x", "2026-12-20T00:00:00Z"), "title": "Record", "summary": text}
+    payload = build_topic_radar(
+        _NO_BENCHMARKS,
+        _history({"2026-12-20": [item]}),
+        catalog_anchors={},
+        directions=["agentic-coding"],
+        terms=[term],
+    )
+    assert bool(payload["radar_direction_not_assigned"]["items"]) is found
+
+
 def test_a_term_narrows_the_direction(tmp_path: Path) -> None:
     paths, _, _ = _sample_fixture(tmp_path)
     service = QueryService(paths)
