@@ -139812,5 +139812,216 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "University of Maryland, College Park",
+          "Johns Hopkins University"
+        ],
+        "authors": [
+          "Yohan Abeysinghe",
+          "Rishie Raj",
+          "Sanjoy Chowdhury",
+          "Shraman Pramanick",
+          "Dinesh Manocha"
+        ],
+        "blurb": "The newly released CoVE evaluation uses counterfactual video edits—changing answer-critical objects, appearance, or scene text while preserving unrelated content—to distinguish whether video-language models follow current visual evidence or repeat answers learned during benchmark exposure.",
+        "blurb_zh": "新发布的 CoVE 评估采用反事实视频编辑——在保留无关内容的同时，改变对回答至关重要的物体、外观或场景文字——以辨别视频语言模型是依据当前视觉证据作答，还是复述在接触基准期间学到的答案。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "data_quality"
+        ],
+        "published_at": "2026-12-22T10:44:59+00:00",
+        "source": "DataCite",
+        "title": "Seeing or Remembering? Counterfactual Video Edits Reveal the Effects of Data Contamination on Video-LLMs",
+        "url": "https://doi.org/10.48550/arxiv.2612.32203"
+      },
+      {
+        "affiliations": [
+          "NLP&IR Group",
+          "Universidad Nacional de Educación a Distancia (UNED)"
+        ],
+        "authors": [
+          "Adrián Ghajari",
+          "Alejandro Benito-Santos",
+          "V\\'ıctor Fresno",
+          "Víctor Fresno"
+        ],
+        "blurb": "The newly released Ruler and Judge framework first tests whether a human-rated benchmark can support meaningful distinctions, then evaluates a large language model judge for scale use, margin preservation, and false separation—not only correlation with average human scores.",
+        "blurb_zh": "新发布的 Ruler and Judge 框架首先检验一个由人类评分的基准能否支持有意义的区分，随后评估大语言模型裁判是否适合规模化使用、能否保持差距，以及是否会产生错误区分，而不只看其与人类平均得分的相关性。",
+        "categories": [
+          "benchmark",
+          "evaluation"
+        ],
+        "published_at": "2026-12-22T11:34:40+00:00",
+        "source": "DataCite",
+        "title": "The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge",
+        "url": "https://doi.org/10.48550/arxiv.2612.34382"
+      },
+      {
+        "affiliations": [
+          "College of AI, Tsinghua University Huazhong University of Science and Technology"
+        ],
+        "authors": [
+          "Zhengxiang Cheng",
+          "Ruixuan Jia",
+          "Yuanning Feng",
+          "Yongchao Chen",
+          "Zhengxiang Cheng, Ruixuan Jia, Yuanning Feng, Yongchao Chen"
+        ],
+        "blurb": "The newly released PostTrainBench-Pro evaluates agents that improve models across mathematics, code, and tool use under held graphics-processing-unit hours, while its infrastructure rejects training data that overlap evaluation items.",
+        "blurb_zh": "新发布的 PostTrainBench-Pro 在限定的图形处理器使用时长下，评估能够在数学、代码和工具使用方面改进模型的智能体；其基础设施还会拒绝与评估条目重叠的训练数据。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-22T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?",
+        "url": "https://arxiv.org/abs/2612.33171"
+      },
+      {
+        "affiliations": [
+          "Adobe Research",
+          "Stanford University"
+        ],
+        "authors": [
+          "Shuai Yang",
+          "Tianyu Wang",
+          "Jiuxiang Gu",
+          "Shaoteng Liu",
+          "Hanwen Jiang",
+          "Haodong Li",
+          "Xiangyan Liu",
+          "Tong Wu",
+          "Chongjian Ge",
+          "Shuai Yang, Tianyu Wang, Jiuxiang Gu, Shaoteng Liu, Hanwen Jiang, Haodong Li, Xiangyan Liu, Tong Wu, Chongjian Ge"
+        ],
+        "blurb": "The newly released Embodied Studio converts text, images, and scoring rules into executable robot simulations, uses independent critics to refine generated tasks, and can edit validated tasks into harder variants.",
+        "blurb_zh": "新发布的 Embodied Studio 将文本、图像和评分规则转换为可执行的机器人仿真，使用相互独立的评审器完善生成的任务，并能将已验证任务编辑成难度更高的变体。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-22T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+        "url": "https://arxiv.org/abs/2612.33569"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Jiaxuan Shen",
+          "Yupei Yang",
+          "Xuefeng Li",
+          "Huanhuan Li",
+          "Wenxia Li",
+          "Lin Yang",
+          "Wanxi Deng",
+          "Chong Ma",
+          "Shikui Tu",
+          "Jiaxuan Shen, Yupei Yang, Xuefeng Li, Huanhuan Li, Wenxia Li, Lin Yang, Wanxi Deng, Chong Ma, Shikui Tu"
+        ],
+        "blurb": "The newly released QMemBench scores an agent’s memory directly against query-specific targets derived from de-identified order histories, separating historical support and current relevance from the quality of the final response.",
+        "blurb_zh": "新发布的 QMemBench 根据从去标识化订单历史中派生的查询特定目标，直接评测智能体的记忆，并将历史支持度和当前相关性与最终回答的质量分开衡量。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-22T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "QMemBench: Benchmarking Query-Conditioned Agent Memory for Personalized E-Commerce",
+        "url": "https://arxiv.org/abs/2612.33267"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Jiaxin Hong",
+          "Jian Hu",
+          "Kehan Wang",
+          "Yanpei Guo",
+          "Xinhao Zhong",
+          "Qianyu Li",
+          "Mengxuan Wu",
+          "Chonghua Liao",
+          "Hao Tan",
+          "Yinsong Liu",
+          "Yunfei Wu",
+          "Ziheng Qin",
+          "Yuhang Jiang",
+          "Xuanlei Zhao",
+          "Haiyang Guo",
+          "Wanbo Zhang",
+          "Zichang Tan",
+          "Mingjia Shi",
+          "Jason Li",
+          "Zheng Zhu",
+          "Shangchen Zhou",
+          "Kaijing Chen",
+          "Mingcai Jiang",
+          "Xiao Xiao",
+          "Weijie Chen",
+          "Zihan Xu",
+          "Ke Li",
+          "Yongxiang Hua",
+          "Zhixiang Wei",
+          "Xin Li",
+          "Xing Sun",
+          "Junyuan Hong",
+          "Yixiao Chen",
+          "Qiang Lin",
+          "Huazhe Xu",
+          "Atlas Wang",
+          "Haoyu Cao",
+          "Ruicheng Feng",
+          "Kai Wang"
+        ],
+        "blurb": "The newly released DeskEval-Slides contains 192 full-presentation generation tasks across eight domains and replaces a single aggregate score with capability-specific diagnostics aligned to production requests.",
+        "blurb_zh": "新发布的 DeskEval-Slides 包含覆盖八个领域的 192 项完整演示文稿生成任务，并以符合生产需求的能力专项诊断取代单一综合得分。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "data_quality",
+          "agentic"
+        ],
+        "published_at": "2026-12-22T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
+        "url": "https://arxiv.org/abs/2612.31455"
+      },
+      {
+        "affiliations": [
+          "Concrescence"
+        ],
+        "authors": [
+          "Matthew Newman"
+        ],
+        "blurb": "The newly released RepoTwin uses paired synthetic repositories with identical issue text and target code but opposite required repairs, placing the decisive contract in another file to test what repository context a repair agent can access.",
+        "blurb_zh": "新发布的 RepoTwin 使用成对的合成代码仓库；它们拥有相同的问题文本和目标代码，但所需的修复方案相反，并将决定性的约定放在另一个文件中，以测试修复智能体能够访问哪些代码仓库上下文。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-22T07:37:22+00:00",
+        "source": "DataCite",
+        "title": "RepoTwin: what a repair agent can know, a synthetic benchmark of repository context in code repair",
+        "url": "https://doi.org/10.5281/zenodo.25517582"
+      }
+    ],
+    "date": "2026-12-22",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.48550/arxiv.2612.32203",
+      "https://doi.org/10.48550/arxiv.2612.34382",
+      "https://arxiv.org/abs/2612.33171"
+    ]
+  },
   "since": "2026-12-20T12:17:52.428174+00:00"
 }
