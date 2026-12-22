@@ -345,20 +345,21 @@ def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_te
         "established": 0,
         "release_date_unknown": 0,
     }
-    # Radar updates stay strictly separate from catalog totals and carry all four
-    # distinct freshness states cleanly.
-    radar = result["radar_updates"]
-    assert radar["total_matching"] == 4
-    assert radar["summary_counts"] == {
+    # Only the record that shares a link with a cybersecurity benchmark is known
+    # to be about cybersecurity. The other three match a word and are listed apart.
+    [update] = result["radar_updates"]["items"]
+    assert update["source_id"] == "example/legacy-ctf"
+    assert update["freshness"] == "updated"
+    assert update["first_seen_date"] == "2026-11-01"
+    assert update["matched_catalog_keys"] == ["model-reports:old_ctf"]
+    unassigned = result["radar_direction_not_assigned"]
+    assert unassigned["summary_counts"] == {
         "newly_published": 1,
         "older_newly_added": 1,
-        "updated": 1,
+        "updated": 0,
         "date_unverified": 1,
     }
-    by_id = {item["source_id"]: item for item in radar["items"]}
-    assert by_id["example/legacy-ctf"]["freshness"] == "updated"
-    assert by_id["example/legacy-ctf"]["first_seen_date"] == "2026-11-01"
-    assert "catalog_anchor" in by_id["example/legacy-ctf"]["match_basis"]
+    by_id = {item["source_id"]: item for item in unassigned["items"]}
     assert by_id["2612.99999"]["freshness"] == "newly_published"
     assert by_id["2401.11111"]["freshness"] == "older_newly_added"
     assert by_id["10.5281/zenodo.12345"]["freshness"] == "date_unverified"
@@ -367,6 +368,111 @@ def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_te
         build_topic_radar(
             index_payload, snapshots, catalog_anchors=anchors, directions=["nonexistent"]
         )
+
+
+def test_a_term_narrows_the_direction(tmp_path: Path) -> None:
+    paths, _, _ = _sample_fixture(tmp_path)
+    service = QueryService(paths)
+
+    def updates(*terms: str) -> list[str]:
+        result = service.topic_radar(directions=["cybersecurity"], terms=terms)
+        return [item["source_id"] for item in result["radar_updates"]["items"]]
+
+    assert updates() == ["example/legacy-ctf"]
+    # "reverse engineering" is in the benchmark's description, not in the update.
+    assert updates("reverse engineering") == ["example/legacy-ctf"]
+    assert updates("incident response") == []
+
+
+def _history(days: dict[str, list[dict]]) -> list[dict]:
+    return [{"date": day, "evidence_items": items} for day, items in days.items()]
+
+
+def test_a_dataset_and_a_space_of_one_name_stay_two_records() -> None:
+    # RyeAI/danish-asr-leaderboard is both on the Hub, first seen on different days.
+    hub = {
+        "source": "Hugging Face",
+        "source_id": "RyeAI/danish-asr-leaderboard",
+        "title": "Danish ASR leaderboard",
+        "event_kind": "released",
+        "published_at": "2026-12-19T00:00:00Z",
+    }
+    dataset = {**hub, "url": f"https://huggingface.co/datasets/{hub['source_id']}"}
+    space = {**hub, "url": f"https://huggingface.co/spaces/{hub['source_id']}"}
+    result = build_topic_radar(
+        {"benchmarks": []},
+        _history({"2026-12-19": [dataset], "2026-12-20": [dataset, space]}),
+        catalog_anchors={},
+        directions=["speech-audio"],
+        terms=["ASR"],
+    )
+    items = result["radar_direction_not_assigned"]["items"]
+    assert {item["url"]: item["first_seen_date"] for item in items} == {
+        dataset["url"]: "2026-12-19",
+        space["url"]: "2026-12-20",
+    }
+    assert len({item["key"] for item in items}) == 2
+
+
+def test_a_revision_the_source_calls_discovered_is_an_update() -> None:
+    # Kaggle's list gives only the last update, as both dates of a "discovered"
+    # event (neisse/livebench-llm-benchmark, seen since 2026-08-29).
+    def seen(updated: str) -> dict:
+        return {
+            "source": "Kaggle Dataset",
+            "source_id": "neisse/livebench-llm-benchmark",
+            "title": "LiveBench LLM benchmark",
+            "url": "https://www.kaggle.com/datasets/neisse/livebench-llm-benchmark",
+            "event_kind": "discovered",
+            "published_at": updated,
+            "updated_at": updated,
+        }
+
+    def entry(days: dict[str, list[dict]]) -> tuple[str, str]:
+        payload = build_topic_radar(
+            {"benchmarks": []},
+            _history(days),
+            catalog_anchors={},
+            directions=["composite-index"],
+            terms=["LiveBench"],
+        )
+        [item] = payload["radar_direction_not_assigned"]["items"]
+        guid = ET.fromstring(render_topic_radar_rss(payload)).findtext("./channel/item/guid")
+        return item["freshness"], guid
+
+    first = {"2026-12-01": [seen("2026-12-01T01:00:00Z")]}
+    second = {**first, "2026-12-20": [seen("2026-12-20T01:00:00Z")]}
+    third = {**second, "2026-12-21": [seen("2026-12-21T01:00:00Z")]}
+    assert entry(first)[0] == "date_unverified"
+    assert entry(second)[0] == entry(third)[0] == "updated"
+    assert len({entry(days)[1] for days in (first, second, third)}) == 3
+
+
+def test_an_unchanged_sighting_is_not_recent_activity() -> None:
+    post = {
+        "source": "First-party feed",
+        "source_id": "sakana-security",
+        "title": "Introducing Sakana AI's Security Research Group",
+        "url": "https://sakana.ai/security/",
+        "event_kind": "released",
+        "published_at": "2026-11-19T00:00:00Z",
+    }
+    history = _history({"2026-11-20": [post], "2026-11-21": [post], "2026-12-21": []})
+
+    def total(days: int) -> int:
+        payload = build_topic_radar(
+            {"benchmarks": []},
+            history,
+            catalog_anchors={},
+            directions=["cybersecurity"],
+            terms=["security"],
+            days=days,
+        )
+        return payload["radar_direction_not_assigned"]["total_matching"]
+
+    assert total(30) == 0  # The window opens on 2026-11-21.
+    assert total(31) == 1
+    assert total(10**9) == 1
 
 
 def test_radar_update_matches_a_dataset_only_the_detail_shard_declares(tmp_path: Path) -> None:
@@ -400,10 +506,10 @@ def test_every_match_is_retrievable_past_two_hundred(tmp_path: Path) -> None:
     service = QueryService(paths)
     query = {"directions": ["cybersecurity"], "terms": ["vulnerability"]}
 
-    first = service.topic_radar(**query)["radar_updates"]
+    first = service.topic_radar(**query)["radar_direction_not_assigned"]
     assert first["count"] == len(first["items"]) < first["total_matching"] == 250
 
-    everything = service.topic_radar(**query, limit=first["total_matching"])["radar_updates"]
+    everything = service.topic_radar(**query, limit=250)["radar_direction_not_assigned"]
     assert len({item["source_id"] for item in everything["items"]}) == 250
 
 
@@ -533,7 +639,8 @@ def test_cli_watch_save_list_run_rss_and_delete(
     ran = json.loads(capsys.readouterr().out)
     assert ran["saved_radar"] == "cyber"
     assert ran["catalog"]["total_matching"] == 2
-    assert ran["radar_updates"]["total_matching"] == 4
+    assert ran["radar_updates"]["total_matching"] == 1
+    assert ran["radar_direction_not_assigned"]["total_matching"] == 3
 
     assert run_query_cli(["watch", "run", "cyber", *common, "--rss"]) == 0
     rss_xml = capsys.readouterr().out

@@ -62,7 +62,7 @@ Manage saved radars with `benchmark-radar watch list` and `benchmark-radar watch
 benchmark-radar watch run --direction cybersecurity --term ctf --days 14
 ```
 
-Each section lists 50 entries by default and prints how many more match. `--limit` has no upper bound, so passing the printed total lists every match.
+Each section lists 50 entries by default and prints how many more match. `--limit` and `--days` have no upper bound, so passing the printed total lists every match.
 
 The same read-only contract is exposed over local HTTP (`benchmark-radar serve`) at:
 
@@ -80,7 +80,15 @@ Catalog records and daily Radar observations are reported in separate sections a
 | `catalog` | `older_recently_collected` | Original `released` date is older than the window, while `collected_at` is inside the window. The record is either new to the catalog or its source was refreshed: `collected_at` is the date of the source's last collection, and the catalog records no first-added date. |
 | `catalog` | `established` | Released before the window and not collected inside it, or with no collection date. |
 | `catalog` | `release_date_unknown` | No verified `released` date is recorded. |
-| `radar_updates` | `newly_published` | Release event whose verified publication date is within the window of `first_seen_date`. |
-| `radar_updates` | `older_newly_added` | Older benchmark (`published_at` earlier than `first_seen_date - window`) newly discovered or backfilled into Radar. |
-| `radar_updates` | `updated` | Recent update (`event_kind: updated`) to an existing resource. |
-| `radar_updates` | `date_unverified` | No verified publication date (including deposit-creation-dated records without a source publication date). |
+| Radar sections | `newly_published` | First seen within the window, with a publication date no more than one window before that day. |
+| Radar sections | `older_newly_added` | First seen within the window, but published earlier than that. |
+| Radar sections | `updated` | The source reports an update, or a date later than the day Radar first saw the record. |
+| Radar sections | `date_unverified` | No verified publication date. This includes deposits dated only by their creation, and Kaggle datasets, whose listing gives only the last update. |
+
+A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same unchanged record again is not an event.
+
+## What a subtopic term does
+
+A term narrows the direction. A catalog benchmark must contain it, and a Radar update must contain it or belong to a benchmark that does.
+
+Radar records have no direction of their own. `radar_updates` lists only the ones that share an exact paper, repository or dataset link with a benchmark in the direction. With terms, `radar_direction_not_assigned` lists the other Radar records that contain a term, because a new benchmark appears there before the catalog files it. A common word such as "vulnerability" also brings in papers from other fields, so this section is kept apart and is labelled in the CLI and in `--rss` output. The published feeds use no terms and never include it.

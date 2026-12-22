@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING, Any
 import yaml
 
 from .citation import citation_block, required_citations
-from .corpus import exact_artifact_key
+from .corpus import observation_identity
 from .record_links import (
     DEFAULT_RECORD_LINKS_PATH,
     RecordLinksError,
@@ -1679,14 +1679,7 @@ class QueryService:
             for item in snapshot["evidence_items"]:
                 source = str(item.get("source") or "")
                 source_id = str(item.get("source_id") or "")
-                identity = source_id
-                if source == "Hugging Face":
-                    # Hub kinds have independent owner/name namespaces. Use
-                    # the primary repository URL, excluding related artifacts,
-                    # to keep each kind's latest observation and public key.
-                    identity = exact_artifact_key(
-                        {"source": source, "source_id": source_id, "url": item.get("url")}
-                    )
+                identity = observation_identity(item)
                 urls = [str(item.get("url") or ""), *(item.get("artifact_urls") or [])]
                 latest_by_identity[(source, identity)] = {
                     "kind": "radar",
@@ -2542,6 +2535,7 @@ class QueryService:
                 index,
                 snapshots,
                 catalog_anchors=anchors,
+                version_map=self._version_map(),
                 directions=directions,
                 terms=terms,
                 days=days,

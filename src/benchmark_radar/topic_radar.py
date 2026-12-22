@@ -6,8 +6,11 @@ A topic radar lets a researcher pick one or more Library directions (such as
 ``incident response``), and follow both:
 
 - existing catalog benchmarks in those directions (separate from Radar), and
-- recent Radar observations matched by exact catalog artifact anchors or
-  explicit subtopic terms.
+- recent Radar observations that share an exact artifact link with one of those
+  benchmarks.
+
+Radar records carry no direction of their own, so a record that only matches a
+subtopic term is listed apart, as one whose direction is not assigned.
 
 Every entry states both its publication date and when Benchmark Radar indexed
 or first observed it, explicitly distinguishing newly published benchmarks from
@@ -30,8 +33,10 @@ from typing import Any
 from xml.etree import ElementTree as ET
 
 from .catalog import artifact_identifier
+from .corpus import observation_identity
 from .feed import ATOM_NAMESPACE, SITE_URL
 from .rubric import hide_copies_of_present_originals
+from .zenodo_versions import VersionMap, annotate_deposits
 
 TOPIC_RADAR_SCHEMA_VERSION = 1
 DEFAULT_DIRECTION_FEEDS_DIR = Path("site/feeds/directions")
@@ -39,6 +44,9 @@ DEFAULT_WINDOW_DAYS = 30
 DEFAULT_LIMIT = 50
 RADAR_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 _ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
+_RADAR_FRESHNESS = ("newly_published", "older_newly_added", "updated", "date_unverified")
+# Kaggle's dataset list gives only the last update, which fills both date fields.
+_SOURCES_WITHOUT_PUBLICATION_DATE = frozenset({"Kaggle Dataset"})
 _WORD_BOUNDARY_CACHE: dict[str, re.Pattern[str]] = {}
 
 
@@ -122,6 +130,8 @@ def classify_catalog_freshness(
 
 
 def _effective_radar_publication_date(item: dict[str, Any]) -> date | None:
+    if item.get("source") in _SOURCES_WITHOUT_PUBLICATION_DATE:
+        return None
     if str(item.get("published_basis") or "").strip().casefold() == "created":
         return _parse_iso_date(item.get("published_source_value"))
     return _parse_iso_date(item.get("published_at"))
@@ -133,9 +143,14 @@ def classify_radar_freshness(
     first_seen_date: date,
     window_days: int = DEFAULT_WINDOW_DAYS,
 ) -> str:
-    """Distinguish newly published releases, older newly added items, and updates."""
+    """Distinguish newly published releases, older newly added items, and updates.
+
+    A source date later than the day Radar first saw the record is a revision,
+    whatever the connector calls the event: the record already existed.
+    """
     event_kind = str(item.get("event_kind") or "").strip().casefold()
-    if event_kind == "updated":
+    revised = _parse_iso_date(item.get("published_at"))
+    if event_kind == "updated" or (revised is not None and revised > first_seen_date):
         return "updated"
     pub_date = _effective_radar_publication_date(item)
     if pub_date is None:
@@ -206,12 +221,20 @@ def load_catalog_anchors(
     return anchors
 
 
-def _radar_record_identity(item: dict[str, Any]) -> str:
+def _radar_key(item: dict[str, Any]) -> str:
+    """The record's key in search results, or its deposit when it has versions."""
     if item.get("record_identity"):
-        return str(item["record_identity"])
-    source = str(item.get("source") or "").strip()
-    source_id = str(item.get("source_id") or "").strip()
-    return f"{source}\u0000{source_id}"
+        return f"radar:{item['record_identity']}"
+    return f"radar:{str(item.get('source') or '').casefold()}:{observation_identity(item)}"
+
+
+def _event_date(item: dict[str, Any], *, freshness: str, first_seen: date) -> str:
+    """When the record's latest source event happened; re-observing it is no event."""
+    if freshness == "updated":
+        revision = item.get("updated_at") or item.get("published_at")
+        if _parse_iso_date(revision) is not None:
+            return str(revision)
+    return first_seen.isoformat()
 
 
 def _catalog_as_of_date(index_payload: dict[str, Any], snapshots: Sequence[dict[str, Any]]) -> date:
@@ -239,11 +262,23 @@ def taxonomy_directions(index_payload: dict[str, Any]) -> dict[str, dict[str, An
     }
 
 
+def _window_start(as_of_date: date, days: int) -> date:
+    return as_of_date - timedelta(days=min(days, (as_of_date - date.min).days))
+
+
 def _prepare_radar_window(
-    snapshots: Sequence[dict[str, Any]], *, window_start: date
+    snapshots: Sequence[dict[str, Any]], *, window_start: date, version_map: VersionMap | None
 ) -> tuple[dict[str, date], list[tuple[str, date, dict[str, Any], set[str]]]]:
     """Deduplicate recent Radar items once so multi-direction feed builds stay O(N)."""
     published_snapshots, _ = hide_copies_of_present_originals(list(snapshots))
+    # Marked on copies, as search does: versions of one deposit are one record.
+    published_snapshots = [
+        {**snap, "evidence_items": [dict(item) for item in snap.get("evidence_items") or []]}
+        for snap in published_snapshots
+    ]
+    annotate_deposits(
+        (item for snap in published_snapshots for item in snap["evidence_items"]), version_map
+    )
     ordered_snapshots = sorted(published_snapshots, key=lambda snap: str(snap.get("date") or ""))
     first_seen_by_identity: dict[str, date] = {}
     latest_in_window: dict[str, tuple[date, dict[str, Any]]] = {}
@@ -253,7 +288,7 @@ def _prepare_radar_window(
         if snap_date is None:
             continue
         for item in snapshot.get("evidence_items") or []:
-            ident = _radar_record_identity(item)
+            ident = _radar_key(item)
             if ident not in first_seen_by_identity:
                 first_seen_by_identity[ident] = snap_date
             if snap_date >= window_start:
@@ -271,6 +306,7 @@ def build_topic_radar(
     snapshots: Sequence[dict[str, Any]],
     *,
     catalog_anchors: Mapping[str, set[str]],
+    version_map: VersionMap | None = None,
     directions: Sequence[str],
     terms: Sequence[str] = (),
     days: int = DEFAULT_WINDOW_DAYS,
@@ -287,8 +323,8 @@ def build_topic_radar(
     """
     if not directions:
         raise ValueError("at least one direction is required")
-    if days < 1 or days > 365:
-        raise ValueError("days must be between 1 and 365")
+    if days < 1:
+        raise ValueError("days must be at least 1")
     if limit < 1:
         raise ValueError("limit must be at least 1")
 
@@ -308,10 +344,11 @@ def build_topic_radar(
     cleaned_terms = _normalize_terms(terms)
     direction_set = set(normalized_directions)
     as_of_date = _as_of_date or _catalog_as_of_date(index_payload, snapshots)
-    window_start = as_of_date - timedelta(days=days)
+    window_start = _window_start(as_of_date, days)
 
     # 1. Existing catalog benchmarks (strictly separate from Radar observations).
     direction_benchmarks: list[dict[str, Any]] = []
+    catalog_term_hits: dict[str, list[str]] = {}
     anchor_to_catalog_keys: dict[str, list[str]] = {}
     for record in index_payload.get("benchmarks") or []:
         if not _in_directions(record, direction_set):
@@ -325,6 +362,7 @@ def build_topic_radar(
     catalog_counts: Counter[str] = Counter()
     for record in direction_benchmarks:
         hits = _matched_terms(_catalog_text(record), cleaned_terms)
+        catalog_term_hits[str(record.get("key") or "")] = hits
         if cleaned_terms and not hits:
             continue
         freshness = classify_catalog_freshness(record, as_of_date=as_of_date, window_days=days)
@@ -362,42 +400,43 @@ def build_topic_radar(
     #    carrying earliest first_seen_date across the full snapshot history).
     if _prepared_radar is None:
         first_seen_by_identity, prepared_items = _prepare_radar_window(
-            snapshots, window_start=window_start
+            snapshots, window_start=window_start, version_map=version_map
         )
     else:
         first_seen_by_identity, prepared_items = _prepared_radar
 
     radar_matches: list[dict[str, Any]] = []
-    radar_counts: Counter[str] = Counter()
-    for ident, snap_date, item, item_anchors in prepared_items:
-        matched_catalog_keys: list[str] = []
-        for anchor in item_anchors:
-            for key in anchor_to_catalog_keys.get(anchor, ()):
-                if key not in matched_catalog_keys:
-                    matched_catalog_keys.append(key)
-        term_hits = (
-            _matched_terms(f"{item.get('title') or ''} {item.get('summary') or ''}", cleaned_terms)
-            if cleaned_terms
-            else []
-        )
-        if not matched_catalog_keys and not term_hits:
-            continue
-        first_seen = first_seen_by_identity.get(ident, snap_date)
+    unassigned_matches: list[dict[str, Any]] = []
+    for key, snap_date, item, item_anchors in prepared_items:
+        first_seen = first_seen_by_identity.get(key, snap_date)
         freshness = classify_radar_freshness(item, first_seen_date=first_seen, window_days=days)
-        radar_counts[freshness] += 1
-        match_basis: list[str] = []
-        if matched_catalog_keys:
-            match_basis.append("catalog_anchor")
-        if term_hits:
-            match_basis.append("term_match")
-        radar_matches.append(
+        event_date = _event_date(item, freshness=freshness, first_seen=first_seen)
+        if _parse_iso_date(event_date) < window_start:
+            continue
+        matched_catalog_keys = sorted(
+            {key for anchor in item_anchors for key in anchor_to_catalog_keys.get(anchor, ())}
+        )
+        # A subtopic narrows the direction: a term must appear in the record or
+        # in the catalog benchmark it belongs to.
+        text = f"{item.get('title') or ''} {item.get('summary') or ''}"
+        found = {
+            *_matched_terms(text, cleaned_terms),
+            *(term for match in matched_catalog_keys for term in catalog_term_hits[match]),
+        }
+        if cleaned_terms and not found:
+            continue
+        if not cleaned_terms and not matched_catalog_keys:
+            continue
+        section = radar_matches if matched_catalog_keys else unassigned_matches
+        section.append(
             {
-                "key": f"radar:{item.get('source_id') or ident}",
+                "key": key,
                 "title": item.get("title"),
                 "source": item.get("source"),
                 "source_id": item.get("source_id"),
                 "url": item.get("url"),
                 "event_kind": item.get("event_kind"),
+                "event_date": event_date,
                 "published_at": item.get("published_at"),
                 "published_basis": item.get("published_basis"),
                 "published_source_value": item.get("published_source_value"),
@@ -405,22 +444,22 @@ def build_topic_radar(
                 "first_seen_date": first_seen.isoformat(),
                 "snapshot_date": snap_date.isoformat(),
                 "freshness": freshness,
-                "match_basis": match_basis,
-                "matched_terms": term_hits,
-                "matched_catalog_keys": sorted(matched_catalog_keys),
+                "matched_terms": [term for term in cleaned_terms if term in found],
+                "matched_catalog_keys": matched_catalog_keys,
             }
         )
 
-    radar_matches.sort(
-        key=lambda item: (
-            str(item.get("snapshot_date") or ""),
-            item["freshness"] == "newly_published",
-            item["freshness"] == "updated",
-            str(item.get("published_at") or ""),
-            str(item.get("key") or ""),
-        ),
-        reverse=True,
-    )
+    def radar_section(matches: list[dict[str, Any]]) -> dict[str, Any]:
+        matches.sort(key=lambda entry: (entry["event_date"], entry["key"]), reverse=True)
+        counts = Counter(entry["freshness"] for entry in matches)
+        return {
+            "window_start": window_start.isoformat(),
+            "window_end": as_of_date.isoformat(),
+            "total_matching": len(matches),
+            "count": min(len(matches), limit),
+            "summary_counts": {name: counts[name] for name in _RADAR_FRESHNESS},
+            "items": matches[:limit],
+        }
 
     direction_labels = [
         {
@@ -458,19 +497,8 @@ def build_topic_radar(
             },
             "items": catalog_matches[:limit],
         },
-        "radar_updates": {
-            "window_start": window_start.isoformat(),
-            "window_end": as_of_date.isoformat(),
-            "total_matching": len(radar_matches),
-            "count": min(len(radar_matches), limit),
-            "summary_counts": {
-                "newly_published": radar_counts["newly_published"],
-                "older_newly_added": radar_counts["older_newly_added"],
-                "updated": radar_counts["updated"],
-                "date_unverified": radar_counts["date_unverified"],
-            },
-            "items": radar_matches[:limit],
-        },
+        "radar_updates": radar_section(radar_matches),
+        "radar_direction_not_assigned": radar_section(unassigned_matches),
     }
 
 
@@ -485,20 +513,14 @@ _FRESHNESS_LABELS = {
 }
 
 
-def _radar_event(entry: dict[str, Any]) -> tuple[str, str]:
-    """Return a GUID and an event date that change only with the source event.
+def _radar_guid(entry: dict[str, Any]) -> str:
+    """One GUID per source event, so an unchanged record is never announced twice.
 
-    Radar observes the same unchanged record day after day. The collection date
-    moves each time, so it must reach neither value: a reader app would announce
-    the record again. An update is one event per source revision; anything else
-    is the one event of the record first appearing.
+    An update is one event per source revision; anything else is the one event
+    of the record first appearing.
     """
-    resource = f"radar:{entry.get('source')}:{entry.get('source_id') or entry['key']}"
-    first_seen = str(entry["first_seen_date"])
-    if entry["freshness"] == "updated":
-        revision = str(entry.get("updated_at") or entry.get("published_at") or first_seen)
-        return f"{resource}:updated:{revision}", revision
-    return f"{resource}:first-seen", first_seen
+    event = f"updated:{entry['event_date']}" if entry["freshness"] == "updated" else "first-seen"
+    return f"{entry['key']}:{event}"
 
 
 def _shown_of_total(section: dict[str, Any]) -> str:
@@ -527,6 +549,7 @@ def topic_radar_rss_tree(
     )
     self_url = feed_url or (payload["feed_urls"][0] if payload["feed_urls"] else link)
 
+    unassigned = payload["radar_direction_not_assigned"]
     root = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(root, "channel")
     ET.SubElement(channel, "title").text = title
@@ -537,6 +560,12 @@ def topic_radar_rss_tree(
         f"This feed lists {_shown_of_total(payload['radar_updates'])} matching Radar updates "
         f"since {topic['window_start']} and {_shown_of_total(payload['catalog'])} matching "
         f"catalog benchmarks; the full direction is at {link}"
+        + (
+            f". It also lists {_shown_of_total(unassigned)} Radar records that match the "
+            "terms but have no assigned direction, so they may be from another field"
+            if unassigned["count"]
+            else ""
+        )
     )
     ET.SubElement(channel, "language").text = "en"
     ET.SubElement(
@@ -550,15 +579,18 @@ def topic_radar_rss_tree(
 
     # Emit Radar updates first (recent activity), then Catalog entries (existing benchmarks),
     # clearly labelling layer and freshness on every item.
-    for entry in payload["radar_updates"]["items"]:
+    for entry in [*payload["radar_updates"]["items"], *unassigned["items"]]:
         freshness_label = _FRESHNESS_LABELS.get(entry["freshness"], entry["freshness"])
+        if not entry["matched_catalog_keys"]:
+            freshness_label += " · direction not assigned"
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = f"[Radar · {freshness_label}] {entry['title']}"
         item_url = entry.get("url") or link
         ET.SubElement(item, "link").text = item_url
-        guid, event_date = _radar_event(entry)
-        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = guid
-        ET.SubElement(item, "pubDate").text = _rss_date(_parse_timestamp(event_date) or as_of_dt)
+        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = _radar_guid(entry)
+        ET.SubElement(item, "pubDate").text = _rss_date(
+            _parse_timestamp(entry["event_date"]) or as_of_dt
+        )
         details = [
             f"Status: {freshness_label}",
             f"Source: {entry.get('source') or 'unknown'}",
@@ -566,7 +598,7 @@ def topic_radar_rss_tree(
             f"First seen by Benchmark Radar: {entry.get('first_seen_date')}",
         ]
         if entry["freshness"] == "updated":
-            details.append(f"Updated: {entry.get('updated_at') or 'unverified'}")
+            details.append(f"Updated: {entry['event_date']}")
         if entry.get("matched_terms"):
             details.append(f"Subtopic terms: {', '.join(entry['matched_terms'])}")
         ET.SubElement(item, "description").text = "; ".join(details) + "."
@@ -633,8 +665,9 @@ def write_direction_feeds(
     directions = taxonomy_directions(index_payload)
     output_dir.mkdir(parents=True, exist_ok=True)
     as_of_date = _catalog_as_of_date(index_payload, snapshots)
-    window_start = as_of_date - timedelta(days=days)
-    prepared_radar = _prepare_radar_window(snapshots, window_start=window_start)
+    prepared_radar = _prepare_radar_window(
+        snapshots, window_start=_window_start(as_of_date, days), version_map=None
+    )
     anchors = load_catalog_anchors(index_payload, shard_dir, directions=directions)
     written: list[str] = []
     for direction_id in sorted(directions):
@@ -687,8 +720,8 @@ class SavedRadarStore:
         safe = validate_radar_name(name)
         if not directions:
             raise ValueError("at least one direction is required")
-        if days < 1 or days > 365:
-            raise ValueError("days must be between 1 and 365")
+        if days < 1:
+            raise ValueError("days must be at least 1")
         if limit < 1:
             raise ValueError("limit must be at least 1")
         config = {

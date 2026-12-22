@@ -568,6 +568,25 @@ def _print_rest_of_section(section: dict[str, Any]) -> None:
         print(f"     {hidden} more match; add --limit {section['total_matching']} to list them all")
 
 
+def _print_radar_section(heading: str, section: dict[str, Any]) -> None:
+    counts = section["summary_counts"]
+    print(
+        f"\n{heading} ({section['total_matching']} in "
+        f"{section['window_start']}..{section['window_end']}; "
+        f"newly published={counts['newly_published']}, "
+        f"older newly added={counts['older_newly_added']}, "
+        f"updated={counts['updated']}, date unverified={counts['date_unverified']}):"
+    )
+    for idx, item in enumerate(section["items"], start=1):
+        updated = f"  updated={item['event_date']}" if item["freshness"] == "updated" else ""
+        print(
+            f"{idx:>3}. {item['title']}  [{item['freshness']}]  "
+            f"published={item.get('published_at') or 'unverified'}  "
+            f"first_seen={item['first_seen_date']}{updated}  {item.get('url') or item['key']}"
+        )
+    _print_rest_of_section(section)
+
+
 def _print_topic_radar(payload: dict[str, Any]) -> None:
     topic = payload["topic"]
     labels = ", ".join(entry["name"] for entry in topic["direction_labels"])
@@ -592,22 +611,14 @@ def _print_topic_radar(payload: dict[str, Any]) -> None:
             f"released={item.get('released') or 'unknown'}  {item.get('url') or item['key']}"
         )
     _print_rest_of_section(catalog)
-    radar = payload["radar_updates"]
-    rs = radar["summary_counts"]
-    print(
-        f"\nRecent Radar updates ({radar['total_matching']} in "
-        f"{radar['window_start']}..{radar['window_end']}; "
-        f"newly published={rs['newly_published']}, "
-        f"older newly added={rs['older_newly_added']}, "
-        f"updated={rs['updated']}, date unverified={rs['date_unverified']}):"
-    )
-    for idx, item in enumerate(radar["items"], start=1):
-        print(
-            f"{idx:>3}. {item['title']}  [{item['freshness']}]  "
-            f"published={item.get('published_at') or 'unverified'}  "
-            f"first_seen={item['first_seen_date']}  {item.get('url') or item['key']}"
+    _print_radar_section("Recent Radar updates", payload["radar_updates"])
+    unassigned = payload["radar_direction_not_assigned"]
+    if unassigned["total_matching"]:
+        _print_radar_section(
+            "Radar records that match the terms but have no assigned direction, "
+            "so they may be from another field",
+            unassigned,
         )
-    _print_rest_of_section(radar)
 
 
 def _print_saved_radars(payload: dict[str, Any]) -> None:
