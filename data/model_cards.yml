@@ -51,6 +51,17 @@ schema_version: 1
 
 # Source documents for score extraction (non-card sources)
 source_documents:
+  # A third-party evaluation paper, not a lab's own release: its score rows stay
+  # citable, but it is not counted as a model report (benchmark-radar-paper#125).
+  - id: benchmarks_are_not_monolithic_results
+    name: "Benchmarks are not monolithic (arXiv:2607.28801)"
+    publisher: Aleph Alpha Research
+    document_type: evaluation_paper
+    published: 2026-07-30
+    url: https://arxiv.org/abs/2607.28801
+    retrieved_at: 2026-11-07
+    benchmarks: [mmlu, arc, winogrande, hellaswag, truthfulqa]
+
   - id: mercor_harvey_lab_leaderboard_2026_12_17
     name: Harvey LAB leaderboard (Mercor APEX partner benchmark)
     publisher: Mercor
@@ -635,7 +646,6 @@ benchmarks:
       - "Frontier-Bench"
       - "FrontierBench"
       - "Frontier-Bench v0.1"
-      - "FrontierSWE"
     domain: agent
     url: https://www.tbench.ai/
     released: 2025-05-19
@@ -647,13 +657,10 @@ benchmarks:
       series' next version rather than a separate benchmark: frontierbench.ai
       now bills it as "Terminal-Bench 3.0 (formerly Frontier-Bench)", built by
       the makers of Harbor and Terminal-Bench, so its mentions are counted
-      here. Merging it did not raise this count: all three cards that named
-      Frontier-Bench (Claude Opus 5, Claude Fable 5 and Mythos 5, Kimi K3)
-      also report Terminal-Bench in the same document, and the counting unit
-      is the document, so each still adds one. Being a new version, its task
-      set is not comparable to a 2.x number. Not to be confused with
-      Cognition's FrontierCode, a separate instrument recorded separately
-      despite the shared prefix.
+      here. Being a new version, its task set is not comparable to a 2.x
+      number. Not to be confused with Cognition's FrontierCode or Proximal
+      Labs' FrontierSWE, separate benchmarks recorded separately despite the
+      shared prefix.
     audits:
       - auditor: June Kim
         audit_date: 2026-07-09
@@ -847,7 +854,7 @@ benchmarks:
 
   - id: math_500
     name: MATH-500
-    aliases: ["MATH-500", "MATH 500", "MATH"]
+    aliases: ["MATH-500", "MATH 500"]
     domain: math
     url: https://github.com/openai/prm800k
     released: 2021-03-05
@@ -980,7 +987,7 @@ benchmarks:
 
   - id: mmmlu
     name: MMMLU
-    aliases: ["MMMLU", "Multilingual MMLU", "MMLU-ProX"]
+    aliases: ["MMMLU", "Multilingual MMLU"]
     domain: multilingual
     url: https://huggingface.co/datasets/openai/MMMLU
     released: 2024-09-24
@@ -9837,6 +9844,223 @@ benchmarks:
       https://github.com/The-FinAI/PIXIU), so single aggregate numbers hide
       wide per-task spread and mixed pre-existing datasets.
 
+  # ---- Split out of shared records (benchmark-radar-paper#125) ----
+  - id: frontierswe
+    name: FrontierSWE
+    aliases: ["FrontierSWE", "FrontierSWE v2", "FrontierSWE (Dominance)"]
+    domain: coding_agent
+    creator: Proximal Labs
+    url: https://github.com/Proximal-Labs/frontier-swe
+    caveat: >-
+      Ultra-long-horizon coding tasks with up to 20 hours per task, graded for
+      partial progress, so a single number hides how far each task got. The v2
+      task suite and its bundled harness differ from v1, so v1 and v2 numbers are
+      not comparable. Separate from Terminal-Bench and from Cognition's
+      FrontierCode despite the shared prefix.
+
+  - id: mmlu_prox
+    name: MMLU-ProX
+    aliases: ["MMLU-ProX", "MMLU-ProX Lite"]
+    domain: multilingual
+    url: https://arxiv.org/abs/2503.10497
+    released: 2025-03-13
+    caveat: >-
+      MMLU-Pro translated into 29 languages (13 in the first release), with
+      11,829 parallel questions per language and a 658-question lite split. Cards
+      can average over different language subsets or report the lite split, so
+      check both before comparing. Separate from MMMLU, which translates the
+      original MMLU.
+
+  - id: math
+    name: MATH
+    aliases: ["MATH", "MATH (EM)"]
+    domain: math
+    url: https://arxiv.org/abs/2103.03874
+    released: 2021-03-05
+    caveat: >-
+      The full 5,000-problem MATH test set, distinct from its 500-problem
+      MATH-500 subset. Base-model tables usually report it few-shot with exact
+      match, so shot count and answer extraction move the score.
+
+  - id: cryptanalysisbench
+    name: "CryptanalysisBench"
+    aliases: ["CryptanalysisBench"]
+    domain: security
+    url: https://arxiv.org/abs/2607.18538
+    released: 2026-07-20
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 191
+      cryptanalysis tasks across six families of cryptographic primitives (block ciphers,
+      hash functions and others) drawn mainly from four NIST standardization competitions,
+      in three tiers: primitives with known practical breaks, primitives with no known
+      practical break (full strength and scaled-down), and a challenge set of production
+      primitives. Practical attacks are verified automatically. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark's own
+      documentation; no scores are recorded.
+
+  - id: cryptobench_sc
+    name: "CryptoBench-SC"
+    aliases: ["CryptoBench-SC"]
+    domain: security
+    url: https://arxiv.org/abs/2612.29063
+    released: 2026-12-17
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 170
+      research-level symmetric cryptanalysis tasks extracted from public papers and author
+      code, each with a task-specific verifier. Agents are scored with
+      Trajectory-to-Evidence (T2E), which checks final answers and process evidence
+      (messages, commands, solver logs, file artifacts) separately. The paper reports 24
+      model and agent-framework combinations; the best verifiably completes 37.1% of tasks.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation; no scores are recorded.
+
+  - id: aicrypto
+    name: "AICrypto"
+    aliases: ["AICrypto"]
+    domain: security
+    url: https://arxiv.org/abs/2507.09580
+    released: 2025-07-13
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 315
+      cryptography tasks: 135 multiple-choice questions, 150 capture-the-flag challenges and
+      30 proof problems, reviewed or built by cryptography experts. Proof problems come with
+      scoring rubrics and reference solutions for automated grading, and the paper gives
+      human expert baselines for all task types. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation;
+      no scores are recorded.
+
+  - id: cipherbank
+    name: "CipherBank"
+    aliases: ["CipherBank"]
+    domain: security
+    url: https://arxiv.org/abs/2504.19093
+    released: 2025-04-27
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 2,358
+      decryption problems built from 262 unique plaintexts across 5 domains and 14
+      subdomains, encrypted with 3 categories of methods spanning 9 algorithms, from
+      classical to custom ciphers. The paper compares chat and reasoning-focused LLMs. Not
+      yet curated: protocol, task set and score comparability have not been checked against
+      the benchmark's own documentation; no scores are recorded.
+
+  - id: llm_cryptanalysis_side_channel
+    name: "Benchmarking Large Language Models for Cryptanalysis and Side-Channel Vulnerabilities"
+    aliases: ["Benchmarking Large Language Models for Cryptanalysis and Side-Channel Vulnerabilities", "Maskey et al. cryptanalysis benchmark"]
+    domain: security
+    url: https://arxiv.org/abs/2505.24621
+    released: 2025-05-30
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). A dataset
+      of plaintexts varied in domain, length, writing style and topic, paired with their
+      ciphertexts under several cryptographic algorithms. LLMs are tested zero-shot,
+      few-shot and with chain-of-thought prompting for decryption success. The abstract
+      states no item count. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark's own documentation; no scores are recorded.
+
+  - id: llm_password_cracking_study
+    name: "When Intelligence Fails: An Empirical Study on Why LLMs Struggle with Password Cracking"
+    aliases: ["When Intelligence Fails: An Empirical Study on Why LLMs Struggle with Password Cracking", "Rehman et al. password cracking study"]
+    domain: security
+    url: https://arxiv.org/abs/2510.17884
+    released: 2025-10-18
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). An
+      empirical study, not a named benchmark: open LLMs (TinyLLaMA, Falcon-RW-1B, Flan-T5)
+      guess passwords from synthetic user profiles (name, birthdate, hobbies), scored by
+      Hit@1, Hit@5 and Hit@10 against plaintext and SHA-256 hash targets. All models stay
+      below 1.5% at Hit@10, far under rule-based and combinator-based crackers. The abstract
+      states no profile count. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation; no scores are
+      recorded.
+
+  - id: crypformbench
+    name: "CrypFormBench"
+    aliases: ["CrypFormBench"]
+    domain: security
+    url: https://arxiv.org/abs/2606.25561
+    released: 2026-06-24
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 700
+      instances spanning 677 cryptographic schemes, 7 formal verifier languages (symbolic
+      tools such as Scyther and Tamarin, computational tools such as CryptoVerif and
+      EasyCrypt) and 160 security properties, testing interpretation, generation,
+      completion, transformation and correction. Of 9 LLMs evaluated, the best scores 48.7
+      out of 100. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation; no scores are recorded.
+
+  - id: llm_crypto_rust_code_security
+    name: "An Empirical Security Evaluation of LLM-Generated Cryptographic Rust Code"
+    aliases: ["An Empirical Security Evaluation of LLM-Generated Cryptographic Rust Code", "LLM-generated cryptographic Rust code"]
+    domain: security
+    url: https://arxiv.org/abs/2604.27001
+    released: 2026-04-29
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). An
+      empirical study, not a named benchmark: 240 Rust samples of AES-256-GCM and
+      ChaCha20-Poly1305 generated by three LLMs under four prompt strategies, checked with
+      CodeQL and a rule-based crypto analyzer. 23.3% compile; 57% of compiled samples have
+      vulnerabilities such as nonce reuse. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation; no
+      scores are recorded.
+
+  - id: deconstructing_obfuscation
+    name: "Deconstructing Obfuscation: A four-dimensional framework for evaluating Large Language Models assembly code deobfuscation capabilities"
+    aliases: ["Deconstructing Obfuscation: A four-dimensional framework for evaluating Large Language Models assembly code deobfuscation capabilities", "Deconstructing Obfuscation"]
+    domain: security
+    url: https://arxiv.org/abs/2505.19887
+    released: 2025-05-26
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). An
+      evaluation framework rather than a named benchmark: seven commercial LLMs are tested
+      on assembly code under four obfuscation scenarios (bogus control flow, instruction
+      substitution, control flow flattening, and their combination). The paper proposes a
+      four-dimension framework and a three-tier obfuscation resistance model. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation; no scores are recorded.
+
+  - id: jsdeobsbench
+    name: "JsDeObsBench"
+    aliases: ["JsDeObsBench"]
+    domain: security
+    url: https://arxiv.org/abs/2506.20170
+    released: 2025-06-25
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). JavaScript
+      deobfuscation across techniques from variable renaming to structural transformations,
+      plus JS malware, evaluated on LLMs such as GPT-4o, Mixtral, Llama and DeepSeek-Coder
+      against baseline methods for code simplification, syntax accuracy and execution
+      reliability. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation; no scores are recorded.
+
+  - id: secretbench
+    name: "SecretBench"
+    aliases: ["SecretBench"]
+    domain: security
+    url: https://arxiv.org/abs/2303.06729
+    released: 2023-03-12
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). A labeled
+      dataset of 97,479 candidate secrets (15,084 true secrets) from 818 public GitHub
+      repositories across 49 programming languages and 311 file types, built to evaluate
+      secret detection tools. It is a dataset for detection tools, not an LLM leaderboard;
+      no model scores are recorded here. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation; no
+      scores are recorded.
+
+  - id: markllm
+    name: "MarkLLM"
+    aliases: ["MarkLLM"]
+    domain: security
+    url: https://arxiv.org/abs/2405.10051
+    released: 2024-05-16
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). An
+      open-source toolkit for LLM watermarking rather than a fixed benchmark: a unified
+      framework for watermarking algorithms with 12 evaluation tools across three
+      perspectives and two automated evaluation pipelines. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark's own
+      documentation; no scores are recorded.
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
@@ -10288,7 +10512,9 @@ model_cards:
     organization: Google
     model: Gemma 4 (31B)
     document_type: model_card
-    published: 2026-03-11
+    # Weights and card released with Google's announcement on 2026-04-02
+    # (blog.google, "Gemma 4: Byte for byte..."; benchmark-radar-paper#125).
+    published: 2026-04-02
     url: https://huggingface.co/google/gemma-4-31B-it
     retrieved_at: 2026-08-02
     benchmarks:
@@ -10337,6 +10563,7 @@ model_cards:
       - browsecomp_zh
       - widesearch
       - mmmlu
+      - mmlu_prox
       - swe_bench_verified
       - swe_bench_multilingual
       - seccodebench
@@ -10367,7 +10594,7 @@ model_cards:
       - drop
       - humaneval
       - gsm8k
-      - math_500
+      - math
       - longbench
       - gpqa_diamond
       - hle
@@ -10422,7 +10649,9 @@ model_cards:
     organization: Moonshot AI
     model: Kimi K3
     document_type: model_card
-    published: 2026-06-13
+    # The Hugging Face card went up with the open weights on 2026-07-27; the model
+    # launched on Kimi.com and the API on 2026-07-16 (benchmark-radar-paper#125).
+    published: 2026-07-27
     url: https://huggingface.co/moonshotai/Kimi-K3
     retrieved_at: 2026-08-02
     benchmarks:
@@ -10431,6 +10660,7 @@ model_cards:
       - aa_lcr
       - hle
       - terminal_bench
+      - frontierswe
       - posttrainbench
       - scicode
       - browsecomp
@@ -10578,6 +10808,7 @@ model_cards:
       - gpqa_diamond
       - swe_bench_pro
       - terminal_bench
+      - frontierswe
       - posttrainbench
       - mcp_atlas
       - tool_decathlon
@@ -10772,15 +11003,6 @@ model_cards:
     - aime
     - math_500
     - gpqa_diamond
-
-  - id: benchmarks_are_not_monolithic_results
-    organization: Aleph Alpha Research
-    model: Llama-3.2-1B and SmolLM-1.7B-Instruct
-    document_type: technical_report
-    published: 2026-07-30
-    url: https://arxiv.org/abs/2607.28801
-    retrieved_at: 2026-11-07
-    benchmarks: [mmlu, arc, winogrande, hellaswag, truthfulqa]
 
   # ---- Added from Jason Wei's 2026 release-eval matrix (issue #1478) ----
   # Source: https://x.com/_jasonwei/status/2120283338640621826. Each card's `url` is the company's launch material the matrix
@@ -11014,7 +11236,7 @@ model_cards:
     compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
     compiled_as_of: 2026-11-10
     basis: official+tracker
-    benchmarks: [swe_bench_verified, swe_bench_pro, terminal_bench, claweval, skillsbench, nl2repo, qwenclawbench, qwenwebbench, tau3_bench, vita_bench, mcp_mark, mcp_atlas, hle, widesearch, aime, mmmlu, wmt24, maxife, mathvision, v, tir_bench]
+    benchmarks: [swe_bench_verified, swe_bench_pro, terminal_bench, claweval, skillsbench, nl2repo, qwenclawbench, qwenwebbench, tau3_bench, vita_bench, mcp_mark, mcp_atlas, hle, widesearch, aime, mmlu_prox, wmt24, maxife, mathvision, v, tir_bench]
 
   - id: jw_z_ai_glm_5v_turbo
     organization: "Z.ai"
@@ -11185,7 +11407,7 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/news/claude-opus-4-8", "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude%20Opus%204.8%20System%20Card.pdf"]
-    benchmarks: [online_mind2web, harvey_lab, terminal_bench, osworld, finance_agent, cursor_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, programbench, gpqa_diamond, usamo_2026, arxivmath, graphwalks, hle, browsecomp, deepsearchqa, draco, chartqapro, chartmuseum, lab_bench, charxiv_reasoning, screenspot_pro, office_qa_pro, mcp_atlas, vending_bench, gdpval, tool_decathlon, automationbench, healthbench_professional, global_mmlu, milu, include, biopipelinebench, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, cybergym, firefox_147_exploit_development, oss_fuzz_binary_exploitation_benchmark, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
+    benchmarks: [online_mind2web, harvey_lab, terminal_bench, frontierswe, osworld, finance_agent, cursor_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, programbench, gpqa_diamond, usamo_2026, arxivmath, graphwalks, hle, browsecomp, deepsearchqa, draco, chartqapro, chartmuseum, lab_bench, charxiv_reasoning, screenspot_pro, office_qa_pro, mcp_atlas, vending_bench, gdpval, tool_decathlon, automationbench, healthbench_professional, global_mmlu, milu, include, biopipelinebench, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, cybergym, firefox_147_exploit_development, oss_fuzz_binary_exploitation_benchmark, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
     tracker_benchmarks: [online_mind2web]
 
   - id: jw_qwen_qwen3_7_plus
@@ -11211,8 +11433,8 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16", "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard"]
-    benchmarks: [swe_bench_verified, livecodebench, imo_answer_bench, terminal_bench, mmmlu, gdpval, swe_bench_multilingual, profbench, pinchbench, gpqa_diamond, hle, tau3_bench, browsecomp, scicode, critpt, ifbench, aa_omniscience, aa_lcr, multichallenge]
-    tracker_benchmarks: [livecodebench, imo_answer_bench, mmmlu]
+    benchmarks: [swe_bench_verified, livecodebench, imo_answer_bench, terminal_bench, mmlu_prox, gdpval, swe_bench_multilingual, profbench, pinchbench, gpqa_diamond, hle, tau3_bench, browsecomp, scicode, critpt, ifbench, aa_omniscience, aa_lcr, multichallenge]
+    tracker_benchmarks: [livecodebench, imo_answer_bench, mmlu_prox]
 
   - id: jw_moonshot_ai_kimi_k2_7_code
     organization: "Moonshot AI"
@@ -11318,8 +11540,8 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: tracker
     source_urls: ["https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B", "https://qwen.ai/"]
-    benchmarks: [terminal_bench, swe_bench_pro, deepswe, gpqa_diamond, hle, ifbench, mrcr, nl2repo, paperbench, toolathlon_verified, automationbench, agents_last_exam, widesearch, longbench]
-    tracker_benchmarks: [terminal_bench, swe_bench_pro, deepswe, gpqa_diamond, hle, ifbench, mrcr, nl2repo, paperbench, toolathlon_verified, automationbench, agents_last_exam, widesearch, longbench]
+    benchmarks: [terminal_bench, frontierswe, swe_bench_pro, deepswe, gpqa_diamond, hle, ifbench, mrcr, nl2repo, paperbench, toolathlon_verified, automationbench, agents_last_exam, widesearch, longbench]
+    tracker_benchmarks: [terminal_bench, frontierswe, swe_bench_pro, deepswe, gpqa_diamond, hle, ifbench, mrcr, nl2repo, paperbench, toolathlon_verified, automationbench, agents_last_exam, widesearch, longbench]
 
   - id: jw_meta_muse_spark_1_2
     organization: "Meta"
@@ -11399,8 +11621,8 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://z.ai/blog/glm-5.3", "https://huggingface.co/zai-org/GLM-5.3", "https://docs.z.ai/guides/llm/glm-5.3"]
-    benchmarks: [terminal_bench, deepswe, nl2repo, programbench, swe_marathon, posttrainbench, cybergym, exploitgym, exploitbench, toolathlon_verified, automationbench, agents_last_exam, hle, gdpval, z_ai_code_bench]
-    tracker_benchmarks: [terminal_bench, deepswe, nl2repo, programbench, swe_marathon, posttrainbench, cybergym, exploitgym, exploitbench, toolathlon_verified, automationbench, agents_last_exam, hle, gdpval]
+    benchmarks: [terminal_bench, frontierswe, deepswe, nl2repo, programbench, swe_marathon, posttrainbench, cybergym, exploitgym, exploitbench, toolathlon_verified, automationbench, agents_last_exam, hle, gdpval, z_ai_code_bench]
+    tracker_benchmarks: [terminal_bench, frontierswe, deepswe, nl2repo, programbench, swe_marathon, posttrainbench, cybergym, exploitgym, exploitbench, toolathlon_verified, automationbench, agents_last_exam, hle, gdpval]
 
   - id: jw_deepseek_deepseek_v4_flash_vision_exp
     organization: "DeepSeek"
@@ -11466,8 +11688,8 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-fable-and-mythos-5-1", "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf"]
-    benchmarks: [terminal_bench_science, terminal_bench, gdpval, osworld, hle, automationbench, cursor_bench, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, frontiercode, critpt, arxivmath, programbench, draco, chartography, benchcad, gdp_pdf, office_qa_pro, harvey_lab, aa_briefcase, toolathlon_verified, arc_agi, arc_agi_2, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, proteingym_hard, protein_design, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, firefox_147_exploit_development, exploitgym, securebio_vct, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
-    tracker_benchmarks: [terminal_bench_science, gdpval, osworld, hle, automationbench, cursor_bench]
+    benchmarks: [terminal_bench_science, terminal_bench, frontierswe, gdpval, osworld, hle, automationbench, cursor_bench, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, frontiercode, critpt, arxivmath, programbench, draco, chartography, benchcad, gdp_pdf, office_qa_pro, harvey_lab, aa_briefcase, toolathlon_verified, arc_agi, arc_agi_2, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, proteingym_hard, protein_design, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, firefox_147_exploit_development, exploitgym, securebio_vct, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
+    tracker_benchmarks: [terminal_bench, terminal_bench_science, gdpval, osworld, hle, automationbench, cursor_bench]
 
   - id: jw_meta_muse_voice_transcribe
     organization: "Meta"
@@ -11546,7 +11768,7 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://x.ai/news/grok-4-7", "https://media.x.ai/v1/website/card4p7-3a96f40b.pdf"]
-    benchmarks: [cursor_bench, deepswe, terminal_bench, eebench, harvey_lab, healthbench_professional, gdpval, aa_briefcase, latchbio, hackerbench, swe_marathon, cadgenbench, cybergym, cvebench, cathedralbench, biosecbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
+    benchmarks: [cursor_bench, deepswe, terminal_bench, frontierswe, eebench, harvey_lab, healthbench_professional, gdpval, aa_briefcase, latchbio, hackerbench, swe_marathon, cadgenbench, cybergym, cvebench, cathedralbench, biosecbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
     tracker_benchmarks: [gdpval, aa_briefcase]
 
   - id: jw_openai_gpt_6_sol_luna
@@ -11574,8 +11796,8 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-opus-5-5", "https://www.anthropic.com/claude-opus-5-5-system-card", "https://www.anthropic.com/claude/opus", "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf"]
-    benchmarks: [terminal_bench, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, arxivmath, programbench, draco, benchcad, office_qa_pro, harvey_lab, toolathlon_verified, aa_briefcase, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
-    tracker_benchmarks: [cursor_bench]
+    benchmarks: [terminal_bench, frontierswe, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, arxivmath, programbench, draco, benchcad, office_qa_pro, harvey_lab, toolathlon_verified, aa_briefcase, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
+    tracker_benchmarks: [terminal_bench, cursor_bench]
 
   - id: jw_anthropic_claude_sonnet_5_5
     organization: "Anthropic"
@@ -11588,8 +11810,8 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-sonnet-5-5", "https://www.anthropic.com/claude-sonnet-5-5-system-card", "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"]
-    benchmarks: [terminal_bench, frontiercode, hle, chartography, cursor_bench, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, terminal_bench_science, arxivmath, programbench, draco, wandr, benchcad, office_qa_pro, harvey_lab, gdpval, aa_briefcase, toolathlon_verified, automationbench, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
-    tracker_benchmarks: [hle, chartography, cursor_bench, osworld]
+    benchmarks: [terminal_bench, frontierswe, frontiercode, hle, chartography, cursor_bench, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, terminal_bench_science, arxivmath, programbench, draco, wandr, benchcad, office_qa_pro, harvey_lab, gdpval, aa_briefcase, toolathlon_verified, automationbench, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
+    tracker_benchmarks: [terminal_bench, hle, chartography, cursor_bench, osworld]
 
   - id: jw_openai_gpt_6_1_sol
     organization: "OpenAI"
@@ -11655,8 +11877,8 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-haiku-5-5", "https://www.anthropic.com/claude-haiku-5-5-system-card", "https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf"]
-    benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, chartography, frontiercode, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench_science, programbench, draco, wandr, benchcad, office_qa_pro, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena, gray_swan_red_teaming_arenas]
-    tracker_benchmarks: [hle, gdpval, aa_briefcase, chartography, osworld]
+    benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, frontierswe, chartography, frontiercode, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench_science, programbench, draco, wandr, benchcad, office_qa_pro, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena, gray_swan_red_teaming_arenas]
+    tracker_benchmarks: [terminal_bench, hle, gdpval, aa_briefcase, chartography, osworld]
 
   - id: jw_meta_muse_wonder_muse_wonder_full
     organization: "Meta"
@@ -11695,7 +11917,7 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://deepmind.google/models/model-cards/gemini-4-argon/", "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_argon_model_evaluation.pdf", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"]
-    benchmarks: [vals_index, automationbench, finance_agent, harvey_lab, deepswe, terminal_bench, vibe_code_bench, posttrainbench, terminal_bench_science, lab_bench, riemannbench, graphwalks, agents_last_exam, osworld, chartography, lvbench, cwe_bench]
+    benchmarks: [vals_index, automationbench, finance_agent, harvey_lab, deepswe, terminal_bench, frontierswe, vibe_code_bench, posttrainbench, terminal_bench_science, lab_bench, riemannbench, graphwalks, agents_last_exam, osworld, chartography, lvbench, cwe_bench]
 
   - id: jw_xai_grok_voice_3_0
     organization: "xAI"
@@ -11805,8 +12027,8 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/", "https://deepmind.google/models/evals-methodology/gemini-4-carbon", "https://deepmind.google/models/gemini/"]
-    benchmarks: [terminal_bench, swe_sweep, agents_last_exam, vending_bench, blueprint_bench_2, graphwalks, riemannbench, terminal_bench_science, exploitgym, osworld, automationbench, aa_intelligence_index, vals_index, chartography, cwe_bench, sec_bench_pro]
-    tracker_benchmarks: [swe_sweep, agents_last_exam, vending_bench, blueprint_bench_2, graphwalks, riemannbench, terminal_bench_science, exploitgym]
+    benchmarks: [terminal_bench, frontierswe, swe_sweep, agents_last_exam, vending_bench, blueprint_bench_2, graphwalks, riemannbench, terminal_bench_science, exploitgym, osworld, automationbench, aa_intelligence_index, vals_index, chartography, cwe_bench, sec_bench_pro]
+    tracker_benchmarks: [terminal_bench, swe_sweep, agents_last_exam, vending_bench, blueprint_bench_2, graphwalks, riemannbench, terminal_bench_science, exploitgym]
 
   - id: jw_openai_gpt_6_cyber
     organization: "OpenAI"
@@ -11846,7 +12068,7 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://www.anthropic.com/claude-fable-and-mythos-5-2", "https://www.anthropic.com/claude/mythos"]
-    benchmarks: [frontiercode, terminal_bench, automationbench, terminal_bench_science, cyscenariobench, cve_rediscovery, de_novo_binder_design, wandr, osworld, robodojo_sim, aa_briefcase, remote_labor_index, hle, chartography, benchcad, fermat_s_last_theorem_formalization, aav_capsid_modeling]
+    benchmarks: [frontiercode, frontierswe, automationbench, terminal_bench_science, cyscenariobench, cve_rediscovery, de_novo_binder_design, wandr, osworld, robodojo_sim, aa_briefcase, remote_labor_index, hle, chartography, benchcad, fermat_s_last_theorem_formalization, aav_capsid_modeling]
 
   - id: jw_meta_muse_ember
     organization: "Meta"

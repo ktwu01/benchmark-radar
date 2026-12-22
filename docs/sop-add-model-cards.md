@@ -67,6 +67,9 @@ a long appendix cannot outvote a different vendor.
 
 A leaderboard published by the benchmark's own authors goes in
 `source_documents:` instead, which additionally requires `name` and `publisher`.
+So does a third party's paper that evaluates other labs' models: file it with
+`document_type: evaluation_paper`, so its scores stay citable without counting
+it as a lab's model report.
 
 ## Step 2: add any benchmark the registry is missing
 

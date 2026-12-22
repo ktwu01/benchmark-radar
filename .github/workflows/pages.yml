@@ -40,6 +40,8 @@ on:
       - "data/catalog/benchmark_dates.yml"
       - "data/catalog/benchmark_authors.yml"
       - "data/catalog/benchmark_institutions.yml"
+      # Independent audits shown on benchmark pages (#1547).
+      - "data/catalog/benchmark_audits.yml"
       - "data/catalog/benchmark_slugs.yml"
       - "data/catalog/legacy_benchmark_slugs.yml"
       - "data/catalog/llm_stats_identity_overrides.yml"
@@ -73,6 +75,9 @@ on:
       - "scripts/generate_saturation_og_image.py"
       # Draws every benchmark's share card into site/cards/.
       - "scripts/render_share_images.py"
+      # Compresses site/data/radar.json into the Release asset. A fix to the
+      # generator alone must redeploy, or the published archive keeps the bug.
+      - "scripts/build_radar_archive.py"
       - "src/benchmark_radar/export.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -178,6 +183,24 @@ jobs:
             echo "${empty}" >&2
             exit 1
           fi
+      # The full corpus as a compressed Release asset (#1610), which
+      # publish-radar-archive uploads after the deploy. Both steps may fail
+      # without holding back the site, and site/data/radar.json stays on Pages
+      # until the Release copy has been seen working.
+      - name: Compress the full corpus for its Release
+        continue-on-error: true
+        run: python scripts/build_radar_archive.py site/data/radar.json radar-archive/
+      - name: Upload the compressed corpus for publishing
+        if: ${{ hashFiles('radar-archive/radar.json.gz') != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: radar-archive
+          path: radar-archive/
+          if-no-files-found: warn
+          # Already gzip: compressing it again only costs time.
+          compression-level: 0
+          retention-days: 1
       - name: Upload CLI data release for publishing
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -361,6 +384,68 @@ jobs:
           )
           print(f"Successfully synced dataset to https://huggingface.co/datasets/{repo_id}")
           '
+
+  # Issue #1610: the full corpus as one compressed download, radar.json.gz, on
+  # the rolling radar-archive release. The asset keeps its name, so
+  # releases/download/radar-archive/radar.json.gz is a permanent link
+  # (site/index.html, site/llms.txt). It runs after the deploy and nothing
+  # waits on it: a failed upload leaves the previous asset in place.
+  publish-radar-archive:
+    needs: deploy-complete
+    if: >-
+      ${{ !cancelled() && needs.deploy-complete.result == 'success' &&
+        github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the compressed corpus
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: radar-archive
+          path: radar-archive
+      - name: Check the archive before publishing it
+        working-directory: radar-archive
+        run: |
+          sha256sum --check radar.json.gz.sha256
+          gzip --test radar.json.gz
+      - name: Publish to the rolling radar-archive release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=radar-archive
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # --latest=false for the same reason as cli-data: a data upload
+            # must not take the "Latest" slot from a versioned release.
+            gh release create "$tag" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --latest=false \
+              --title "Benchmark Radar full corpus" \
+              --notes "The complete daily corpus (radar.json), gzip-compressed and replaced on every deploy. Check it with: sha256sum --check radar.json.gz.sha256"
+          fi
+          published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
+          # Each file is compared with its own published digest and replaced
+          # on its own, the archive first. If an upload fails, --clobber has
+          # already removed that asset, so a rerun finds it missing and
+          # uploads just that file: a checksum lost after a good archive
+          # upload is repaired rather than skipped.
+          for name in radar.json.gz radar.json.gz.sha256; do
+            digest="sha256:$(sha256sum "radar-archive/$name" | cut -d ' ' -f1)"
+            current="$(
+              jq -r --arg name "$name" \
+                '.assets[] | select(.name == $name and .state == "uploaded") | .digest' \
+                <<< "$published"
+            )"
+            if [[ "$current" == "$digest" ]]; then
+              echo "$name is already current"
+            else
+              gh release upload "$tag" "radar-archive/$name" \
+                --repo "$GITHUB_REPOSITORY" --clobber
+            fi
+          done
 
   # Issue #671: archive the cards the build drew to the `cards` branch of
   # ktwu01/benchmark-radar-cards, which GitHub Pages also serves at

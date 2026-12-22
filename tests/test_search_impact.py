@@ -148,3 +148,36 @@ def test_a_benchmarks_own_leaderboard_is_not_a_lab_report():
     rows = attach_evidence([record, adopted], [], [])
     assert [row["evidence_summary"]["report_count"] for row in rows] == [0, 1]
     assert impact_scores(rows)["model-reports:gobench"]["signals"]["lab_reports"]["value"] == 0.0
+
+
+def test_internal_benchmarks_demote_behind_public_ones_without_hiding_exact_matches():
+    # Issue #1545 part 5: vendor-internal evaluations stay searchable and still
+    # win on an exact name lookup, but rank behind public on-topic benchmarks.
+    public_finqa = _key(3, 8.0, 0.7, direction="finance-legal", name="FinQA")
+    internal_finance = _key(
+        1, 14.0, 0.9, direction="finance-legal", name="Real-World Finance (internal)"
+    )
+    off_topic_public = _key(3, 12.0, 0.95, direction="factuality", name="Other Bench")
+    assert sorted([off_topic_public, internal_finance, public_finqa]) == [
+        public_finqa,
+        internal_finance,
+        off_topic_public,
+    ]
+    # Exact match for an internal benchmark still ranks first.
+    exact_internal = search_order_key(
+        "impact",
+        (0, -10.0, -1.0, 0, 0, 29, "real-world finance (internal)", "x"),
+        {
+            "name": "Real-World Finance (internal)",
+            "impact": 0.5,
+            "primary_direction": "finance-legal",
+        },
+        ("real", "world", "finance", "internal"),
+    )[0]
+    other_public = search_order_key(
+        "impact",
+        (0, -15.0, -1.0, 2, 0, 10, "finance", "y"),
+        {"name": "Finance", "impact": 0.9, "primary_direction": "finance-legal"},
+        ("real", "world", "finance", "internal"),
+    )[0]
+    assert exact_internal < other_public
