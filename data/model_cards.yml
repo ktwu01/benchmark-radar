@@ -9828,6 +9828,185 @@ benchmarks:
       MATH-500 subset. Base-model tables usually report it few-shot with exact
       match, so shot count and answer extraction move the score.
 
+  - id: cryptanalysisbench
+    name: "CryptanalysisBench"
+    aliases: ["CryptanalysisBench"]
+    domain: security
+    url: https://arxiv.org/abs/2607.18538
+    released: 2026-07-20
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 191
+      cryptanalysis tasks across six families of cryptographic primitives (block ciphers,
+      hash functions and others) drawn mainly from four NIST standardization competitions,
+      in three tiers: primitives with known practical breaks, primitives with no known
+      practical break (full strength and scaled-down), and a challenge set of production
+      primitives. Practical attacks are verified automatically. Not yet curated: protocol,
+      task set and score comparability have not been checked against the benchmark's own
+      documentation; no scores are recorded.
+
+  - id: cryptobench_sc
+    name: "CryptoBench-SC"
+    aliases: ["CryptoBench-SC"]
+    domain: security
+    url: https://arxiv.org/abs/2612.29063
+    released: 2026-12-17
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 170
+      research-level symmetric cryptanalysis tasks extracted from public papers and author
+      code, each with a task-specific verifier. Agents are scored with
+      Trajectory-to-Evidence (T2E), which checks final answers and process evidence
+      (messages, commands, solver logs, file artifacts) separately. The paper reports 24
+      model and agent-framework combinations; the best verifiably completes 37.1% of tasks.
+      Not yet curated: protocol, task set and score comparability have not been checked
+      against the benchmark's own documentation; no scores are recorded.
+
+  - id: aicrypto
+    name: "AICrypto"
+    aliases: ["AICrypto"]
+    domain: security
+    url: https://arxiv.org/abs/2507.09580
+    released: 2025-07-13
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 315
+      cryptography tasks: 135 multiple-choice questions, 150 capture-the-flag challenges and
+      30 proof problems, reviewed or built by cryptography experts. Proof problems come with
+      scoring rubrics and reference solutions for automated grading, and the paper gives
+      human expert baselines for all task types. Not yet curated: protocol, task set and
+      score comparability have not been checked against the benchmark's own documentation;
+      no scores are recorded.
+
+  - id: cipherbank
+    name: "CipherBank"
+    aliases: ["CipherBank"]
+    domain: security
+    url: https://arxiv.org/abs/2504.19093
+    released: 2025-04-27
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 2,358
+      decryption problems built from 262 unique plaintexts across 5 domains and 14
+      subdomains, encrypted with 3 categories of methods spanning 9 algorithms, from
+      classical to custom ciphers. The paper compares chat and reasoning-focused LLMs. Not
+      yet curated: protocol, task set and score comparability have not been checked against
+      the benchmark's own documentation; no scores are recorded.
+
+  - id: llm_cryptanalysis_side_channel
+    name: "Benchmarking Large Language Models for Cryptanalysis and Side-Channel Vulnerabilities"
+    aliases: ["Benchmarking Large Language Models for Cryptanalysis and Side-Channel Vulnerabilities", "Maskey et al. cryptanalysis benchmark"]
+    domain: security
+    url: https://arxiv.org/abs/2505.24621
+    released: 2025-05-30
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). A dataset
+      of plaintexts varied in domain, length, writing style and topic, paired with their
+      ciphertexts under several cryptographic algorithms. LLMs are tested zero-shot,
+      few-shot and with chain-of-thought prompting for decryption success. The abstract
+      states no item count. Not yet curated: protocol, task set and score comparability have
+      not been checked against the benchmark's own documentation; no scores are recorded.
+
+  - id: llm_password_cracking_study
+    name: "When Intelligence Fails: An Empirical Study on Why LLMs Struggle with Password Cracking"
+    aliases: ["When Intelligence Fails: An Empirical Study on Why LLMs Struggle with Password Cracking", "Rehman et al. password cracking study"]
+    domain: security
+    url: https://arxiv.org/abs/2510.17884
+    released: 2025-10-18
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). An
+      empirical study, not a named benchmark: open LLMs (TinyLLaMA, Falcon-RW-1B, Flan-T5)
+      guess passwords from synthetic user profiles (name, birthdate, hobbies), scored by
+      Hit@1, Hit@5 and Hit@10 against plaintext and SHA-256 hash targets. All models stay
+      below 1.5% at Hit@10, far under rule-based and combinator-based crackers. The abstract
+      states no profile count. Not yet curated: protocol, task set and score comparability
+      have not been checked against the benchmark's own documentation; no scores are
+      recorded.
+
+  - id: crypformbench
+    name: "CrypFormBench"
+    aliases: ["CrypFormBench"]
+    domain: security
+    url: https://arxiv.org/abs/2606.25561
+    released: 2026-06-24
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). 700
+      instances spanning 677 cryptographic schemes, 7 formal verifier languages (symbolic
+      tools such as Scyther and Tamarin, computational tools such as CryptoVerif and
+      EasyCrypt) and 160 security properties, testing interpretation, generation,
+      completion, transformation and correction. Of 9 LLMs evaluated, the best scores 48.7
+      out of 100. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation; no scores are recorded.
+
+  - id: llm_crypto_rust_code_security
+    name: "An Empirical Security Evaluation of LLM-Generated Cryptographic Rust Code"
+    aliases: ["An Empirical Security Evaluation of LLM-Generated Cryptographic Rust Code", "LLM-generated cryptographic Rust code"]
+    domain: security
+    url: https://arxiv.org/abs/2604.27001
+    released: 2026-04-29
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). An
+      empirical study, not a named benchmark: 240 Rust samples of AES-256-GCM and
+      ChaCha20-Poly1305 generated by three LLMs under four prompt strategies, checked with
+      CodeQL and a rule-based crypto analyzer. 23.3% compile; 57% of compiled samples have
+      vulnerabilities such as nonce reuse. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation; no
+      scores are recorded.
+
+  - id: deconstructing_obfuscation
+    name: "Deconstructing Obfuscation: A four-dimensional framework for evaluating Large Language Models assembly code deobfuscation capabilities"
+    aliases: ["Deconstructing Obfuscation: A four-dimensional framework for evaluating Large Language Models assembly code deobfuscation capabilities", "Deconstructing Obfuscation"]
+    domain: security
+    url: https://arxiv.org/abs/2505.19887
+    released: 2025-05-26
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). An
+      evaluation framework rather than a named benchmark: seven commercial LLMs are tested
+      on assembly code under four obfuscation scenarios (bogus control flow, instruction
+      substitution, control flow flattening, and their combination). The paper proposes a
+      four-dimension framework and a three-tier obfuscation resistance model. Not yet
+      curated: protocol, task set and score comparability have not been checked against the
+      benchmark's own documentation; no scores are recorded.
+
+  - id: jsdeobsbench
+    name: "JsDeObsBench"
+    aliases: ["JsDeObsBench"]
+    domain: security
+    url: https://arxiv.org/abs/2506.20170
+    released: 2025-06-25
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). JavaScript
+      deobfuscation across techniques from variable renaming to structural transformations,
+      plus JS malware, evaluated on LLMs such as GPT-4o, Mixtral, Llama and DeepSeek-Coder
+      against baseline methods for code simplification, syntax accuracy and execution
+      reliability. Not yet curated: protocol, task set and score comparability have not been
+      checked against the benchmark's own documentation; no scores are recorded.
+
+  - id: secretbench
+    name: "SecretBench"
+    aliases: ["SecretBench"]
+    domain: security
+    url: https://arxiv.org/abs/2303.06729
+    released: 2023-03-12
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). A labeled
+      dataset of 97,479 candidate secrets (15,084 true secrets) from 818 public GitHub
+      repositories across 49 programming languages and 311 file types, built to evaluate
+      secret detection tools. It is a dataset for detection tools, not an LLM leaderboard;
+      no model scores are recorded here. Not yet curated: protocol, task set and score
+      comparability have not been checked against the benchmark's own documentation; no
+      scores are recorded.
+
+  - id: markllm
+    name: "MarkLLM"
+    aliases: ["MarkLLM"]
+    domain: security
+    url: https://arxiv.org/abs/2405.10051
+    released: 2024-05-16
+    caveat: >-
+      Added from the encryption and cryptanalysis benchmark survey (issue #1730). An
+      open-source toolkit for LLM watermarking rather than a fixed benchmark: a unified
+      framework for watermarking algorithms with 12 evaluation tools across three
+      perspectives and two automated evaluation pipelines. Not yet curated: protocol, task
+      set and score comparability have not been checked against the benchmark's own
+      documentation; no scores are recorded.
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
