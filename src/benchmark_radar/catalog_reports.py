@@ -14,8 +14,9 @@ from .url_hosts import url_on_host
 
 SOURCE = "model_reports"
 AGENT_STUDIES_TAGS_PATH = Path("data/external/agent_studies_cybersecurity_tags.json")
-# What the study calls a benchmark's own pages. Its other sources can be about
-# something else: a leaderboard, a system card, a part of a repository.
+# What the study calls a benchmark's own pages. It names its other sources
+# otherwise, such as "Leaderboard" or "Repository: reward definitions". A folder of
+# a repository, such as SecRespond's, matches as that page, not as the repository.
 _AGENT_STUDIES_OWN = frozenset(
     {"Repository", "Code", "Dataset", "Website", "Blog post", "Technical report"}
 )

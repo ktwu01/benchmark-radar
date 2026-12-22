@@ -1292,6 +1292,28 @@ def test_radar_update_matches_the_same_paper_or_page(
     ] == [("same", [record["key"]])]
 
 
+def test_a_folder_of_a_repository_matches_only_as_that_page(tmp_path: Path) -> None:
+    # Agent Studies gives SecRespond's folder in a repository for other things too.
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    record = index_payload["benchmarks"][0]
+    folder = "https://github.com/Alibaba-NLP/qqr/tree/main/data/secrespond"
+    shard_path = paths.shards / f"{record['slug']}.json"
+    shard = json.loads(shard_path.read_text(encoding="utf-8"))
+    shard["record"]["radar_links"] = [folder]
+    shard_path.write_text(json.dumps(shard), encoding="utf-8")
+    items = [
+        {**_paper("GitHub", name, "2026-12-20T00:00:00Z"), "url": url, "artifact_urls": []}
+        for name, url in (("folder", folder), ("Alibaba-NLP/qqr", folder.partition("/tree/")[0]))
+    ]
+    result = build_topic_radar(
+        index_payload,
+        _history({"2026-12-20": items}),
+        catalog_anchors=_anchors(paths, index_payload),
+        directions=["cybersecurity"],
+    )
+    assert [item["source_id"] for item in result["radar_updates"]["items"]] == ["folder"]
+
+
 def test_radar_update_matches_the_benchmark_a_reviewer_tied_it_to(tmp_path: Path) -> None:
     # ExploitGym: Agent Studies links the paper, and the registry the repository.
     # CyberBinGym: the registry links the paper, and Agent Studies the repository.
