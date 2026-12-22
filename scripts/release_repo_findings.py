@@ -57,6 +57,15 @@ def _pearson_log(pairs: list[tuple[float, float]]) -> float | None:
     return cov / var if var else None
 
 
+def reading_date(signal: dict, newest_snapshot: str) -> str:
+    """The date a board signal's value was read.
+
+    A fresh reading was taken in the newest snapshot. A stale one was carried
+    forward from an earlier snapshot and keeps the date it was last read.
+    """
+    return signal.get("last_successful_date") or newest_snapshot
+
+
 ON_LINE = 1e-9  # a residual this close to zero is on the line, not on either side
 
 
@@ -187,13 +196,11 @@ def findings(window: str, snapshot_dir: Path, disagreements: int | None = None) 
         upvotes = (entry["components"].get("hf_paper_upvotes") or {}).get("value")
         if upvotes is not None:
             # The creation date shows when a repository is older than its paper.
-            # A fresh upvote reading was taken in the latest snapshot; a stale one
-            # was carried forward from the date it was last read successfully.
             signal = entry["components"].get("hf_paper_upvotes") or {}
             dated = {
                 **entry,
                 "repository_created": row.get("created_at"),
-                "upvotes_measured": signal.get("last_successful_date") or board["generated_at"],
+                "upvotes_measured": reading_date(signal, board["generated_at"]),
             }
             attention.append((repo, dated, upvotes, value))
 

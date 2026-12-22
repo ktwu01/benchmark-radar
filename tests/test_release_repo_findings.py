@@ -5,7 +5,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from release_repo_findings import disagreement_lines, fit_disagreements  # noqa: E402
+from release_repo_findings import (  # noqa: E402
+    disagreement_lines,
+    fit_disagreements,
+    reading_date,
+)
 
 
 def _pair(repo: str, upvotes: int, stars: int) -> tuple[str, dict, int, int]:
@@ -91,6 +95,15 @@ def test_the_output_gives_the_range_of_upvote_reading_dates():
     text = "\n".join(disagreement_lines(pairs, 1))
 
     assert "2026-12-14" in text and "2026-12-21" in text
+
+
+def test_a_carried_forward_reading_keeps_its_own_date():
+    newest = "2026-12-21T12:27:41+00:00"
+    fresh = {"value": 29, "status": "fresh", "source_url": "https://huggingface.co/papers/x"}
+    stale = {**fresh, "status": "stale", "last_successful_date": "2026-12-20"}
+
+    assert reading_date(fresh, newest) == newest
+    assert reading_date(stale, newest) == "2026-12-20"
 
 
 def test_the_predicted_star_count_is_never_negative():
