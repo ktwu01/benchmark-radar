@@ -891,10 +891,6 @@ benchmarks:
     metric: score
     direction: higher_is_better
     unit: percent
-  - benchmark_id: corpfin
-    metric: score
-    direction: higher_is_better
-    unit: percent
 
 results:
   - benchmark_id: harvey_lab
@@ -32833,7 +32829,9 @@ results:
   # DeepSeek-V4-Pro (and its base models' table), Kimi K3. Left out, with nothing
   # guessed: Qwen's Hypersim, SUNRGBD and Nuscene (no metric stated), Gemma 4's
   # CoVoST (no 31B score), Gemini 3.1 Pro's RE-Bench and Claude Opus 5's protein
-  # task (no number).
+  # task (no number), and Kimi K3's CorpFin v2 (71.6): the card cites it from
+  # Vals AI, and a row from a model card can only record a self-report, which
+  # would credit Moonshot with Vals AI's measurement.
   - benchmark_id: deepplanning
     instrument: deepplanning
     protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
@@ -33139,13 +33137,4 @@ results:
     source_id: moonshot_kimi_k3_model_card
     reported_at: 2026-07-27
     value: 60.1
-    read_from: html_text
-  - benchmark_id: corpfin
-    instrument: corpfin_v2
-    protocol: "reasoning=max, score cited from Vals AI"
-    model: Kimi K3
-    organization: Moonshot AI
-    source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-07-27
-    value: 71.6
     read_from: html_text
