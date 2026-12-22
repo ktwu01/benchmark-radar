@@ -802,6 +802,34 @@ def test_hugging_face_date_of_a_later_version_is_not_the_publication_date() -> N
     )
 
 
+def test_an_old_arxiv_number_listed_as_released_is_a_later_version() -> None:
+    # 2609.03203: version 1 is from September 2, but Radar first saw a later version.
+    days = {
+        "2026-09-04": [_paper("arXiv", "2609.04410", "2026-09-04T04:00:00Z")],
+        "2026-09-22": [
+            _paper("arXiv", "2609.03203", "2026-09-22T04:00:00Z"),
+            _paper("arXiv", "2609.22212", "2026-09-22T04:00:00Z"),
+        ],
+        # Listed again in another category: still no publication date.
+        "2026-09-23": [_paper("arXiv", "2609.03203", "2026-09-23T04:00:00Z")],
+    }
+    items = build_topic_radar(
+        _NO_BENCHMARKS,
+        _history(days),
+        catalog_anchors={},
+        directions=["agentic-coding"],
+        terms=["harness"],
+    )["radar_direction_not_assigned"]["items"]
+    assert {
+        item["source_id"]: (item["freshness"], item["published_at"], item["revised_at"])
+        for item in items
+    } == {
+        "2609.04410": ("newly_published", "2026-09-04T04:00:00Z", None),
+        "2609.03203": ("updated", "2026-09", "2026-09-22T04:00:00Z"),
+        "2609.22212": ("newly_published", "2026-09-22T04:00:00Z", None),
+    }
+
+
 def test_two_versions_in_one_snapshot_read_the_same_in_any_order() -> None:
     # As records 23638189 and 23646908 of one deposit did on 2026-10-25. The ids here
     # are not real, so the committed version map says nothing about them.
@@ -1227,6 +1255,21 @@ def test_a_direction_the_library_does_not_have_is_rejected(tmp_path: Path) -> No
         index_payload["library_taxonomy"] = taxonomy
         paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
         assert codes() == {"invalid_data"}
+
+
+@pytest.mark.parametrize(
+    "value", ["cybersecurity", {"categories": "cybersecurity"}, {"categories": [1]}, {}]
+)
+def test_a_malformed_direction_is_an_error_not_an_unclassified_record(
+    tmp_path: Path, value: object
+) -> None:
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    index_payload["benchmarks"][0]["library_direction"] = value
+    paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
+    for direction in ("cybersecurity", "unclassified"):
+        with pytest.raises(QueryError) as error:
+            QueryService(paths).search("benchmark", direction=direction)
+        assert error.value.code == "invalid_data"
 
 
 def test_a_detail_shard_of_another_benchmark_is_rejected(tmp_path: Path) -> None:

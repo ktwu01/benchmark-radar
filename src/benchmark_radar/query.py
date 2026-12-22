@@ -1146,6 +1146,14 @@ def _validate_index_record(record: dict[str, Any], *, position: int) -> None:
     for field in ("has_paper", "has_repo", "has_dataset", "has_size"):
         if not isinstance(record.get(field), bool):
             raise QueryError(f"{label} {field} must be a boolean", code="invalid_data")
+    direction = record.get("library_direction")
+    if direction is not None:
+        value = direction.get("categories") if isinstance(direction, dict) else None
+        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+            raise QueryError(
+                f"{label} library_direction categories must be an array of strings",
+                code="invalid_data",
+            )
 
 
 def _tokens(value: Any) -> tuple[str, ...]:

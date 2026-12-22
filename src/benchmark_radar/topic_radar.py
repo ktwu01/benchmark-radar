@@ -180,6 +180,10 @@ def _is_new_version(item: dict[str, Any], paper_published: str | None = None) ->
         return True
     if source in {"arXiv", "Hugging Face Papers"} and _is_after_month(item, _arxiv_month(item)):
         return True
+    # The feed can list a later version as "released" in the month of version 1.
+    if source == "arXiv" and (numbered_by := item.get("numbered_by")):
+        if _parse_iso_date(item.get("published_at")) - _ARXIV_ANNOUNCEMENT_LAG > numbered_by:
+            return True
     # Hugging Face gives some papers the date of a later version. For all 942
     # papers with one version from 2026-11-01 to 2026-12-21 it gave the first.
     if source == "Hugging Face Papers":
@@ -506,6 +510,30 @@ def _window_start(as_of_date: date, days: int) -> date:
     return as_of_date - timedelta(days=min(days - 1, (as_of_date - date.min).days))
 
 
+def _mark_arxiv_numbering(
+    items: Iterable[dict[str, Any]], tops: dict[str, dict[date, int]]
+) -> None:
+    """Set ``numbered_by``: the first day arXiv announced this paper's number or a higher one.
+
+    arXiv numbers the papers of a month in order, so the paper existed by then.
+    ``tops`` keeps the highest number per month and announcement day.
+    """
+    numbered: list[tuple[dict[str, Any], dict[date, int], int]] = []
+    for item in items:
+        published = item.get("published_at")
+        if item.get("source") != "arXiv" or not (paper := _arxiv_id(item)):
+            continue
+        if _date_basis("arXiv", published) != "arxiv_announcement":
+            continue
+        month, _, number = paper.partition(".")
+        top = tops.setdefault(month, {})
+        day = _parse_iso_date(published)
+        top[day] = max(top.get(day, 0), int(number))
+        numbered.append((item, top, int(number)))
+    for item, top, number in numbered:
+        item["numbered_by"] = min(day for day, highest in top.items() if highest >= number)
+
+
 def _radar_records(
     snapshots: Sequence[dict[str, Any]], *, window_start: date, version_map: VersionMap | None
 ) -> list[tuple[_RadarRecord, set[str]]]:
@@ -529,10 +557,12 @@ def _radar_records(
     records: dict[str, _RadarRecord] = {}
     # The earliest date per arXiv paper, from the sources that list preprints.
     papers: dict[str, str] = {}
+    arxiv_numbers: dict[str, dict[date, int]] = {}
     for snapshot in sorted(published_snapshots, key=lambda snap: str(snap.get("date") or "")):
         snap_date = _parse_iso_date(snapshot.get("date"))
         if snap_date is None:
             continue
+        _mark_arxiv_numbering(snapshot["evidence_items"], arxiv_numbers)
         sightings: dict[str, list[dict[str, Any]]] = {}
         for item in snapshot["evidence_items"]:
             sightings.setdefault(_radar_key(item), []).append(item)
