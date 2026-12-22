@@ -294,6 +294,7 @@ def fetch_agent_studies(
                 ),
                 default=None,
             )
+            published_basis = None if published else "activity"
             published = published or activity
             if published is None or activity is None:
                 continue
@@ -336,6 +337,7 @@ def fetch_agent_studies(
                 url=primary_url,
                 published_at=published,
                 updated_at=activity,
+                published_basis=published_basis,
                 summary=clean_card_text(str(row.get("summary") or "")),
                 event_kind="updated" if activity > published else "released",
                 authors=authors,
@@ -781,6 +783,7 @@ def fetch_huggingface(config: dict[str, Any], since: datetime, limit: int) -> li
                     url=f"https://huggingface.co/{kind}/{item_id}",
                     published_at=created or changed,
                     updated_at=changed,
+                    published_basis=None if created else "activity",
                     # Never synthesize prose here: `score_item` reads `summary`,
                     # so a template would let the pipeline score itself on its
                     # own words. "" means the repo shipped no card.
@@ -910,6 +913,7 @@ def fetch_github(config: dict[str, Any], since: datetime, limit: int) -> list[Ra
                     url=row["html_url"],
                     published_at=created or changed,
                     updated_at=changed,
+                    published_basis=None if created else "activity",
                     summary=github_summary(row),
                     event_kind=(
                         "released" if created is not None and created >= since else "updated"

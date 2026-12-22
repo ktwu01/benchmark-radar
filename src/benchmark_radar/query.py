@@ -9,7 +9,7 @@ import math
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -1126,7 +1126,9 @@ def _trace_export_contains(root: Path, benchmark_id: str) -> dict[str, dict[str,
     return found
 
 
-def _validate_index_record(record: dict[str, Any], *, position: int) -> None:
+def _validate_index_record(
+    record: dict[str, Any], *, position: int, directions: Mapping[str, Any]
+) -> None:
     label = f"benchmark index record {position}"
     for field in ("key", "slug", "name", "source"):
         if not isinstance(record.get(field), str) or not record[field].strip():
@@ -1148,10 +1150,18 @@ def _validate_index_record(record: dict[str, Any], *, position: int) -> None:
             raise QueryError(f"{label} {field} must be a boolean", code="invalid_data")
     direction = record.get("library_direction")
     if direction is not None:
+        # A record without a direction has none at all, so an empty one is an error.
         value = direction.get("categories") if isinstance(direction, dict) else None
-        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        if not isinstance(value, list) or not value:
             raise QueryError(
-                f"{label} library_direction categories must be an array of strings",
+                f"{label} library_direction categories must be a non-empty array",
+                code="invalid_data",
+            )
+        if not all(
+            isinstance(item, str) and (not directions or item in directions) for item in value
+        ):
+            raise QueryError(
+                f"{label} library_direction names a direction outside the Library taxonomy",
                 code="invalid_data",
             )
 
@@ -1204,8 +1214,8 @@ def _matches_filter(record: dict[str, Any], filters: dict[str, Any]) -> bool:
             return False
         wanted = _filter_value(direction)
         # The Library lists a record without a direction as "unclassified".
-        categories = (record.get("library_direction") or {}).get("categories") or ["unclassified"]
-        if wanted not in {_filter_value(value) for value in categories}:
+        assigned = record.get("library_direction") or {"categories": ["unclassified"]}
+        if wanted not in {_filter_value(value) for value in assigned["categories"]}:
             return False
     return True
 
@@ -1584,8 +1594,9 @@ class QueryService:
                     "benchmark index count does not match its records",
                     code="invalid_data",
                 )
+            directions = taxonomy_directions(index)
             for position, record in enumerate(records):
-                _validate_index_record(record, position=position)
+                _validate_index_record(record, position=position, directions=directions)
             keys = [record["key"] for record in records]
             slugs = [record["slug"] for record in records]
             if len(keys) != len(set(keys)) or len(slugs) != len(set(slugs)):

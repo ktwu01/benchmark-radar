@@ -48,6 +48,9 @@ DEFAULT_LIMIT = 50
 RADAR_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 _ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
 _ARXIV_ANCHOR_RE = re.compile(r"^arxiv:(\d{2})(\d{2})\.")
+_ARXIV_DOI_RE = re.compile(
+    r"https?://(?:dx\.)?doi\.org/10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE
+)
 _LATER_ARXIV_VERSION_RE = re.compile(r"arxiv\.org/abs/\d{4}\.\d{4,5}v(?!1$)\d+$")
 # Sources whose records are papers, so an arXiv link on one is the paper itself.
 _PAPER_SOURCES = frozenset(
@@ -249,8 +252,9 @@ def _publication_date(item: dict[str, Any]) -> str | None:
     # Until 2026-08-26 these two stored the last change here, and no updated_at.
     if source in {"GitHub", "Hugging Face"} and not item.get("updated_at"):
         return None
-    # A deposit dated by its creation, as its own date was unusable (#1016).
-    if str(item.get("published_basis") or "").strip().casefold() == "created":
+    # Dated by its creation, as its own date was unusable (#1016), or by its
+    # latest activity, as the source gave no publication date.
+    if str(item.get("published_basis") or "").strip().casefold() in {"created", "activity"}:
         return None
     if _is_later_deposit_version(item):
         return None
@@ -328,12 +332,39 @@ def _catalog_text(record: dict[str, Any]) -> str:
     return " ".join(part for part in parts if part)
 
 
+def _anchor(url: str) -> str | None:
+    """The artifact a link names. arXiv also registers a DOI for each paper."""
+    if match := _ARXIV_DOI_RE.match(url.strip()):
+        return f"arxiv:{match.group(1)}"
+    return artifact_identifier(url)
+
+
 def _anchors(urls: Iterable[Any]) -> set[str]:
-    return {anchor for url in urls if url and (anchor := artifact_identifier(str(url)))}
+    return {anchor for url in urls if url and (anchor := _anchor(str(url)))}
+
+
+def _page_anchor(url: Any) -> set[str]:
+    """The exact page a link opens, for benchmarks published on a site of their own."""
+    # Imported here, as in removed_records: the pipeline imports the build modules.
+    from .pipeline import canonical_url
+
+    text = str(url or "")
+    if not text.startswith(("https://", "http://")):
+        return set()
+    return {f"page:{canonical_url(text).partition('://')[2].removeprefix('www.')}"}
 
 
 def _radar_anchors(item: dict[str, Any]) -> set[str]:
     return _anchors([item.get("url"), *(item.get("artifact_urls") or [])])
+
+
+def _match_anchors(item: dict[str, Any]) -> set[str]:
+    """What can tie a Radar record to a benchmark: its artifacts and its own page.
+
+    The other pages it links are left out, because two benchmarks can share a
+    project page.
+    """
+    return _radar_anchors(item) | _page_anchor(item.get("url"))
 
 
 def _in_directions(record: dict[str, Any], directions: set[str]) -> bool:
@@ -362,13 +393,12 @@ def load_catalog_anchors(
             raise ValueError(
                 f"detail shard {record['slug']}.json does not match catalog key {record['key']}"
             )
-        anchors[str(record["key"])] = _anchors(
-            [
-                record.get("source_url"),
-                (record.get("released_reference") or {}).get("source_url"),
-                *(artifact.get("url") for artifact in detail.get("artifacts") or []),
-            ]
-        )
+        links = [
+            record.get("source_url"),
+            (record.get("released_reference") or {}).get("source_url"),
+            *(artifact.get("url") for artifact in detail.get("artifacts") or []),
+        ]
+        anchors[str(record["key"])] = _anchors(links).union(*map(_page_anchor, links))
         # Already in anchor form: "gh:owner/repo", or several joined by commas.
         repositories = (record.get("attention_signals") or {}).get("repository")
         anchors[str(record["key"])].update(repositories.split(",") if repositories else ())
@@ -592,7 +622,7 @@ def _radar_records(
             known = papers.get(_arxiv_id(record.item))
             record.published_at = _earliest_publication([], record.published_at, known)
     return [
-        (record, _radar_anchors(record.item))
+        (record, _match_anchors(record.item))
         for record in records.values()
         if _parse_iso_date(record.event_date) >= window_start
     ]

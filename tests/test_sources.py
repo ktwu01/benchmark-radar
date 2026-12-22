@@ -169,7 +169,7 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
                     "id": "beta",
                     "name": "BetaBench",
                     "summary": "A second benchmark without external source URLs.",
-                    "publishDate": "2026-07-03",
+                    "publishDate": None,
                     "updated": "2026-07-04",
                     "sources": [],
                     "authors": [{"name": "B. Researcher", "affiliations": ["Other U"]}],
@@ -215,6 +215,12 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
     beta = by_id["benchmarks:beta"]
     assert beta.url == "https://agentstudies.org/studies/benchmarks/?record=beta"
     assert beta.artifact_urls == []
+    # Without a publication date the latest activity stands in, and says so.
+    assert (beta.published_at, beta.published_basis) == (
+        datetime(2026, 7, 4, tzinfo=UTC),
+        "activity",
+    )
+    assert alpha.published_basis is None
 
     # Distinct primary URLs and keeping secondary citations out of artifact_urls
     # ensure records from the same study or citing each other never collapse.

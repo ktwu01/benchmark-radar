@@ -660,6 +660,22 @@ def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
             "2026-12-05",
             id="doi-registration-of-an-arxiv-paper",
         ),
+        pytest.param(  # AgentRE-Bench: Agent Studies gives an update, but no publication.
+            {
+                "source": "Agent Studies",
+                "source_id": "cybersecurity-agent-benchmarks:agentre-bench",
+                "title": "Harness benchmark",
+                "url": "https://github.com/agentrebench/agentre-bench",
+                "event_kind": "released",
+                "published_at": "2026-12-04T00:00:00Z",
+                "published_basis": "activity",
+                "updated_at": "2026-12-04T00:00:00Z",
+            },
+            "date_unverified",
+            None,
+            "2026-12-05",
+            id="activity-in-place-of-a-publication-date",
+        ),
         pytest.param(  # The journal version of a paper that is a year older.
             _paper("Semantic Scholar", "2512.01234", "2026-12-04T00:00:00Z"),
             "older_newly_added",
@@ -972,6 +988,47 @@ def test_radar_update_matches_a_repository_only_the_attention_signals_name(tmp_p
     record["attention_signals"] = {"repository": "gh:example/other,gh:example/undated-sec"}
     paths.index.write_text(json.dumps(index_payload), encoding="utf-8")
     assert matched() == [[key]]
+
+
+@pytest.mark.parametrize(
+    ("source", "observed", "declared"),
+    [
+        (  # VideoArgus: OpenAlex links the paper only by arXiv's DOI.
+            "OpenAlex",
+            "https://doi.org/10.48550/arxiv.2608.05485",
+            "https://arxiv.org/abs/2608.05485v2",
+        ),
+        (  # CyberStrike: the benchmark is published on a page of its own.
+            "Agent Studies",
+            "https://www.turing.com/blog/cyberstrike-cybersecurity-benchmark-ai-agents/",
+            "https://turing.com/blog/cyberstrike-cybersecurity-benchmark-ai-agents",
+        ),
+    ],
+)
+def test_radar_update_matches_the_same_paper_or_page(
+    tmp_path: Path, source: str, observed: str, declared: str
+) -> None:
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    record = index_payload["benchmarks"][0]
+    record["source_url"] = declared
+    items = [
+        {**_paper(source, name, "2026-12-20T00:00:00Z"), "url": url, "artifact_urls": links}
+        for name, url, links in (
+            ("same", observed, []),
+            # A page that the record only links is not its own.
+            ("links-it", "https://example.org/other", [observed.replace("doi.org", "x.org")]),
+        )
+    ]
+    result = build_topic_radar(
+        index_payload,
+        _history({"2026-12-20": items}),
+        catalog_anchors=_anchors(paths, index_payload),
+        directions=["cybersecurity"],
+    )
+    assert [
+        (item["source_id"], item["matched_catalog_keys"])
+        for item in result["radar_updates"]["items"]
+    ] == [("same", [record["key"]])]
 
 
 def test_every_match_is_retrievable_past_two_hundred(tmp_path: Path) -> None:
@@ -1290,7 +1347,15 @@ def test_a_direction_the_library_does_not_have_is_rejected(tmp_path: Path) -> No
 
 
 @pytest.mark.parametrize(
-    "value", ["cybersecurity", {"categories": "cybersecurity"}, {"categories": [1]}, {}]
+    "value",
+    [
+        "cybersecurity",
+        {},
+        {"categories": "cybersecurity"},
+        {"categories": [1]},
+        {"primary": "cybersecurity", "categories": []},
+        {"categories": ["cyber"]},
+    ],
 )
 def test_a_malformed_direction_is_an_error_not_an_unclassified_record(
     tmp_path: Path, value: object
