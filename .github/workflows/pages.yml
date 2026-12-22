@@ -397,7 +397,8 @@ jobs:
   # the rolling radar-archive release. The asset keeps its name, so
   # releases/download/radar-archive/radar.json.gz is a permanent link
   # (site/index.html, site/llms.txt). It runs after the deploy and nothing
-  # waits on it: a failed upload leaves the previous asset in place.
+  # waits on it: a failed upload leaves the previous asset in place, which
+  # matters because Pages no longer carries a copy of radar.json.
   publish-radar-archive:
     needs: deploy-complete
     if: >-
@@ -434,25 +435,45 @@ jobs:
               --title "Benchmark Radar full corpus" \
               --notes "The complete daily corpus (radar.json), gzip-compressed and replaced on every deploy. Check it with: sha256sum --check radar.json.gz.sha256"
           fi
-          published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
-          # Each file is compared with its own published digest and replaced
-          # on its own, the archive first. If an upload fails, --clobber has
-          # already removed that asset, so a rerun finds it missing and
-          # uploads just that file: a checksum lost after a good archive
-          # upload is repaired rather than skipped.
+          assets() { gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets; }
+          # The value of field $2 for the uploaded asset named $1, or nothing.
+          field() {
+            jq -r --arg name "$1" --arg field "$2" \
+              '.assets[] | select(.name == $name and .state == "uploaded") | .[$field]' \
+              <<< "$(assets)"
+          }
+          staging="$(mktemp -d)"
+          # Each file is compared with its own published digest and replaced on
+          # its own, the archive first. A replacement never removes the live
+          # asset before its successor is uploaded: the new file goes up as
+          # <name>.next (--clobber only replaces a .next a failed run left), and
+          # only then is the old asset deleted and the .next renamed into its
+          # place, two small API calls. A failed upload, the likely failure for a
+          # large file, leaves the live asset and its link untouched; a rerun
+          # finds the digest still differs and tries again.
           for name in radar.json.gz radar.json.gz.sha256; do
             digest="sha256:$(sha256sum "radar-archive/$name" | cut -d ' ' -f1)"
-            current="$(
-              jq -r --arg name "$name" \
-                '.assets[] | select(.name == $name and .state == "uploaded") | .digest' \
-                <<< "$published"
-            )"
-            if [[ "$current" == "$digest" ]]; then
+            if [[ "$(field "$name" digest)" == "$digest" ]]; then
               echo "$name is already current"
-            else
-              gh release upload "$tag" "radar-archive/$name" \
-                --repo "$GITHUB_REPOSITORY" --clobber
+              continue
             fi
+            cp "radar-archive/$name" "$staging/$name.next"
+            gh release upload "$tag" "$staging/$name.next" \
+              --repo "$GITHUB_REPOSITORY" --clobber
+            next="$(field "$name.next" apiUrl)"
+            if [[ -n "$(field "$name" apiUrl)" ]]; then
+              gh release delete-asset "$tag" "$name" --repo "$GITHUB_REPOSITORY" --yes
+            fi
+            for attempt in 1 2 3; do
+              gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/assets/${next##*/}" \
+                -f name="$name" >/dev/null && break
+              if (( attempt == 3 )); then
+                echo "::error::$name.next was uploaded but not renamed to $name" >&2
+                exit 1
+              fi
+              sleep 5
+            done
+            echo "Published $name"
           done
 
   # Issue #671: archive the cards the build drew to the `cards` branch of
