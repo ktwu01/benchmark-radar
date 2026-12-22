@@ -562,6 +562,38 @@ def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
             "2026-12-05",
             id="hugging-face-papers-revision",
         ),
+        pytest.param(  # GoodCodeBench: listed as version 2, with both dates.
+            _paper(
+                "XBsleepy",
+                "2612.07307",
+                "2026-12-03T00:00:00Z",
+                url="https://arxiv.org/abs/2612.07307v2",
+                updated_at="2026-12-04T00:00:00Z",
+            ),
+            "updated",
+            "2026-12-03T00:00:00Z",
+            "2026-12-05",
+            id="xbsleepy-second-version",
+        ),
+        pytest.param(
+            _paper(
+                "XBsleepy",
+                "2612.07307",
+                "2026-12-03T00:00:00Z",
+                url="https://arxiv.org/abs/2612.07307v1",
+            ),
+            "newly_published",
+            "2026-12-03T00:00:00Z",
+            "2026-12-05",
+            id="xbsleepy-first-version",
+        ),
+        pytest.param(  # DataCite's own date is the DOI registration.
+            _paper("DataCite", "2611.27106", "2026-11-23T00:00:00Z"),
+            "newly_published",
+            "2026-11",
+            "2026-12-05",
+            id="doi-registration-of-an-arxiv-paper",
+        ),
         pytest.param(  # The journal version of a paper that is a year older.
             _paper("Semantic Scholar", "2512.01234", "2026-12-04T00:00:00Z"),
             "older_newly_added",

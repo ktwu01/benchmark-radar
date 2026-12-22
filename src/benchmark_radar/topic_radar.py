@@ -48,6 +48,7 @@ DEFAULT_LIMIT = 50
 RADAR_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 _ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
 _ARXIV_ANCHOR_RE = re.compile(r"^arxiv:(\d{2})(\d{2})\.")
+_LATER_ARXIV_VERSION_RE = re.compile(r"arxiv\.org/abs/\d{4}\.\d{4,5}v(?!1$)\d+$")
 # Sources whose records are papers, so an arXiv link on one is the paper itself.
 _PAPER_SOURCES = frozenset(
     {"arXiv", "DataCite", "Hugging Face Papers", "OpenAlex", "Semantic Scholar", "XBsleepy"}
@@ -177,8 +178,11 @@ def _is_new_version(item: dict[str, Any]) -> bool:
     source = item.get("source")
     if source == "arXiv" and item.get("event_kind") == "updated":
         return True
-    if source in {"arXiv", "Hugging Face Papers"}:
-        return _is_after_month(item, _arxiv_month(item))
+    if source in {"arXiv", "Hugging Face Papers"} and _is_after_month(item, _arxiv_month(item)):
+        return True
+    # XBsleepy links the version it lists, such as 2612.07307v2.
+    if _LATER_ARXIV_VERSION_RE.search(str(item.get("url") or "")):
+        return True
     return _is_later_deposit_version(item)
 
 
@@ -189,7 +193,9 @@ def _publication_date(item: dict[str, Any]) -> str | None:
     """
     source = item.get("source")
     month = _arxiv_month(item)
-    if month and (_is_after_month(item, month) or _is_new_version(item)):
+    if month and _is_after_month(item, month):
+        return month
+    if source in {"arXiv", "Hugging Face Papers"} and _is_new_version(item):
         return month
     # DataCite's date is when the DOI was registered.
     if source == "DataCite":
@@ -203,7 +209,7 @@ def _publication_date(item: dict[str, Any]) -> str | None:
     # A deposit dated by its creation, as its own date was unusable (#1016).
     if str(item.get("published_basis") or "").strip().casefold() == "created":
         return None
-    if _is_new_version(item):
+    if _is_later_deposit_version(item):
         return None
     return item.get("published_at") if _parse_iso_date(item.get("published_at")) else None
 
