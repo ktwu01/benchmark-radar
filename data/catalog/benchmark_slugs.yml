@@ -2479,6 +2479,7 @@ benchmarks:
   evalscope:crosssum_in: crosssum-in
   evalscope:cvtg_2k: cvtg-2k-3
   evalscope:cybench: cybench-unguided
+  evalscope:data_collection: data-collection
   evalscope:deep_swe: deepswe-4
   evalscope:deepsearchqa: deepsearchqa-4
   evalscope:docmath: docmath
@@ -2504,6 +2505,14 @@ benchmarks:
   evalscope:gdpval: gdpval-3
   evalscope:gedit: gedit-bench
   evalscope:genai_bench: genai-bench-3
+  evalscope:general_arena: generalarena
+  evalscope:general_decision: general-decision
+  evalscope:general_fc: general-functioncalling
+  evalscope:general_mcq: general-mcq
+  evalscope:general_qa: general-qa
+  evalscope:general_t2i: general-t2i
+  evalscope:general_vmcq: general-vmcq
+  evalscope:general_vqa: general-vqa
   evalscope:genia_ner: genianer
   evalscope:global_mmlu: global-mmlu-4
   evalscope:global_mmlu_lite: global-mmlu-lite-2

@@ -3,7 +3,7 @@
 The committed CSV must be exactly what scripts/reshape_evalscope.py makes from
 the committed export, so no row is edited by hand; the registry entry must pin
 it; each record must keep EvalScope's own name, description and source file;
-and only the adapters EvalScope tags Custom may be left out.
+and every entry is a record, the adapters EvalScope tags Custom flagged as such.
 """
 
 from __future__ import annotations
@@ -61,19 +61,21 @@ def test_the_registry_pins_the_csv_and_its_count():
     (entry,) = [item for item in registry["snapshots"] if item["id"] == SNAPSHOT_ID]
     assert entry["benchmark_sha256"] == hashlib.sha256(CSV.read_bytes()).hexdigest()
     export = _export()
-    assert export["benchmark_count"] == len(export["benchmarks"])
-    custom = [b for b in export["benchmarks"] if "Custom" in (b.get("tags") or [])]
-    assert entry["benchmark_count"] == export["benchmark_count"] - len(custom)
+    assert entry["benchmark_count"] == export["benchmark_count"] == len(export["benchmarks"])
     # EvalScope's licence travels with the export it covers.
     assert "Apache License" in (EXPORT.parent / "LICENSE.txt").read_text(encoding="utf-8")
 
 
-def test_only_the_adapters_evalscope_tags_custom_are_left_out():
+def test_every_entry_is_a_record_and_custom_adapters_say_so():
+    # principle.md: an evaluation tool is never filtered out. EvalScope's
+    # Custom adapters run a user's own data, so they are flagged, not dropped.
     export = _export()["benchmarks"]
     records = _records()
-    left_out = {b["name"] for b in export} - set(records)
-    assert left_out == {b["name"] for b in export if "Custom" in (b.get("tags") or [])}
-    assert left_out  # the rule is exercised, not vacuous
+    assert set(records) == {b["name"] for b in export}
+    custom = {b["name"] for b in export if "Custom" in (b.get("tags") or [])}
+    assert custom  # the flag is exercised, not vacuous
+    for name, record in records.items():
+        assert record["source_metadata"]["evalscope"]["custom_adapter"] is (name in custom)
 
 
 def test_every_benchmark_links_its_metadata_file_at_the_pinned_commit():
@@ -132,6 +134,10 @@ def test_links_go_to_the_column_they_are():
         "https://huggingface.co/"
     )
     assert links("", "https://hub.harborframework.com/datasets/x/y/latest")["project_url"]
+    # A link straight to a PDF is a paper on any host.
+    pdf = "https://storage.googleapis.com/deepmind-media/x/paper.pdf"
+    assert links(pdf, "google/deepsearchqa")["paper_url"] == pdf
+    assert links("https://www.2077ai.com/kina", "")["project_url"]
     # A bare name that is no ModelScope owner/name id is not a dataset link.
     assert links("", "skillsbench")["dataset_url"] == ""
 

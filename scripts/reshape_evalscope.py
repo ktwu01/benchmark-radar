@@ -13,10 +13,11 @@ EvalScope name (`evalscope:logic_vista`). A name another source also records
 (MMLU, GSM8K, ScreenSpot-Pro) stays a separate record; joining records is a
 reviewed identity decision, never a name match.
 
-Adapters EvalScope itself tags `Custom` (General-MCQ, General-QA, General-VQA
-and the rest) run a user's own data and name no benchmark, so they get no
-row. They stay in the committed export, and CUSTOM_TAG is the only rule that
-leaves an entry out.
+Every entry is a record. Those EvalScope itself tags `Custom` (General-MCQ,
+General-QA, General-VQA and the rest) are adapters that run a user's own data;
+they stay in the catalog as the evaluation tools they are, and say so in their
+metadata (`custom_adapter`), so a reader can tell them from a fixed benchmark
+without any record being left out.
 
 WHAT EACH COLUMN READS
 
@@ -28,7 +29,8 @@ WHAT EACH COLUMN READS
     modality        audio for an Audio-tagged benchmark, image for a text-to-
                     image (aigc) one, multimodal for a vision-language one,
                     otherwise text
-    paper_url       EvalScope's paper link when it is a paper
+    paper_url       EvalScope's paper link when it is a paper: a paper host,
+                    or a link straight to a PDF on any host
     repo_url        a GitHub link from the paper or dataset field
     dataset_url     the dataset: a ModelScope id ("evalscope/LogicVista") as
                     its modelscope.cn page, or a Hugging Face dataset URL
@@ -94,7 +96,7 @@ def links(paper_url: str | None, dataset_id: str | None) -> dict[str, str]:
     def place(url: str) -> None:
         parts = urlsplit(url)
         host = (parts.hostname or "").removeprefix("www.")
-        if host in PAPER_HOSTS:
+        if host in PAPER_HOSTS or parts.path.lower().endswith(".pdf"):
             found["paper_url"] = found["paper_url"] or url
         elif host == "github.com":
             found["repo_url"] = found["repo_url"] or url
@@ -143,6 +145,7 @@ def row(benchmark: dict, version: str) -> dict[str, str]:
         "metrics": benchmark.get("metrics") or [],
         "subset_count": len(benchmark.get("subset_list") or []),
         "dataset_id": benchmark.get("dataset_id"),
+        "custom_adapter": CUSTOM_TAG in tags,
     }
     canonical = json.dumps(benchmark, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return {
@@ -164,11 +167,7 @@ def reshape(export: Path = EXPORT) -> list[dict[str, str]]:
     benchmarks = document["benchmarks"]
     if len(benchmarks) != document["benchmark_count"]:
         raise SystemExit(f"{export}: {len(benchmarks)} benchmarks, header says otherwise")
-    return [
-        row(benchmark, document["version"])
-        for benchmark in benchmarks
-        if CUSTOM_TAG not in (benchmark.get("tags") or [])
-    ]
+    return [row(benchmark, document["version"]) for benchmark in benchmarks]
 
 
 def main() -> None:

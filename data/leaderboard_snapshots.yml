@@ -496,13 +496,13 @@ snapshots:
       from its category, its paper, its dataset (a ModelScope id as its
       modelscope.cn page) and its metadata file in the tagged commit as the
       source link. The 9 entries EvalScope tags Custom, adapters that run a
-      user's own data (General-MCQ, General-QA and the like), name no
-      benchmark and get no record; they stay in the export. Names other
-      sources also record are not merged. The registry carries no scores and
+      user's own data (General-MCQ, General-QA and the like), are records too
+      and say so in their metadata. Names other sources also record are not
+      merged. The registry carries no scores and
       no release dates, so neither is published.
     benchmark_file: leaderboard_snapshots/evalscope_benchmarks_2026-12-21.csv
-    benchmark_sha256: b2589c78cc9e046637feccedee63aaec7b098f33688d574c5d5e39ae00e87f29
-    benchmark_count: 306
+    benchmark_sha256: fda74e038c47c952368d9d1a50640faf4ae23488531446e545f0e202575bc8ab
+    benchmark_count: 315
     score_series_policy: observed_only
     benchmark_columns:
       benchmark_id: benchmark_id
