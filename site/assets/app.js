@@ -294,7 +294,7 @@ function applyStaticI18n() {
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     if (node.dataset.i18nEn === undefined) {
       node.dataset.i18nEn = node.textContent;
-      if (node.querySelector("a,strong,em,code")) {
+      if (node.childElementCount > 0 && node.querySelector("a,strong,em,code")) {
         staticI18nMarkup.set(node, node.cloneNode(true));
       }
     }
@@ -638,6 +638,7 @@ const I18N = {
     Leaderboard: "排行榜",
     Trends: "趋势",
     Trend: "趋势",
+    Fusion: "融合",
     Explore: "探索",
     Blog: "博客",
     "Bench Book": "评测书",
@@ -810,6 +811,7 @@ const I18N = {
     "Search benchmarks, tasks, domains…": "搜索benchmark、任务、领域…",
     "{n} benchmarks": "{n} 个benchmark",
     "Model reports": "模型报告",
+    "arXiv/GitHub/HF index (snapshot)": "arXiv/GitHub/HF 索引（快照）",
     "No benchmark in this registry has a score read from a document yet.": "此登记册中还没有任何benchmark有从文档中读到的分数。",
     "What would it take to chart best score against lowest cost?":
       "要把最高分数和最低成本画在一张图上,还差什么?",
@@ -1792,7 +1794,13 @@ function applyDashboardData(data, requestSequence) {
       ? state.trendsDataLoaded || isTrendsPayload
       : isTrendsPayload;
   if (payloadHasObservations(data)) {
-    state.observations = null;
+    const keepSearchObservations =
+      previousRevision === nextRevision
+      && state.searchData
+      && state.observationsSource === state.searchData;
+    if (!keepSearchObservations) {
+      state.observations = null;
+    }
   }
   return true;
 }
@@ -2093,9 +2101,18 @@ function replaceChildren(target, children) {
 function formatDate(value, options = { dateStyle: "long" }) {
   if (!value) return t("Unknown");
   const withTime = value.length === 10 ? `${value}T00:00:00Z` : value;
-  return new Intl.DateTimeFormat(getLang() === "zh" ? "zh" : "en", { timeZone: "UTC", ...options }).format(
-    new Date(withTime),
-  );
+  const locale = getLang() === "zh" ? "zh" : "en";
+  const cache = formatDate._formatters || (formatDate._formatters = new Map());
+  const optionKeys = Object.keys(options);
+  const key = optionKeys.length === 1 && optionKeys[0] === "dateStyle"
+    ? `${locale}\u0000${options.dateStyle}`
+    : `${locale}\u0000${JSON.stringify(options)}`;
+  let formatter = cache.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...options });
+    cache.set(key, formatter);
+  }
+  return formatter.format(new Date(withTime));
 }
 
 function shorten(value, max = 190) {
@@ -2184,7 +2201,10 @@ function readUrl() {
   state.lq = params.get("lq") || "";
   state.lrq = params.get("lrq") || "";
   state.ldomain = params.get("ldomain") || "";
+  // The filter's value is the printed name, so a link shared before this source
+  // was renamed (#1661) still selects it.
   state.lorg = params.get("lorg") || "";
+  if (state.lorg === "Claire Radar") state.lorg = CATALOG_SOURCE_META.claire_radar.name;
   state.lera = params.get("lera") || "";
   state.lwindow = LATEST_WINDOWS.includes(params.get("lwindow")) ? params.get("lwindow") : "";
   state.lscore = scoreCutoff(params.get("lscore"));
@@ -2379,6 +2399,7 @@ function writeUrl(mode = "replace") {
     window.history.pushState(historyState, "", url);
     return;
   }
+  if (url === current && !historyState && !previousUtility) return;
   window.history.replaceState(historyState, "", url);
 }
 
@@ -3677,18 +3698,39 @@ function validTodayDate() {
 
 function renderTodayDateOptions() {
   if (!state.data) return;
+  const select = byId("today-date");
+  const dates = state.data.facets.dates;
+  const currentLang = getLang();
+  const prev = renderTodayDateOptions._last;
+  if (
+    prev &&
+    prev.select === select &&
+    prev.dates === dates &&
+    prev.datesLength === dates.length &&
+    prev.lang === currentLang &&
+    (select.options?.length ?? select.children?.length ?? 0) > 0
+  ) {
+    select.value = state.todayDate;
+    return;
+  }
   replaceChildren(
-    byId("today-date"),
+    select,
     [
       option("all", t("All dates"), state.todayDate === "all"),
       option("30d", t("Past 30 days"), state.todayDate === "30d"),
       option("60d", t("Past 60 days"), state.todayDate === "60d"),
       option("90d", t("Past 90 days"), state.todayDate === "90d"),
-      ...[...state.data.facets.dates].reverse().map((date) =>
+      ...[...dates].reverse().map((date) =>
         option(date, formatDate(date, { dateStyle: "medium" }), date === state.todayDate),
       ),
     ],
   );
+  renderTodayDateOptions._last = {
+    select,
+    dates,
+    datesLength: dates.length,
+    lang: currentLang,
+  };
 }
 
 // The search box reads the daily feed: titles, summaries and source names of
@@ -3959,9 +4001,10 @@ function renderToday({ resultsOnly = false } = {}) {
   // and the order. The raw total repeated what the breakdown already adds up
   // to, and the attention noun lost its verb now that it stands beside
   // "normal" instead of a sentence.
-  const evidenceCount = observations.filter(
-    (item) => item.observation_kind === "evidence",
-  ).length;
+  let evidenceCount = 0;
+  for (let i = 0; i < observations.length; i += 1) {
+    if (observations[i].observation_kind === "evidence") evidenceCount += 1;
+  }
   const attentionCount = observations.length - evidenceCount;
   byId("today-breakdown").textContent =
     `${evidenceCount} ${t("normal")} · ${attentionCount} ${t("attention")}`;
@@ -4706,8 +4749,15 @@ function releaseAgeHours(item) {
   const released = item.published_at || item.updated_at;
   const reference = item.snapshot_generated_at;
   if (!released || !reference) return Number.POSITIVE_INFINITY;
-  const hours = (new Date(reference).getTime() - new Date(released).getTime()) / 3_600_000;
-  return Number.isFinite(hours) ? Math.max(0, hours) : Number.POSITIVE_INFINITY;
+  const cache = releaseAgeHours._cache || (releaseAgeHours._cache = new WeakMap());
+  const cached = cache.get(item);
+  if (cached && cached.released === released && cached.reference === reference) {
+    return cached.hours;
+  }
+  const hours = (Date.parse(reference) - Date.parse(released)) / 3_600_000;
+  const result = Number.isFinite(hours) ? Math.max(0, hours) : Number.POSITIVE_INFINITY;
+  cache.set(item, { released, reference, hours: result });
+  return result;
 }
 
 const RELEASE_FRESH_HOURS = 24;
@@ -4804,7 +4854,7 @@ function allObservations() {
 
 function sortObservations(observations) {
   return observations.sort((a, b) => {
-    const dateOrder = String(b.snapshot_date).localeCompare(String(a.snapshot_date));
+    const dateOrder = compareCodeUnits(String(b.snapshot_date), String(a.snapshot_date));
     if (dateOrder) return dateOrder;
     // A release outranks every non-release from the same day, whatever the
     // priority score says, and a fresher release outranks an older one.
@@ -4825,7 +4875,7 @@ function sortObservations(observations) {
     // Attention rows carry no priority, so within a day they order by the
     // event timestamp the row displays, keeping the visible order consistent
     // with the "Sort: Date ↓" caption.
-    const timeOrder = String(eventTimestamp(b)).localeCompare(String(eventTimestamp(a)));
+    const timeOrder = compareCodeUnits(String(eventTimestamp(b)), String(eventTimestamp(a)));
     if (timeOrder) return timeOrder;
     // Rows that tie on everything above would otherwise keep their input
     // order, which differs between radar.json and radar-search.json, so the
@@ -4885,42 +4935,96 @@ function populateSelect(target, values, label, selected) {
 }
 
 function syncFilters() {
-  const observations = allObservations();
-  populateSelect(
-    byId("kind-filter"),
-    state.data.facets.kinds,
-    "kinds",
-    state.kind,
-  );
-  populateSelect(
-    byId("category-filter"),
-    [...new Set(observations.flatMap((item) => shownCategories(item.categories)))].sort(),
-    "categories",
-    state.category,
-  );
-  populateSelect(
-    byId("source-filter"),
-    [...new Set(observations.map((item) => item.source))].sort(),
-    "sources",
-    state.source,
-  );
-  populateSelect(
-    byId("organization-filter"),
-    [
-      ...new Set(
-        observations.flatMap((item) => item.organizations || []),
-      ),
-    ].sort(),
-    "organizations",
-    state.organization,
-  );
-  populateSelect(
-    byId("event-filter"),
-    [...new Set(observations.map((item) => item.event_kind))].sort(),
-    "events",
-    state.event,
-  );
+  const drawer = byId("filters-drawer");
+  const drawerOpen = drawer ? !drawer.hidden : true;
+  const kindEl = byId("kind-filter");
+  const categoryEl = byId("category-filter");
+  const sourceEl = byId("source-filter");
+  const orgEl = byId("organization-filter");
+  const eventEl = byId("event-filter");
   byId("search-filter").value = state.q;
+  // The secondary filter drawer starts collapsed; populating 17k+ <option>
+  // nodes into #organization-filter while hidden bloats the DOM and slows
+  // every style recalculation and tab/language switch (#953). Keep only the
+  // active value in each closed <select> so .value reads back identically,
+  // and populate the full option lists when the drawer opens.
+  if (!drawerOpen) {
+    const ensureClosedSelect = (select, label, selected) => {
+      if (!select) return;
+      const expected = selected ? 2 : 1;
+      const optionCount = select.options?.length ?? select.children?.length ?? 0;
+      if (optionCount === expected && select.value === selected) return;
+      populateSelect(select, selected ? [selected] : [], label, selected);
+    };
+    ensureClosedSelect(kindEl, "kinds", state.kind);
+    ensureClosedSelect(categoryEl, "categories", state.category);
+    ensureClosedSelect(sourceEl, "sources", state.source);
+    ensureClosedSelect(orgEl, "organizations", state.organization);
+    ensureClosedSelect(eventEl, "events", state.event);
+    syncFilters._last = null;
+    return;
+  }
+  const observations = allObservations();
+  const kinds = state.data.facets.kinds;
+  const prev = syncFilters._last;
+  if (
+    prev &&
+    prev.observations === observations &&
+    prev.observationsLength === observations.length &&
+    prev.kinds === kinds &&
+    prev.kindEl === kindEl &&
+    (kindEl.options?.length ?? kindEl.children?.length ?? 0) > 0
+  ) {
+    kindEl.value = state.kind;
+    categoryEl.value = state.category;
+    sourceEl.value = state.source;
+    orgEl.value = state.organization;
+    eventEl.value = state.event;
+    return;
+  }
+  const facetCache = syncFilters._facets || (syncFilters._facets = new WeakMap());
+  let facets = facetCache.get(observations);
+  if (!facets || facets.length !== observations.length) {
+    const categories = new Set();
+    const sources = new Set();
+    const organizations = new Set();
+    const events = new Set();
+    for (let i = 0; i < observations.length; i += 1) {
+      const item = observations[i];
+      const cats = item.categories;
+      if (cats && cats.length) {
+        for (let j = 0; j < cats.length; j += 1) {
+          const cat = cats[j];
+          if (cat && !PLACEHOLDER_CATEGORIES.has(String(cat))) categories.add(cat);
+        }
+      }
+      sources.add(item.source);
+      const orgs = item.organizations;
+      if (orgs && orgs.length) {
+        for (let j = 0; j < orgs.length; j += 1) organizations.add(orgs[j]);
+      }
+      events.add(item.event_kind);
+    }
+    facets = {
+      length: observations.length,
+      categories: [...categories].sort(),
+      sources: [...sources].sort(),
+      organizations: [...organizations].sort(),
+      events: [...events].sort(),
+    };
+    facetCache.set(observations, facets);
+  }
+  populateSelect(kindEl, kinds, "kinds", state.kind);
+  populateSelect(categoryEl, facets.categories, "categories", state.category);
+  populateSelect(sourceEl, facets.sources, "sources", state.source);
+  populateSelect(orgEl, facets.organizations, "organizations", state.organization);
+  populateSelect(eventEl, facets.events, "events", state.event);
+  syncFilters._last = {
+    observations,
+    observationsLength: observations.length,
+    kinds,
+    kindEl,
+  };
 }
 
 // The trigger badge counts the secondary filters currently narrowing the
@@ -4943,6 +5047,9 @@ function closeFiltersDrawer() {
   if (!drawer.hidden) {
     drawer.hidden = true;
     byId("filters-toggle").setAttribute("aria-expanded", "false");
+    // Drop the 17k+ organization <option> nodes when the drawer closes so
+    // they do not slow subsequent page style recalculations (#953).
+    if (state.data) syncFilters();
   }
 }
 
@@ -4956,16 +5063,39 @@ function closeFiltersDrawer() {
 // The release still ranks by its own downloads, and the card still shows the
 // repository's stars.
 function observationAttention(item) {
+  const metrics = item.metrics;
+  if (!metrics) return -1;
   const repositoryStars =
     item.source === "GitHub Release" || String(item.parser_version || "").startsWith("github-releases/");
-  const keys = repositoryStars ? ["likes", "downloads", "points"] : ["stars", "likes", "downloads", "points"];
-  const values = keys
-    .map((key) => item.metrics?.[key])
-    .filter((value) => typeof value === "number" && Number.isFinite(value) && value >= 0);
-  return values.length ? values.reduce((sum, value) => sum + value, 0) : -1;
+  let sum = 0;
+  let count = 0;
+  if (!repositoryStars) {
+    const stars = metrics.stars;
+    if (typeof stars === "number" && Number.isFinite(stars) && stars >= 0) {
+      sum += stars;
+      count += 1;
+    }
+  }
+  const likes = metrics.likes;
+  if (typeof likes === "number" && Number.isFinite(likes) && likes >= 0) {
+    sum += likes;
+    count += 1;
+  }
+  const downloads = metrics.downloads;
+  if (typeof downloads === "number" && Number.isFinite(downloads) && downloads >= 0) {
+    sum += downloads;
+    count += 1;
+  }
+  const points = metrics.points;
+  if (typeof points === "number" && Number.isFinite(points) && points >= 0) {
+    sum += points;
+    count += 1;
+  }
+  return count ? sum : -1;
 }
 
 function filteredObservations() {
+  const observations = allObservations();
   const query = state.q.trim().toLowerCase();
   const sourceLower = state.source.trim().toLowerCase();
   const range = todayDateRange();
@@ -4973,10 +5103,36 @@ function filteredObservations() {
   // with the same substring test over the same text (#1183).
   const indexed = searchIndexActive();
   const indexMatches = indexed && query ? state.searchData.matches.get(query) : null;
+  const cacheKey = [
+    state.todayDate,
+    state.todaySort,
+    query,
+    state.kind,
+    state.category,
+    sourceLower,
+    state.organization,
+    state.event,
+    range ? range.start : "",
+    range ? range.end : "",
+    indexed ? "1" : "0",
+  ].join("\u0000");
+  const prev = filteredObservations._cache;
+  if (
+    prev &&
+    prev.key === cacheKey &&
+    prev.observations === observations &&
+    prev.length === observations.length &&
+    prev.first === observations[0] &&
+    prev.last === observations[observations.length - 1] &&
+    prev.indexMatches === indexMatches &&
+    prev.indexSize === (indexMatches ? indexMatches.size : -1)
+  ) {
+    return prev.result.slice();
+  }
   const matchesQuery = (item) => (indexed
     ? Boolean(indexMatches?.has(item.search_row))
     : `${item.title} ${item.summary} ${item.source}`.toLowerCase().includes(query));
-  const matches = allObservations().filter((item) => {
+  const matches = observations.filter((item) => {
     return (
       (state.todayDate === "all" || (range
         ? item.snapshot_date >= range.start && item.snapshot_date <= range.end
@@ -4990,20 +5146,66 @@ function filteredObservations() {
     );
   });
   const records = todayIsMultiDate() ? latestObservationsByRecord(matches) : matches;
-  return records.sort((a, b) => {
-    if (state.todaySort !== "newest") {
+  // Precompute parsed timestamps and attention totals once per record (O(N))
+  // rather than on every comparator call (O(N log N)) to avoid blocking INP
+  // across 40k+ archive rows (#953).
+  const sortKeyCache = filteredObservations._sortKeys || (filteredObservations._sortKeys = new WeakMap());
+  const attentionSort = state.todaySort !== "newest";
+  const keyed = new Array(records.length);
+  for (let i = 0; i < records.length; i += 1) {
+    const item = records[i];
+    const rawTs = eventTimestamp(item);
+    let entry = sortKeyCache.get(item);
+    if (
+      !entry ||
+      entry.rawTs !== rawTs ||
+      entry.snapshotDate !== item.snapshot_date ||
+      entry.metrics !== item.metrics ||
+      entry.eventKind !== item.event_kind ||
+      entry.source !== item.source ||
+      entry.parserVersion !== item.parser_version
+    ) {
+      entry = {
+        rawTs,
+        snapshotDate: item.snapshot_date,
+        metrics: item.metrics,
+        eventKind: item.event_kind,
+        source: item.source,
+        parserVersion: item.parser_version,
+        release: isRelease(item) ? 1 : 0,
+        attention: observationAttention(item),
+        timestamp: Date.parse(rawTs) || Date.parse(item.snapshot_date) || 0,
+      };
+      sortKeyCache.set(item, entry);
+    }
+    keyed[i] = { item, entry };
+  }
+  keyed.sort((a, b) => {
+    if (attentionSort) {
       // Activity totals cover a repository's whole life, and any commit makes
       // it an "updated" row for the day. Without this tier, old datasets with
       // 250k downloads led Today on 138 of 140 top-10 slots over 14 days
       // (issue #1056), burying every benchmark released that day (#332).
-      const releaseOrder = Number(isRelease(b)) - Number(isRelease(a));
+      const releaseOrder = b.entry.release - a.entry.release;
       if (releaseOrder) return releaseOrder;
-      const attentionOrder = observationAttention(b) - observationAttention(a);
+      const attentionOrder = b.entry.attention - a.entry.attention;
       if (attentionOrder) return attentionOrder;
     }
-    const timestamp = (item) => Date.parse(eventTimestamp(item)) || Date.parse(item.snapshot_date) || 0;
-    return timestamp(b) - timestamp(a);
+    return b.entry.timestamp - a.entry.timestamp;
   });
+  const result = new Array(keyed.length);
+  for (let i = 0; i < keyed.length; i += 1) result[i] = keyed[i].item;
+  filteredObservations._cache = {
+    key: cacheKey,
+    observations,
+    length: observations.length,
+    first: observations[0],
+    last: observations[observations.length - 1],
+    indexMatches,
+    indexSize: indexMatches ? indexMatches.size : -1,
+    result,
+  };
+  return result.slice();
 }
 
 // Generated utility pages ship their sheet already open so it is useful before
@@ -5614,7 +5816,10 @@ function catalogDocumentBoard() {
   if (documentBoards.has(registry)) return documentBoards.get(registry);
   const documents = registry.documents.map((doc) => ({
     ...doc, model_card_id: doc.id, model: doc.title,
+    // `organization` groups and filters documents; `source_name` is printed on
+    // one document (#1661).
     organization: doc.organization || catalogSourceMeta(doc.source).name,
+    source_name: doc.organization || documentSourceName(doc),
     url: doc.source_url, reported_benchmarks: doc.benchmarks,
     benchmark_count: doc.benchmarks.length,
   }));
@@ -6022,6 +6227,11 @@ function scoreSourceLabel(source) {
   return t(catalogSourceMeta(source).name);
 }
 
+// One record's row names the record's own origin where it has one (#1661).
+function recordSourceLabel(record) {
+  return t(catalogSourceName(record));
+}
+
 function scoreCutoff(value) {
   // Steps of 10 from 10 to 100, where 100 keeps every scored benchmark.
   // Range is checked before snapping, so an out-of-range value falls back
@@ -6100,7 +6310,7 @@ function scoreBrowseResultRow(row) {
     attrs: { type: "button", "aria-pressed": row.id === state.lfrontier ? "true" : "false" },
   }, [
     element("span", { className: "benchmark-result-name", text: row.name }),
-    element("span", { className: "benchmark-result-facts", text: [scoreSourceLabel(row.source),
+    element("span", { className: "benchmark-result-facts", text: [recordSourceLabel(row.record),
       row.date ? `${t(benchmarkDateLabel(row))} ${formatDate(row.date, { dateStyle: "medium" })}` : t("Date unknown"),
       matchesScoreCutoff(row.summary, 100) ? "" : t("No score reported"),
       matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : matchedModel.date_precision === "measurement" ? "Measured" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
@@ -6158,7 +6368,7 @@ function renderScoreRanking(rows) {
       attrs: { type: "button", "aria-pressed": row.id === state.lfrontier ? "true" : "false" },
     }, [
       element("span", { text: row.name }),
-      element("small", { text: `${scoreSourceLabel(row.source)} · ${scoreSummaryLabel(row.summary)}` }),
+      element("small", { text: `${recordSourceLabel(row.record)} · ${scoreSummaryLabel(row.summary)}` }),
     ]);
     button.addEventListener("click", () => {
       openSaturation(row.id);
@@ -6809,18 +7019,62 @@ function libraryCompare(sort) {
 // saved filters apply to both.
 function libraryMatches() {
   const records = state.benchmarkIndex || [];
-  return state.libraryQuery ? searchBenchmarkIndex(records, state.libraryQuery) : records;
+  const query = state.libraryQuery;
+  if (!query) return records;
+  const prev = libraryMatches._cache;
+  if (
+    prev &&
+    prev.records === records &&
+    prev.length === records.length &&
+    prev.query === query
+  ) {
+    return prev.result;
+  }
+  const result = searchBenchmarkIndex(records, state.libraryQuery);
+  libraryMatches._cache = { records, length: records.length, query, result };
+  return result;
 }
 
 function libraryRows() {
+  const matches = libraryMatches();
   const saved = state.librarySaved ? librarySavedSlugs() : null;
   const followed = state.libraryFollowing ? libraryFollowedDirections() : null;
-  const rows = libraryMatches().filter(
+  const savedKey = saved ? [...saved].sort().join("\u0000") : "";
+  const followedKey = followed ? [...followed].sort().join("\u0000") : "";
+  const prev = libraryRows._cache;
+  if (
+    prev &&
+    prev.matches === matches &&
+    prev.length === matches.length &&
+    prev.direction === state.libraryDirection &&
+    prev.sort === state.librarySort &&
+    prev.query === state.libraryQuery &&
+    prev.saved === Boolean(saved) &&
+    prev.savedKey === savedKey &&
+    prev.following === Boolean(followed) &&
+    prev.followedKey === followedKey
+  ) {
+    return prev.result.slice();
+  }
+  const rows = matches.filter(
     (record) => libraryInDirection(record, state.libraryDirection)
       && (!saved || saved.has(record.key))
       && (!followed || libraryInFollowed(record, followed)),
   );
-  return state.libraryQuery ? rows : rows.sort(libraryCompare(state.librarySort));
+  const result = state.libraryQuery ? rows : rows.sort(libraryCompare(state.librarySort));
+  libraryRows._cache = {
+    matches,
+    length: matches.length,
+    direction: state.libraryDirection,
+    sort: state.librarySort,
+    query: state.libraryQuery,
+    saved: Boolean(saved),
+    savedKey,
+    following: Boolean(followed),
+    followedKey,
+    result,
+  };
+  return result.slice();
 }
 
 function libraryDirectionCounts() {
@@ -6951,7 +7205,7 @@ function libraryRow(record, names, saved) {
           attrs: { title: t("Institutions linked by OpenAlex") },
         })
       : null,
-    element("span", { text: scoreSourceLabel(record.source) }),
+    element("span", { text: recordSourceLabel(record) }),
     ...libraryArtifactLinks(record),
     librarySignalFact(record),
   ];
@@ -8496,9 +8750,11 @@ const CATALOG_SOURCE_META = {
     emptyKey: "The OpenCompass hub card records no scores for this benchmark.",
   },
   claire_radar: {
-    name: "Claire Radar",
-    noteKey: "Metadata imported from Claire Radar. Review status and original evidence remain attached to the source record.",
-    emptyKey: "Claire Radar recorded no scores for this benchmark.",
+    // Named for what it indexes (#1661); one record names its own origin, see
+    // catalogSourceName below.
+    name: "arXiv/GitHub/HF index (snapshot)",
+    noteKey: "Metadata imported from a snapshot of github.com/Claire1217/benchmark-radar. Review status and original evidence remain attached to the source record.",
+    emptyKey: "This index recorded no scores for this benchmark.",
   },
   artificial_analysis: {
     name: "Artificial Analysis",
@@ -8534,11 +8790,18 @@ const CATALOG_SOURCE_META = {
       "Benchmark definition from MTEB's own registry: its description, tasks and reference. MTEB's registry records no scores; results are on the MTEB leaderboard.",
     emptyKey: "MTEB's registry records no scores for this benchmark.",
   },
+  harbor_hub: {
+    name: "Harbor Hub",
+    noteKey:
+      // Harbor Hub lists published agent-evaluation datasets, not results.
+      "Dataset listed on Harbor Hub, the registry the Harbor agent evaluation framework runs datasets from: its description, versions and task counts. Harbor Hub lists no scores.",
+    emptyKey: "Harbor Hub lists no scores for this dataset.",
+  },
 };
 
 // A record named after its own arXiv paper, GitHub repository or Hugging Face
 // dataset (#1589) names that origin, not the feed that found it. Mirrors
-// site_pages._artifact_origin.
+// site_shell.artifact_origin.
 const ARTIFACT_KEYED_SOURCES = new Set(["claire_radar"]);
 const ARTIFACT_ORIGINS = { arxiv: "arXiv", github: "GitHub", huggingface: "Hugging Face" };
 
@@ -8549,6 +8812,13 @@ function catalogOrigin(record) {
 
 function catalogSourceName(record) {
   return catalogOrigin(record) || catalogSourceMeta(record?.source).name;
+}
+
+// One source document is named by where its own link leads, which can differ
+// from the link its record is keyed by.
+function documentSourceName(document) {
+  return (ARTIFACT_KEYED_SOURCES.has(document.source) && linkProvider(document.source_url)) ||
+    catalogSourceMeta(document.source).name;
 }
 
 function catalogSourceMeta(source) {
@@ -8645,15 +8915,19 @@ function catalogResourceLinks(detail) {
   });
 }
 
-function benchmarkResourceChip(resource) {
-  const host = linkHost(resource.href);
-  const provider = {
+function linkProvider(href) {
+  const host = linkHost(href);
+  return {
     "github.com": "GitHub",
     "huggingface.co": "Hugging Face",
     "arxiv.org": "arXiv",
     "news.ycombinator.com": "Hacker News",
     "semanticscholar.org": "Semantic Scholar",
   }[host] || host;
+}
+
+function benchmarkResourceChip(resource) {
+  const provider = linkProvider(resource.href);
   const chip = sourceChip({ source: provider }, resource.href);
   chip.classList.add("benchmark-resource-link");
   chip.prepend(element("span", { text: resource.label }));
@@ -9367,7 +9641,7 @@ function catalogSiblingsBlock(shard) {
       link,
       element("span", {
         className: "catalog-sibling-meta",
-        text: `${catalogSourceMeta(sibling.source).name} · ${relationLabel(sibling.relation)}`,
+        text: `${catalogSourceName(sibling)} · ${relationLabel(sibling.relation)}`,
       }),
     ]);
   });
@@ -9384,10 +9658,10 @@ function catalogDocumentsBlock(record) {
     element("h3", { text: t("Source documents") }),
     element("ul", { className: "catalog-artifacts" }, documents.map((document) =>
       element("li", {}, [element("a", {
-        text: document.title || catalogSourceMeta(document.source).name,
+        text: document.title || documentSourceName(document),
         attrs: { href: safeHttpUrl(document.source_url), target: "_blank", rel: "noopener noreferrer" },
       }), element("span", { className: "catalog-sibling-meta", text: [
-        catalogSourceMeta(document.source).name,
+        documentSourceName(document),
         document.published ? formatDate(document.published, { dateStyle: "medium" }) : "",
       ].filter(Boolean).join(" · ") })]),
     )),
@@ -10806,14 +11080,14 @@ function renderBenchmarkFindings(board) {
 function modelCardLabelCounts(board) {
   const labelCounts = new Map();
   for (const card of board.model_cards || []) {
-    const key = `${card.organization} · ${card.model}`;
+    const key = `${card.source_name} · ${card.model}`;
     labelCounts.set(key, (labelCounts.get(key) || 0) + 1);
   }
   return labelCounts;
 }
 
 function cardLabel(card, labelCounts) {
-  const base = `${card.organization} · ${card.model}`;
+  const base = `${card.source_name} · ${card.model}`;
   return labelCounts.get(base) > 1
     ? `${base} (${String(card.document_type).replaceAll("_", " ")})`
     : base;
@@ -11926,7 +12200,7 @@ function modelCardRow(card) {
   const summary = element("summary", { className: "record-summary record-summary-unranked" }, [
     element("div", { className: "record-heading" }, [
       element("div", { className: "signal-meta" }, [
-        element("span", { text: card.organization }),
+        element("span", { text: card.source_name }),
         element("span", { text: String(card.document_type).replaceAll("_", " ") }),
         element("span", {
           text: card.published
@@ -12406,12 +12680,20 @@ function railDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
   const sameYear = date.getUTCFullYear() === new Date().getUTCFullYear();
-  return date.toLocaleDateString(getLang() === "zh" ? "zh-CN" : "en-GB", {
-    day: "numeric",
-    month: "short",
-    ...(sameYear ? {} : { year: "numeric" }),
-    timeZone: "UTC",
-  });
+  const locale = getLang() === "zh" ? "zh-CN" : "en-GB";
+  const key = `${locale}\u0000${sameYear ? "1" : "0"}`;
+  const cache = railDate._formatters || (railDate._formatters = new Map());
+  let formatter = cache.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, {
+      day: "numeric",
+      month: "short",
+      ...(sameYear ? {} : { year: "numeric" }),
+      timeZone: "UTC",
+    });
+    cache.set(key, formatter);
+  }
+  return formatter.format(date);
 }
 
 // The source is the first thing a reader checks on a card, so it is a chip
@@ -13447,6 +13729,7 @@ function bindEvents() {
     const drawer = byId("filters-drawer");
     drawer.hidden = !drawer.hidden;
     byId("filters-toggle").setAttribute("aria-expanded", String(!drawer.hidden));
+    if (state.data) syncFilters();
   });
   document.addEventListener("click", (event) => {
     if (byId("filters-drawer").hidden) return;

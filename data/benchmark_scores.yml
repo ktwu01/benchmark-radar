@@ -157,6 +157,21 @@ benchmarks:
     metric: accuracy
     direction: higher_is_better
     unit: percent
+  # FrontierSWE's Dominance score is relative to the models on the board at the
+  # snapshot date, so the protocol carries that date and rows from different
+  # snapshots are not comparable. No bound is recorded: neither card states one.
+  - benchmark_id: frontierswe
+    metric: dominance_score
+    direction: higher_is_better
+    unit: score
+  - benchmark_id: mmlu_prox
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: math
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
   - benchmark_id: livecodebench
     metric: pass@1
     direction: higher_is_better
@@ -4262,7 +4277,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 93.5
     read_from: html_text
 
@@ -4272,7 +4287,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 23.4
     read_from: html_text
 
@@ -4282,7 +4297,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 74.7
     read_from: html_text
 
@@ -4292,7 +4307,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 43.5
     read_from: html_text
 
@@ -4302,7 +4317,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 56.0
     read_from: html_text
 
@@ -4312,7 +4327,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 88.3
     read_from: html_text
 
@@ -4322,7 +4337,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 36.6
     read_from: html_text
 
@@ -4332,7 +4347,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 58.7
     read_from: html_text
 
@@ -4342,7 +4357,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 91.2
     read_from: html_text
 
@@ -4352,7 +4367,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 95.0
     read_from: html_text
 
@@ -4362,7 +4377,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 1686
     read_from: html_text
 
@@ -4372,7 +4387,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 94.5
     read_from: html_text
 
@@ -4382,7 +4397,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 84.2
     read_from: html_text
 
@@ -4392,7 +4407,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 30.8
     read_from: html_text
 
@@ -4402,7 +4417,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 41.0
     read_from: html_text
 
@@ -4412,7 +4427,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 84.8
     read_from: html_text
 
@@ -4422,7 +4437,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 58.3
     read_from: html_text
 
@@ -4432,7 +4447,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 91.1
     read_from: html_text
 
@@ -4442,7 +4457,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 90.0
     read_from: html_text
 
@@ -4452,7 +4467,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 81.6
     read_from: html_text
 
@@ -4462,7 +4477,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 83.4
     read_from: html_text
 
@@ -4472,7 +4487,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 94.3
     read_from: html_text
 
@@ -4482,7 +4497,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 97.8
     read_from: html_text
 
@@ -4492,7 +4507,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 76.5
     read_from: html_text
 
@@ -4690,7 +4705,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 85.2
     read_from: html_text
 
@@ -4700,7 +4715,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 89.2
     read_from: html_text
 
@@ -4710,7 +4725,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 80.0
     read_from: html_text
 
@@ -4720,7 +4735,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 2150
     read_from: html_text
 
@@ -4730,7 +4745,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 84.3
     read_from: html_text
 
@@ -4740,7 +4755,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 76.9
     read_from: html_text
 
@@ -4750,7 +4765,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 19.5
     read_from: html_text
 
@@ -4760,7 +4775,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 26.5
     read_from: html_text
 
@@ -4770,7 +4785,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 74.4
     read_from: html_text
 
@@ -4780,7 +4795,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 88.4
     read_from: html_text
 
@@ -4790,7 +4805,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 76.9
     read_from: html_text
 
@@ -4800,7 +4815,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 85.6
     read_from: html_text
 
@@ -4810,7 +4825,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 66.4
     read_from: html_text
 
@@ -32195,3 +32210,39 @@ results:
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
     cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: frontierswe
+    instrument: frontierswe
+    protocol: "Dominance score as of 2026-07-16, recomputed from raw scores with the official script; Kimi Code harness, max"
+    model: Kimi K3
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_model_card
+    reported_at: 2026-07-27
+    value: 81.2
+    read_from: html_text
+  - benchmark_id: mmlu_prox
+    instrument: mmlu_prox
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20); averaged accuracy over 29 languages"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 84.7
+    read_from: html_text
+  - benchmark_id: math
+    instrument: math
+    protocol: "base model, 4-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 64.5
+    read_from: html_text
+  - benchmark_id: math
+    instrument: math
+    protocol: "base model, 4-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 57.4
+    read_from: html_text

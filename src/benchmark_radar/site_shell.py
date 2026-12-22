@@ -7,6 +7,7 @@ import json
 from collections.abc import Iterable
 from typing import Any
 
+from .catalog import ARTIFACT_KEYED_SOURCES
 from .feed import SITE_URL
 
 # The reader-facing name of every score source. Shared because the dashboard
@@ -18,11 +19,36 @@ SOURCE_LABELS = {
     "llm_stats": "LLM Stats",
     "artificial_analysis": "Artificial Analysis",
     "opencompass_hub": "OpenCompass Hub",
-    "claire_radar": "Claire Radar",
+    # A snapshot of github.com/Claire1217/benchmark-radar, named for what it
+    # indexes (#1661). One record names its own origin: see `artifact_origin`.
+    "claire_radar": "arXiv/GitHub/HF index (snapshot)",
     "benchmark_saturation": "Benchmark Saturation",
     "aider": "Aider",
     "mteb": "MTEB",
+    "harbor_hub": "Harbor Hub",
 }
+
+_ARTIFACT_ORIGINS = {"arxiv": "arXiv", "github": "GitHub", "huggingface": "Hugging Face"}
+
+
+def artifact_origin(record: dict[str, Any]) -> str | None:
+    """Where a record named after its own link comes from (#1589).
+
+    A record keyed by its arXiv paper, GitHub repository or Hugging Face
+    dataset names that origin rather than the feed that found it.
+    """
+    if record.get("source") not in ARTIFACT_KEYED_SOURCES:
+        return None
+    return _ARTIFACT_ORIGINS.get(str(record.get("key") or "").partition(":")[0])
+
+
+def record_source_label(record: dict[str, Any]) -> str:
+    """The source printed beside one record: its own origin, else its importer.
+
+    Mirrors catalogSourceName in site/assets/app.js.
+    """
+    source = str(record.get("source") or "")
+    return artifact_origin(record) or SOURCE_LABELS.get(source, source)
 
 
 # The share card every generated page declares, the same tags site/index.html

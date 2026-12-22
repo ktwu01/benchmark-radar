@@ -3493,3 +3493,33 @@ def test_search_exposes_machine_readable_coverage_window(tmp_path: Path) -> None
         )
         is None
     )
+
+
+def test_show_returns_wrong_layer_for_radar_keys(tmp_path: Path, capsys) -> None:
+    # Issue #522 R5: `show` inspects catalog benchmarks only; a well-formed
+    # `radar:` key must not look like a missing record (`not_found`).
+    paths = _catalog(tmp_path)
+    service = QueryService(paths)
+    with pytest.raises(QueryError) as error:
+        service.show("radar:arxiv:2607.22024")
+    assert error.value.code == "wrong_layer"
+    assert error.value.status == 400
+    assert "search --scope radar" in str(error.value)
+
+    exit_code = run_query_cli(
+        [
+            "show",
+            "radar:arxiv:2607.22024",
+            "--json",
+            "--index",
+            str(paths.index),
+            "--shards",
+            str(paths.shards),
+            "--snapshots",
+            str(paths.snapshots),
+        ]
+    )
+    assert exit_code != 0
+    captured = capsys.readouterr()
+    payload = json.loads(captured.err or captured.out)
+    assert payload["error"]["code"] == "wrong_layer"

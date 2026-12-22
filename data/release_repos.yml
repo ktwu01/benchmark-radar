@@ -288,7 +288,7 @@ repos:
     pushed_at: '2026-12-14'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .dockerignore
     - .github
@@ -753,7 +753,7 @@ repos:
     pushed_at: '2026-12-10'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   ahmedabdlhamza/theophyslab-enterprise:
     unavailable: true
     placeholder: null
@@ -767,7 +767,7 @@ repos:
     pushed_at: '2026-12-19'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - Finance_AI_Prompts.pdf
     - README.md
@@ -780,7 +780,7 @@ repos:
     pushed_at: '2026-12-14'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   ai-stronger123/deepfake-research-navigator:
     unavailable: true
     placeholder: null
@@ -854,7 +854,7 @@ repos:
     pushed_at: '2026-11-17'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   akankshashri2301-collab/qa-automation-framework:
@@ -1112,7 +1112,7 @@ repos:
     pushed_at: '2026-10-17'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   alibaba-multimodal-industrial-ai/pure:
@@ -1144,7 +1144,7 @@ repos:
     pushed_at: '2026-10-05'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   alihassanml/infermesh:
@@ -1345,7 +1345,7 @@ repos:
     pushed_at: '2026-10-25'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root: []
   amathislab/soma:
     full_name: amathislab/soma
@@ -1411,14 +1411,14 @@ repos:
     retrieved_at: '2026-12-18'
   amitshekhariitbhu/ai-engineering-course:
     full_name: amitshekhariitbhu/ai-engineering-course
-    size_kb: 597
-    stars_at_check: 877
+    size_kb: 599
+    stars_at_check: 880
     archived: false
     created_at: '2026-09-23'
-    pushed_at: '2026-12-20'
+    pushed_at: '2026-12-21'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - .gitattributes
     - LICENSE
@@ -1574,15 +1574,15 @@ repos:
     - scripts
     - utils
   anjolaa814/ai--ai-bias-in-loan-approvals:
-    full_name: anjolaa814/ai--AI-Bias-In-Loan-Approvals
-    size_kb: 91
+    full_name: anjolaa814/Gender-Bias-AI-Loan-Approvals
+    size_kb: 98
     stars_at_check: 0
     archived: false
     created_at: '2026-12-13'
     pushed_at: '2026-12-14'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
     - ai-evaluation
@@ -1781,7 +1781,7 @@ repos:
     pushed_at: '2026-11-05'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - LICENSE
     - README.md
@@ -2436,29 +2436,6 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-18'
-  awsladaw/image-scrambling-ai-evaluator:
-    full_name: Awsladaw/image-scrambling-ai-evaluator
-    size_kb: 100
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-10-27'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-    root:
-    - .gitignore
-    - LICENSE
-    - README.md
-    - app
-    - config.py
-    - requirements.txt
-    - run_step1.py
-    - run_web.py
-    - services
-    - src
-    - tests
-    - tools
   axelvonleitner/llm-benchmark:
     full_name: axelvonleitner/llm-benchmark
     size_kb: 0
@@ -2468,7 +2445,7 @@ repos:
     pushed_at: '2026-12-09'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root: []
   ayenioluwatosinolawale/production-grade-nebius-llm-benchmark:
     full_name: AyeniOluwatosinOlawale/production-grade-nebius-llm-benchmark
@@ -2631,21 +2608,31 @@ repos:
     pushed_at: '2026-10-23'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - .DS_Store
     - Assets
     - readme.md
   baryonos/autoference:
     full_name: BaryonOS/Autoference
-    size_kb: 4914
+    size_kb: 4566
     stars_at_check: 0
     archived: false
     created_at: '2026-12-07'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-21'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
+  basionwang-bot/mosen-harness:
+    full_name: basionwang-bot/mosen-harness
+    size_kb: 4552
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
   bastoscostadavi/bsm-atlas:
     full_name: bastoscostadavi/bsm-atlas
     size_kb: 72052
@@ -2784,7 +2771,7 @@ repos:
     pushed_at: '2026-11-05'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   bfujah/umw-agent-benchmark:
@@ -2889,6 +2876,21 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-19'
+  binbin7418-dotcom/tool-tasting-benchmarks:
+    full_name: binbin7418-dotcom/tool-tasting-benchmarks
+    size_kb: 16
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-20'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - README.md
+    - docs-to-markdown
+    - email-verifiers
+    - image-tools
   bingyao/zdrarcs_south_china:
     full_name: bingyao/ZDRArcs_South_China
     size_kb: 745
@@ -3242,7 +3244,7 @@ repos:
     pushed_at: '2026-12-19'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - DOC-20261217-WA0015.pdf
     - README.md
@@ -3397,14 +3399,14 @@ repos:
     retrieved_at: '2026-12-18'
   captmikedk/local-llm-strata-opencode:
     full_name: CaptMikeDK/local-llm-strata-opencode
-    size_kb: 1661
+    size_kb: 1677
     stars_at_check: 1
     archived: false
     created_at: '2026-12-07'
-    pushed_at: '2026-12-09'
+    pushed_at: '2026-12-19'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .github
     - .gitignore
@@ -3590,29 +3592,6 @@ repos:
     - specs
     - tests
     shipped_from_placeholder: true
-  changw9813/agent-benchmark-tasks:
-    full_name: changw9813/agent-benchmark-tasks
-    size_kb: 190
-    stars_at_check: 0
-    archived: true
-    created_at: '2026-09-22'
-    pushed_at: '2026-09-22'
-    unavailable: false
-    placeholder: null
-    retrieved_at: '2026-12-18'
-  changw98ic/agent-benchmark-submissions:
-    full_name: changw98ic/agent-benchmark-submissions
-    size_kb: 235
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-09-23'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-    root:
-    - .gitkeep
-    - README.md
   charanmegavth01-byte/robotics-vision-portfolio:
     full_name: charanmegavth01-byte/robotics-vision-portfolio
     size_kb: 4
@@ -3622,7 +3601,7 @@ repos:
     pushed_at: '2026-12-01'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   charlesmatrix350/near-agent-trust:
@@ -3644,6 +3623,22 @@ repos:
     - package.json
     - public
     - server.js
+  charlielz/fix3dstl-3d-print-benchmark:
+    full_name: CharlieLZ/fix3dstl-3d-print-benchmark
+    size_kb: 10
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - README.md
+    - benchmarks.csv
+    - cli
+    - models
+    - torture-test-models
   chatbase-co/agent-benchmark:
     full_name: Chatbase-co/agent-benchmark
     size_kb: 136
@@ -3784,31 +3779,6 @@ repos:
     - src
     - tsconfig.json
     - vite.config.ts
-  chinmay0608/trao-ai-interview-prep-kit:
-    full_name: Chinmay0608/trao-ai-interview-prep-kit
-    size_kb: 623
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-21'
-    pushed_at: '2026-12-14'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-    root:
-    - .env.example
-    - .gitignore
-    - LICENSE
-    - README.md
-    - client
-    - package-lock.json
-    - package.json
-    - render.yaml
-    - server
-    - shared
-    - tests
-    - tsconfig.base.json
-    - vercel.json
-    - vitest.config.ts
   chinny070/agentverdict-os:
     full_name: Chinny070/AgentVerdict-OS
     size_kb: 691
@@ -3882,6 +3852,17 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-16'
+  christiansada/christiansada:
+    full_name: Christiansada/Christiansada
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-21'
+    root: []
   christopherlimuel/assignment-ai-evaluation-christopher-limuel:
     full_name: christopherlimuel/assignment-ai-evaluation-christopher-limuel
     size_kb: 1727
@@ -3914,26 +3895,6 @@ repos:
     archived: false
     created_at: '2026-10-11'
     pushed_at: '2026-12-17'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-  cjtrowbridge/llm_benchmark:
-    full_name: cjtrowbridge/llm_benchmark
-    size_kb: 40020
-    stars_at_check: 1
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-11-28'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-  clanker25/datasets:
-    full_name: clanker25/datasets
-    size_kb: 3903
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-12-08'
-    pushed_at: '2026-12-08'
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-18'
@@ -3990,7 +3951,7 @@ repos:
     pushed_at: '2026-12-02'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   cnfnairan/llm-benchmark-arqc:
@@ -4072,7 +4033,7 @@ repos:
     pushed_at: '2026-11-28'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   comet-ml/opik-google-adk-example:
@@ -4449,7 +4410,7 @@ repos:
     pushed_at: '2026-12-15'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   dahlian00/grow:
@@ -4461,7 +4422,7 @@ repos:
     pushed_at: '2026-12-02'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root: []
   daisy-sooyeon/corpus-answerability-gate:
     full_name: daisy-sooyeon/corpus-answerability-gate
@@ -4487,17 +4448,18 @@ repos:
     shipped_from_placeholder: true
   daniel-ddtech/crm-pricing-benchmarks-2026:
     full_name: daniel-ddtech/crm-pricing-benchmarks-2026
-    size_kb: 5
+    size_kb: 194
     stars_at_check: 0
     archived: false
     created_at: '2026-12-13'
-    pushed_at: '2026-12-13'
+    pushed_at: '2026-12-17'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
     - crm-pricing-2026-12.csv
+    - crm-pricing-2026-12.json
     - ghl-usage-fees-2026-12.csv
     shipped_from_placeholder: true
   danielrosehill/hebrew-ai-tools:
@@ -4760,6 +4722,29 @@ repos:
     unavailable: true
     placeholder: null
     retrieved_at: '2026-12-18'
+  day333/wsp-vs-grpo:
+    full_name: Day333/wsp-vs-grpo
+    size_kb: 1239
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-11-28'
+    pushed_at: '2026-12-20'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - .gitattributes
+    - .gitignore
+    - LICENSE
+    - README.md
+    - analysis
+    - assets
+    - docs
+    - extra
+    - grpo
+    - scripts
+    - simple_baselines
+    - wsp
   dbxorbey/agenttraces:
     full_name: dbxorbey/agenttraces
     size_kb: 317
@@ -4856,25 +4841,17 @@ repos:
     - site
     - tests
     - tools
-  deadjoe/r2t2-gguf-mlx-benchmark:
-    full_name: deadjoe/r2t2-gguf-mlx-benchmark
-    size_kb: 1469
+  debjyoti003/open-llm-benchmark-h100:
+    full_name: debjyoti003/open-llm-benchmark-h100
+    size_kb: 0
     stars_at_check: 0
     archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-09-22'
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
     unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-    root:
-    - .gitignore
-    - LICENSE
-    - README.md
-    - benchmarks
-    - logs
-    - model-sources.json
-    - requirements-lock.txt
-    - scripts
+    placeholder: true
+    retrieved_at: '2026-12-21'
+    root: []
   declare-lab/delta-vision:
     full_name: declare-lab/delta-Vision
     size_kb: 2447
@@ -5626,7 +5603,7 @@ repos:
     pushed_at: '2026-12-16'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root: []
   drshahdubai-svg/medical-ai:
     full_name: drshahdubai-svg/medical-ai
@@ -5845,7 +5822,7 @@ repos:
     pushed_at: '2026-12-10'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - .gitignore
     - README.md
@@ -5969,7 +5946,7 @@ repos:
     pushed_at: '2026-11-24'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   emmy630/ai-evaluation-portfolio:
@@ -6204,13 +6181,13 @@ repos:
   facebookresearch/autoformbench:
     full_name: facebookresearch/autoformbench
     size_kb: 2969
-    stars_at_check: 23
+    stars_at_check: 25
     archived: false
     created_at: '2026-09-29'
     pushed_at: '2026-11-15'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   facebookresearch/benchmark-correction-lineage-replay:
     full_name: facebookresearch/benchmark-correction-lineage-replay
     size_kb: 12
@@ -6322,6 +6299,24 @@ repos:
     - results
     - scripts
     - tests
+  fahim-ling/pragma-friction-bench:
+    full_name: fahim-ling/pragma-friction-bench
+    size_kb: 62
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - CITATION.cff
+    - README.md
+    - googlec1b33669531ca0da.html
+    - index.html
+    - robots.txt
+    - schema
+    - sitemap.xml
   faisal37990/ai-eval-statistical-power-bench:
     unavailable: true
     placeholder: null
@@ -6442,7 +6437,7 @@ repos:
     pushed_at: '2026-12-18'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
     - assets
@@ -6523,7 +6518,7 @@ repos:
     pushed_at: '2026-12-03'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   fennaya/tariff-cost-benchmark:
@@ -6708,28 +6703,14 @@ repos:
     - data
   frontierminingai/ai-benchmarks:
     full_name: FrontierMiningAI/ai-benchmarks
-    size_kb: 917
+    size_kb: 4904
     stars_at_check: 0
     archived: false
     created_at: '2026-12-14'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-20'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
-    root:
-    - .github
-    - .gitignore
-    - CODE_OF_CONDUCT.md
-    - CONTRIBUTING.md
-    - LICENSE
-    - README.md
-    - benchmarks.json
-    - data
-    - docs
-    - domains
-    - help-wanted.md
-    - models
-    - scripts
+    retrieved_at: '2026-12-21'
   fujitsupolycom/tokbench:
     full_name: FujitsuPolycom/tokbench
     size_kb: 4905
@@ -6759,7 +6740,7 @@ repos:
     pushed_at: '2026-12-14'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   gamai-io/gama-lumi-bench:
@@ -6867,6 +6848,37 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-18'
+  githimanshu29/vajra:
+    full_name: githimanshu29/VAJRA
+    size_kb: 424
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-20'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - .env.example
+    - .github
+    - .gitignore
+    - .prettierignore
+    - .prettierrc.json
+    - README.md
+    - apps
+    - docs
+    - eslint.config.js
+    - infra
+    - package-lock.json
+    - package.json
+    - packages
+    - stryker.config.mjs
+    - tsconfig.base.json
+    - tsconfig.json
+    - tsconfig.typecheck.json
+    - vitest.config.ts
+    - vitest.integration.config.ts
+    - vitest.mutation.config.ts
   glahnnia/claude-api-foundations:
     full_name: glahnnia/claude-api-foundations
     size_kb: 1557
@@ -6912,6 +6924,33 @@ repos:
     - pyproject.toml
     - tasks
     - uv.lock
+  gloutchov/localaibenchmark:
+    full_name: gloutchov/LocalAIBenchmark
+    size_kb: 142
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - .github
+    - .gitignore
+    - AGENTS.md
+    - INSTRUCTIONS.md
+    - ISTRUZIONI.md
+    - LICENSE
+    - MAP.md
+    - PLAN.md
+    - README.md
+    - SECURITY_MODEL.md
+    - VERSION
+    - config
+    - pyproject.toml
+    - scripts
+    - src
+    - tests
   glyfo/ai-evals-engineering:
     full_name: glyfo/ai-evals-engineering
     size_kb: 26
@@ -6964,7 +7003,7 @@ repos:
     pushed_at: '2026-09-26'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - CITATION.bib
     - README.md
@@ -7176,10 +7215,6 @@ repos:
     root:
     - Adaptive-Hybrid-Search
     - README.md
-  gurnaman27/acme-sales-benchmark:
-    unavailable: true
-    placeholder: null
-    retrieved_at: '2026-12-18'
   guscost/mariobench:
     full_name: guscost/mariobench
     size_kb: 445
@@ -7221,6 +7256,16 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-17'
+  gyubinh001/contract-guard:
+    full_name: gyubinh001/contract-guard
+    size_kb: 16588
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
   h2so4nackl-code/ai-api-evaluation-toolkit:
     full_name: h2so4nackl-code/ai-api-evaluation-toolkit
     size_kb: 20
@@ -7430,13 +7475,13 @@ repos:
   haohanyuan01/decisionscore:
     full_name: HaohanYuan01/DecisionScore
     size_kb: 4818
-    stars_at_check: 2
+    stars_at_check: 3
     archived: false
     created_at: '2026-12-10'
     pushed_at: '2026-12-14'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   haoran-jia/awesome-interactive-streaming-video-generation:
     full_name: haoran-jia/Awesome-Interactive-Streaming-Video-Generation
     size_kb: 994
@@ -7683,7 +7728,7 @@ repos:
     pushed_at: '2026-12-11'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
     - banner.svg
@@ -7946,7 +7991,7 @@ repos:
     pushed_at: '2026-10-04'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - .gitignore
     - README.md
@@ -7988,7 +8033,7 @@ repos:
     pushed_at: '2026-12-20'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root: []
   homelab-llm-bench/dual-3060-benchmarks:
     full_name: homelab-llm-bench/dual-3060-benchmarks
@@ -8150,14 +8195,14 @@ repos:
     retrieved_at: '2026-12-18'
   hypervolve-ai/rsi-compass:
     full_name: hypervolve-ai/rsi-compass
-    size_kb: 7394
-    stars_at_check: 20
+    size_kb: 8598
+    stars_at_check: 35
     archived: false
     created_at: '2026-12-09'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-21'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   hypherx/awesome-personal-agent:
     full_name: HypherX/Awesome-Personal-Agent
     size_kb: 598
@@ -8242,16 +8287,6 @@ repos:
     - probiotic_strain_potency_index.json
     - shrimp_pathology_treatments.csv
     - shrimp_pathology_treatments.json
-  ibm/cracks-in-the-foundation-dataset:
-    full_name: IBM/cracks-in-the-foundation-dataset
-    size_kb: 9538
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-21'
-    pushed_at: '2026-12-18'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
   ibm/swe-kernel-bench:
     full_name: IBM/swe-kernel-bench
     size_kb: 3155
@@ -8448,6 +8483,26 @@ repos:
     - Bengali_LLM_Evaluation_Synthetic_Demo_Dataset.xlsx
     - README.md
     - report
+  infiniflow/benchmark:
+    full_name: infiniflow/benchmark
+    size_kb: 423
+    stars_at_check: 1
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - .github
+    - .gitignore
+    - LICENSE
+    - METHODOLOGY.md
+    - README.md
+    - README_zh.md
+    - benchmark-runner
+    - prompts
+    - results
   ingf/vps-latency-benchmark:
     full_name: ingf/vps-latency-benchmark
     size_kb: 49
@@ -8474,7 +8529,7 @@ repos:
     pushed_at: '2026-12-19'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   internlm/intern-decision:
@@ -8638,7 +8693,7 @@ repos:
     pushed_at: '2026-11-19'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - .github
     - .gitignore
@@ -8738,7 +8793,7 @@ repos:
     pushed_at: '2026-12-10'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   jacques5843/agentevals:
@@ -8944,16 +8999,6 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-18'
-  jessie-qingyu/jev-in-the-wild:
-    full_name: Jessie-QingYu/jev-in-the-wild
-    size_kb: 2907
-    stars_at_check: 9
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-12-18'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
   jetbrains-research/swe-taskflow-generation-public:
     full_name: JetBrains-Research/SWE-TaskFlow-Generation-Public
     size_kb: 414
@@ -9059,7 +9104,7 @@ repos:
     pushed_at: '2026-12-11'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   jisumen/jisumen-llm-benchmark:
@@ -9110,30 +9155,6 @@ repos:
     unavailable: true
     placeholder: null
     retrieved_at: '2026-12-18'
-  jolubriones/llm-cost-benchmark:
-    full_name: jolubriones/llm-cost-benchmark
-    size_kb: 154
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-09-22'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-    root:
-    - AGENTS.md
-    - LICENSE
-    - README.md
-    - RELEASE_NOTES_v0.1.0.md
-    - data
-    - index.html
-    - llms.txt
-    - presets
-    - publish.ps1
-    - robots.txt
-    - scripts
-    - sitemap.xml
-    - tasks
   jonatando/arboleda-google---agent-harness-on-phygital-engineering:
     full_name: JonatanDo/Arboleda-Google---Agent-Harness-on-Phygital-Engineering
     size_kb: 6753
@@ -9161,14 +9182,14 @@ repos:
     shipped_from_placeholder: true
   joney-yf/graph_backdoor-defense-praetorian:
     full_name: Joney-Yf/Graph_backdoor-Defense-Praetorian
-    size_kb: 69857
+    size_kb: 75260
     stars_at_check: 0
     archived: false
     created_at: '2026-12-06'
-    pushed_at: '2026-12-06'
+    pushed_at: '2026-12-19'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     shipped_from_placeholder: true
   jordang2d/soc-triage-evals:
     full_name: JordanG2D/soc-triage-evals
@@ -9251,7 +9272,7 @@ repos:
     pushed_at: '2026-12-08'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .github
     - .gitignore
@@ -9307,14 +9328,14 @@ repos:
     - td3
   jroneil/semanticbench-rs:
     full_name: jroneil/SemanticBench-RS
-    size_kb: 2138
+    size_kb: 7093
     stars_at_check: 0
     archived: false
     created_at: '2026-12-14'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-17'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   jshahbazi/llmbench:
     full_name: jshahbazi/llmbench
     size_kb: 9515
@@ -9741,9 +9762,31 @@ repos:
     pushed_at: '2026-12-15'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
+  kirandeahriya/mimic-iv-trustworthy-ai-evaluation:
+    full_name: kirandeahriya/mimic-iv-trustworthy-ai-evaluation
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-21'
+    root: []
+  kirandeahriya/mimic-iv-trustworthy-ai-evaluation-project:
+    full_name: kirandeahriya/mimic-iv-trustworthy-ai-evaluation-project
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-21'
+    root: []
   kiransindam/education_assessment:
     unavailable: true
     placeholder: null
@@ -10007,14 +10050,14 @@ repos:
     - site
   ktwu01/benchmark-first-exam:
     full_name: ktwu01/benchmark-first-exam
-    size_kb: 717
+    size_kb: 1339
     stars_at_check: 2
     archived: false
     created_at: '2026-11-29'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-21'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
     - figures
@@ -10088,14 +10131,14 @@ repos:
     - tests
   kupitzc/kupitzc.github.io:
     full_name: kupitzc/kupitzc.github.io
-    size_kb: 100435
+    size_kb: 93151
     stars_at_check: 0
     archived: false
     created_at: '2026-12-06'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-19'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   kvchr/qbench:
     unavailable: true
     placeholder: null
@@ -10122,14 +10165,14 @@ repos:
     - uv.lock
   l1zp/awesome-ai4s-llm-benchmarks:
     full_name: l1zp/awesome-ai4s-llm-benchmarks
-    size_kb: 4382
+    size_kb: 5687
     stars_at_check: 1
     archived: false
     created_at: '2026-12-07'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-21'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   laceyenterprises/searchlight:
     full_name: laceyenterprises/searchlight
     size_kb: 11782
@@ -10202,7 +10245,7 @@ repos:
     pushed_at: '2026-12-11'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   lamda-bbo/agentic-bbo:
@@ -10243,6 +10286,19 @@ repos:
     - pyproject.toml
     - src
     - tests
+  laurenaitken/faultline-ai-evaluation:
+    full_name: laurenaitken/faultline-ai-evaluation
+    size_kb: 15
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - README.md
+    - docs
   lbgos/rangebench-harness:
     full_name: lbgos/rangebench-harness
     size_kb: 1023
@@ -10582,10 +10638,6 @@ repos:
     unavailable: true
     placeholder: null
     retrieved_at: '2026-12-16'
-  lindagr78/openeval:
-    unavailable: true
-    placeholder: null
-    retrieved_at: '2026-12-18'
   linmingye-commits/medical-llm-benchmark:
     full_name: linmingye-commits/medical-llm-benchmark
     size_kb: 139
@@ -10735,14 +10787,14 @@ repos:
     retrieved_at: '2026-12-17'
   lohart7/legal-ai-evaluation-framework:
     full_name: lohart7/legal-ai-evaluation-framework
-    size_kb: 45
+    size_kb: 52
     stars_at_check: 0
     archived: false
     created_at: '2026-12-14'
     pushed_at: '2026-12-14'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
     - cases
@@ -11102,7 +11154,7 @@ repos:
     pushed_at: '2026-11-13'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   maciara87/metaevidenceai:
@@ -11151,7 +11203,7 @@ repos:
     pushed_at: '2026-12-07'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .github
     - .gitignore
@@ -11336,7 +11388,7 @@ repos:
     pushed_at: '2026-12-08'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .github
     - .gitignore
@@ -12143,7 +12195,7 @@ repos:
     pushed_at: '2026-11-08'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   mkmanoj30/llm-guardrail-automated-evaluation-gateway:
@@ -12310,23 +12362,6 @@ repos:
     - docs
     - results
     - src
-  mohammadkhatatbeh101/dental-xai-systematic-review-portfolio:
-    full_name: mohammadkhatatbeh101/Dental-XAI-Systematic-Review-Portfolio
-    size_kb: 169
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-09-22'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-    root:
-    - CITATION.cff
-    - NOTICE.md
-    - PUBLICATION.bib
-    - README.md
-    - assets
-    - docs
   mohanvenkat1/heart-insight-platform:
     full_name: mohanvenkat1/Heart-Insight-platform
     size_kb: 2677
@@ -12383,36 +12418,6 @@ repos:
     - run.sh
     - settings.gradle.kts
     - skillproof.db
-  monuranjan18/rag-evaluation-harness:
-    full_name: monuranjan18/rag-evaluation-harness
-    size_kb: 104
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-09-22'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-    root:
-    - .env.example
-    - .github
-    - .gitignore
-    - README.md
-    - api
-    - chunking
-    - cli.py
-    - config.py
-    - data
-    - evaluation
-    - experiments
-    - generation
-    - ingestion
-    - logger.py
-    - pytest.ini
-    - rag
-    - requirements.txt
-    - retrieval
-    - tests
   moon4sake/harness-aware-distillation:
     full_name: moon4sake/harness-aware-distillation
     size_kb: 1450
@@ -12491,7 +12496,7 @@ repos:
     pushed_at: '2026-12-09'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .github
     - .gitignore
@@ -12612,13 +12617,13 @@ repos:
   muhammadalzaidi/arabic-phonetics-llm-benchmark:
     full_name: MuhammadAlzaidi/arabic-phonetics-llm-benchmark
     size_kb: 961
-    stars_at_check: 0
+    stars_at_check: 2
     archived: false
     created_at: '2026-12-14'
     pushed_at: '2026-12-14'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .gitignore
     - CITATION.cff
@@ -12777,6 +12782,17 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-17'
+  mylightison/agent-workflow-sandbox:
+    full_name: MyLightIsOn/agent-workflow-sandbox
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-21'
+    root: []
   myprojectcreat/poisonedear:
     full_name: MyProjectcreat/PoisonedEar
     size_kb: 12387
@@ -12995,14 +13011,14 @@ repos:
     retrieved_at: '2026-12-18'
   nextbillyonair/swingstate:
     full_name: nextBillyonair/SwingState
-    size_kb: 87326
-    stars_at_check: 7
+    size_kb: 100173
+    stars_at_check: 9
     archived: false
     created_at: '2026-12-02'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-18'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   nhat-nguyet/nhatnguyet-lunar-ziwei-bazi-numerology:
     full_name: Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology
     size_kb: 23697
@@ -13118,7 +13134,7 @@ repos:
     pushed_at: '2026-12-13'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .gitignore
     - 01_Chatbot_Shopeasy_chatbot
@@ -13177,7 +13193,7 @@ repos:
     pushed_at: '2026-10-25'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - .gitignore
     - README.md
@@ -13449,7 +13465,7 @@ repos:
     pushed_at: '2026-10-07'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   omar-b-abdalla/ann-benchmark:
@@ -13521,6 +13537,16 @@ repos:
     - responses
     - scripts
     - tests
+  oniani1/robot-success-audit:
+    full_name: oniani1/robot-success-audit
+    size_kb: 112686
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
   onyekachiejimofor/asterbridge-ai-response-evaluation:
     full_name: onyekachiejimofor/asterbridge-ai-response-evaluation
     size_kb: 3669
@@ -13570,16 +13596,6 @@ repos:
     archived: false
     created_at: '2026-06-07'
     pushed_at: '2026-12-13'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-  opendcai/dataflow-agentmm:
-    full_name: OpenDCAI/DataFlow-AgentMM
-    size_kb: 34284
-    stars_at_check: 23
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-09-22'
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-18'
@@ -13683,7 +13699,7 @@ repos:
     pushed_at: '2026-09-26'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   orvii/bench-notes:
@@ -13852,37 +13868,6 @@ repos:
     unavailable: true
     placeholder: null
     retrieved_at: '2026-12-18'
-  pbrehmer-ai/laya-codex-bench:
-    full_name: pbrehmer-ai/laya-codex-bench
-    size_kb: 134
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-09-24'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-    root:
-    - .codex
-    - .github
-    - .gitignore
-    - BENCHMARK_PROTOCOL.md
-    - CITATION.cff
-    - CONTRIBUTING.md
-    - LICENSE
-    - NOTICE
-    - README.md
-    - SECURITY.md
-    - datasets
-    - examples
-    - laya_codex_bench
-    - laya_local.py
-    - pyproject.toml
-    - reports
-    - schemas
-    - scripts
-    - tests
-    - uv.lock
   pbs-07/pricewise-real-estate-ai-evaluation-tool:
     full_name: PBS-07/PriceWise-Real-Estate-AI-Evaluation-Tool
     size_kb: 5504
@@ -14118,13 +14103,13 @@ repos:
   polygl0t/evidencequest:
     full_name: Polygl0t/EvidenceQuest
     size_kb: 3499
-    stars_at_check: 1
+    stars_at_check: 2
     archived: false
     created_at: '2026-09-29'
     pushed_at: '2026-12-14'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   polyu-vclab/omnicompass:
     full_name: PolyU-VCLab/OmniCompass
     size_kb: 38015
@@ -14802,7 +14787,7 @@ repos:
     pushed_at: '2026-11-10'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   ragulmaran07/speechscore-ai:
@@ -14982,7 +14967,7 @@ repos:
     pushed_at: '2026-10-28'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - .gitignore
     - LICENSE
@@ -15575,7 +15560,7 @@ repos:
     pushed_at: '2026-12-07'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - CITATION.cff
     - README.md
@@ -15616,7 +15601,7 @@ repos:
     pushed_at: '2026-10-22'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
     - fig
@@ -16188,20 +16173,16 @@ repos:
     - reports
     - scripts
     - tests
-  santhoshkumar020/smart-interview-prep:
-    unavailable: true
-    placeholder: null
-    retrieved_at: '2026-12-18'
   santhoshkumark1/retail-media-ai-platform:
     full_name: santhoshkumark1/retail-media-ai-platform
-    size_kb: 10242
+    size_kb: 10333
     stars_at_check: 0
     archived: false
     created_at: '2026-12-14'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-15'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   sara-tavakoli/taintwall:
     full_name: sara-tavakoli/taintwall
     size_kb: 64
@@ -16461,7 +16442,7 @@ repos:
     pushed_at: '2026-12-07'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   securearmstech/applied-decision-engines:
     full_name: SecureArmsTech/applied-decision-engines
     size_kb: 16
@@ -17315,7 +17296,7 @@ repos:
     pushed_at: '2026-11-16'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   ssimmons39/awesome-ai4ai:
@@ -17532,7 +17513,7 @@ repos:
     pushed_at: '2026-11-27'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - .gitignore
     - README.md
@@ -17606,7 +17587,7 @@ repos:
     pushed_at: '2026-11-19'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   suriyaprabha-hub/unified-engineering-workbench:
@@ -17888,7 +17869,7 @@ repos:
     pushed_at: '2026-10-03'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   tanish-o9/quantora:
@@ -17965,7 +17946,7 @@ repos:
     pushed_at: '2026-12-16'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   tay805/hallucinations-llms-systematic-literature-review:
@@ -18064,7 +18045,7 @@ repos:
     pushed_at: '2026-12-07'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .github
     - .gitignore
@@ -18244,7 +18225,7 @@ repos:
   thatsninou/uiaudit-ai:
     unavailable: true
     placeholder: null
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   thenthfool/flock-flow:
     full_name: thenthfool/multiagent-nudge-eval
     size_kb: 306
@@ -18521,6 +18502,37 @@ repos:
     unavailable: false
     placeholder: false
     retrieved_at: '2026-12-18'
+  todd866/sheettrace-public:
+    full_name: todd866/SheetTrace-public
+    size_kb: 925
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - .gitignore
+    - Access.lean
+    - CONTRIBUTING.md
+    - Cargo.lock
+    - Cargo.toml
+    - Cohorts.lean
+    - Cox.lean
+    - DECISIONS.md
+    - Decision.lean
+    - Diagnostic.lean
+    - FINDINGS.md
+    - Followup.lean
+    - Imputation.lean
+    - LICENSE
+    - METHODS.md
+    - OutcomeMargins.lean
+    - PRONING.md
+    - Policy.lean
+    - README.md
+    - Recognition.lean
   tommyyzhao/tommyyzhao.github.io:
     full_name: tommyyzhao/tommyyzhao.github.io
     size_kb: 2
@@ -18544,7 +18556,7 @@ repos:
     pushed_at: '2026-12-07'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
     - .dockerignore
     - .github
@@ -19034,6 +19046,16 @@ repos:
     - src
     - test
     - web
+  validation-bench/validation-bench:
+    full_name: validation-bench/validation-bench
+    size_kb: 2142
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
   vardhan0702/python-foundations:
     full_name: vardhan0702/python-foundations
     size_kb: 103
@@ -19508,6 +19530,31 @@ repos:
     - skills
     - test-cases
     - tests
+  vivekiitb2708/media-guard-ai:
+    full_name: vivekiitb2708/media-guard-ai
+    size_kb: 462
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: false
+    retrieved_at: '2026-12-21'
+    root:
+    - .gitattributes
+    - .github
+    - .gitignore
+    - CONTRIBUTING.md
+    - README.md
+    - delivery.py
+    - docs
+    - make_demo.py
+    - mediaguard.py
+    - pyproject.toml
+    - requirements-demo.txt
+    - samples.py
+    - tests
+    - web
   vjwq/repin:
     full_name: VJWQ/RePin
     size_kb: 14470
@@ -19537,7 +19584,7 @@ repos:
     pushed_at: '2026-12-07'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
   vyok1/datasheet-assistant:
     full_name: vyok1/datasheet-assistant
     size_kb: 104
@@ -19560,29 +19607,6 @@ repos:
     - scripts
     - src
     - tests
-  waindewane/pvr-global-thesis-replication:
-    full_name: waindewane/pvr-global-thesis-replication
-    size_kb: 1904
-    stars_at_check: 0
-    archived: false
-    created_at: '2026-09-22'
-    pushed_at: '2026-09-22'
-    unavailable: false
-    placeholder: false
-    retrieved_at: '2026-12-18'
-    root:
-    - .gitignore
-    - CALCULATIONS.md
-    - README.md
-    - VERIFICATION.md
-    - environment.lock
-    - file_manifest.json
-    - paper
-    - release_assets.json
-    - reproduce.py
-    - tools
-    - verification
-    - workspace
   walkoncross/llm-benchmarks:
     full_name: walkoncross/llm-benchmarks
     size_kb: 486
@@ -19774,7 +19798,7 @@ repos:
     pushed_at: '2026-12-07'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   will-rice/autoresearch-papers:
@@ -19917,7 +19941,7 @@ repos:
     pushed_at: '2026-09-25'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - LICENSE
     - README.md
@@ -20059,7 +20083,7 @@ repos:
     pushed_at: '2026-11-05'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   yakov-ashgar27/pulseport-analytics:
@@ -20115,6 +20139,17 @@ repos:
     placeholder: false
     retrieved_at: '2026-12-17'
     shipped_from_placeholder: true
+  yaozy198198/glp1-open-datasets:
+    full_name: Yaozy198198/glp1-open-datasets
+    size_kb: 0
+    stars_at_check: 0
+    archived: false
+    created_at: '2026-12-21'
+    pushed_at: '2026-12-21'
+    unavailable: false
+    placeholder: true
+    retrieved_at: '2026-12-21'
+    root: []
   yashchauhan7535/churn-prediction:
     full_name: Yashchauhan7535/churn-prediction
     size_kb: 1420
@@ -20215,7 +20250,7 @@ repos:
     pushed_at: '2026-12-08'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   yerevann/casf-benchmark-paper:
@@ -20275,7 +20310,7 @@ repos:
     pushed_at: '2026-11-28'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   yiannisgal/ont16s-test-datasets:
@@ -20372,7 +20407,7 @@ repos:
     pushed_at: '2026-10-11'
     unavailable: false
     placeholder: true
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-21'
     root:
     - README.md
   yunusimanov/veracle:
@@ -20878,15 +20913,17 @@ repos:
     retrieved_at: '2026-12-18'
   zyronix-protocol/zyronix:
     full_name: Zyronix-protocol/Zyronix
-    size_kb: 705
+    size_kb: 1364
     stars_at_check: 0
     archived: false
     created_at: '2026-12-06'
-    pushed_at: '2026-12-14'
+    pushed_at: '2026-12-20'
     unavailable: false
     placeholder: false
-    retrieved_at: '2026-12-14'
+    retrieved_at: '2026-12-21'
     root:
+    - .agents
+    - .codex
     - .editorconfig
     - .github
     - .gitignore
@@ -20905,5 +20942,3 @@ repos:
     - SECURITY.md
     - SUPPORT.md
     - apps
-    - assets
-    - circuits

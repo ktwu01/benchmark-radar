@@ -25,7 +25,13 @@ from .record_links import (
 )
 from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
-from .search_impact import UNKNOWN_IMPACT, impact_scores, impact_weighted, search_order_fields
+from .search_impact import (
+    UNKNOWN_IMPACT,
+    impact_scores,
+    impact_weighted,
+    is_internal_benchmark,
+    search_order_fields,
+)
 from .snapshots import REQUIRED_SOURCES, load_snapshots
 from .url_hosts import url_on_host
 from .zenodo_versions import (
@@ -52,6 +58,7 @@ REQUIRED_CATALOG_SOURCES = frozenset(
         "artificial_analysis",
         "benchmark_saturation",
         "claire_radar",
+        "harbor_hub",
         "llm_stats",
         "model_reports",
         "mteb",
@@ -377,6 +384,7 @@ def _trace_snapshot_row(
 def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dict[str, Any]:
     """Replay reviewed enrichment before comparing with the stored source record."""
     from .catalog import CatalogError
+    from .catalog_audits import apply_benchmark_audits, load_benchmark_audits
     from .catalog_authors import apply_benchmark_authors, load_benchmark_authors
     from .catalog_dates import apply_benchmark_dates, load_benchmark_dates
     from .catalog_institutions import apply_benchmark_institutions, load_benchmark_institutions
@@ -411,6 +419,7 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
                     apply_benchmark_institutions,
                 ),
             ]
+        steps.append(("benchmark_audits.yml", load_benchmark_audits, apply_benchmark_audits))
         for filename, load, apply in steps:
             path = directory / filename
             if path.exists():
@@ -459,6 +468,9 @@ def _trace_record_changes(
         "institutions",
         "institutions_reference",
         "identity_override",
+        # A record's first audit or its last one adds or removes the whole
+        # field, which the key intersection above cannot see (#1547).
+        "audits",
     }
     if record.get("identity_override") or normalized.get("identity_override"):
         fields |= {
@@ -1297,16 +1309,18 @@ def search_order_key(
     exact = any((_name_match(_tokens(name), query_tokens) or (None,))[0] == 0 for name in names)
     direction = set(_tokens(record.get("primary_direction")))
     on_topic = name_tier <= 2 or (bool(direction) and set(query_tokens) <= direction)
+    internal = is_internal_benchmark(record)
     impact = record.get("impact")
     impact = UNKNOWN_IMPACT if impact is None else float(impact)
     weighted = impact_weighted(retrieval_score, impact)
     explanation = {
         "on_topic": on_topic,
+        "internal": internal,
         "impact": impact,
         "impact_weighted_score": round(weighted, 6),
         "impact_signals": record.get("impact_signals") or {},
     }
-    return (missing, not exact, not on_topic, -weighted, *rest), explanation
+    return (missing, not exact, not on_topic, internal, -weighted, *rest), explanation
 
 
 def _unique_query_tokens(query: str) -> tuple[str, ...]:
@@ -2045,6 +2059,14 @@ class QueryService:
             raise QueryError(
                 "benchmark identifier is required",
                 code="invalid_identifier",
+                status=400,
+            )
+        if identifier.startswith("radar:"):
+            raise QueryError(
+                f"{identifier!r} is a Radar discovery key, not a catalog benchmark; "
+                "`show` inspects catalog records only — use `search --scope radar` or `recent` "
+                "for Radar leads",
+                code="wrong_layer",
                 status=400,
             )
         records = self._load_index()["benchmarks"]

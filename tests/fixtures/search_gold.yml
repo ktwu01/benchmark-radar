@@ -1,0 +1,123 @@
+schema_version: 1
+name: benchmark-radar-domain-gold-v1
+description: >-
+  Established benchmarks a reader expects near the top of a one-word domain
+  search (#1545). This measures ordering, not matching: the report prints the
+  rank of each entry's first record under each sort. Entries in the catalog list their
+  exact record keys, so two benchmarks that share a name are never confused;
+  an entry with no record yet lists names instead and is reported as missing,
+  so a catalog gap stays visible. The list is a reviewed judgment and is not
+  complete: unlisted results are unjudged.
+
+# Ranks are read from the first `depth` results. A benchmark outside them is
+# reported as such, never dropped, and is not assumed to match the query.
+depth: 200
+
+domains:
+  - id: finance
+    query: finance
+    intent: Find the main benchmarks for evaluating models on financial tasks.
+    expected:
+      - name: FinQA
+        keys: [llm-stats:finqa]
+      - name: Finance Agent
+        keys: [llm-stats:finance-agent, model-reports:finance_agent]
+      - name: FinanceBench
+        names: [FinanceBench]
+      - name: ConvFinQA
+        names: [ConvFinQA]
+      - name: TAT-QA
+        names: [TAT-QA]
+
+  - id: math
+    query: math
+    intent: Find the main math reasoning benchmarks.
+    expected:
+      - name: MATH
+        keys: [llm-stats:math, opencompass:534]
+      - name: GSM8K
+        keys: [benchmark-saturation:9, llm-stats:gsm8k, model-reports:gsm8k, opencompass:535]
+      - name: AIME
+        keys: [llm-stats:aime, model-reports:aime]
+      - name: MATH-500
+        keys: [llm-stats:math-500, model-reports:math_500]
+
+  - id: coding
+    query: coding
+    intent: Find the main code generation and software engineering benchmarks.
+    expected:
+      - name: HumanEval
+        keys: [benchmark-saturation:35, llm-stats:humaneval, model-reports:humaneval, opencompass:537]
+      - name: SWE-bench Verified
+        keys: [llm-stats:swe-bench-verified, model-reports:swe_bench_verified]
+      - name: LiveCodeBench
+        keys: [artificial-analysis:livecodebench, llm-stats:livecodebench, model-reports:livecodebench, opencompass:1413]
+      - name: MBPP
+        keys: [benchmark-saturation:36, llm-stats:mbpp, model-reports:mbpp, opencompass:538]
+
+  - id: medical
+    query: medical
+    intent: Find the main medical question answering and clinical benchmarks.
+    expected:
+      - name: MedQA
+        keys: [benchmark-saturation:59]
+      - name: HealthBench
+        keys: [llm-stats:healthbench, model-reports:healthbench]
+      - name: PubMedQA
+        names: [PubMedQA]
+      - name: MedMCQA
+        names: [MedMCQA]
+
+  - id: legal
+    query: legal
+    intent: Find the main legal reasoning benchmarks.
+    expected:
+      - name: LegalBench
+        keys: [benchmark-saturation:13]
+      - name: CaseHOLD
+        names: [CaseHOLD]
+
+  - id: science
+    query: science
+    intent: Find the main science question answering benchmarks.
+    expected:
+      - name: GPQA Diamond
+        keys: [artificial-analysis:gpqa-diamond, model-reports:gpqa_diamond]
+      - name: ScienceQA
+        keys: [llm-stats:scienceqa, opencompass:1100]
+
+  - id: multilingual
+    query: multilingual
+    intent: Find the main multilingual evaluation benchmarks.
+    expected:
+      - name: MMMLU
+        keys: [llm-stats:mmmlu, model-reports:mmmlu]
+      - name: MGSM
+        keys: [llm-stats:mgsm, model-reports:mgsm]
+
+  - id: tool-use
+    query: tool use
+    intent: Find the main tool and function calling benchmarks.
+    expected:
+      - name: tau-bench
+        keys: [llm-stats:tau-bench, model-reports:tau_bench]
+      - name: BFCL
+        keys: [llm-stats:bfcl, model-reports:bfcl]
+
+  - id: multimodal
+    query: multimodal
+    intent: Find the main multimodal understanding benchmarks.
+    expected:
+      - name: MMMU
+        keys: [llm-stats:mmmu, model-reports:mmmu, opencompass:1248]
+      - name: MathVista
+        keys: [llm-stats:mathvista, model-reports:mathvista, opencompass:1178]
+
+  - id: long-context
+    query: long context
+    intent: Find the main long-context benchmarks.
+    expected:
+      - name: RULER
+        keys: [llm-stats:ruler]
+      - name: LongBench
+        keys: [model-reports:longbench, opencompass:542]
