@@ -10,6 +10,7 @@ import re
 import unicodedata
 from collections import Counter
 from collections.abc import Mapping, Sequence
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -400,6 +401,7 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
         apply_llm_stats_identity_overrides,
         load_llm_stats_identity_overrides,
     )
+    from .catalog_reports import AGENT_STUDIES_TAGS_PATH, apply_radar_identity
 
     directory = normalized_path.parent
     root = directory.parent.parent
@@ -432,6 +434,10 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
             path = directory / filename
             if path.exists():
                 records = apply(records, load(population, path))
+        if record.get("source") == "model_reports":
+            # Without its inputs a stored identity reads as changed.
+            with suppress(FileNotFoundError):
+                records = apply_radar_identity(records, root / AGENT_STUDIES_TAGS_PATH)
     except (CatalogError, OSError, yaml.YAMLError, KeyError, TypeError, ValueError) as error:
         raise QueryError(f"cannot replay reviewed inputs: {error}", code="invalid_data") from error
     # Production stores checkout-relative lineage paths. Relativize the
@@ -479,6 +485,9 @@ def _trace_record_changes(
         # A record's first audit or its last one adds or removes the whole
         # field, which the key intersection above cannot see (#1547).
         "audits",
+        # Likewise for what the Agent Studies review adds (#1591).
+        "radar_keys",
+        "radar_links",
     }
     if record.get("identity_override") or normalized.get("identity_override"):
         fields |= {

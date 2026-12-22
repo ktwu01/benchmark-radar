@@ -935,6 +935,42 @@ def test_two_versions_in_one_snapshot_read_the_same_in_any_order() -> None:
     )
 
 
+def _datacite(record: int, concept: int, registered: str) -> dict:
+    return {
+        **_zenodo(record, concept, registered),
+        "source": "DataCite",
+        "source_id": f"10.5281/zenodo.{record}",
+        "event_kind": "released",
+        "published_basis": None,
+    }
+
+
+def test_a_new_version_has_the_time_of_its_change_not_the_date_of_publication() -> None:
+    # 23112227: published on October 3 in its depositor's time zone.
+    item = _zenodo(99000500, 99000000, "2026-12-03T00:00:00Z")
+    item["updated_at"] = "2026-12-02T23:17:29Z"
+    entry, _ = _only_entry({"2026-12-03": [item]})
+    assert (entry["freshness"], entry["revised_at"]) == ("updated", "2026-12-02T23:17:29Z")
+
+
+@pytest.mark.parametrize("sources", [(_zenodo, _datacite), (_datacite, _zenodo)])
+def test_the_same_version_from_another_source_is_no_revision(sources) -> None:
+    # Deposit 25024889: Zenodo listed a version, and DataCite registered it later.
+    earlier, later = sources
+    first = earlier(99000500, 99000000, "2026-12-03T00:00:00Z")
+    again = later(99000500, 99000000, "2026-12-07T10:00:00Z")
+    entry, guid = _only_entry({"2026-12-03": [first]})
+    seen_again, same_guid = _only_entry({"2026-12-03": [first], "2026-12-07": [again]})
+    assert (seen_again["revised_at"], same_guid) == (entry["revised_at"], guid)
+    # Only a version with a higher number is one.
+    newer = _datacite(99000900, 99000000, "2026-12-09T10:00:00Z")
+    revised, new_guid = _only_entry(
+        {"2026-12-03": [first], "2026-12-07": [again], "2026-12-09": [newer]}
+    )
+    assert (revised["freshness"], revised["revised_at"]) == ("updated", "2026-12-09T10:00:00Z")
+    assert new_guid != guid
+
+
 @pytest.mark.parametrize(
     "declared",
     [

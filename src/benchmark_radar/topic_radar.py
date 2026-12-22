@@ -453,13 +453,20 @@ def _first_seen(item: dict[str, Any], snapshot_date: date) -> date:
 
 
 def _source_stamp(item: dict[str, Any]) -> tuple[datetime, str] | None:
-    """The latest moment the source says the item changed, parsed and as written."""
-    stamps = [
-        (parsed, str(value))
-        for value in (item.get("updated_at"), item.get("published_at"))
-        if (parsed := _parse_timestamp(value)) is not None
-    ]
-    return max(stamps, key=lambda stamp: stamp[0]) if stamps else None
+    """The moment the source says the item last changed, parsed and as written.
+
+    A publication date can be later than that: Zenodo's is a day in the depositor's
+    time zone. It counts only when the source gives no other.
+    """
+    for value in (item.get("updated_at"), item.get("published_at")):
+        if (parsed := _parse_timestamp(value)) is not None:
+            return parsed, str(value)
+    return None
+
+
+def _deposit_version(item: dict[str, Any]) -> int:
+    """The number of a Zenodo record, higher for each new version of its deposit, or 0."""
+    return int(own_zenodo_record(item) or 0)
 
 
 @dataclass
@@ -505,20 +512,30 @@ class _RadarRecord:
     def see(self, items: list[dict[str, Any]], snapshot_date: date) -> None:
         """Add a later day's sighting.
 
-        Only a later source time makes it a revision. The source's label does
-        not: Hugging Face calls an unchanged repository "released" one day and
-        "updated" the next, Zenodo calls almost every new deposit "updated",
-        and Kaggle calls each revision "discovered".
+        Only a later source time or a later version of a deposit makes it a
+        revision. The source's label does not: Hugging Face calls an unchanged
+        repository "released" one day and "updated" the next, Zenodo calls almost
+        every new deposit "updated", and Kaggle calls each revision "discovered".
         """
         item = _latest_version(items)
         stamp = _source_stamp(item)
-        older = bool(stamp and self.stamp and stamp[0] < self.stamp[0])
-        if (
-            stamp
-            and self.stamp
-            and stamp[0] > self.stamp[0]
-            and not _is_listed_again(item, stamp[0], self.item, self.stamp[0].date())
-        ):
+        version, known = _deposit_version(item), _deposit_version(self.item)
+        # DataCite's time is the registration of a DOI. It says nothing about a
+        # change, and Zenodo's own time for the same version differs from it.
+        from_datacite = item.get("source") == "DataCite"
+        comparable = not from_datacite and self.item.get("source") != "DataCite"
+        if version != known:
+            older = version < known
+            revised = not older and _is_later_deposit_version(item)
+        elif stamp and self.stamp and comparable:
+            older = stamp[0] < self.stamp[0]
+            revised = stamp[0] > self.stamp[0] and not _is_listed_again(
+                item, stamp[0], self.item, self.stamp[0].date()
+            )
+        else:
+            older = from_datacite and self.item.get("source") != "DataCite"
+            revised = False
+        if stamp and revised:
             self.revised_at = stamp[1]
         if stamp and not older:
             self.stamp = stamp
@@ -532,9 +549,11 @@ class _RadarRecord:
 def _latest_version(items: list[dict[str, Any]]) -> dict[str, Any]:
     """The newest of one record's rows in a snapshot, whatever order they are in."""
 
-    def rank(item: dict[str, Any]) -> tuple[datetime, str, str]:
+    def rank(item: dict[str, Any]) -> tuple[int, bool, datetime, str, str]:
         stamp = _source_stamp(item)
         return (
+            _deposit_version(item),
+            item.get("source") != "DataCite",
             stamp[0] if stamp else datetime.min.replace(tzinfo=UTC),
             str(item.get("source")),
             str(item.get("source_id")),
