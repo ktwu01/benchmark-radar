@@ -442,6 +442,39 @@ def test_a_dataset_and_a_space_of_one_name_stay_two_records() -> None:
             True,
             id="a-paper-first-seen-as-a-replacement",
         ),
+        pytest.param(  # 2612.16742, which has one version.
+            "arXiv",
+            [
+                ("released", "2026-12-19T05:00:00Z", "2026-12-19T05:00:00Z"),
+                ("released", "2026-12-20T05:00:00Z", "2026-12-20T05:00:00Z"),
+            ],
+            "newly_published",
+            "2026-12-19T05:00:00Z",
+            False,
+            id="a-paper-listed-the-next-day-in-another-category",
+        ),
+        pytest.param(  # 2611.25249: submitted, then dated by arXiv's listing.
+            "XBsleepy",
+            [
+                ("discovered", "2026-12-17T22:35:01Z", "2026-12-17T22:35:01Z"),
+                ("updated", "2026-12-19T05:00:00Z", "2026-12-19T05:00:00Z"),
+            ],
+            "newly_published",
+            "2026-12-17T22:35:01Z",
+            False,
+            id="a-listing-date-in-place-of-the-submission-date",
+        ),
+        pytest.param(  # 2612.26249: the day, then the time on that day.
+            "Hugging Face Papers",
+            [
+                ("discovered", "2026-12-18T00:00:00Z", "2026-12-18T00:00:00Z"),
+                ("discovered", "2026-12-18T09:52:04Z", "2026-12-18T09:52:04Z"),
+            ],
+            "newly_published",
+            "2026-12-18T00:00:00Z",
+            False,
+            id="a-date-given-more-exactly",
+        ),
         pytest.param(
             "Zenodo",
             [("updated", "2026-12-20T00:00:00Z", "2026-12-20T11:49:29Z")],
@@ -641,6 +674,38 @@ def test_only_a_first_publication_is_newly_published(
         published_at,
         first_seen,
     )
+
+
+# The arXiv discovery state holds a paper before its first row in a snapshot.
+@pytest.mark.parametrize(
+    ("kind", "listed", "freshness", "revised_at"),
+    [
+        # 2612.12073: replaced nine days after Radar discovered it.
+        ("updated", "2026-12-18T05:00:00Z", "updated", "2026-12-18T05:00:00Z"),
+        # 2612.16947: one version, listed in a second category the next day.
+        ("released", "2026-12-10T05:00:00Z", "newly_published", None),
+    ],
+)
+def test_a_first_row_after_the_discovery_is_a_revision_only_for_a_new_version(
+    kind: str, listed: str, freshness: str, revised_at: str | None
+) -> None:
+    paper = _paper(
+        "arXiv", "2612.12073", listed, event_kind=kind, discovered_at="2026-12-09T18:34:25Z"
+    )
+    entry, _ = _only_entry({listed[:10]: [paper]})
+    assert (entry["first_seen_date"], entry["freshness"], entry["revised_at"]) == (
+        "2026-12-09",
+        freshness,
+        revised_at,
+    )
+
+
+def test_a_version_named_in_a_later_link_is_a_revision() -> None:
+    link = "https://arxiv.org/abs/2612.02042"
+    first = _paper("XBsleepy", "2612.02042", "2026-12-02T05:00:00Z", url=link)
+    second = {**first, "url": f"{link}v2", "updated_at": "2026-12-02T12:01:07Z"}
+    entry, _ = _only_entry({"2026-12-03": [first], "2026-12-04": [second]})
+    assert (entry["freshness"], entry["revised_at"]) == ("updated", "2026-12-02T12:01:07Z")
 
 
 def test_two_versions_in_one_snapshot_read_the_same_in_any_order() -> None:

@@ -89,7 +89,7 @@ Catalog records and daily Radar observations are reported in separate sections a
 | Radar sections | `updated` | The source changed the record after Radar first saw it, or Radar first saw it as a new version of an older arXiv paper or Zenodo deposit. `revised_at` is the time the source gives for that change. |
 | Radar sections | `date_unverified` | No verified publication date, so `published_at` is empty. This includes deposits dated only by their creation, DataCite records whose only date is the DOI registration, and Kaggle datasets, whose listing gives only the last update. |
 
-A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same version again is not an event, even if the source then labels it differently. `published_at` is the earliest publication date any sighting gave; the date of a new version is not one. When a source gives no usable date for an arXiv paper, as with a new version or a DataCite record of the paper, `published_at` is the month in its arXiv identifier, such as `2026-08`, and that month counts as its last day.
+A Radar record is listed when its latest event falls inside the window: its first sighting, or its latest revision. Seeing the same version again is not an event, even if the source then labels it differently, or if arXiv lists the paper again the next day under another category. `published_at` is the earliest publication date any sighting gave; the date of a new version is not one. When a source gives no usable date for an arXiv paper, as with a new version or a DataCite record of the paper, `published_at` is the month in its arXiv identifier, such as `2026-08`, and that month counts as its last day.
 
 ## What a subtopic term does
 

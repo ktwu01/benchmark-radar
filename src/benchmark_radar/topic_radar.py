@@ -186,6 +186,22 @@ def _is_new_version(item: dict[str, Any]) -> bool:
     return _is_later_deposit_version(item)
 
 
+def _is_listed_again(item: dict[str, Any], stamp: datetime, last_date: date) -> bool:
+    """The item is a version already seen, although its date is later.
+
+    arXiv lists a paper again the next day when it is added to another category,
+    under the same "released" label as a new paper: 548 of the 585 such rows from
+    2026-08-01 to 2026-12-21 whose version could be told. XBsleepy takes over
+    that listing date when its link does not name a version.
+    """
+    source = item.get("source")
+    if source == "XBsleepy":
+        return not _LATER_ARXIV_VERSION_RE.search(str(item.get("url") or ""))
+    if source in {"arXiv", "Hugging Face Papers"} and item.get("event_kind") != "updated":
+        return (stamp.date() - last_date).days <= 1
+    return False
+
+
 def _publication_date(item: dict[str, Any]) -> str | None:
     """The item's publication date, or None when ``published_at`` holds another date.
 
@@ -373,7 +389,12 @@ class _RadarRecord:
         item = _latest_version(items)
         stamp = _source_stamp(item)
         older = bool(stamp and self.stamp and stamp[0] < self.stamp[0])
-        if stamp and self.stamp and stamp[0] > self.stamp[0]:
+        if (
+            stamp
+            and self.stamp
+            and stamp[0] > self.stamp[0]
+            and not _is_listed_again(item, stamp[0], self.stamp[0].date())
+        ):
             self.revised_at = stamp[1]
         if stamp and not older:
             self.stamp = stamp
