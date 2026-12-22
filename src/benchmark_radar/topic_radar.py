@@ -152,12 +152,21 @@ def _arxiv_month(item: dict[str, Any]) -> str | None:
     return f"20{paper[:2]}-{paper[2:4]}" if paper else None
 
 
+def _announcement_lag(item: dict[str, Any]) -> timedelta:
+    """How long after its submission a paper can carry this source's date.
+
+    Hugging Face gives the submission date itself, but of a later version for some
+    papers. For all 2,035 papers with one version up to 2026-12-21 it gave the first.
+    """
+    return timedelta() if item.get("source") == "Hugging Face Papers" else _ARXIV_ANNOUNCEMENT_LAG
+
+
 def _is_after_month(item: dict[str, Any], month: str | None) -> bool:
     """The item is dated after the month its paper was submitted in."""
     dated = _parse_iso_date(item.get("published_at"))
     if month is None or dated is None:
         return False
-    return (dated - _ARXIV_ANNOUNCEMENT_LAG).isoformat()[:7] > month
+    return (dated - _announcement_lag(item)).isoformat()[:7] > month
 
 
 def _is_later_deposit_version(item: dict[str, Any]) -> bool:
@@ -180,16 +189,12 @@ def _is_new_version(item: dict[str, Any], paper_published: str | None = None) ->
         return True
     if source in {"arXiv", "Hugging Face Papers"} and _is_after_month(item, _arxiv_month(item)):
         return True
-    # The feed can list a later version as "released" in the month of version 1.
-    if source == "arXiv" and (numbered_by := item.get("numbered_by")):
-        if _parse_iso_date(item.get("published_at")) - _ARXIV_ANNOUNCEMENT_LAG > numbered_by:
-            return True
-    # Hugging Face gives some papers the date of a later version. For all 942
-    # papers with one version from 2026-11-01 to 2026-12-21 it gave the first.
-    if source == "Hugging Face Papers":
-        dated, known = map(_parse_iso_date, (item.get("published_at"), paper_published))
-        if dated and known and dated > known:
-            return True
+    # Within that month, by the day the paper is known to have existed.
+    if source in {"arXiv", "Hugging Face Papers"}:
+        dated = _parse_iso_date(item.get("published_at"))
+        for known in (item.get("numbered_by"), _parse_iso_date(paper_published)):
+            if dated and known and dated - _announcement_lag(item) > known:
+                return True
     # XBsleepy links the version it lists, such as 2612.07307v2.
     if _LATER_ARXIV_VERSION_RE.search(str(item.get("url") or "")):
         return True
@@ -520,18 +525,22 @@ def _mark_arxiv_numbering(
     """
     numbered: list[tuple[dict[str, Any], dict[date, int], int]] = []
     for item in items:
-        published = item.get("published_at")
-        if item.get("source") != "arXiv" or not (paper := _arxiv_id(item)):
-            continue
-        if _date_basis("arXiv", published) != "arxiv_announcement":
+        source = item.get("source")
+        if source not in {"arXiv", "Hugging Face Papers"} or not (paper := _arxiv_id(item)):
             continue
         month, _, number = paper.partition(".")
         top = tops.setdefault(month, {})
-        day = _parse_iso_date(published)
-        top[day] = max(top.get(day, 0), int(number))
+        published = item.get("published_at")
+        if source == "arXiv":
+            if _date_basis(source, published) != "arxiv_announcement":
+                continue
+            day = _parse_iso_date(published)
+            top[day] = max(top.get(day, 0), int(number))
         numbered.append((item, top, int(number)))
     for item, top, number in numbered:
-        item["numbered_by"] = min(day for day, highest in top.items() if highest >= number)
+        item["numbered_by"] = min(
+            (day for day, highest in top.items() if highest >= number), default=None
+        )
 
 
 def _radar_records(

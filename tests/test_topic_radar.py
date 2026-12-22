@@ -802,6 +802,38 @@ def test_hugging_face_date_of_a_later_version_is_not_the_publication_date() -> N
     )
 
 
+def test_a_hugging_face_date_after_the_paper_existed_is_a_later_version() -> None:
+    def hub(arxiv_id: str, published: str) -> dict:
+        return _paper("Hugging Face Papers", arxiv_id, published)
+
+    days = {
+        "2026-11-17": [_paper("arXiv", "2611.20100", "2026-11-17T05:00:00Z")],
+        "2026-12-03": [
+            # 2611.40556: version 1 is from November 30, version 2 from December 1.
+            hub("2611.40556", "2026-12-01T00:00:00Z"),
+            # Its number was passed on November 17.
+            hub("2611.20050", "2026-11-20T00:00:00Z"),
+            hub("2611.20060", "2026-11-13T00:00:00Z"),
+        ],
+    }
+    items = build_topic_radar(
+        _NO_BENCHMARKS,
+        _history(days),
+        catalog_anchors={},
+        directions=["agentic-coding"],
+        terms=["harness"],
+    )["radar_direction_not_assigned"]["items"]
+    assert {
+        item["source_id"]: (item["freshness"], item["published_at"])
+        for item in items
+        if item["source"] == "Hugging Face Papers"
+    } == {
+        "2611.40556": ("updated", "2026-11"),
+        "2611.20050": ("updated", "2026-11"),
+        "2611.20060": ("newly_published", "2026-11-13T00:00:00Z"),
+    }
+
+
 def test_an_old_arxiv_number_listed_as_released_is_a_later_version() -> None:
     # 2609.03203: version 1 is from September 2, but Radar first saw a later version.
     days = {
