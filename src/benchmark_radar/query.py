@@ -25,7 +25,13 @@ from .record_links import (
 )
 from .rubric import hide_copies_of_present_originals
 from .science_domains import science_domains_for_record
-from .search_impact import UNKNOWN_IMPACT, impact_scores, impact_weighted, search_order_fields
+from .search_impact import (
+    UNKNOWN_IMPACT,
+    impact_scores,
+    impact_weighted,
+    is_internal_benchmark,
+    search_order_fields,
+)
 from .snapshots import REQUIRED_SOURCES, load_snapshots
 from .url_hosts import url_on_host
 from .zenodo_versions import (
@@ -1297,16 +1303,18 @@ def search_order_key(
     exact = any((_name_match(_tokens(name), query_tokens) or (None,))[0] == 0 for name in names)
     direction = set(_tokens(record.get("primary_direction")))
     on_topic = name_tier <= 2 or (bool(direction) and set(query_tokens) <= direction)
+    internal = is_internal_benchmark(record)
     impact = record.get("impact")
     impact = UNKNOWN_IMPACT if impact is None else float(impact)
     weighted = impact_weighted(retrieval_score, impact)
     explanation = {
         "on_topic": on_topic,
+        "internal": internal,
         "impact": impact,
         "impact_weighted_score": round(weighted, 6),
         "impact_signals": record.get("impact_signals") or {},
     }
-    return (missing, not exact, not on_topic, -weighted, *rest), explanation
+    return (missing, not exact, not on_topic, internal, -weighted, *rest), explanation
 
 
 def _unique_query_tokens(query: str) -> tuple[str, ...]:
