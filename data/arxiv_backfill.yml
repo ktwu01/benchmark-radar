@@ -28,3 +28,12 @@ records:
       Yet our analyses reveal that apparent convergence in benchmark accuracy
       can conceal deep epistemic divergence.
     requested_in: https://github.com/ktwu01/benchmark-radar/issues/585
+  - id: "2611.05578"
+    url: https://arxiv.org/abs/2611.05578
+    title: "Whose Values Are Generated? Measuring Visual Value Leakage in Multilingual Text-to-Image Generation"
+    published_at: "2026-11-05"
+    updated_at: "2026-11-30"
+    abstract_excerpt: >-
+      Text-to-image (T2I) systems serve users across languages and cultural
+      contexts.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/1723
