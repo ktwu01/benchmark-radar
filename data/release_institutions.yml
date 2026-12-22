@@ -66,34 +66,10 @@ papers:
     - Alibaba Group (China)
     - Shanghai Jiao Tong University
     - Zhejiang University
-  '2609.25001':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214033998
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of Macau
-    - Tencent (China)
-    - Great Bay University
-    - National University of Singapore
-    - Huazhong University of Science and Technology
-    - Chinese University of Hong Kong
-  '2609.25591':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214245999
-    retrieved_at: '2026-12-17'
-    institutions:
-    - University of Illinois Urbana-Champaign
-    - Ministry of National Defense
-  '2609.26780':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214094722
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Zhejiang University
   '2609.29028':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions: []
   '2609.29142':
     basis: openalex_linked_institutions
@@ -111,7 +87,7 @@ papers:
   '2609.29892':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2609.29892
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - MAI Team, Alibaba Token Hub, Alibaba Group
   '2609.30192':
@@ -194,7 +170,7 @@ papers:
   '2609.35504':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2609.35504
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - ZODA
     - HKUST
@@ -251,7 +227,7 @@ papers:
   '2609.39420':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions: []
   '2609.39903':
     basis: openalex_linked_institutions
@@ -363,7 +339,7 @@ papers:
   '2610.02298':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2610.02298
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Alaya Lab
     - The University of Tokyo
@@ -378,7 +354,7 @@ papers:
   '2610.03825':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.03825
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Centific
   '2610.04184':
@@ -410,7 +386,7 @@ papers:
   '2610.05949':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2610.05949
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Turba Open Lab
   '2610.06100':
@@ -439,7 +415,7 @@ papers:
   '2610.06496':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.06496
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - 1 HKUST, 2 Tencent Hy
   '2610.07557':
@@ -477,7 +453,7 @@ papers:
   '2610.09633':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.09633
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - JetBrains Research
   '2610.09823':
@@ -851,7 +827,7 @@ papers:
   '2610.20939':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2610.20939
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Alibaba Token Hub, Alibaba Group
   '2610.21073':
@@ -907,7 +883,7 @@ papers:
   '2610.22306':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.22306
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Athlitix Inc
   '2610.22350':
@@ -934,7 +910,7 @@ papers:
   '2610.22602':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2610.22602
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - OriginAI
     - NVIDIA
@@ -942,7 +918,7 @@ papers:
   '2610.22708':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2610.22708
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Patronus AI
   '2610.23230':
@@ -963,7 +939,7 @@ papers:
   '2610.25459':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.25459
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Zhejiang University Ant Group
   '2610.25950':
@@ -977,12 +953,11 @@ papers:
     - Carnegie Mellon University
     - Chinese University of Hong Kong
   '2610.26185':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2610.26185
-    retrieved_at: '2026-12-19'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7222994343
+    retrieved_at: '2026-12-22'
     institutions:
-    - Keep, Beijing, China
-    - Capital University of Physical Education and Sports, Beijing, China
+    - Capital University of Physical Education and Sports
   '2610.26659':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7222996482
@@ -1015,7 +990,7 @@ papers:
   '2610.27597':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2610.27597
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Bread Studio
   '2610.27782':
@@ -1051,7 +1026,7 @@ papers:
   '2610.28402':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2610.28402
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Tsinghua University
     - NVIDIA
@@ -1086,7 +1061,7 @@ papers:
   '2610.28522':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.28522
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Peixian Ma
     - StartLux
@@ -1103,7 +1078,7 @@ papers:
   '2610.28763':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.28763
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Anthropic Fellows Program Anthropic
   '2610.29139':
@@ -1131,13 +1106,13 @@ papers:
   '2610.30113':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.30113
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Navers Lab, Einsia.AI
   '2610.30970':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2610.30970
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Federal Institute of São Paulo (IFSP), São Paulo, Brazil
   '2610.31494':
@@ -1206,12 +1181,12 @@ papers:
   '2610.35671':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions: []
   '2610.35864':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.35864
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Beijing University of Posts and Telecommunications Zhongguancun Academy
     - Peking University Jilin University Tianjin University
@@ -1224,7 +1199,7 @@ papers:
   '2610.36420':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2610.36420
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Independent
   '2610.37599':
@@ -1265,7 +1240,7 @@ papers:
   '2610.38568':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions: []
   '2611.00359':
     basis: openalex_linked_institutions
@@ -1350,12 +1325,12 @@ papers:
   '2611.03998':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions: []
   '2611.05280':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2611.05280
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - The Hong Kong University of Science and Technology
     - Independent Researcher
@@ -1500,7 +1475,7 @@ papers:
   '2611.13843':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2611.13843
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Intel Corporation
   '2611.15348':
@@ -1542,7 +1517,7 @@ papers:
   '2611.16661':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.16661
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Ling Team, Ant Group
   '2611.17048':
@@ -1554,7 +1529,7 @@ papers:
   '2611.17621':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2611.17621
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - AI Training Platform Team, Shenzhen Loop Area Institute
   '2611.17955':
@@ -1579,7 +1554,7 @@ papers:
   '2611.18553':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.18553
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - The University of Southern Mississippi, Hattiesburg, MS 39401, USA
   '2611.18639':
@@ -1669,7 +1644,7 @@ papers:
   '2611.26358':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.26358
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Reflection Team
   '2611.26408':
@@ -1697,7 +1672,7 @@ papers:
   '2611.29798':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2611.29798
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Agnify.ai
   '2611.30013':
@@ -1716,7 +1691,7 @@ papers:
   '2611.30017':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2611.30017
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Mercor
   '2611.30157':
@@ -1767,7 +1742,7 @@ papers:
   '2611.32172':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.32172
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - NTU
     - SJTU
@@ -1791,7 +1766,7 @@ papers:
   '2611.32649':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.32649
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Tsinghua University
     - 'Dataset: huggingface.co/datasets/Aoraku/ICLWorld'
@@ -1916,12 +1891,12 @@ papers:
   '2611.38972':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions: []
   '2611.39488':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2611.39488
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - CMLab, Chung-Ang University
     - NAVER AI Lab
@@ -1984,13 +1959,13 @@ papers:
   '2611.41874':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2611.41874
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - LLMs For All
   '2612.00485':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.00485
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Independent Researcher, Milpitas, California, United States
   '2612.00853':
@@ -2050,7 +2025,7 @@ papers:
   '2612.04464':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2612.04464
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - ORGWorld Team
   '2612.04778':
@@ -2108,7 +2083,7 @@ papers:
   '2612.06285':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions: []
   '2612.07598':
     basis: openalex_linked_institutions
@@ -2133,7 +2108,7 @@ papers:
   '2612.10511':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.10511
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - MiniMax
   '2612.10884':
@@ -2218,7 +2193,7 @@ papers:
   '2612.14240':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2612.14240
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - 'SAMTok Team: ByteDance, UC Merced, PKU, WHU'
   '2612.14961':
@@ -2266,10 +2241,17 @@ papers:
     retrieved_at: '2026-12-18'
     institutions:
     - University of British Columbia
+  '2612.18102':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7251523883
+    retrieved_at: '2026-12-22'
+    institutions:
+    - Nanyang Technological University
+    - Tsinghua University
   '2612.18769':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2612.18769
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - Hypervolve Team
   '2612.21936':
@@ -2291,7 +2273,7 @@ papers:
   '2612.22396':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2612.22396
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions:
     - HiDream.ai
   '2612.24873':
@@ -2310,30 +2292,35 @@ papers:
     institutions:
     - University of Technology Sydney
   '2612.27739':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.27739
-    retrieved_at: '2026-12-19'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7252945526
+    retrieved_at: '2026-12-22'
     institutions:
-    - Data Science Institute, University of Chicago, Chicago, USA
+    - University of Chicago
   '2612.28106':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-12-19'
-    institutions: []
-  '2612.28814':
-    basis: arxiv_html_affiliations
-    source_url: https://arxiv.org/html/2612.28814
-    retrieved_at: '2026-12-19'
+    basis: arxiv_pdf_affiliations
+    source_url: https://arxiv.org/pdf/2612.28106
+    retrieved_at: '2026-12-22'
     institutions:
-    - Hong Kong Polytechnic University, Hong Kong, China
-    - LightSpeed, Shenzhen, China
-    - CUHK-Shenzhen, Shenzhen,China
-    - The University of Queensland, Brisbane, Australia
-    - Hong Kong Polytechnic University Shenzhen Research Institute, Shenzhen, China
+    - Tazo Labs
+    - Bolna
+  '2612.28814':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7252927848
+    retrieved_at: '2026-12-22'
+    institutions:
+    - Hong Kong Polytechnic University
+    - The University of Queensland
+  '2612.29063':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7252904198
+    retrieved_at: '2026-12-22'
+    institutions:
+    - Xidian University
   '2612.29238':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-19'
+    retrieved_at: '2026-12-22'
     institutions: []
   '2612.29327':
     basis: openalex_linked_institutions
@@ -2341,3 +2328,27 @@ papers:
     retrieved_at: '2026-12-21'
     institutions:
     - Mohamed bin Zayed University of Artificial Intelligence
+  '2612.33569':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.33569
+    retrieved_at: '2026-12-22'
+    institutions:
+    - Adobe Research
+    - Stanford University
+  '2612.33947':
+    basis: arxiv_pdf_affiliations
+    source_url: https://arxiv.org/pdf/2612.33947
+    retrieved_at: '2026-12-22'
+    institutions:
+    - THU
+    - PKU
+    - RUC
+    - CUHK
+    - SJTU
+    - UIUC
+    - Bristol
+    - UCL
+    - NTU
+    - UNC-Chapel Hill
+    - UCAS
+    - Einsia.AI
