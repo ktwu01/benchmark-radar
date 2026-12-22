@@ -343,7 +343,12 @@ def fetch_agent_studies(
                 published_basis=published_basis,
                 published_source_value=published_value,
                 summary=clean_card_text(str(row.get("summary") or "")),
-                event_kind="updated" if activity > published else "released",
+                # A release has a publication date, as for GitHub and Hugging Face.
+                event_kind=(
+                    "updated"
+                    if published_basis == "activity" or activity > published
+                    else "released"
+                ),
                 authors=authors,
                 organizations=organizations,
                 artifact_urls=[],

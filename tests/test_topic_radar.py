@@ -507,14 +507,6 @@ def test_a_dataset_and_a_space_of_one_name_stay_two_records() -> None:
             False,
             id="a-date-given-more-exactly",
         ),
-        pytest.param(
-            "Zenodo",
-            [("updated", "2026-12-20T00:00:00Z", "2026-12-20T11:49:29Z")],
-            "newly_published",
-            "2026-12-20T00:00:00Z",
-            True,
-            id="a-new-deposit-labelled-updated",
-        ),
     ],
 )
 def test_a_record_is_updated_only_when_its_source_time_moves(
@@ -584,6 +576,18 @@ def _paper(source: str, arxiv_id: str, published: str, **extra: str) -> dict:
         "published_at": published,
         "updated_at": published,
         **extra,
+    }
+
+
+def _doi(doi: str, published: str) -> dict:
+    return {
+        "source": "Crossref",
+        "source_id": doi,
+        "title": "Harness preprint",
+        "url": f"https://doi.org/{doi}",
+        "event_kind": "released",
+        "published_at": published,
+        "updated_at": published,
     }
 
 
@@ -739,7 +743,7 @@ def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
             "2026-12-05",
             id="doi-registration",
         ),
-        pytest.param(
+        pytest.param(  # Zenodo labels almost every new deposit "updated".
             _zenodo(99000001, 99000000, "2026-12-04T00:00:00Z"),
             "newly_published",
             "2026-12-04T00:00:00Z",
@@ -752,6 +756,75 @@ def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
             None,
             "2026-12-05",
             id="later-version-of-a-deposit",
+        ),
+        pytest.param(  # 22655056 is v1.1.0 of its deposit.
+            _zenodo(22655056, 22655002, "2026-12-04T00:00:00Z"),
+            "updated",
+            None,
+            "2026-12-05",
+            id="later-version-with-a-close-number",
+        ),
+        pytest.param(  # 25229193: a first version that another upload came between.
+            _zenodo(25229193, 25229191, "2026-12-04T00:00:00Z"),
+            "newly_published",
+            "2026-12-04T00:00:00Z",
+            "2026-12-05",
+            id="first-version-two-numbers-apart",
+        ),
+        pytest.param(
+            {**_zenodo(99000001, 98000000, "2026-12-04T00:00:00Z"), "version_of": {}},
+            "date_unverified",
+            None,
+            "2026-12-05",
+            id="zenodo-record-without-a-verified-deposit",
+        ),
+        pytest.param(
+            _doi("10.21203/rs.3.rs-9904774/v1", "2026-12-04T00:00:00Z"),
+            "newly_published",
+            "2026-12-04T00:00:00Z",
+            "2026-12-05",
+            id="first-version-in-the-doi",
+        ),
+        *(
+            pytest.param(
+                _doi(doi, "2026-12-04T00:00:00Z"), "updated", None, "2026-12-05", id=f"later-{doi}"
+            )
+            for doi in (
+                "10.26434/chemrxiv.15001616/v4",
+                "10.20944/preprints202604.0428.v4",
+                "10.31234/osf.io/tyjcs_v3",
+                "10.6084/m9.figshare.33191484.v10",
+                "10.17632/wsxmhf8sgv.3",
+            )
+        ),
+        pytest.param(  # The DOI of all versions, with a link to the fifth.
+            {
+                **_doi("10.31234/osf.io/3ytf6", "2026-12-04T00:00:00Z"),
+                "artifact_urls": ["https://doi.org/10.31234/osf.io/3ytf6_v5"],
+            },
+            "updated",
+            None,
+            "2026-12-05",
+            id="doi-of-all-versions",
+        ),
+        pytest.param(  # A random DOI that only looks like one with a version.
+            _doi("10.21227/61s2-v975", "2026-12-04T00:00:00Z"),
+            "newly_published",
+            "2026-12-04T00:00:00Z",
+            "2026-12-05",
+            id="doi-without-a-version",
+        ),
+        pytest.param(
+            {
+                **_doi("10.1234/x", "2026-12-04T00:00:00Z"),
+                "source": "GitHub Release",
+                "source_id": "embeddings-benchmark/mteb@2.18.20",
+                "url": "https://github.com/embeddings-benchmark/mteb/releases/tag/2.18.20",
+            },
+            "updated",
+            None,
+            "2026-12-05",
+            id="release-of-a-repository",
         ),
     ],
 )
@@ -933,6 +1006,29 @@ def test_two_versions_in_one_snapshot_read_the_same_in_any_order() -> None:
         "updated",
         "2026-12-03T00:00:00Z",
         "2026-12-04T00:00:00Z",
+    )
+
+
+def test_a_later_version_keeps_the_date_of_the_first_one() -> None:
+    # PlantMetBench: Crossref listed version 1 in October and version 2 in December.
+    payload = build_topic_radar(
+        _NO_BENCHMARKS,
+        _history(
+            {
+                "2026-10-28": [_doi("10.26434/chemrxiv.15011165/v1", "2026-10-27T00:00:00Z")],
+                "2026-12-09": [_doi("10.26434/chemrxiv.15011165/v2", "2026-12-08T00:00:00Z")],
+            }
+        ),
+        catalog_anchors={},
+        directions=["agentic-coding"],
+        terms=["harness"],
+    )
+    [entry] = payload["radar_direction_not_assigned"]["items"]
+    assert entry["source_id"].endswith("/v2")
+    assert (entry["freshness"], entry["published_at"], entry["revised_at"]) == (
+        "updated",
+        "2026-10-27T00:00:00Z",
+        "2026-12-08T00:00:00Z",
     )
 
 

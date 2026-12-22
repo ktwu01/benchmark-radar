@@ -220,6 +220,8 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
         datetime(2026, 7, 4, tzinfo=UTC),
         "activity",
     )
+    # So it is no release either, which the site would sort first and count.
+    assert beta.event_kind == "updated"
     # Only the month is known, so its first day is no publication day.
     assert (alpha.published_basis, alpha.published_source_value) == ("month", "2026-07")
 

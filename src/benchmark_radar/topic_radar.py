@@ -62,9 +62,16 @@ _PAPER_SOURCES = frozenset(
 _PREPRINT_SOURCES = frozenset({"arXiv", "Hugging Face Papers", "XBsleepy"})
 # A paper submitted on the last day of a month is announced early in the next.
 _ARXIV_ANNOUNCEMENT_LAG = timedelta(days=4)
-# Zenodo numbers a deposit and its first version together. Of the deposits seen
-# from 2026-11-22 to 2026-12-21, all but one were at most 3 or at least 100 apart.
-_ZENODO_LATER_VERSION_GAP = 100
+# Zenodo numbers a deposit and its first version together. Asked about the 96
+# records seen up to 2026-12-21 that are 2 to 999 apart, Zenodo gave the first
+# version for all 38 at most 3 apart, and a later one for all 58 others, the
+# closest of which is 34 apart.
+_ZENODO_LATER_VERSION_GAP = 10
+# Preprint servers and data repositories number the versions of a work in its DOI:
+# chemrxiv.15011165/v2, preprints202609.0201.v2, osf.io/tc5zq_v3 and, at Mendeley
+# Data and Qeios, wsxmhf8sgv.3.
+_DOI_RE = re.compile(r"doi\.org/(10\.\d{4,9}/\S+)")
+_DOI_VERSION_RE = re.compile(r"(10\.(?:17632|32388)/[^/.]+)\.(\d+)|(10\.\S+?)[/._]v(\d+)")
 # Reviewed kinds of a repository that holds more than the benchmark it is named for.
 _BROADER_REPOSITORY_KINDS = {"harness_only", "monorepo_subdir"}
 _RADAR_FRESHNESS = ("newly_published", "older_newly_added", "updated", "date_unverified")
@@ -192,6 +199,37 @@ def _is_later_deposit_version(item: dict[str, Any]) -> bool:
     return int(record) - int(deposit) >= _ZENODO_LATER_VERSION_GAP
 
 
+def _doi_work(item: dict[str, Any]) -> tuple[str | None, int]:
+    """The DOI of the item's work without a version, and the version, or 0 if it names none.
+
+    Some records have the DOI of all versions and link the version they describe.
+    """
+
+    def split(url: Any) -> tuple[str | None, int]:
+        doi = _DOI_RE.search(str(url or "").casefold())
+        if doi is None:
+            return None, 0
+        numbered = _DOI_VERSION_RE.fullmatch(doi[1])
+        if numbered is None:
+            return doi[1], 0
+        return numbered[1] or numbered[3], int(numbered[2] or numbered[4])
+
+    work, version = split(item.get("url"))
+    if work is None:
+        return None, 0
+    linked = [split(url) for url in item.get("artifact_urls") or []]
+    return work, max([version, *(number for name, number in linked if name == work)])
+
+
+def _names_later_version(item: dict[str, Any]) -> bool:
+    """The item is itself a later version: of a deposit, of a DOI, or of a repository."""
+    return (
+        item.get("source") == "GitHub Release"
+        or _is_later_deposit_version(item)
+        or _doi_work(item)[1] > 1
+    )
+
+
 def _is_dated_later(item: dict[str, Any], paper_published: str | None = None) -> bool:
     """The item's date is not that of the first version, which is older.
 
@@ -212,7 +250,7 @@ def _is_dated_later(item: dict[str, Any], paper_published: str | None = None) ->
     # XBsleepy links the version it lists, such as 2612.07307v2.
     if _LATER_ARXIV_VERSION_RE.search(str(item.get("url") or "")):
         return True
-    return _is_later_deposit_version(item)
+    return _names_later_version(item)
 
 
 def _is_new_version(item: dict[str, Any], paper_published: str | None = None) -> bool:
@@ -282,7 +320,11 @@ def _publication_date(item: dict[str, Any]) -> str | None:
         return None
     if basis == "month":
         return str(item["published_at"])[:7]
-    if _is_later_deposit_version(item):
+    if _names_later_version(item):
+        return None
+    # Zenodo dates the version. Until its deposit is verified, that can be a later
+    # one, as it was for 31 of 198 such records from 2026-11-21 to 2026-12-21.
+    if source == "Zenodo" and not item.get("record_identity"):
         return None
     return item.get("published_at") if _parse_iso_date(item.get("published_at")) else None
 
@@ -688,7 +730,8 @@ def _radar_records(
         (item for snap in published_snapshots for item in snap["evidence_items"]), version_map
     )
     records: dict[str, _RadarRecord] = {}
-    # The earliest date per arXiv paper, from the sources that list preprints.
+    # The earliest date per arXiv paper, from the sources that list preprints,
+    # and of the first version of each work with a numbered DOI.
     papers: dict[str, str] = {}
     arxiv_numbers: dict[str, dict[date, int]] = {}
     for snapshot in sorted(published_snapshots, key=lambda snap: str(snap.get("date") or "")):
@@ -702,6 +745,9 @@ def _radar_records(
             if item.get("source") in _PREPRINT_SOURCES and (paper := _arxiv_id(item)):
                 if dated := _earliest_publication([item], papers.get(paper)):
                     papers[paper] = dated
+            work, version = _doi_work(item)
+            if version == 1 and (dated := _earliest_publication([item], papers.get(work))):
+                papers[work] = dated
         for key, items in sightings.items():
             if key in records:
                 records[key].see(items, snap_date)
@@ -715,6 +761,9 @@ def _radar_records(
         if record.item.get("source") == "Hugging Face Papers":
             known = papers.get(_arxiv_id(record.item))
             record.published_at = _earliest_publication([], record.published_at, known)
+        work, version = _doi_work(record.item)
+        if version > 1:
+            record.published_at = _earliest_publication([], record.published_at, papers.get(work))
     return [
         (record, _match_anchors(record))
         for record in records.values()
