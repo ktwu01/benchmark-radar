@@ -412,7 +412,7 @@ def load_catalog_anchors(
     declares is matched as well as the link the record came from. For some records
     only the attention signals name the repository, joined by exact identity. A
     record that was reviewed against Agent Studies names its Radar record there, and
-    the paper, repository and dataset that the study gives.
+    the paper, repository, dataset and website that the study gives.
     """
     wanted = set(directions)
     anchors: dict[str, set[str]] = {}

@@ -14,13 +14,25 @@ from .url_hosts import url_on_host
 
 SOURCE = "model_reports"
 AGENT_STUDIES_TAGS_PATH = Path("data/external/agent_studies_cybersecurity_tags.json")
-# The study's titles for a benchmark's own artifacts. Its other sources can be
-# about something else: a leaderboard, a system card, a part of a repository.
-_AGENT_STUDIES_ARTIFACTS = frozenset({"Repository", "Code", "Dataset"})
+# What the study calls a benchmark's own pages. Its other sources can be about
+# something else: a leaderboard, a system card, a part of a repository.
+_AGENT_STUDIES_OWN = frozenset(
+    {"Repository", "Code", "Dataset", "Website", "Blog post", "Technical report"}
+)
+# The paper of LiveCVEBench, which the study cites for one of its tables.
+_AGENT_STUDIES_OWN_LINKS = frozenset({"https://arxiv.org/pdf/2602.03012v1"})
 
 
 # Provenance a compiled-source card carries into every document built from it.
 COMPILED_KEYS = ("compiled_from", "compiled_as_of", "basis", "tracker_only")
+
+
+def _is_own_source(source: dict[str, str], name: str) -> bool:
+    """A source of the benchmark itself, such as "Repository" or "Repository: <its name>"."""
+    if source["url"] in _AGENT_STUDIES_OWN_LINKS:
+        return True
+    kind, _, subject = source["title"].partition(": ")
+    return kind in _AGENT_STUDIES_OWN and subject in {"", name}
 
 
 def apply_radar_identity(
@@ -29,18 +41,18 @@ def apply_radar_identity(
     """Name what Radar can know a benchmark by that was reviewed against Agent Studies.
 
     The registry holds one link per benchmark. The study also gives its paper,
-    repository and dataset, and has a Radar record of its own (#1591).
+    repository, dataset and website, and has a Radar record of its own (#1591).
     """
     tags = json.loads(path.read_text(encoding="utf-8"))
     study = json.loads(path.with_name(Path(tags["source"]["snapshot"]).name).read_text("utf-8"))
-    sources = {row["id"]: row["sources"] for row in study["records"]}
+    entries = {row["id"]: row for row in study["records"]}
     identity = {
         f"model-reports:{row['registry_id']}": {
             "radar_keys": [f"radar:agent studies:{tags['source']['study_id']}:{row['id']}"],
             "radar_links": [
                 source["url"]
-                for position, source in enumerate(sources[row["id"]])
-                if position == 0 or source["title"] in _AGENT_STUDIES_ARTIFACTS
+                for position, source in enumerate(entries[row["id"]]["sources"])
+                if position == 0 or _is_own_source(source, entries[row["id"]]["name"])
             ],
         }
         for row in tags["records"]

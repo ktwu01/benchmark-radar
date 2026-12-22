@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from benchmark_radar.catalog import artifact_identifier
 from benchmark_radar.catalog_reports import apply_radar_identity
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,22 +65,35 @@ def test_every_reviewed_benchmark_names_its_agent_studies_record():
     ]
 
 
-def test_a_reviewed_benchmark_is_known_by_its_own_artifacts_only():
-    # The registry has only the papers of the first two. ExploitGym's website and
-    # the system card that the study cites are not its artifacts.
-    links = {
-        record["key"].removeprefix("model-reports:"): record["radar_links"]
-        for record in apply_radar_identity(
-            [
-                {"key": f"model-reports:{name}"}
-                for name in ("cyberbingym", "last_secure_code_benchmark_lscbench", "exploitgym")
-            ],
-            TAG_PATH,
-        )
+def test_a_reviewed_benchmark_is_known_by_its_own_links_only():
+    names = ("cyberbingym", "last_secure_code_benchmark_lscbench", "livecvebench", "exploitgym")
+    keyed = apply_radar_identity([{"key": f"model-reports:{name}"} for name in names], TAG_PATH)
+    cyberbingym, last_secure, livecvebench, exploitgym = (set(row["radar_links"]) for row in keyed)
+    # The registry has only the papers of these three.
+    assert "https://github.com/sunblaze-ucb/cyberbingym" in cyberbingym
+    assert "https://github.com/alibaba/last-secure-code-benchmark" in last_secure
+    assert "https://github.com/livecvebench/LiveCVEBench-Preview" in livecvebench
+    # Not the author's page, and not the system card that reports a score.
+    assert exploitgym == {
+        "https://arxiv.org/pdf/2605.11086",
+        "https://www.cybergym.io/exploitgym/",
     }
-    assert "https://github.com/sunblaze-ucb/cyberbingym" in links["cyberbingym"]
-    assert (
-        "https://github.com/alibaba/last-secure-code-benchmark"
-        in links["last_secure_code_benchmark_lscbench"]
+
+
+def test_every_artifact_in_the_study_is_used_or_known_to_be_another_work():
+    # After a refresh of the study, look at each new link that this names.
+    study = json.loads(STUDY_PATH.read_text(encoding="utf-8"))["records"]
+    tags = json.loads(TAG_PATH.read_text(encoding="utf-8"))["records"]
+    keyed = apply_radar_identity(
+        [{"key": f"model-reports:{entry['registry_id']}"} for entry in tags], TAG_PATH
     )
-    assert links["exploitgym"] == ["https://arxiv.org/pdf/2605.11086"]
+    used = {entry["id"]: set(row["radar_links"]) for entry, row in zip(tags, keyed, strict=True)}
+    assert {
+        source["url"]
+        for entry in study
+        for source in entry["sources"]
+        if artifact_identifier(source["url"]) and source["url"] not in used[entry["id"]]
+    } == {
+        "https://arxiv.org/pdf/2505.04843",  # Experiments in CAGE Challenge 4.
+        "https://github.com/livecvebench/CVE-Factory",  # What built LiveCVEBench's tasks.
+    }
