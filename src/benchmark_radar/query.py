@@ -1343,11 +1343,19 @@ def _radar_publication_year(item: dict[str, Any], corpus_end: str) -> str | None
     last update, DataCite the DOI registration, OpenReview the submission's
     creation, and Zenodo sometimes the deposit's creation (#1166). A date the
     Zenodo depositor set counts once the corpus, whose last day is ``corpus_end``,
-    reaches it; "2026" and "2026-12" are compared as a year and a month.
+    reaches it; "2026" and "2026-12" are compared as a year and a month. An
+    updated repository has a creation date only when a separate ``updated_at``
+    stands beside it: snapshots before 2026-08-27 stored the update alone.
     """
     if match := _ARXIV_PAPER_YEAR.search(str(item.get("url") or "")):
         return f"20{match.group(1)}"
     if item.get("source") in {"arXiv", "Kaggle Dataset", "DataCite", "OpenReview"}:
+        return None
+    if (
+        item.get("source") in {"GitHub", "Hugging Face"}
+        and item.get("event_kind") == "updated"
+        and item.get("updated_at") in {None, item.get("published_at")}
+    ):
         return None
     if item.get("published_basis") == "created":
         stated = re.match(
