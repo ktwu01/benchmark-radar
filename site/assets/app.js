@@ -6176,34 +6176,33 @@ function opennessChip(status) {
 }
 
 function formatEvidenceCount(value) {
-  const count = Number(value);
-  if (!Number.isFinite(count) || count <= 0) return "";
-  if (count >= 1000000) return `${(count / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
-  if (count >= 1000) return `${(count / 1000).toFixed(1).replace(/\.0$/, "")}k`;
-  return Math.round(count).toLocaleString();
+  if (value >= 1000000) return `${(value / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (value >= 1000) return `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  return value.toLocaleString();
 }
 
 // Disclosed evidence badges for a catalog search row (#1545): concrete counts
 // the record actually carries, never a bare impact score and never filler for
-// missing signals. "Lab reports" covers every counted document kind: model and
+// missing signals. A measured zero is shown, because it lowers the rank. "Lab reports" covers every counted document kind: model and
 // system cards, technical reports and release posts. Rows show badges only for a
 // query, where impact weights the order; the browse lists match their static seed.
 function benchmarkEvidenceBadges(counts) {
   if (!counts || typeof counts !== "object") return null;
   const labels = [];
-  if (counts.lab_reports > 0) {
+  const known = (name) => Number.isFinite(counts[name]);
+  if (known("lab_reports")) {
     labels.push(metricLabel(counts.lab_reports, "lab report", "lab reports"));
   }
-  if (counts.scored_models > 0) {
+  if (known("scored_models")) {
     labels.push(metricLabel(counts.scored_models, "model", "models"));
   }
-  if (counts.github_stars > 0) {
+  if (known("github_stars")) {
     labels.push(`★${formatEvidenceCount(counts.github_stars)}`);
   }
-  if (counts.hf_paper_upvotes > 0) {
+  if (known("hf_paper_upvotes")) {
     labels.push(`▲${formatEvidenceCount(counts.hf_paper_upvotes)} ${t("HF upvotes")}`);
   }
-  if (counts.hf_dataset_downloads > 0) {
+  if (known("hf_dataset_downloads")) {
     labels.push(`${formatEvidenceCount(counts.hf_dataset_downloads)} ${t("downloads")}`);
   }
   if (!labels.length) return null;
@@ -7262,7 +7261,7 @@ function libraryRow(record, names, saved) {
       record.description ? element("p", { className: "library-row-description", text: record.description }) : null,
       element("p", { className: "library-row-facts" }, facts),
       // The stars are already in the facts above, dated and attributed.
-      state.libraryQuery ? benchmarkEvidenceBadges({ ...record.impact_counts, github_stars: 0 }) : null,
+      state.libraryQuery ? benchmarkEvidenceBadges({ ...record.impact_counts, github_stars: undefined }) : null,
     ]),
   ]);
 }

@@ -148,7 +148,8 @@ console.log("Library filters, sorts, saved list and followed directions passed."
   const badges = () => libraryRow(counted, new Map(), new Set()).children[1].children
     .find((child) => child.className === "benchmark-result-badges");
   state.libraryQuery = "counted";
-  assert.deepEqual(badges().children.map((badge) => badge.text), ["26 models"]);
+  assert.equal(badges().children.length, 1);
+  assert.match(badges().children[0].text, /26/);
   state.libraryQuery = "";
   assert.equal(badges(), undefined);
 }

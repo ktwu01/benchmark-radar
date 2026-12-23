@@ -109,8 +109,8 @@ state.benchmarkIndexLoaded = true;
 assert.equal(render(), 3);
 assert.match(note(), /1 match every word · 2 share only some/);
 
-// Evidence badges (#1545): show every disclosed positive count on searched
-// homepage and Saturation rows, omit when absent, and never leak a bare impact score.
+// Evidence badges (#1545): show every measured count, zero included, on searched
+// homepage and Saturation rows, omit unknown ones, and never leak a bare impact score.
 {
   const el = (tag, opts = {}, children = []) => ({
     tag,
@@ -134,7 +134,7 @@ assert.match(note(), /1 match every word · 2 share only some/);
       scored_models: 3,
       github_stars: 1402,
       hf_paper_upvotes: 88,
-      hf_dataset_downloads: 1200,
+      hf_dataset_downloads: 0,
     },
   };
   const bareRecord = {
@@ -181,6 +181,7 @@ assert.match(note(), /1 match every word · 2 share only some/);
     (text) => text,
   );
 
+  const badgesOf = (row) => row.children.find((child) => child.className === "benchmark-result-badges");
   for (const renderRow of [
     (rec) => harness.benchmarkResultRow(rec, { inert: true }),
     (rec) =>
@@ -194,24 +195,22 @@ assert.match(note(), /1 match every word · 2 share only some/);
       }).children[0],
   ]) {
     const rich = renderRow(richRecord);
-    const badgeBox = rich.children.find((child) => child.className === "benchmark-result-badges");
+    const badgeBox = badgesOf(rich);
     assert(badgeBox, "expected evidence badges on record with disclosed counts");
     assert.equal(badgeBox.children.length, Object.keys(richRecord.impact_counts).length);
-    assert(badgeBox.children.every((child) => child.text.trim().length > 0));
+    assert(badgeBox.children.some((child) => /(^|\D)0(\D|$)/.test(child.text)), "a measured zero is shown");
     const rendered = flattenText(rich);
     assert(!rendered.includes("0.91"), "bare impact float must not appear on result row");
 
     const bare = renderRow(bareRecord);
-    assert.equal(
-      bare.children.find((child) => child.className === "benchmark-result-badges"),
-      undefined,
-    );
+    assert.equal(badgesOf(bare), undefined);
     assert(!flattenText(bare).includes("0.5"));
   }
   // Without a query the Saturation list keeps the rows its static seed has.
   rowState.benchmarkQuery = "";
-  assert(!flattenText(harness.scoreBrowseResultRow({
+  const browsed = harness.scoreBrowseResultRow({
     id: richRecord.slug, name: richRecord.name, record: richRecord, summary: {},
-  })).includes("models"));
+  });
+  assert.equal(badgesOf(browsed.children[0]), undefined);
 }
 console.log("Today search distinguishes full and partial candidates without changing ranking.");

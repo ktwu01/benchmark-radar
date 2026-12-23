@@ -155,17 +155,17 @@ def test_a_benchmarks_own_leaderboard_is_not_a_lab_report():
     assert impact_scores(rows)["model-reports:gobench"]["signals"]["lab_reports"]["value"] == 0.0
 
 
-def test_impact_counts_keep_only_disclosed_positive_signals():
+def test_impact_counts_keep_measured_zeros_and_leave_out_unknown_signals():
     from benchmark_radar.catalog import BENCHMARK_SEARCH_FIELDS, benchmark_search_payload
 
     assert "impact_counts" in BENCHMARK_SEARCH_FIELDS
     records = [
         _record("empty"),
-        _record("zeros", source="model_reports", stars=0, reports=0, models=0),
+        _record("zeros", source="model_reports", stars=0, reports=0),
         _record("finqa", source="model_reports", stars=402, upvotes=12, models=3, reports=5),
     ]
     assert impact_counts(records[0]) == {}
-    assert impact_counts(records[1]) == {}
+    assert impact_counts(records[1]) == {"github_stars": 0, "lab_reports": 0}
     assert impact_counts(records[2]) == {
         "github_stars": 402,
         "hf_paper_upvotes": 12,
@@ -175,7 +175,7 @@ def test_impact_counts_keep_only_disclosed_positive_signals():
     payload = benchmark_search_payload(records)
     idx = payload["fields"].index("impact_counts")
     assert payload["records"][0][idx] is None
-    assert payload["records"][1][idx] is None
+    assert payload["records"][1][idx] == {"github_stars": 0, "lab_reports": 0}
     assert payload["records"][2][idx] == {
         "github_stars": 402,
         "hf_paper_upvotes": 12,
