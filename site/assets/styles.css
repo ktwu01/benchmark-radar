@@ -5552,7 +5552,7 @@ footer {
   font-size: 0.7rem;
   line-height: 1.3;
   color: var(--muted);
-  background: var(--bg);
+  background: var(--panel);
 }
 
 /* A crawled record of a benchmark the registry above already names. The rule

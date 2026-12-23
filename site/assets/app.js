@@ -1512,6 +1512,8 @@ const I18N = {
     "Related records": "相关记录",
     "downloads": "次下载",
     "HF upvotes": "HF 点赞",
+    "lab report": "份实验室报告",
+    "lab reports": "份实验室报告",
     "Independent audits": "独立审计",
     "Independent audit": "独立审计",
     "Receipt": "凭证",
@@ -6183,12 +6185,14 @@ function formatEvidenceCount(value) {
 
 // Disclosed evidence badges for a catalog search row (#1545): concrete counts
 // the record actually carries, never a bare impact score and never filler for
-// missing signals.
+// missing signals. "Lab reports" covers every counted document kind: model and
+// system cards, technical reports and release posts. Rows show badges only for a
+// query, where impact weights the order; the browse lists match their static seed.
 function benchmarkEvidenceBadges(counts) {
   if (!counts || typeof counts !== "object") return null;
   const labels = [];
   if (counts.lab_reports > 0) {
-    labels.push(metricLabel(counts.lab_reports, "model card", "model cards"));
+    labels.push(metricLabel(counts.lab_reports, "lab report", "lab reports"));
   }
   if (counts.scored_models > 0) {
     labels.push(metricLabel(counts.scored_models, "model", "models"));
@@ -6206,7 +6210,7 @@ function benchmarkEvidenceBadges(counts) {
   return element(
     "span",
     { className: "benchmark-result-badges" },
-    labels.slice(0, 3).map((label) => element("span", { className: "benchmark-evidence-badge", text: label })),
+    labels.map((label) => element("span", { className: "benchmark-evidence-badge", text: label })),
   );
 }
 
@@ -6356,7 +6360,7 @@ function scoreBrowseResultRow(row) {
       matchesScoreCutoff(row.summary, 100) ? "" : t("No score reported"),
       matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : matchedModel.date_precision === "measurement" ? "Measured" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
     ].filter(Boolean).join(" · ") }),
-    benchmarkEvidenceBadges(record?.impact_counts),
+    state.benchmarkQuery ? benchmarkEvidenceBadges(record?.impact_counts) : null,
   ]);
   button.addEventListener("click", () => {
     openSaturation(row.id);
@@ -7257,6 +7261,8 @@ function libraryRow(record, names, saved) {
       element("a", { className: "library-row-name", text: record.name, attrs: { href: `/benchmarks/${record.slug}/` } }),
       record.description ? element("p", { className: "library-row-description", text: record.description }) : null,
       element("p", { className: "library-row-facts" }, facts),
+      // The stars are already in the facts above, dated and attributed.
+      state.libraryQuery ? benchmarkEvidenceBadges({ ...record.impact_counts, github_stars: 0 }) : null,
     ]),
   ]);
 }

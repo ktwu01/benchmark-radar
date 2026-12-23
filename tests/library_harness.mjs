@@ -127,6 +127,32 @@ lib.setLibrarySaved("k:x", false);
 assert.deepEqual([...lib.librarySavedSlugs()], []);
 console.log("Library filters, sorts, saved list and followed directions passed.");
 
+// A searched row shows its evidence badges, except the stars its facts already
+// give; the browse list shows none, like its static seed (#1545).
+{
+  const el = (tag, opts = {}, children = []) => ({
+    className: opts.className || "", text: opts.text || "", children: children.filter(Boolean), addEventListener() {},
+  });
+  const helpers = {
+    element: el, t: (text) => text, formatDate: (value) => value, recordSourceLabel: (row) => row.source,
+    libraryArtifactLinks: () => [], metricLabel: (count, one, many) => `${count} ${count === 1 ? one : many}`,
+  };
+  const rowNames = ["signedCount", "formatEvidenceCount", "benchmarkEvidenceBadges", "librarySignalFact", "libraryRow"];
+  const libraryRow = new Function("state", ...Object.keys(helpers), `${rowNames.map(fn).join("\n")}\nreturn libraryRow;`)(
+    state, ...Object.values(helpers),
+  );
+  const counted = {
+    ...withStars(record("q", "Counted", "2026-01-02", ["math"]), 1402, 3),
+    impact_counts: { github_stars: 1402, scored_models: 26 },
+  };
+  const badges = () => libraryRow(counted, new Map(), new Set()).children[1].children
+    .find((child) => child.className === "benchmark-result-badges");
+  state.libraryQuery = "counted";
+  assert.deepEqual(badges().children.map((badge) => badge.text), ["26 models"]);
+  state.libraryQuery = "";
+  assert.equal(badges(), undefined);
+}
+
 // "+" only for a gain: a loss reads "-5", never "+-5".
 assert.equal(lib.signedCount(5), "+5");
 assert.equal(lib.signedCount(-5), "-5");

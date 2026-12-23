@@ -109,7 +109,7 @@ state.benchmarkIndexLoaded = true;
 assert.equal(render(), 3);
 assert.match(note(), /1 match every word · 2 share only some/);
 
-// Evidence badges (#1545): show disclosed positive counts (capped at 3) on both
+// Evidence badges (#1545): show every disclosed positive count on searched
 // homepage and Saturation rows, omit when absent, and never leak a bare impact score.
 {
   const el = (tag, opts = {}, children = []) => ({
@@ -134,6 +134,7 @@ assert.match(note(), /1 match every word · 2 share only some/);
       scored_models: 3,
       github_stars: 1402,
       hf_paper_upvotes: 88,
+      hf_dataset_downloads: 1200,
     },
   };
   const bareRecord = {
@@ -141,6 +142,9 @@ assert.match(note(), /1 match every word · 2 share only some/);
     name: "Bare Bench",
     source: "claire_radar",
     impact: 0.5,
+  };
+  const rowState = {
+    lfrontier: null, benchmarkQuery: "finqa", benchmarkModel: "", benchmarkIndex: [richRecord, bareRecord],
   };
   const harness = new Function(
     "state",
@@ -163,7 +167,7 @@ assert.match(note(), /1 match every word · 2 share only some/);
     return { benchmarkResultRow, scoreBrowseResultRow };
   `,
   )(
-    { lfrontier: null, benchmarkModel: "", benchmarkIndex: [richRecord, bareRecord] },
+    rowState,
     el,
     metricLabel,
     (r) => r.source,
@@ -192,11 +196,10 @@ assert.match(note(), /1 match every word · 2 share only some/);
     const rich = renderRow(richRecord);
     const badgeBox = rich.children.find((child) => child.className === "benchmark-result-badges");
     assert(badgeBox, "expected evidence badges on record with disclosed counts");
-    assert.equal(badgeBox.children.length, 3);
+    assert.equal(badgeBox.children.length, Object.keys(richRecord.impact_counts).length);
     assert(badgeBox.children.every((child) => child.text.trim().length > 0));
     const rendered = flattenText(rich);
     assert(!rendered.includes("0.91"), "bare impact float must not appear on result row");
-    assert(!rendered.includes("88"), "fourth signal should stay past the 3-badge cap");
 
     const bare = renderRow(bareRecord);
     assert.equal(
@@ -205,5 +208,10 @@ assert.match(note(), /1 match every word · 2 share only some/);
     );
     assert(!flattenText(bare).includes("0.5"));
   }
+  // Without a query the Saturation list keeps the rows its static seed has.
+  rowState.benchmarkQuery = "";
+  assert(!flattenText(harness.scoreBrowseResultRow({
+    id: richRecord.slug, name: richRecord.name, record: richRecord, summary: {},
+  })).includes("models"));
 }
 console.log("Today search distinguishes full and partial candidates without changing ranking.");
