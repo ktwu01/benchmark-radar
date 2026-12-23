@@ -1341,15 +1341,19 @@ def _radar_publication_year(item: dict[str, Any]) -> str | None:
     source found it. Otherwise ``published_at`` is used, except where it is
     another date: the arXiv feed gives the day it announced a version, Kaggle the
     last update, DataCite the DOI registration, OpenReview the submission's
-    creation, and Zenodo sometimes the deposit's creation (#1166).
+    creation, and Zenodo sometimes the deposit's creation (#1166). A year the
+    Zenodo depositor set later than that creation has not been reached, so it is
+    not a publication year yet.
     """
     if match := _ARXIV_PAPER_YEAR.search(str(item.get("url") or "")):
         return f"20{match.group(1)}"
     if item.get("source") in {"arXiv", "Kaggle Dataset", "DataCite", "OpenReview"}:
         return None
+    year = _leading_year(item.get("published_at"))
     if item.get("published_basis") == "created":
-        return _leading_year(item.get("published_source_value"))
-    return _leading_year(item.get("published_at"))
+        stated = _leading_year(item.get("published_source_value"))
+        return stated if stated and year and stated <= year else None
+    return year
 
 
 def _unique_query_tokens(query: str) -> tuple[str, ...]:
@@ -1674,11 +1678,11 @@ class QueryService:
         return self._zenodo_version_map
 
     def _radar_candidates(self) -> list[dict[str, Any]]:
-        return [record for record, _ in self._dated_radar_candidates()]
+        return [record for record, _ in self._radar_candidates_with_items()]
 
-    def _dated_radar_candidates(self) -> list[tuple[dict[str, Any], str | None]]:
-        """Each Radar record with its publication year, which only the coverage window reads."""
-        latest_by_identity: dict[tuple[str, str], tuple[dict[str, Any], str | None]] = {}
+    def _radar_candidates_with_items(self) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+        """Each Radar record with the snapshot item it was built from."""
+        latest_by_identity: dict[tuple[str, str], tuple[dict[str, Any], dict[str, Any]]] = {}
         # Same filter as the site build (#1232), so a declared copy the web
         # search leaves out is not returned by CLI or HTTP search either.
         snapshots, _ = hide_copies_of_present_originals(self._load_snapshots())
@@ -1751,8 +1755,7 @@ class QueryService:
                         else {}
                     ),
                 }
-                year = _radar_publication_year(item)
-                latest_by_identity[(source, identity)] = (record, year)
+                latest_by_identity[(source, identity)] = (record, item)
         return list(latest_by_identity.values())
 
     def _provenance(self) -> dict[str, Any]:
@@ -1890,11 +1893,13 @@ class QueryService:
         if sources is not None:
             filters["sources"] = sorted(_filter_value(value) for value in sources)
         catalog_candidates = self._catalog_candidates() if scope in {"catalog", "all"} else []
-        dated_radar = self._dated_radar_candidates() if scope in {"radar", "all"} else []
-        radar_candidates = [record for record, _ in dated_radar]
         catalog_years = [_leading_year(record.get("released")) for record in catalog_candidates]
-        radar_years = [year for _, year in dated_radar]
-        candidates: list[dict[str, Any]] = [*catalog_candidates, *radar_candidates]
+        candidates: list[dict[str, Any]] = [*catalog_candidates]
+        radar_years: list[str | None] = []
+        if scope in {"radar", "all"}:
+            for record, item in self._radar_candidates_with_items():
+                candidates.append(record)
+                radar_years.append(_radar_publication_year(item))
 
         corpus = _build_search_corpus(candidates)
         scored: list[tuple[tuple[Any, ...], dict[str, Any]]] = []

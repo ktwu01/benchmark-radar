@@ -3500,6 +3500,7 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
         item("OpenReview", "forum1"),
         item("Zenodo", "101", published_basis="created", published_source_value="2020-12"),
         item("Zenodo", "102", published_basis="created"),
+        item("Zenodo", "103", published_basis="created", published_source_value="2027-01-01"),
         item("Crossref", "10.5555/suite"),
     ]
     write_snapshot(
@@ -3517,7 +3518,7 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
     window = payload["coverage_window"]["radar"]
     # The fixture's own GitHub repository and the Crossref paper are from 2026.
     assert window["publication_years"] == {"2020": 1, "2024": 1, "2025": 2, "2026": 2}
-    assert window["undated_count"] == 4
+    assert window["undated_count"] == 5
     assert window["record_count"] == len(items) + 1
     assert payload["count"] == len(items)
     # The window describes the searched scope, whatever the filters and limit are.
