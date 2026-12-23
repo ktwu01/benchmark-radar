@@ -1323,6 +1323,12 @@ def search_order_key(
     return (missing, not exact, not on_topic, internal, -weighted, *rest), explanation
 
 
+_ARXIV_PAPER_YEAR = re.compile(
+    r"(?:arxiv\.org/abs/|huggingface\.co/papers/|doi\.org/10\.48550/arxiv\.)(\d{2})\d{2}\.\d{4,5}",
+    re.IGNORECASE,
+)
+
+
 def _leading_year(value: Any) -> str | None:
     match = re.match(r"\d{4}", str(value or "").strip())
     return match.group() if match else None
@@ -1331,17 +1337,16 @@ def _leading_year(value: Any) -> str | None:
 def _radar_publication_year(item: dict[str, Any]) -> str | None:
     """The year a Radar item was published, or None when its source does not say.
 
-    ``published_at`` places an item in the crawl window, and for some sources it
-    is another date: the arXiv feed gives the day it announced a version, Kaggle
-    the last update, DataCite the DOI registration, and Zenodo sometimes the
-    deposit's creation (#1166). An arXiv identifier carries the paper's own year.
+    An address that names an arXiv paper carries the paper's own year, whichever
+    source found it. Otherwise ``published_at`` is used, except where it is
+    another date: the arXiv feed gives the day it announced a version, Kaggle the
+    last update, DataCite the DOI registration, OpenReview the submission's
+    creation, and Zenodo sometimes the deposit's creation (#1166).
     """
-    source = item.get("source")
-    if source in {"Kaggle Dataset", "DataCite"}:
+    if match := _ARXIV_PAPER_YEAR.search(str(item.get("url") or "")):
+        return f"20{match.group(1)}"
+    if item.get("source") in {"arXiv", "Kaggle Dataset", "DataCite", "OpenReview"}:
         return None
-    if source in {"arXiv", "Hugging Face Papers"}:
-        match = re.match(r"(\d{2})\d{2}\.\d{4,5}", str(item.get("source_id") or ""))
-        return f"20{match.group(1)}" if match else None
     if item.get("published_basis") == "created":
         return _leading_year(item.get("published_source_value"))
     return _leading_year(item.get("published_at"))

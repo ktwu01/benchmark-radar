@@ -3475,27 +3475,29 @@ def test_search_exposes_machine_readable_coverage_window(tmp_path: Path) -> None
 
 def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: Path) -> None:
     # published_at places an item in the crawl window. For these sources it is an
-    # announcement, update, registration or deposit date, so a 2026 crawl made
-    # older work look like it was published in 2026.
+    # announcement, update, registration, submission or deposit date, so a 2026
+    # crawl made older work look like it was published in 2026.
     paths = _catalog(tmp_path)
     observed = datetime(2026, 8, 30, tzinfo=UTC)
 
-    def item(source: str, source_id: str, **fields) -> RadarItem:
+    def item(source: str, source_id: str, url: str = "", **fields) -> RadarItem:
         return RadarItem(
             source=source,
             source_id=source_id,
             title=f"Suite {source_id}",
-            url=f"https://example.com/{source_id}",
+            url=url or f"https://example.com/{source_id}",
             published_at=observed,
             updated_at=observed,
             **fields,
         )
 
     items = [
-        item("arXiv", "2511.16618", event_kind="updated"),
-        item("Hugging Face Papers", "2504.15476"),
-        item("Kaggle Dataset", "owner/suite"),
+        item("arXiv", "2511.16618", "https://arxiv.org/abs/2511.16618", event_kind="updated"),
+        item("Hugging Face Papers", "2504.15476", "https://huggingface.co/papers/2504.15476"),
+        item("DataCite", "10.48550/arxiv.2412.00001", "https://doi.org/10.48550/arxiv.2412.00001"),
         item("DataCite", "10.1234/suite"),
+        item("Kaggle Dataset", "owner/suite"),
+        item("OpenReview", "forum1"),
         item("Zenodo", "101", published_basis="created", published_source_value="2020-12"),
         item("Zenodo", "102", published_basis="created"),
         item("Crossref", "10.5555/suite"),
@@ -3514,8 +3516,8 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
 
     window = payload["coverage_window"]["radar"]
     # The fixture's own GitHub repository and the Crossref paper are from 2026.
-    assert window["publication_years"] == {"2020": 1, "2025": 2, "2026": 2}
-    assert window["undated_count"] == 3
+    assert window["publication_years"] == {"2020": 1, "2024": 1, "2025": 2, "2026": 2}
+    assert window["undated_count"] == 4
     assert window["record_count"] == len(items) + 1
     assert payload["count"] == len(items)
     # The window describes the searched scope, whatever the filters and limit are.
