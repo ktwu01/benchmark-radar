@@ -14,7 +14,8 @@ across shards, static benchmark pages, ``QueryService``, and the dashboard UI:
   declared in ``data/catalog/identity.yml`` survives with its review metadata
   (``anchors``, ``note``, ``reviewed_by``, ``reviewed_at``) intact and always
   takes precedence over automatic suggestions. Reviewed entries are never
-  evicted by ``RELATED_LIMIT``.
+  evicted by ``RELATED_LIMIT``. A variant reviewed for one source's record of a
+  benchmark is also listed on its reviewed ``equivalent`` records.
 - **Automatic suggestion layer (``basis: "suggested"``):** fills remaining
   slots up to ``RELATED_LIMIT`` by shared non-monorepo artifacts first, then
   inverse-frequency topical category overlap, with a stable SHA-256 tie-break
@@ -166,8 +167,16 @@ class RelatedIndex:
 
     by_category: dict[str, tuple[dict[str, str], ...]] = field(default_factory=dict)
     by_artifact: dict[str, tuple[dict[str, str], ...]] = field(default_factory=dict)
-    # slug -> the other records reviewed as the same benchmark.
-    equivalents: dict[str, frozenset[str]] = field(default_factory=dict)
+    # slug -> its reviewed siblings, for the records that have any.
+    siblings: dict[str, tuple[dict[str, Any], ...]] = field(default_factory=dict)
+
+    def equivalents(self, slug: str) -> set[str]:
+        """The other records reviewed as the same benchmark."""
+        return {
+            str(sibling["slug"])
+            for sibling in self.siblings.get(slug, ())
+            if sibling.get("relation") == "equivalent" and sibling.get("slug")
+        }
 
 
 def build_related_index(
@@ -175,7 +184,7 @@ def build_related_index(
     siblings_by_key: Mapping[str, Iterable[dict[str, Any]]],
 ) -> RelatedIndex:
     """Build the suggestion index in one pass over catalog records."""
-    equivalents: dict[str, frozenset[str]] = {}
+    siblings: dict[str, tuple[dict[str, Any], ...]] = {}
     by_category: dict[str, list[dict[str, str]]] = defaultdict(list)
     by_artifact: dict[str, list[dict[str, str]]] = defaultdict(list)
     for record in records:
@@ -184,13 +193,8 @@ def build_related_index(
         if not isinstance(slug, str) or not slug or not isinstance(name, str) or not name.strip():
             continue
         desc = _record_descriptor(record)
-        same = {
-            str(sibling["slug"])
-            for sibling in siblings_by_key.get(desc["key"], ())
-            if sibling.get("relation") == "equivalent" and sibling.get("slug")
-        }
-        if same:
-            equivalents[slug] = frozenset(same)
+        if own := tuple(siblings_by_key.get(desc["key"], ())):
+            siblings[slug] = own
         for category in topical_categories(record):
             by_category[category].append(desc)
         for url in _artifact_urls(record):
@@ -200,7 +204,7 @@ def build_related_index(
         by_artifact={
             url: tuple(members) for url, members in by_artifact.items() if len(members) > 1
         },
-        equivalents=equivalents,
+        siblings=siblings,
     )
 
 
@@ -234,37 +238,36 @@ def related_for_record(
 ) -> list[dict[str, Any]]:
     """Resolve one record's unified related benchmarks: reviewed first, then suggestions."""
     slug = str(record.get("slug") or "")
+    own = [sibling for sibling in siblings if isinstance(sibling, dict)]
+    # The same benchmark from another source is shown in "Reported by", not
+    # suggested as a different related benchmark.
+    same = [
+        str(sibling["slug"])
+        for sibling in own
+        if sibling.get("relation") == "equivalent" and sibling.get("slug")
+    ]
+    # What was reviewed for another source's record holds for this benchmark.
+    inherited = [sibling for other in same for sibling in index.siblings.get(other, ())]
+    listed: set[str] = {slug, *same}
     reviewed: list[dict[str, Any]] = []
-    excluded_slugs: set[str] = {slug} if slug else set()
-
-    for sibling in siblings:
-        if not isinstance(sibling, dict):
+    for sibling in [*own, *inherited]:
+        other = str(sibling.get("slug") or "")
+        if not other or other in listed:
             continue
-        other_slug = str(sibling.get("slug") or "")
-        relation = str(sibling.get("relation") or "")
-        if not other_slug or other_slug == slug:
-            continue
-        if relation == "equivalent":
-            # Same benchmark from another source: shown in "Reported by", not
-            # suggested as a different related benchmark.
-            excluded_slugs.add(other_slug)
-            continue
-        if relation.startswith("variant:") and other_slug not in excluded_slugs:
+        if str(sibling.get("relation") or "").startswith("variant:"):
             reviewed.append(_reviewed_entry(sibling))
-            excluded_slugs.add(other_slug)
+            listed |= {other, *index.equivalents(other)}
 
     remaining = max(0, limit - len(reviewed))
     if remaining == 0:
         return reviewed
-    for entry in reviewed:
-        excluded_slugs |= index.equivalents.get(entry["slug"], frozenset())
 
     shared_artifacts: dict[str, int] = defaultdict(int)
     descriptors: dict[str, dict[str, str]] = {}
     for url in _artifact_urls(record):
         for desc in index.by_artifact.get(url, ()):
             other = desc["slug"]
-            if other in excluded_slugs:
+            if other in listed:
                 continue
             shared_artifacts[other] += 1
             descriptors[other] = desc
@@ -277,7 +280,7 @@ def related_for_record(
         weight = 1.0 / len(members)
         for desc in members:
             other = desc["slug"]
-            if other in excluded_slugs:
+            if other in listed:
                 continue
             overlap[other] += weight
             descriptors[other] = desc
@@ -297,10 +300,10 @@ def related_for_record(
     for other in ranked:
         if len(suggested) == remaining:
             break
-        if other in excluded_slugs:
+        if other in listed:
             continue
         # The best-ranked record of a benchmark stands for its other sources.
-        excluded_slugs |= index.equivalents.get(other, frozenset())
+        listed |= index.equivalents(other)
         desc = descriptors[other]
         relation = "shared_artifact" if shared_artifacts.get(other, 0) > 0 else "shared_category"
         suggested.append(

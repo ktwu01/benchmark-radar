@@ -194,17 +194,27 @@ variants:
   - of: llm-stats:lcb
     key: llm-stats:lcb-v6
     relation: version_split
+    reviewed_by: ktwu01
+    reviewed_at: 2026-08-22
 """,
         encoding="utf-8",
     )
 
     identity = load_identity(records, identity_path)
-    related = build_related_map(records, identity)["llm-stats:lcb-v6"]
+    related_map = build_related_map(records, identity)
+    related = related_map["llm-stats:lcb-v6"]
 
     # The reviewed record stays, and neither it nor a suggestion brings along
     # another source's record of the same benchmark.
     assert related[0]["slug"] == "lcb"
     assert [entry["name"] for entry in related] == ["LCB", "EvalBench"]
+
+    # The variant was reviewed for one source's record. The other source's
+    # record of that benchmark lists it with the same review.
+    variant = related_map["llm-stats:lcb"][0]
+    assert variant["basis"] == "reviewed"
+    assert variant["reviewed_by"] == "ktwu01"
+    assert related_map["opencompass:lcb"][0] == variant
 
 
 def test_reviewed_variants_are_never_evicted_by_suggestion_limit(tmp_path: Path) -> None:
