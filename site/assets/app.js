@@ -1513,7 +1513,6 @@ const I18N = {
     "release window": "分期版本",
     "related benchmark": "相关benchmark",
     "related variant": "相关变体",
-    "has a related variant": "存在相关变体",
     "shared resource": "共享资源",
     "same category": "同类目",
     "reviewed": "已审阅",
