@@ -1136,10 +1136,12 @@ def topic_radar_rss_tree(
     as_of_dt = _parse_timestamp(topic["as_of"]) or datetime(2026, 1, 1, tzinfo=UTC)
     radar_entries = [*payload["radar_updates"]["items"], *term_matches["items"]]
     # As in the daily feed: when the latest snapshot was made. Its collection can
-    # go on for some minutes, so an event can be a little later than that.
-    built = _parse_timestamp(topic["latest_generated_at"]) or as_of_dt
+    # go on for some minutes, so an event can be a little later than that. The
+    # catalog can be newer than the snapshots, and ``as_of`` covers its dates.
+    generated = _parse_timestamp(topic["latest_generated_at"])
     events = (_parse_timestamp(entry["event_date"]) for entry in radar_entries)
-    ET.SubElement(channel, "lastBuildDate").text = _rss_date(max([built, *filter(None, events)]))
+    built = max(filter(None, (as_of_dt, generated, *events)))
+    ET.SubElement(channel, "lastBuildDate").text = _rss_date(built)
 
     # Emit Radar updates first (recent activity), then Catalog entries (existing benchmarks),
     # clearly labelling layer and freshness on every item.

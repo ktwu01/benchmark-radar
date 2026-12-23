@@ -1607,21 +1607,25 @@ def test_a_feed_was_built_when_its_latest_data_was_collected(tmp_path: Path) -> 
         for item in latest["evidence_items"]
     ]
 
-    def dates(generated_at: str) -> tuple[datetime, datetime]:
+    def dates(generated_at: str, history: list[dict]) -> tuple[datetime, datetime]:
         latest["generated_at"] = generated_at
         payload = build_topic_radar(
-            index_payload, snapshots, catalog_anchors=anchors, directions=["cybersecurity"]
+            index_payload, history, catalog_anchors=anchors, directions=["cybersecurity"]
         )
         channel = ET.fromstring(render_topic_radar_rss(payload)).find("channel")
         built = parsedate_to_datetime(channel.findtext("lastBuildDate"))
         return built, max(parsedate_to_datetime(date.text) for date in channel.iter("pubDate"))
 
-    built, newest = dates(f"{latest['date']}T12:27:00Z")
+    built, newest = dates(f"{latest['date']}T12:27:00Z", snapshots)
     assert (built.hour, built.minute, newest.hour) == (12, 27, 5)
     # A second collection on the same day is a new build.
-    assert dates(f"{latest['date']}T18:00:00Z")[0] > built
+    assert dates(f"{latest['date']}T18:00:00Z", snapshots)[0] > built
     # Zenodo and GitHub can give a time some minutes after the collection began.
-    assert dates(f"{latest['date']}T04:58:00Z")[0] == newest
+    assert dates(f"{latest['date']}T04:58:00Z", snapshots)[0] == newest
+    # A benchmark released after the last snapshot, or a direction without any.
+    for history in (snapshots[:1], []):
+        built, newest = dates(latest["generated_at"], history)
+        assert built >= newest
 
 
 def test_learning_the_deposit_of_a_record_announces_nothing_again() -> None:
