@@ -1323,6 +1323,30 @@ def search_order_key(
     return (missing, not exact, not on_topic, internal, -weighted, *rest), explanation
 
 
+def _leading_year(value: Any) -> str | None:
+    match = re.match(r"\d{4}", str(value or "").strip())
+    return match.group() if match else None
+
+
+def _radar_publication_year(item: dict[str, Any]) -> str | None:
+    """The year a Radar item was published, or None when its source does not say.
+
+    ``published_at`` places an item in the crawl window, and for some sources it
+    is another date: the arXiv feed gives the day it announced a version, Kaggle
+    the last update, DataCite the DOI registration, and Zenodo sometimes the
+    deposit's creation (#1166). An arXiv identifier carries the paper's own year.
+    """
+    source = item.get("source")
+    if source in {"Kaggle Dataset", "DataCite"}:
+        return None
+    if source in {"arXiv", "Hugging Face Papers"}:
+        match = re.match(r"(\d{2})\d{2}\.\d{4,5}", str(item.get("source_id") or ""))
+        return f"20{match.group(1)}" if match else None
+    if item.get("published_basis") == "created":
+        return _leading_year(item.get("published_source_value"))
+    return _leading_year(item.get("published_at"))
+
+
 def _unique_query_tokens(query: str) -> tuple[str, ...]:
     """Unique query words in first-seen order, except that the word the user typed
     last stays last, since it is the one treated as still being typed."""
@@ -1696,16 +1720,8 @@ class QueryService:
                     "url": item.get("url"),
                     "artifact_urls": list(item.get("artifact_urls") or []),
                     "published_at": item.get("published_at"),
-                    **(
-                        {"published_basis": item["published_basis"]}
-                        if item.get("published_basis")
-                        else {}
-                    ),
-                    **(
-                        {"published_source_value": item["published_source_value"]}
-                        if item.get("published_source_value")
-                        else {}
-                    ),
+                    # For the coverage window only; search() removes it.
+                    "publication_year": _radar_publication_year(item),
                     "updated_at": item.get("updated_at"),
                     "score": item.get("total_score"),
                     "recommended": item.get("recommended", False),
@@ -1742,38 +1758,20 @@ class QueryService:
         }
 
     @staticmethod
-    def _publication_year(record: dict[str, Any]) -> str | None:
-        """Extract a 4-digit publication year without mistaking deposit-creation timestamps."""
-        if record.get("published_basis") == "created":
-            source_value = record.get("published_source_value")
-            match = re.match(r"(\d{4})", str(source_value or "").strip())
-            return match.group(1) if match else None
-        raw_date = record.get("released") or record.get("published_at")
-        match = re.match(r"(\d{4})", str(raw_date or "").strip())
-        return match.group(1) if match else None
-
-    @classmethod
-    def _population_window(cls, records: list[dict[str, Any]]) -> dict[str, Any]:
-        year_counts: dict[str, int] = {}
-        undated_count = 0
-        for record in records:
-            year = cls._publication_year(record)
-            if year:
-                year_counts[year] = year_counts.get(year, 0) + 1
-            else:
-                undated_count += 1
+    def _population_window(years: list[str | None]) -> dict[str, Any]:
+        counts = Counter(year for year in years if year)
         return {
-            "record_count": len(records),
-            "publication_years": dict(sorted(year_counts.items())),
-            "undated_count": undated_count,
+            "record_count": len(years),
+            "publication_years": dict(sorted(counts.items())),
+            "undated_count": len(years) - counts.total(),
         }
 
     def _coverage_window(
         self,
         *,
         scope: str,
-        catalog_candidates: list[dict[str, Any]],
-        radar_candidates: list[dict[str, Any]],
+        catalog_years: list[str | None],
+        radar_years: list[str | None],
     ) -> dict[str, Any]:
         """Machine-readable corpus coverage window for search responses (#522 R3).
 
@@ -1790,7 +1788,7 @@ class QueryService:
             ),
         }
         if scope in {"catalog", "all"}:
-            window["catalog"] = self._population_window(catalog_candidates)
+            window["catalog"] = self._population_window(catalog_years)
         if scope in {"radar", "all"}:
             snapshots = self._load_snapshots()
             crawl_start = snapshots[0]["date"] if snapshots else None
@@ -1804,7 +1802,7 @@ class QueryService:
                 else None
             )
             window["radar"] = {
-                **self._population_window(radar_candidates),
+                **self._population_window(radar_years),
                 "crawl_start": crawl_start,
                 "snapshot_span": snapshot_span,
             }
@@ -1884,6 +1882,8 @@ class QueryService:
             filters["sources"] = sorted(_filter_value(value) for value in sources)
         catalog_candidates = self._catalog_candidates() if scope in {"catalog", "all"} else []
         radar_candidates = self._radar_candidates() if scope in {"radar", "all"} else []
+        catalog_years = [_leading_year(record.get("released")) for record in catalog_candidates]
+        radar_years = [record.pop("publication_year") for record in radar_candidates]
         candidates: list[dict[str, Any]] = [*catalog_candidates, *radar_candidates]
 
         corpus = _build_search_corpus(candidates)
@@ -2024,8 +2024,8 @@ class QueryService:
             "count": len(results),
             "coverage_window": self._coverage_window(
                 scope=scope,
-                catalog_candidates=catalog_candidates,
-                radar_candidates=radar_candidates,
+                catalog_years=catalog_years,
+                radar_years=radar_years,
             ),
             "data": self._data_summary(scope=scope),
             "required_citations": required_citations(),

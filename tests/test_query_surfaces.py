@@ -3472,27 +3472,52 @@ def test_search_exposes_machine_readable_coverage_window(tmp_path: Path) -> None
     assert cw_all["catalog"] == cw_cat["catalog"]
     assert cw_all["radar"] == cw_radar["radar"]
 
-    # Creation-dated Radar deposits use their source publication year when
-    # present, and count as undated rather than current-year when absent.
-    assert (
-        QueryService._publication_year(
-            {
-                "published_at": "2026-11-07T00:00:00Z",
-                "published_basis": "created",
-                "published_source_value": "2020-12",
-            }
+
+def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: Path) -> None:
+    # published_at places an item in the crawl window. For these sources it is an
+    # announcement, update, registration or deposit date, so a 2026 crawl made
+    # older work look like it was published in 2026.
+    paths = _catalog(tmp_path)
+    observed = datetime(2026, 8, 30, tzinfo=UTC)
+
+    def item(source: str, source_id: str, **fields) -> RadarItem:
+        return RadarItem(
+            source=source,
+            source_id=source_id,
+            title=f"Suite {source_id}",
+            url=f"https://example.com/{source_id}",
+            published_at=observed,
+            updated_at=observed,
+            **fields,
         )
-        == "2020"
+
+    items = [
+        item("arXiv", "2511.16618", event_kind="updated"),
+        item("Hugging Face Papers", "2504.15476"),
+        item("Kaggle Dataset", "owner/suite"),
+        item("DataCite", "10.1234/suite"),
+        item("Zenodo", "101", published_basis="created", published_source_value="2020-12"),
+        item("Zenodo", "102", published_basis="created"),
+        item("Crossref", "10.5555/suite"),
+    ]
+    write_snapshot(
+        RadarRun(
+            generated_at=observed,
+            since=observed - timedelta(days=1),
+            items=items,
+            health=[SourceHealth(source="arxiv", ok=True, item_count=len(items), method="API")],
+        ),
+        paths.snapshots,
     )
-    assert (
-        QueryService._publication_year(
-            {
-                "published_at": "2026-11-07T00:00:00Z",
-                "published_basis": "created",
-            }
-        )
-        is None
-    )
+    payload = QueryService(paths).search("suite", scope="radar", limit=20)
+
+    window = payload["coverage_window"]["radar"]
+    # The fixture's own GitHub repository and the Crossref paper are from 2026.
+    assert window["publication_years"] == {"2020": 1, "2025": 2, "2026": 2}
+    assert window["undated_count"] == 3
+    assert window["record_count"] == len(items) + 1
+    assert payload["count"] == len(items)
+    assert all("publication_year" not in row for row in payload["results"])
 
 
 def test_show_returns_wrong_layer_for_radar_keys(tmp_path: Path, capsys) -> None:
