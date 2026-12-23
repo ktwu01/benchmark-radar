@@ -1059,6 +1059,50 @@ def test_a_later_version_keeps_the_date_of_the_first_one() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("first", "again", "revised"),
+    [
+        # 10.1145/3859880: the accepted manuscript, then the article in its issue.
+        ({"source": "Crossref"}, {"source": "Crossref"}, False),
+        # 10.1142/s2010135x26200018: typeset, with another case in the title.
+        ({"source": "Crossref"}, {"source": "Crossref", "title": "An Agent Harness"}, False),
+        (
+            {"source": "OpenAlex", "updated_at": None},
+            {"source": "OpenAlex", "updated_at": None},
+            False,
+        ),
+        # LangChain's feed gave its old posts the day the site was published again.
+        ({"source": "First-party feed"}, {"source": "First-party feed"}, False),
+        # NVIDIA's gives the time of a change beside the publication date.
+        (
+            {"source": "First-party feed"},
+            {"source": "First-party feed", "published_at": "2026-11-06T00:00:00Z"},
+            True,
+        ),
+        # W7167687123: OpenAlex linked the dataset, and a month later its version 4.
+        (
+            {"source": "OpenAlex", "updated_at": None},
+            {
+                "source": "OpenAlex",
+                "updated_at": None,
+                "artifact_urls": ["https://doi.org/10.17632/r43v452t29.4"],
+            },
+            True,
+        ),
+    ],
+    ids=["crossref", "typeset", "openalex", "feed", "feed-update-time", "doi-version"],
+)
+def test_a_moved_publication_date_is_no_revision(first: dict, again: dict, revised: bool) -> None:
+    row = {**_doi("10.17632/r43v452t29", "2026-11-06T00:00:00Z"), "title": "An agent harness"}
+    later = {**row, "published_at": "2026-12-18T00:00:00Z", "updated_at": "2026-12-18T00:00:00Z"}
+    entry, guid = _only_entry({"2026-11-28": [{**row, **first}]})
+    seen_again, new_guid = _only_entry(
+        {"2026-11-28": [{**row, **first}], "2026-12-19": [{**later, **again}]}
+    )
+    assert entry["freshness"] != "updated"
+    assert (seen_again["freshness"] == "updated", new_guid != guid) == (revised, revised)
+
+
 def _datacite(record: int, concept: int, registered: str) -> dict:
     return {
         **_zenodo(record, concept, registered),

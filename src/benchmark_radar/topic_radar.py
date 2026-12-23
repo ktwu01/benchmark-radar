@@ -64,6 +64,13 @@ _PAPER_SOURCES = frozenset(
     {"arXiv", "DataCite", "Hugging Face Papers", "OpenAlex", "Semantic Scholar", "XBsleepy"}
 )
 _PREPRINT_SOURCES = frozenset({"arXiv", "Hugging Face Papers", "XBsleepy"})
+# Sources that can give a publication date and no time of a change. The date moves:
+# Crossref's from the accepted manuscript to the typeset article, and a blog's feed
+# dates old posts anew. It moved 114 times up to 2026-12-21. Nothing else changed in
+# 71 of them, and mostly the typesetting did in the others.
+_PUBLICATION_DATED = frozenset(
+    {"Brave Web", "Crossref", "First-party feed", "OpenAIRE", "OpenAlex", "Semantic Scholar"}
+)
 # A paper submitted on the last day of a month is announced early in the next.
 _ARXIV_ANNOUNCEMENT_LAG = timedelta(days=4)
 # Zenodo numbers a deposit and its first version together. Asked about the 96
@@ -294,9 +301,12 @@ def _is_listed_again(
     arXiv lists a paper again when it is added to another category, under the same
     "released" label as a new paper. Without a changed title or abstract nothing
     tells such a listing from a new version. XBsleepy takes over that listing date
-    when its link does not name a version.
+    when its link does not name a version. Where a source gives nothing but a
+    publication date, only a higher version in the DOI is one.
     """
     source = item.get("source")
+    if source in _PUBLICATION_DATED and item.get("updated_at") in {None, item["published_at"]}:
+        return _doi_work(item)[1] <= max(1, _doi_work(last_item)[1])
     if source == "XBsleepy":
         return not _LATER_ARXIV_VERSION_RE.search(str(item.get("url") or ""))
     if source == "arXiv":
