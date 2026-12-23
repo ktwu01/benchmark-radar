@@ -370,7 +370,7 @@ def test_a_term_finds_a_secondary_direction(tmp_path: Path) -> None:
         ("SCHLIESST", "Der Datensatz schließt eine Lücke.", True),
         ("évaluation", "Une e\u0301valuation des mode\u0300les.", True),
         ("valuation", "Une évaluation des modèles.", False),
-        ("漏洞", "面向漏洞检测的基准", True),
+        ("漏洞", "面向漏洞检测的测试集", True),
         ("reverse engineering", "Reverse\u2011Engineering tasks", True),
         ("human-AI", "A human\u2013AI study", True),
         ("zero-day", "Finding zero day flaws", True),
@@ -912,6 +912,34 @@ def test_a_paper_listed_the_next_day_with_new_text_is_a_revision() -> None:
         "arxiv_identifier_month",
         "arxiv_announcement",
     )
+
+
+@pytest.mark.parametrize(
+    ("arxiv_url", "freshness", "published"),
+    [
+        # 10.1177/15578666261499737: OpenAlex added the preprint of January on day three.
+        ("https://arxiv.org/pdf/2601.23212", "older_newly_added", "2026-01"),
+        # A preprint of the same month does not replace the day of the article.
+        ("https://arxiv.org/pdf/2611.23212", "newly_published", "2026-11-13T00:00:00Z"),
+    ],
+)
+@pytest.mark.parametrize("source", ["Crossref", "Semantic Scholar"])
+def test_a_preprint_found_later_dates_the_paper(
+    source: str, arxiv_url: str, freshness: str, published: str
+) -> None:
+    doi = "https://doi.org/10.1177/15578666261499737"
+    scholar = "https://www.semanticscholar.org/paper/15d2643225e28ced36f1713c245f342a6e5c0144"
+    item = {
+        **_doi("10.1177/15578666261499737", "2026-11-13T00:00:00Z"),
+        "title": "An agent harness",
+        "source": source,
+    }
+    links = [[doi], [doi, scholar], [doi, scholar, arxiv_url]]
+    days = ["2026-11-13", "2026-11-14", "2026-11-15"]
+    entry, _ = _only_entry(
+        {day: [{**item, "artifact_urls": urls}] for day, urls in zip(days, links, strict=True)}
+    )
+    assert (entry["freshness"], entry["published_at"]) == (freshness, published)
 
 
 @pytest.mark.parametrize(

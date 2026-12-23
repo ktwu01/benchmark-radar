@@ -51,7 +51,7 @@ _WORD_GAP_RE = re.compile(r"[\s_\-\u2010-\u2015\u2212]+")
 # Lower-case Latin letters and digits, for word limits. Chinese has none.
 _LATIN = "a-z0-9\u00e0-\u00f6\u00f8-\u024f"
 _ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
-_ARXIV_ANCHOR_RE = re.compile(r"^arxiv:(\d{2})(\d{2})\.")
+_ARXIV_ANCHOR_RE = re.compile(r"^arxiv:(\d{2})(0[1-9]|1[0-2])\.")
 _ARXIV_DOI_RE = re.compile(
     r"https?://(?:dx\.)?doi\.org/10\.48550/arxiv\.(\d{4}\.\d{4,5})(?:v\d+)?$", re.IGNORECASE
 )
@@ -61,7 +61,15 @@ _ZENODO_LINK_RE = re.compile(
 _LATER_ARXIV_VERSION_RE = re.compile(r"arxiv\.org/abs/\d{4}\.\d{4,5}v(?!1$)\d+$")
 # Sources whose records are papers, so an arXiv link on one is the paper itself.
 _PAPER_SOURCES = frozenset(
-    {"arXiv", "DataCite", "Hugging Face Papers", "OpenAlex", "Semantic Scholar", "XBsleepy"}
+    {
+        "arXiv",
+        "Crossref",
+        "DataCite",
+        "Hugging Face Papers",
+        "OpenAlex",
+        "Semantic Scholar",
+        "XBsleepy",
+    }
 )
 _PREPRINT_SOURCES = frozenset({"arXiv", "Hugging Face Papers", "XBsleepy"})
 # Sources that can give a publication date and no time of a change. The date moves:
@@ -676,8 +684,13 @@ def latest_version(items: list[dict[str, Any]]) -> dict[str, Any]:
 
 def _earliest_publication(items: list[dict[str, Any]], *known: str | None) -> str | None:
     dates = [value for value in (*known, *map(_publication_date, items)) if value]
-    # A full date says more than a month.
-    return min(dates, key=lambda value: (_parse_iso_date(value) is None, value), default=None)
+
+    def by_day(value: str) -> tuple[date, str]:
+        day = _latest_publication_day(value) or date.max
+        # A full date in or just after a month says more than the month does.
+        return (day if _parse_iso_date(value) else day + _ARXIV_ANNOUNCEMENT_LAG), value
+
+    return min(dates, key=by_day, default=None)
 
 
 def _catalog_as_of_date(index_payload: dict[str, Any], snapshots: Sequence[dict[str, Any]]) -> date:
@@ -1073,7 +1086,7 @@ def topic_radar_rss_tree(
         f"catalog benchmarks; the full direction is at {link}"
         + (
             f". It also lists {_shown_of_total(unassigned)} Radar records that match the "
-            "terms but have no assigned direction, so they may be from another field"
+            "terms but no benchmark in these directions, so they may be from another field"
             if unassigned["count"]
             else ""
         )

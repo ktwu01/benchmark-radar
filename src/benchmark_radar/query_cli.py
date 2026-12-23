@@ -626,7 +626,7 @@ def _print_topic_radar(payload: dict[str, Any]) -> None:
     unassigned = payload["radar_direction_not_assigned"]
     if unassigned["total_matching"]:
         _print_radar_section(
-            "Radar records that match the terms but have no assigned direction, "
+            "Radar records that match the terms but no benchmark in these directions, "
             "so they may be from another field",
             unassigned,
         )
