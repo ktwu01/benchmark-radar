@@ -445,37 +445,46 @@ jobs:
               <<< "$published"
           }
           staging="$(mktemp -d)"
-          # Each file is compared with its own published digest and replaced on
-          # its own, the archive first. A replacement never removes the live
-          # asset before its successor is uploaded: the new file goes up as
-          # <name>.next (--clobber only replaces a .next a failed run left), and
-          # only then is the old asset deleted and the .next renamed into its
-          # place, two small API calls. A failed upload, the likely failure for a
-          # large file, leaves the live asset and its link untouched; a rerun
-          # finds the digest still differs and tries again.
+          # The archive and its checksum are one pair: readers check one against
+          # the other, so neither live name changes until every changed file's
+          # successor is uploaded. Phase 1 compares each file with its own
+          # published digest and uploads each changed one as <name>.next
+          # (--clobber only replaces a .next a failed run left), then requires
+          # every staged file to be listed with a real asset id. Any failure
+          # there stops the step with both live assets untouched, and a rerun
+          # tries again. Phase 2 swaps names, archive first: the old asset is
+          # deleted and the .next renamed into its place, small API calls with
+          # the rename retried.
+          published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
+          changed=()
           for name in radar.json.gz radar.json.gz.sha256; do
             digest="sha256:$(sha256sum "radar-archive/$name" | cut -d ' ' -f1)"
-            published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
             if [[ "$(field "$name" digest)" == "$digest" ]]; then
               echo "$name is already current"
-              continue
+            else
+              changed+=("$name")
             fi
+          done
+          for name in "${changed[@]}"; do
             cp "radar-archive/$name" "$staging/$name.next"
             gh release upload "$tag" "$staging/$name.next" \
               --repo "$GITHUB_REPOSITORY" --clobber
-            published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
-            next="$(field "$name.next" apiUrl)"
-            # The live asset is deleted only once the staged one is listed with
-            # a real asset id to rename.
-            if [[ ! "$next" =~ /releases/assets/[0-9]+$ ]]; then
-              echo "::error::$name.next is not listed after its upload; $name is left in place" >&2
+          done
+          published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
+          declare -A next
+          for name in "${changed[@]}"; do
+            next[$name]="$(field "$name.next" apiUrl)"
+            if [[ ! "${next[$name]}" =~ /releases/assets/[0-9]+$ ]]; then
+              echo "::error::$name.next is not listed after its upload; no live asset was replaced" >&2
               exit 1
             fi
+          done
+          for name in "${changed[@]}"; do
             if [[ -n "$(field "$name" apiUrl)" ]]; then
               gh release delete-asset "$tag" "$name" --repo "$GITHUB_REPOSITORY" --yes
             fi
             for attempt in 1 2 3; do
-              gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/assets/${next##*/}" \
+              gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/assets/${next[$name]##*/}" \
                 -f name="$name" >/dev/null && break
               if (( attempt == 3 )); then
                 echo "::error::$name.next was uploaded but not renamed to $name" >&2

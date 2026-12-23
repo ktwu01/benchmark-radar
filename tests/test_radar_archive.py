@@ -252,18 +252,21 @@ def test_the_publish_step_replaces_exactly_the_assets_that_differ(
 
 
 @pytest.mark.parametrize("failing", [GZ, SUM])
-def test_a_failed_upload_leaves_the_live_asset_in_place(tmp_path, failing):
-    # Pages no longer carries radar.json (#1610), so the Release link must not
-    # go dark when an upload fails mid-replacement.
+def test_a_failed_upload_leaves_both_live_assets_in_place(tmp_path, failing):
+    # Pages no longer carries radar.json (#1610), and readers check the archive
+    # against its checksum, so a failed upload of either file must leave the
+    # published pair exactly as it was: neither is replaced.
     current = {GZ: "stale", SUM: "stale"}
-    _, published, local, code = _publish(
+    calls, published, local, code = _publish(
         tmp_path, release_exists=True, current=current, fail_upload=f"{failing}.next"
     )
 
     assert code != 0
-    assert failing in published
-    assert published[failing] != local[failing]  # still the previous file
-    assert f"{failing}.next" not in published
+    for name in (GZ, SUM):
+        assert published[name] == "sha256:" + "0" * 64  # the previous file
+        assert published[name] != local[name]
+    assert not [call for call in calls if call[1:2] == ["delete-asset"]]
+    assert not [call for call in calls if call[0] == "api"]
 
 
 @pytest.mark.parametrize(
