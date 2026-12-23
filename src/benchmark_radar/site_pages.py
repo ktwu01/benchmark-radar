@@ -52,6 +52,7 @@ from .catalog_related import (
     related_for_record,
     relation_label,
 )
+from .catalog_related import http_url as _http_url
 from .catalog_slugs import legacy_benchmark_slugs
 from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
 from .feed import SITE_URL
@@ -700,17 +701,6 @@ def _scores_sections(scores_by_source: dict[str, Any]) -> str:
     return "".join(sections)
 
 
-def _http_url(value: Any) -> str | None:
-    if not isinstance(value, str) or not value.strip():
-        return None
-    clean = value.strip()
-    try:
-        parsed = urlsplit(clean)
-    except ValueError:
-        return None
-    return clean if parsed.scheme in {"http", "https"} and parsed.netloc else None
-
-
 def _provenance_section(record: dict[str, Any]) -> str:
     provenance = record.get("provenance") or {}
     clean = _http_url(provenance.get("source_url"))
@@ -1345,7 +1335,13 @@ def benchmark_page_urls(shard_dir: Path) -> list[str]:
 
 
 def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext:
-    """Build cross-page suggestion context in one pass over the already-read shards."""
+    """Build cross-page suggestion context in one pass over the already-read shards.
+
+    ``write_shards`` stores each shard's related list, so only shards made without
+    one need the index.
+    """
+    if all(isinstance(shard.get("related"), list) for _, shard in loaded):
+        return CatalogContext()
     records = [{**(shard.get("record") or {}), "slug": slug} for slug, shard in loaded]
     return CatalogContext(related_index=build_related_index(records))
 

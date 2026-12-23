@@ -240,6 +240,27 @@ variants:
     assert page.count(f'href="{SITE_URL}/benchmarks/mmbench-v1-1/"') == 1
 
 
+def test_a_malformed_artifact_link_does_not_stop_the_shards(tmp_path: Path) -> None:
+    broken = {"kind": "website", "url": "https://[broken/path"}
+    paper = {"kind": "paper", "url": "https://arxiv.org/abs/1704.04683"}
+    records = [
+        _record("opencompass:1", "alpha", "Alpha", artifacts=[broken, paper]),
+        _record("opencompass:2", "beta", "Beta", artifacts=[broken, paper]),
+        _record("opencompass:3", "gamma", "Gamma", artifacts=[broken]),
+    ]
+    identity_path = tmp_path / "identity.yml"
+    identity_path.write_text("schema_version: 1\nequivalent: []\nvariants: []\n", encoding="utf-8")
+    identity = load_identity(records, identity_path)
+    shard_dir = tmp_path / "shards"
+    write_shards(records, identity=identity, series=[], observations=[], output_dir=shard_dir)
+
+    related = {
+        path.stem: [entry["slug"] for entry in json.loads(path.read_text("utf-8"))["related"]]
+        for path in shard_dir.glob("*.json")
+    }
+    assert related == {"alpha": ["beta"], "beta": ["alpha"], "gamma": []}
+
+
 def test_relation_labels_cover_every_variant_type() -> None:
     relations = (
         "variant:split_sibling",

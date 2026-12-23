@@ -112,14 +112,16 @@ def tie_break(slug: str, other: str) -> str:
     return hashlib.sha256(f"{slug}\x00{other}".encode()).hexdigest()
 
 
-def _http_url(value: Any) -> str | None:
-    if not isinstance(value, str):
+def http_url(value: Any) -> str | None:
+    """The link when it is a well-formed http(s) URL, else None."""
+    if not isinstance(value, str) or not value.strip():
         return None
-    cleaned = value.strip()
-    parts = urlsplit(cleaned)
-    if parts.scheme not in {"http", "https"} or not parts.netloc:
+    clean = value.strip()
+    try:
+        parsed = urlsplit(clean)
+    except ValueError:
         return None
-    return cleaned
+    return clean if parsed.scheme in {"http", "https"} and parsed.netloc else None
 
 
 def _artifact_urls(record: dict[str, Any]) -> list[str]:
@@ -130,7 +132,7 @@ def _artifact_urls(record: dict[str, Any]) -> list[str]:
         for artifact in record.get("artifacts") or []:
             if not isinstance(artifact, dict) or artifact.get("kind") != kind:
                 continue
-            url = _http_url(artifact.get("url"))
+            url = http_url(artifact.get("url"))
             if not url or url in seen or url in CONTAINER_MONOREPOS:
                 continue
             seen.add(url)
