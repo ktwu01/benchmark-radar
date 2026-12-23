@@ -9801,7 +9801,8 @@ benchmarks:
       questions), but the paper's benchmark evaluation and open-source release
       cover a 150-case sample; scores depend on what the model is given:
       GPT-4-Turbo answered 19% to 50% correctly with retrieval, 79% with the
-      whole filing in context and 85% with only the evidence pages (oracle).
+      filing in context (truncated to 95,000-100,000 tokens when too long) and
+      85% with only the evidence pages (oracle).
 
   - id: convfinqa
     name: ConvFinQA
