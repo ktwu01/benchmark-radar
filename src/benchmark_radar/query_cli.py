@@ -623,12 +623,12 @@ def _print_topic_radar(payload: dict[str, Any]) -> None:
         )
     _print_rest_of_section(catalog)
     _print_radar_section("Recent Radar updates", payload["radar_updates"])
-    unassigned = payload["radar_direction_not_assigned"]
-    if unassigned["total_matching"]:
+    term_matches = payload["radar_term_matches"]
+    if term_matches["total_matching"]:
         _print_radar_section(
             "Radar records that match the terms but no benchmark in these directions, "
             "so they may be from another field",
-            unassigned,
+            term_matches,
         )
 
 

@@ -10,7 +10,7 @@ A topic radar lets a researcher pick one or more Library directions (such as
   benchmarks, or that a reviewer tied to one.
 
 Radar records carry no direction of their own, so a record that only matches a
-subtopic term is listed apart, as one whose direction is not assigned.
+subtopic term is listed apart. It can belong to a direction that was not asked for.
 
 A Radar entry states its publication date and when Benchmark Radar first saw it,
 so a newly published benchmark, an older one newly added and an update to a
@@ -910,7 +910,7 @@ def build_topic_radar(
         )
 
     radar_matches: list[dict[str, Any]] = []
-    unassigned_matches: list[dict[str, Any]] = []
+    term_matches: list[dict[str, Any]] = []
     for record, record_anchors in _prepared_radar:
         matched_catalog_keys = sorted(
             {key for anchor in record_anchors for key in anchor_to_catalog_keys.get(anchor, ())}
@@ -927,7 +927,7 @@ def build_topic_radar(
         }
         if cleaned_terms and not found:
             continue
-        section = radar_matches if matched_catalog_keys else unassigned_matches
+        section = radar_matches if matched_catalog_keys else term_matches
         section.append(
             {
                 "key": record.key,
@@ -1003,7 +1003,7 @@ def build_topic_radar(
             "items": catalog_matches[:limit],
         },
         "radar_updates": radar_section(radar_matches),
-        "radar_direction_not_assigned": radar_section(unassigned_matches),
+        "radar_term_matches": radar_section(term_matches),
     }
 
 
@@ -1073,7 +1073,7 @@ def topic_radar_rss_tree(
         payload["library_urls"][0] if payload["library_urls"] else f"{SITE_URL}/library/"
     )
 
-    unassigned = payload["radar_direction_not_assigned"]
+    term_matches = payload["radar_term_matches"]
     root = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(root, "channel")
     ET.SubElement(channel, "title").text = title
@@ -1085,9 +1085,9 @@ def topic_radar_rss_tree(
         f"since {topic['window_start']} and {_shown_of_total(payload['catalog'])} matching "
         f"catalog benchmarks; the full direction is at {link}"
         + (
-            f". It also lists {_shown_of_total(unassigned)} Radar records that match the "
+            f". It also lists {_shown_of_total(term_matches)} Radar records that match the "
             "terms but no benchmark in these directions, so they may be from another field"
-            if unassigned["count"]
+            if term_matches["count"]
             else ""
         )
     )
@@ -1104,10 +1104,10 @@ def topic_radar_rss_tree(
 
     # Emit Radar updates first (recent activity), then Catalog entries (existing benchmarks),
     # clearly labelling layer and freshness on every item.
-    for entry in [*payload["radar_updates"]["items"], *unassigned["items"]]:
+    for entry in [*payload["radar_updates"]["items"], *term_matches["items"]]:
         freshness_label = _FRESHNESS_LABELS.get(entry["freshness"], entry["freshness"])
         if not entry["matched_catalog_keys"]:
-            freshness_label += " · direction not assigned"
+            freshness_label += " · matches terms only"
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = f"[Radar · {freshness_label}] {entry['title']}"
         item_url = entry.get("url") or link

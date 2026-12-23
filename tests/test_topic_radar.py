@@ -334,14 +334,14 @@ def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_te
     assert update["freshness"] == "updated"
     assert update["first_seen_date"] == "2026-11-01"
     assert update["matched_catalog_keys"] == ["model-reports:old_ctf"]
-    unassigned = result["radar_direction_not_assigned"]
-    assert unassigned["summary_counts"] == {
+    term_matches = result["radar_term_matches"]
+    assert term_matches["summary_counts"] == {
         "newly_published": 1,
         "older_newly_added": 1,
         "updated": 0,
         "date_unverified": 1,
     }
-    by_id = {item["source_id"]: item for item in unassigned["items"]}
+    by_id = {item["source_id"]: item for item in term_matches["items"]}
     assert by_id["2612.99999"]["freshness"] == "newly_published"
     assert by_id["2401.11111"]["freshness"] == "older_newly_added"
     assert by_id["10.5281/zenodo.12345"]["freshness"] == "date_unverified"
@@ -350,6 +350,26 @@ def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_te
         build_topic_radar(
             index_payload, snapshots, catalog_anchors=anchors, directions=["nonexistent"]
         )
+
+
+def test_a_term_match_from_another_direction_is_not_called_unassigned(tmp_path: Path) -> None:
+    paths, index_payload, snapshots = _sample_fixture(tmp_path)
+
+    def watch(direction: str) -> dict:
+        return build_topic_radar(
+            index_payload,
+            snapshots,
+            catalog_anchors=_anchors(paths, index_payload),
+            directions=[direction],
+            terms=["LegacyCTF"],
+        )
+
+    [update] = watch("cybersecurity")["radar_updates"]["items"]
+    other = watch("finance-legal")
+    [match] = other["radar_term_matches"]["items"]
+    assert match["source_id"] == update["source_id"]
+    assert other["radar_updates"]["items"] == []
+    assert "assigned" not in render_topic_radar_rss(other)
 
 
 def test_a_term_finds_a_secondary_direction(tmp_path: Path) -> None:
@@ -386,7 +406,7 @@ def test_a_term_is_found_however_the_text_writes_it(term: str, text: str, found:
         directions=["agentic-coding"],
         terms=[term],
     )
-    assert bool(payload["radar_direction_not_assigned"]["items"]) is found
+    assert bool(payload["radar_term_matches"]["items"]) is found
 
 
 def test_a_term_narrows_the_direction(tmp_path: Path) -> None:
@@ -425,7 +445,7 @@ def test_a_dataset_and_a_space_of_one_name_stay_two_records() -> None:
         directions=["speech-audio"],
         terms=["ASR"],
     )
-    items = result["radar_direction_not_assigned"]["items"]
+    items = result["radar_term_matches"]["items"]
     assert {item["url"]: item["first_seen_date"] for item in items} == {
         dataset["url"]: "2026-12-19",
         space["url"]: "2026-12-20",
@@ -566,7 +586,7 @@ def test_a_record_is_updated_only_when_its_source_time_moves(
             directions=["composite-index"],
             terms=["LiveBench"],
         )
-        items = payload["radar_direction_not_assigned"]["items"]
+        items = payload["radar_term_matches"]["items"]
         guid = ET.fromstring(render_topic_radar_rss(payload)).findtext("./channel/item/guid")
         return (items[0] if items else {}), guid
 
@@ -626,7 +646,7 @@ def _only_entry(days: dict[str, list[dict]]) -> tuple[dict, str]:
         directions=["agentic-coding"],
         terms=["harness"],
     )
-    [entry] = payload["radar_direction_not_assigned"]["items"]
+    [entry] = payload["radar_term_matches"]["items"]
     guid = ET.fromstring(render_topic_radar_rss(payload)).findtext("./channel/item/guid")
     return entry, guid
 
@@ -972,7 +992,7 @@ def test_hugging_face_date_of_a_later_version_is_not_the_publication_date() -> N
             catalog_anchors={},
             directions=["agentic-coding"],
             terms=["harness"],
-        )["radar_direction_not_assigned"]["items"]
+        )["radar_term_matches"]["items"]
         [entry] = [item for item in items if item["source"] == "Hugging Face Papers"]
         return entry["freshness"], entry["published_at"], entry["revised_at"]
 
@@ -1007,7 +1027,7 @@ def test_a_hugging_face_date_after_the_paper_existed_is_a_later_version() -> Non
         catalog_anchors={},
         directions=["agentic-coding"],
         terms=["harness"],
-    )["radar_direction_not_assigned"]["items"]
+    )["radar_term_matches"]["items"]
     assert {
         item["source_id"]: (item["freshness"], item["published_at"])
         for item in items
@@ -1036,7 +1056,7 @@ def test_an_old_arxiv_number_listed_as_released_shows_only_its_month() -> None:
         catalog_anchors={},
         directions=["agentic-coding"],
         terms=["harness"],
-    )["radar_direction_not_assigned"]["items"]
+    )["radar_term_matches"]["items"]
     assert {
         item["source_id"]: (item["freshness"], item["published_at"], item["revised_at"])
         for item in items
@@ -1078,7 +1098,7 @@ def test_a_later_version_keeps_the_date_of_the_first_one() -> None:
         directions=["agentic-coding"],
         terms=["harness"],
     )
-    [entry] = payload["radar_direction_not_assigned"]["items"]
+    [entry] = payload["radar_term_matches"]["items"]
     assert entry["source_id"].endswith("/v2")
     assert (entry["freshness"], entry["published_at"], entry["revised_at"]) == (
         "updated",
@@ -1239,7 +1259,7 @@ def test_a_date_that_is_not_the_publication_date_is_not_shown_as_one() -> None:
         directions=["cybersecurity"],
         terms=["exploitation"],
     )
-    [item] = payload["radar_direction_not_assigned"]["items"]
+    [item] = payload["radar_term_matches"]["items"]
     assert (item["freshness"], item["published_at"]) == ("date_unverified", None)
     assert created not in render_topic_radar_rss(payload)
 
@@ -1264,7 +1284,7 @@ def test_an_unchanged_sighting_is_not_recent_activity() -> None:
             terms=["security"],
             days=days,
         )
-        return payload["radar_direction_not_assigned"]["total_matching"]
+        return payload["radar_term_matches"]["total_matching"]
 
     assert total(31) == 0  # 31 dates open on 2026-11-21.
     assert total(32) == 1
@@ -1404,7 +1424,7 @@ def test_every_key_of_a_watch_can_be_traced(tmp_path: Path) -> None:
     result = service.topic_radar(directions=["cybersecurity"], terms=["harness", "vulnerability"])
     entries = [
         entry
-        for section in ("catalog", "radar_updates", "radar_direction_not_assigned")
+        for section in ("catalog", "radar_updates", "radar_term_matches")
         for entry in result[section]["items"]
     ]
     traced = {entry["key"]: service.trace(entry["key"]) for entry in entries}
@@ -1487,10 +1507,10 @@ def test_every_match_is_retrievable_past_two_hundred(tmp_path: Path) -> None:
     service = QueryService(paths)
     query = {"directions": ["cybersecurity"], "terms": ["vulnerability"]}
 
-    first = service.topic_radar(**query)["radar_direction_not_assigned"]
+    first = service.topic_radar(**query)["radar_term_matches"]
     assert first["count"] == len(first["items"]) < first["total_matching"] == 250
 
-    everything = service.topic_radar(**query, limit=250)["radar_direction_not_assigned"]
+    everything = service.topic_radar(**query, limit=250)["radar_term_matches"]
     assert len({item["source_id"] for item in everything["items"]}) == 250
 
 
@@ -1668,7 +1688,7 @@ def test_cli_watch_save_list_run_rss_and_delete(
     assert ran["saved_radar"] == "cyber"
     assert ran["catalog"]["total_matching"] == 2
     assert ran["radar_updates"]["total_matching"] == 1
-    assert ran["radar_direction_not_assigned"]["total_matching"] == 3
+    assert ran["radar_term_matches"]["total_matching"] == 3
 
     assert run_query_cli(["watch", "run", "cyber", *common, "--rss"]) == 0
     rss_xml = capsys.readouterr().out
