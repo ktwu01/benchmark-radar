@@ -60,8 +60,8 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   and `absence_caveat`, issue #522 R3; `undated_count` holds the records whose
   source gives another date, such as a last update or a DOI registration, instead
   of a publication date, or a publication date still in the future), so a caller
-  can abstain without parsing prose or mistaking an empty result for proof of novelty; the raw retrieval score is
-  never called confidence. Semantic acceptance belongs to the consuming Agent/Skill,
+  can abstain without parsing prose or mistaking an empty result for proof of
+  novelty; the raw retrieval score is never called confidence. Semantic acceptance belongs to the consuming Agent/Skill,
   which may issue focused query variants and inspect `show` details before
   making a suitability claim.
 - Tokenization keeps existing ASCII words and numbers intact, indexes Han text
