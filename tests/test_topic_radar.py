@@ -390,6 +390,14 @@ def test_a_term_finds_a_secondary_direction(tmp_path: Path) -> None:
         ("évaluation", "Une e\u0301valuation des mode\u0300les.", True),
         ("valuation", "Une évaluation des modèles.", False),
         ("漏洞", "面向漏洞检测的测试集", True),
+        ("漏洞", "LLM漏洞检测", True),
+        ("llm", "面向LLM漏洞检测", True),
+        ("취약점", "소프트웨어 취약점을 찾는 과제", True),
+        # 23948559: a longer Russian word.
+        ("анализ", "Проанализированы результаты", False),
+        ("анализ", "Анализ результатов", True),
+        ("हिन्द", "हिन्दी में प्रश्न", False),
+        ("हिन्दी", "हिन्दी में प्रश्न", True),
         ("reverse engineering", "Reverse\u2011Engineering tasks", True),
         ("human-AI", "A human\u2013AI study", True),
         ("zero-day", "Finding zero day flaws", True),
@@ -907,6 +915,17 @@ def test_a_first_row_after_the_discovery_is_a_revision_only_for_a_new_version(
         freshness,
         revised_at,
     )
+
+
+def test_a_version_that_a_source_no_longer_names_stays_known() -> None:
+    # W7201866319: OpenAlex linked version 2 on one day only.
+    row = {**_doi("10.17632/c7d2mcp99w", "2026-12-09T00:00:00Z"), "source": "OpenAlex"}
+    named = {**row, "artifact_urls": [f"{row['url']}.2"]}
+    entry, guid = _only_entry({"2026-12-10": [named]})
+    assert (entry["freshness"], entry["published_at"]) == ("updated", None)
+    history = {"2026-12-10": [named], "2026-12-11": [row], "2026-12-12": [row]}
+    later, same_guid = _only_entry(history)
+    assert (later["freshness"], later["published_at"], same_guid) == ("updated", None, guid)
 
 
 def test_a_version_named_in_a_later_link_is_a_revision() -> None:

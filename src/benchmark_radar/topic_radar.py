@@ -48,8 +48,15 @@ DEFAULT_WINDOW_DAYS = 30
 DEFAULT_LIMIT = 50
 RADAR_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 _WORD_GAP_RE = re.compile(r"[\s_\-\u2010-\u2015\u2212]+")
-# Lower-case Latin letters and digits, for word limits. Chinese has none.
-_LATIN = "a-z0-9\u00e0-\u00f6\u00f8-\u024f"
+# Thai, Lao, Burmese, Khmer, Chinese and Japanese put no space between words, and
+# Korean joins particles to them.
+_UNSPACED = (
+    r"\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u1100-\u11ff\uac00-\ud7af"
+    r"\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0003ffff"
+)
+# A letter or digit of any other script. Python counts no accent, vowel point or
+# Indic vowel sign as a letter, although each continues a word.
+_WORD_CHARACTER = rf"(?:[^\W_{_UNSPACED}]|[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0900-\u0dff])"
 _ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
 _ARXIV_ANCHOR_RE = re.compile(r"^arxiv:(\d{2})(0[1-9]|1[0-2])\.")
 _ARXIV_DOI_RE = re.compile(
@@ -132,7 +139,10 @@ def _term_pattern(term: str) -> re.Pattern[str]:
     folded = _folded(term)
     words = [re.escape(word) for word in _WORD_GAP_RE.split(folded) if word]
     escaped = _WORD_GAP_RE.pattern.join(words) or re.escape(folded)
-    return re.compile(rf"(?<![{_LATIN}]){escaped}(?![{_LATIN}])")
+    starts, ends = (re.match(f"[{_UNSPACED}]", edge) for edge in (folded[:1], folded[-1:]))
+    before = "" if starts else f"(?<!{_WORD_CHARACTER})"
+    after = "" if ends else f"(?!{_WORD_CHARACTER})"
+    return re.compile(f"{before}{escaped}{after}")
 
 
 def _normalize_terms(terms: Sequence[str]) -> list[str]:
@@ -250,6 +260,20 @@ def _doi_work(item: dict[str, Any]) -> tuple[str | None, int]:
         return None, 0
     linked = [_split_doi(url) for url in item.get("artifact_urls") or []]
     return work, max([version, *(number for name, number in linked if name == work)])
+
+
+def _with_known_version(item: dict[str, Any], last_item: dict[str, Any]) -> dict[str, Any]:
+    """The item, with the links that said which version it is when it no longer has them.
+
+    OpenAlex named version 2 of W7201866319 on one day and no version on the next,
+    with the same date. That does not make it the date of the first version.
+    """
+    work, version = _doi_work(last_item)
+    if not version or _doi_work(item) != (work, 0):
+        return item
+    links = [last_item.get("url"), *(last_item.get("artifact_urls") or [])]
+    named = [link for link in links if _split_doi(link) == (work, version)]
+    return {**item, "artifact_urls": [*(item.get("artifact_urls") or []), *named]}
 
 
 def _names_later_version(item: dict[str, Any]) -> bool:
@@ -650,6 +674,7 @@ class _RadarRecord:
         repository "released" one day and "updated" the next, Zenodo calls almost
         every new deposit "updated", and Kaggle calls each revision "discovered".
         """
+        items = [_with_known_version(row, self.item) for row in items]
         item = latest_version(items)
         stamp = _source_stamp(item)
         version, known = _deposit_version(item), _deposit_version(self.item)
