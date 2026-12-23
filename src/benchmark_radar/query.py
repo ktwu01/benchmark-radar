@@ -1335,15 +1335,18 @@ def _leading_year(value: Any) -> str | None:
 
 
 def _is_update_only(item: dict[str, Any]) -> bool:
-    """Whether a repository row holds its last update but no creation date.
+    """Whether a row holds its last activity but no date of its own.
 
-    Snapshots before 2026-08-27 stored the update alone in ``published_at``. A
-    creation date is known only when a separate ``updated_at`` stands beside it.
+    GitHub and Hugging Face snapshots before 2026-08-27 stored the update alone in
+    ``published_at``, and Agent Studies stores a study entry's last activity there
+    when the entry gives no publication date. A creation or publication date is
+    known only when a separate ``updated_at`` stands beside it.
     """
-    return (
-        item.get("event_kind") == "updated"
-        and item.get("source") in {"GitHub", "Hugging Face"}
-        and item.get("updated_at") in {None, item.get("published_at")}
+    if item.get("updated_at") not in {None, item.get("published_at")}:
+        return False
+    source = item.get("source")
+    return source == "Agent Studies" or (
+        source in {"GitHub", "Hugging Face"} and item.get("event_kind") == "updated"
     )
 
 
@@ -1354,24 +1357,25 @@ def _radar_publication_year(item: dict[str, Any], corpus_end: str) -> str | None
     source found it. Otherwise ``published_at`` is used, except where it is
     another date: the arXiv feed gives the day it announced a version, Kaggle the
     last update, DataCite the DOI registration, OpenReview the submission's
-    creation, and Zenodo sometimes the deposit's creation (#1166). A date the
-    Zenodo depositor set counts once the corpus, whose last day is ``corpus_end``,
-    reaches it; "2026" and "2026-12" are compared as a year and a month.
+    creation, Brave the age of a web page, and Zenodo sometimes the deposit's
+    creation (#1166), beside the date its depositor set. A date counts once the
+    corpus, whose last day is ``corpus_end``, reaches it; "2026" and "2026-12" are
+    compared as a year and a month.
     """
     if match := _ARXIV_PAPER_YEAR.search(str(item.get("url") or "")):
-        return f"20{match.group(1)}"
-    if item.get("source") in {"arXiv", "Kaggle Dataset", "DataCite", "OpenReview"}:
+        value = f"20{match.group(1)}"
+    elif item.get("source") in {"arXiv", "Kaggle Dataset", "DataCite", "OpenReview", "Brave Web"}:
         return None
-    if _is_update_only(item):
+    elif _is_update_only(item):
         return None
-    if item.get("published_basis") == "created":
-        stated = re.match(
-            r"\d{4}(-\d{2}){0,2}", str(item.get("published_source_value") or "").strip()
-        )
-        if not stated or stated.group() > corpus_end[: len(stated.group())]:
-            return None
-        return stated.group()[:4]
-    return _leading_year(item.get("published_at"))
+    elif item.get("published_basis") == "created":
+        value = item.get("published_source_value")
+    else:
+        value = item.get("published_at")
+    stated = re.match(r"\d{4}(-\d{2}){0,2}", str(value or "").strip())
+    if not stated or stated.group() > corpus_end[: len(stated.group())]:
+        return None
+    return stated.group()[:4]
 
 
 def _unique_query_tokens(query: str) -> tuple[str, ...]:

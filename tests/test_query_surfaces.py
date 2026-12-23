@@ -3499,6 +3499,7 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
         item("DataCite", "10.1234/suite"),
         item("Kaggle Dataset", "owner/suite"),
         item("OpenReview", "forum1"),
+        item("Brave Web", "page"),
         item("Zenodo", "101", published_basis="created", published_source_value="2020-12"),
         item("Zenodo", "102", published_basis="created"),
         # Later than the last snapshot, 2026-08-30, by a year, a month and a day.
@@ -3514,12 +3515,19 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
         item("GitHub", "owner/updated", event_kind="updated"),
         item("Hugging Face", "owner/updated", event_kind="updated"),
         item("Hugging Face", "owner/new", event_kind="released"),
+        # An entry with no publication date is stored as released on its last activity.
+        item("Agent Studies", "study:undated", event_kind="released"),
     ]
+    # A crawl accepts a date up to a day ahead, which can fall in the next year.
+    ahead = item("First-party feed", "ahead")
+    ahead.published_at = ahead.updated_at = observed + timedelta(days=1)
     created = item("GitHub", "owner/created", event_kind="updated")
     created.published_at = datetime(2023, 5, 1, tzinfo=UTC)
+    dated_study = item("Agent Studies", "study:dated", event_kind="updated")
+    dated_study.published_at = datetime(2024, 5, 1, tzinfo=UTC)
     # Seen as a release the day before, so its year stays known after an update.
     seen = item("GitHub", "owner/seen", event_kind="updated")
-    items += [created, seen]
+    items += [ahead, created, dated_study, seen]
     for generated_at, day in (
         (observed - timedelta(days=1), [replace(seen, event_kind="released")]),
         (observed, items),
@@ -3538,8 +3546,8 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
 
     window = payload["coverage_window"]["radar"]
     # The fixture's own GitHub repository and the Crossref paper are from 2026 too.
-    assert window["publication_years"] == {"2020": 1, "2023": 1, "2024": 1, "2025": 2, "2026": 7}
-    assert window["undated_count"] == 9
+    assert window["publication_years"] == {"2020": 1, "2023": 1, "2024": 2, "2025": 2, "2026": 7}
+    assert window["undated_count"] == 12
     assert window["record_count"] == len(items) + 1
     assert payload["count"] == len(items)
     [latest] = [row for row in payload["results"] if row["source_id"] == "owner/seen"]
