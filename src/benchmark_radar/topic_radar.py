@@ -1258,23 +1258,25 @@ class SavedRadarStore:
         path = self._path(name)
         if not path.is_file():
             raise FileNotFoundError(f"saved radar {name!r} was not found")
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(payload, dict) or not payload.get("directions"):
-            raise ValueError(f"saved radar {name!r} is malformed")
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            payload = None
+        fields = {"name", "directions", "terms", "days", "limit"}
+        if not isinstance(payload, dict) or not fields <= payload.keys():
+            raise ValueError(f"saved radar {name!r} is damaged: {path}")
         return payload
 
-    def list_radars(self) -> list[dict[str, Any]]:
-        if not self.root.is_dir():
-            return []
+    def list_radars(self) -> tuple[list[dict[str, Any]], list[str]]:
+        """The saved radars, and the files that cannot be read as one."""
         radars: list[dict[str, Any]] = []
+        damaged: list[str] = []
         for path in sorted(self.root.glob("*.json")):
             try:
-                payload = json.loads(path.read_text(encoding="utf-8"))
-                if isinstance(payload, dict) and payload.get("name"):
-                    radars.append(payload)
-            except (OSError, json.JSONDecodeError):
-                continue
-        return radars
+                radars.append(self.load(path.stem))
+            except (OSError, ValueError):
+                damaged.append(str(path))
+        return radars, damaged
 
     def delete(self, name: str) -> bool:
         path = self._path(name)

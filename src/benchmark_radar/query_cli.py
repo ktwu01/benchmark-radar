@@ -636,7 +636,8 @@ def _print_saved_radars(payload: dict[str, Any]) -> None:
     radars = payload["radars"]
     if not radars:
         print("No saved topic radars.")
-        return
+    for path in payload["damaged_files"]:
+        print(f"Damaged, delete it or save the radar again: {path}")
     for entry in radars:
         terms = f" terms={','.join(entry['terms'])}" if entry.get("terms") else ""
         print(
@@ -682,7 +683,8 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
         elif args.command == "watch" and args.watch_command in {"list", "delete"}:
             store = _radar_store(args)
             if args.watch_command == "list":
-                payload = {"radars": store.list_radars()}
+                radars, damaged = store.list_radars()
+                payload = {"radars": radars, "damaged_files": damaged}
                 printer = _print_json if args.json else _print_saved_radars
             else:
                 try:

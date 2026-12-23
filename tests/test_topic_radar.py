@@ -1659,6 +1659,25 @@ def test_cli_watch_save_list_run_rss_and_delete(
         store.save("../escape", directions=["cybersecurity"])
 
 
+@pytest.mark.parametrize("content", ["{", "[]", '{"name": "broken", "directions": ["cyber"]}'])
+def test_a_damaged_saved_radar_is_named_not_skipped(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], content: str
+) -> None:
+    store = SavedRadarStore(tmp_path)
+    store.save("good", directions=["cybersecurity"])
+    path = store.root / "broken.json"
+    path.write_text(content, encoding="utf-8")
+    where = ["--data-dir", str(tmp_path)]
+    assert run_query_cli(["watch", "list", *where, "--json"]) == 0
+    listed = json.loads(capsys.readouterr().out)
+    assert [radar["name"] for radar in listed["radars"]] == ["good"]
+    assert listed["damaged_files"] == [str(path)]
+    assert run_query_cli(["watch", "list", *where]) == 0
+    assert str(path) in capsys.readouterr().out
+    with pytest.raises(ValueError, match="broken.json"):
+        store.load("broken")
+
+
 def test_write_direction_feeds_is_deterministic_and_valid_rss(tmp_path: Path) -> None:
     paths, index_payload, snapshots = _sample_fixture(tmp_path)
     out_a = tmp_path / "feeds_a"
