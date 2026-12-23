@@ -140,7 +140,7 @@ def _artifact_urls(record: dict[str, Any]) -> list[str]:
     return urls
 
 
-def _topical_categories(record: dict[str, Any]) -> list[str]:
+def topical_categories(record: dict[str, Any]) -> list[str]:
     return sorted(
         {
             str(item)
@@ -177,7 +177,7 @@ def build_related_index(records: Iterable[dict[str, Any]]) -> RelatedIndex:
         if not isinstance(slug, str) or not slug or not isinstance(name, str) or not name.strip():
             continue
         desc = _record_descriptor(record)
-        for category in _topical_categories(record):
+        for category in topical_categories(record):
             by_category[category].append(desc)
         for url in _artifact_urls(record):
             by_artifact[url].append(desc)
@@ -253,7 +253,7 @@ def related_for_record(
             descriptors[other] = desc
 
     overlap: dict[str, float] = defaultdict(float)
-    for category in _topical_categories(record):
+    for category in topical_categories(record):
         members = index.by_category.get(category, ())
         if not members:
             continue

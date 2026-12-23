@@ -51,6 +51,7 @@ from .catalog_related import (
     build_related_index,
     related_for_record,
     relation_label,
+    topical_categories,
 )
 from .catalog_related import http_url as _http_url
 from .catalog_slugs import legacy_benchmark_slugs
@@ -221,6 +222,7 @@ class CatalogContext:
     """
 
     related_index: RelatedIndex = field(default_factory=RelatedIndex)
+    categories_by_slug: dict[str, list[str]] = field(default_factory=dict)
     # BFE 1.0 labels keyed by exact record key (bfe.labels_by_record).
     bfe_labels: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Every page of a consolidated `equivalent` group -> its group's primary page.
@@ -1053,12 +1055,11 @@ def _related_section(slug: str, shard: dict[str, Any], context: CatalogContext) 
         else:
             items.append(f"<li>{link}</li>")
 
-    # Keep category-specific heading when automatic category suggestions lead.
-    if entries[0].get("basis") == "suggested" and entries[0].get("relation") == "shared_category":
-        words = _category_words(record)
-        heading = f"Related {words} benchmarks" if words else "Related benchmarks"
-    else:
-        heading = "Related benchmarks"
+    # Name the categories only when the first benchmark listed shares one.
+    first = context.categories_by_slug.get(entries[0]["slug"], [])
+    shares_category = not set(first).isdisjoint(topical_categories(record))
+    words = _category_words(record) if shares_category else ""
+    heading = f"Related {words} benchmarks" if words else "Related benchmarks"
     return (
         f'<section class="record-related"><h2>{_esc(heading)}</h2>'
         f'<ul class="links">{"".join(items)}</ul></section>'
@@ -1340,10 +1341,12 @@ def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext
     ``write_shards`` stores each shard's related list, so only shards made without
     one need the index.
     """
-    if all(isinstance(shard.get("related"), list) for _, shard in loaded):
-        return CatalogContext()
     records = [{**(shard.get("record") or {}), "slug": slug} for slug, shard in loaded]
-    return CatalogContext(related_index=build_related_index(records))
+    stored = all(isinstance(shard.get("related"), list) for _, shard in loaded)
+    return CatalogContext(
+        related_index=RelatedIndex() if stored else build_related_index(records),
+        categories_by_slug={record["slug"]: topical_categories(record) for record in records},
+    )
 
 
 def write_benchmark_pages(
@@ -1377,6 +1380,7 @@ def write_benchmark_pages(
     context = _catalog_context(loaded)
     context = CatalogContext(
         related_index=context.related_index,
+        categories_by_slug=context.categories_by_slug,
         bfe_labels=labels_by_record(bfe_labels_path),
         primary_by_slug=primary_slugs(loaded),
     )
