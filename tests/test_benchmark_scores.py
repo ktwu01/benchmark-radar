@@ -858,3 +858,38 @@ def test_gemini_4_neon_card_preserves_its_comparison_table():
         "terminal_bench_science",
         "webexploitbench",
     }
+
+
+def test_gpt_6_3_astra_post_preserves_its_comparison_table():
+    # Read from the HTML table in OpenAI's GPT-6.3 Astra release post. Costs per
+    # task are a different metric and are not recorded; a dash has no row.
+    expected = {
+        "vals_index": (71.7, 68.6, 70.4, 69.8),
+        "aa_intelligence_index": (64.0, 59.1, 64.8, 61.5),
+        "terminal_bench": (67.3, 65.8, 65.8, 61.2),
+        "frontiercode": (48.4, 46.9, 48.8, 44.4),
+        "vals_code_migration": (89.6, 80.5, 85.8, 75.8),
+        "harvey_lab": (17.5, 4.2, 7.2, 5.8),
+        "julius_deepfinance": (64.7, 54.8, 62.0, None),
+    }
+    models = ("GPT-6.3 Astra", "Claude Opus 5.5", "Claude Fable 5.2", "Gemini 4 Neon")
+    rows = [
+        row
+        for row in load_scores()["results"]
+        if row["source_id"] == "openai_gpt_6_3_astra_release_post"
+    ]
+    assert {(row["benchmark_id"], row["model"]): row["value"] for row in rows} == {
+        (benchmark_id, model): value
+        for benchmark_id, values in expected.items()
+        for model, value in zip(models, values, strict=True)
+        if value is not None
+    }
+    for row in rows:
+        assert row["reported_by"] == (None if row["model"] == "GPT-6.3 Astra" else "OpenAI")
+        assert row["reported_at"] == "2026-12-11"
+    # Terminal-Bench Science has no declared metric yet, and the internal Data
+    # Science eval has no public definition, so neither has rows.
+    assert not {row["benchmark_id"] for row in rows} & {
+        "terminal_bench_science",
+        "internal_data_science_tasks",
+    }
