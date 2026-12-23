@@ -11,7 +11,7 @@ Cohorts:
 - Canonical benchmark entities with at least one `event_kind == "released"`
   observation in the window. Routine `updated` records are excluded, and so are
   records typed as a model, a method, an agent, a harness, or a software version
-  release (`release_kind.py`).
+  release (`release_kind.py`), and records dated only by their latest activity.
 - Normalization: log1p(val) / log1p(window_max) with fixed weights:
   GitHub stars: 55%
   Hugging Face paper upvotes: 30%
@@ -600,7 +600,12 @@ def filter_release_cohort(
             # is a release of something, but not of a benchmark. It stays in the
             # corpus; it just does not open a Latest releases entry
             # (issues #902 and #961).
-            if item.get("event_kind") == "released" and is_benchmark_release(item):
+            # Without a publication date there is no release date to rank by.
+            if (
+                item.get("event_kind") == "released"
+                and item.get("published_basis") != "activity"
+                and is_benchmark_release(item)
+            ):
                 ts = (
                     item.get("published_at")
                     or item.get("discovered_at")

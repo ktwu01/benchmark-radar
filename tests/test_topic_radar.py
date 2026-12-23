@@ -1659,13 +1659,34 @@ def test_cli_watch_save_list_run_rss_and_delete(
         store.save("../escape", directions=["cybersecurity"])
 
 
-@pytest.mark.parametrize("content", ["{", "[]", '{"name": "broken", "directions": ["cyber"]}'])
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "{",
+        "[]",
+        '{"name": "broken", "directions": ["cybersecurity"]}',
+        {"name": "good"},
+        {"directions": None},
+        {"directions": []},
+        {"directions": [None]},
+        {"terms": "vulnerability"},
+        {"terms": None},
+        {"days": None},
+        {"days": "7"},
+        {"days": 0},
+        {"limit": True},
+        {"limit": 1.5},
+    ],
+)
 def test_a_damaged_saved_radar_is_named_not_skipped(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], content: str
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], damage: str | dict[str, object]
 ) -> None:
     store = SavedRadarStore(tmp_path)
     store.save("good", directions=["cybersecurity"])
+    whole = store.save("broken", directions=["cybersecurity"], terms=["exploit"])
+    assert store.load("broken") == whole
     path = store.root / "broken.json"
+    content = damage if isinstance(damage, str) else json.dumps({**whole, **damage})
     path.write_text(content, encoding="utf-8")
     where = ["--data-dir", str(tmp_path)]
     assert run_query_cli(["watch", "list", *where, "--json"]) == 0

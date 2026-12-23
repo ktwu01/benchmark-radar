@@ -1206,6 +1206,20 @@ def validate_radar_name(name: str) -> str:
     return cleaned
 
 
+def _is_saved_radar(payload: Any, name: str) -> bool:
+    """Whether a file holds what `SavedRadarStore.save` writes."""
+    if not isinstance(payload, dict) or payload.get("name") != name:
+        return False
+    texts = [payload.get("directions"), payload.get("terms")]
+    counts = [payload.get("days"), payload.get("limit")]
+    return (
+        all(isinstance(value, list) for value in texts)
+        and all(isinstance(entry, str) and entry.strip() for value in texts for entry in value)
+        and bool(payload["directions"])
+        and all(type(value) is int and value >= 1 for value in counts)
+    )
+
+
 class SavedRadarStore:
     """Local JSON storage for reusable user-configured topic radars."""
 
@@ -1260,10 +1274,9 @@ class SavedRadarStore:
             raise FileNotFoundError(f"saved radar {name!r} was not found")
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
-        except ValueError:
+        except (OSError, ValueError):
             payload = None
-        fields = {"name", "directions", "terms", "days", "limit"}
-        if not isinstance(payload, dict) or not fields <= payload.keys():
+        if not _is_saved_radar(payload, path.stem):
             raise ValueError(f"saved radar {name!r} is damaged: {path}")
         return payload
 

@@ -3403,15 +3403,18 @@ def test_card_rail_pairs_each_event_with_its_own_date():
         + "const base = {published_at: '2026-10-08T00:00:00Z', "
         + "discovered_at: '2026-10-24T00:00:00Z', updated_at: '2026-10-20T00:00:00Z'};"
         + "console.log(JSON.stringify(['discovered', 'updated', 'released'].map("
-        + "(event_kind) => railEvent({...base, source: 'arXiv', event_kind}))));"
+        + "(event_kind) => railEvent({...base, source: 'arXiv', event_kind})).concat("
+        + "railEvent({...base, source: 'Agent Studies', event_kind: 'released', "
+        + "published_at: base.updated_at, published_basis: 'activity'}))));"
     )
     rails = json.loads(
         subprocess.run(
             [node, "-e", program], capture_output=True, text=True, check=True, timeout=60
         ).stdout
     )
-    assert [rail["verb"] for rail in rails] == ["Discovered", "Updated", "Released"]
-    assert [rail["date"].split()[0] for rail in rails] == ["24", "20", "8"]
+    # The last has no publication date, only its latest activity.
+    assert [rail["verb"] for rail in rails] == ["Discovered", "Updated", "Released", "Updated"]
+    assert [rail["date"].split()[0] for rail in rails] == ["24", "20", "8", "20"]
 
 
 def test_card_links_skip_only_what_the_rail_already_opens():

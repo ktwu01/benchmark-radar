@@ -230,6 +230,18 @@ def test_released_versus_updated_eligibility():
             "source": "GitHub",
             "source_id": "org/new-bench",
         },
+        # Dated by its latest activity, no publication date: should be EXCLUDED
+        {
+            "id": "undated",
+            "url": "https://github.com/org/undated-bench",
+            "title": "Undated Bench",
+            "event_kind": "released",
+            "discovered_at": new_release_time,
+            "published_at": new_release_time,
+            "published_basis": "activity",
+            "source": "Agent Studies",
+            "source_id": "cybersecurity-agent-benchmarks:undated-bench",
+        },
         # Discovered only (no verified release event): should be EXCLUDED
         {
             "id": "discovered-only",
@@ -271,6 +283,7 @@ def test_released_versus_updated_eligibility():
     assert "artifact:github:org/new-bench" in cohort_ids
     assert "artifact:github:org/old-bench" not in cohort_ids
     assert "artifact:github:org/discovered-bench" not in cohort_ids
+    assert "artifact:github:org/undated-bench" not in cohort_ids
 
 
 def test_canonical_identity_deduplication():
