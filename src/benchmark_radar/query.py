@@ -1334,26 +1334,29 @@ def _leading_year(value: Any) -> str | None:
     return match.group() if match else None
 
 
-def _radar_publication_year(item: dict[str, Any]) -> str | None:
+def _radar_publication_year(item: dict[str, Any], corpus_end: str) -> str | None:
     """The year a Radar item was published, or None when its source does not say.
 
     An address that names an arXiv paper carries the paper's own year, whichever
     source found it. Otherwise ``published_at`` is used, except where it is
     another date: the arXiv feed gives the day it announced a version, Kaggle the
     last update, DataCite the DOI registration, OpenReview the submission's
-    creation, and Zenodo sometimes the deposit's creation (#1166). A year the
-    Zenodo depositor set later than that creation has not been reached, so it is
-    not a publication year yet.
+    creation, and Zenodo sometimes the deposit's creation (#1166). A date the
+    Zenodo depositor set counts once the corpus, whose last day is ``corpus_end``,
+    reaches it; "2026" and "2026-12" are compared as a year and a month.
     """
     if match := _ARXIV_PAPER_YEAR.search(str(item.get("url") or "")):
         return f"20{match.group(1)}"
     if item.get("source") in {"arXiv", "Kaggle Dataset", "DataCite", "OpenReview"}:
         return None
-    year = _leading_year(item.get("published_at"))
     if item.get("published_basis") == "created":
-        stated = _leading_year(item.get("published_source_value"))
-        return stated if stated and year and stated <= year else None
-    return year
+        stated = re.match(
+            r"\d{4}(-\d{2}){0,2}", str(item.get("published_source_value") or "").strip()
+        )
+        if not stated or stated.group() > corpus_end[: len(stated.group())]:
+            return None
+        return stated.group()[:4]
+    return _leading_year(item.get("published_at"))
 
 
 def _unique_query_tokens(query: str) -> tuple[str, ...]:
@@ -1897,9 +1900,12 @@ class QueryService:
         candidates: list[dict[str, Any]] = [*catalog_candidates]
         radar_years: list[str | None] = []
         if scope in {"radar", "all"}:
-            for record, item in self._radar_candidates_with_items():
+            dated_items = self._radar_candidates_with_items()
+            snapshots = self._load_snapshots()
+            corpus_end = snapshots[-1]["date"] if snapshots else ""
+            for record, item in dated_items:
                 candidates.append(record)
-                radar_years.append(_radar_publication_year(item))
+                radar_years.append(_radar_publication_year(item, corpus_end))
 
         corpus = _build_search_corpus(candidates)
         scored: list[tuple[tuple[Any, ...], dict[str, Any]]] = []

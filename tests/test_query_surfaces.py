@@ -3500,7 +3500,14 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
         item("OpenReview", "forum1"),
         item("Zenodo", "101", published_basis="created", published_source_value="2020-12"),
         item("Zenodo", "102", published_basis="created"),
-        item("Zenodo", "103", published_basis="created", published_source_value="2027-01-01"),
+        # Later than the last snapshot, 2026-08-30, by a year, a month and a day.
+        item("Zenodo", "103", published_basis="created", published_source_value="2027"),
+        item("Zenodo", "104", published_basis="created", published_source_value="2026-09"),
+        item("Zenodo", "105", published_basis="created", published_source_value="2026-08-31"),
+        # Reached by then, at the precision each one gives.
+        item("Zenodo", "106", published_basis="created", published_source_value="2026"),
+        item("Zenodo", "107", published_basis="created", published_source_value="2026-08"),
+        item("Zenodo", "108", published_basis="created", published_source_value="2026-08-30"),
         item("Crossref", "10.5555/suite"),
     ]
     write_snapshot(
@@ -3516,9 +3523,9 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
     payload = service.search("suite", scope="radar", limit=20)
 
     window = payload["coverage_window"]["radar"]
-    # The fixture's own GitHub repository and the Crossref paper are from 2026.
-    assert window["publication_years"] == {"2020": 1, "2024": 1, "2025": 2, "2026": 2}
-    assert window["undated_count"] == 5
+    # The fixture's own GitHub repository and the Crossref paper are from 2026 too.
+    assert window["publication_years"] == {"2020": 1, "2024": 1, "2025": 2, "2026": 5}
+    assert window["undated_count"] == 7
     assert window["record_count"] == len(items) + 1
     assert payload["count"] == len(items)
     # The window describes the searched scope, whatever the filters and limit are.
