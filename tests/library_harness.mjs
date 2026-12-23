@@ -143,13 +143,16 @@ console.log("Library filters, sorts, saved list and followed directions passed."
   );
   const counted = {
     ...withStars(record("q", "Counted", "2026-01-02", ["math"]), 1402, 3),
-    impact_counts: { github_stars: 1402, scored_models: 26 },
+    impact_counts: { github_stars: 1402, scored_models: 26, as_of: "2026-10-14" },
   };
-  const badges = () => libraryRow(counted, new Map(), new Set()).children[1].children
-    .find((child) => child.className === "benchmark-result-badges");
+  const badges = (row = counted) => libraryRow(row, new Map(), new Set()).children[1].children
+    .find((child) => child.className === "benchmark-result-badges")?.children.filter(Boolean);
   state.libraryQuery = "counted";
-  assert.equal(badges().children.length, 1);
-  assert.equal(badges().children[0].text.match(/\d[\d.,]*[kM]?/)[0], "26");
+  // The row's facts give the stars, so the badges hold the other counts and the date.
+  assert.deepEqual(badges().map((child) => child.className), ["benchmark-evidence-badge", "benchmark-evidence-date"]);
+  assert.equal(badges()[0].text.match(/\d[\d.,]*[kM]?/)[0], "26");
+  const starsOnly = { ...counted, impact_counts: { github_stars: 1402, as_of: "2026-10-14" } };
+  assert.deepEqual(badges(starsOnly).map((child) => child.className), ["benchmark-evidence-date"]);
   state.libraryQuery = "";
   assert.equal(badges(), undefined);
 }

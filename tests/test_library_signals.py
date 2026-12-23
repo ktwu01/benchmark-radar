@@ -62,6 +62,20 @@ def test_signals_join_by_identity_and_skip_disagreeing_candidates():
     assert signals["opencompass:8"]["join"] == "artifact:arxiv:2"
 
 
+def test_the_date_covers_every_count_and_the_gain_keeps_its_own_window():
+    # The record is from 10-11 while its stars were read again on the export day,
+    # 10-14, so only the export day holds for each count.
+    row = {**entry(9, history=[["2026-09-11", 4], ["2026-10-13", 9]]), "as_of": "2026-10-11"}
+    record = {
+        "key": "claire-radar:1",
+        "source": "claire_radar",
+        "source_metadata": {"claire_radar": {"id": "bm_a"}},
+    }
+    signals = assign_library_signals([record], document({"bm_a": row}))["claire-radar:1"]
+    assert signals["as_of"] == "2026-10-14"
+    assert signals["github_stars_30d"] == 0
+
+
 def test_seed_rows_carry_artifact_and_star_facts():
     taxonomy = {
         "groups": [{"id": "g", "name": "G"}],

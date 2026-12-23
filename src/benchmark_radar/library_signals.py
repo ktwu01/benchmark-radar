@@ -8,7 +8,7 @@ only when every candidate reports the same values: two .com records that share a
 paper but track different repositories would otherwise lend one record the
 other's stars.
 
-`github_stars_30d` is the stars gained in the 30 days ending on the observation
+`github_stars_30d` is the stars gained in the 30 days ending on the record's own
 date, read from the sparse history (a value is stored only when it changes). The
 history starts 2026-08-19, so a longer window would really measure "since
 collection began"; when the history does not reach back 30 days the gain is
@@ -62,13 +62,16 @@ def repository_of(entry: dict[str, Any]) -> str | None:
 
 
 def _signals(entry: dict[str, Any], record_id: str, join: str, observed_on: str) -> dict[str, Any]:
-    as_of = entry.get("as_of") or observed_on
+    record_day = entry.get("as_of") or observed_on
     return {
         **{name: entry.get(name) for name in SIGNAL_NAMES},
-        "github_stars_30d": stars_gained(entry.get("github_stars_history") or [], as_of)
-        if as_of
+        "github_stars_30d": stars_gained(entry.get("github_stars_history") or [], record_day)
+        if record_day
         else None,
-        "as_of": as_of,
+        # The day of the export, by which every value was read. The record's own
+        # day does not fit them all: most stars were refreshed after it, and a
+        # value whose refresh failed is older.
+        "as_of": observed_on or record_day,
         "join": join,
         "source_record": record_id,
         # The observed repository, so a total can count it once however many
