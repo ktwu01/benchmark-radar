@@ -1008,6 +1008,7 @@ def build_topic_radar(
             "items": matches[:limit],
         }
 
+    generated = [str(snap["generated_at"]) for snap in snapshots if snap.get("generated_at")]
     direction_labels = [
         {
             "id": direction_id,
@@ -1023,6 +1024,7 @@ def build_topic_radar(
             "terms": cleaned_terms,
             "window_days": days,
             "as_of": as_of_date.isoformat(),
+            "latest_generated_at": max(generated, key=_parse_timestamp, default=None),
             "window_start": window_start.isoformat(),
         },
         "feed_urls": [
@@ -1132,11 +1134,16 @@ def topic_radar_rss_tree(
         )
 
     as_of_dt = _parse_timestamp(topic["as_of"]) or datetime(2026, 1, 1, tzinfo=UTC)
-    ET.SubElement(channel, "lastBuildDate").text = _rss_date(as_of_dt)
+    radar_entries = [*payload["radar_updates"]["items"], *term_matches["items"]]
+    # As in the daily feed: when the latest snapshot was made. Its collection can
+    # go on for some minutes, so an event can be a little later than that.
+    built = _parse_timestamp(topic["latest_generated_at"]) or as_of_dt
+    events = (_parse_timestamp(entry["event_date"]) for entry in radar_entries)
+    ET.SubElement(channel, "lastBuildDate").text = _rss_date(max(built, *filter(None, events)))
 
     # Emit Radar updates first (recent activity), then Catalog entries (existing benchmarks),
     # clearly labelling layer and freshness on every item.
-    for entry in [*payload["radar_updates"]["items"], *term_matches["items"]]:
+    for entry in radar_entries:
         freshness_label = _FRESHNESS_LABELS.get(entry["freshness"], entry["freshness"])
         if not entry["matched_catalog_keys"]:
             freshness_label += " · matches terms only"

@@ -7,7 +7,8 @@ import json
 import sys
 import threading
 import urllib.request
-from datetime import date
+from datetime import date, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -1596,6 +1597,33 @@ def test_rss_announces_a_record_again_only_when_its_source_changes(tmp_path: Pat
     assert after[repo][0] != before[repo][0]
 
 
+def test_a_feed_was_built_when_its_latest_data_was_collected(tmp_path: Path) -> None:
+    paths, index_payload, snapshots = _sample_fixture(tmp_path)
+    anchors = _anchors(paths, index_payload)
+    latest = snapshots[-1]
+    repo = "https://github.com/example/legacy-ctf"
+    latest["evidence_items"] = [
+        {**item, "updated_at": f"{latest['date']}T05:00:00Z"} if item["url"] == repo else item
+        for item in latest["evidence_items"]
+    ]
+
+    def dates(generated_at: str) -> tuple[datetime, datetime]:
+        latest["generated_at"] = generated_at
+        payload = build_topic_radar(
+            index_payload, snapshots, catalog_anchors=anchors, directions=["cybersecurity"]
+        )
+        channel = ET.fromstring(render_topic_radar_rss(payload)).find("channel")
+        built = parsedate_to_datetime(channel.findtext("lastBuildDate"))
+        return built, max(parsedate_to_datetime(date.text) for date in channel.iter("pubDate"))
+
+    built, newest = dates(f"{latest['date']}T12:27:00Z")
+    assert (built.hour, built.minute, newest.hour) == (12, 27, 5)
+    # A second collection on the same day is a new build.
+    assert dates(f"{latest['date']}T18:00:00Z")[0] > built
+    # Zenodo and GitHub can give a time some minutes after the collection began.
+    assert dates(f"{latest['date']}T04:58:00Z")[0] == newest
+
+
 def test_learning_the_deposit_of_a_record_announces_nothing_again() -> None:
     # 25025324: DataCite named its deposit only a day after Radar first saw it.
     first = _datacite(99000001, 99000000, "2026-12-09T22:15:19Z")
@@ -1704,8 +1732,9 @@ def test_exported_rss_is_utf8_whatever_stdout_uses(
     assert any(item["title"] in title.text for title in titles)
 
 
+@pytest.mark.parametrize("encoding", ["cp1252", "cp936", "utf-16", "utf-8"])
 def test_a_term_the_code_page_lacks_does_not_stop_the_output(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, encoding: str
 ) -> None:
     paths, _, _ = _sample_fixture(tmp_path)
     data = ["--index", str(paths.index), "--shards", str(paths.shards)]
@@ -1713,7 +1742,7 @@ def test_a_term_the_code_page_lacks_does_not_stop_the_output(
 
     def redirected(*command: str) -> str:
         output = io.BytesIO()
-        monkeypatch.setattr("sys.stdout", io.TextIOWrapper(output, encoding="cp1252"))
+        monkeypatch.setattr("sys.stdout", io.TextIOWrapper(output, encoding=encoding))
         assert run_query_cli([*command, "--data-dir", str(tmp_path / "home")]) == 0
         sys.stdout.flush()
         return output.getvalue().decode("utf-8")
@@ -1730,7 +1759,7 @@ def test_a_term_the_code_page_lacks_does_not_stop_the_output(
     found = json.loads(redirected("search", terms[0], *data, "--json"))
     assert found["query"] == terms[0]
 
-    monkeypatch.setattr("sys.stdout", io.TextIOWrapper(io.BytesIO(), encoding="cp1252"))
+    monkeypatch.setattr("sys.stdout", io.TextIOWrapper(io.BytesIO(), encoding=encoding))
     for command in (["save", "zh", *setup], ["list"], ["run", "zh", *data]):
         assert run_query_cli(["watch", *command, "--data-dir", str(tmp_path / "home")]) == 0
 

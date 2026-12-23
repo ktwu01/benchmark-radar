@@ -260,9 +260,11 @@ def _stdout_is_utf8() -> bool:
 
 
 def _print_json(payload: dict[str, Any]) -> None:
-    # JSON is UTF-8, and escaped to ASCII it is so in every code page.
-    escape = not _stdout_is_utf8()
-    print(json.dumps(payload, ensure_ascii=escape, indent=2, sort_keys=True))
+    if _stdout_is_utf8():
+        print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        # ASCII reads the same in UTF-8 and in the code page a pipe may expect.
+        _write_utf8(json.dumps(payload, indent=2, sort_keys=True) + "\n")
 
 
 def _print_cite_reminder(args: argparse.Namespace) -> None:
