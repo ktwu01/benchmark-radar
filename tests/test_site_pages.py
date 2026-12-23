@@ -987,12 +987,13 @@ def test_related_heading_names_the_categories_the_first_link_shares(tmp_path):
     for shard in shards:
         shard["record"]["artifacts"] = paper
     output = _generated_pages(tmp_path, *shards)
-    assert "coding agent" in _related_heading(_page_text(output, "alpha-bench"))
-    assert "safety" not in _related_heading(_page_text(output, "gamma-bench"))
+    assert "coding agent" in _heading_above_link(_page_text(output, "alpha-bench"), "beta-bench")
+    assert "safety" not in _heading_above_link(_page_text(output, "gamma-bench"), "alpha-bench")
 
 
-def _related_heading(page: str) -> str:
-    return page.split("<h2>Related", 1)[1].split("</h2>", 1)[0]
+def _heading_above_link(page: str, slug: str) -> str:
+    above = page[: page.index(f'href="{SITE_URL}/benchmarks/{slug}/"')]
+    return above.rsplit("<h2>", 1)[1].split("</h2>", 1)[0]
 
 
 def _related_targets(page: str) -> list[str]:
