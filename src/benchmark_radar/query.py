@@ -872,7 +872,7 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
             directions_by_key=directions,
             signals_by_key=signals,
         )
-        related_index = build_related_index(resolved_population)
+        related_index = build_related_index(resolved_population, identity.siblings_by_key)
         shard = build_shard(
             record,
             identity=identity,

@@ -676,7 +676,7 @@ def _write_model_reports_catalog(tmp_path: Path, *, sync_index: bool = True) -> 
     index_rows = json.loads(
         (tmp_path / "site" / "data" / "benchmark-index.json").read_text(encoding="utf-8")
     )["benchmarks"]
-    related_index = build_related_index(index_rows)
+    related_index = build_related_index(index_rows, {})
     for record in result["source_records"]:
         shard_path = shard_dir / f"{record['slug']}.json"
         if not shard_path.exists():
@@ -936,7 +936,9 @@ def _add_claire_record(paths: QueryPaths, tmp_path: Path, *, siblings: list[dict
                 "schema_version": 1,
                 "record": related,
                 "siblings": siblings,
-                "related": related_for_record(related, siblings, build_related_index(source_rows)),
+                "related": related_for_record(
+                    related, siblings, build_related_index(source_rows, {})
+                ),
                 "scores_by_source": {},
             }
         ),

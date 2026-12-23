@@ -21,7 +21,8 @@ across shards, static benchmark pages, ``QueryService``, and the dashboard UI:
   so links spread evenly across large categories (#673). Self-links, reviewed
   variants (already listed first), and reviewed ``equivalent`` siblings (the
   same benchmark, shown separately in "Reported by") are excluded from
-  suggestions so nothing duplicates.
+  suggestions, and so is another source's record of a benchmark already in the
+  list, so nothing duplicates.
 
 BFE design decision (#1507): ``data/bfe/`` is a frozen, paper-sourced label
 table (210 benchmarks at v0.18.0, model-labelled and not human-audited, joined
@@ -34,7 +35,7 @@ from __future__ import annotations
 
 import hashlib
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urlsplit
@@ -165,10 +166,16 @@ class RelatedIndex:
 
     by_category: dict[str, tuple[dict[str, str], ...]] = field(default_factory=dict)
     by_artifact: dict[str, tuple[dict[str, str], ...]] = field(default_factory=dict)
+    # slug -> the other records reviewed as the same benchmark.
+    equivalents: dict[str, frozenset[str]] = field(default_factory=dict)
 
 
-def build_related_index(records: Iterable[dict[str, Any]]) -> RelatedIndex:
+def build_related_index(
+    records: Iterable[dict[str, Any]],
+    siblings_by_key: Mapping[str, Iterable[dict[str, Any]]],
+) -> RelatedIndex:
     """Build the suggestion index in one pass over catalog records."""
+    equivalents: dict[str, frozenset[str]] = {}
     by_category: dict[str, list[dict[str, str]]] = defaultdict(list)
     by_artifact: dict[str, list[dict[str, str]]] = defaultdict(list)
     for record in records:
@@ -177,6 +184,13 @@ def build_related_index(records: Iterable[dict[str, Any]]) -> RelatedIndex:
         if not isinstance(slug, str) or not slug or not isinstance(name, str) or not name.strip():
             continue
         desc = _record_descriptor(record)
+        same = {
+            str(sibling["slug"])
+            for sibling in siblings_by_key.get(desc["key"], ())
+            if sibling.get("relation") == "equivalent" and sibling.get("slug")
+        }
+        if same:
+            equivalents[slug] = frozenset(same)
         for category in topical_categories(record):
             by_category[category].append(desc)
         for url in _artifact_urls(record):
@@ -186,6 +200,7 @@ def build_related_index(records: Iterable[dict[str, Any]]) -> RelatedIndex:
         by_artifact={
             url: tuple(members) for url, members in by_artifact.items() if len(members) > 1
         },
+        equivalents=equivalents,
     )
 
 
@@ -241,6 +256,8 @@ def related_for_record(
     remaining = max(0, limit - len(reviewed))
     if remaining == 0:
         return reviewed
+    for entry in reviewed:
+        excluded_slugs |= index.equivalents.get(entry["slug"], frozenset())
 
     shared_artifacts: dict[str, int] = defaultdict(int)
     descriptors: dict[str, dict[str, str]] = {}
@@ -277,7 +294,13 @@ def related_for_record(
         ),
     )
     suggested: list[dict[str, Any]] = []
-    for other in ranked[:remaining]:
+    for other in ranked:
+        if len(suggested) == remaining:
+            break
+        if other in excluded_slugs:
+            continue
+        # The best-ranked record of a benchmark stands for its other sources.
+        excluded_slugs |= index.equivalents.get(other, frozenset())
         desc = descriptors[other]
         relation = "shared_artifact" if shared_artifacts.get(other, 0) > 0 else "shared_category"
         suggested.append(
@@ -300,7 +323,7 @@ def build_related_map(
     limit: int = RELATED_LIMIT,
 ) -> dict[str, list[dict[str, Any]]]:
     """Compute the unified related-benchmark list for every catalog record."""
-    index = build_related_index(records)
+    index = build_related_index(records, identity.siblings_by_key)
     return {
         record["key"]: related_for_record(
             record,

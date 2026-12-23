@@ -165,6 +165,48 @@ variants: []
     assert slugs == ["arc-challenge"]
 
 
+def test_one_benchmark_is_listed_once_across_its_sources(tmp_path: Path) -> None:
+    paper = [{"kind": "paper", "url": "https://arxiv.org/abs/2403.07974"}]
+    records = [
+        _record("llm-stats:lcb-v6", "lcb-v6", "LCB v6", categories=["code"], artifacts=paper),
+        _record("llm-stats:lcb", "lcb", "LCB", categories=["code"], artifacts=paper),
+        _record("opencompass:lcb", "lcb-2", "LCB", categories=["code"], artifacts=paper),
+        _record("llm-stats:evalbench", "evalbench", "EvalBench", categories=["code"]),
+        _record("opencompass:evalbench", "evalbench-2", "EvalBench", categories=["code"]),
+    ]
+    identity_path = tmp_path / "identity.yml"
+    identity_path.write_text(
+        """schema_version: 1
+equivalent:
+  - group_id: lcb
+    basis: reviewer_asserted
+    members: [llm-stats:lcb, opencompass:lcb]
+    anchors: [arxiv:2403.07974]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-08-22
+  - group_id: evalbench
+    basis: reviewer_asserted
+    members: [llm-stats:evalbench, opencompass:evalbench]
+    anchors: [arxiv:2403.07975]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-08-22
+variants:
+  - of: llm-stats:lcb
+    key: llm-stats:lcb-v6
+    relation: version_split
+""",
+        encoding="utf-8",
+    )
+
+    identity = load_identity(records, identity_path)
+    related = build_related_map(records, identity)["llm-stats:lcb-v6"]
+
+    # The reviewed record stays, and neither it nor a suggestion brings along
+    # another source's record of the same benchmark.
+    assert related[0]["slug"] == "lcb"
+    assert [entry["name"] for entry in related] == ["LCB", "EvalBench"]
+
+
 def test_reviewed_variants_are_never_evicted_by_suggestion_limit(tmp_path: Path) -> None:
     parent = _record("opencompass:parent", "parent-bench", "Parent Bench", categories=["coding"])
     variants = [

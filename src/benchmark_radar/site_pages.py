@@ -1343,8 +1343,12 @@ def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext
     """
     records = [{**(shard.get("record") or {}), "slug": slug} for slug, shard in loaded]
     stored = all(isinstance(shard.get("related"), list) for _, shard in loaded)
+    siblings = {
+        str((shard.get("record") or {}).get("key") or ""): shard.get("siblings") or []
+        for _, shard in loaded
+    }
     return CatalogContext(
-        related_index=RelatedIndex() if stored else build_related_index(records),
+        related_index=RelatedIndex() if stored else build_related_index(records, siblings),
         categories_by_slug={record["slug"]: topical_categories(record) for record in records},
     )
 
