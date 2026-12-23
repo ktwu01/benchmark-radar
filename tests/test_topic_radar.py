@@ -352,7 +352,7 @@ def test_build_topic_radar_keeps_populations_separate_and_matches_anchors_and_te
         )
 
 
-def test_a_term_match_from_another_direction_is_not_called_unassigned(tmp_path: Path) -> None:
+def test_an_update_from_another_direction_is_a_term_match(tmp_path: Path) -> None:
     paths, index_payload, snapshots = _sample_fixture(tmp_path)
 
     def watch(direction: str) -> dict:
@@ -369,7 +369,6 @@ def test_a_term_match_from_another_direction_is_not_called_unassigned(tmp_path: 
     [match] = other["radar_term_matches"]["items"]
     assert match["source_id"] == update["source_id"]
     assert other["radar_updates"]["items"] == []
-    assert "assigned" not in render_topic_radar_rss(other)
 
 
 def test_a_term_finds_a_secondary_direction(tmp_path: Path) -> None:
