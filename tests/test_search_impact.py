@@ -29,6 +29,7 @@ def _record(key: str, source: str = "llm_stats", **signals) -> dict:
         "attention_signals": {
             "github_stars": signals.get("stars"),
             "hf_paper_upvotes": signals.get("upvotes"),
+            "as_of": signals.get("as_of"),
         },
         "evidence_summary": {
             "model_count": signals.get("models"),
@@ -160,17 +161,29 @@ def test_impact_counts_keep_measured_zeros_and_leave_out_unknown_signals():
 
     assert "impact_counts" in BENCHMARK_SEARCH_FIELDS
     records = [
-        _record("empty"),
+        _record("empty", as_of="2026-10-11"),
         _record("zeros", source="model_reports", stars=0, reports=0),
-        _record("finqa", source="model_reports", stars=402, upvotes=12, models=3, reports=5),
+        _record(
+            "finqa",
+            source="model_reports",
+            stars=402,
+            upvotes=12,
+            models=3,
+            reports=5,
+            as_of="2026-10-11",
+        ),
+        _record("scored", models=3, as_of="2026-10-11"),
     ]
     assert impact_counts(records[0]) == {}
+    # The date belongs to the GitHub and Hugging Face counts only.
+    assert impact_counts(records[3]) == {"scored_models": 3}
     assert impact_counts(records[1]) == {"github_stars": 0, "lab_reports": 0}
     assert impact_counts(records[2]) == {
         "github_stars": 402,
         "hf_paper_upvotes": 12,
         "scored_models": 3,
         "lab_reports": 5,
+        "as_of": "2026-10-11",
     }
     payload = benchmark_search_payload(records)
     idx = payload["fields"].index("impact_counts")
@@ -181,6 +194,7 @@ def test_impact_counts_keep_measured_zeros_and_leave_out_unknown_signals():
         "hf_paper_upvotes": 12,
         "scored_models": 3,
         "lab_reports": 5,
+        "as_of": "2026-10-11",
     }
 
 

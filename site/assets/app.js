@@ -1510,13 +1510,14 @@ const I18N = {
     "introduced in the same paper": "出自同一篇论文",
     "has a related variant": "存在相关变体",
     "Related records": "相关记录",
+    "GitHub and HF counts from {date}": "GitHub 和 HF 数据日期：{date}",
     "HF downloads (30 days)": "次 HF 下载（30 天）",
     "HF upvotes": "HF 点赞",
     "model with scores": "个有分数的模型",
     "models with scores": "个有分数的模型",
     "How these results are ordered": "这些结果如何排序",
-    "Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the last 30 days. Each count is compared with the other benchmarks that have it, and all counts weigh the same. The fewer counts a benchmark has, the smaller the change. A missing count is unknown, not zero.":
-      "包含全部查询词的结果排在最前，其次是名称完全一致的，再次是名称或主要研究方向匹配的。厂商内部 benchmark 排在同组末尾。每组内，文本匹配分按以下数据上下调整，最多 25%：实验室报告数和有分数的模型数（按 Benchmark Radar 目录统计）、GitHub 星标数、Hugging Face（HF）论文点赞数，以及 HF 数据集最近 30 天的下载量。每项数据都与其他有该数据的 benchmark 比较，各项权重相同；数据项越少，调整越小。缺少的数据视为未知，不算作零。",
+    "Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the 30 days before the date shown. Each count is compared with the other benchmarks that have it, and all counts weigh the same. With fewer counts, the change is pulled closer to zero. A missing count is unknown, not zero.":
+      "包含全部查询词的结果排在最前，其次是名称完全一致的，再次是名称或主要研究方向匹配的。厂商内部 benchmark 排在同组末尾。每组内，文本匹配分按以下数据上下调整，最多 25%：实验室报告数和有分数的模型数（按 Benchmark Radar 目录统计）、GitHub 星标数、Hugging Face（HF）论文点赞数，以及 HF 数据集在所示日期前 30 天内的下载量。每项数据都与其他有该数据的 benchmark 比较，各项权重相同；数据项越少，调整越向零靠拢。缺少的数据视为未知，不算作零。",
     "lab report": "份实验室报告",
     "lab reports": "份实验室报告",
     "Independent audits": "独立审计",
@@ -6213,11 +6214,14 @@ function benchmarkEvidenceBadges(counts) {
     labels.push(`${formatEvidenceCount(counts.hf_dataset_downloads)} ${t("HF downloads (30 days)")}`);
   }
   if (!labels.length) return null;
-  return element(
-    "span",
-    { className: "benchmark-result-badges" },
-    labels.map((label) => element("span", { className: "benchmark-evidence-badge", text: label })),
-  );
+  const dated = known("github_stars") || known("hf_paper_upvotes") || known("hf_dataset_downloads");
+  return element("span", { className: "benchmark-result-badges" }, [
+    ...labels.map((label) => element("span", { className: "benchmark-evidence-badge", text: label })),
+    dated && counts.as_of ? element("span", {
+      className: "benchmark-evidence-date",
+      text: t("GitHub and HF counts from {date}", { date: formatDate(counts.as_of, { dateStyle: "medium" }) }),
+    }) : null,
+  ]);
 }
 
 // How a searched list is ordered, beside the counts that order uses. A note the
@@ -6228,7 +6232,7 @@ function renderSearchOrderNote(id, shown) {
   if (!shown) return;
   const note = element("details", {}, [
     element("summary", { text: t("How these results are ordered") }),
-    element("p", { text: t("Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the last 30 days. Each count is compared with the other benchmarks that have it, and all counts weigh the same. The fewer counts a benchmark has, the smaller the change. A missing count is unknown, not zero.") }),
+    element("p", { text: t("Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the 30 days before the date shown. Each count is compared with the other benchmarks that have it, and all counts weigh the same. With fewer counts, the change is pulled closer to zero. A missing count is unknown, not zero.") }),
   ]);
   note.open = Boolean(host.querySelector("details")?.open);
   replaceChildren(host, [note]);

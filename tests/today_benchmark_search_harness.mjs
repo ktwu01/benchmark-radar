@@ -139,6 +139,7 @@ assert.match(note(), /1 match every word · 2 share only some/);
       github_stars: 1402,
       hf_paper_upvotes: 88,
       hf_dataset_downloads: 0,
+      as_of: "2026-10-11",
     },
   };
   const bareRecord = {
@@ -182,12 +183,15 @@ assert.match(note(), /1 match every word · 2 share only some/);
     (v) => String(v || "").toLowerCase(),
     () => null,
     () => {},
-    (text) => text,
+    (text, values = {}) => text.replace("{date}", values.date),
   );
 
   const badgesOf = (row) => row.children.find((child) => child.className === "benchmark-result-badges");
   // The count each badge prints, without fixing the words around it.
-  const countsOf = (row) => badgesOf(row).children.map((child) => child.text.match(/\d[\d.,]*[kM]?/)[0]);
+  const countsOf = (row) => badgesOf(row).children
+    .filter((child) => child.className === "benchmark-evidence-badge")
+    .map((child) => child.text.match(/\d[\d.,]*[kM]?/)[0]);
+  const dateOf = (row) => badgesOf(row).children.find((child) => child.className === "benchmark-evidence-date");
   const printed = {
     lab_reports: "6", scored_models: "3", github_stars: "1.4k", hf_paper_upvotes: "88", hf_dataset_downloads: "0",
   };
@@ -208,8 +212,14 @@ assert.match(note(), /1 match every word · 2 share only some/);
     assert.deepEqual(countsOf(rich).sort(), Object.values(printed).sort());
     // One signal at a time: each prints its own count, a measured zero included.
     for (const [signal, count] of Object.entries(printed)) {
-      rowState.benchmarkIndex = [{ ...richRecord, impact_counts: { [signal]: richRecord.impact_counts[signal] } }];
-      assert.deepEqual(countsOf(renderRow(rowState.benchmarkIndex[0])), [count], signal);
+      const counts = { [signal]: richRecord.impact_counts[signal], as_of: "2026-10-11" };
+      rowState.benchmarkIndex = [{ ...richRecord, impact_counts: counts }];
+      const row = renderRow(rowState.benchmarkIndex[0]);
+      assert.deepEqual(countsOf(row), [count], signal);
+      // Radar's own counts have no reading date; the GitHub and HF ones do.
+      const observed = !["lab_reports", "scored_models"].includes(signal);
+      assert.equal(Boolean(dateOf(row)), observed, signal);
+      if (observed) assert.match(dateOf(row).text, /2026-10-11/);
     }
     rowState.benchmarkIndex = [richRecord, bareRecord];
     const rendered = flattenText(rich);

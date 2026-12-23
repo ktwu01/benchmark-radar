@@ -32,10 +32,10 @@ from bisect import bisect_left, bisect_right
 from collections.abc import Iterable
 from typing import Any
 
+# Read from GitHub and Hugging Face on one day per record, its ``as_of``.
+ATTENTION_SIGNALS = ("github_stars", "hf_paper_upvotes", "hf_dataset_downloads")
 IMPACT_SIGNALS = (
-    "github_stars",
-    "hf_paper_upvotes",
-    "hf_dataset_downloads",
+    *ATTENTION_SIGNALS,
     "scored_models",
     "lab_reports",
 )
@@ -89,13 +89,20 @@ def impact_signals(record: dict[str, Any]) -> dict[str, float]:
     }
 
 
-def impact_counts(record: dict[str, Any]) -> dict[str, int]:
+def impact_counts(record: dict[str, Any]) -> dict[str, int | str]:
     """The counts behind a record's impact score, for search evidence badges (#1545).
 
     A measured zero lowers the score, so it is kept; a missing signal is unknown
-    and is left out.
+    and is left out. ``as_of`` is the day the GitHub and Hugging Face counts were
+    read; HF downloads cover the 30 days before it.
     """
-    return {name: int(round(value)) for name, value in impact_signals(record).items()}
+    counts: dict[str, int | str] = {
+        name: int(round(value)) for name, value in impact_signals(record).items()
+    }
+    as_of = (record.get("attention_signals") or {}).get("as_of")
+    if as_of and not counts.keys().isdisjoint(ATTENTION_SIGNALS):
+        counts["as_of"] = str(as_of)
+    return counts
 
 
 def primary_direction(record: dict[str, Any]) -> str | None:
