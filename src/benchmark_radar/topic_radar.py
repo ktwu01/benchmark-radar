@@ -54,9 +54,13 @@ _UNSPACED = (
     r"\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u1100-\u11ff\uac00-\ud7af"
     r"\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0003ffff"
 )
-# A letter or digit of any other script. Python counts no accent, vowel point or
-# Indic vowel sign as a letter, although each continues a word.
-_WORD_CHARACTER = rf"(?:[^\W_{_UNSPACED}]|[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0900-\u0dff])"
+# Accents, vowel points and Indic vowel signs continue a word, although Python
+# counts none of them as a letter. The marks from Thai on belong to unspaced scripts.
+_MARKS = "".join(
+    char for char in map(chr, range(0x0300, 0x0E00)) if unicodedata.category(char)[0] == "M"
+)
+# A letter or digit of any other script, or a mark on one.
+_WORD_CHARACTER = rf"(?:[^\W_{_UNSPACED}]|[{_MARKS}])"
 _ISO_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
 _ARXIV_ANCHOR_RE = re.compile(r"^arxiv:(\d{2})(0[1-9]|1[0-2])\.")
 _ARXIV_DOI_RE = re.compile(

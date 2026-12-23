@@ -400,6 +400,7 @@ def test_a_term_finds_a_secondary_direction(tmp_path: Path) -> None:
         ("анализ", "Анализ результатов", True),
         ("हिन्द", "हिन्दी में प्रश्न", False),
         ("हिन्दी", "हिन्दी में प्रश्न", True),
+        ("हिन्दी", "प्रश्न हिन्दी।", True),
         ("reverse engineering", "Reverse\u2011Engineering tasks", True),
         ("human-AI", "A human\u2013AI study", True),
         ("zero-day", "Finding zero day flaws", True),
