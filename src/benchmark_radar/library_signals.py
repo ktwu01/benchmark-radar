@@ -8,7 +8,7 @@ only when every candidate reports the same values: two .com records that share a
 paper but track different repositories would otherwise lend one record the
 other's stars.
 
-`github_stars_30d` is the stars gained in the 30 days ending on the record's own
+`github_stars_30d` is the stars gained in the 30 days ending on the observation
 date, read from the sparse history (a value is stored only when it changes). The
 history starts 2026-08-19, so a longer window would really measure "since
 collection began"; when the history does not reach back 30 days the gain is
@@ -62,16 +62,18 @@ def repository_of(entry: dict[str, Any]) -> str | None:
 
 
 def _signals(entry: dict[str, Any], record_id: str, join: str, observed_on: str) -> dict[str, Any]:
-    record_day = entry.get("as_of") or observed_on
+    as_of = entry.get("as_of") or observed_on
     return {
         **{name: entry.get(name) for name in SIGNAL_NAMES},
-        "github_stars_30d": stars_gained(entry.get("github_stars_history") or [], record_day)
-        if record_day
+        "github_stars_30d": stars_gained(entry.get("github_stars_history") or [], as_of)
+        if as_of
         else None,
-        # The day of the export, by which every value was read. The record's own
-        # day does not fit them all: most stars were refreshed after it, and a
-        # value whose refresh failed is older.
-        "as_of": observed_on or record_day,
+        # The record's own day, on which the 30-day gain ends.
+        "as_of": as_of,
+        # The day of the export, by which every value above was read. ``as_of`` does
+        # not fit them all: most stars were refreshed after it, and a value whose
+        # refresh failed is older.
+        "collected_by": observed_on or as_of,
         "join": join,
         "source_record": record_id,
         # The observed repository, so a total can count it once however many

@@ -44,7 +44,7 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   scored models, and lab reports for model-report records), shrunk toward 0.5,
   so a missing signal is unknown, not zero. Catalog results carry those raw
   counts as `impact_counts`, which the site shows as badges on searched rows;
-  every GitHub and HF count was read on or before its `as_of`. The score is
+  every GitHub and HF count was read on or before its `collected_by`. The score is
   computed once in Python and
   shipped in `benchmark-search.json`, so the site orders by the same values.
   IDF coverage is a tie-breaker and explanation. Every result must expose matched and missing tokens,

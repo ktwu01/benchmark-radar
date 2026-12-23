@@ -431,6 +431,7 @@ const I18N = {
     "Most stars gained (30 days)": "30 天新增星标最多",
     "in 30 days": "（30 天）",
     "Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on or before {date}": "所链接 GitHub 仓库的星标数（多个 benchmark 可能共用一个仓库）；由 benchmark-radar.com 观测，截至 {date}",
+    "the 30-day change ends on {date}": "30 天变化统计至 {date}",
     "My directions": "我关注的方向",
     "Following": "已关注",
     "Follow this direction": "关注这个方向",
@@ -6213,14 +6214,14 @@ function benchmarkEvidenceBadges(counts, { starsInRow = false } = {}) {
   if (known("hf_dataset_downloads")) {
     labels.push(`${formatEvidenceCount(counts.hf_dataset_downloads)} ${t("HF downloads (30 days)")}`);
   }
-  const dated = counts.as_of
+  const dated = counts.collected_by
     && (known("github_stars") || known("hf_paper_upvotes") || known("hf_dataset_downloads"));
   if (!labels.length && !dated) return null;
   return element("span", { className: "benchmark-result-badges" }, [
     ...labels.map((label) => element("span", { className: "benchmark-evidence-badge", text: label })),
     dated ? element("span", {
       className: "benchmark-evidence-date",
-      text: t("GitHub and HF counts collected by {date}", { date: formatDate(counts.as_of, { dateStyle: "medium" }) }),
+      text: t("GitHub and HF counts collected by {date}", { date: formatDate(counts.collected_by, { dateStyle: "medium" }) }),
     }) : null,
   ]);
 }
@@ -7225,11 +7226,14 @@ function librarySignalFact(record) {
   const signals = record.attention_signals;
   if (!signals || signals.github_stars === null || signals.github_stars === undefined) return null;
   const gain = signals.github_stars_30d;
+  const hasGain = gain !== null && gain !== undefined;
   return element("span", {
     className: "library-signal",
     text: `★ ${signals.github_stars.toLocaleString()} GitHub`
-      + (gain !== null && gain !== undefined ? ` · ${signedCount(gain)} ${t("in 30 days")}` : ""),
-    attrs: { title: t("Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on or before {date}", { date: signals.as_of || "—" }) },
+      + (hasGain ? ` · ${signedCount(gain)} ${t("in 30 days")}` : ""),
+    // The stars are often read again after the day on which the gain ends.
+    attrs: { title: t("Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on or before {date}", { date: signals.collected_by || "—" })
+      + (hasGain ? ` · ${t("the 30-day change ends on {date}", { date: signals.as_of || "—" })}` : "") },
   });
 }
 

@@ -32,7 +32,7 @@ from bisect import bisect_left, bisect_right
 from collections.abc import Iterable
 from typing import Any
 
-# Read from GitHub and Hugging Face, each on or before the record's ``as_of``.
+# Read from GitHub and Hugging Face, each on or before the record's ``collected_by``.
 ATTENTION_SIGNALS = ("github_stars", "hf_paper_upvotes", "hf_dataset_downloads")
 IMPACT_SIGNALS = (
     *ATTENTION_SIGNALS,
@@ -94,14 +94,14 @@ def impact_counts(record: dict[str, Any]) -> dict[str, int | str]:
 
     A measured zero lowers the score, so it is kept; a missing signal is unknown
     and is left out. Every GitHub and Hugging Face count was read on or before
-    ``as_of``; HF downloads cover the 30 days before they were read.
+    ``collected_by``; HF downloads cover the 30 days before they were read.
     """
     counts: dict[str, int | str] = {
         name: int(round(value)) for name, value in impact_signals(record).items()
     }
-    as_of = (record.get("attention_signals") or {}).get("as_of")
-    if as_of and not counts.keys().isdisjoint(ATTENTION_SIGNALS):
-        counts["as_of"] = str(as_of)
+    collected_by = (record.get("attention_signals") or {}).get("collected_by")
+    if collected_by and not counts.keys().isdisjoint(ATTENTION_SIGNALS):
+        counts["collected_by"] = str(collected_by)
     return counts
 
 

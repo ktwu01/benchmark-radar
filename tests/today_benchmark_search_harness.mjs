@@ -139,7 +139,7 @@ assert.match(note(), /1 match every word · 2 share only some/);
       github_stars: 1402,
       hf_paper_upvotes: 88,
       hf_dataset_downloads: 0,
-      as_of: "2026-10-11",
+      collected_by: "2026-10-11",
     },
   };
   const bareRecord = {
@@ -212,7 +212,7 @@ assert.match(note(), /1 match every word · 2 share only some/);
     assert.deepEqual(countsOf(rich).sort(), Object.values(printed).sort());
     // One signal at a time: each prints its own count, a measured zero included.
     for (const [signal, count] of Object.entries(printed)) {
-      const counts = { [signal]: richRecord.impact_counts[signal], as_of: "2026-10-11" };
+      const counts = { [signal]: richRecord.impact_counts[signal], collected_by: "2026-10-11" };
       rowState.benchmarkIndex = [{ ...richRecord, impact_counts: counts }];
       const row = renderRow(rowState.benchmarkIndex[0]);
       assert.deepEqual(countsOf(row), [count], signal);
