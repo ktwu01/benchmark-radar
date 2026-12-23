@@ -1669,7 +1669,11 @@ class QueryService:
         return self._zenodo_version_map
 
     def _radar_candidates(self) -> list[dict[str, Any]]:
-        latest_by_identity: dict[tuple[str, str], dict[str, Any]] = {}
+        return [record for record, _ in self._dated_radar_candidates()]
+
+    def _dated_radar_candidates(self) -> list[tuple[dict[str, Any], str | None]]:
+        """Each Radar record with its publication year, which only the coverage window reads."""
+        latest_by_identity: dict[tuple[str, str], tuple[dict[str, Any], str | None]] = {}
         # Same filter as the site build (#1232), so a declared copy the web
         # search leaves out is not returned by CLI or HTTP search either.
         snapshots, _ = hide_copies_of_present_originals(self._load_snapshots())
@@ -1698,7 +1702,7 @@ class QueryService:
                         {"source": source, "source_id": source_id, "url": item.get("url")}
                     )
                 urls = [str(item.get("url") or ""), *(item.get("artifact_urls") or [])]
-                latest_by_identity[(source, identity)] = {
+                record = {
                     "kind": "radar",
                     "key": f"radar:{source.casefold()}:{identity}",
                     "slug": None,
@@ -1720,8 +1724,6 @@ class QueryService:
                     "url": item.get("url"),
                     "artifact_urls": list(item.get("artifact_urls") or []),
                     "published_at": item.get("published_at"),
-                    # For the coverage window only; search() removes it.
-                    "publication_year": _radar_publication_year(item),
                     "updated_at": item.get("updated_at"),
                     "score": item.get("total_score"),
                     "recommended": item.get("recommended", False),
@@ -1744,6 +1746,8 @@ class QueryService:
                         else {}
                     ),
                 }
+                year = _radar_publication_year(item)
+                latest_by_identity[(source, identity)] = (record, year)
         return list(latest_by_identity.values())
 
     def _provenance(self) -> dict[str, Any]:
@@ -1881,9 +1885,10 @@ class QueryService:
         if sources is not None:
             filters["sources"] = sorted(_filter_value(value) for value in sources)
         catalog_candidates = self._catalog_candidates() if scope in {"catalog", "all"} else []
-        radar_candidates = self._radar_candidates() if scope in {"radar", "all"} else []
+        dated_radar = self._dated_radar_candidates() if scope in {"radar", "all"} else []
+        radar_candidates = [record for record, _ in dated_radar]
         catalog_years = [_leading_year(record.get("released")) for record in catalog_candidates]
-        radar_years = [record.pop("publication_year") for record in radar_candidates]
+        radar_years = [year for _, year in dated_radar]
         candidates: list[dict[str, Any]] = [*catalog_candidates, *radar_candidates]
 
         corpus = _build_search_corpus(candidates)

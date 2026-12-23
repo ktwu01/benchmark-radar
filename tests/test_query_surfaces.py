@@ -3509,7 +3509,8 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
         ),
         paths.snapshots,
     )
-    payload = QueryService(paths).search("suite", scope="radar", limit=20)
+    service = QueryService(paths)
+    payload = service.search("suite", scope="radar", limit=20)
 
     window = payload["coverage_window"]["radar"]
     # The fixture's own GitHub repository and the Crossref paper are from 2026.
@@ -3517,7 +3518,12 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
     assert window["undated_count"] == 3
     assert window["record_count"] == len(items) + 1
     assert payload["count"] == len(items)
-    assert all("publication_year" not in row for row in payload["results"])
+    # The window describes the searched scope, whatever the filters and limit are.
+    narrow = service.search("suite", scope="radar", limit=1, source="Crossref")
+    assert narrow["coverage_window"] == payload["coverage_window"]
+    # Records keep their fields in both places that return them.
+    traced = service.trace("radar:arxiv:2511.16618")
+    assert "publication_year" not in json.dumps([payload["results"], traced])
 
 
 def test_show_returns_wrong_layer_for_radar_keys(tmp_path: Path, capsys) -> None:
