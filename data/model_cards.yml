@@ -10135,6 +10135,30 @@ benchmarks:
       suite, model, effort level and harness. The release date is the date the public
       repository was created. Not yet curated: score comparability has not been checked;
       no scores are recorded.
+  - id: mka
+    name: "Multimodal Knowledge Agent (MKA)"
+    aliases: ["MKA", "Multimodal Knowledge Agent", "MKA (Climb WSR)"]
+    domain: multimodal
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/
+    released: 2026-11-10
+    creator: "Google and Artificial Analysis"
+    caveat: >-
+      200 rubric-graded professional tasks across 10 industries that depend on
+      reading dense visual material, run by Artificial Analysis. The headline
+      Climb WSR averages only the harder rubric criteria, so it is not the same
+      number as the full weighted satisfaction rate.
+
+  - id: webexploitbench
+    name: "WebExploitBench"
+    aliases: ["WebExploitBench", "WebExploitBench v1.2"]
+    domain: security
+    url: https://huggingface.co/datasets/AgentCyberRange/WebExploitBench
+    creator: "AgentCyberRange"
+    caveat: >-
+      Black-box exploitation of multi-container web applications, graded by
+      runtime verifiers and an LLM judge. The dataset is gated and no public
+      source we could read states how the headline score is computed, so no
+      scores are recorded yet.
 
 model_cards:
   - id: openai_gpt_5_system_card
@@ -12158,3 +12182,13 @@ model_cards:
     source_urls: ["https://research.meta.ai/blog/muse-ember", "https://research.meta.ai/static/muse-ember-evaluation-report"]
     benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
     tracker_benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
+
+  - id: google_gemini_4_neon_model_card
+    organization: "Google"
+    model: "Gemini 4 Neon"
+    document_type: model_card
+    published: 2026-11-18
+    url: "https://deepmind.google/models/model-cards/gemini-4-neon/"
+    retrieved_at: 2026-12-23
+    source_urls: ["https://deepmind.google/models/model-cards/gemini-4-neon/", "https://deepmind.google/models/evals-methodology/gemini-4-neon/"]
+    benchmarks: [aa_intelligence_index, vals_index, cursor_bench, terminal_bench, frontiercode, swe_sweep, automationbench, agents_last_exam, riemannbench, terminal_bench_science, hle, mka, chartography, lvbench, graphwalks, cwe_bench, sec_bench_pro, webexploitbench]
