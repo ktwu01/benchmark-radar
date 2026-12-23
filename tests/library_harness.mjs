@@ -149,7 +149,7 @@ console.log("Library filters, sorts, saved list and followed directions passed."
     .find((child) => child.className === "benchmark-result-badges");
   state.libraryQuery = "counted";
   assert.equal(badges().children.length, 1);
-  assert.match(badges().children[0].text, /26/);
+  assert.equal(badges().children[0].text.match(/\d[\d.,]*[kM]?/)[0], "26");
   state.libraryQuery = "";
   assert.equal(badges(), undefined);
 }

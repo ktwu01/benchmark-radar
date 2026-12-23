@@ -17,6 +17,8 @@ const byId = (id) => {
 };
 // The homepage reads the compact search index (#1305); the full catalog is
 // used only once another view has loaded it.
+const orderNotes = new Map();
+const renderSearchOrderNote = (id, shown) => orderNotes.set(id, shown);
 const state = {
   q: "protein structure prediction",
   benchmarkIndex: null,
@@ -25,7 +27,7 @@ const state = {
   benchmarkSearchLoaded: true,
 };
 const names = ["searchBenchmarkIndex", "fullMatchSlugs", "partialMatchNote", "renderTodayBenchmarks"];
-const render = new Function("state", "byId", "replaceChildren", "searchCatalog", "searchCatalogMatches", "benchmarkResultRow", "t", `
+const render = new Function("state", "byId", "replaceChildren", "searchCatalog", "searchCatalogMatches", "benchmarkResultRow", "t", "renderSearchOrderNote", `
   ${source.match(/const BENCHMARK_SEARCH_LIMIT = .*;/)[0]}
   let benchmarkIndexRerenderQueued = true;
   let fullMatchCache = { records: null, query: "", slugs: new Set() };
@@ -34,7 +36,7 @@ const render = new Function("state", "byId", "replaceChildren", "searchCatalog",
 `)(state, byId, (node, children) => { node.children = children; }, searchCatalog, searchCatalogMatches,
   (record) => record, (text, values = {}) => Object.entries(values).reduce(
     (result, [key, value]) => result.replaceAll(`{${key}}`, String(value)), text,
-  ),
+  ), renderSearchOrderNote,
 );
 const record = (slug, name) => ({ slug, key: `test:${slug}`, name, source: "test" });
 const full = record("full", "Protein structure prediction");
@@ -45,6 +47,7 @@ state.benchmarkSearchRecords = partial;
 assert.equal(render(), 2);
 assert.equal(byId("today-benchmarks").hidden, false);
 assert.match(note(), /No benchmark matches every word; these share only some/);
+assert.equal(orderNotes.get("today-benchmarks-order"), true);
 
 state.benchmarkSearchRecords = [full, ...partial];
 assert.equal(render(), 3);
@@ -65,6 +68,7 @@ assert.match(note(), /1 match every word · 50 share only some/);
 state.benchmarkSearchRecords = null;
 assert.equal(render(), 0);
 assert.equal(note(), "The benchmark catalog could not be loaded.");
+assert.equal(orderNotes.get("today-benchmarks-order"), false, "nothing is listed, so no order to explain");
 state.benchmarkSearchRecords = [];
 state.benchmarkSearchLoaded = false;
 assert.equal(render(), "pending");
@@ -83,14 +87,14 @@ assert.deepEqual(byId("today-benchmarks-results").children, []);
   const retryState = { q: "protein", benchmarkIndex: null, benchmarkIndexLoaded: false,
     benchmarkSearchRecords: null, benchmarkSearchLoaded: false };
   const retry = new Function("state", "byId", "replaceChildren", "searchCatalog", "searchCatalogMatches",
-    "benchmarkResultRow", "t", "loadBenchmarkSearch", "renderToday", `
+    "benchmarkResultRow", "t", "loadBenchmarkSearch", "renderToday", "renderSearchOrderNote", `
     ${source.match(/const BENCHMARK_SEARCH_LIMIT = .*;/)[0]}
     let benchmarkIndexRerenderQueued = false;
     let fullMatchCache = { records: null, query: "", slugs: new Set() };
     ${names.map(fn).join("\n")}
     return renderTodayBenchmarks;
   `)(retryState, byId, (node, children) => { node.children = children; }, searchCatalog, searchCatalogMatches,
-    (record) => record, (text) => text, () => { requests += 1; return Promise.resolve(null); }, () => {});
+    (record) => record, (text) => text, () => { requests += 1; return Promise.resolve(null); }, () => {}, () => {});
   retry();
   await Promise.resolve();
   await Promise.resolve();
@@ -182,6 +186,11 @@ assert.match(note(), /1 match every word · 2 share only some/);
   );
 
   const badgesOf = (row) => row.children.find((child) => child.className === "benchmark-result-badges");
+  // The count each badge prints, without fixing the words around it.
+  const countsOf = (row) => badgesOf(row).children.map((child) => child.text.match(/\d[\d.,]*[kM]?/)[0]);
+  const printed = {
+    lab_reports: "6", scored_models: "3", github_stars: "1.4k", hf_paper_upvotes: "88", hf_dataset_downloads: "0",
+  };
   for (const renderRow of [
     (rec) => harness.benchmarkResultRow(rec, { inert: true }),
     (rec) =>
@@ -195,10 +204,14 @@ assert.match(note(), /1 match every word · 2 share only some/);
       }).children[0],
   ]) {
     const rich = renderRow(richRecord);
-    const badgeBox = badgesOf(rich);
-    assert(badgeBox, "expected evidence badges on record with disclosed counts");
-    assert.equal(badgeBox.children.length, Object.keys(richRecord.impact_counts).length);
-    assert(badgeBox.children.some((child) => /(^|\D)0(\D|$)/.test(child.text)), "a measured zero is shown");
+    assert(badgesOf(rich), "expected evidence badges on record with disclosed counts");
+    assert.deepEqual(countsOf(rich).sort(), Object.values(printed).sort());
+    // One signal at a time: each prints its own count, a measured zero included.
+    for (const [signal, count] of Object.entries(printed)) {
+      rowState.benchmarkIndex = [{ ...richRecord, impact_counts: { [signal]: richRecord.impact_counts[signal] } }];
+      assert.deepEqual(countsOf(renderRow(rowState.benchmarkIndex[0])), [count], signal);
+    }
+    rowState.benchmarkIndex = [richRecord, bareRecord];
     const rendered = flattenText(rich);
     assert(!rendered.includes("0.91"), "bare impact float must not appear on result row");
 
@@ -212,5 +225,23 @@ assert.match(note(), /1 match every word · 2 share only some/);
     id: richRecord.slug, name: richRecord.name, record: richRecord, summary: {},
   });
   assert.equal(badgesOf(browsed.children[0]), undefined);
+}
+// Saturation explains the search order only while the list is in it: a model
+// filter lists the newest reported scores first (#1545).
+{
+  const listState = {
+    data: {}, benchmarkIndex: [], benchmarkIndexLoaded: true, benchmarkVisibleLimit: 10,
+    benchmarkQuery: "finance", benchmarkModel: "",
+  };
+  const renderList = new Function("state", "byId", "saturationRows", "scoreBrowseResultRow", "replaceChildren",
+    "partialMatchNote", "renderSearchOrderNote", "t", `${fn("renderBenchmarkSearch")}\nreturn renderBenchmarkSearch;`)(
+    listState, byId, () => [{ id: "finqa" }], (row) => row, () => {}, () => "", renderSearchOrderNote, (text) => text,
+  );
+  const explained = () => { renderList(); return orderNotes.get("benchmark-search-order"); };
+  assert.equal(explained(), true);
+  listState.benchmarkModel = "GPT";
+  assert.equal(explained(), false);
+  Object.assign(listState, { benchmarkQuery: "", benchmarkModel: "" });
+  assert.equal(explained(), false);
 }
 console.log("Today search distinguishes full and partial candidates without changing ranking.");

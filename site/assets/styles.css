@@ -5500,6 +5500,24 @@ footer {
   color: var(--muted);
 }
 
+.search-order-note {
+  margin: 0 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.search-order-note summary {
+  width: fit-content;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+.search-order-note p {
+  max-width: 44rem;
+  margin: 0.15rem 0 0.35rem;
+}
+
 .benchmark-result {
   display: flex;
   flex-shrink: 0;

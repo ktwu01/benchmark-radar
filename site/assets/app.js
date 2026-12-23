@@ -1510,8 +1510,13 @@ const I18N = {
     "introduced in the same paper": "出自同一篇论文",
     "has a related variant": "存在相关变体",
     "Related records": "相关记录",
-    "downloads": "次下载",
+    "HF downloads (30 days)": "次 HF 下载（30 天）",
     "HF upvotes": "HF 点赞",
+    "model with scores": "个有分数的模型",
+    "models with scores": "个有分数的模型",
+    "How these results are ordered": "这些结果如何排序",
+    "Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the last 30 days. Each count is compared with the other benchmarks that have it, and all counts weigh the same. The fewer counts a benchmark has, the smaller the change. A missing count is unknown, not zero.":
+      "包含全部查询词的结果排在最前，其次是名称完全一致的，再次是名称或主要研究方向匹配的。厂商内部 benchmark 排在同组末尾。每组内，文本匹配分按以下数据上下调整，最多 25%：实验室报告数和有分数的模型数（按 Benchmark Radar 目录统计）、GitHub 星标数、Hugging Face（HF）论文点赞数，以及 HF 数据集最近 30 天的下载量。每项数据都与其他有该数据的 benchmark 比较，各项权重相同；数据项越少，调整越小。缺少的数据视为未知，不算作零。",
     "lab report": "份实验室报告",
     "lab reports": "份实验室报告",
     "Independent audits": "独立审计",
@@ -3829,6 +3834,7 @@ function renderTodayBenchmarks() {
   byId("today-benchmarks-note").textContent = [
     note, partialMatchNote(matches, query, (record) => record.slug, records || []), warning,
   ].filter(Boolean).join(" ");
+  renderSearchOrderNote("today-benchmarks-order", rows.length > 0);
   replaceChildren(byId("today-benchmarks-results"), rows);
   return !total && indexPending ? "pending" : total;
 }
@@ -6183,9 +6189,10 @@ function formatEvidenceCount(value) {
 
 // Disclosed evidence badges for a catalog search row (#1545): concrete counts
 // the record actually carries, never a bare impact score and never filler for
-// missing signals. A measured zero is shown, because it lowers the rank. "Lab reports" covers every counted document kind: model and
-// system cards, technical reports and release posts. Rows show badges only for a
-// query, where impact weights the order; the browse lists match their static seed.
+// missing signals. A measured zero is shown, because it lowers the rank. "Lab
+// reports" covers every counted document kind: model and system cards, technical
+// reports and release posts. Rows show badges only for a query, where impact
+// weights the order; the browse lists match their static seed.
 function benchmarkEvidenceBadges(counts) {
   if (!counts || typeof counts !== "object") return null;
   const labels = [];
@@ -6194,16 +6201,16 @@ function benchmarkEvidenceBadges(counts) {
     labels.push(metricLabel(counts.lab_reports, "lab report", "lab reports"));
   }
   if (known("scored_models")) {
-    labels.push(metricLabel(counts.scored_models, "model", "models"));
+    labels.push(metricLabel(counts.scored_models, "model with scores", "models with scores"));
   }
   if (known("github_stars")) {
-    labels.push(`★${formatEvidenceCount(counts.github_stars)}`);
+    labels.push(`GitHub ★${formatEvidenceCount(counts.github_stars)}`);
   }
   if (known("hf_paper_upvotes")) {
     labels.push(`▲${formatEvidenceCount(counts.hf_paper_upvotes)} ${t("HF upvotes")}`);
   }
   if (known("hf_dataset_downloads")) {
-    labels.push(`${formatEvidenceCount(counts.hf_dataset_downloads)} ${t("downloads")}`);
+    labels.push(`${formatEvidenceCount(counts.hf_dataset_downloads)} ${t("HF downloads (30 days)")}`);
   }
   if (!labels.length) return null;
   return element(
@@ -6211,6 +6218,20 @@ function benchmarkEvidenceBadges(counts) {
     { className: "benchmark-result-badges" },
     labels.map((label) => element("span", { className: "benchmark-evidence-badge", text: label })),
   );
+}
+
+// How a searched list is ordered, beside the counts that order uses. A note the
+// reader opened stays open while the list re-renders.
+function renderSearchOrderNote(id, shown) {
+  const host = byId(id);
+  host.hidden = !shown;
+  if (!shown) return;
+  const note = element("details", {}, [
+    element("summary", { text: t("How these results are ordered") }),
+    element("p", { text: t("Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the last 30 days. Each count is compared with the other benchmarks that have it, and all counts weigh the same. The fewer counts a benchmark has, the smaller the change. A missing count is unknown, not zero.") }),
+  ]);
+  note.open = Boolean(host.querySelector("details")?.open);
+  replaceChildren(host, [note]);
 }
 
 function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
@@ -6453,6 +6474,8 @@ function renderBenchmarkSearch() {
   const rows = saturationRows();
   const shown = rows.slice(0, state.benchmarkVisibleLimit);
   replaceChildren(container, shown.map(scoreBrowseResultRow));
+  // A model filter lists the newest reported scores first instead.
+  renderSearchOrderNote("benchmark-search-order", Boolean(state.benchmarkQuery && !state.benchmarkModel && shown.length));
   const loading = !state.benchmarkIndexLoaded;
   const failed = state.benchmarkIndexLoaded && !state.benchmarkIndex;
   const coverage = loading ? t("Still checking the benchmark registry…")
@@ -7319,6 +7342,7 @@ function renderLibrary() {
     }),
     partialMatchNote(rows, state.libraryQuery, (record) => record.slug),
   ].filter(Boolean).join(" · ");
+  renderSearchOrderNote("library-order", Boolean(state.libraryQuery && shown.length));
   replaceChildren(list, shown.length
     ? shown.flatMap((record) => [
       libraryRow(record, names, saved),
