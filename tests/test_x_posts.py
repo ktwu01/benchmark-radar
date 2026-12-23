@@ -529,3 +529,52 @@ def test_future_posts_are_excluded_and_malformed_payload_is_visible_failure():
     assert bad_obs == []
     assert bad_health["ok"] is False
     assert "tweets array" in bad_health["error"]
+
+
+def test_long_note_tweets_classify_on_complete_text_and_keep_all_page_results():
+    now = datetime(2026, 12, 22, 18, 0, tzinfo=UTC)
+    long_intro = " ".join(["Introductory background narrative without trigger terms."] * 16)
+    tail = "At the end we release a new coding agent benchmark leaderboard on https://github.com/org/bench."
+    tweets = [
+        {
+            "id": f"210000000000000010{i}",
+            "text": f"{long_intro} {tail} (#{i})",
+            "createdAt": "2026-12-21T12:00:00Z",
+            "author": {"userName": f"author_{i}", "name": f"Author {i}"},
+        }
+        for i in range(4)
+    ]
+
+    obs, health = collect_x_posts(
+        base_config(provider="twitterapi_io", items_per_query=1),
+        now,
+        json_fetcher=lambda *_a, **_kw: {"tweets": tweets},
+        env={"TWITTERAPI_IO_KEY": "k"},
+        cluster=False,
+    )
+    assert health["ok"] is True
+    # All 4 returned records are classified on full text and retained despite items_per_query=1
+    assert len(obs) == 4
+    assert len(obs[0]["summary"]) <= 561
+
+
+def test_total_fxtwitter_outage_without_fallback_fails_health_for_carry_forward():
+    now = datetime(2026, 12, 22, 18, 0, tzinfo=UTC)
+
+    def outage_json(url: str, params=None, headers=None):
+        if url == HN_SEARCH_BY_DATE_URL:
+            return {
+                "hits": [{"url": "https://x.com/arcprize/status/2134000000000000100"}],
+                "nbPages": 1,
+            }
+        raise TimeoutError("FxTwitter total outage")
+
+    obs, health = collect_x_posts(
+        base_config(provider="free_public"),
+        now,
+        json_fetcher=outage_json,
+        env={},
+    )
+    assert obs == []
+    assert health["ok"] is False
+    assert "FxTwitter hydration failed on all" in (health["error"] or "")

@@ -128,7 +128,9 @@ def main() -> int:
     if not health.get("ok"):
         raise SystemExit(f"Collection failed: {health.get('error')}")
 
-    selected = observations[: max(1, args.limit)]
+    cap = max(1, args.limit) if args.limit > 0 else len(observations)
+    selected = observations[:cap]
+    overflow = observations[cap:]
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     jsonl_path = args.output_dir / "x_benchmarks.jsonl"
@@ -184,6 +186,8 @@ def main() -> int:
         "warnings": health.get("error"),
         "total_matched": len(observations),
         "written_count": len(selected),
+        "overflow_count": len(overflow),
+        "overflow_urls": [row["url"] for row in overflow],
         "with_primary_artifact_url": sum(bool(row.get("primary_artifact_url")) for row in selected),
         "category_counts": dict(categories.most_common()),
     }

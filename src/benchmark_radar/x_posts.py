@@ -647,15 +647,26 @@ def _build_observation(
     if not title:
         return None
 
-    classification_text = "\n".join(part for part in (title, summary, quote_text) if part)
-    categories = match_categories(classification_text, taxonomy)
+    full_classification_text = "\n".join(
+        part
+        for part in (
+            html.unescape(article_title or ""),
+            html.unescape(article_preview or ""),
+            html.unescape(text or ""),
+            html.unescape(quote_text or ""),
+            title,
+            summary,
+        )
+        if part
+    )
+    categories = match_categories(full_classification_text, taxonomy)
     if not categories:
         return None
 
     context_text = "\n".join(
         part
         for part in (
-            classification_text,
+            full_classification_text,
             handle,
             author_name,
             author_bio,
@@ -748,7 +759,7 @@ def _collect_twitterapi_io(
         )
         if not isinstance(payload, dict) or not isinstance(payload.get("tweets"), list):
             raise ValueError("TwitterAPI.io search response is missing a tweets array")
-        for row in payload["tweets"][:limit]:
+        for row in payload["tweets"]:
             if not isinstance(row, dict):
                 continue
             status_id = str(row.get("id") or "").strip()
@@ -822,7 +833,7 @@ def _collect_socialdata(
         )
         if not isinstance(payload, dict) or not isinstance(payload.get("tweets"), list):
             raise ValueError("SocialData search response is missing a tweets array")
-        for row in payload["tweets"][:limit]:
+        for row in payload["tweets"]:
             if not isinstance(row, dict):
                 continue
             status_id = str(row.get("id_str") or row.get("id") or "").strip()
@@ -1047,7 +1058,7 @@ def _collect_rsshub(
         else:
             raise ValueError("RSSHub returned an incompatible feed document")
 
-        for entry in entries[:limit]:
+        for entry in entries:
             link = _xml_child_text(entry, "link", "guid", "id")
             parsed_status = parse_status_url(link)
             if parsed_status is None:
@@ -1414,7 +1425,9 @@ def _collect_free_or_brave_fxtwitter(
         deferred = []
 
     found: dict[str, dict[str, Any]] = {}
+    hydration_responded = 0
     hydration_errors = 0
+    unrecovered_error_ids: list[str] = []
     fallback_kept = 0
 
     def try_fallback(status_id: str, meta: dict[str, Any]) -> bool:
@@ -1498,24 +1511,45 @@ def _collect_free_or_brave_fxtwitter(
 
     for status_id, meta, outcome, obs in results:
         if outcome == "kept" and obs is not None:
+            hydration_responded += 1
             _merge_observation(found, obs)
+        elif outcome in {"filtered", "not_found"}:
+            hydration_responded += 1
         elif outcome == "error":
             hydration_errors += 1
             if try_fallback(status_id, meta):
                 fallback_kept += 1
+            else:
+                unrecovered_error_ids.append(status_id)
+
+    if hydration_errors and hydration_responded == 0 and fallback_kept == 0:
+        raise RuntimeError(
+            f"FxTwitter hydration failed on all {hydration_errors} candidate status(es) "
+            "without search-metadata fallback"
+        )
 
     if deferred:
-        deferred_fallback = sum(1 for sid, meta in deferred if try_fallback(sid, meta))
-        unhydrated_dropped = len(deferred) - deferred_fallback
+        deferred_fallback = 0
+        deferred_unhydrated_ids: list[str] = []
+        for sid, meta in deferred:
+            if try_fallback(sid, meta):
+                deferred_fallback += 1
+            else:
+                deferred_unhydrated_ids.append(sid)
+        preview_ids = ", ".join(deferred_unhydrated_ids[:10])
+        suffix = f" (ids: {preview_ids})" if preview_ids else ""
         warnings.append(
             f"Hydration budget ({len(to_hydrate)}) reached across {len(ordered_items)} candidate "
             f"X links: {deferred_fallback} retained via search metadata, "
-            f"{unhydrated_dropped} deferred without dated search metadata"
+            f"{len(deferred_unhydrated_ids)} deferred without dated search metadata{suffix}"
         )
     if hydration_errors:
+        preview_err = ", ".join(unrecovered_error_ids[:10])
+        err_suffix = f" [unrecovered ids: {preview_err}]" if preview_err else ""
         warnings.append(
             f"FxTwitter hydration failed on {hydration_errors} status(es)"
             + (f" ({fallback_kept} recovered from search metadata)" if fallback_kept else "")
+            + err_suffix
         )
     return found, warnings
 
