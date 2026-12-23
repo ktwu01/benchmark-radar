@@ -9799,8 +9799,9 @@ benchmarks:
     caveat: >-
       Open-book financial QA over public-company filings (10,231 total
       questions), but the paper's benchmark evaluation and open-source release
-      cover a 150-case sample; scores depend heavily on retrieval versus
-      long-context oracle prompting.
+      cover a 150-case sample; scores depend on what the model is given:
+      GPT-4-Turbo answered 19% to 50% correctly with retrieval, 79% with the
+      whole filing in context and 85% with only the evidence pages (oracle).
 
   - id: convfinqa
     name: ConvFinQA
@@ -9828,8 +9829,9 @@ benchmarks:
     caveat: >-
       Hybrid tabular-and-textual financial QA extracted from real financial
       reports requiring multi-step numerical reasoning; a public 2021
-      benchmark (expert human F1 90.8%) sensitive to table serialization and
-      exact-match versus F1 scoring.
+      benchmark (expert human F1 90.8%). A numerical answer scores zero F1
+      unless the predicted number times its predicted scale (such as thousand
+      or million) equals the answer.
 
   - id: finben
     name: FinBen
@@ -9840,7 +9842,7 @@ benchmarks:
     caveat: >-
       Composite financial LLM suite aggregating 36 datasets across 24 tasks
       and 7 categories (IE, textual analysis, QA, text generation, risk
-      management, forecasting, and stock trading;
+      management, forecasting, and decision-making;
       https://github.com/The-FinAI/PIXIU), so single aggregate numbers hide
       wide per-task spread and mixed pre-existing datasets.
 
