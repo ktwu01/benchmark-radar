@@ -12673,10 +12673,9 @@ function splitBenchmarkTitle(title) {
 }
 
 // "Released 24 Oct", "Updated 24 Oct": a date alone does not say what
-// happened on it. Without a publication date the date is the latest activity,
-// which is no release.
+// happened on it.
 function railEvent(item) {
-  const kind = item.published_basis === "activity" ? "updated" : String(item.event_kind || "");
+  const kind = String(item.event_kind || "");
   const verb = kind === "updated" ? t("Updated") : kind === "released" ? t("Released") : titleCase(kind);
   // Each word is paired with the date of that event: a paper published on
   // 8 Oct and found on 24 Oct was discovered on 24 Oct.
