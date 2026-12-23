@@ -4271,6 +4271,8 @@ benchmarks:
   model-reports:open_security_benchmark: open-security-benchmark
   model-reports:openai_proof_q_a: openai-proof-q-a
   model-reports:opendeception: opendeception
+  model-reports:openphysics_bench: openphysics-bench
+  model-reports:openphysics_bench_lite: openphysics-bench-lite
   model-reports:openrca: openrca-2
   model-reports:or_bench: or-bench-3
   model-reports:organic_chemistry: organic-chemistry-internal
