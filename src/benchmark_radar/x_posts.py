@@ -1223,7 +1223,12 @@ def _discover_free_candidates(
             "x.com SWE-bench",
             "x.com ARC-AGI",
         ]
-        hn_pages = max(1, int(config.get("hn_pages", 1)))
+        configured_hn_pages = config.get("hn_pages")
+        max_hn_pages = (
+            max(1, int(configured_hn_pages))
+            if configured_hn_pages is not None
+            else (10 if since is not None else 3)
+        )
         hn_url = HN_SEARCH_BY_DATE_URL if since is not None else HN_SEARCH_RELEVANCE_URL
         channels_attempted += 1
         hn_ok = False
@@ -1232,11 +1237,11 @@ def _discover_free_candidates(
                 q = str(raw_q).strip()
                 if not q:
                     continue
-                for page in range(hn_pages):
+                for page in range(max_hn_pages):
                     params: dict[str, Any] = {
                         "query": q,
                         "tags": tag,
-                        "hitsPerPage": min(max(limit, 20), 100),
+                        "hitsPerPage": 100,
                         "page": page,
                     }
                     if since is not None:
@@ -1255,8 +1260,15 @@ def _discover_free_candidates(
                             _json.dumps(hits, ensure_ascii=False),
                             f"Public X link surfaced via Hacker News ({q})",
                         )
-                        if page + 1 >= int(payload.get("nbPages") or 1):
+                        nb_pages = int(payload.get("nbPages") or 1)
+                        if page + 1 >= nb_pages:
                             break
+                        if page + 1 == max_hn_pages and nb_pages > max_hn_pages:
+                            nb_hits = int(payload.get("nbHits") or 0)
+                            channel_errors.append(
+                                f"HN Algolia ({tag}, {q}): inspected {max_hn_pages} of "
+                                f"{nb_pages} page(s) ({nb_hits} total hits)"
+                            )
                     except Exception as error:
                         channel_errors.append(f"HN Algolia ({q}): {type(error).__name__}: {error}")
                         break
@@ -1285,16 +1297,23 @@ def _discover_free_candidates(
             try:
                 payload = json_fetcher(
                     GITHUB_ISSUES_SEARCH_URL,
-                    params={"q": bounded_q, "per_page": min(max(limit, 20), 100)},
+                    params={"q": bounded_q, "per_page": 100},
                     headers=gh_headers,
                 )
                 if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
                     raise ValueError("GitHub Search response missing items array")
                 gh_ok = True
+                items = payload["items"]
                 register_blob(
-                    _json.dumps(payload["items"], ensure_ascii=False),
+                    _json.dumps(items, ensure_ascii=False),
                     f"Public X link surfaced via GitHub ({q})",
                 )
+                total_count = int(payload.get("total_count") or 0)
+                if total_count > len(items):
+                    channel_errors.append(
+                        f"GitHub Search ({q}): inspected {len(items)} of "
+                        f"{total_count} matching item(s)"
+                    )
             except Exception as error:
                 channel_errors.append(f"GitHub Search ({q}): {type(error).__name__}: {error}")
         if since is None:
@@ -1305,15 +1324,22 @@ def _discover_free_candidates(
                 try:
                     payload = json_fetcher(
                         GITHUB_CODE_SEARCH_URL,
-                        params={"q": cq, "per_page": min(max(limit, 20), 100)},
+                        params={"q": cq, "per_page": 100},
                         headers=gh_headers,
                     )
                     if isinstance(payload, dict) and isinstance(payload.get("items"), list):
                         gh_ok = True
+                        code_items = payload["items"]
                         register_blob(
-                            _json.dumps(payload["items"], ensure_ascii=False),
+                            _json.dumps(code_items, ensure_ascii=False),
                             f"Public X link surfaced via GitHub code ({cq})",
                         )
+                        code_total = int(payload.get("total_count") or 0)
+                        if code_total > len(code_items):
+                            channel_errors.append(
+                                f"GitHub Code Search ({cq}): inspected {len(code_items)} of "
+                                f"{code_total} matching item(s)"
+                            )
                 except Exception as error:
                     channel_errors.append(
                         f"GitHub Code Search ({cq}): {type(error).__name__}: {error}"
@@ -1368,11 +1394,18 @@ def _discover_free_candidates(
                         "summary": snippet,
                         "page_age": row.get("page_age"),
                     }
-                    register_blob(
-                        f"{url}\n{snippet}",
-                        f"Public X post matched Brave search: {q}",
-                        fallback=fallback if parse_status_url(url) else None,
-                    )
+                    if parse_status_url(url):
+                        register_blob(
+                            url,
+                            f"Public X post matched Brave search: {q}",
+                            fallback=fallback,
+                        )
+                    if snippet:
+                        register_blob(
+                            snippet,
+                            f"Public X post referenced in Brave search snippet: {q}",
+                            fallback=None,
+                        )
             except Exception as error:
                 channel_errors.append(f"Brave Search ({q}): {type(error).__name__}: {error}")
         if brave_ok:

@@ -578,3 +578,75 @@ def test_total_fxtwitter_outage_without_fallback_fails_health_for_carry_forward(
     assert obs == []
     assert health["ok"] is False
     assert "FxTwitter hydration failed on all" in (health["error"] or "")
+
+
+def test_hn_traverses_multiple_pages_and_brave_fallback_isolates_result_url():
+    now = datetime(2026, 12, 22, 18, 0, tzinfo=UTC)
+    ts = int(datetime(2026, 12, 21, 14, 0, tzinfo=UTC).timestamp())
+
+    def hn_multi_json(url: str, params=None, headers=None):
+        if url == HN_SEARCH_BY_DATE_URL:
+            if params["tags"] == "comment":
+                return {"hits": [], "nbPages": 1}
+            if params["page"] == 0:
+                return {
+                    "hits": [{"url": "https://x.com/a/status/11111111111111"}],
+                    "nbPages": 2,
+                    "nbHits": 2,
+                }
+            return {
+                "hits": [{"url": "https://x.com/b/status/22222222222222"}],
+                "nbPages": 2,
+                "nbHits": 2,
+            }
+        status_id = url.rsplit("/", 1)[-1]
+        return {
+            "code": 200,
+            "tweet": {
+                "id": status_id,
+                "text": f"Releasing LLM evaluation benchmark #{status_id}",
+                "created_timestamp": ts,
+                "author": {"screen_name": f"u_{status_id[:3]}", "name": "Eval Lab"},
+                "raw_text": {"facets": []},
+            },
+        }
+
+    obs, health = collect_x_posts(
+        base_config(provider="free_public", hn_queries=["x.com benchmark"]),
+        now,
+        json_fetcher=hn_multi_json,
+        env={},
+        cluster=False,
+    )
+    assert health["ok"] is True
+    assert {row["source_id"] for row in obs} == {"11111111111111", "22222222222222"}
+
+    # Snippet-referenced status must not inherit the main search result's fallback metadata
+    def brave_snippet_json(url: str, params=None, headers=None):
+        if url == BRAVE_WEB_SEARCH_URL:
+            return {
+                "web": {
+                    "results": [
+                        {
+                            "url": "https://x.com/main_lab/status/33333333333333",
+                            "title": "Main lab releases new LLM benchmark leaderboard",
+                            "description": (
+                                "Replying to https://x.com/other/status/44444444444444 "
+                                "with https://github.com/main_lab/bench"
+                            ),
+                            "page_age": "2026-12-21T10:00:00Z",
+                        }
+                    ]
+                }
+            }
+        raise TimeoutError("FxTwitter unavailable")
+
+    b_obs, b_health = collect_x_posts(
+        base_config(provider="brave_fxtwitter", hydration_workers=1),
+        now,
+        json_fetcher=brave_snippet_json,
+        env={"BRAVE_API_KEY": "b"},
+        cluster=False,
+    )
+    assert b_health["ok"] is True
+    assert [row["source_id"] for row in b_obs] == ["33333333333333"]
