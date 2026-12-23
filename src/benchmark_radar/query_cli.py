@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import codecs
+import io
 import json
 import logging
 import os
@@ -252,8 +254,15 @@ def _search_query(args: argparse.Namespace) -> str:
     return validate_search_query(query)
 
 
+def _stdout_is_utf8() -> bool:
+    """Redirected to a file on Windows, stdout uses the system code page."""
+    return codecs.lookup(sys.stdout.encoding or "utf-8").name == "utf-8"
+
+
 def _print_json(payload: dict[str, Any]) -> None:
-    print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+    # JSON is UTF-8, and escaped to ASCII it is so in every code page.
+    escape = not _stdout_is_utf8()
+    print(json.dumps(payload, ensure_ascii=escape, indent=2, sort_keys=True))
 
 
 def _print_cite_reminder(args: argparse.Namespace) -> None:
@@ -564,10 +573,7 @@ def _radar_store(args: argparse.Namespace) -> SavedRadarStore:
 
 
 def _write_utf8(document: str) -> None:
-    """Write a document that declares UTF-8, whatever encoding stdout has.
-
-    Redirected to a file on Windows, stdout uses the system code page.
-    """
+    """Write a document that declares UTF-8, whatever encoding stdout has."""
     sys.stdout.flush()
     sys.stdout.buffer.write(document.encode("utf-8"))
     sys.stdout.buffer.flush()
@@ -671,6 +677,9 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
     """Run one query command and return a process-style exit code."""
 
     args = _parser().parse_args(argv)
+    if isinstance(sys.stdout, io.TextIOWrapper) and not _stdout_is_utf8():
+        # A title that the code page cannot write is escaped, as stderr does it.
+        sys.stdout.reconfigure(errors="backslashreplace")
     try:
         printer: Callable[[dict[str, Any]], None] | None = None
         payload: dict[str, Any]

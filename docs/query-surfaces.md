@@ -8,6 +8,9 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
 - CLI and HTTP query surfaces must call that service and return the same stable
   JSON contract. Do not add interface-specific ranking, filtering, identity
   merging, or silent network fallback.
+- `--json` prints valid UTF-8 on any system. Where stdout uses another encoding,
+  as when it is redirected to a file on Windows, characters outside ASCII are
+  written as JSON escapes.
 - Query responses must state their local data provenance and retrieval mode.
   `search`, `show`, `trace`, `recent`, and `related-work` also carry top-level
   `required_citations`. Each item names the citation key, reason, and BibTeX

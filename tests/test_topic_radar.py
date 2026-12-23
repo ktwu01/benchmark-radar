@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import sys
 import threading
 import urllib.request
 from datetime import date
@@ -1701,6 +1702,37 @@ def test_exported_rss_is_utf8_whatever_stdout_uses(
     assert code == 0
     titles = ET.fromstring(redirected.getvalue()).findall("./channel/item/title")
     assert any(item["title"] in title.text for title in titles)
+
+
+def test_a_term_the_code_page_lacks_does_not_stop_the_output(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    paths, _, _ = _sample_fixture(tmp_path)
+    data = ["--index", str(paths.index), "--shards", str(paths.shards)]
+    data += ["--snapshots", str(paths.snapshots)]
+
+    def redirected(*command: str) -> str:
+        output = io.BytesIO()
+        monkeypatch.setattr("sys.stdout", io.TextIOWrapper(output, encoding="cp1252"))
+        assert run_query_cli([*command, "--data-dir", str(tmp_path / "home")]) == 0
+        sys.stdout.flush()
+        return output.getvalue().decode("utf-8")
+
+    terms = ["漏洞", "évaluation"]
+    setup = ["--direction", "cybersecurity", "--term", terms[0], "--term", terms[1], *data]
+    assert (
+        json.loads(redirected("watch", "save", "zh", *setup, "--json"))["radar"]["terms"] == terms
+    )
+    [saved] = json.loads(redirected("watch", "list", "--json"))["radars"]
+    assert saved["terms"] == terms
+    run = json.loads(redirected("watch", "run", "zh", *data, "--json"))
+    assert run["topic"]["terms"] == terms
+    found = json.loads(redirected("search", terms[0], *data, "--json"))
+    assert found["query"] == terms[0]
+
+    monkeypatch.setattr("sys.stdout", io.TextIOWrapper(io.BytesIO(), encoding="cp1252"))
+    for command in (["save", "zh", *setup], ["list"], ["run", "zh", *data]):
+        assert run_query_cli(["watch", *command, "--data-dir", str(tmp_path / "home")]) == 0
 
 
 def test_cli_watch_save_list_run_rss_and_delete(
