@@ -1410,6 +1410,32 @@ def test_radar_update_matches_the_same_paper_or_page(
     ] == [("same", [record["key"]])]
 
 
+def test_a_doi_names_the_same_paper_in_any_case_and_from_any_source(tmp_path: Path) -> None:
+    # C-CyberBattleSim: Crossref writes the DOI in lower case, and Semantic Scholar
+    # links it from a page of its own.
+    paths, index_payload, _ = _sample_fixture(tmp_path)
+    record = index_payload["benchmarks"][0]
+    record["source_url"] = "https://doi.org/10.1109/RAID67961.2025.00029"
+    on_scholar = {
+        **_paper("Semantic Scholar", "scholar", "2026-12-20T00:00:00Z"),
+        "artifact_urls": ["https://doi.org/10.1109/raid67961.2025.00029"],
+    }
+    items = [
+        _doi("10.1109/raid67961.2025.00029", "2026-12-20T00:00:00Z"),
+        _doi("10.1109/raid67961.2025.00030", "2026-12-20T00:00:00Z"),
+        on_scholar,
+    ]
+    result = build_topic_radar(
+        index_payload,
+        _history({"2026-12-20": items}),
+        catalog_anchors=_anchors(paths, index_payload),
+        directions=["cybersecurity"],
+    )
+    assert {
+        item["source_id"]: item["matched_catalog_keys"] for item in result["radar_updates"]["items"]
+    } == {"10.1109/raid67961.2025.00029": [record["key"]], "scholar": [record["key"]]}
+
+
 def test_every_key_of_a_watch_can_be_traced(tmp_path: Path) -> None:
     # A watch names a Zenodo deposit by one key, which search has per version.
     paths, _, snapshots = _sample_fixture(tmp_path)
@@ -1548,6 +1574,25 @@ def test_rss_announces_a_record_again_only_when_its_source_changes(tmp_path: Pat
     after = entries([*snapshots, {**next_day, "evidence_items": revised}])
     assert {url for url in after if after[url] != before[url]} == {repo}
     assert after[repo][0] != before[repo][0]
+
+
+def test_learning_the_deposit_of_a_record_announces_nothing_again() -> None:
+    # 25025324: DataCite named its deposit only a day after Radar first saw it.
+    first = _datacite(99000001, 99000000, "2026-12-09T22:15:19Z")
+    unlinked = {key: value for key, value in first.items() if key != "version_of"}
+    before, guid = _only_entry({"2026-12-10": [unlinked]})
+    after, same_guid = _only_entry({"2026-12-10": [unlinked], "2026-12-11": [first]})
+    assert before["key"] != after["key"] == "radar:zenodo-deposit:99000000"
+    assert same_guid == guid
+
+    # Nor does it announce a second version again, which had been a record of its own.
+    second = _datacite(99000500, 99000000, "2026-12-10T22:15:19Z")
+    alone = {key: value for key, value in second.items() if key != "version_of"}
+    _, second_guid = _only_entry({"2026-12-11": [alone]})
+    joined = {"2026-12-10": [unlinked], "2026-12-11": [alone], "2026-12-12": [first, second]}
+    entry, same_guid = _only_entry(joined)
+    assert (entry["source_id"], entry["freshness"]) == (second["source_id"], "updated")
+    assert same_guid == second_guid != guid
 
 
 def test_search_direction_and_topic_radar_parity_between_service_and_http(tmp_path: Path) -> None:

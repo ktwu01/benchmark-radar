@@ -229,25 +229,26 @@ def _is_later_deposit_version(item: dict[str, Any]) -> bool:
     return int(record) - int(deposit) >= _ZENODO_LATER_VERSION_GAP
 
 
+def _split_doi(url: Any) -> tuple[str | None, int]:
+    """The DOI a link names, in lower case and without its version, and that version or 0."""
+    doi = _DOI_RE.search(str(url or "").casefold())
+    if doi is None:
+        return None, 0
+    numbered = _DOI_VERSION_RE.fullmatch(doi[1])
+    if numbered is None:
+        return doi[1], 0
+    return numbered[1] or numbered[3], int(numbered[2] or numbered[4])
+
+
 def _doi_work(item: dict[str, Any]) -> tuple[str | None, int]:
     """The DOI of the item's work without a version, and the version, or 0 if it names none.
 
     Some records have the DOI of all versions and link the version they describe.
     """
-
-    def split(url: Any) -> tuple[str | None, int]:
-        doi = _DOI_RE.search(str(url or "").casefold())
-        if doi is None:
-            return None, 0
-        numbered = _DOI_VERSION_RE.fullmatch(doi[1])
-        if numbered is None:
-            return doi[1], 0
-        return numbered[1] or numbered[3], int(numbered[2] or numbered[4])
-
-    work, version = split(item.get("url"))
+    work, version = _split_doi(item.get("url"))
     if work is None:
         return None, 0
-    linked = [split(url) for url in item.get("artifact_urls") or []]
+    linked = [_split_doi(url) for url in item.get("artifact_urls") or []]
     return work, max([version, *(number for name, number in linked if name == work)])
 
 
@@ -434,11 +435,13 @@ def _catalog_text(record: dict[str, Any]) -> str:
 
 
 def _anchor(url: str) -> str | None:
-    """The artifact a link names, also when the link is a DOI of arXiv or Zenodo."""
+    """The artifact a link names. A DOI names a paper or dataset, with all its versions."""
     if match := _ARXIV_DOI_RE.match(url.strip()):
         return f"arxiv:{match.group(1)}"
     if match := _ZENODO_LINK_RE.search(url):
         return f"zenodo:{match.group(1) or match.group(2)}"
+    if work := _split_doi(url)[0]:
+        return f"doi:{work}"
     return artifact_identifier(url)
 
 
@@ -548,11 +551,16 @@ def load_catalog_anchors(
     return anchors
 
 
+def _source_key(item: dict[str, Any]) -> str:
+    """The key of the item's own source record, which no later evidence changes."""
+    return f"radar:{str(item.get('source') or '').casefold()}:{observation_identity(item)}"
+
+
 def _radar_key(item: dict[str, Any]) -> str:
     """The record's key in search results, or its deposit when it has versions."""
     if item.get("record_identity"):
         return f"radar:{item['record_identity']}"
-    return f"radar:{str(item.get('source') or '').casefold()}:{observation_identity(item)}"
+    return _source_key(item)
 
 
 def _first_seen(item: dict[str, Any], snapshot_date: date) -> date:
@@ -593,6 +601,10 @@ class _RadarRecord:
     # The source that gave that time.
     revised_by: str | None
     published_at: str | None
+    # Names the latest event after the source record that showed it. ``key`` can
+    # change when Radar learns later that the record belongs to a Zenodo deposit,
+    # and that must not announce the same event again.
+    event_id: str
 
     @classmethod
     def first(
@@ -614,6 +626,7 @@ class _RadarRecord:
             revised_at=stamp[1] if revised else None,
             revised_by=item.get("source") if revised else None,
             published_at=_earliest_publication(items),
+            event_id=f"{_source_key(item)}:first-seen",
         )
 
     @property
@@ -657,6 +670,9 @@ class _RadarRecord:
             revised = False
         if stamp and revised:
             self.revised_at, self.revised_by = stamp[1], item.get("source")
+            # A new version of a deposit is a source record of its own.
+            event = "first-seen" if version != known else f"updated:{stamp[1]}"
+            self.event_id = f"{_source_key(item)}:{event}"
         if stamp and not older:
             self.stamp = stamp
         self.published_at = _earliest_publication(items, self.published_at)
@@ -936,6 +952,7 @@ def build_topic_radar(
                 "source_id": item.get("source_id"),
                 "url": item.get("url"),
                 "event_kind": item.get("event_kind"),
+                "event_id": record.event_id,
                 "event_date": record.event_date,
                 "published_at": record.published_at,
                 "published_basis": _date_basis(item.get("source"), record.published_at),
@@ -1034,16 +1051,6 @@ def radar_date_text(entry: dict[str, Any], event: str) -> str:
     return f"{value}{_DATE_BASIS_NOTES.get(entry[f'{event}_basis'], '')}"
 
 
-def _radar_guid(entry: dict[str, Any]) -> str:
-    """One GUID per source event, so an unchanged record is never announced twice.
-
-    An update is one event per source revision; anything else is the one event
-    of the record first appearing.
-    """
-    event = f"updated:{entry['revised_at']}" if entry["revised_at"] else "first-seen"
-    return f"{entry['key']}:{event}"
-
-
 def _shown_of_total(section: dict[str, Any]) -> str:
     return f"{section['count']} of {section['total_matching']}"
 
@@ -1112,7 +1119,7 @@ def topic_radar_rss_tree(
         ET.SubElement(item, "title").text = f"[Radar · {freshness_label}] {entry['title']}"
         item_url = entry.get("url") or link
         ET.SubElement(item, "link").text = item_url
-        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = _radar_guid(entry)
+        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = entry["event_id"]
         ET.SubElement(item, "pubDate").text = _rss_date(
             _parse_timestamp(entry["event_date"]) or as_of_dt
         )
