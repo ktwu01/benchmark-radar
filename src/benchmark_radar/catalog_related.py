@@ -81,7 +81,8 @@ VARIANT_RELATION_LABELS: dict[str, str] = {
     "variant:framework_sibling": "same framework",
     "variant:introduced_in": "introduced in the same paper",
     "variant:version_refinement": "revised version",
-    "variant:auto_judge_harness": "evaluation harness",
+    # Names both roles: identity.yml may list either one as `of`.
+    "variant:auto_judge_harness": "benchmark and its harness",
     "variant:version_split": "release window",
     "variant:of": "related variant",
     "variant:related": "related benchmark",

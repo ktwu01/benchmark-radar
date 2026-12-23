@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
+
+import pytest
 
 from benchmark_radar.catalog_identity import load_identity
 from benchmark_radar.catalog_related import (
     RELATED_LIMIT,
+    VARIANT_RELATION_LABELS,
     build_related_map,
     relation_label,
 )
@@ -331,6 +335,47 @@ def test_relation_labels_cover_every_variant_type() -> None:
         assert isinstance(label, str) and label.strip()
         assert "variant:" not in label
         assert "_" not in label
+
+
+def test_dashboard_and_static_pages_use_the_same_relation_labels() -> None:
+    script = Path("site/assets/app.js").read_text(encoding="utf-8")
+    dashboard = dict(re.findall(r'"(variant:\w+)": t\("([^"]+)"\)', script))
+    assert dashboard == VARIANT_RELATION_LABELS
+
+
+@pytest.mark.parametrize("of, key", [("harness", "suite"), ("suite", "harness")])
+def test_a_harness_and_its_benchmark_are_not_swapped(tmp_path: Path, of: str, key: str) -> None:
+    # identity.yml lists Arena-Hard-Auto, the harness, as `of`. A label naming
+    # only the harness called Arena Hard, the benchmark, a harness.
+    records = [
+        _record("opencompass:harness", "harness", "Judge"),
+        _record("opencompass:suite", "suite", "Suite"),
+    ]
+    identity_path = tmp_path / "identity.yml"
+    identity_path.write_text(
+        f"""schema_version: 1
+equivalent: []
+variants:
+  - of: opencompass:{of}
+    key: opencompass:{key}
+    relation: auto_judge_harness
+""",
+        encoding="utf-8",
+    )
+    identity = load_identity(records, identity_path)
+    shard_dir, pages_dir = tmp_path / "shards", tmp_path / "pages"
+    write_shards(records, identity=identity, series=[], observations=[], output_dir=shard_dir)
+    write_benchmark_pages(shard_dir, pages_dir)
+
+    def label_on(slug: str) -> str:
+        page = (pages_dir / slug / "index.html").read_text(encoding="utf-8")
+        return re.search(r'<li class="related-reviewed">.*?<span[^>]*>(.*?)</span>', page).group(1)
+
+    for slug in (of, key):
+        label = label_on(slug)
+        assert ("harness" in label) == ("benchmark" in label), (
+            f"{slug} page names one role: {label}"
+        )
 
 
 def test_trace_reports_stale_shard_related_links(tmp_path: Path) -> None:
