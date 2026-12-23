@@ -893,3 +893,38 @@ def test_gpt_6_3_astra_post_preserves_its_comparison_table():
         "terminal_bench_science",
         "internal_data_science_tasks",
     }
+
+
+def test_gemini_4_hydrogen_card_preserves_its_comparison_table():
+    # Read from the HTML table on Google's Gemini 4 Hydrogen model card.
+    expected = {
+        "terminal_bench": (57.0, 63.9, None),
+        "automationbench": (76.1, 71.8, 60.2),
+        "vending_bench": (14549, 11165, 9107),
+        "mka": (53.4, 52.0, 43.8),
+        "chartography": (66.6, 61.6, 63.2),
+        "hle": (58.8, 53.3, 47.3),
+    }
+    models = ("Gemini 4 Hydrogen", "Claude Sonnet 5.5", "GPT-6.1 Terra")
+    rows = [
+        row
+        for row in load_scores()["results"]
+        if row["source_id"] == "google_gemini_4_hydrogen_model_card"
+    ]
+    assert {(row["benchmark_id"], row["model"]): row["value"] for row in rows} == {
+        (benchmark_id, model): value
+        for benchmark_id, values in expected.items()
+        for model, value in zip(models, values, strict=True)
+        if value is not None
+    }
+    for row in rows:
+        assert row["reported_by"] == (None if row["model"] == "Gemini 4 Hydrogen" else "Google")
+    # SWE-sweep (subtask-weighted reward), Agents' Last Exam (rubric score) and
+    # OSWorld (offline partial score) use other metrics than the declared ones,
+    # and Terminal-Bench Science has no declared metric.
+    assert not {row["benchmark_id"] for row in rows} & {
+        "swe_sweep",
+        "agents_last_exam",
+        "osworld",
+        "terminal_bench_science",
+    }

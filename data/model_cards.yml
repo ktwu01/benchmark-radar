@@ -12098,3 +12098,13 @@ model_cards:
     url: "https://openai.com/index/introducing-gpt-6-3-astra/"
     retrieved_at: 2026-12-23
     benchmarks: [vals_index, aa_intelligence_index, terminal_bench, frontiercode, vals_code_migration, terminal_bench_science, harvey_lab, julius_deepfinance, internal_data_science_tasks]
+
+  - id: google_gemini_4_hydrogen_model_card
+    organization: "Google"
+    model: "Gemini 4 Hydrogen"
+    document_type: model_card
+    published: 2026-11-12
+    url: "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+    retrieved_at: 2026-12-23
+    source_urls: ["https://deepmind.google/models/model-cards/gemini-4-hydrogen/", "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/"]
+    benchmarks: [swe_sweep, terminal_bench, agents_last_exam, automationbench, vending_bench, osworld, mka, chartography, terminal_bench_science, hle]
