@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,7 @@ import pytest
 from benchmark_radar.catalog_identity import load_identity
 from benchmark_radar.catalog_related import (
     RELATED_LIMIT,
+    SUGGESTED_RELATION_LABELS,
     VARIANT_RELATION_LABELS,
     build_related_map,
     relation_label,
@@ -338,44 +340,47 @@ def test_relation_labels_cover_every_variant_type() -> None:
 
 
 def test_dashboard_and_static_pages_use_the_same_relation_labels() -> None:
-    script = Path("site/assets/app.js").read_text(encoding="utf-8")
-    dashboard = dict(re.findall(r'"(variant:\w+)": t\("([^"]+)"\)', script))
-    assert dashboard == VARIANT_RELATION_LABELS
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    labels = {
+        relation: relation_label(relation)
+        for relation in (*VARIANT_RELATION_LABELS, *SUGGESTED_RELATION_LABELS)
+    }
+    subprocess.run(
+        [node, "tests/catalog_score_results_harness.mjs", json.dumps(labels)],
+        check=True,
+        timeout=60,
+    )
 
 
-@pytest.mark.parametrize("of, key", [("harness", "suite"), ("suite", "harness")])
-def test_a_harness_and_its_benchmark_are_not_swapped(tmp_path: Path, of: str, key: str) -> None:
-    # identity.yml lists Arena-Hard-Auto, the harness, as `of`. A label naming
-    # only the harness called Arena Hard, the benchmark, a harness.
+def test_a_variant_keeps_its_direction(tmp_path: Path) -> None:
+    # identity.yml lists Arena-Hard-Auto, the harness, as `of` and Arena Hard,
+    # which it evaluates, as `key`. Only the harness page carries the relation.
     records = [
         _record("opencompass:harness", "harness", "Judge"),
         _record("opencompass:suite", "suite", "Suite"),
     ]
     identity_path = tmp_path / "identity.yml"
     identity_path.write_text(
-        f"""schema_version: 1
+        """schema_version: 1
 equivalent: []
 variants:
-  - of: opencompass:{of}
-    key: opencompass:{key}
+  - of: opencompass:harness
+    key: opencompass:suite
     relation: auto_judge_harness
 """,
         encoding="utf-8",
     )
-    identity = load_identity(records, identity_path)
-    shard_dir, pages_dir = tmp_path / "shards", tmp_path / "pages"
-    write_shards(records, identity=identity, series=[], observations=[], output_dir=shard_dir)
-    write_benchmark_pages(shard_dir, pages_dir)
-
-    def label_on(slug: str) -> str:
-        page = (pages_dir / slug / "index.html").read_text(encoding="utf-8")
-        return re.search(r'<li class="related-reviewed">.*?<span[^>]*>(.*?)</span>', page).group(1)
-
-    for slug in (of, key):
-        label = label_on(slug)
-        assert ("harness" in label) == ("benchmark" in label), (
-            f"{slug} page names one role: {label}"
-        )
+    related = build_related_map(records, load_identity(records, identity_path))
+    links = {
+        key: [(entry["key"], entry["relation"]) for entry in entries]
+        for key, entries in related.items()
+    }
+    assert links == {
+        "opencompass:harness": [("opencompass:suite", "variant:auto_judge_harness")],
+        "opencompass:suite": [("opencompass:harness", "variant:of")],
+    }
 
 
 def test_trace_reports_stale_shard_related_links(tmp_path: Path) -> None:
