@@ -444,6 +444,12 @@ jobs:
               '.assets[] | select(.name == $name and .state == "uploaded") | .[$field]' \
               <<< "$published"
           }
+          # Whether an asset named $1 exists in any state. A live name a failed
+          # upload left half-written ("starter") still blocks the rename, so it
+          # is deleted like a complete one; staged files must still be uploaded.
+          occupied() {
+            jq -e --arg name "$1" 'any(.assets[]; .name == $name)' <<< "$published" >/dev/null
+          }
           staging="$(mktemp -d)"
           # The archive and its checksum are one pair: readers check one against
           # the other, so neither live name changes until every changed file's
@@ -480,7 +486,7 @@ jobs:
             fi
           done
           for name in "${changed[@]}"; do
-            if [[ -n "$(field "$name" apiUrl)" ]]; then
+            if occupied "$name"; then
               gh release delete-asset "$tag" "$name" --repo "$GITHUB_REPOSITORY" --yes
             fi
             for attempt in 1 2 3; do

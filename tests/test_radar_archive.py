@@ -145,6 +145,9 @@ elif args[:2] == ["release", "delete-asset"]:
 elif args[0] == "api" and "PATCH" in args:
     number = args[args.index("PATCH") + 1].rsplit("/", 1)[1]
     name = next(arg[5:] for arg in args if arg.startswith("name="))
+    # GitHub refuses a name another asset already holds, in any state.
+    if any(a["name"] == name and not a["apiUrl"].endswith("/" + number) for a in assets):
+        raise SystemExit("already_exists")
     for asset in assets:
         if asset["apiUrl"].endswith("/" + number):
             asset["name"] = name
@@ -174,7 +177,8 @@ def _publish(tmp_path, *, release_exists, current, fail_upload=None, **faults):
         assets.append(
             {
                 "name": name,
-                "state": "uploaded",
+                # "incomplete": a live asset a failed upload left half-written.
+                "state": "starter" if state == "incomplete" else "uploaded",
                 "digest": digest,
                 "apiUrl": f"https://api.github.com/repos/example/radar/releases/assets/{number}",
             }
@@ -223,6 +227,8 @@ GZ, SUM = "radar.json.gz", "radar.json.gz.sha256"
         (True, {GZ: "same"}, [SUM]),
         (True, {GZ: "same", SUM: "stale"}, [SUM]),
         (True, {SUM: "same"}, [GZ]),
+        # A failed upload left the live archive half-written; it is replaced.
+        (True, {GZ: "incomplete", SUM: "same"}, [GZ]),
     ],
     ids=[
         "first-publish",
@@ -231,6 +237,7 @@ GZ, SUM = "radar.json.gz", "radar.json.gz.sha256"
         "checksum-missing",
         "checksum-stale",
         "archive-missing",
+        "archive-incomplete",
     ],
 )
 def test_the_publish_step_replaces_exactly_the_assets_that_differ(
