@@ -160,7 +160,7 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
                     "id": "gamma",
                     "name": "GammaBench",
                     "summary": "Another benchmark whose paper AlphaBench cited as an eval.",
-                    "publishDate": "2026-07-03",
+                    "publishDate": "2023",
                     "updated": "2026-07-04",
                     "sources": [{"title": "Preprint", "url": "https://arxiv.org/abs/2607.00002"}],
                     "authors": [{"name": "C. Researcher", "affiliations": ["Third U"]}],
@@ -220,6 +220,9 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
         datetime(2026, 7, 4, tzinfo=UTC),
         "activity",
     )
+    # clembench: the source gives only a year.
+    gamma = by_id["benchmarks:gamma"]
+    assert (gamma.published_basis, gamma.published_source_value) == ("activity", "2023")
     # Only the month is known, so its first day is no publication day.
     assert (alpha.published_basis, alpha.published_source_value) == ("month", "2026-07")
 

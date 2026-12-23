@@ -20,7 +20,7 @@ class RadarItem:
     # uploader's value dates the record, "created" when the deposition's
     # created time stands in because that value was in the future or
     # unreadable (#907, #1013). "activity" marks a record whose source gave no
-    # publication date, so its latest activity stands in, and "month" one
+    # publication date, or only a year, so its latest activity stands in, and "month" one
     # whose source gave only the month, so its first day stands in. Other
     # sources leave both unset.
     published_basis: str | None = None

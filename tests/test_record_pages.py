@@ -119,15 +119,17 @@ def test_a_deposit_date_is_not_shown_as_a_plain_publication_date():
 
 def test_a_date_that_is_not_the_publication_day_says_so():
     item = _github("o/r", published_at="2024-03-01T00:00:00+00:00")
-    plain, activity, month = (
+    plain, activity, year, month = (
         page_html("github/o/r", {**item, **basis})
         for basis in (
             {},
             {"published_basis": "activity"},
+            {"published_basis": "activity", "published_source_value": "2023"},
             {"published_basis": "month", "published_source_value": "2024-03"},
         )
     )
-    assert len({plain, activity, month}) == 3
+    assert len({plain, activity, year, month}) == 4
+    assert "2023" in year
     # Only the month is a value the source gave, so only that page states it.
     source_month = re.compile(r"2024-03(?!-)")
     assert [bool(source_month.search(page)) for page in (plain, activity, month)] == [

@@ -294,11 +294,14 @@ def fetch_agent_studies(
                 ),
                 default=None,
             )
-            published_basis = published_value = None
+            published_basis = None
+            published_value = str(row.get("publishDate") or "").strip() or None
             if published is None:
                 published, published_basis = activity, "activity"
-            elif re.fullmatch(r"\d{4}-\d{2}", str(row["publishDate"]).strip()):
-                published_basis, published_value = "month", str(row["publishDate"]).strip()
+            elif re.fullmatch(r"\d{4}-\d{2}", published_value):
+                published_basis = "month"
+            else:
+                published_value = None
             if published is None or activity is None:
                 continue
             source_id = f"{slug}:{record_id}"

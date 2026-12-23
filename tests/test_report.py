@@ -93,16 +93,18 @@ def test_report_labels_a_created_fallback_with_no_source_date():
 
 def test_report_labels_a_date_that_is_not_the_publication_day():
     fields = {"title": "Bench", "published_at": datetime(2024, 3, 1, tzinfo=UTC)}
-    plain, activity, month = (
+    plain, activity, year, month = (
         _published_detail(_record(1, **fields, **basis))
         for basis in (
             {},
             {"published_basis": "activity"},
+            {"published_basis": "activity", "published_source_value": "2023"},
             {"published_basis": "month", "published_source_value": "2024-03"},
         )
     )
 
-    assert len({plain, activity, month}) == 3
+    assert len({plain, activity, year, month}) == 4
+    assert "`2023`" in year
     assert "`2024-03`" in month
     assert "`2024-03`" not in activity
 
