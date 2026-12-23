@@ -1139,7 +1139,7 @@ def topic_radar_rss_tree(
     # go on for some minutes, so an event can be a little later than that.
     built = _parse_timestamp(topic["latest_generated_at"]) or as_of_dt
     events = (_parse_timestamp(entry["event_date"]) for entry in radar_entries)
-    ET.SubElement(channel, "lastBuildDate").text = _rss_date(max(built, *filter(None, events)))
+    ET.SubElement(channel, "lastBuildDate").text = _rss_date(max([built, *filter(None, events)]))
 
     # Emit Radar updates first (recent activity), then Catalog entries (existing benchmarks),
     # clearly labelling layer and freshness on every item.
