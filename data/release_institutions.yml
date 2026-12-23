@@ -21,6 +21,13 @@ papers:
     - Chinese University of Hong Kong, Shenzhen
     - University at Buffalo, State University of New York
     - Nanjing University of Posts and Telecommunications
+  '2512.12772':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W4417452338
+    retrieved_at: '2026-12-23'
+    institutions:
+    - Renmin University of China
+    - Baichuan (China)
   '2603.27343':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7147400221
@@ -71,40 +78,12 @@ papers:
     source_url: null
     retrieved_at: '2026-12-22'
     institutions: []
-  '2609.29142':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214392544
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Hugging Face
-    - East China Normal University
-  '2609.29167':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214390423
-    retrieved_at: '2026-11-05'
-    institutions:
-    - National Payments Corporation of India
   '2609.29892':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2609.29892
     retrieved_at: '2026-12-22'
     institutions:
     - MAI Team, Alibaba Token Hub, Alibaba Group
-  '2609.30192':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214358407
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Virginia Tech
-    - University of Wisconsin–Madison
-    - Dartmouth College
-  '2609.30216':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214327555
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Sun Yat-sen University
-    - Chinese University of Hong Kong
   '2609.31507':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7214617521
@@ -1235,7 +1214,7 @@ papers:
   '2610.38544':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-20'
+    retrieved_at: '2026-12-23'
     institutions: []
   '2610.38568':
     basis: null
@@ -2328,6 +2307,13 @@ papers:
     retrieved_at: '2026-12-21'
     institutions:
     - Mohamed bin Zayed University of Artificial Intelligence
+  '2612.33171':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7253957908
+    retrieved_at: '2026-12-23'
+    institutions:
+    - Tsinghua University
+    - Huazhong University of Science and Technology
   '2612.33569':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.33569
@@ -2335,6 +2321,13 @@ papers:
     institutions:
     - Adobe Research
     - Stanford University
+  '2612.33656':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.33656
+    retrieved_at: '2026-12-23'
+    institutions:
+    - YSDA, Applied AI Institute
+    - GigaCode Research Center
   '2612.33947':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2612.33947
@@ -2352,3 +2345,40 @@ papers:
     - UNC-Chapel Hill
     - UCAS
     - Einsia.AI
+  '2612.34255':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.34255
+    retrieved_at: '2026-12-23'
+    institutions:
+    - Shanghai Jiao Tong University
+    - Zhongguancun Academy
+    - Hunan University
+    - Xi’an Jiaotong University
+    - The Hong Kong University of Science and Technology (Guangzhou)
+    - Institute of Automation, Chinese Academy of Sciences
+    - Shenzhen University
+    - Ant Group
+    - Shanghai Innovation Institute
+  '2612.37373':
+    basis: arxiv_pdf_affiliations
+    source_url: https://arxiv.org/pdf/2612.37373
+    retrieved_at: '2026-12-23'
+    institutions:
+    - National University of Singapore
+  '2612.37516':
+    basis: arxiv_html_affiliations
+    source_url: https://arxiv.org/html/2612.37516
+    retrieved_at: '2026-12-23'
+    institutions:
+    - The Hong Kong Polytechnic University
+    - Nanyang Technological University
+    - The University of Hong Kong
+    - The Chinese University of Hong Kong
+    - University of Aberdeen
+    - Shanghai Innovation Institute
+    - Zhejiang University
+  '2612.37602':
+    basis: null
+    source_url: null
+    retrieved_at: '2026-12-23'
+    institutions: []
