@@ -7,6 +7,7 @@ import threading
 import urllib.parse
 import urllib.request
 from copy import deepcopy
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -3516,25 +3517,33 @@ def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: 
     ]
     created = item("GitHub", "owner/created", event_kind="updated")
     created.published_at = datetime(2023, 5, 1, tzinfo=UTC)
-    items.append(created)
-    write_snapshot(
-        RadarRun(
-            generated_at=observed,
-            since=observed - timedelta(days=1),
-            items=items,
-            health=[SourceHealth(source="arxiv", ok=True, item_count=len(items), method="API")],
-        ),
-        paths.snapshots,
-    )
+    # Seen as a release the day before, so its year stays known after an update.
+    seen = item("GitHub", "owner/seen", event_kind="updated")
+    items += [created, seen]
+    for generated_at, day in (
+        (observed - timedelta(days=1), [replace(seen, event_kind="released")]),
+        (observed, items),
+    ):
+        write_snapshot(
+            RadarRun(
+                generated_at=generated_at,
+                since=generated_at - timedelta(days=1),
+                items=day,
+                health=[SourceHealth(source="arxiv", ok=True, item_count=len(day), method="API")],
+            ),
+            paths.snapshots,
+        )
     service = QueryService(paths)
     payload = service.search("suite", scope="radar", limit=30)
 
     window = payload["coverage_window"]["radar"]
     # The fixture's own GitHub repository and the Crossref paper are from 2026 too.
-    assert window["publication_years"] == {"2020": 1, "2023": 1, "2024": 1, "2025": 2, "2026": 6}
+    assert window["publication_years"] == {"2020": 1, "2023": 1, "2024": 1, "2025": 2, "2026": 7}
     assert window["undated_count"] == 9
     assert window["record_count"] == len(items) + 1
     assert payload["count"] == len(items)
+    [latest] = [row for row in payload["results"] if row["source_id"] == "owner/seen"]
+    assert latest["snapshot_date"] == "2026-08-30"
     # The window describes the searched scope, whatever the filters and limit are.
     narrow = service.search("suite", scope="radar", limit=1, source="Crossref")
     assert narrow["coverage_window"] == payload["coverage_window"]

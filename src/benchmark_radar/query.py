@@ -1334,6 +1334,19 @@ def _leading_year(value: Any) -> str | None:
     return match.group() if match else None
 
 
+def _is_update_only(item: dict[str, Any]) -> bool:
+    """Whether a repository row holds its last update but no creation date.
+
+    Snapshots before 2026-08-27 stored the update alone in ``published_at``. A
+    creation date is known only when a separate ``updated_at`` stands beside it.
+    """
+    return (
+        item.get("event_kind") == "updated"
+        and item.get("source") in {"GitHub", "Hugging Face"}
+        and item.get("updated_at") in {None, item.get("published_at")}
+    )
+
+
 def _radar_publication_year(item: dict[str, Any], corpus_end: str) -> str | None:
     """The year a Radar item was published, or None when its source does not say.
 
@@ -1343,19 +1356,13 @@ def _radar_publication_year(item: dict[str, Any], corpus_end: str) -> str | None
     last update, DataCite the DOI registration, OpenReview the submission's
     creation, and Zenodo sometimes the deposit's creation (#1166). A date the
     Zenodo depositor set counts once the corpus, whose last day is ``corpus_end``,
-    reaches it; "2026" and "2026-12" are compared as a year and a month. An
-    updated repository has a creation date only when a separate ``updated_at``
-    stands beside it: snapshots before 2026-08-27 stored the update alone.
+    reaches it; "2026" and "2026-12" are compared as a year and a month.
     """
     if match := _ARXIV_PAPER_YEAR.search(str(item.get("url") or "")):
         return f"20{match.group(1)}"
     if item.get("source") in {"arXiv", "Kaggle Dataset", "DataCite", "OpenReview"}:
         return None
-    if (
-        item.get("source") in {"GitHub", "Hugging Face"}
-        and item.get("event_kind") == "updated"
-        and item.get("updated_at") in {None, item.get("published_at")}
-    ):
+    if _is_update_only(item):
         return None
     if item.get("published_basis") == "created":
         stated = re.match(
@@ -1692,7 +1699,11 @@ class QueryService:
         return [record for record, _ in self._radar_candidates_with_items()]
 
     def _radar_candidates_with_items(self) -> list[tuple[dict[str, Any], dict[str, Any]]]:
-        """Each Radar record with the snapshot item it was built from."""
+        """Each Radar record with the snapshot item that dates it.
+
+        That is the item the record was built from, or an earlier one when the
+        latest holds only a repository's last update.
+        """
         latest_by_identity: dict[tuple[str, str], tuple[dict[str, Any], dict[str, Any]]] = {}
         # Same filter as the site build (#1232), so a declared copy the web
         # search leaves out is not returned by CLI or HTTP search either.
@@ -1766,7 +1777,9 @@ class QueryService:
                         else {}
                     ),
                 }
-                latest_by_identity[(source, identity)] = (record, item)
+                previous = latest_by_identity.get((source, identity))
+                dated = previous[1] if previous and _is_update_only(item) else item
+                latest_by_identity[(source, identity)] = (record, dated)
         return list(latest_by_identity.values())
 
     def _provenance(self) -> dict[str, Any]:
