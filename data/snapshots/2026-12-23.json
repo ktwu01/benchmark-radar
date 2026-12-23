@@ -135799,5 +135799,187 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "The Hong Kong Polytechnic University",
+          "Nanyang Technological University",
+          "The University of Hong Kong",
+          "The Chinese University of Hong Kong",
+          "University of Aberdeen",
+          "Shanghai Innovation Institute",
+          "Zhejiang University"
+        ],
+        "authors": [
+          "Xingwu Zhang",
+          "Jingyi Zhang",
+          "Yuxi Wei",
+          "Fan Feng",
+          "Duanyang Du",
+          "Changxu Wei",
+          "Zhiyu Zheng",
+          "Dongzhou Cheng",
+          "Xiaojuan Qi",
+          "Jiangning Zhang",
+          "Jiaxing Huang",
+          "Xingwu Zhang, Jingyi Zhang, Yuxi Wei, Fan Feng, Duanyang Du, Changxu Wei, Zhiyu Zheng, Dongzhou Cheng, Xiaojuan Qi, Jiangning Zhang, Jiaxing Huang"
+        ],
+        "blurb": "RUA-Arena is a new robot-agent benchmark that evaluates seven software harnesses—the code, memory, and skills surrounding a model—across three base models, four robots, eight scenes, and 4,410 episodes.",
+        "blurb_zh": "RUA-Arena 是一个新的机器人智能体基准，评估七种软件框架——即围绕模型的代码、记忆和技能——覆盖三种基础模型、四种机器人、八个场景和 4,410 个回合。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-23T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
+        "url": "https://arxiv.org/abs/2612.37516"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Wangyu Feng",
+          "Ziyu Chen",
+          "Zheyuan Yang",
+          "Caiyu Qu",
+          "Justice Ou",
+          "Arman Cohan",
+          "Yilun Zhao"
+        ],
+        "blurb": "AlienLab is a new scientific-discovery benchmark containing 348 visually observed laboratory instances in which one to three real-world laws are replaced by evaluator-known “alien” laws.",
+        "blurb_zh": "AlienLab 是一个新的科学发现基准，包含 348 个通过视觉观察的实验室实例，其中一到三条现实世界定律被评估者已知的“外星”定律取代。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-23T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+        "url": "https://arxiv.org/abs/2612.37602"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Shashank Agnihotri",
+          "João Alves Ribeiro",
+          "Christian Nielsen-Garcia",
+          "Ada Görgün",
+          "Tong Liu",
+          "Mahmoud Al-Zaitoun",
+          "Jiahao Wang",
+          "Zaiqian Chen",
+          "Ruchika Gupta",
+          "Gerard de Melo",
+          "Marco Cipriano",
+          "Jonas Fischer",
+          "Umut Kaan Kavaklı",
+          "Luchao Qi",
+          "Amr Ramadan Aly",
+          "Matthaeus Wolff",
+          "Mohammadreza Salehi",
+          "Kai Wittenmayer",
+          "Gengyuan Zhang",
+          "Mohamed Ashfaq Anwerdeen",
+          "Dhimitrios Duka",
+          "Yimu Wang",
+          "Yilun Liu",
+          "Emad Bahrami",
+          "Rita Torres Sousa",
+          "Andreea Iana",
+          "Lorena Stracke",
+          "Steffen Jung",
+          "Zerui Cheng",
+          "Janis Keuper",
+          "Micah Goldblum",
+          "Margret Keuper",
+          "Ruben Wolff"
+        ],
+        "blurb": "vFedBench is a new image-to-video benchmark in which independent institutions create private test items, record blind pairwise votes and failure checklists, and commit scored items before public randomness selects an audit subset.",
+        "blurb_zh": "vFedBench 是一个新的图像到视频基准，其中各独立机构创建私有测试条目、记录盲测成对投票和失败检查清单，并在公开随机机制选出审计子集之前承诺锁定评分条目。",
+        "categories": [
+          "benchmark",
+          "dataset"
+        ],
+        "published_at": "2026-12-23T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "vFedBench: An Auditable Manipulation-Resistant Leaderboard for Image-to-Video Models",
+        "url": "https://arxiv.org/abs/2612.37224"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Jiajun Wu",
+          "Yuanzhuo Xu",
+          "Jiayu Zhou",
+          "Xiaoguang Niu",
+          "Henry Leung",
+          "Steve Drew",
+          "Jiajun Wu, Yuanzhuo Xu, Jiayu Zhou, Xiaoguang Niu, Henry Leung, Steve Drew"
+        ],
+        "blurb": "LegitOnEdge is a new benchmark for agentic large language models running on edge devices, measuring reliability properties such as slow-tail latency, output stability, and calibration alongside capability.",
+        "blurb_zh": "LegitOnEdge 是一个面向在边缘设备上运行的智能体式大语言模型的新基准，在评估能力的同时，也衡量慢尾延迟、输出稳定性和校准等可靠性属性。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-23T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "LegitOnEdge: A Reliability Benchmark for Agentic LLMs on Edge Devices",
+        "url": "https://arxiv.org/abs/2612.35587"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Yuxi Chen",
+          "Yingrui Wang",
+          "Yan Zhang",
+          "Yuecong Xu",
+          "Yeying Jin",
+          "Yuxi Chen, Yingrui Wang, Yan Zhang, Yuecong Xu, Yeying Jin"
+        ],
+        "blurb": "VAgentX is a new process-aware benchmark for video-generation agents with 150 task specifications and repair cases derived from 30 base films.",
+        "blurb_zh": "VAgentX 是一个新的、具备流程感知能力的视频生成智能体基准，包含 150 个任务规格和修复案例，源自 30 部基础影片。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-23T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "VAgentX: Unifying Video Agent Capabilities and Evaluation",
+        "url": "https://arxiv.org/abs/2612.37373"
+      },
+      {
+        "affiliations": [
+          "Indian Institute of Technology Bhubaneswar"
+        ],
+        "authors": [
+          "Ayan Chatterjee"
+        ],
+        "blurb": "How Much of Agent-Benchmark Progress Is Certifiable?",
+        "blurb_zh": "How Much of Agent-Benchmark Progress Is Certifiable?",
+        "categories": [
+          "benchmark",
+          "agentic"
+        ],
+        "published_at": "2026-12-23T06:33:01+00:00",
+        "source": "DataCite",
+        "title": "How Much of Agent-Benchmark Progress Is Certifiable?",
+        "url": "https://doi.org/10.48550/arxiv.2612.36344"
+      }
+    ],
+    "date": "2026-12-23",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.37516",
+      "https://arxiv.org/abs/2612.37602",
+      "https://arxiv.org/abs/2612.37224"
+    ]
+  },
   "since": "2026-12-21T11:55:19.924829+00:00"
 }
