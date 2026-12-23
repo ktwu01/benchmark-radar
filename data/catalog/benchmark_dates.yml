@@ -1711,6 +1711,20 @@ benchmarks:
       dates or scores are joined by name at runtime.'
     released: '2025-04-03'
     source_url: https://arxiv.org/abs/2504.02605
+  model-reports:openphysics_bench:
+    basis: release_announcement
+    name: OpenPhysics-Bench
+    note: 'The version history dates version 1.0.0 to 1 December 2026; prefer this release to
+      the preprint of 11 December.'
+    released: '2026-12-01'
+    source_url: https://github.com/OpenRSI-Foundation/openphysics-bench/blob/e6f0e43235d7a50a3b9d50a3af171cbd81a8540b/README.md#version-history
+  model-reports:openphysics_bench_lite:
+    basis: release_announcement
+    name: OpenPhysics-Bench Lite
+    note: 'The version history dates version 1.0.0 to 1 December 2026, with the Lite subset; prefer this release to
+      the preprint of 11 December.'
+    released: '2026-12-01'
+    source_url: https://github.com/OpenRSI-Foundation/openphysics-bench/blob/e6f0e43235d7a50a3b9d50a3af171cbd81a8540b/README.md#version-history
   model-reports:phybench:
     basis: paper_first_version
     name: PhyBench
