@@ -32295,7 +32295,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.0.1
-    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; provider-reported, maximum reasoning setting where reported"
+    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32305,7 +32305,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.0.1
-    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; provider-reported, maximum reasoning setting where reported"
+    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32324,7 +32324,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_index
     instrument: vals_index_v2.2
-    protocol: "Vals Index v2.2, sourced from Vals AI; provider-reported, maximum reasoning setting where reported"
+    protocol: "Vals Index v2.2, sourced from Vals AI; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32334,7 +32334,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_index
     instrument: vals_index_v2.2
-    protocol: "Vals Index v2.2, sourced from Vals AI; provider-reported, maximum reasoning setting where reported"
+    protocol: "Vals Index v2.2, sourced from Vals AI; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32353,7 +32353,7 @@ results:
     read_from: html_text
   - benchmark_id: cursor_bench
     instrument: cursor_bench_4.1
-    protocol: "CursorBench 4.1 score, sourced from Cursor; provider-reported, maximum reasoning setting where reported"
+    protocol: "CursorBench 4.1 score, sourced from Cursor; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32372,7 +32372,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
-    protocol: "cheating-adjusted accuracy; official public leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "cheating-adjusted accuracy; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32382,7 +32382,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
-    protocol: "cheating-adjusted accuracy; official public leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "cheating-adjusted accuracy; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32401,7 +32401,7 @@ results:
     read_from: html_text
   - benchmark_id: frontiercode
     instrument: frontiercode_2.0
-    protocol: "main score; official public leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "main score; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32411,7 +32411,7 @@ results:
     read_from: html_text
   - benchmark_id: frontiercode
     instrument: frontiercode_2.0
-    protocol: "main score; official public leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "main score; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32430,7 +32430,7 @@ results:
     read_from: html_text
   - benchmark_id: automationbench
     instrument: automationbench
-    protocol: "official public leaderboard, version not stated; provider-reported, maximum reasoning setting where reported"
+    protocol: "official public leaderboard, version not stated; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32440,7 +32440,7 @@ results:
     read_from: html_text
   - benchmark_id: automationbench
     instrument: automationbench
-    protocol: "official public leaderboard, version not stated; provider-reported, maximum reasoning setting where reported"
+    protocol: "official public leaderboard, version not stated; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32459,7 +32459,7 @@ results:
     read_from: html_text
   - benchmark_id: riemannbench
     instrument: riemannbench
-    protocol: "official public leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32469,7 +32469,7 @@ results:
     read_from: html_text
   - benchmark_id: riemannbench
     instrument: riemannbench
-    protocol: "official public leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32488,7 +32488,7 @@ results:
     read_from: html_text
   - benchmark_id: hle
     instrument: hle_diamond
-    protocol: "HLE-Diamond, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32498,7 +32498,7 @@ results:
     read_from: html_text
   - benchmark_id: hle
     instrument: hle_diamond
-    protocol: "HLE-Diamond, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32517,7 +32517,7 @@ results:
     read_from: html_text
   - benchmark_id: mka
     instrument: mka
-    protocol: "Climb WSR, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32527,7 +32527,7 @@ results:
     read_from: html_text
   - benchmark_id: mka
     instrument: mka
-    protocol: "Climb WSR, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32546,7 +32546,7 @@ results:
     read_from: html_text
   - benchmark_id: chartography
     instrument: chartography
-    protocol: "from Anthropic's system card, as cited by Google; provider-reported, maximum reasoning setting where reported"
+    protocol: "from Anthropic's system card, as cited by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32556,7 +32556,7 @@ results:
     read_from: html_text
   - benchmark_id: chartography
     instrument: chartography
-    protocol: "run by Google without tools, following the Surge public leaderboard setup; provider-reported, maximum reasoning setting where reported"
+    protocol: "run by Google without tools, following the Surge public leaderboard setup; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32575,7 +32575,7 @@ results:
     read_from: html_text
   - benchmark_id: lvbench
     instrument: lvbench
-    protocol: "run by Google, vision only without tools, 600 frames; provider-reported, maximum reasoning setting where reported"
+    protocol: "run by Google, vision only without tools, 600 frames; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32585,7 +32585,7 @@ results:
     read_from: html_text
   - benchmark_id: lvbench
     instrument: lvbench
-    protocol: "run by Google, vision only without tools, 500 frames; provider-reported, maximum reasoning setting where reported"
+    protocol: "run by Google, vision only without tools, 500 frames; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32604,7 +32604,7 @@ results:
     read_from: html_text
   - benchmark_id: graphwalks
     instrument: graphwalks_bfs_256k_1m
-    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; provider-reported, maximum reasoning setting where reported"
+    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32614,7 +32614,7 @@ results:
     read_from: html_text
   - benchmark_id: graphwalks
     instrument: graphwalks_bfs_256k_1m
-    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; provider-reported, maximum reasoning setting where reported"
+    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32633,7 +32633,7 @@ results:
     read_from: html_text
   - benchmark_id: cwe_bench
     instrument: cwe_bench_v2
-    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); provider-reported, maximum reasoning setting where reported"
+    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32643,7 +32643,7 @@ results:
     read_from: html_text
   - benchmark_id: cwe_bench
     instrument: cwe_bench_v2
-    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); provider-reported, maximum reasoning setting where reported"
+    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32662,7 +32662,7 @@ results:
     read_from: html_text
   - benchmark_id: sec_bench_pro
     instrument: sec_bench_pro
-    protocol: "from OpenAI's published system card or technical report, as cited by Google; provider-reported, maximum reasoning setting where reported"
+    protocol: "from OpenAI's published system card or technical report, as cited by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
