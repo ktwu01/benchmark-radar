@@ -32680,7 +32680,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_index
     instrument: vals_index_v2.3
-    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated"
+    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
     model: GPT-6.3 Astra
     organization: OpenAI
     source_id: openai_gpt_6_3_astra_release_post
@@ -32689,7 +32689,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_index
     instrument: vals_index_v2.3
-    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated"
+    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: OpenAI
@@ -32699,7 +32699,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_index
     instrument: vals_index_v2.3
-    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated"
+    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
     model: Claude Fable 5.2
     organization: Anthropic
     reported_by: OpenAI
@@ -32709,7 +32709,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_index
     instrument: vals_index_v2.3
-    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated"
+    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
     model: Gemini 4 Neon
     organization: Google
     reported_by: OpenAI
@@ -32719,7 +32719,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.0.2
-    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated"
+    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
     model: GPT-6.3 Astra
     organization: OpenAI
     source_id: openai_gpt_6_3_astra_release_post
@@ -32728,7 +32728,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.0.2
-    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated"
+    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: OpenAI
@@ -32738,7 +32738,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.0.2
-    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated"
+    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
     model: Claude Fable 5.2
     organization: Anthropic
     reported_by: OpenAI
@@ -32748,7 +32748,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.0.2
-    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated"
+    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
     model: Gemini 4 Neon
     organization: Google
     reported_by: OpenAI
@@ -32758,7 +32758,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
-    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
     model: GPT-6.3 Astra
     organization: OpenAI
     source_id: openai_gpt_6_3_astra_release_post
@@ -32767,7 +32767,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
-    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: OpenAI
@@ -32777,7 +32777,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
-    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
     model: Claude Fable 5.2
     organization: Anthropic
     reported_by: OpenAI
@@ -32787,7 +32787,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
-    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
     model: Gemini 4 Neon
     organization: Google
     reported_by: OpenAI
@@ -32797,7 +32797,7 @@ results:
     read_from: html_text
   - benchmark_id: frontiercode
     instrument: frontiercode_aa_2.0
-    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated"
+    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
     model: GPT-6.3 Astra
     organization: OpenAI
     source_id: openai_gpt_6_3_astra_release_post
@@ -32806,7 +32806,7 @@ results:
     read_from: html_text
   - benchmark_id: frontiercode
     instrument: frontiercode_aa_2.0
-    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated"
+    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: OpenAI
@@ -32816,7 +32816,7 @@ results:
     read_from: html_text
   - benchmark_id: frontiercode
     instrument: frontiercode_aa_2.0
-    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated"
+    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
     model: Claude Fable 5.2
     organization: Anthropic
     reported_by: OpenAI
@@ -32826,7 +32826,7 @@ results:
     read_from: html_text
   - benchmark_id: frontiercode
     instrument: frontiercode_aa_2.0
-    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated"
+    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
     model: Gemini 4 Neon
     organization: Google
     reported_by: OpenAI
@@ -32836,7 +32836,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_code_migration
     instrument: vals_code_migration_v1.1
-    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
     model: GPT-6.3 Astra
     organization: OpenAI
     source_id: openai_gpt_6_3_astra_release_post
@@ -32845,7 +32845,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_code_migration
     instrument: vals_code_migration_v1.1
-    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: OpenAI
@@ -32855,7 +32855,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_code_migration
     instrument: vals_code_migration_v1.1
-    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
     model: Claude Fable 5.2
     organization: Anthropic
     reported_by: OpenAI
@@ -32865,7 +32865,7 @@ results:
     read_from: html_text
   - benchmark_id: vals_code_migration
     instrument: vals_code_migration_v1.1
-    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
     model: Gemini 4 Neon
     organization: Google
     reported_by: OpenAI
@@ -32875,7 +32875,7 @@ results:
     read_from: html_text
   - benchmark_id: harvey_lab
     instrument: harvey_lab_aa_v1.1
-    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
     model: GPT-6.3 Astra
     organization: OpenAI
     source_id: openai_gpt_6_3_astra_release_post
@@ -32884,7 +32884,7 @@ results:
     read_from: html_text
   - benchmark_id: harvey_lab
     instrument: harvey_lab_aa_v1.1
-    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: OpenAI
@@ -32894,7 +32894,7 @@ results:
     read_from: html_text
   - benchmark_id: harvey_lab
     instrument: harvey_lab_aa_v1.1
-    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
     model: Claude Fable 5.2
     organization: Anthropic
     reported_by: OpenAI
@@ -32904,7 +32904,7 @@ results:
     read_from: html_text
   - benchmark_id: harvey_lab
     instrument: harvey_lab_aa_v1.1
-    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated"
+    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
     model: Gemini 4 Neon
     organization: Google
     reported_by: OpenAI
@@ -32914,7 +32914,7 @@ results:
     read_from: html_text
   - benchmark_id: julius_deepfinance
     instrument: julius_deepfinance
-    protocol: "Julius DeepFinance; OpenAI release post table, reasoning setting not stated"
+    protocol: "Julius DeepFinance; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
     model: GPT-6.3 Astra
     organization: OpenAI
     source_id: openai_gpt_6_3_astra_release_post
@@ -32923,7 +32923,7 @@ results:
     read_from: html_text
   - benchmark_id: julius_deepfinance
     instrument: julius_deepfinance
-    protocol: "Julius DeepFinance; OpenAI release post table, reasoning setting not stated"
+    protocol: "Julius DeepFinance; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: OpenAI
@@ -32933,7 +32933,7 @@ results:
     read_from: html_text
   - benchmark_id: julius_deepfinance
     instrument: julius_deepfinance
-    protocol: "Julius DeepFinance; OpenAI release post table, reasoning setting not stated"
+    protocol: "Julius DeepFinance; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
     model: Claude Fable 5.2
     organization: Anthropic
     reported_by: OpenAI
