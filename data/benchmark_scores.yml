@@ -68,6 +68,23 @@
 # document, such as an evaluation partner whose runs the publisher's paper
 # reports. Without it, the document's publisher is credited as the measurer.
 #
+# OPTIONAL METADATA FOR UNCAPPED BENCHMARKS & CODING AGENTS (issue #1753)
+#
+# Per-benchmark entries under `benchmarks:` may optionally declare:
+# - `ceiling`: `capped` or `uncapped` (distinguishes bounded scales from
+#   open-ended speedup/score metrics; `uncapped` cannot be combined with
+#   `max_score` or `unit: percent`).
+# - `baseline_value`: finite numeric reference baseline (e.g., 1000 for a
+#   human-PR baseline).
+#
+# Individual score rows under `results:` may optionally declare structured
+# coding-agent confounders alongside `protocol`:
+# - `harness`: agent scaffold / CLI name (e.g., `claude-code`, `codex-cli`).
+# - `effort`: reported reasoning/effort tier (e.g., `max`, `xhigh`).
+# - `turn_budget`: positive integer turn cap when reported.
+# - `cost_usd`: non-negative finite mean cost in USD when reported.
+# `protocol` remains the strict comparability class.
+#
 # A NOTE ON PRECISION
 #
 # GPQA Diamond has 198 items, so single-run accuracy can only land on multiples

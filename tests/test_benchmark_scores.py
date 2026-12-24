@@ -807,3 +807,115 @@ def test_phi_4_unknown_comparison_setups_do_not_form_a_shared_series():
         assert all(group["point_count"] == 1 for group in series)
         assert all(group["organization_count"] == 1 for group in series)
         assert not any(group["connectable"] for group in series)
+
+
+def test_uncapped_ceiling_baseline_and_coding_agent_fields_propagate(tmp_path):
+    # Optional metadata for uncapped benchmarks and coding-agent confounders
+    # travels through score_progression and normalize_reports without altering
+    # the strict (instrument, protocol) comparability join rule.
+    document = minimal_scores(
+        results=[
+            result(
+                model="Agent A",
+                reported_at="2026-10-01",
+                value=1853.5,
+                protocol="bare-metal, 100 turns",
+                harness="codex-cli",
+                effort="xhigh",
+                turn_budget=100,
+                cost_usd=12.7,
+            ),
+            result(
+                model="Agent B",
+                reported_at="2026-10-15",
+                value=1956.6,
+                protocol="bare-metal, 100 turns",
+                harness="claude-code",
+                effort="max",
+                turn_budget=100,
+                cost_usd=0,
+            ),
+        ]
+    )
+    document["benchmarks"][0].update(
+        metric="uncapped_speedup_score",
+        unit="score",
+        ceiling="uncapped",
+        baseline_value=1000,
+    )
+    scores = load_scores(write_scores(tmp_path, document))
+    track = score_progression(scores)["benchmarks"]["alpha"]
+    assert track["ceiling"] == "uncapped"
+    assert track["baseline_value"] == 1000.0
+    assert track["saturation"]["headroom"] is None
+    # Both rows share (instrument, protocol) even with different harnesses,
+    # proving protocol remains the sole comparability key.
+    assert len(track["series"]) == 1
+    assert track["series"][0]["connectable"] is True
+    first_obs = track["observations"][0]
+    assert first_obs["harness"] == "codex-cli"
+    assert first_obs["effort"] == "xhigh"
+    assert first_obs["turn_budget"] == 100
+    assert first_obs["cost_usd"] == 12.7
+    assert track["observations"][1]["cost_usd"] == 0.0
+
+    from benchmark_radar.catalog_reports import normalize_reports
+
+    registry = {
+        "benchmarks": [{"id": "alpha", "name": "Alpha", "domain": "coding", "caveat": "Fixture"}],
+        "model_cards": [],
+        "source_documents": [external_source(id="card_one")],
+    }
+    normalized = normalize_reports(registry, scores)
+    series = normalized["score_series"][0]
+    assert series["ceiling"] == "uncapped"
+    assert series["baseline_value"] == 1000.0
+    obs_by_model = {row["model_name"]: row for row in normalized["score_observations"]}
+    assert obs_by_model["Agent A"]["harness"] == "codex-cli"
+    assert obs_by_model["Agent A"]["effort"] == "xhigh"
+    assert obs_by_model["Agent A"]["turn_budget"] == 100
+    assert obs_by_model["Agent A"]["cost_usd"] == 12.7
+
+
+@pytest.mark.parametrize(
+    "benchmark_patch,pattern",
+    [
+        ({"unit": "score", "ceiling": "open"}, "ceiling must be one of"),
+        ({"unit": "score", "max_score": 100, "ceiling": "uncapped"}, "alongside max_score"),
+        ({"unit": "percent", "ceiling": "uncapped"}, "percent unit"),
+        ({"unit": "score", "baseline_value": True}, "baseline_value must be a finite number"),
+        (
+            {"unit": "score", "baseline_value": float("nan")},
+            "baseline_value must be a finite number",
+        ),
+        ({"unit": "percent", "baseline_value": 105}, "outside 0-100"),
+        ({"unit": "score", "min_score": 0, "max_score": 10, "baseline_value": 11}, "exceeds"),
+        ({"unit": "score", "min_score": 0, "max_score": 10, "baseline_value": -1}, "below"),
+    ],
+)
+def test_invalid_ceiling_or_baseline_value_is_rejected(tmp_path, benchmark_patch, pattern):
+    document = minimal_scores(results=[result(value=5.0)])
+    document["benchmarks"][0].update(benchmark_patch)
+    with pytest.raises(BenchmarkScoreError, match=pattern):
+        load_scores(write_scores(tmp_path, document))
+
+
+@pytest.mark.parametrize(
+    "row_patch,pattern",
+    [
+        ({"harness": "   "}, "harness must be a non-empty string"),
+        ({"harness": 123}, "harness must be a non-empty string"),
+        ({"effort": ""}, "effort must be a non-empty string"),
+        ({"turn_budget": 0}, "turn_budget must be a positive integer"),
+        ({"turn_budget": -5}, "turn_budget must be a positive integer"),
+        ({"turn_budget": True}, "turn_budget must be a positive integer"),
+        ({"turn_budget": 10.5}, "turn_budget must be a positive integer"),
+        ({"cost_usd": -0.1}, "cost_usd must be a non-negative finite number"),
+        ({"cost_usd": True}, "cost_usd must be a non-negative finite number"),
+        ({"cost_usd": float("inf")}, "cost_usd must be a non-negative finite number"),
+    ],
+)
+def test_invalid_coding_agent_row_fields_are_rejected(tmp_path, row_patch, pattern):
+    document = minimal_scores(results=[result(**row_patch)])
+    with pytest.raises(BenchmarkScoreError, match=pattern):
+        load_scores(write_scores(tmp_path, document))
