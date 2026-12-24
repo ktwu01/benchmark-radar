@@ -12074,3 +12074,19 @@ model_cards:
     retrieved_at: 2026-12-23
     source_urls: ["https://deepmind.google/models/model-cards/gemini-4-neon/", "https://deepmind.google/models/evals-methodology/gemini-4-neon/"]
     benchmarks: [aa_intelligence_index, vals_index, cursor_bench, terminal_bench, frontiercode, swe_sweep, automationbench, agents_last_exam, riemannbench, terminal_bench_science, hle, mka, chartography, lvbench, graphwalks, cwe_bench, sec_bench_pro, webexploitbench]
+
+  # Anthropic, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6" (published
+  # 2026-12-21). One post covers both models. Its benchmark table has three tabs
+  # (latest models, Opus lineage, Sonnet lineage); every value is in the page's
+  # HTML. Terminal-Bench-Science 0.1, Harvey LAB 2.0 (Elo), BenchCAD 2.1 and CVE
+  # Rediscovery are reported but carry no score rows: see benchmark_scores.yml.
+  # A row for an unnamed "Internal benchmark" (computational materials science)
+  # is not registered.
+  - id: anthropic_claude_opus_5_6_sonnet_5_6_release_post
+    organization: "Anthropic"
+    model: "Claude Opus 5.6 / Claude Sonnet 5.6"
+    document_type: release_post
+    published: 2026-12-21
+    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    retrieved_at: 2026-12-23
+    benchmarks: [frontiercode, terminal_bench, terminal_bench_science, harvey_lab, aa_intelligence_index, automationbench, healthbench_professional, benchcad, robodojo_sim, cve_rediscovery]
