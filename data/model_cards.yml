@@ -5404,8 +5404,8 @@ benchmarks:
       42 bimanual tasks on an ARX X5 in Isaac Sim, 50 episodes each. The
       paper's headline averages its five capability dimensions, and verified
       leaderboard entries need three random seeds, hidden layouts and a released
-      checkpoint. Anthropic's internal-harness numbers for frontier LLMs
-      (27.6-64.9%) state none of these and sit far above the paper's best robot
+      checkpoint. Frontier labs' numbers for LLMs, such as Anthropic's from its
+      own harness, state none of these and sit far above the paper's best robot
       policy (8.80% success), so check harness, task subset and seeds before
       comparing two numbers.
 
