@@ -32919,7 +32919,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.1
-    protocol: "AA Intelligence Index v5.1; highest effort setting where reported"
+    protocol: "AA Intelligence Index v5.1, sourced from Artificial Analysis; highest effort setting where reported"
     model: Claude Opus 5.6
     organization: Anthropic
     source_id: anthropic_claude_opus_5_6_sonnet_5_6_release_post
@@ -32928,7 +32928,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.1
-    protocol: "AA Intelligence Index v5.1; highest effort setting where reported"
+    protocol: "AA Intelligence Index v5.1, sourced from Artificial Analysis; highest effort setting where reported"
     model: Claude Sonnet 5.6
     organization: Anthropic
     source_id: anthropic_claude_opus_5_6_sonnet_5_6_release_post
@@ -32937,7 +32937,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.1
-    protocol: "AA Intelligence Index v5.1; highest effort setting where reported"
+    protocol: "AA Intelligence Index v5.1, sourced from Artificial Analysis; highest effort setting where reported"
     model: Claude Opus 5.5
     organization: Anthropic
     source_id: anthropic_claude_opus_5_6_sonnet_5_6_release_post
@@ -32946,7 +32946,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.1
-    protocol: "AA Intelligence Index v5.1; highest effort setting where reported"
+    protocol: "AA Intelligence Index v5.1, sourced from Artificial Analysis; highest effort setting where reported"
     model: Claude Sonnet 5.5
     organization: Anthropic
     source_id: anthropic_claude_opus_5_6_sonnet_5_6_release_post
@@ -32955,7 +32955,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.1
-    protocol: "AA Intelligence Index v5.1; highest effort setting where reported"
+    protocol: "AA Intelligence Index v5.1, sourced from Artificial Analysis; highest effort setting where reported"
     model: Claude Fable 5.2
     organization: Anthropic
     source_id: anthropic_claude_opus_5_6_sonnet_5_6_release_post
@@ -32964,7 +32964,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.1
-    protocol: "AA Intelligence Index v5.1; highest effort setting where reported"
+    protocol: "AA Intelligence Index v5.1, sourced from Artificial Analysis; highest effort setting where reported"
     model: GPT-6.3 Astra
     organization: OpenAI
     reported_by: Anthropic
@@ -32974,7 +32974,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.1
-    protocol: "AA Intelligence Index v5.1; highest effort setting where reported"
+    protocol: "AA Intelligence Index v5.1, sourced from Artificial Analysis; highest effort setting where reported"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Anthropic
@@ -32984,7 +32984,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.1
-    protocol: "AA Intelligence Index v5.1; highest effort setting where reported"
+    protocol: "AA Intelligence Index v5.1, sourced from Artificial Analysis; highest effort setting where reported"
     model: Gemini 4 Neon
     organization: Google
     reported_by: Anthropic
@@ -32994,7 +32994,7 @@ results:
     read_from: html_text
   - benchmark_id: aa_intelligence_index
     instrument: aa_intelligence_index_v5.1
-    protocol: "AA Intelligence Index v5.1; highest effort setting where reported"
+    protocol: "AA Intelligence Index v5.1, sourced from Artificial Analysis; highest effort setting where reported"
     model: Gemini Helium
     organization: Google
     reported_by: Anthropic
