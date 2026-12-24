@@ -134752,5 +134752,156 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Fidian Team",
+          "Ahmad Beirami",
+          "Mert Cemri",
+          "Hubert Chen",
+          "I-Ju Lin",
+          "Ali Parandeh",
+          "Reza Pourabolghasem",
+          "Mike Watts"
+        ],
+        "blurb": "The new Goodhart Mirage study audits the official graders of 20 agent benchmarks using roughly 50,000 model runs and an expert-reviewed reference grader.",
+        "blurb_zh": "新的 Goodhart Mirage 研究使用约 50,000 次模型运行和一个经专家审查的参考评分器，对 20 个智能体基准的官方评分器进行了审计。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-24T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+        "url": "https://arxiv.org/abs/2612.39507"
+      },
+      {
+        "affiliations": [
+          "University of California, Santa Barbara",
+          "University of California, Los Angeles",
+          "Fuzzland; University of California, Berkeley",
+          "University of California, San Diego"
+        ],
+        "authors": [
+          "Hongbo Wen",
+          "Ying Li",
+          "Hanzhi Liu",
+          "Chaofan Shou",
+          "Yanju Chen",
+          "Yuan Tian",
+          "Yu Feng"
+        ],
+        "blurb": "The newly released SEMIA artifact evaluates static security analysis for agent skills—packages of instructions and scripts that extend an agent—without requiring evaluators to execute risky code.",
+        "blurb_zh": "新发布的 SEMIA 工件对智能体技能进行静态安全分析评估；这些技能是用于扩展智能体的指令和脚本包，并且评估者无需执行有风险的代码。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-24T06:27:15+00:00",
+        "source": "DataCite",
+        "title": "SEMIA: Interpretable Security Analysis of Agent Skills (ICSE 2027 Artifact and Benchmark Suite)",
+        "url": "https://doi.org/10.5281/zenodo.25590899"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Authors Anonymous"
+        ],
+        "blurb": "The new Outdated Agent Skills artifacts separate skill staleness from general coding-agent ability.",
+        "blurb_zh": "新发布的 Outdated Agent Skills 工件将技能陈旧问题与编码智能体的一般能力区分开来。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-23T23:04:54+00:00",
+        "source": "DataCite",
+        "title": "Dataset and Benchmark Artifacts for \"Outdated Agent Skills: How Common, and Do They Matter?\"",
+        "url": "https://doi.org/10.5281/zenodo.25582835"
+      },
+      {
+        "affiliations": [
+          "NAVER CLOUD AI",
+          "Yonsei University",
+          "Korea University"
+        ],
+        "authors": [
+          "Jihyuk Byun",
+          "Jungmyung Wi",
+          "Geewook Kim"
+        ],
+        "blurb": "The newly released H2WA benchmark tests whether web agents follow an operator’s policy when helping one user could harm others.",
+        "blurb_zh": "新发布的 H2WA 基准测试网络智能体在帮助一名用户可能伤害他人时，是否会遵循运营方的策略。",
+        "categories": [
+          "benchmark",
+          "agentic"
+        ],
+        "published_at": "2026-12-24T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+        "url": "https://arxiv.org/abs/2612.39754"
+      },
+      {
+        "affiliations": [
+          "Argonne National Laboratory, Lemont, IL, USA"
+        ],
+        "authors": [
+          "Haochen Pan",
+          "Ryan Chard",
+          "Song Young Oh",
+          "Suman Raj",
+          "Hai Duc Nguyen",
+          "Kyle Chard",
+          "Ian Foster"
+        ],
+        "blurb": "The new Workflow Failure Bench in RushHour evaluates repairs to high-performance computing workflows beyond whether the job eventually finishes.",
+        "blurb_zh": "RushHour 中新的 Workflow Failure Bench 评估对高性能计算工作流的修复，而不只看作业最终是否完成。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-24T05:47:35+00:00",
+        "source": "DataCite",
+        "title": "RushHour: A Recovery Framework and Correctness Benchmark for LLM-Based Repair of HPC Workflows",
+        "url": "https://doi.org/10.48550/arxiv.2612.38027"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Snehasis Mukhopadhyay",
+          "Basil Labib",
+          "Sai Sasank Y",
+          "Jayat Joshi",
+          "Varun Agrawal"
+        ],
+        "blurb": "The newly released HawthorneBench tests whether telling an agent that it is under evaluation changes its behavior.",
+        "blurb_zh": "新发布的 HawthorneBench 测试告知智能体其正在接受评估是否会改变它的行为。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-24T06:09:20+00:00",
+        "source": "DataCite",
+        "title": "HawthorneBench: A Multi-Agent Adversarial Benchmark for Measuring the Hawthorne Effect in LLMs",
+        "url": "https://doi.org/10.48550/arxiv.2612.38990"
+      }
+    ],
+    "date": "2026-12-24",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.39507",
+      "https://doi.org/10.5281/zenodo.25590899",
+      "https://doi.org/10.5281/zenodo.25582835"
+    ]
+  },
   "since": "2026-12-22T12:00:24.555636+00:00"
 }
