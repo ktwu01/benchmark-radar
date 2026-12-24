@@ -1,0 +1,59 @@
+{
+  "url": "https://x.com/ClorisSignal/status/2135966853952569609",
+  "article_url": "https://x.com/i/article/2135894739916619776",
+  "author": "Cloris 🌱",
+  "handle": "ClorisSignal",
+  "bio": "Silicon Valley AI researcher & data scientist 🌱\nDecoding AI through data, strategy & humanity.\n「Cloris说AI」. Agent Eval. 科创现场洞察.\nBuild. Invest. Connect.",
+  "posted_at": "Thu Dec 24 05:12:36 +0000 2026",
+  "captured_at": "2026-12-24 (CT), via api.fxtwitter.com article blocks",
+  "kind": "article",
+  "links": [
+    "https://x.com/i/article/2135894739916619776"
+  ],
+  "quoted_posts": [],
+  "images": [
+    {
+      "original_url": "https://pbs.twimg.com/media/HaRK0lgaYAAo0z8.jpg",
+      "file": "01-2135914390562168832.jpg",
+      "sha256": "53d4a330e07a1a8250d8ccaa5510d19b4eb684773728aebd8e6d48669c0a5a50",
+      "width": 2400,
+      "height": 2018
+    },
+    {
+      "original_url": "https://pbs.twimg.com/media/HaRvhskbsAAUysq.jpg",
+      "file": "02-2135954747970793472.jpg",
+      "sha256": "fc6d8540fe9d955414c30814a3dbf916adca6b20edd166f0627bfa7cafaec562",
+      "width": 2400,
+      "height": 1843
+    },
+    {
+      "original_url": "https://pbs.twimg.com/media/HaRvft_bMAAHLQx.jpg",
+      "file": "03-2135954713992704000.jpg",
+      "sha256": "80c1c628c5f2a80942a709bb0bb9d46d7b4e665a6f57e5f8f64009cf63b99f01",
+      "width": 2400,
+      "height": 2118
+    },
+    {
+      "original_url": "https://pbs.twimg.com/media/HaRvjqeaYAANscc.jpg",
+      "file": "04-2135954781768409088.jpg",
+      "sha256": "111dbf16b010d98e040c541e4e3cf88fbc7c201f82dc0c0e7f3e0e849b2c2483",
+      "width": 2400,
+      "height": 1683
+    },
+    {
+      "original_url": "https://pbs.twimg.com/media/HaRvY6ubYAAJ2wx.jpg",
+      "file": "05-2135954597151989760.jpg",
+      "sha256": "05d10c2ec5e27632cd59592bf99316be8fd0132fe26f18dc970b1c47746116b5",
+      "width": 2400,
+      "height": 2198
+    },
+    {
+      "original_url": "https://pbs.twimg.com/media/HaRva4FaIAEIRz3.jpg",
+      "file": "06-2135954630802808833.jpg",
+      "sha256": "b7a7f9c34845360d7c158b8c3b729aef9cc9b46930f4bf1fb70b378e81c89b25",
+      "width": 2400,
+      "height": 1855
+    }
+  ],
+  "note": "Article text read in full from fxtwitter article content blocks (not signed-in Chrome). Images are inline figures not in the block text."
+}
