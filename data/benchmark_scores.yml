@@ -318,6 +318,11 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: robodojo_sim
+    metric: average success rate
+    direction: higher_is_better
+    unit: percent
+
   - benchmark_id: hmmt
     metric: accuracy
     direction: higher_is_better
@@ -32669,4 +32674,58 @@ results:
     source_id: google_gemini_4_neon_model_card
     reported_at: 2026-11-18
     value: 88.3
+    read_from: html_text
+
+  # Anthropic, "Introducing Claude Fable 5.2 and Claude Mythos 5.2" (2026-11-09):
+  # benchmark table row "RoboDojo Sim" and the "RoboDojo (average)" chart, whose
+  # values are in the page's HTML. Footnote: "RoboDojo Sim shows the
+  # highest-available effort and was run internally." Anthropic ran every model,
+  # including the GPT-6 Astra and Gemini 4 Argon rows ("our run"), on its own
+  # harness. The page states no seed count, episode count or task subset.
+  - benchmark_id: robodojo_sim
+    instrument: robodojo_sim
+    protocol: "Anthropic internal harness, Max effort, safeguards on; average success rate"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    source_id: jw_anthropic_claude_fable_5_2_claude_mythos_5_2
+    reported_at: 2026-11-09
+    value: 64.9
+    read_from: html_text
+  - benchmark_id: robodojo_sim
+    instrument: robodojo_sim
+    protocol: "Anthropic internal harness, Max effort, safeguards on; average success rate"
+    model: Claude Fable 5.1
+    organization: Anthropic
+    source_id: jw_anthropic_claude_fable_5_2_claude_mythos_5_2
+    reported_at: 2026-11-09
+    value: 27.6
+    read_from: html_text
+  - benchmark_id: robodojo_sim
+    instrument: robodojo_sim
+    protocol: "Anthropic internal harness, Max effort, safeguards on; average success rate"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: jw_anthropic_claude_fable_5_2_claude_mythos_5_2
+    reported_at: 2026-11-09
+    value: 39.4
+    read_from: html_text
+  - benchmark_id: robodojo_sim
+    instrument: robodojo_sim
+    protocol: "Anthropic internal harness, Max effort; average success rate"
+    model: GPT-6 Astra
+    organization: OpenAI
+    reported_by: Anthropic
+    source_id: jw_anthropic_claude_fable_5_2_claude_mythos_5_2
+    reported_at: 2026-11-09
+    value: 29.8
+    read_from: html_text
+  - benchmark_id: robodojo_sim
+    instrument: robodojo_sim
+    protocol: "Anthropic internal harness, High effort; average success rate"
+    model: Gemini 4 Argon
+    organization: Google
+    reported_by: Anthropic
+    source_id: jw_anthropic_claude_fable_5_2_claude_mythos_5_2
+    reported_at: 2026-11-09
+    value: 34.2
     read_from: html_text
