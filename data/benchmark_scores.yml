@@ -32952,7 +32952,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
-    protocol: "cheating-adjusted accuracy; official public leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "cheating-adjusted accuracy; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
     model: Claude Sonnet 5.5
     organization: Anthropic
     reported_by: Google
@@ -32971,7 +32971,7 @@ results:
     read_from: html_text
   - benchmark_id: automationbench
     instrument: automationbench_aa
-    protocol: "AutomationBench-AA, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "AutomationBench-AA, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
     model: Claude Sonnet 5.5
     organization: Anthropic
     reported_by: Google
@@ -32981,7 +32981,7 @@ results:
     read_from: html_text
   - benchmark_id: automationbench
     instrument: automationbench_aa
-    protocol: "AutomationBench-AA, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "AutomationBench-AA, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
     model: GPT-6.1 Terra
     organization: OpenAI
     reported_by: Google
@@ -33000,7 +33000,7 @@ results:
     read_from: html_text
   - benchmark_id: vending_bench
     instrument: vending_bench_2
-    protocol: "bank balance in USD, Andon Labs official public leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "bank balance in USD, Andon Labs official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
     model: Claude Sonnet 5.5
     organization: Anthropic
     reported_by: Google
@@ -33010,7 +33010,7 @@ results:
     read_from: html_text
   - benchmark_id: vending_bench
     instrument: vending_bench_2
-    protocol: "bank balance in USD, Andon Labs official public leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "bank balance in USD, Andon Labs official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
     model: GPT-6.1 Terra
     organization: OpenAI
     reported_by: Google
@@ -33029,7 +33029,7 @@ results:
     read_from: html_text
   - benchmark_id: mka
     instrument: mka
-    protocol: "Climb WSR, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
     model: Claude Sonnet 5.5
     organization: Anthropic
     reported_by: Google
@@ -33039,7 +33039,7 @@ results:
     read_from: html_text
   - benchmark_id: mka
     instrument: mka
-    protocol: "Climb WSR, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
     model: GPT-6.1 Terra
     organization: OpenAI
     reported_by: Google
@@ -33058,7 +33058,7 @@ results:
     read_from: html_text
   - benchmark_id: chartography
     instrument: chartography
-    protocol: "from Anthropic's system card, as cited by Google; provider-reported, maximum reasoning setting where reported"
+    protocol: "from Anthropic's system card, as cited by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
     model: Claude Sonnet 5.5
     organization: Anthropic
     reported_by: Google
@@ -33068,7 +33068,7 @@ results:
     read_from: html_text
   - benchmark_id: chartography
     instrument: chartography
-    protocol: "run by Google without tools, following the Surge public leaderboard setup; provider-reported, maximum reasoning setting where reported"
+    protocol: "run by Google without tools, following the Surge public leaderboard setup; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
     model: GPT-6.1 Terra
     organization: OpenAI
     reported_by: Google
@@ -33087,7 +33087,7 @@ results:
     read_from: html_text
   - benchmark_id: hle
     instrument: hle_diamond
-    protocol: "HLE-Diamond, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
     model: Claude Sonnet 5.5
     organization: Anthropic
     reported_by: Google
@@ -33097,7 +33097,7 @@ results:
     read_from: html_text
   - benchmark_id: hle
     instrument: hle_diamond
-    protocol: "HLE-Diamond, Artificial Analysis leaderboard; provider-reported, maximum reasoning setting where reported"
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
     model: GPT-6.1 Terra
     organization: OpenAI
     reported_by: Google
