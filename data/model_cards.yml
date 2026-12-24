@@ -12090,3 +12090,19 @@ model_cards:
     url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
     retrieved_at: 2026-12-23
     benchmarks: [frontiercode, terminal_bench, terminal_bench_science, harvey_lab, aa_intelligence_index, automationbench, healthbench_professional, benchcad, robodojo_sim, cve_rediscovery]
+
+  # Qwen's Hugging Face model card for Qwen4-35B-A3B. `published` is the
+  # repository's initial commit (2026-12-03); the README itself carries no
+  # publication date. Every score is in one image (score.png, 5400x3600), read
+  # at full resolution. AA-Briefcase v1.1 is reported as Elo and has no declared
+  # metric, so it carries no rows. Work360 (Qwen's internal benchmark) and
+  # VideoIndex are reported but not registered: neither has a public definition
+  # that could be checked.
+  - id: qwen4_35b_a3b_model_card
+    organization: "Qwen"
+    model: "Qwen4-35B-A3B"
+    document_type: model_card
+    published: 2026-12-03
+    url: "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    retrieved_at: 2026-12-23
+    benchmarks: [deepswe, terminal_bench, frontiercode, nl2repo, apex_agents, aa_briefcase, automationbench, healthbench_professional, gpqa_diamond, chartography]

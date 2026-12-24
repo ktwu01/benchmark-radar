@@ -33227,3 +33227,345 @@ results:
     reported_at: 2026-12-21
     value: 44.2
     read_from: html_text
+
+  # Qwen4-35B-A3B model card (Hugging Face, 2026-12-03): the benchmark image
+  # score.png, read at full resolution. Columns are Qwen4-35B-A3B, Qwen3.8-Flash-Next,
+  # Qwen3.8-27B and Inkling2 Mini (recorded under the registry's "Inkling 2 Mini").
+  # Card notes: Terminal Bench 4.1, FrontierCode-AA 2.0, AA-Briefcase v1.1 and
+  # AutomationBench-AA are "cited from Artificial Analysis"; APEX-Agents v1.1 is
+  # "cited from the Mercor leaderboard"; Chartography used min_pixels 4096x32x32
+  # for Qwen's models. FrontierCode-AA and AutomationBench-AA keep their own
+  # instruments because the card names them as Artificial Analysis variants.
+  - benchmark_id: deepswe
+    instrument: deepswe_v1.1
+    protocol: "DeepSWE v1.1; settings not stated"
+    model: Qwen4-35B-A3B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 61.8
+    read_from: table_image
+  - benchmark_id: deepswe
+    instrument: deepswe_v1.1
+    protocol: "DeepSWE v1.1; settings not stated"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 58.7
+    read_from: table_image
+  - benchmark_id: deepswe
+    instrument: deepswe_v1.1
+    protocol: "DeepSWE v1.1; settings not stated"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 42.2
+    read_from: table_image
+  - benchmark_id: deepswe
+    instrument: deepswe_v1.1
+    protocol: "DeepSWE v1.1; settings not stated"
+    model: Inkling 2 Mini
+    organization: Thinking Machines Lab
+    reported_by: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 48.2
+    read_from: table_image
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "Terminal Bench 4.1, cited from Artificial Analysis"
+    model: Qwen4-35B-A3B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 21.2
+    read_from: table_image
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "Terminal Bench 4.1, cited from Artificial Analysis"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 24.2
+    read_from: table_image
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "Terminal Bench 4.1, cited from Artificial Analysis"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 5.6
+    read_from: table_image
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "Terminal Bench 4.1, cited from Artificial Analysis"
+    model: Inkling 2 Mini
+    organization: Thinking Machines Lab
+    reported_by: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 5.6
+    read_from: table_image
+  - benchmark_id: frontiercode
+    instrument: frontiercode_aa_2.0
+    protocol: "FrontierCode-AA 2.0, cited from Artificial Analysis"
+    model: Qwen4-35B-A3B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 16.1
+    read_from: table_image
+  - benchmark_id: frontiercode
+    instrument: frontiercode_aa_2.0
+    protocol: "FrontierCode-AA 2.0, cited from Artificial Analysis"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 27.1
+    read_from: table_image
+  - benchmark_id: frontiercode
+    instrument: frontiercode_aa_2.0
+    protocol: "FrontierCode-AA 2.0, cited from Artificial Analysis"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 14.9
+    read_from: table_image
+  - benchmark_id: frontiercode
+    instrument: frontiercode_aa_2.0
+    protocol: "FrontierCode-AA 2.0, cited from Artificial Analysis"
+    model: Inkling 2 Mini
+    organization: Thinking Machines Lab
+    reported_by: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 15.1
+    read_from: table_image
+  - benchmark_id: nl2repo
+    instrument: nl2repo
+    protocol: "NL2Repo; settings not stated"
+    model: Qwen4-35B-A3B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 51.7
+    read_from: table_image
+  - benchmark_id: nl2repo
+    instrument: nl2repo
+    protocol: "NL2Repo; settings not stated"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 48.1
+    read_from: table_image
+  - benchmark_id: nl2repo
+    instrument: nl2repo
+    protocol: "NL2Repo; settings not stated"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 42.3
+    read_from: table_image
+  - benchmark_id: nl2repo
+    instrument: nl2repo
+    protocol: "NL2Repo; settings not stated"
+    model: Inkling 2 Mini
+    organization: Thinking Machines Lab
+    reported_by: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 41.8
+    read_from: table_image
+  - benchmark_id: apex_agents
+    instrument: apex_agents_v1.1
+    protocol: "APEX Agents v1.1, cited from the Mercor leaderboard"
+    model: Qwen4-35B-A3B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 59.0
+    read_from: table_image
+  - benchmark_id: apex_agents
+    instrument: apex_agents_v1.1
+    protocol: "APEX Agents v1.1, cited from the Mercor leaderboard"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 61.0
+    read_from: table_image
+  - benchmark_id: apex_agents
+    instrument: apex_agents_v1.1
+    protocol: "APEX Agents v1.1, cited from the Mercor leaderboard"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 47.5
+    read_from: table_image
+  - benchmark_id: apex_agents
+    instrument: apex_agents_v1.1
+    protocol: "APEX Agents v1.1, cited from the Mercor leaderboard"
+    model: Inkling 2 Mini
+    organization: Thinking Machines Lab
+    reported_by: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 50.9
+    read_from: table_image
+  - benchmark_id: automationbench
+    instrument: automationbench_aa
+    protocol: "AutomationBench-AA, cited from Artificial Analysis"
+    model: Qwen4-35B-A3B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 57.9
+    read_from: table_image
+  - benchmark_id: automationbench
+    instrument: automationbench_aa
+    protocol: "AutomationBench-AA, cited from Artificial Analysis"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 55.9
+    read_from: table_image
+  - benchmark_id: automationbench
+    instrument: automationbench_aa
+    protocol: "AutomationBench-AA, cited from Artificial Analysis"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 48.2
+    read_from: table_image
+  - benchmark_id: automationbench
+    instrument: automationbench_aa
+    protocol: "AutomationBench-AA, cited from Artificial Analysis"
+    model: Inkling 2 Mini
+    organization: Thinking Machines Lab
+    reported_by: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 41.8
+    read_from: table_image
+  - benchmark_id: healthbench_professional
+    instrument: healthbench_professional
+    protocol: "HealthBench Professional; settings not stated"
+    model: Qwen4-35B-A3B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 47.4
+    read_from: table_image
+  - benchmark_id: healthbench_professional
+    instrument: healthbench_professional
+    protocol: "HealthBench Professional; settings not stated"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 34.8
+    read_from: table_image
+  - benchmark_id: healthbench_professional
+    instrument: healthbench_professional
+    protocol: "HealthBench Professional; settings not stated"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 29.8
+    read_from: table_image
+  - benchmark_id: healthbench_professional
+    instrument: healthbench_professional
+    protocol: "HealthBench Professional; settings not stated"
+    model: Inkling 2 Mini
+    organization: Thinking Machines Lab
+    reported_by: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 45.7
+    read_from: table_image
+  - benchmark_id: gpqa_diamond
+    instrument: gpqa_diamond
+    protocol: "labelled 'GPQA' on the card; settings not stated"
+    model: Qwen4-35B-A3B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 86.9
+    read_from: table_image
+  - benchmark_id: gpqa_diamond
+    instrument: gpqa_diamond
+    protocol: "labelled 'GPQA' on the card; settings not stated"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 91.7
+    read_from: table_image
+  - benchmark_id: gpqa_diamond
+    instrument: gpqa_diamond
+    protocol: "labelled 'GPQA' on the card; settings not stated"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 89.2
+    read_from: table_image
+  - benchmark_id: gpqa_diamond
+    instrument: gpqa_diamond
+    protocol: "labelled 'GPQA' on the card; settings not stated"
+    model: Inkling 2 Mini
+    organization: Thinking Machines Lab
+    reported_by: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 86.9
+    read_from: table_image
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "Chartography; min_pixels 4096x32x32 for Qwen models"
+    model: Qwen4-35B-A3B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 27.8
+    read_from: table_image
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "Chartography; min_pixels 4096x32x32 for Qwen models"
+    model: Qwen3.8-Flash-Next
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 24.6
+    read_from: table_image
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "Chartography; min_pixels 4096x32x32 for Qwen models"
+    model: Qwen3.8-27B
+    organization: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 27.8
+    read_from: table_image
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "Chartography; settings not stated"
+    model: Inkling 2 Mini
+    organization: Thinking Machines Lab
+    reported_by: Qwen
+    source_id: qwen4_35b_a3b_model_card
+    reported_at: 2026-12-03
+    value: 22.1
+    read_from: table_image
