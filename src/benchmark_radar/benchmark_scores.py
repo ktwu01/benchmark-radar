@@ -226,18 +226,32 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
                 raise BenchmarkScoreError(
                     f"{path}: {benchmark_id!r} cannot declare ceiling 'uncapped' on a percent unit"
                 )
+            if (
+                ceiling == "capped"
+                and metrics[benchmark_id]["unit"] != "percent"
+                and "max_score" not in metrics[benchmark_id]
+            ):
+                raise BenchmarkScoreError(
+                    f"{path}: {benchmark_id!r} ceiling 'capped' requires unit 'percent' "
+                    "or an explicit max_score"
+                )
             metrics[benchmark_id]["ceiling"] = ceiling
         if "baseline_value" in benchmark:
             baseline = benchmark["baseline_value"]
-            if (
-                not isinstance(baseline, (int, float))
-                or isinstance(baseline, bool)
-                or not math.isfinite(baseline)
-            ):
+            if not isinstance(baseline, (int, float)) or isinstance(baseline, bool):
                 raise BenchmarkScoreError(
                     f"{path}: {benchmark_id!r} baseline_value must be a finite number"
                 )
-            baseline_float = float(baseline)
+            try:
+                baseline_float = float(baseline)
+            except OverflowError as error:
+                raise BenchmarkScoreError(
+                    f"{path}: {benchmark_id!r} baseline_value must be a finite number"
+                ) from error
+            if not math.isfinite(baseline_float):
+                raise BenchmarkScoreError(
+                    f"{path}: {benchmark_id!r} baseline_value must be a finite number"
+                )
             if metrics[benchmark_id]["unit"] == "percent" and not 0.0 <= baseline_float <= 100.0:
                 raise BenchmarkScoreError(
                     f"{path}: {benchmark_id!r} baseline_value {baseline_float} is outside "
@@ -259,7 +273,17 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
                     f"{path}: {benchmark_id!r} baseline_value {baseline_float} is below "
                     f"min_score {metrics[benchmark_id]['min_score']}"
                 )
+            baseline_label = benchmark.get("baseline_label")
+            if not isinstance(baseline_label, str) or not baseline_label.strip():
+                raise BenchmarkScoreError(
+                    f"{path}: {benchmark_id!r} baseline_value requires a non-empty baseline_label"
+                )
             metrics[benchmark_id]["baseline_value"] = baseline_float
+            metrics[benchmark_id]["baseline_label"] = baseline_label.strip()
+        elif "baseline_label" in benchmark:
+            raise BenchmarkScoreError(
+                f"{path}: {benchmark_id!r} baseline_label requires baseline_value"
+            )
 
     if "sources" in document:
         raise BenchmarkScoreError(
@@ -353,12 +377,12 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
                 raise BenchmarkScoreError(f"{label} measured_by must be a non-empty string")
             row["measured_by"] = measured_by.strip()
         for field in ("harness", "effort"):
-            if field in result and result[field] is not None:
+            if field in result:
                 raw_text = result[field]
                 if not isinstance(raw_text, str) or not raw_text.strip():
                     raise BenchmarkScoreError(f"{label} {field} must be a non-empty string")
                 row[field] = raw_text.strip()
-        if "turn_budget" in result and result["turn_budget"] is not None:
+        if "turn_budget" in result:
             turn_budget = result["turn_budget"]
             if (
                 not isinstance(turn_budget, int)
@@ -367,16 +391,19 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
             ):
                 raise BenchmarkScoreError(f"{label} turn_budget must be a positive integer")
             row["turn_budget"] = turn_budget
-        if "cost_usd" in result and result["cost_usd"] is not None:
+        if "cost_usd" in result:
             cost_usd = result["cost_usd"]
-            if (
-                not isinstance(cost_usd, (int, float))
-                or isinstance(cost_usd, bool)
-                or not math.isfinite(cost_usd)
-                or cost_usd < 0
-            ):
+            if not isinstance(cost_usd, (int, float)) or isinstance(cost_usd, bool):
                 raise BenchmarkScoreError(f"{label} cost_usd must be a non-negative finite number")
-            row["cost_usd"] = float(cost_usd)
+            try:
+                cost_float = float(cost_usd)
+            except OverflowError as error:
+                raise BenchmarkScoreError(
+                    f"{label} cost_usd must be a non-negative finite number"
+                ) from error
+            if not math.isfinite(cost_float) or cost_float < 0:
+                raise BenchmarkScoreError(f"{label} cost_usd must be a non-negative finite number")
+            row["cost_usd"] = cost_float
         # The same model measured twice on one instrument under one protocol in
         # one document is a contradiction: the chart would draw two points at
         # one x with no way to say which is the reading.
@@ -816,6 +843,7 @@ def score_progression(
             "unit": metric["unit"],
             **({"ceiling": metric["ceiling"]} if "ceiling" in metric else {}),
             **({"baseline_value": metric["baseline_value"]} if "baseline_value" in metric else {}),
+            **({"baseline_label": metric["baseline_label"]} if "baseline_label" in metric else {}),
             "score_summary": score_summary(
                 rows,
                 unit=metric["unit"],
