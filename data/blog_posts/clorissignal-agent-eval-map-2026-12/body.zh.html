@@ -1,0 +1,50 @@
+<p><em>原作者：Cloris（<a href="https://x.com/ClorisSignal">@ClorisSignal</a>），自述为硅谷 AI 研究员与数据科学家，关注 Agent Eval。来源：<a href="https://x.com/ClorisSignal/status/2135966853952569609">《Agent Eval 全景图（2026.12）》</a>，2026 年 12 月 24 日发布的 X 长文。这是 Radar 用自己的话写的解读，不转载原文。文中数字都是她的说法，我们按她的表述转述，没有逐条回查她引用的来源。</em></p>
+
+<p><strong>一句话：</strong>Cloris 认为，Agent 的分数从来不是“模型”一个人的分数，而是模型、脚手架、工具、技能、记忆、环境、预算和验证器合起来的“工作系统”的分数。所以她不再把基准排成一长串，而是画了一张表：纵向 <strong>12 类活</strong>，横向 <strong>5 把尺子</strong>，用来衡量任何一个分数到底值几分。</p>
+
+<h2>她讲了什么</h2>
+<p><strong>12 类活。</strong>她分成四块：数字执行（通用 Agent、写代码与终端、桌面与企业软件、工具与 AI 运维），知识与科研（深度研究、数据分析、开放科研、预测与工程寻优），多模态作品（网页与视频取证、做视频和演示稿），以及物理与实时世界（机器人、实时临床语音）。每类给了几个起点基准，比如写代码看 MergeReady-Bench 和 LSCBench，运维看 SREGym，临床语音看 HealthBench Pro。</p>
+
+<p><strong>5 把尺子。</strong>每一把都是一个问题，对任何分数都能问：</p>
+<ol>
+  <li><strong>A 榜单审计：</strong>高分真反映任务能力吗？她转述 Fidian 审计 20 个公开基准，只有 5 个达标，官方判分器平均 20% 误放行、30% 误杀；Snorkel AI 查 147 道题，称 83% 的评分细则能被钻空子。</li>
+  <li><strong>B 组件归因：</strong>涨分该记在模型还是脚手架上？她引用只换脚手架就差 34 个百分点，以及 Artificial Analysis 测试里同一套脚手架配一个模型排第 1、配另一个模型排最后。</li>
+  <li><strong>C 多 Agent：</strong>预算相同，多个 Agent 真比一个强吗？她的算法是“协作净增益 = 多 Agent 表现 − 同预算单 Agent 表现”。</li>
+  <li><strong>D 经济价值：</strong>能独立干多久，真能省人的时间吗？她把 METR 的独立任务时长约每 4.2 个月翻倍，对比 Remote Labor Index 的 2.5% 自动化率，以及 METR 2025 年那次实验里资深开发者用 AI 反而慢了 19%。</li>
+  <li><strong>E 安全边界：</strong>活干完了，过程守规矩吗？涉及沙箱逃逸、模型察觉自己在考试，以及“考场变练兵场”的训练环境。</li>
+</ol>
+
+<p><strong>老一代代码尺子的去向。</strong>据她说，OpenAI 不再报告 SWE-bench Verified，因为高频失败题里多数是测试写错；SWE-bench Pro 因容器里残留 git 历史存在抄答案嫌疑；Terminal-Bench 在 v4.0 出现作弊问题后升到 v4.1。她给代码的新问题是“团队敢不敢合并”：按她转述，MergeReady-Bench 里 44.4% 的补丁过了单测，但只有 19.1% 达到合并标准。</p>
+
+<p><strong>几句冷静话。</strong>她提醒读者先看发榜的人靠什么赚钱（卖私有基准的、卖专家数据的、卖沙箱和算力的、以及退役旧榜的大模型公司，立场各有倾向）。她还替三种流行观点找了最强的反方：私有榜是解药、重型脚手架值得搭、两两对比能当上线门禁。她提醒别在产品还没有真实用户时搞“评测表演”。最后给了几条经验值，比如成本涨到 1.5 倍以上而涨分不到 5 个点，就别加脚手架。</p>
+
+<h2>这为什么重要</h2>
+<ul>
+  <li><strong>做基准的人：</strong>这张图等于 2026 年 Agent 基准的“应有项”清单：分数旁要有成本和耗时、要重复跑、判分器本身要被审计过、要回答“脚手架做了什么”。</li>
+  <li><strong>训练或选模型的人：</strong>一个总排名会盖住你真正关心的那一类活。先找对应的赛道，再用五把尺子过一遍，才信那个数字。</li>
+  <li><strong>新手：</strong>先看这张表。它会告诉你 SWE-bench 和 Remote Labor Index 回答的是不同的问题，某个模型在一边第一，对另一边几乎说明不了什么。</li>
+</ul>
+
+<h2>说人话</h2>
+<p>两个同学驾照考试都是 90 分。一个在空旷停车场考，考官还能按“提示键”；另一个在市区车流里考，蹭一下就扣分。分数一样，含义完全不同。Cloris 的五把尺子，就是用来揪出这种差别的五个问题：谁判的分、试了几次、谁帮了忙、花了多少钱、顺手搞砸了什么。</p>
+
+<h2>我们的看法与不确定之处</h2>
+<p>这张表有用，它的思路也和 Radar 一致：每个分数都带着来源，不被合并成一个总排名。有两点提醒。第一，她最扎眼的几个数字（20 个里只有 5 个达标、83% 的细则可钻空子、19.1% 的合并率）多来自最近几周的论文或演讲，有些来自她自己也标注了利益立场的机构，建议当作待追踪的说法，不要当作定论。第二，这是一位作者画的地图，不是全领域普查，她没覆盖的基准不在其中。</p>
+<p>我们在 2026 年 12 月 24 日把她提到的最新基准和 Radar 对了一遍。<a href="/benchmarks/last-secure-code-benchmark-lscbench/">LSCBench</a> 已在目录里；SREGym 以 Harbor Hub 的 <a href="/benchmarks/sregym-2-0/">SREGym 2.0</a> 任务形式收录。HarnessTax（arXiv:2612.05657）还没有目录页面，但 Radar 的每日发现流自 12 月 5 日起已收录这篇论文。MergeReady-Bench（arXiv:2612.02506）则在两处都没找到，是真正的缺口，已作为后续事项跟进。</p>
+
+<h2>她提到、Radar 上已有的基准</h2>
+<ul>
+  <li><a href="/benchmarks/gaia2/">Gaia2</a>：她用来代表通用动态 Agent 的 GAIA 升级版</li>
+  <li><a href="/benchmarks/llm-stats-swe-bench-verified/">SWE-bench Verified</a> 和 <a href="/benchmarks/llm-stats-swe-bench-pro/">SWE-bench Pro</a>：她说正在退场的代码尺子</li>
+  <li><a href="/benchmarks/llm-stats-terminal-bench/">Terminal-Bench</a>：终端任务</li>
+  <li><a href="/benchmarks/last-secure-code-benchmark-lscbench/">LSCBench</a>：通过测试的补丁里藏着的安全漏洞</li>
+  <li><a href="/benchmarks/sregym-2-0/">SREGym 2.0</a>：AI 运维</li>
+  <li><a href="/benchmarks/osworld/">OSWorld</a>：桌面 Agent</li>
+  <li><a href="/benchmarks/browsecomp/">BrowseComp</a>：深度研究</li>
+  <li><a href="/benchmarks/paperbench/">PaperBench</a>：复现论文</li>
+  <li><a href="/benchmarks/skillsbench/">SkillsBench</a>：Skill 对 Agent 到底有多大帮助</li>
+  <li><a href="/benchmarks/gdpval/">GDPval</a>：有经济价值的工作</li>
+</ul>
+<p>相关阅读：<a href="/blog/amrutavhad-evals-human-data-2027/">Amrut 谈 2027 年的评测与人类数据</a>，同样讲到脚手架和重复运行的波动。</p>
+
+<p><em>原文：<a href="https://x.com/ClorisSignal/status/2135966853952569609">Cloris（@ClorisSignal），《Agent Eval 全景图（2026.12）》</a>，2026 年 12 月 24 日。</em></p>
