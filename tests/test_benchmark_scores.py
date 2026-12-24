@@ -807,3 +807,54 @@ def test_phi_4_unknown_comparison_setups_do_not_form_a_shared_series():
         assert all(group["point_count"] == 1 for group in series)
         assert all(group["organization_count"] == 1 for group in series)
         assert not any(group["connectable"] for group in series)
+
+
+def test_gemini_4_neon_card_preserves_its_comparison_table():
+    # Read from the HTML table on Google's Gemini 4 Neon model card. A dash means
+    # the card reports no value for that model, so no row exists for it.
+    expected = {
+        "aa_intelligence_index": (61, 59, 57),
+        "vals_index": (70.9, 70.1, 66.1),
+        "cursor_bench": (65.4, 58.1, None),
+        "terminal_bench": (65.2, 65.8, 61.5),
+        "frontiercode": (46.2, 47.3, 43.8),
+        "automationbench": (56.3, 42.5, 41.3),
+        "riemannbench": (84.0, 80.0, 80.0),
+        "hle": (71.3, 67.9, 64.0),
+        "mka": (56.5, 53.0, 52.7),
+        "chartography": (73.5, 66.3, 75.1),
+        "lvbench": (89.0, 83.7, 87.6),
+        "graphwalks": (95.2, 66.8, 80.1),
+        "cwe_bench": (70.7, 67.1, 66.0),
+        "sec_bench_pro": (90.5, None, 88.3),
+    }
+    models = ("Gemini 4 Neon", "Claude Opus 5.5", "GPT-6.2 Sol")
+    organizations = {
+        "Gemini 4 Neon": "Google",
+        "Claude Opus 5.5": "Anthropic",
+        "GPT-6.2 Sol": "OpenAI",
+    }
+    rows = [
+        row
+        for row in load_scores()["results"]
+        if row["source_id"] == "google_gemini_4_neon_model_card"
+    ]
+    assert {(row["benchmark_id"], row["model"]): row["value"] for row in rows} == {
+        (benchmark_id, model): value
+        for benchmark_id, values in expected.items()
+        for model, value in zip(models, values, strict=True)
+        if value is not None
+    }
+    for row in rows:
+        assert row["organization"] == organizations[row["model"]]
+        assert row["reported_by"] == (None if row["model"] == "Gemini 4 Neon" else "Google")
+        assert row["reported_at"] == "2026-11-18"
+    # The card's SWE-sweep, Agents' Last Exam and Terminal-Bench Science numbers
+    # use a different metric from the one each benchmark declares, and
+    # WebExploitBench's metric is not publicly defined, so none are recorded.
+    assert not {row["benchmark_id"] for row in rows} & {
+        "swe_sweep",
+        "agents_last_exam",
+        "terminal_bench_science",
+        "webexploitbench",
+    }
