@@ -6,6 +6,13 @@
 # the paper. Only the OpenAlex basis is counted in the institution ranking.
 schema_version: 1
 papers:
+  '2506.07982':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W4417136556
+    retrieved_at: '2026-12-24'
+    institutions:
+    - University of Toronto
+    - Vector Institute
   '2510.04721':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W4414972313
@@ -73,17 +80,6 @@ papers:
     - Alibaba Group (China)
     - Shanghai Jiao Tong University
     - Zhejiang University
-  '2609.29028':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-12-22'
-    institutions: []
-  '2609.29892':
-    basis: arxiv_pdf_affiliations
-    source_url: https://arxiv.org/pdf/2609.29892
-    retrieved_at: '2026-12-22'
-    institutions:
-    - MAI Team, Alibaba Token Hub, Alibaba Group
   '2609.31507':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7214617521
