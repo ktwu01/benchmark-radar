@@ -5390,14 +5390,24 @@ benchmarks:
       reported it. Not yet curated: protocol, task set and score comparability
       have not been checked against the benchmark's own documentation.
 
+  # arXiv 2607.04434, "RoboDojo: A Unified Sim-and-Real Benchmark for
+  # Comprehensive Evaluation of Generalist Robot Manipulation Policies" (v1
+  # 2026-07-05; v3 2026-07-08 read). This id is the simulation track (Sec. 3.1,
+  # 5.1); the 18-task real-world track (Sec. 3.2, 5.2) is scored separately.
   - id: robodojo_sim
     name: "RoboDojo Sim"
-    aliases: ["RoboDojo Sim"]
-    domain: uncategorized
+    aliases: ["RoboDojo Sim", "RoboDojo Simulation Benchmark"]
+    domain: robotics
+    url: https://arxiv.org/abs/2607.04434
+    released: 2026-07-05
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      42 bimanual tasks on an ARX X5 in Isaac Sim, 50 episodes each. The
+      paper's headline averages its five capability dimensions, and verified
+      leaderboard entries need three random seeds, hidden layouts and a released
+      checkpoint. Frontier labs' numbers for LLMs, such as Anthropic's from its
+      own harness, state none of these and sit far above the paper's best robot
+      policy (8.80% success), so check harness, task subset and seeds before
+      comparing two numbers.
 
   - id: saas_bench
     name: "SaaS-Bench"
@@ -10007,6 +10017,31 @@ benchmarks:
       set and score comparability have not been checked against the benchmark's own
       documentation; no scores are recorded.
 
+  - id: mka
+    name: "Multimodal Knowledge Agent (MKA)"
+    aliases: ["MKA", "Multimodal Knowledge Agent", "MKA (Climb WSR)"]
+    domain: multimodal
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/
+    released: 2026-11-10
+    creator: "Google and Artificial Analysis"
+    caveat: >-
+      200 rubric-graded professional tasks across 10 industries that depend on
+      reading dense visual material, run by Artificial Analysis. The headline
+      Climb WSR averages only the harder rubric criteria, so it is not the same
+      number as the full weighted satisfaction rate.
+
+  - id: webexploitbench
+    name: "WebExploitBench"
+    aliases: ["WebExploitBench", "WebExploitBench v1.2"]
+    domain: security
+    url: https://huggingface.co/datasets/AgentCyberRange/WebExploitBench
+    creator: "AgentCyberRange"
+    caveat: >-
+      Black-box exploitation of multi-container web applications, graded by
+      runtime verifiers and an LLM judge. The dataset is gated and no public
+      source we could read states how the headline score is computed, so no
+      scores are recorded yet.
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
@@ -12029,3 +12064,42 @@ model_cards:
     source_urls: ["https://research.meta.ai/blog/muse-ember", "https://research.meta.ai/static/muse-ember-evaluation-report"]
     benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
     tracker_benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
+
+  - id: google_gemini_4_neon_model_card
+    organization: "Google"
+    model: "Gemini 4 Neon"
+    document_type: model_card
+    published: 2026-11-18
+    url: "https://deepmind.google/models/model-cards/gemini-4-neon/"
+    retrieved_at: 2026-12-23
+    source_urls: ["https://deepmind.google/models/model-cards/gemini-4-neon/", "https://deepmind.google/models/evals-methodology/gemini-4-neon/"]
+    benchmarks: [aa_intelligence_index, vals_index, cursor_bench, terminal_bench, frontiercode, swe_sweep, automationbench, agents_last_exam, riemannbench, terminal_bench_science, hle, mka, chartography, lvbench, graphwalks, cwe_bench, sec_bench_pro, webexploitbench]
+
+  # Anthropic, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6" (published
+  # 2026-12-21). One post covers both models. Its benchmark table has three tabs
+  # (latest models, Opus lineage, Sonnet lineage); every value is in the page's
+  # HTML. Terminal-Bench-Science 0.1, Harvey LAB 2.0 (Elo), BenchCAD 2.1 and CVE
+  # Rediscovery are reported but carry no score rows: see benchmark_scores.yml.
+  # A row for an unnamed "Internal benchmark" (computational materials science)
+  # is not registered.
+  - id: anthropic_claude_opus_5_6_sonnet_5_6_release_post
+    organization: "Anthropic"
+    model: "Claude Opus 5.6 / Claude Sonnet 5.6"
+    document_type: release_post
+    published: 2026-12-21
+    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    retrieved_at: 2026-12-23
+    benchmarks: [frontiercode, terminal_bench, terminal_bench_science, harvey_lab, aa_intelligence_index, automationbench, healthbench_professional, benchcad, robodojo_sim, cve_rediscovery]
+
+  # Meta, Muse Glimmer 1.5 model card on Hugging Face. The card says only "Model
+  # Release Date: December 2026"; the repository's first commit, "Muse Glimmer
+  # 1.5 release", is dated 2026-12-18. Its safety section also reports MASK
+  # (91.4% honesty) and Agentic Misalignment (0.1% misbehavior) in prose.
+  - id: meta_muse_glimmer_1_5_model_card
+    organization: "Meta"
+    model: "Muse Glimmer 1.5-30B"
+    document_type: model_card
+    published: 2026-12-18
+    url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+    retrieved_at: 2026-12-23
+    benchmarks: [aa_intelligence_index, aa_briefcase, gdp_pdf, automationbench, terminal_bench_science, agents_last_exam, deepsearchqa, deepswe, frontiercode, terminal_bench, osworld, screenspot_pro, chartography, video_mme, mmmu_pro, multiloko, hle, aa_omniscience, agentdojo, securebio_capability_tests, securebio_vct, mask, agentic_misalignment]
