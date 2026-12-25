@@ -170,25 +170,46 @@ def test_coverage_statement_names_the_corpus_window(tmp_path: Path) -> None:
 
 def test_review_reuses_sources_across_topics_and_reports_empty_queries(tmp_path: Path) -> None:
     payload = QueryService(_paths(tmp_path)).related_work(
-        ["First=agent workbench", "Second=agent workbench", "Other=zyxwvuts"]
+        ["First=agent workbench", "Second=workbench pro", "Other=zyxwvuts"]
     )
     review = payload["review"]
     assert payload["coverage"]["statement"] in review
-    assert "## Other\n\nNo candidates retained" in review
-    assert "Records with a paper link:" in review
-    entry = next(row for row in payload["entries"] if row["name"].startswith("Agent Workbench Pro"))
-    assert review.count(entry["summary"]) == 1
-    number = payload["entries"].index(entry) + 1
-    assert f"[{number}] (also discussed above)" in review
-    assert f"{number}. [{entry['name']}]({entry['url']}) — Unverified Radar lead" in review
-    catalog = next(row for row in payload["entries"] if row["kind"] == "catalog")
-    assert f"Catalog record (`{catalog['cite_key']}`)" in review
-    missing_dataset = [
-        f"[{i}]" for i, row in enumerate(payload["entries"], 1) if not row["axes"]["has_dataset"]
-    ]
-    assert missing_dataset
-    assert "check the original sources for " + ", ".join(missing_dataset) in review
     assert f"https://arxiv.org/abs/{ARXIV_ID}" in review
+
+    entries = payload["entries"]
+    sources = re.findall(r"^(\d+)\. (.+)$", review, re.MULTILINE)
+    numbers = {}
+    for (number, source), entry in zip(sources, entries, strict=True):
+        assert f"`{entry['cite_key']}`" in source
+        if entry["url"]:
+            assert f"[{entry['name']}]({entry['url']})" in source
+        if entry["summary"]:
+            assert review.count(entry["summary"]) == 1
+        numbers[entry["cite_key"]] = number
+    assert len(set(numbers.values())) == len(entries)
+
+    parts = re.split(r"^## (.+)$", review, flags=re.MULTILINE)
+    sections = dict(zip(parts[1::2], parts[2::2], strict=True))
+    by_key = {entry["cite_key"]: entry for entry in entries}
+    for topic in payload["topics"]:
+        section = sections[topic["label"]]
+        keys = topic["cite_keys"]
+        works = re.findall(r"^- (.*?) \[(\d+)\]", section, re.MULTILINE)
+        assert works == [(by_key[key]["name"], numbers[key]) for key in keys]
+        notes = re.sub(r"^- .*$", "", section, flags=re.MULTILINE)
+        assert re.findall(r"\[(\d+)\]", notes) == [
+            numbers[key] for key in keys if not by_key[key]["axes"]["has_dataset"]
+        ]
+        counts = re.findall(r"\b\d+/\d+\b", notes)
+        if not keys:
+            assert section.strip()
+            assert not counts
+            continue
+        expected = [
+            f"{sum(by_key[key]['axes'][axis] for key in keys)}/{len(keys)}"
+            for axis in ("has_paper", "has_dataset")
+        ]
+        assert sorted(counts) == sorted(expected)
 
 
 def test_cli_review_can_be_redirected_to_markdown(tmp_path: Path, capsys) -> None:
