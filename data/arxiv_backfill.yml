@@ -37,3 +37,42 @@ records:
       We evaluate prompts varying in language and geographic cues across 960
       social scenarios and six T2I configurations.
     requested_in: https://github.com/ktwu01/benchmark-radar/issues/1723
+  - id: "2612.02506"
+    url: https://arxiv.org/abs/2612.02506
+    title: "MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing"
+    published_at: "2026-11-30"
+    updated_at: "2026-11-30"
+    abstract_excerpt: >-
+      We introduce MergeReady-Bench, a benchmark of 50 tasks built from recent
+      pull requests in 20 open-source repositories.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/1770
+  - id: "2612.00768"
+    url: https://arxiv.org/abs/2612.00768
+    title: "DACE-Bench: Evaluating Vision-Language Models in Dentistry from Atomic Capabilities to Composite Clinical Tasks"
+    published_at: "2026-12-01"
+    updated_at: "2026-12-01"
+    abstract_excerpt: >-
+      To bridge this gap, we present DACE-Bench, a dental benchmark with two
+      complementary tiers.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/1770
+  - id: "2612.03088"
+    url: https://arxiv.org/abs/2612.03088
+    title: "PQCImplement-Bench: Evaluating LLMs on Implementing NIST Post-Quantum Standards in Production Cryptographic Libraries"
+    published_at: "2026-12-02"
+    updated_at: "2026-12-02"
+    abstract_excerpt: >-
+      This paper presents PQCImplement-Bench, a benchmark comprising 15 tasks
+      derived from 14 pull requests across nine repositories and seven
+      programming languages, each pairing a pre-change repository snapshot with
+      a reviewed specification of requirements and interfaces.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/1770
+  - id: "2612.06726"
+    url: https://arxiv.org/abs/2612.06726
+    title: "AWE-bench: Evaluating How Reliably LLM Agents Edit Language Model Weights"
+    published_at: "2026-12-04"
+    updated_at: "2026-12-04"
+    abstract_excerpt: >-
+      We introduce AWE-bench, a benchmark in which an editor LLM edits
+      Qwen3.5-0.8B through a sandboxed Python kernel and a forward-pass tool,
+      without gradients.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/1770
