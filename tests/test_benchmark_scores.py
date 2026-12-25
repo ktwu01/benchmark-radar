@@ -858,6 +858,10 @@ def test_gemini_4_neon_card_preserves_its_comparison_table():
         assert row["organization"] == organizations[row["model"]]
         assert row["reported_by"] == (None if row["model"] == "Gemini 4 Neon" else "Google")
         assert row["reported_at"] == "2026-11-18"
+    # Google does not say which reasoning setting each competitor row used, so no
+    # two rows may look like a matched setup.
+    setups = [(row["benchmark_id"], row["instrument"], row["protocol"]) for row in rows]
+    assert len(setups) == len(set(setups))
     # Agents' Last Exam uses a different metric from the declared one, and the card
     # does not say how its WebExploitBench percentage is computed.
     assert not {row["benchmark_id"] for row in rows} & {"agents_last_exam", "webexploitbench"}
