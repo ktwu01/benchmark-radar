@@ -4163,6 +4163,7 @@ benchmarks:
   model-reports:latchbio_variantbench: variantbench
   model-reports:legal_agent_benchmark: legal-agent-benchmark
   model-reports:legal_research_bench: legal-research-bench
+  model-reports:libero: libero
   model-reports:lifesci_diamond: lifesci-diamond
   model-reports:lingoqa: lingoqa-2
   model-reports:linuxarena: linuxarena
@@ -4361,6 +4362,7 @@ benchmarks:
   model-reports:riemannbench: riemannbench
   model-reports:rift: rift
   model-reports:riosworld: riosworld
+  model-reports:robocasa: robocasa
   model-reports:roboclock: roboclock
   model-reports:robodojo_sim: robodojo-sim
   model-reports:robust_kbench: robust-kbench
