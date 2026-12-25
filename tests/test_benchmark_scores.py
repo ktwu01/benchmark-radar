@@ -849,9 +849,8 @@ def test_gemini_4_neon_card_preserves_its_comparison_table():
         assert row["organization"] == organizations[row["model"]]
         assert row["reported_by"] == (None if row["model"] == "Gemini 4 Neon" else "Google")
         assert row["reported_at"] == "2026-11-18"
-    # The card's SWE-sweep, Agents' Last Exam and Terminal-Bench Science numbers
-    # use a different metric from the one each benchmark declares, and
-    # WebExploitBench's metric is not publicly defined, so none are recorded.
+    # Agents' Last Exam uses a different metric from the declared one. SWE-sweep,
+    # Terminal-Bench Science and WebExploitBench have no declared metric.
     assert not {row["benchmark_id"] for row in rows} & {
         "swe_sweep",
         "agents_last_exam",
