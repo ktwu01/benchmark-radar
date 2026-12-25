@@ -904,6 +904,8 @@ def test_gemini_4_hydrogen_card_preserves_its_comparison_table():
         "mka": (53.4, 52.0, 43.8),
         "chartography": (66.6, 61.6, 63.2),
         "hle": (58.8, 53.3, 47.3),
+        "swe_sweep": (13.5, 3.1, 5.8),
+        "terminal_bench_science": (51.4, 59.9, 58.3),
     }
     models = ("Gemini 4 Hydrogen", "Claude Sonnet 5.5", "GPT-6.1 Terra")
     rows = [
@@ -920,11 +922,5 @@ def test_gemini_4_hydrogen_card_preserves_its_comparison_table():
     for row in rows:
         assert row["reported_by"] == (None if row["model"] == "Gemini 4 Hydrogen" else "Google")
     # Agents' Last Exam (rubric score) and OSWorld (offline partial score) use
-    # other metrics than the declared ones. SWE-sweep and Terminal-Bench Science
-    # have no declared metric.
-    assert not {row["benchmark_id"] for row in rows} & {
-        "swe_sweep",
-        "agents_last_exam",
-        "osworld",
-        "terminal_bench_science",
-    }
+    # other metrics than the declared ones.
+    assert not {row["benchmark_id"] for row in rows} & {"agents_last_exam", "osworld"}

@@ -33242,3 +33242,61 @@ results:
     reported_at: 2026-11-12
     value: 47.3
     read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; Antigravity CLI 1.4.8 harness, run by Google"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 13.5
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 3.1
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 5.8
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "averaged over 5 attempts per task, mini-swe-agent vision harness, run by Google"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 51.4
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 59.9
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 58.3
+    read_from: html_text
