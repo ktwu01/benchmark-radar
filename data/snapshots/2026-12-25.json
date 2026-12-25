@@ -145733,5 +145733,170 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Hanoi University of Science and Technology, Hanoi, Vietnam"
+        ],
+        "authors": [
+          "Lang Hong Nguyet Anh",
+          "Ho Viet Duc Luong"
+        ],
+        "blurb": "The new Repair-the-Repair benchmark evaluates a coding agent after partial success: the agent must remove a regression introduced by an earlier edit without undoing the requested fix.",
+        "blurb_zh": "新的 Repair-the-Repair 基准评估编码智能体在取得部分成功后的表现：智能体必须消除先前编辑引入的回归，同时不能撤销所要求的修复。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-25T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
+        "url": "https://arxiv.org/abs/2612.41320"
+      },
+      {
+        "affiliations": [
+          "School of Cyber Science and Technology",
+          "University of Science and Technology of China"
+        ],
+        "authors": [
+          "Haotian Chen"
+        ],
+        "blurb": "The newly discovered Auth2State benchmark treats agent memory as an authorization lifecycle rather than a recall test.",
+        "blurb_zh": "新发现的 Auth2State 基准将智能体记忆视为一个授权生命周期，而非一项回忆测试。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-24T07:16:44+00:00",
+        "source": "XBsleepy",
+        "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+        "url": "https://arxiv.org/abs/2612.40465v1"
+      },
+      {
+        "affiliations": [
+          "University of Illinois Urbana-Champaign Technical",
+          "University of Munich"
+        ],
+        "authors": [
+          "Wei Cao",
+          "Hao Zhang",
+          "Jiapeng Tang",
+          "Yuxuan Xue",
+          "Yulun Wu",
+          "Yingying Li",
+          "Ning Yu",
+          "Yaoyao Liu"
+        ],
+        "blurb": "The new RetakeBench addresses a measurement gap in camera-redirection systems, which replay a source video from a requested camera path.",
+        "blurb_zh": "新的 RetakeBench 针对相机重定向系统中的测量缺口；这类系统会沿指定的相机路径重新呈现源视频。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-25T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+        "url": "https://arxiv.org/abs/2612.41441"
+      },
+      {
+        "affiliations": [
+          "Ho Chi Minh city University of Technology, VNU-HCM, Vietnam"
+        ],
+        "authors": [
+          "The Hieu Pham",
+          "Phuc Huynh",
+          "Long Quan Ton",
+          "Duc Dung Nguyen"
+        ],
+        "blurb": "The new Audio as Context Benchmark, AAC-Bench, tests whether a voice agent changes its behavior appropriately in response to surrounding sounds, rather than merely transcribing or identifying them.",
+        "blurb_zh": "新的 Audio as Context Benchmark（AAC-Bench）测试语音智能体是否会根据周围声音适当改变行为，而非仅仅转录或识别这些声音。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-25T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "AAC-BENCH: Benchmarking Audio as Context for Proactive Voice Agents",
+        "url": "https://arxiv.org/abs/2612.40235"
+      },
+      {
+        "affiliations": [
+          "University of Bologna, Italy",
+          "IdentifAI, Italy"
+        ],
+        "authors": [
+          "Serafino Pandolfini",
+          "Matteo Ferrara",
+          "Lorenzo Pellegrini",
+          "Davide Maltoni",
+          "Marco Ramilli",
+          "Daniele Bellavista"
+        ],
+        "blurb": "The new InpaintTrace benchmark evaluates detection of edited image regions across successive generations of image-editing systems.",
+        "blurb_zh": "新的 InpaintTrace 基准评估对历代图像编辑系统所编辑图像区域的检测能力。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-25T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "InpaintTrace: An Object-Level Benchmark for Inpainting Localization Across Time",
+        "url": "https://arxiv.org/abs/2612.40548"
+      },
+      {
+        "affiliations": [
+          "University of Texas at Dallas"
+        ],
+        "authors": [
+          "Liqiang Jing",
+          "Xinya Du"
+        ],
+        "blurb": "The new PeerEval toolkit replaces a single language-model judge with reciprocal peer review.",
+        "blurb_zh": "新的 PeerEval 工具包以互惠式同行评审取代单一语言模型裁判。",
+        "categories": [
+          "benchmark",
+          "evaluation"
+        ],
+        "published_at": "2026-12-25T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "PeerEval: An Open Toolkit and Leaderboard for Ranking LLMs by Peer Review",
+        "url": "https://arxiv.org/abs/2612.39779"
+      },
+      {
+        "affiliations": [
+          "The Hong Kong University of Science and Technology"
+        ],
+        "authors": [
+          "Yixuan Tang",
+          "Yi Yang"
+        ],
+        "blurb": "The new BenchSage pipeline turns a plain-language evaluation request into an executable agent benchmark.",
+        "blurb_zh": "新的 BenchSage 流水线将自然语言描述的评估请求转化为可执行的智能体基准。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-25T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+        "url": "https://arxiv.org/abs/2612.40707"
+      }
+    ],
+    "date": "2026-12-25",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.41320",
+      "https://arxiv.org/abs/2612.40465v1",
+      "https://arxiv.org/abs/2612.41441"
+    ]
+  },
   "since": "2026-12-23T11:52:08.901606+00:00"
 }
