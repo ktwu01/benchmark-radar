@@ -33244,7 +33244,7 @@ results:
     read_from: html_text
   - benchmark_id: swe_sweep
     instrument: swe_sweep
-    protocol: "subtask-weighted reward; Antigravity CLI 1.4.8 harness, run by Google"
+    protocol: "subtask-weighted reward; Antigravity CLI 1.4.8 harness, run by Google; Gemini API, highest thinking setting"
     model: Gemini 4 Hydrogen
     organization: Google
     source_id: google_gemini_4_hydrogen_model_card
@@ -33273,7 +33273,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench_science
     instrument: terminal_bench_science_0.1
-    protocol: "averaged over 5 attempts per task, mini-swe-agent vision harness, run by Google"
+    protocol: "averaged over 5 attempts per task, mini-swe-agent vision harness, run by Google; Gemini API, highest thinking setting"
     model: Gemini 4 Hydrogen
     organization: Google
     source_id: google_gemini_4_hydrogen_model_card
