@@ -86,7 +86,8 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   The `review` field in the CLI and HTTP JSON contains the same text. Each topic lists
   the retained works, an excerpt from each available record description, and the number
   of records with paper and dataset links. Works shared by two queries keep one source
-  number. Follow those sources to check task designs, scores, and limitations before
+  number. The source list labels catalog records and unverified Radar leads.
+  Follow those sources to check task designs, scores, and limitations before
   drawing conclusions. Link counts describe the retrieved records only.
 - Catalog records and daily discovery observations describe different things.
   Label a discovery observation as evidence of a mention or release, and retain

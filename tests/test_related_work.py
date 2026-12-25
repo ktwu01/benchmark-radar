@@ -180,7 +180,9 @@ def test_review_reuses_sources_across_topics_and_reports_empty_queries(tmp_path:
     assert review.count(entry["summary"]) == 1
     number = payload["entries"].index(entry) + 1
     assert f"[{number}] (also discussed above)" in review
-    assert f"{number}. [{entry['name']}]({entry['url']})" in review
+    assert f"{number}. [{entry['name']}]({entry['url']}) — Unverified Radar lead" in review
+    catalog = next(row for row in payload["entries"] if row["kind"] == "catalog")
+    assert f"Catalog record (`{catalog['cite_key']}`)" in review
     missing_dataset = [
         f"[{i}]" for i, row in enumerate(payload["entries"], 1) if not row["axes"]["has_dataset"]
     ]

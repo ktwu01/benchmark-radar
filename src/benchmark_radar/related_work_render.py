@@ -538,7 +538,8 @@ def render_review(
         url = entry["url"] or ""
         if url.lower().startswith(("https://", "http://")):
             label = f"[{label}]({quote(url, safe=':/?#@!$&+,;=%')})"
-        lines.append(f"{numbers[key]}. {label} (`{key}`)")
+        provenance = "Unverified Radar lead" if entry["kind"] == "radar" else "Catalog record"
+        lines.append(f"{numbers[key]}. {label} — {provenance} (`{key}`)")
     lines.extend(["", f"Discovery source: [Benchmark Radar]({ARXIV_URL})."])
     return "\n".join(lines) + "\n"
 
