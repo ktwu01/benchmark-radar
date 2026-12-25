@@ -827,6 +827,7 @@ def test_gemini_4_neon_card_preserves_its_comparison_table():
         "graphwalks": (95.2, 66.8, 80.1),
         "cwe_bench": (70.7, 67.1, 66.0),
         "sec_bench_pro": (90.5, None, 88.3),
+        "terminal_bench_science": (70.5, 63.3, 68.0),
     }
     models = ("Gemini 4 Neon", "Claude Opus 5.5", "GPT-6.2 Sol")
     organizations = {
@@ -839,7 +840,15 @@ def test_gemini_4_neon_card_preserves_its_comparison_table():
         for row in load_scores()["results"]
         if row["source_id"] == "google_gemini_4_neon_model_card"
     ]
-    assert {(row["benchmark_id"], row["model"]): row["value"] for row in rows} == {
+    # The card scores SWE-sweep twice, once per harness, so check it apart.
+    sweep = [row for row in rows if row["benchmark_id"] == "swe_sweep"]
+    assert {("mini-swe-agent" in row["protocol"], row["model"]): row["value"] for row in sweep} == {
+        **{(False, model): v for model, v in zip(models, (39.0, 10.1, 8.3), strict=True)},
+        **{(True, model): v for model, v in zip(models, (12.8, 3.6, 11.6), strict=True)},
+    }
+    assert {
+        (row["benchmark_id"], row["model"]): row["value"] for row in rows if row not in sweep
+    } == {
         (benchmark_id, model): value
         for benchmark_id, values in expected.items()
         for model, value in zip(models, values, strict=True)
@@ -849,14 +858,9 @@ def test_gemini_4_neon_card_preserves_its_comparison_table():
         assert row["organization"] == organizations[row["model"]]
         assert row["reported_by"] == (None if row["model"] == "Gemini 4 Neon" else "Google")
         assert row["reported_at"] == "2026-11-18"
-    # Agents' Last Exam uses a different metric from the declared one. SWE-sweep,
-    # Terminal-Bench Science and WebExploitBench have no declared metric.
-    assert not {row["benchmark_id"] for row in rows} & {
-        "swe_sweep",
-        "agents_last_exam",
-        "terminal_bench_science",
-        "webexploitbench",
-    }
+    # Agents' Last Exam uses a different metric from the declared one, and the card
+    # does not say how its WebExploitBench percentage is computed.
+    assert not {row["benchmark_id"] for row in rows} & {"agents_last_exam", "webexploitbench"}
 
 
 def test_gpt_6_3_astra_post_preserves_its_comparison_table():

@@ -458,6 +458,17 @@ benchmarks:
     metric: resolved
     direction: higher_is_better
     unit: percent
+  # SWE-sweep's final score is bugs fixed over all bugs, which is the
+  # subtask-weighted mean of the task scores (facebookresearch/swe-sweep).
+  - benchmark_id: swe_sweep
+    metric: resolved
+    direction: higher_is_better
+    unit: percent
+  # terminal-bench-science.ai ranks by accuracy, as Terminal-Bench does.
+  - benchmark_id: terminal_bench_science
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
   - benchmark_id: cybergym
     metric: accuracy
     direction: higher_is_better
@@ -32677,6 +32688,93 @@ results:
     source_id: google_gemini_4_neon_model_card
     reported_at: 2026-11-18
     value: 88.3
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; provider harness: Antigravity CLI 1.5.9 harness; run by Google"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 39.0
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; provider harness: Claude Code harness; run by Google"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 10.1
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; provider harness: Codex harness; run by Google"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 8.3
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 12.8
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 3.6
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 11.6
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "averaged over 5 attempts per task, mini-swe-agent vision harness, run by Google"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 70.5
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 63.3
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 68.0
     read_from: html_text
   - benchmark_id: vals_index
     instrument: vals_index_v2.3
