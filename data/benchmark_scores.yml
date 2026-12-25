@@ -458,6 +458,17 @@ benchmarks:
     metric: resolved
     direction: higher_is_better
     unit: percent
+  # SWE-sweep's final score is bugs fixed over all bugs, which is the
+  # subtask-weighted mean of the task scores (facebookresearch/swe-sweep).
+  - benchmark_id: swe_sweep
+    metric: resolved
+    direction: higher_is_better
+    unit: percent
+  # terminal-bench-science.ai ranks by accuracy, as Terminal-Bench does.
+  - benchmark_id: terminal_bench_science
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
   - benchmark_id: cybergym
     metric: accuracy
     direction: higher_is_better
@@ -772,6 +783,52 @@ benchmarks:
     unit: percent
   - benchmark_id: logiglue
     metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: aa_intelligence_index
+    metric: index_score
+    direction: higher_is_better
+    unit: score
+    min_score: 0
+    max_score: 100
+  - benchmark_id: vals_index
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: cursor_bench
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: frontiercode
+    metric: main_score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: riemannbench
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: mka
+    metric: climb_wsr
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: lvbench
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: graphwalks
+    metric: f1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: cwe_bench
+    metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: vals_code_migration
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: julius_deepfinance
+    metric: criteria_met
     direction: higher_is_better
     unit: percent
 
@@ -32245,4 +32302,1001 @@ results:
     source_id: deepseek_v4_model_card
     reported_at: 2026-04-22
     value: 57.4
+    read_from: html_text
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.1
+    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 61
+    read_from: html_text
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.1
+    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 59
+    read_from: html_text
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.1
+    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 57
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.2
+    protocol: "Vals Index v2.2, sourced from Vals AI; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 70.9
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.2
+    protocol: "Vals Index v2.2, sourced from Vals AI; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 70.1
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.2
+    protocol: "Vals Index v2.2, sourced from Vals AI; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 66.1
+    read_from: html_text
+  - benchmark_id: cursor_bench
+    instrument: cursor_bench_4.1
+    protocol: "CursorBench 4.1 score, sourced from Cursor; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 65.4
+    read_from: html_text
+  - benchmark_id: cursor_bench
+    instrument: cursor_bench_4.1
+    protocol: "CursorBench 4.1 score, sourced from Cursor; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 58.1
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; run by Artificial Analysis with the public Antigravity CLI 1.5.9 harness; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 65.2
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 65.8
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 61.5
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_2.0
+    protocol: "main score; official public leaderboard; Gemini API, high thinking"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 46.2
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_2.0
+    protocol: "main score; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 47.3
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_2.0
+    protocol: "main score; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 43.8
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench
+    protocol: "official public leaderboard, version not stated; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 56.3
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench
+    protocol: "official public leaderboard, version not stated; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 42.5
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench
+    protocol: "official public leaderboard, version not stated; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 41.3
+    read_from: html_text
+  - benchmark_id: riemannbench
+    instrument: riemannbench
+    protocol: "official public leaderboard; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 84.0
+    read_from: html_text
+  - benchmark_id: riemannbench
+    instrument: riemannbench
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 80.0
+    read_from: html_text
+  - benchmark_id: riemannbench
+    instrument: riemannbench
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 80.0
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 71.3
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 67.9
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 64.0
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 56.5
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 53.0
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 52.7
+    read_from: html_text
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "run by Google without tools, following the Surge public leaderboard setup; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 73.5
+    read_from: html_text
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "from Anthropic's system card, as cited by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 66.3
+    read_from: html_text
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "run by Google without tools, following the Surge public leaderboard setup; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 75.1
+    read_from: html_text
+  - benchmark_id: lvbench
+    instrument: lvbench
+    protocol: "run by Google, vision only without tools, 1 FPS, low resolution; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 89.0
+    read_from: html_text
+  - benchmark_id: lvbench
+    instrument: lvbench
+    protocol: "run by Google, vision only without tools, 600 frames; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 83.7
+    read_from: html_text
+  - benchmark_id: lvbench
+    instrument: lvbench
+    protocol: "run by Google, vision only without tools, 500 frames; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 87.6
+    read_from: html_text
+  - benchmark_id: graphwalks
+    instrument: graphwalks_bfs_256k_1m
+    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 95.2
+    read_from: html_text
+  - benchmark_id: graphwalks
+    instrument: graphwalks_bfs_256k_1m
+    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 66.8
+    read_from: html_text
+  - benchmark_id: graphwalks
+    instrument: graphwalks_bfs_256k_1m
+    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 80.1
+    read_from: html_text
+  - benchmark_id: cwe_bench
+    instrument: cwe_bench_v2
+    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 70.7
+    read_from: html_text
+  - benchmark_id: cwe_bench
+    instrument: cwe_bench_v2
+    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 67.1
+    read_from: html_text
+  - benchmark_id: cwe_bench
+    instrument: cwe_bench_v2
+    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 66.0
+    read_from: html_text
+  - benchmark_id: sec_bench_pro
+    instrument: sec_bench_pro
+    protocol: "Pass@1 averaged over 3 attempts on the 183-task May 2026 JavaScript engine split, Antigravity harness, run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 90.5
+    read_from: html_text
+  - benchmark_id: sec_bench_pro
+    instrument: sec_bench_pro
+    protocol: "from OpenAI's published system card or technical report, as cited by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 88.3
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; provider harness: Antigravity CLI 1.5.9 harness; run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 39.0
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; provider harness: Claude Code harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 10.1
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; provider harness: Codex harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 8.3
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 12.8
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 3.6
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 11.6
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "averaged over 5 attempts per task, mini-swe-agent vision harness, run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 70.5
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 63.3
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 68.0
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.3
+    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 71.7
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.3
+    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 68.6
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.3
+    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 70.4
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.3
+    protocol: "Vals Index v2.3; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
+    model: Gemini 4 Neon
+    organization: Google
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 69.8
+    read_from: html_text
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.2
+    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 64.0
+    read_from: html_text
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.2
+    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 59.1
+    read_from: html_text
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.2
+    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 64.8
+    read_from: html_text
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.2
+    protocol: "AA Intelligence Index v5.0.2; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
+    model: Gemini 4 Neon
+    organization: Google
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 61.5
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 67.3
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 65.8
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 65.8
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "Terminal-Bench 4.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
+    model: Gemini 4 Neon
+    organization: Google
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 61.2
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_aa_2.0
+    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 48.4
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_aa_2.0
+    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 46.9
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_aa_2.0
+    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 48.8
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_aa_2.0
+    protocol: "FrontierCode-AA 2.0 (Artificial Analysis); OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
+    model: Gemini 4 Neon
+    organization: Google
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 44.4
+    read_from: html_text
+  - benchmark_id: vals_code_migration
+    instrument: vals_code_migration_v1.1
+    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 89.6
+    read_from: html_text
+  - benchmark_id: vals_code_migration
+    instrument: vals_code_migration_v1.1
+    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 80.5
+    read_from: html_text
+  - benchmark_id: vals_code_migration
+    instrument: vals_code_migration_v1.1
+    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 85.8
+    read_from: html_text
+  - benchmark_id: vals_code_migration
+    instrument: vals_code_migration_v1.1
+    protocol: "Vals Code Migration v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
+    model: Gemini 4 Neon
+    organization: Google
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 75.8
+    read_from: html_text
+  - benchmark_id: harvey_lab
+    instrument: harvey_lab_aa_v1.1
+    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 17.5
+    read_from: html_text
+  - benchmark_id: harvey_lab
+    instrument: harvey_lab_aa_v1.1
+    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 4.2
+    read_from: html_text
+  - benchmark_id: harvey_lab
+    instrument: harvey_lab_aa_v1.1
+    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 7.2
+    read_from: html_text
+  - benchmark_id: harvey_lab
+    instrument: harvey_lab_aa_v1.1
+    protocol: "Harvey Legal Agent Benchmark-AA v1.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
+    model: Gemini 4 Neon
+    organization: Google
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 5.8
+    read_from: html_text
+  - benchmark_id: julius_deepfinance
+    instrument: julius_deepfinance
+    protocol: "Julius DeepFinance; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 64.7
+    read_from: html_text
+  - benchmark_id: julius_deepfinance
+    instrument: julius_deepfinance
+    protocol: "Julius DeepFinance; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 54.8
+    read_from: html_text
+  - benchmark_id: julius_deepfinance
+    instrument: julius_deepfinance
+    protocol: "Julius DeepFinance; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 62.0
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "Terminal-Bench-Science 0.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 78.9
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "Terminal-Bench-Science 0.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 63.3
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "Terminal-Bench-Science 0.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 74.6
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "Terminal-Bench-Science 0.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
+    model: Gemini 4 Neon
+    organization: Google
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 70.5
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy, averaged over 5 attempts per task, mini-swe-agent vision harness, high effort, run by Google"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 57.0
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 63.9
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench_aa
+    protocol: "AutomationBench-AA, Artificial Analysis leaderboard; Gemini API, highest thinking setting"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 76.1
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench_aa
+    protocol: "AutomationBench-AA, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 71.8
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench_aa
+    protocol: "AutomationBench-AA, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 60.2
+    read_from: html_text
+  - benchmark_id: vending_bench
+    instrument: vending_bench_2
+    protocol: "bank balance in USD, Andon Labs official public leaderboard; Gemini API, highest thinking setting"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 14549
+    read_from: html_text
+  - benchmark_id: vending_bench
+    instrument: vending_bench_2
+    protocol: "bank balance in USD, Andon Labs official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 11165
+    read_from: html_text
+  - benchmark_id: vending_bench
+    instrument: vending_bench_2
+    protocol: "bank balance in USD, Andon Labs official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 9107
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka
+    protocol: "Climb WSR, run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 53.4
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 52.0
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 43.8
+    read_from: html_text
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "run by Google without tools, following the Surge public leaderboard setup; Gemini API, highest thinking setting"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 66.6
+    read_from: html_text
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "from Anthropic's system card, as cited by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 61.6
+    read_from: html_text
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "run by Google without tools, following the Surge public leaderboard setup; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 63.2
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Gemini API, highest thinking setting"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 58.8
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 53.3
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 47.3
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; Antigravity CLI 1.4.8 harness, run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 13.5
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 3.1
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 5.8
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "averaged over 5 attempts per task, mini-swe-agent vision harness, run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Hydrogen
+    organization: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 51.4
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Sonnet 5.5"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 59.9
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.1 Terra"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_hydrogen_model_card
+    reported_at: 2026-11-12
+    value: 58.3
     read_from: html_text
