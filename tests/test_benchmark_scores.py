@@ -807,3 +807,93 @@ def test_phi_4_unknown_comparison_setups_do_not_form_a_shared_series():
         assert all(group["point_count"] == 1 for group in series)
         assert all(group["organization_count"] == 1 for group in series)
         assert not any(group["connectable"] for group in series)
+
+
+def test_gemini_4_neon_card_preserves_its_comparison_table():
+    # Read from the HTML table on Google's Gemini 4 Neon model card. A dash means
+    # the card reports no value for that model, so no row exists for it.
+    expected = {
+        "aa_intelligence_index": (61, 59, 57),
+        "vals_index": (70.9, 70.1, 66.1),
+        "cursor_bench": (65.4, 58.1, None),
+        "terminal_bench": (65.2, 65.8, 61.5),
+        "frontiercode": (46.2, 47.3, 43.8),
+        "automationbench": (56.3, 42.5, 41.3),
+        "riemannbench": (84.0, 80.0, 80.0),
+        "hle": (71.3, 67.9, 64.0),
+        "mka": (56.5, 53.0, 52.7),
+        "chartography": (73.5, 66.3, 75.1),
+        "lvbench": (89.0, 83.7, 87.6),
+        "graphwalks": (95.2, 66.8, 80.1),
+        "cwe_bench": (70.7, 67.1, 66.0),
+        "sec_bench_pro": (90.5, None, 88.3),
+        "terminal_bench_science": (70.5, 63.3, 68.0),
+    }
+    models = ("Gemini 4 Neon", "Claude Opus 5.5", "GPT-6.2 Sol")
+    organizations = {
+        "Gemini 4 Neon": "Google",
+        "Claude Opus 5.5": "Anthropic",
+        "GPT-6.2 Sol": "OpenAI",
+    }
+    rows = [
+        row
+        for row in load_scores()["results"]
+        if row["source_id"] == "google_gemini_4_neon_model_card"
+    ]
+    # The card scores SWE-sweep twice, once per harness, so check it apart.
+    sweep = [row for row in rows if row["benchmark_id"] == "swe_sweep"]
+    assert {("mini-swe-agent" in row["protocol"], row["model"]): row["value"] for row in sweep} == {
+        **{(False, model): v for model, v in zip(models, (39.0, 10.1, 8.3), strict=True)},
+        **{(True, model): v for model, v in zip(models, (12.8, 3.6, 11.6), strict=True)},
+    }
+    assert {
+        (row["benchmark_id"], row["model"]): row["value"] for row in rows if row not in sweep
+    } == {
+        (benchmark_id, model): value
+        for benchmark_id, values in expected.items()
+        for model, value in zip(models, values, strict=True)
+        if value is not None
+    }
+    for row in rows:
+        assert row["organization"] == organizations[row["model"]]
+        assert row["reported_by"] == (None if row["model"] == "Gemini 4 Neon" else "Google")
+        assert row["reported_at"] == "2026-11-18"
+    # Google does not say which reasoning setting each competitor row used, so no
+    # two rows may look like a matched setup.
+    setups = [(row["benchmark_id"], row["instrument"], row["protocol"]) for row in rows]
+    assert len(setups) == len(set(setups))
+    # Agents' Last Exam uses a different metric from the declared one, and the card
+    # does not say how its WebExploitBench percentage is computed.
+    assert not {row["benchmark_id"] for row in rows} & {"agents_last_exam", "webexploitbench"}
+
+
+def test_gpt_6_3_astra_post_preserves_its_comparison_table():
+    # Read from the HTML table in OpenAI's GPT-6.3 Astra release post. Costs per
+    # task are a different metric and are not recorded; a dash has no row.
+    expected = {
+        "vals_index": (71.7, 68.6, 70.4, 69.8),
+        "aa_intelligence_index": (64.0, 59.1, 64.8, 61.5),
+        "terminal_bench": (67.3, 65.8, 65.8, 61.2),
+        "frontiercode": (48.4, 46.9, 48.8, 44.4),
+        "vals_code_migration": (89.6, 80.5, 85.8, 75.8),
+        "harvey_lab": (17.5, 4.2, 7.2, 5.8),
+        "julius_deepfinance": (64.7, 54.8, 62.0, None),
+        "terminal_bench_science": (78.9, 63.3, 74.6, 70.5),
+    }
+    models = ("GPT-6.3 Astra", "Claude Opus 5.5", "Claude Fable 5.2", "Gemini 4 Neon")
+    rows = [
+        row
+        for row in load_scores()["results"]
+        if row["source_id"] == "openai_gpt_6_3_astra_release_post"
+    ]
+    assert {(row["benchmark_id"], row["model"]): row["value"] for row in rows} == {
+        (benchmark_id, model): value
+        for benchmark_id, values in expected.items()
+        for model, value in zip(models, values, strict=True)
+        if value is not None
+    }
+    for row in rows:
+        assert row["reported_by"] == (None if row["model"] == "GPT-6.3 Astra" else "OpenAI")
+        assert row["reported_at"] == "2026-12-11"
+    # The internal Data Science eval has no public definition, so it has no rows.
+    assert "internal_data_science_tasks" not in {row["benchmark_id"] for row in rows}

@@ -10007,6 +10007,56 @@ benchmarks:
       set and score comparability have not been checked against the benchmark's own
       documentation; no scores are recorded.
 
+  - id: mka
+    name: "Multimodal Knowledge Agent (MKA)"
+    aliases: ["MKA", "Multimodal Knowledge Agent", "MKA (Climb WSR)"]
+    domain: multimodal
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/
+    released: 2026-11-10
+    creator: "Google and Artificial Analysis"
+    caveat: >-
+      200 rubric-graded professional tasks across 10 industries that depend on
+      reading dense visual material, run by Artificial Analysis. The headline
+      Climb WSR averages only the harder rubric criteria, so it is not the same
+      number as the full weighted satisfaction rate.
+
+  - id: webexploitbench
+    name: "WebExploitBench"
+    aliases: ["WebExploitBench", "WebExploitBench v1.2"]
+    domain: security
+    url: https://huggingface.co/datasets/AgentCyberRange/WebExploitBench
+    creator: "AgentCyberRange"
+    caveat: >-
+      Black-box exploitation of multi-container web applications, graded by
+      runtime verifiers and an LLM judge. The dataset is gated and no public
+      source we could read states how the headline score is computed, so no
+      scores are recorded yet.
+
+  - id: vals_code_migration
+    name: "Vals Code Migration"
+    aliases: ["Vals Code Migration", "Code Migration", "Vals Code Migration v1.1", "Code Migration v1.1"]
+    domain: coding_agent
+    url: https://www.vals.ai/benchmarks/code-migration-v1-1
+    creator: "Vals AI"
+    caveat: >-
+      Private benchmark: rewrite a working program in another language without
+      changing its behavior, scored by hidden-test pass rate (120 CLI tasks and
+      10 COBOL-to-Java tasks weighted 75/25). v1.1 switched the harness and
+      revised the hidden tests, so v1 and v1.1 scores are not comparable.
+
+  - id: julius_deepfinance
+    name: "DeepFinance (Julius)"
+    aliases: ["DeepFinance", "Julius DeepFinance"]
+    domain: finance
+    url: https://arxiv.org/abs/2611.10926
+    released: 2026-11-07
+    creator: "Julius Research"
+    caveat: >-
+      21 long private-equity and investment-banking tasks (about 27 human hours
+      each), scored by the share of expert rubric criteria met. The score is a
+      share of criteria, not of tasks completed, so it is not comparable with
+      pass-rate benchmarks.
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
@@ -12029,3 +12079,22 @@ model_cards:
     source_urls: ["https://research.meta.ai/blog/muse-ember", "https://research.meta.ai/static/muse-ember-evaluation-report"]
     benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
     tracker_benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
+
+  - id: google_gemini_4_neon_model_card
+    organization: "Google"
+    model: "Gemini 4 Neon"
+    document_type: model_card
+    published: 2026-11-18
+    url: "https://deepmind.google/models/model-cards/gemini-4-neon/"
+    retrieved_at: 2026-12-23
+    source_urls: ["https://deepmind.google/models/model-cards/gemini-4-neon/", "https://deepmind.google/models/evals-methodology/gemini-4-neon/"]
+    benchmarks: [aa_intelligence_index, vals_index, cursor_bench, terminal_bench, frontiercode, swe_sweep, automationbench, agents_last_exam, riemannbench, terminal_bench_science, hle, mka, chartography, lvbench, graphwalks, cwe_bench, sec_bench_pro, webexploitbench]
+
+  - id: openai_gpt_6_3_astra_release_post
+    organization: "OpenAI"
+    model: "GPT-6.3 Astra"
+    document_type: release_post
+    published: 2026-12-11
+    url: "https://openai.com/index/introducing-gpt-6-3-astra/"
+    retrieved_at: 2026-12-23
+    benchmarks: [vals_index, aa_intelligence_index, terminal_bench, frontiercode, vals_code_migration, terminal_bench_science, harvey_lab, julius_deepfinance, internal_data_science_tasks]
