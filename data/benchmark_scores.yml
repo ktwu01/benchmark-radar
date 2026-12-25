@@ -33039,3 +33039,42 @@ results:
     reported_at: 2026-12-11
     value: 62.0
     read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "Terminal-Bench-Science 0.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for GPT-6.3 Astra"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 78.9
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "Terminal-Bench-Science 0.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 63.3
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "Terminal-Bench-Science 0.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Claude Fable 5.2"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 74.6
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "Terminal-Bench-Science 0.1; OpenAI release post table, reasoning setting not stated; row-specific unknown setup for Gemini 4 Neon"
+    model: Gemini 4 Neon
+    organization: Google
+    reported_by: OpenAI
+    source_id: openai_gpt_6_3_astra_release_post
+    reported_at: 2026-12-11
+    value: 70.5
+    read_from: html_text

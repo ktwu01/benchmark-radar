@@ -874,6 +874,7 @@ def test_gpt_6_3_astra_post_preserves_its_comparison_table():
         "vals_code_migration": (89.6, 80.5, 85.8, 75.8),
         "harvey_lab": (17.5, 4.2, 7.2, 5.8),
         "julius_deepfinance": (64.7, 54.8, 62.0, None),
+        "terminal_bench_science": (78.9, 63.3, 74.6, 70.5),
     }
     models = ("GPT-6.3 Astra", "Claude Opus 5.5", "Claude Fable 5.2", "Gemini 4 Neon")
     rows = [
@@ -890,9 +891,5 @@ def test_gpt_6_3_astra_post_preserves_its_comparison_table():
     for row in rows:
         assert row["reported_by"] == (None if row["model"] == "GPT-6.3 Astra" else "OpenAI")
         assert row["reported_at"] == "2026-12-11"
-    # Terminal-Bench Science has no declared metric yet, and the internal Data
-    # Science eval has no public definition, so neither has rows.
-    assert not {row["benchmark_id"] for row in rows} & {
-        "terminal_bench_science",
-        "internal_data_science_tasks",
-    }
+    # The internal Data Science eval has no public definition, so it has no rows.
+    assert "internal_data_science_tasks" not in {row["benchmark_id"] for row in rows}
