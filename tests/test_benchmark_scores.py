@@ -919,9 +919,9 @@ def test_gemini_4_hydrogen_card_preserves_its_comparison_table():
     }
     for row in rows:
         assert row["reported_by"] == (None if row["model"] == "Gemini 4 Hydrogen" else "Google")
-    # SWE-sweep (subtask-weighted reward), Agents' Last Exam (rubric score) and
-    # OSWorld (offline partial score) use other metrics than the declared ones,
-    # and Terminal-Bench Science has no declared metric.
+    # Agents' Last Exam (rubric score) and OSWorld (offline partial score) use
+    # other metrics than the declared ones. SWE-sweep and Terminal-Bench Science
+    # have no declared metric.
     assert not {row["benchmark_id"] for row in rows} & {
         "swe_sweep",
         "agents_last_exam",
