@@ -32683,7 +32683,7 @@ results:
     read_from: html_text
   - benchmark_id: swe_sweep
     instrument: swe_sweep
-    protocol: "subtask-weighted reward; provider harness: Antigravity CLI 1.5.9 harness; run by Google"
+    protocol: "subtask-weighted reward; provider harness: Antigravity CLI 1.5.9 harness; run by Google; Gemini API, highest thinking setting"
     model: Gemini 4 Neon
     organization: Google
     source_id: google_gemini_4_neon_model_card
@@ -32692,7 +32692,7 @@ results:
     read_from: html_text
   - benchmark_id: swe_sweep
     instrument: swe_sweep
-    protocol: "subtask-weighted reward; provider harness: Claude Code harness; run by Google"
+    protocol: "subtask-weighted reward; provider harness: Claude Code harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32702,7 +32702,7 @@ results:
     read_from: html_text
   - benchmark_id: swe_sweep
     instrument: swe_sweep
-    protocol: "subtask-weighted reward; provider harness: Codex harness; run by Google"
+    protocol: "subtask-weighted reward; provider harness: Codex harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32712,7 +32712,7 @@ results:
     read_from: html_text
   - benchmark_id: swe_sweep
     instrument: swe_sweep
-    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google"
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google; Gemini API, highest thinking setting"
     model: Gemini 4 Neon
     organization: Google
     source_id: google_gemini_4_neon_model_card
@@ -32721,7 +32721,7 @@ results:
     read_from: html_text
   - benchmark_id: swe_sweep
     instrument: swe_sweep
-    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google"
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
     model: Claude Opus 5.5
     organization: Anthropic
     reported_by: Google
@@ -32731,7 +32731,7 @@ results:
     read_from: html_text
   - benchmark_id: swe_sweep
     instrument: swe_sweep
-    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google"
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
     model: GPT-6.2 Sol
     organization: OpenAI
     reported_by: Google
@@ -32741,7 +32741,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench_science
     instrument: terminal_bench_science_0.1
-    protocol: "averaged over 5 attempts per task, mini-swe-agent vision harness, run by Google"
+    protocol: "averaged over 5 attempts per task, mini-swe-agent vision harness, run by Google; Gemini API, highest thinking setting"
     model: Gemini 4 Neon
     organization: Google
     source_id: google_gemini_4_neon_model_card
