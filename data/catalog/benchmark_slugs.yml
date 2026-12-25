@@ -4215,6 +4215,7 @@ benchmarks:
   model-reports:mindgames: mindgames
   model-reports:minimal_linuxbench: minimal-linuxbench
   model-reports:mirrorcode: mirrorcode-2
+  model-reports:mka: multimodal-knowledge-agent-mka
   model-reports:mlcommons_jailbreak_benchmark: mlcommons-jailbreak-benchmark
   model-reports:mle_bench: mle-bench-2
   model-reports:mls_bench: mls-bench
@@ -4513,6 +4514,7 @@ benchmarks:
   model-reports:wasp: wasp
   model-reports:we_math: we-math-2
   model-reports:webarena: webarena
+  model-reports:webexploitbench: webexploitbench
   model-reports:websitebench: websitebench
   model-reports:webvoyager: webvoyager-2
   model-reports:werewolf_benchmark_foaster: werewolf-benchmark-foaster
