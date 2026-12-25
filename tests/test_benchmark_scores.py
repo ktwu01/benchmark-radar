@@ -825,7 +825,7 @@ def test_uncapped_ceiling_baseline_and_coding_agent_fields_propagate(tmp_path):
                 harness=" codex-cli ",
                 effort=" xhigh ",
                 turn_budget=100,
-                cost_usd=12.7,
+                cost_usd_per_task=12.7,
             ),
             result(
                 model="Agent B",
@@ -835,7 +835,8 @@ def test_uncapped_ceiling_baseline_and_coding_agent_fields_propagate(tmp_path):
                 harness="claude-code",
                 effort="max",
                 turn_budget=100,
-                cost_usd=0,
+                # Explicit $0 local/open-weight run (not an omitted cost).
+                cost_usd_per_task=0,
             ),
         ]
     )
@@ -859,8 +860,8 @@ def test_uncapped_ceiling_baseline_and_coding_agent_fields_propagate(tmp_path):
     assert first_obs["harness"] == "codex-cli"
     assert first_obs["effort"] == "xhigh"
     assert first_obs["turn_budget"] == 100
-    assert first_obs["cost_usd"] == 12.7
-    assert track["observations"][1]["cost_usd"] == 0.0
+    assert first_obs["cost_usd_per_task"] == 12.7
+    assert track["observations"][1]["cost_usd_per_task"] == 0.0
 
     registry = {
         "benchmarks": [{"id": "alpha", "name": "Alpha", "domain": "coding", "caveat": "Fixture"}],
@@ -876,7 +877,8 @@ def test_uncapped_ceiling_baseline_and_coding_agent_fields_propagate(tmp_path):
     assert obs_by_model["Agent A"]["harness"] == "codex-cli"
     assert obs_by_model["Agent A"]["effort"] == "xhigh"
     assert obs_by_model["Agent A"]["turn_budget"] == 100
-    assert obs_by_model["Agent A"]["cost_usd"] == 12.7
+    assert obs_by_model["Agent A"]["cost_usd_per_task"] == 12.7
+    assert obs_by_model["Agent B"]["cost_usd_per_task"] == 0.0
 
 
 def test_omitted_optional_metadata_leaves_output_shape_unchanged(tmp_path):
@@ -887,7 +889,7 @@ def test_omitted_optional_metadata_leaves_output_shape_unchanged(tmp_path):
     for key in ("ceiling", "baseline_value", "baseline_label"):
         assert key not in track
     obs = track["observations"][0]
-    for key in ("harness", "effort", "turn_budget", "cost_usd"):
+    for key in ("harness", "effort", "turn_budget", "cost_usd_per_task"):
         assert key not in obs
 
 
@@ -998,11 +1000,14 @@ def test_invalid_ceiling_or_baseline_value_is_rejected(tmp_path, benchmark_patch
         ({"turn_budget": None}, "turn_budget must be a positive integer"),
         ({"turn_budget": True}, "turn_budget must be a positive integer"),
         ({"turn_budget": 10.5}, "turn_budget must be a positive integer"),
-        ({"cost_usd": -0.1}, "cost_usd must be a non-negative finite number"),
-        ({"cost_usd": None}, "cost_usd must be a non-negative finite number"),
-        ({"cost_usd": True}, "cost_usd must be a non-negative finite number"),
-        ({"cost_usd": float("inf")}, "cost_usd must be a non-negative finite number"),
-        ({"cost_usd": 10**400}, "cost_usd must be a non-negative finite number"),
+        ({"cost_usd_per_task": -0.1}, "cost_usd_per_task must be a non-negative finite number"),
+        ({"cost_usd_per_task": None}, "cost_usd_per_task must be a non-negative finite number"),
+        ({"cost_usd_per_task": True}, "cost_usd_per_task must be a non-negative finite number"),
+        (
+            {"cost_usd_per_task": float("inf")},
+            "cost_usd_per_task must be a non-negative finite number",
+        ),
+        ({"cost_usd_per_task": 10**400}, "cost_usd_per_task must be a non-negative finite number"),
     ],
 )
 def test_invalid_coding_agent_row_fields_are_rejected(tmp_path, row_patch, pattern):

@@ -391,19 +391,25 @@ def load_scores(path: Path = DEFAULT_SCORES_PATH) -> dict[str, Any]:
             ):
                 raise BenchmarkScoreError(f"{label} turn_budget must be a positive integer")
             row["turn_budget"] = turn_budget
-        if "cost_usd" in result:
-            cost_usd = result["cost_usd"]
-            if not isinstance(cost_usd, (int, float)) or isinstance(cost_usd, bool):
-                raise BenchmarkScoreError(f"{label} cost_usd must be a non-negative finite number")
+        if "cost_usd_per_task" in result:
+            cost_usd_per_task = result["cost_usd_per_task"]
+            if not isinstance(cost_usd_per_task, (int, float)) or isinstance(
+                cost_usd_per_task, bool
+            ):
+                raise BenchmarkScoreError(
+                    f"{label} cost_usd_per_task must be a non-negative finite number"
+                )
             try:
-                cost_float = float(cost_usd)
+                cost_float = float(cost_usd_per_task)
             except OverflowError as error:
                 raise BenchmarkScoreError(
-                    f"{label} cost_usd must be a non-negative finite number"
+                    f"{label} cost_usd_per_task must be a non-negative finite number"
                 ) from error
             if not math.isfinite(cost_float) or cost_float < 0:
-                raise BenchmarkScoreError(f"{label} cost_usd must be a non-negative finite number")
-            row["cost_usd"] = cost_float
+                raise BenchmarkScoreError(
+                    f"{label} cost_usd_per_task must be a non-negative finite number"
+                )
+            row["cost_usd_per_task"] = cost_float
         # The same model measured twice on one instrument under one protocol in
         # one document is a contradiction: the chart would draw two points at
         # one x with no way to say which is the reading.

@@ -84,8 +84,8 @@
 # - `harness`: agent scaffold / CLI name as reported (e.g., `claude-code`).
 # - `effort`: reported reasoning/effort tier (vendor-specific, e.g., `max`).
 # - `turn_budget`: positive integer turn cap when reported.
-# - `cost_usd`: non-negative finite mean USD cost per task/instance when
-#   reported (omit when unreported; never encode unknown cost as 0).
+# - `cost_usd_per_task`: non-negative finite mean USD cost per task/instance
+#   when reported (omit when unreported; never encode unknown cost as 0).
 # Explicit `null` is rejected on all optional fields; omit them when absent.
 # `protocol` remains the strict comparability and deduplication key: materially
 # different harnesses, effort tiers, or budgets must still carry distinct
