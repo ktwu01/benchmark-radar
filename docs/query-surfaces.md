@@ -81,6 +81,13 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   only from recorded snapshot metadata; a record without them is emitted with a
   BibTeX `key` field and an `authors_missing` verification flag, never a guessed
   author list. Every payload carries a coverage statement naming the corpus window.
+- For a topic-organized Markdown reading draft, run
+  `benchmark-radar related-work "Browser tasks=browser agent" --format review > review.md`.
+  The `review` field in the CLI and HTTP JSON contains the same text. Each topic lists
+  the retained works, an excerpt from each available record description, and the number
+  of records with paper and dataset links. Works shared by two queries keep one source
+  number. Follow those sources to check task designs, scores, and limitations before
+  drawing conclusions. Link counts describe the retrieved records only.
 - Catalog records and daily discovery observations describe different things.
   Label a discovery observation as evidence of a mention or release, and retain
   the benchmark record it refers to. Source membership must not establish a

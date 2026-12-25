@@ -168,6 +168,36 @@ def test_coverage_statement_names_the_corpus_window(tmp_path: Path) -> None:
     assert "| Work | Cite key |" in payload["markdown"]
 
 
+def test_review_reuses_sources_across_topics_and_reports_empty_queries(tmp_path: Path) -> None:
+    payload = QueryService(_paths(tmp_path)).related_work(
+        ["First=agent workbench", "Second=agent workbench", "Other=zyxwvuts"]
+    )
+    review = payload["review"]
+    assert payload["coverage"]["statement"] in review
+    assert "## Other\n\nNo candidates retained" in review
+    assert "Records with a paper link:" in review
+    entry = next(row for row in payload["entries"] if row["name"].startswith("Agent Workbench Pro"))
+    assert review.count(entry["summary"]) == 1
+    number = payload["entries"].index(entry) + 1
+    assert f"[{number}] (also discussed above)" in review
+    assert f"{number}. [{entry['name']}]({entry['url']})" in review
+    missing_dataset = [
+        f"[{i}]" for i, row in enumerate(payload["entries"], 1) if not row["axes"]["has_dataset"]
+    ]
+    assert missing_dataset
+    assert "check the original sources for " + ", ".join(missing_dataset) in review
+    assert f"https://arxiv.org/abs/{ARXIV_ID}" in review
+
+
+def test_cli_review_can_be_redirected_to_markdown(tmp_path: Path, capsys) -> None:
+    paths = _paths(tmp_path)
+    expected = QueryService(paths).related_work(["Agent benchmarks=agent workbench"])["review"]
+    assert _run_related_work_cli(paths, "--format", "review") == 0
+    output = capsys.readouterr()
+    assert output.out == expected
+    assert "--main" in output.err
+
+
 @pytest.mark.parametrize(
     "bibtex",
     [

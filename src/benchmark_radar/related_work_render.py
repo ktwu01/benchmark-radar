@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from html import escape
 from typing import Any
+from urllib.parse import quote
+
+from .citation import ARXIV_URL
 
 _LATEX_SPECIALS = {
     "\\": r"\textbackslash{}",
@@ -480,6 +484,63 @@ def render_latex(
 
 def _flag(value: bool) -> str:
     return "yes" if value else "no"
+
+
+def _review_text(value: str) -> str:
+    text = escape(" ".join(value.split()), quote=False)
+    return re.sub(r"([\\`*_\[\]])", r"\\\1", text)
+
+
+def render_review(
+    topics: list[dict[str, Any]], entries: dict[str, dict[str, Any]], *, coverage: dict[str, Any]
+) -> str:
+    """Organize recorded descriptions by topic, with stable references across topics."""
+    lines = ["# Literature review", "", coverage["statement"]]
+    numbers = {key: number for number, key in enumerate(entries, 1)}
+    described: set[str] = set()
+    for topic in topics:
+        lines.extend(["", f"## {_review_text(topic['label'])}", ""])
+        keys = topic["cite_keys"]
+        if not keys:
+            lines.append("No candidates retained for this query in the local corpus.")
+            continue
+        for key in keys:
+            entry = entries[key]
+            label = _review_text(entry["name"])
+            citation = f"[{numbers[key]}]"
+            if key in described:
+                lines.append(f"- {label} {citation} (also discussed above).")
+                continue
+            described.add(key)
+            summary = _review_text(entry["summary"]) or "No usable description in this record."
+            lines.append(f"- {label} {citation} — {summary}")
+        papers = sum(bool(entries[key]["axes"]["has_paper"]) for key in keys)
+        datasets = sum(bool(entries[key]["axes"]["has_dataset"]) for key in keys)
+        lines.extend(
+            [
+                "",
+                f"Records with a paper link: {papers}/{len(keys)}. "
+                f"Records with a dataset link: {datasets}/{len(keys)}.",
+            ]
+        )
+        unchecked = [f"[{numbers[key]}]" for key in keys if not entries[key]["axes"]["has_dataset"]]
+        if unchecked:
+            lines.append(
+                "Before comparing data availability, check the original sources for "
+                + ", ".join(unchecked)
+                + ". These records have no dataset link."
+            )
+
+    if entries:
+        lines.extend(["", "## Sources", ""])
+    for key, entry in entries.items():
+        label = _review_text(entry["name"])
+        url = entry["url"] or ""
+        if url.lower().startswith(("https://", "http://")):
+            label = f"[{label}]({quote(url, safe=':/?#@!$&+,;=%')})"
+        lines.append(f"{numbers[key]}. {label} (`{key}`)")
+    lines.extend(["", f"Discovery source: [Benchmark Radar]({ARXIV_URL})."])
+    return "\n".join(lines) + "\n"
 
 
 def render_markdown(
