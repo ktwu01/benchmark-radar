@@ -1179,7 +1179,15 @@ def test_shipped_registry_changes_openness_for_reviewed_benchmarks_only():
         for record in records
         if record["openness"]["status"] != "unknown"
     }
-    assert changed == reviewed == {"ai_professions_prompt_benchmark", "frontierai4s"}
+    assert (
+        changed
+        == reviewed
+        == {
+            "ai_professions_prompt_benchmark",
+            "confidencebench",
+            "frontierai4s",
+        }
+    )
 
 
 @pytest.mark.parametrize("placeholder", ["unknown", "none", "none_found", "other", "NOASSERTION"])

@@ -550,6 +550,18 @@ source_documents:
     published: 2026-08-09
     retrieved_at: 2026-12-20
 
+  # The authors' live leaderboard (#1772), "updated 23 Oct 2026". It ranks 31
+  # models and a human tester by Brier score; the same table is committed as
+  # results/leaderboard_2026-10-23.csv in github.com/mattffc/confidencebench.
+  - id: confidencebench_leaderboard_2026_10_23
+    name: ConfidenceBench leaderboard (updated 2026-10-23)
+    publisher: ConfidenceBench authors
+    document_type: benchmark_leaderboard
+    url: https://confidencebench.com/
+    benchmarks: [confidencebench]
+    published: 2026-10-23
+    retrieved_at: 2026-12-25
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -9788,6 +9800,37 @@ benchmarks:
       released frontier models. The paper's other tasks (link prediction,
       attribute prediction and ranking, and agentic verification at 72.6% of
       263 pairs) use other metrics and are not recorded here.
+
+  # Requested in #1772 by the lead author, Matthew ffrench-Constant. Facts from
+  # the paper, arXiv 2607.20526v1 (2026-07-10), the leaderboard at
+  # confidencebench.com, and the evaluation harness at
+  # github.com/mattffc/confidencebench (MIT, README at 67f6a93).
+  - id: confidencebench
+    name: ConfidenceBench
+    aliases: ["ConfidenceBench", "ConfidenceBench: Evaluating Confidence Calibration in Large Language Models", "ConfidenceBench: A Benchmark for Gauging Overconfidence in LLMs"]
+    domain: factuality
+    url: https://github.com/mattffc/confidencebench
+    released: 2026-07-10
+    caveat: >-
+      Measures whether a model's stated confidence matches how often it is
+      right: 200 private, hand-written four-option multiple-choice questions
+      (spatial reasoning, high-precision maths, word lookup, and questions no
+      model can know offline), each answered with a 0-100 probability that the
+      answer is correct. The score is the mean Brier score, 0 to 1, lower is
+      better; always answering 25% scores 0.1875. A low score needs calibration
+      as well as accuracy, so the order differs from an accuracy ranking. The
+      paper averages three runs at temperature 1.0 and scores refusals as 25%
+      confidence with a random answer; the leaderboard says a refusal counts as
+      a miss and does not state the run count for models added after the paper.
+      The questions are released only on request for research use.
+    openness:
+      status: restricted
+      basis: reviewed_data_gated
+      code_license: MIT
+      data_located: gated
+      evidence:
+        - https://github.com/mattffc/confidencebench/blob/67f6a932f8d33ff4670f1643dff42068f0af186f/README.md
+        - https://github.com/mattffc/confidencebench/blob/67f6a932f8d33ff4670f1643dff42068f0af186f/LICENSE
 
 
   # ---- Split out of shared records (benchmark-radar-paper#125) ----
