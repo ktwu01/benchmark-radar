@@ -1,18 +1,19 @@
 {
   "schema_version": 2,
-  "model_count": 1201,
+  "model_count": 1228,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 444
+    "model_reports": 471
   },
   "multiple_sources": 182,
   "organizations": [
+    "4Axiom Robotics",
     "AI21 Labs",
     "AI9Stars",
+    "AMAP CV Lab",
     "Ai2",
-    "Aleph Alpha Research",
     "Alibaba",
     "Allen Institute for AI",
     "Amazon",
@@ -23,6 +24,7 @@
     "Arcee AI",
     "Arizona State University",
     "ArtifactBench authors",
+    "BAAI",
     "BIT",
     "Baichuan AI",
     "Baidu",
@@ -30,7 +32,9 @@
     "ByteDance",
     "ByteDance Seed",
     "Celeris",
+    "Cheng Chi et al.",
     "China Mobile",
+    "Cog-WM Team",
     "Cohere",
     "Cursor",
     "Databricks",
@@ -38,7 +42,9 @@
     "DeepSeek",
     "EPFL-INL",
     "Fireworks AI",
+    "GigaAI",
     "Google",
+    "HexaFuture",
     "HuggingFaceTB",
     "HumanOmni",
     "IBM",
@@ -55,15 +61,18 @@
     "LLaVA",
     "Liquid AI",
     "LongCat",
+    "LoopWAM Team",
     "MBZUAI Institute of Foundation Models",
     "MIDI",
     "Meituan",
+    "Meituan Robotics",
     "Meta",
     "Microsoft",
     "MiniMax",
     "Mistral",
     "Moonshot AI",
     "Motif Technologies",
+    "Motubrain team",
     "Multiverse Computing",
     "NVIDIA",
     "Nanbeige",
@@ -79,13 +88,17 @@
     "OpenGVLab",
     "OpenThoughts",
     "Particle AI",
+    "PatchWAM Team",
     "Perplexity",
+    "Physical Intelligence",
     "Poolside",
     "Prime Intellect",
     "Qwen",
+    "RLWRLD",
     "Reflection AI",
     "Reka AI",
     "SAM 3D",
+    "SEIN-LYGWM",
     "SK Telecom",
     "Sakana AI",
     "Sapiens AI",
@@ -98,9 +111,12 @@
     "StepFun",
     "Swiss AI Initiative",
     "TII UAE",
+    "TeleAI",
     "Tencent",
+    "TermiTech X-Lab",
     "Thinking Machines",
     "Thinking Machines Lab",
+    "Toyota Research Institute",
     "Trillion Labs",
     "Tyler Benster et al.",
     "UC Davis Neuroprosthetics Lab",
@@ -111,7 +127,9 @@
     "Upstage",
     "VITA",
     "Westlake University",
+    "World Agents",
     "Xiaomi",
+    "Xiaomi Robotics",
     "Xingyu Miao et al.",
     "Yanjiang Guo et al.",
     "Yicheng Liu et al.",
@@ -124,6 +142,17 @@
     "xAI"
   ],
   "models": [
+    {
+      "key": "4axiom-robotics-axiom-0",
+      "model": "Axiom-0",
+      "organization": "4Axiom Robotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
     {
       "key": "ai2-olmo-3-7b-and-32b",
       "model": "Olmo 3 (7B and 32B)",
@@ -236,17 +265,6 @@
       ],
       "source_counts": {
         "artificial_analysis": 10
-      }
-    },
-    {
-      "key": "aleph-alpha-research-llama-3-2-1b-and-smollm-1-7b-instruct",
-      "model": "Llama-3.2-1B and SmolLM-1.7B-Instruct",
-      "organization": "Aleph Alpha Research",
-      "provenance_sources": [
-        "model_reports"
-      ],
-      "source_counts": {
-        "model_reports": 1
       }
     },
     {
@@ -524,6 +542,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "amap-cv-lab-abot-m0-5",
+      "model": "ABot-M0.5",
+      "organization": "AMAP CV Lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -1431,7 +1460,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 128
+        "model_reports": 132
       }
     },
     {
@@ -1907,6 +1936,17 @@
       }
     },
     {
+      "key": "baai-innata-0-wam",
+      "model": "Innata-0-WAM",
+      "organization": "BAAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "baichuan-ai-baichuan-omni-1-5",
       "model": "Baichuan-Omni-1.5",
       "organization": "Baichuan AI",
@@ -2151,6 +2191,17 @@
       }
     },
     {
+      "key": "cheng-chi-et-al-diffusion-policy-robocasa-team-trained-on-human300",
+      "model": "Diffusion Policy (RoboCasa Team, trained on Human300)",
+      "organization": "Cheng Chi et al.",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "china-mobile-jt-35b-flash",
       "model": "JT-35B-Flash",
       "organization": "China Mobile",
@@ -2181,6 +2232,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 10
+      }
+    },
+    {
+      "key": "cog-wm-team-cog-wm-lhmm",
+      "model": "Cog-WM LHMM",
+      "organization": "Cog-WM Team",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -2859,6 +2921,17 @@
       }
     },
     {
+      "key": "deepseek-deepseek-v4-flash-base",
+      "model": "DeepSeek-V4-Flash-Base",
+      "organization": "DeepSeek",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "deepseek-deepseek-v4-flash-fff0fbca9ff8444e271c68b788a60527eb5e2d5df6a5e3e9956a69c278b7434b",
       "model": "DeepSeek-V4-Flash",
       "organization": "DeepSeek",
@@ -2981,6 +3054,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "deepseek-deepseek-v4-pro-base",
+      "model": "DeepSeek-V4-Pro-Base",
+      "organization": "DeepSeek",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -3110,6 +3194,17 @@
       "key": "fireworks-ai-ember-1",
       "model": "Ember-1",
       "organization": "Fireworks AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "gigaai-gigaworld-policy-0-1",
+      "model": "GigaWorld-Policy 0.1",
+      "organization": "GigaAI",
       "provenance_sources": [
         "model_reports"
       ],
@@ -4588,6 +4683,17 @@
       }
     },
     {
+      "key": "hexafuture-hexashell",
+      "model": "HexaShell",
+      "organization": "HexaFuture",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "huggingfacetb-smollm-1-7b-instruct",
       "model": "SmolLM-1.7B-Instruct",
       "organization": "HuggingFaceTB",
@@ -5322,6 +5428,17 @@
       }
     },
     {
+      "key": "loopwam-team-loopwam",
+      "model": "LoopWAM",
+      "organization": "LoopWAM Team",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "mbzuai-institute-of-foundation-models-k2-think-v2",
       "model": "K2 Think V2",
       "organization": "MBZUAI Institute of Foundation Models",
@@ -5407,6 +5524,17 @@
       ],
       "source_counts": {
         "llm_stats": 11
+      }
+    },
+    {
+      "key": "meituan-robotics-meituan-robotics-0",
+      "model": "Meituan-Robotics-0",
+      "organization": "Meituan Robotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -5917,6 +6045,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "meta-prowam",
+      "model": "ProWAM",
+      "organization": "Meta",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -7280,7 +7419,7 @@
       ],
       "source_counts": {
         "llm_stats": 31,
-        "model_reports": 114
+        "model_reports": 115
       }
     },
     {
@@ -7380,6 +7519,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 10
+      }
+    },
+    {
+      "key": "motubrain-team-motubrain-2-0",
+      "model": "Motubrain 2.0",
+      "organization": "Motubrain team",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -7534,6 +7684,39 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "nvidia-gr00t-n1-5-robocasa-team-human300-fine-tune",
+      "model": "GR00T N1.5 (RoboCasa Team Human300 fine-tune)",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "nvidia-gr00t-n1-6-robocasa-team-human300-fine-tune",
+      "model": "GR00T N1.6 (RoboCasa Team Human300 fine-tune)",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "nvidia-gr00t-n1-7-robocasa-team-human300-fine-tune",
+      "model": "GR00T N1.7 (RoboCasa Team Human300 fine-tune)",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -9406,7 +9589,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 6
+        "model_reports": 10
       }
     },
     {
@@ -9910,6 +10093,17 @@
       }
     },
     {
+      "key": "patchwam-team-patchwam",
+      "model": "PatchWAM",
+      "organization": "PatchWAM Team",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "perplexity-sonar",
       "model": "Sonar",
       "organization": "Perplexity",
@@ -9940,6 +10134,28 @@
       ],
       "source_counts": {
         "artificial_analysis": 1
+      }
+    },
+    {
+      "key": "physical-intelligence-0-5-robocasa-team-human300-fine-tune",
+      "model": "π0.5 (RoboCasa Team Human300 fine-tune)",
+      "organization": "Physical Intelligence",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "physical-intelligence-0-robocasa-team-human300-fine-tune",
+      "model": "π0 (RoboCasa Team Human300 fine-tune)",
+      "organization": "Physical Intelligence",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -10831,7 +11047,7 @@
       ],
       "source_counts": {
         "llm_stats": 38,
-        "model_reports": 49
+        "model_reports": 50
       }
     },
     {
@@ -11775,6 +11991,17 @@
       }
     },
     {
+      "key": "rlwrld-rldx-1",
+      "model": "RLDX-1",
+      "organization": "RLWRLD",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "sakana-ai-sakana-namazu",
       "model": "Sakana Namazu",
       "organization": "Sakana AI",
@@ -11871,6 +12098,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 11
+      }
+    },
+    {
+      "key": "sein-lygwm-ly-gwm-robocasa",
+      "model": "LY-GWM-RoboCasa",
+      "organization": "SEIN-LYGWM",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -12096,6 +12334,17 @@
       }
     },
     {
+      "key": "teleai-prts",
+      "model": "PRTS",
+      "organization": "TeleAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "tencent-hy3",
       "model": "Hy3",
       "organization": "Tencent",
@@ -12174,6 +12423,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "termitech-x-lab-termiagent-rsi",
+      "model": "TermiAgent-RSI",
+      "organization": "TermiTech X-Lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -12264,6 +12524,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "toyota-research-institute-mira",
+      "model": "MIRA",
+      "organization": "Toyota Research Institute",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -12492,6 +12763,28 @@
       "key": "westlake-university-awomo-0-5-robodojo-checkpoint",
       "model": "Awomo-0.5 (RoboDojo checkpoint)",
       "organization": "Westlake University",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "world-agents-worlddreamer",
+      "model": "WorldDreamer",
+      "organization": "World Agents",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "world-agents-worlddreamer-v5",
+      "model": "WorldDreamer v5",
+      "organization": "World Agents",
       "provenance_sources": [
         "model_reports"
       ],
@@ -13200,6 +13493,28 @@
       "source_counts": {
         "artificial_analysis": 10,
         "llm_stats": 7
+      }
+    },
+    {
+      "key": "xiaomi-robotics-xiaomi-robotics-1",
+      "model": "Xiaomi-Robotics-1",
+      "organization": "Xiaomi Robotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "xiaomi-robotics-xiaomi-robotics-2",
+      "model": "Xiaomi-Robotics-2",
+      "organization": "Xiaomi Robotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {

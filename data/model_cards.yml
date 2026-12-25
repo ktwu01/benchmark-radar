@@ -550,6 +550,23 @@ source_documents:
     published: 2026-08-09
     retrieved_at: 2026-12-20
 
+  # RoboCasa365 leaderboard (#1779), as shown on 2026-12-25 under "Updated
+  # 12/24/2026": 28 entries (23 non-agentic, 5 agentic). The page is edited in
+  # place; the pinned copy is the Wayback snapshot
+  # https://web.archive.org/web/20261225065504/https://robocasa.ai/leaderboard.html
+  # and its rows match the submission files of
+  # https://github.com/robocasa-benchmark/leaderboard at commit b060b7f, which
+  # the page links per entry. Published is the robocasa.ai update that first
+  # posted the leaderboard (2026-04-06).
+  - id: robocasa365_leaderboard_2026_12_24
+    name: RoboCasa365 Leaderboard (updated 2026-12-24)
+    publisher: RoboCasa Team
+    document_type: benchmark_leaderboard
+    url: https://robocasa.ai/leaderboard.html
+    benchmarks: [robocasa365]
+    published: 2026-04-06
+    retrieved_at: 2026-12-25
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -3031,6 +3048,36 @@ benchmarks:
       Score is 0 to 100, and a scene that fails to load or rebuild scores
       zero. Each agent runs in its own native harness, so a score mixes model
       and harness.
+
+  # Requested in #1779. Facts read on 2026-12-25 from arXiv 2603.04356v1
+  # (submitted 2026-03-04, ICLR 2026), Sections 3.4.2 and 4.1 and Appendix
+  # G.2 of the PDF, and from https://robocasa.ai/leaderboard.html and the
+  # robocasa.ai updates list (v1.0 code release 2026-02-18, v1.0.1 horizon
+  # change 2026-05-12). Kept apart from `robocasa`, the 2024 paper's 100-task
+  # set, because the task set differs.
+  - id: robocasa365
+    name: RoboCasa365
+    aliases:
+      - RoboCasa365
+      - RoboCasa 365
+      - "RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots"
+    domain: robotics
+    url: https://arxiv.org/abs/2603.04356
+    released: 2026-03-04
+    caveat: >-
+      365 simulated kitchen tasks in 2,500 kitchens. The leaderboard scores 50
+      target tasks in three splits: Atomic-Seen (18), Composite-Seen (16) and
+      Composite-Unseen (16, held out from pretraining and meant to be
+      zero-shot). Overall is the task-weighted mean of the splits, so it hides
+      the gap between seen and unseen tasks. Version 1.0.1 lengthened every
+      task horizon 1.5x, and the leaderboard's Diffusion Policy, π0 and π0.5
+      rows are still 1.0.0 runs. Agentic entries, where a language model
+      writes robot code or plans over a learned policy, share the ranking with
+      trained policies but use more at test time, and some carry per-task
+      notes across episodes, so Composite-Unseen is not always zero-shot for
+      them. The paper runs 30 trials per task; leaderboard entries state 20 to
+      50 episodes or nothing. Check release, split, episode count and harness
+      before comparing two numbers.
 
   # Requested in #1503, which had no source link. Facts from the paper,
   # arXiv 2611.32233, "RoboClock: A Unified Benchmark for Time-Aware Robotic

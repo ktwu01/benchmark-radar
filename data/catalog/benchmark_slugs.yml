@@ -4361,6 +4361,7 @@ benchmarks:
   model-reports:riemannbench: riemannbench
   model-reports:rift: rift
   model-reports:riosworld: riosworld
+  model-reports:robocasa365: robocasa365
   model-reports:roboclock: roboclock
   model-reports:robodojo_sim: robodojo-sim
   model-reports:robust_kbench: robust-kbench
