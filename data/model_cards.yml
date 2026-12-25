@@ -555,6 +555,8 @@ source_documents:
   # field reads 2026-12-16; its scores match Table 13 of the technical report
   # (https://tychoresearch.github.io/endlessperf/assets/endlessperf-tech-report.pdf),
   # which prints them rounded to whole points. The team ran every system.
+  # Effort tiers in the score protocols come from leaderboard.html and
+  # assets/data/effort_pareto.json at the same commit.
   - id: endlessperf_leaderboard_aeccb1f
     name: EndlessPerf 1.0 leaderboard data (leaderboard.json at commit aeccb1f)
     publisher: EndlessPerf Team
@@ -2660,7 +2662,8 @@ benchmarks:
     url: https://tychoresearch.github.io/endlessperf/
     released: 2026-12-17
     caveat: >-
-      Agents speed up 46 real repositories in nine languages. The score is
+      Agents speed up 46 tasks from 43 real repositories in nine languages.
+      The score is
       1000 times the geometric mean, over tasks, of the patch's speedup
       divided by a repaired human PR's speedup, with no upper cap; a build,
       test or fuzz failure counts as no speedup, so doing nothing scores
@@ -2668,13 +2671,15 @@ benchmarks:
       same checks without fuzzing can score far higher (Grok 4.6 1544
       against 1112). Each system made one attempt per task, and the authors
       report that all 18 adjacent-rank pairs overlap in 95% paired-bootstrap
-      intervals. The harness and turn limit differ by row: Claude Code with
-      a hard 100-turn cap, Codex CLI and Kimi K3.1 Pro with no hard cap,
-      Gemini 4 Neon in Antigravity CLI at xhigh effort, and MiniMax-M4 as a
-      100-turn cut of a 500-turn run. The authors found GLM-5.3, Grok 4.7
-      and Hy4 often stopped by the cap, and moving the GPT models from
-      OpenHands to Codex CLI raised their scores 1.50x on an earlier task
-      set.
+      intervals. The harness, turn limit and effort tier differ by row:
+      Claude Code with a hard 100-turn cap, Codex CLI and Kimi K3.1 Pro with
+      no hard cap, Gemini 4 Neon in Antigravity CLI, and MiniMax-M4 as a
+      100-turn cut of a 500-turn run. Effort ranges from medium (Claude
+      Opus, Sonnet and Haiku 5.5) to xhigh (Gemini 4 Neon and five GPT
+      models); the page states none for GPT-6.3 Astra, Kimi K3.1 Pro, Hy4
+      and MiniMax-M4. The authors found GLM-5.3, Grok 4.7 and Hy4 often
+      stopped by the cap, and on an earlier task set the GPT models scored
+      1.50x higher in Codex CLI than in OpenHands.
 
   # More LatchBio benchmarks for #1296. SpatialBench-Long and EpiBench carry
   # scores from pinned tables; VariantBench, TxBench-PP and OncologyBench

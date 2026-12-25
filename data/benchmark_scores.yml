@@ -9955,9 +9955,12 @@ results:
   # limit (technical report, Appendix D and Table 17): the Claude Code runs
   # use --max-turns 100 (Claude Code 2.1.296; 2.1.280 for Claude Opus 5.5),
   # except Kimi K3.1 Pro, which ran with no hard cap; the GPT models run in
-  # Codex CLI 0.167.2 with no hard cap; Gemini 4 Neon runs in Antigravity CLI
-  # at xhigh effort; MiniMax-M4 (marked with a double dagger on the
-  # leaderboard) is the 100-turn cut of a 500-turn run. Names map to registry
+  # Codex CLI 0.167.2 with no hard cap; Gemini 4 Neon runs in Antigravity CLI;
+  # MiniMax-M4 (marked with a double dagger on the leaderboard) is the
+  # 100-turn cut of a 500-turn run. Protocol also names the effort tier the
+  # leaderboard page states for the main-board run (leaderboard.html and
+  # assets/data/effort_pareto.json at the same commit); it states none for
+  # GPT-6.3 Astra, Kimi K3.1 Pro, Hy4 or MiniMax-M4. Names map to registry
   # labels: "Gemini 4 Neon*" -> Gemini 4 Neon, "DeepSeek V4.1 Flash (1017)" ->
   # DeepSeek-V4.1-Flash-1017; GLM models use Z.ai. Not recorded: the
   # reference rows (Human-Fixed 1000, merged human PRs 895, Best of 19 2604,
@@ -9965,7 +9968,7 @@ results:
   # preview of MiniMax-M4 at 500 turns, which uses the 1.1 settings.
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: Claude Fable 5.2
     organization: Anthropic
     source_id: endlessperf_leaderboard_aeccb1f
@@ -9975,7 +9978,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: GPT-6.3 Astra
     organization: OpenAI
     source_id: endlessperf_leaderboard_aeccb1f
@@ -9985,7 +9988,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Antigravity CLI harness, xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Antigravity CLI harness; xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: Gemini 4 Neon
     organization: Google
     source_id: endlessperf_leaderboard_aeccb1f
@@ -9995,7 +9998,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; medium effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: Claude Opus 5.5
     organization: Anthropic
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10005,7 +10008,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: GPT-6.1 Sol
     organization: OpenAI
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10015,7 +10018,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: GPT-6 Astra
     organization: OpenAI
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10025,7 +10028,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: GPT-5.6 Sol
     organization: OpenAI
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10035,7 +10038,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, no hard turn cap (100-step budget in the prompt only); one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, no hard turn cap (100-step budget in the prompt only); effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: Kimi K3.1 Pro
     organization: Moonshot AI
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10045,7 +10048,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: GPT-6.1 Terra
     organization: OpenAI
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10055,7 +10058,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; medium effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: Claude Haiku 5.5
     organization: Anthropic
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10065,7 +10068,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: Grok 4.7
     organization: xAI
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10075,7 +10078,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; medium effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: Claude Sonnet 5.5
     organization: Anthropic
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10085,7 +10088,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: Grok 4.6
     organization: xAI
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10095,7 +10098,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: Hy4
     organization: Tencent
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10105,7 +10108,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: DeepSeek-V4.1-Flash-1017
     organization: DeepSeek
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10115,7 +10118,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: GLM-5.3
     organization: Z.ai
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10125,7 +10128,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, 100-turn truncated snapshot of a 500-turn run; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, 100-turn truncated snapshot of a 500-turn run; effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: MiniMax-M4
     organization: MiniMax
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10135,7 +10138,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: GPT-5.6 Luna
     organization: OpenAI
     source_id: endlessperf_leaderboard_aeccb1f
@@ -10145,7 +10148,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
-    protocol: "Claude Code harness, hard 100-turn cap; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
     model: GLM-5.3-Flash
     organization: Z.ai
     source_id: endlessperf_leaderboard_aeccb1f
