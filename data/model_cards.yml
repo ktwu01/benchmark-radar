@@ -10007,6 +10007,19 @@ benchmarks:
       set and score comparability have not been checked against the benchmark's own
       documentation; no scores are recorded.
 
+  # DeepSeek-V4.1-Flash-1214 model card (Hugging Face, 2026-12-14): "THU-ResearchMath
+  # is a private benchmark from Tsinghua University comprising 65
+  # research-level mathematics problems." No public page or paper was found, so
+  # `url` and `released` are omitted and no metric identity is declared.
+  - id: thu_researchmath
+    name: THU-ResearchMath
+    aliases: ["THU-ResearchMath"]
+    domain: math
+    caveat: >-
+      A private set of 65 research-level mathematics problems from Tsinghua
+      University with no public task list, grader or metric definition, so a
+      reported number cannot be checked or compared across documents.
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
@@ -12029,3 +12042,16 @@ model_cards:
     source_urls: ["https://research.meta.ai/blog/muse-ember", "https://research.meta.ai/static/muse-ember-evaluation-report"]
     benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
     tracker_benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
+
+  # DeepSeek-V4.1-Flash-1214 model card on Hugging Face. Released in the repo
+  # commit "Release DeepSeek-V4.1-Flash-1214" (2026-12-14); a README update the
+  # same day added the OSWorld footnote. Read at commit 1589ebaa. DeepSWE v1.1
+  # appears only in an image (Pareto chart), so it has no score rows.
+  - id: deepseek_v4_1_flash_1214_model_card
+    organization: DeepSeek
+    model: DeepSeek-V4.1-Flash-1214
+    document_type: model_card
+    published: 2026-12-14
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    retrieved_at: 2026-12-23
+    benchmarks: [terminal_bench, terminal_bench_science, swe_sweep, osworld, thu_researchmath, deepswe]
