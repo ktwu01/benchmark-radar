@@ -1,0 +1,11 @@
+{
+  "title": "When AI finds the answer, who still learns?",
+  "title_zh": "AI 找到答案之后，谁还在学？",
+  "description": "Huiwen Chang warns that the frontier of discovery could pull away from the frontier of human understanding. A benchmark score records what a model solved and says little about what any person learned from it.",
+  "published": "2026-12-25",
+  "tags": ["AI for science", "research agents", "human understanding", "evals"],
+  "sources": [
+    {"title": "Huiwen Chang (@clover_chang_), \"What Is Science For?\" (X post), 2026-09-13", "url": "https://x.com/clover_chang_/status/2099027935797936569"},
+    {"title": "Terence Tao, \"A Severe Misalignment of AI in Mathematics\", 2026-09-11", "url": "https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/"}
+  ]
+}
