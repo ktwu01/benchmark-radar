@@ -387,23 +387,19 @@ PROVENANCE_RE = re.compile(
     r"Added from Jason Wei's [^.]*\.\s*|"
     r"Not yet curated: [^.]*\.\s*"
 )
-# A generation task whose input is a text prompt, and the words that show the
-# model also reads an image, a video or a recording.
-TEXT_PROMPT_RE = re.compile(r"\b(text[- ]to[- ](image|video|music|audio|3d)|t2[iv])\b")
-VISUAL_INPUT_RE = re.compile(
-    r"\b(edit(s|ing|ed)?|references?( images?)?|image[- ]to[- ]\w+|i2v|judg\w*|evaluators?|"
-    r"reward models?|l?mms?|mllms?|vlms?|vision[- ]language|question answering|vqa|ocr|"
-    r"(image|video|visual) understanding|caption\w*|detect\w*|retriev\w*|aigis?|unified|"
-    r"multi[- ]?modal|continuation|start frames?)\b"
+# A text that names a generated or edited image, video or sound. Its words do not
+# tell whether the medium is the input or the output, so no phrase below decides
+# the modality of such a record: a review does.
+MEDIA_OUTPUT_RE = re.compile(
+    r"\b(text|image|video|audio|reference|speech|sketch|prompt)s?[- ]to[- ]"
+    r"((audio|video)[- ])*(image|video|music|audio|3d|speech|motion)s?\b|\b(t2[iv]|i2v)\b|"
+    r"\b(generat\w+|synthesi\w+|edit\w*)\b[^.]{0,60}\b(images?|videos?|audio|music|speech|3d)\b|"
+    r"\b(images?|videos?|audio|music|speech|3d|visual)[- ](\w+[- ]){0,2}"
+    r"(generat\w+|synthesis|edit\w*|diffusion)\b|"
+    r"\bvideo (prediction )?models?\b|\bworld models?\b"
 )
-# Video that the evaluated model produces. Such a record keeps the input its
-# labels give, unless the text also names a task that reads video.
-VIDEO_OUTPUT_RE = re.compile(
-    r"\bvideos? (world models?|generat\w+|diffusion|prediction|models?)\b|"
-    r"\bgenerat\w+ [\w -]*videos?\b|"
-    r"\b(image|reference|text)[- ]to[- ](audio[- ])?video\b"
-)
-VIDEO_INPUT_RE = re.compile(
-    r"\bvideo[- ]to[- ]video\b|\b(edit\w*|continuation|understanding|caption\w*|detect\w*|"
-    r"question answering|qa|questions?|mllms?|vlms?|diagnos\w+|removal|super[- ]resolution)\b"
+# Input that comes with the video, which makes a record multimodal.
+BESIDE_VIDEO_RE = re.compile(
+    r"\b(audio\w*|audio[- ]?visual\w*|omni[- ]?(modal\w*|m?llms?)|"
+    r"speech|spoken|sounds?|tabular|imu|image,? (and|or) video|text, image)\b|\bimage/video\b"
 )

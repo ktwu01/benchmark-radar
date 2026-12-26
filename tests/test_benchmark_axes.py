@@ -14,7 +14,8 @@ from benchmark_radar.benchmark_axes import (
 )
 from benchmark_radar.catalog import CatalogError
 
-NO_REVIEWS = {"axes": {}, "subject": {}, "same_name": {}, "agentic": {}, "not_agentic": {}}
+SECTIONS = ("axes", "subject", "modality", "same_name", "agentic", "not_agentic")
+NO_REVIEWS = {name: {} for name in SECTIONS}
 
 
 def record(key="arxiv:1", source="claire_radar", categories=(), text="", **extra):
@@ -60,13 +61,34 @@ def test_scene_label_alone_is_not_an_agent(label):
     [
         (["Autonomous Driving", "Multimodal"], "Video question answering for driving.", "video"),
         (["Vision & 3D"], "Questions about 300 long videos.", "video"),
-        (["Vision & 3D"], "Evaluates text-to-image models on 200 prompts.", "text"),
-        (["Vision & 3D"], "Text-to-image retrieval over chest X-rays.", "image"),
-        (["Vision & 3D"], "Evaluates image-to-video generation models.", "image"),
+        (["Vision & 3D"], "Tracking animals in omnidirectional video.", "video"),
+        (["Vision & 3D"], "Audio-video-text retrieval over 300 videos.", "multimodal"),
+        (["Vision & 3D"], "Detection in tabular, video and image features.", "multimodal"),
     ],
 )
-def test_modality_is_the_input_not_the_scene_or_the_output(categories, text, modality):
+def test_video_under_a_general_vision_label(categories, text, modality):
     assert axes_of(record(categories=categories, text=text))["modality"] == modality
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Evaluates text-to-image models on 200 prompts, scored by a trained judge.",
+        "Attacks on image-to-video systems through visual prompts.",
+        "Video generation from start frames and text prompts.",
+        "Text-to-video retrieval over camera traps.",
+    ],
+)
+def test_generated_media_waits_for_a_review_of_the_input(text):
+    row = record(categories=["Vision & 3D"], text=text)
+    assigned, report = assign_benchmark_axes([row], load_axis_lexicon(), NO_REVIEWS)
+    assert assigned["arxiv:1"]["axes"]["modality"] == "image"  # what the label says
+    assert report["input_candidates"] == ["arxiv:1"]
+    reviewed = {**NO_REVIEWS, "modality": {"arxiv:1": "text"}}
+    assigned, report = assign_benchmark_axes([row], load_axis_lexicon(), reviewed)
+    assert assigned["arxiv:1"]["axes"]["modality"] == "text"
+    assert assigned["arxiv:1"]["axes_basis"] == "reviewed"
+    assert report["input_candidates"] == []
 
 
 def test_text_to_image_source_column_names_the_output():
@@ -164,6 +186,7 @@ def test_opencompass_reads_its_label_columns_not_the_flat_list():
         {"axes": {"arxiv:1": {"goal": "danger", "basis": "x"}}},
         {"axes": {"arxiv:1": {"goal": "safety"}}},
         {"subject": {"cooking": ["arxiv:1"]}},
+        {"modality": {"text": ["arxiv:1"], "image": ["arxiv:1"]}},
         {"agentic": {"arxiv:1": "x"}, "not_agentic": {"arxiv:1": "reason"}},
         {"not_agentic": {"arxiv:1": ""}},
         {"same_name": {"arxiv:1": ["arxiv:gone"]}},
@@ -196,12 +219,10 @@ def catalog():
         name: {key: value for key, value in payload[name].items() if key in keys}
         for name in ("axes", "agentic", "not_agentic")
     }
-    reviews["subject"] = {
-        key: subject
-        for subject, listed in payload["subject"].items()
-        for key in listed
-        if key in keys
-    }
+    for axis in ("subject", "modality"):
+        reviews[axis] = {
+            key: value for value, listed in payload[axis].items() for key in listed if key in keys
+        }
     assigned, _ = assign_benchmark_axes(rows, load_axis_lexicon(), {**NO_REVIEWS, **reviews})
     return rows, attach_benchmark_axes(rows, assigned), reviews
 
@@ -251,8 +272,8 @@ def test_no_record_is_lost_and_each_takes_one_value_on_each_axis(catalog):
 def test_every_review_reaches_its_record(catalog):
     _, classified, reviews = catalog
     axes = {row["key"]: row["axes"] for row in classified}
-    for key, subject in reviews["subject"].items():
-        assert axes[key]["subject"] == subject
+    for axis in ("subject", "modality"):
+        assert all(axes[key][axis] == value for key, value in reviews[axis].items())
     for key, entry in reviews["axes"].items():
         assert all(axes[key][axis] == value for axis, value in entry.items() if axis != "basis")
     for key in set(reviews["agentic"]) - set(reviews["axes"]):

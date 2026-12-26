@@ -5,7 +5,7 @@
 #   public documentation. `basis` says what was read. All `unknown` means that no
 #   public task definition was found.
 #   An entry may set only some axes; the others keep the value from the labels.
-# subject: the same for the subject alone, grouped by value.
+# subject, modality: the same for one axis alone, grouped by value.
 # same_name: the source has no usable label, and these records of the same
 #   benchmark in other sources do.
 # agentic: the source labels leave the interaction unstated, and the description
@@ -1102,9 +1102,6 @@ axes:
   "opencompass:2127":  # clembench
     {interaction: multi_turn,
      basis: "The description states a conversation over several turns."}
-  "arxiv:2609.37576":  # SQUARE-Bench
-    {modality: multimodal,
-     basis: "The description evaluates metrics that score generated images."}
   "model-reports:vibench":  # ViBench
     {modality: text,
      basis: "The task is to build a web application; the description names video only to set it apart from VBench."}
@@ -1498,6 +1495,273 @@ subject:
     - "harbor-hub:termigen/termigen-environments"
     - "harbor-hub:vmax-modal/modal-port-v1-eval-patched"
     - "harbor-hub:vmax-modal/modal-port-v1-train-patched"
+
+modality:
+  # What the evaluated model reads. The records whose description names a
+  # generated or edited image, video or sound, and the records whose labels and
+  # wording point to different inputs. Two kinds of non-text input make a record
+  # `multimodal`. `unknown`: the description does not state the input.
+  text:
+    - "arxiv:2605.24687"  # HoloFair
+    - "arxiv:2605.26548"  # SEC-bench
+    - "arxiv:2605.26978"  # PashtoTTS-Bench
+    - "arxiv:2605.28091"  # Qwen-Image-Bench
+    - "arxiv:2606.00477"  # UniKE
+    - "arxiv:2606.01869"  # WorldCoder-Bench
+    - "arxiv:2606.05949"  # FEPBench
+    - "arxiv:2606.08722"  # LilyBench
+    - "arxiv:2606.08841"  # ZIPBench
+    - "arxiv:2606.14574"  # SIMMER
+    - "arxiv:2606.17391"  # NarrativeWorldBench
+    - "arxiv:2606.20100"  # WeGenBench
+    - "arxiv:2606.23669"  # GeoFidelity-Bench
+    - "arxiv:2606.24548"  # Counterfactual-World (CF-World)
+    - "arxiv:2606.24597"  # AgentWorldBench
+    - "arxiv:2606.24829"  # GeoT2V-Bench
+    - "arxiv:2606.25369"  # Joyo Kanji Yomi Benchmark
+    - "arxiv:2606.30124"  # SciIR-Bench
+    - "arxiv:2606.30262"  # OAO-AttackBench
+    - "arxiv:2606.31689"  # ScratchWorld
+    - "arxiv:2607.08515"  # INCLUDE-BENCH
+    - "arxiv:2607.13155"  # HEDGEHOG
+    - "arxiv:2607.18789"  # Moving Alphabet
+    - "arxiv:2607.25641"  # OmniPhys
+    - "arxiv:2608.01942"  # CultureVidBench
+    - "arxiv:2608.08852"  # Teaching Monster Challenge
+    - "arxiv:2608.08964"  # Math-Vision Diagrams
+    - "arxiv:2608.09873"  # Sci-VBench
+    - "arxiv:2608.11002"  # LingT2I
+    - "arxiv:2608.11216"  # AutoWorldModel-Bench
+    - "arxiv:2608.11452"  # TangPoetryBench
+    - "arxiv:2608.21839"  # FIRM-Video-Bench
+    - "arxiv:2608.25452"  # VGA-BenchV2
+    - "arxiv:2608.28206"  # NumBench
+    - "arxiv:2608.29210"  # Imag-Eval
+    - "arxiv:2608.29847"  # ContextBench
+    - "arxiv:2609.02255"  # T2LSC-Bench
+    - "arxiv:2609.02502"  # VMetaphor-Bench
+    - "arxiv:2609.04867"  # PRISM-Bench
+    - "arxiv:2609.06991"  # AV-SafetyBench
+    - "arxiv:2609.24228"  # IMPLICIT-Bench
+    - "arxiv:2609.35641"  # VVRBench
+    - "arxiv:2610.15452"  # EmoTrace-Bench
+    - "evalscope:cvtg_2k"  # CVTG-2K
+    - "evalscope:dpg_bench"  # DPG-Bench
+    - "evalscope:evalmuse"  # EvalMuse
+    - "evalscope:genai_bench"  # GenAI-Bench
+    - "evalscope:general_t2i"  # General-T2I
+    - "evalscope:hpdv2"  # HPD-v2
+    - "evalscope:longtext_bench"  # LongText-Bench
+    - "evalscope:oneig_bench"  # OneIG-Bench
+    - "evalscope:qwen_image_bench"  # Qwen-Image-Bench
+    - "evalscope:tifa160"  # TIFA-160
+    - "harbor-hub:NovitaAI/tb21-data-science"  # tb21-data-science
+    - "llm-stats:cvtg-2k"  # CVTG-2K
+    - "llm-stats:longtext-bench"  # LongText-Bench
+    - "llm-stats:mls-bench-lite"  # MLS-Bench Lite
+    - "llm-stats:qwenworldbench"  # QwenWorldBench
+    - "llm-stats:wmt24++"  # WMT24++
+    - "model-reports:dfir_metric"  # DFIR-Metric
+    - "opencompass:1278"  # ChronoMagic-Bench
+    - "opencompass:1375"  # VBench
+    - "opencompass:2080"  # PhyGenBench
+    - "opencompass:531"  # HellaSwag
+  image:
+    - "arxiv:2606.00188"  # PaintBench
+    - "arxiv:2606.01481"  # SafeGen-Bench
+    - "arxiv:2606.01600"  # RoboTrustBench
+    - "arxiv:2606.01901"  # The Image Reconstruction Game
+    - "arxiv:2606.03348"  # SynCred-Bench
+    - "arxiv:2606.07032"  # ZeroSight
+    - "arxiv:2606.12671"  # SalArt-VQA
+    - "arxiv:2606.15867"  # CogCanvas
+    - "arxiv:2606.19259"  # TextRich
+    - "arxiv:2606.21194"  # MEDLAYXPLAIN
+    - "arxiv:2606.25592"  # VVA-Bench
+    - "arxiv:2606.26551"  # PhyEditBench
+    - "arxiv:2607.06440"  # PIPBench
+    - "arxiv:2607.07051"  # OCCUR-Bench
+    - "arxiv:2607.10301"  # ChartSync
+    - "arxiv:2607.14202"  # KeyFrame-Compass
+    - "arxiv:2607.15216"  # SymbalBench
+    - "arxiv:2607.18448"  # PathReportEval
+    - "arxiv:2607.19261"  # PathAgentBench
+    - "arxiv:2607.20197"  # RS-RIE-Bench
+    - "arxiv:2607.21072"  # SpatialGen-Bench
+    - "arxiv:2607.24016"  # DailyBench
+    - "arxiv:2607.27616"  # MPIE-Bench
+    - "arxiv:2607.27779"  # CXR-Retrieve
+    - "arxiv:2608.00548"  # DrawAI-Bench
+    - "arxiv:2608.08070"  # SurgWMBench
+    - "arxiv:2608.14546"  # CPI-Bench
+    - "arxiv:2608.16765"  # TRACE-Bench
+    - "arxiv:2608.16812"  # ConceptEdit-Bench
+    - "arxiv:2608.22323"  # MedReaMM
+    - "arxiv:2608.25398"  # OmniPhys
+    - "arxiv:2609.00048"  # GUI-CC
+    - "arxiv:2609.02683"  # dense500
+    - "arxiv:2609.05171"  # WeBench-MMGenEdit
+    - "arxiv:2609.11242"  # VWG-Bench
+    - "arxiv:2609.14495"  # MCIQA-2K
+    - "arxiv:2609.27142"  # ROCS
+    - "arxiv:2609.32734"  # REALIS
+    - "arxiv:2609.37709"  # VIF-Bench
+    - "arxiv:2610.15562"  # CausalCascade
+    - "evalscope:gedit"  # GEdit-Bench
+    - "evalscope:measure_bench"  # MeasureBench
+    - "huggingface:aymen-lassoued/abacus_bench"  # ABACUS
+    - "llm-stats:flame-vlm-code"  # Flame-VLM-Code
+    - "llm-stats:pope"  # POPE
+    - "llm-stats:vqa-rad"  # VQA-Rad
+    - "model-reports:uni_mmmu"  # Uni-MMMU
+    - "mteb:VisRAG Retrieval(v1)"  # VisRAG Retrieval(v1)
+    - "opencompass:1363"  # SEED-Bench-2
+    - "opencompass:1580"  # A-Bench
+    - "opencompass:1623"  # MJ-Bench
+    - "opencompass:1970"  # EditInspector
+    - "opencompass:1983"  # ByteMorph
+    - "opencompass:1993"  # ViStoryBench
+    - "opencompass:2048"  # RISEBench
+  video:
+    - "mteb:MVEB(text, video, v1)"  # MVEB(text, video, v1)
+    - "opencompass:2391"  # Threat-Signature_Eval
+    - "arxiv:2605.22570"  # VGenST-Bench
+    - "arxiv:2605.23699"  # CRONOS
+    - "arxiv:2605.26525"  # MSVE-Bench
+    - "arxiv:2605.30346"  # YoCausal
+    - "arxiv:2606.04098"  # EVID-Bench
+    - "arxiv:2606.04773"  # NextMotionQA
+    - "arxiv:2606.05665"  # V2V-Bench
+    - "arxiv:2606.07962"  # ChronoPhyBench
+    - "arxiv:2606.08415"  # CoVEBench
+    - "arxiv:2606.09243"  # EgoTactile
+    - "arxiv:2606.28593"  # Animation2Code
+    - "arxiv:2607.00218"  # EgoSafetyBench
+    - "arxiv:2607.02680"  # K9-Bench
+    - "arxiv:2607.03069"  # SafeVid
+    - "arxiv:2607.08112"  # VSRo-200
+    - "arxiv:2607.09876"  # Prompting-MammAlps
+    - "arxiv:2607.12477"  # SIS-Bench
+    - "arxiv:2607.14660"  # VIABench
+    - "arxiv:2607.25300"  # MEDit-Bench
+    - "arxiv:2608.03096"  # FakeI2V-Bench
+    - "arxiv:2608.05049"  # OmniEdit-Bench
+    - "arxiv:2608.05747"  # GST-Bench
+    - "arxiv:2608.12549"  # StrAD
+    - "arxiv:2608.13049"  # H2R-Bench
+    - "arxiv:2608.13167"  # TRAPSBench
+    - "arxiv:2608.14284"  # PRM-as-a-Judge 1.5
+    - "arxiv:2608.14391"  # RA-Bench
+    - "arxiv:2608.17566"  # CoinVE-Bench
+    - "arxiv:2609.01725"  # LongLSMDC
+    - "arxiv:2609.07135"  # NutriBench-Kitchen
+    - "arxiv:2609.17843"  # RoboVAD
+    - "arxiv:2609.30952"  # MVVBench
+    - "arxiv:2609.34314"  # PlaylistEval
+    - "arxiv:2609.37559"  # APM-Bench
+    - "arxiv:2610.15722"  # PhySimCode
+    - "evalscope:msr_vtt"  # MSR-VTT
+    - "llm-stats:mvbench"  # MVBench
+    - "opencompass:1277"  # VideoGUI
+    - "opencompass:1976"  # IntPhys2
+    - "opencompass:1999"  # MORSE-500
+  audio:
+    - "arxiv:2606.07229"  # MMAE
+    - "arxiv:2607.05365"  # SPEARBench
+    - "evalscope:seed_tts_eval"  # Seed-TTS-Eval
+    - "github:kadirnar/voice-agent-next"  # voice-agent-next
+    - "llm-stats:big-bench-audio"  # Big Bench Audio
+  spatial_embodied:
+    - "arxiv:2605.29360"  # MiraBench
+    - "arxiv:2606.13877"  # ContactWorld
+    - "arxiv:2606.14058"  # ReactSim-Bench
+    - "arxiv:2607.19876"  # KineBench
+    - "arxiv:2608.05799"  # XEWorld
+    - "arxiv:2608.29793"  # City3D-MultiGen
+    - "arxiv:2609.26314"  # TriWorldBench
+    - "arxiv:2609.34271"  # GEdit3D-Bench
+    - "harbor-hub:reactive-labs/sim-to-real-robotics"  # sim-to-real-robotics
+    - "opencompass:1843"  # EWMBench
+    - "opencompass:1876"  # Aneumo
+  multimodal:
+    - "arxiv:2605.26244"  # LongAV-Compass
+    - "arxiv:2605.28035"  # MTAVG-Bench
+    - "arxiv:2606.02642"  # SVHalluc
+    - "arxiv:2606.05058"  # UniCAD
+    - "arxiv:2606.11152"  # P3D-Bench
+    - "arxiv:2606.14747"  # MMLongEmbed
+    - "arxiv:2606.29445"  # VG-GUIBench
+    - "arxiv:2606.30026"  # MuseBench
+    - "arxiv:2607.08317"  # Blind-Spots-Bench
+    - "arxiv:2607.24241"  # FilmBench
+    - "arxiv:2607.24821"  # AVE-Compass
+    - "arxiv:2607.27857"  # EEG-EditBench
+    - "arxiv:2608.03451"  # DataSpace
+    - "arxiv:2608.05539"  # OmniMech
+    - "arxiv:2608.06930"  # AVCap-Bench
+    - "arxiv:2608.13239"  # Intentbench-Prime
+    - "arxiv:2608.18607"  # VA-Judger-Bench
+    - "arxiv:2608.24160"  # D3-Omni
+    - "arxiv:2608.26535"  # Multi2AV-Safety
+    - "arxiv:2609.04173"  # Last Translation Benchmark
+    - "arxiv:2609.10394"  # Candor-LR
+    - "arxiv:2609.15128"  # OST-DiagBench
+    - "arxiv:2609.15562"  # PhysForensics-Bench
+    - "arxiv:2610.08684"  # RenderBench
+    - "arxiv:2610.10624"  # SAVU-BENCH
+    - "harbor-hub:gnucleus-ai/cad-bench"  # cad-bench
+    - "llm-stats:perceptiontest"  # PerceptionTest
+    - "model-reports:vbench_plus_plus"  # VBench++
+    - "mteb:MVEB(v1)"  # MVEB(v1)
+    - "opencompass:1829"  # MMS-VPR
+    - "opencompass:1926"  # VideoMathQA
+    - "opencompass:2067"  # LongVALE
+  unknown:
+    - "arxiv:2605.22645"  # AtelierEval
+    - "arxiv:2605.24652"  # AVBench
+    - "arxiv:2605.25874"  # WBench
+    - "arxiv:2605.26918"  # EduVideoBench
+    - "arxiv:2605.30090"  # DirectorBench
+    - "arxiv:2606.00793"  # MBench
+    - "arxiv:2606.08091"  # VideoWeaver
+    - "arxiv:2606.11129"  # WorldOlympiad
+    - "arxiv:2606.18943"  # Physics-IQ Verified
+    - "arxiv:2606.24256"  # Tailor-Bench
+    - "arxiv:2606.27537"  # MemoBench
+    - "arxiv:2606.31672"  # WorldRoamBench
+    - "arxiv:2607.14189"  # MultiRef-Compass
+    - "arxiv:2608.02603"  # WorldExam
+    - "arxiv:2608.03708"  # MSP-Bench
+    - "arxiv:2608.05485"  # VideoArgus-Bench
+    - "arxiv:2608.05948"  # GAUGE
+    - "arxiv:2608.13552"  # PlayWorld
+    - "arxiv:2608.15555"  # RigidBench
+    - "arxiv:2608.16717"  # PersonaShot
+    - "arxiv:2608.19583"  # VGI-BENCH
+    - "arxiv:2608.26105"  # VBVR-Pro
+    - "arxiv:2608.27328"  # R2M-Bench
+    - "arxiv:2608.27345"  # PAWBench
+    - "arxiv:2609.00525"  # GenScale
+    - "arxiv:2609.02864"  # RIG-BENCH
+    - "arxiv:2609.04200"  # Principia
+    - "arxiv:2609.08275"  # CutCraft
+    - "arxiv:2609.11172"  # EgoGenEval
+    - "arxiv:2609.22069"  # OmniVBench
+    - "arxiv:2609.23417"  # Omni2Web
+    - "arxiv:2609.30722"  # TrafficImag
+    - "arxiv:2609.34749"  # CoDrive-Bench
+    - "arxiv:2609.35052"  # OPIS
+    - "arxiv:2609.37317"  # Omni-StoryBench
+    - "arxiv:2609.37576"  # SQUARE-Bench
+    - "arxiv:2609.37969"  # Refiner-Bench
+    - "arxiv:2610.01092"  # Ego2Act
+    - "arxiv:2610.10047"  # AdSpark
+    - "arxiv:2610.11723"  # MultiWorldBench
+    - "arxiv:2610.12881"  # GeoSpatialBench
+    - "arxiv:2610.13412"  # TextVBench
+    - "llm-stats:qwen-svg"  # QwenSVG
+    - "opencompass:1917"  # Orak
+    - "opencompass:2574"  # GAUGE
 
 same_name:
   "model-reports:aa_briefcase": ["llm-stats:aa-briefcase", "artificial-analysis:aa-briefcase"]  # AA-Briefcase

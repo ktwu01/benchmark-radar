@@ -235,14 +235,15 @@ def load_axis_reviews(
     reviews = {
         name: payload.get(name) or {} for name in ("axes", "same_name", "agentic", "not_agentic")
     }
-    reviews["subject"] = {}
-    for subject, listed in (payload.get("subject") or {}).items():
-        if subject not in AXES["subject"]:
-            raise CatalogError(f"{path}: subject must be one of {AXES['subject']}, not {subject!r}")
-        repeated = sorted(set(listed) & set(reviews["subject"]))
-        if repeated:
-            raise CatalogError(f"{path}: two subjects for {repeated[:5]}")
-        reviews["subject"].update(dict.fromkeys(listed, subject))
+    for axis in ("subject", "modality"):
+        reviews[axis] = {}
+        for value, listed in (payload.get(axis) or {}).items():
+            if value not in AXES[axis]:
+                raise CatalogError(f"{path}: {axis} must be one of {AXES[axis]}, not {value!r}")
+            repeated = sorted(set(listed) & set(reviews[axis]))
+            if repeated:
+                raise CatalogError(f"{path}: two {axis} values for {repeated[:5]}")
+            reviews[axis].update(dict.fromkeys(listed, value))
     for section, entries in reviews.items():
         missing = sorted(set(entries) - keys)
         if missing:
@@ -261,11 +262,15 @@ def load_axis_reviews(
         ("axes", "same_name"),
         ("axes", "subject"),
         ("same_name", "subject"),
+        ("same_name", "modality"),
         ("agentic", "not_agentic"),
     ):
         both = sorted(set(reviews[first]) & set(reviews[second]))
         if both:
             raise CatalogError(f"{path}: in both {first} and {second}: {both[:5]}")
+    both = sorted(key for key in reviews["modality"] if "modality" in reviews["axes"].get(key, {}))
+    if both:
+        raise CatalogError(f"{path}: modality set in both axes and modality: {both[:5]}")
     unexplained = [key for key, reason in reviews["not_agentic"].items() if not reason]
     if unexplained:
         raise CatalogError(f"{path}: not_agentic entries need a reason: {unexplained[:5]}")
@@ -325,6 +330,7 @@ class _Evidence:
 
     def __init__(self, record: dict[str, Any], lexicon: dict[str, Any], agentic: bool) -> None:
         self.text = _description(record)
+        self.names_media_output = bool(patterns.MEDIA_OUTPUT_RE.search(self.text))
         self.agentic_review = agentic
         self.unmapped: list[str] = []
         self.votes: list[tuple[str, str, float, bool, str]] = []
@@ -411,28 +417,18 @@ class _Evidence:
     def modality(self) -> tuple[str, bool]:
         if any(vote[4] in TEXT_PROMPT_LABELS for vote in self.votes):
             return "text", False
-        if patterns.TEXT_PROMPT_RE.search(self.text) and not patterns.VISUAL_INPUT_RE.search(
-            self.text
-        ):
-            # The labels and the source's own column name the generated output.
-            return "text", True
-        matched = {name for name, phrase in patterns.MODALITY_PATTERNS if phrase.search(self.text)}
         values = _modalities(self.facets)
-        # Sources file video under a general vision label, and a scene label
-        # says nothing about the input.
-        unspecific, scene = {"image"}, set()
-        if self.scene_facets:
-            unspecific, scene = {"image", "multimodal"}, {"spatial_embodied"}
-        only_output = patterns.VIDEO_OUTPUT_RE.search(
-            self.text
-        ) and not patterns.VIDEO_INPUT_RE.search(self.text)
+        matched = {name for name, phrase in patterns.MODALITY_PATTERNS if phrase.search(self.text)}
+        if self.names_media_output:
+            matched = set()
+        # Sources file video under a general vision or multimodal label.
+        scene = {"spatial_embodied"} if self.scene_facets else set()
         if (
             values
-            and values <= unspecific
+            and values <= {"image", "multimodal", "video"}
             and matched - {"multimodal"} - scene == {"video"}
-            and not only_output
         ):
-            return "video", True
+            return ("multimodal" if patterns.BESIDE_VIDEO_RE.search(self.text) else "video"), True
         values = values or _modalities(self.scene_facets)
         specific = values - {"text", "multimodal"}
         if len(specific) > 1:
@@ -445,6 +441,8 @@ class _Evidence:
             return UNKNOWN, False
         if self.topic in MODALITY_OF_TOPIC:
             return MODALITY_OF_TOPIC[self.topic], False
+        if self.names_media_output:
+            return UNKNOWN, False
         specific = matched - {"multimodal"}
         if len(specific) == 1:
             return specific.pop(), True
@@ -632,6 +630,7 @@ def assign_benchmark_axes(
     assigned: dict[str, dict[str, Any]] = {}
     unmapped: Counter[str] = Counter()
     agent_candidates = []
+    input_candidates = []
     for record in records:
         key = record["key"]
         evidence = _Evidence(record, lexicon, agentic=key in reviews["agentic"])
@@ -646,9 +645,17 @@ def assign_benchmark_axes(
             and patterns.AGENT_WORD_RE.search(evidence.text)
         ):
             agent_candidates.append(key)
-    for key, subject in reviews["subject"].items():
-        axes = {**assigned[key]["axes"], "subject": subject}
-        assigned[key] = {"axes": axes, "axes_basis": "reviewed"}
+        if (
+            evidence.names_media_output
+            and key not in reviews["modality"]
+            and key not in reviews["same_name"]
+            and "modality" not in reviews["axes"].get(key, {})
+        ):
+            input_candidates.append(key)
+    for axis in ("subject", "modality"):
+        for key, value in reviews[axis].items():
+            axes = {**assigned[key]["axes"], axis: value}
+            assigned[key] = {"axes": axes, "axes_basis": "reviewed"}
     for key, entry in reviews["axes"].items():
         axes = {axis: entry.get(axis, value) for axis, value in assigned[key]["axes"].items()}
         known = any(value != UNKNOWN for value in axes.values())
@@ -662,6 +669,7 @@ def assign_benchmark_axes(
         "basis": dict(Counter(item["axes_basis"] for item in assigned.values()).most_common()),
         "unmapped_labels": dict(unmapped.most_common()),
         "agent_candidates": agent_candidates,
+        "input_candidates": input_candidates,
         "unlabelled": [
             key
             for key, item in assigned.items()
