@@ -4130,6 +4130,7 @@ benchmarks:
   model-reports:ai2d: ai2d-2
   model-reports:ai_diplomacy_democratizing_diplomacy: ai-diplomacy-democratizing-diplomacy
   model-reports:ai_professions_prompt_benchmark: ai-professions-prompt-benchmark
+  model-reports:aicrypto: aicrypto
   model-reports:aider_polyglot: aider-polyglot
   model-reports:ailuminate: ailuminate
   model-reports:aime: aime
@@ -4235,6 +4236,7 @@ benchmarks:
   model-reports:chatbot_arena: chatbot-arena
   model-reports:chinese_simpleqa: chinese-simpleqa
   model-reports:cimemories: cimemories
+  model-reports:cipherbank: cipherbank
   model-reports:cirbench: cirbench
   model-reports:clawbench: clawbench
   model-reports:claweval: claweval
@@ -4267,6 +4269,9 @@ benchmarks:
   model-reports:crebench: crebench
   model-reports:critpt: critpt
   model-reports:crosssearch: crosssearch
+  model-reports:crypformbench: crypformbench
+  model-reports:cryptanalysisbench: cryptanalysisbench
+  model-reports:cryptobench_sc: cryptobench-sc
   model-reports:csebenchmark: csebenchmark
   model-reports:ctf_dojo: ctf-dojo
   model-reports:ctfexplorer_cyberexplorer: ctfexplorer-cyberexplorer
@@ -4306,6 +4311,7 @@ benchmarks:
   model-reports:deceptionbench: deceptionbench
   model-reports:deck_bench: deck-bench-2
   model-reports:decompilebench: decompilebench
+  model-reports:deconstructing_obfuscation: deconstructing-obfuscation
   model-reports:deepplanning: deepplanning-2
   model-reports:deepsearchqa: deepsearchqa
   model-reports:deepsecbench: deepsecbench
@@ -4450,6 +4456,7 @@ benchmarks:
   model-reports:jitvul: jitvul
   model-reports:jobbench: jobbench
   model-reports:jointavbench: jointavbench
+  model-reports:jsdeobsbench: jsdeobsbench
   model-reports:k_bench: k-bench-3
   model-reports:kaggle_game_arena: kaggle-game-arena
   model-reports:kernelbench: kernelbench
@@ -4487,7 +4494,10 @@ benchmarks:
   model-reports:livecodebench_pro: livecodebench-pro
   model-reports:livecvebench: livecvebench
   model-reports:llm_abstract_reasoning: llm-abstract-reasoning-benchmark
+  model-reports:llm_cryptanalysis_side_channel: benchmarking-large-language-models-for-cryptanalysis-and
+  model-reports:llm_crypto_rust_code_security: an-empirical-security-evaluation-of-llm-generated
   model-reports:llm_deliberation: llm-deliberation
+  model-reports:llm_password_cracking_study: when-intelligence-fails
   model-reports:logiglue: logiglue
   model-reports:logiqa_plus: logiqa-plus
   model-reports:logiqav2_plus: logiqav2-plus
@@ -4503,6 +4513,7 @@ benchmarks:
   model-reports:malwarebench: malwarebench
   model-reports:managerbench: managerbench
   model-reports:market_bench: market-bench
+  model-reports:markllm: markllm
   model-reports:mars_bench: mars-bench
   model-reports:mask: mask-3
   model-reports:math: math-3
@@ -4708,6 +4719,7 @@ benchmarks:
   model-reports:secprobe: secprobe
   model-reports:secrepobench: secrepobench
   model-reports:secrespond: secrespond-2
+  model-reports:secretbench: secretbench
   model-reports:securebio_capability_tests: securebio-capability-tests-mbct-hpct-wcb
   model-reports:securebio_vct: securebio-vct-virology
   model-reports:securecodereview: securecodereview
