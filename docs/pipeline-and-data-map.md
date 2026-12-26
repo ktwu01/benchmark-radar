@@ -52,6 +52,15 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    issue form; it adds to the record's audits block and changes no score, date
    or identity. Model-report benchmarks may also keep audits in
    `data/model_cards.yml`.
+   Every record takes one value on each of five axes: subject, skill, modality,
+   interaction and goal (`benchmark_axes.py`, issue #1815). `normalize-catalog`
+   reads them from the source's labels through `data/catalog/axis_lexicon.yml`,
+   then from phrases in the description (`axis_patterns.py`), then from the
+   entries in `data/catalog/axis_reviews.yml`. The index, the detail shards and
+   the Hugging Face `catalog` rows carry the values. To correct a value, change
+   the lexicon when a whole label is wrong and the review file when one record
+   is wrong. The command prints the labels it could not map and the records that
+   wait for a review; neither stops a source refresh.
    Immutable benchmark URL slugs live in `data/catalog/benchmark_slugs.yml`,
    keyed by exact source record (`catalog_slugs.py`, issue #1537). Once
    assigned from a record's normalized name and frozen by

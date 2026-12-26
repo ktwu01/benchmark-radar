@@ -846,6 +846,12 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
     production inputs so trace compares whole artifacts, not shared keys.
     Returns None when the current source records no longer contain ``key``.
     """
+    from .benchmark_axes import (
+        assign_benchmark_axes,
+        attach_benchmark_axes,
+        load_axis_lexicon,
+        load_axis_reviews,
+    )
     from .catalog import build_benchmark_index
     from .catalog_evidence import attach_evidence
     from .catalog_identity import apply_inherited_identity, load_identity
@@ -883,6 +889,14 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
             if row.get("key") == key
         ]
         [record] = attach_evidence([record], series, observations)
+        lexicon_path = catalog_dir / "axis_lexicon.yml"
+        if lexicon_path.exists():
+            axes, _ = assign_benchmark_axes(
+                population,
+                load_axis_lexicon(lexicon_path),
+                load_axis_reviews(population, catalog_dir / "axis_reviews.yml"),
+            )
+            [record] = attach_benchmark_axes([record], axes)
         series_by_key = {row["key"]: row for row in series}
         directions = assign_library_directions(
             population,

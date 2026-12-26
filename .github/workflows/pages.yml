@@ -42,6 +42,9 @@ on:
       - "data/catalog/benchmark_institutions.yml"
       # Independent audits shown on benchmark pages (#1547).
       - "data/catalog/benchmark_audits.yml"
+      # Labels and reviews behind the five axes of every record (#1815).
+      - "data/catalog/axis_lexicon.yml"
+      - "data/catalog/axis_reviews.yml"
       - "data/catalog/benchmark_slugs.yml"
       - "data/catalog/legacy_benchmark_slugs.yml"
       - "data/catalog/llm_stats_identity_overrides.yml"
