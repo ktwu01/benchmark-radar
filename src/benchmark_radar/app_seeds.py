@@ -660,6 +660,7 @@ def _catalog_score_rows(catalog_index: list[dict[str, Any]]) -> list[dict[str, A
             "source_label": record_source_label(record),
             "summary": _browser_score_summary(record),
             "date": _benchmark_date(record),
+            "audit_count": int(record.get("audit_count") or 0),
         }
         for record in catalog_index
     ]
@@ -708,6 +709,10 @@ def _score_browser_seed(
         facts = f"{label} · {date_label}"
         if not _has_reported_score(row):
             facts += " · No score reported"
+        # Cited third-party findings, as the renderer shows them (#1547).
+        if row["audit_count"]:
+            noun = "independent audit" if row["audit_count"] == 1 else "independent audits"
+            facts += f" · {row['audit_count']:,} {noun}"
         pressed = "true" if index == 0 else "false"
         # The button opens the benchmark's saturation chart here; the link
         # beside it is the benchmark's own page, which a crawler or a reader

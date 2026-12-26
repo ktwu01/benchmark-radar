@@ -838,7 +838,7 @@ def _audits_section(name: str, record: dict[str, Any]) -> str:
             receipts_html = f'<p class="caveat">{links}</p>'
         items.append(f"<li>{label}{suffix}{finding_html}{receipts_html}</li>")
     return (
-        f"<section><h2>Independent audits of {_esc(name)}</h2>"
+        f'<section id="audits"><h2>Independent audits of {_esc(name)}</h2>'
         f'<ul class="links">{"".join(items)}</ul></section>'
     )
 
