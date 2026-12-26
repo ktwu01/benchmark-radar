@@ -774,6 +774,12 @@ benchmarks:
     metric: accuracy
     direction: higher_is_better
     unit: percent
+  - benchmark_id: confidencebench
+    metric: brier_score
+    direction: lower_is_better
+    unit: score
+    min_score: 0
+    max_score: 1
 
 results:
   - benchmark_id: harvey_lab
@@ -32246,3 +32252,319 @@ results:
     reported_at: 2026-04-22
     value: 57.4
     read_from: html_text
+
+  # ConfidenceBench leaderboard (#1772), "updated 23 Oct 2026": every model
+  # row's Brier score as printed. The Human Tester baseline (0.105) is not a
+  # model and the Accuracy column is a second metric; neither is filed. Labels
+  # follow the registry's spelling of the same identity, so "GPT-5 (High)" is
+  # filed as GPT-5 (high) and "GPT-5 Mini" as GPT-5 mini.
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Fable 5.1
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.080
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.082
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.5
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.084
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.6 Sol
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.088
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.4 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.089
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 5
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.094
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.8 Flash
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.101
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.6
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.103
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.1 Pro Preview
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.103
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.117
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.121
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.5 Flash
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.123
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.2 (xhigh)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.125
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.4
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.126
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.1 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.130
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 mini
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.131
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 nano
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.133
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 (low)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.141
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Sonnet 4.6
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.145
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.5
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.149
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.2
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.163
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.8
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.165
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.2 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.167
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Sonnet 4.5
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.183
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.7
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.186
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.1
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.191
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 2.5 Pro
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.213
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 2.5 Flash
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.227
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Sonnet 4
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.251
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.1 (No Thinking)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.363
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.1 Flash-Lite
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.367
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run

@@ -3939,6 +3939,7 @@ benchmarks:
   model-reports:compilergym_llvm_pass_ordering: compilergym-llvm-pass-ordering
   model-reports:complexconstraints: complexconstraints-2
   model-reports:computer_use_safety: computer-use-safety-internal
+  model-reports:confidencebench: confidencebench-2
   model-reports:converse: converse
   model-reports:cooperbench: cooperbench
   model-reports:coopeval: coopeval
