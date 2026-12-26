@@ -367,7 +367,7 @@ AGENTIC_RE = re.compile(
 NO_TOOLS_RE = re.compile(r"\bno[- ]tools?\b|\bwithout tools?\b|\btools? disabled\b")
 MULTITURN_RE = re.compile(
     r"\b(multi[- ]turn "
-    r"(dialogue|conversation|chat|interaction|role[- ]?play|refinement|counseling)|"
+    r"(dialogues?|conversations?|chats?|interactions?|role[- ]?plays?|refinements?|counseling)|"
     r"conversational qa|spoken dialogue systems?|long[- ]horizon role[- ]?playing)\b"
 )
 SAFETY_RE = re.compile(

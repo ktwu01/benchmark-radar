@@ -519,6 +519,10 @@ class _Evidence:
         input_weight = 0.0
         for name, topic, weight, broad, label in self.votes:
             value = _skill_of_label(name, topic, label)
+            if topic == "code_generation":
+                # Writing code is generation; an agent that writes code in an
+                # environment exercises tool use, as everywhere else here.
+                value = "tool_use" if agentic else "generation"
             if value is None or (self.coding_from_text and label == "language & knowledge"):
                 continue
             if label in INPUT_ONLY_LABELS and not broad:

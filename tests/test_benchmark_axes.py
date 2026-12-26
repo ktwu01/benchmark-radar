@@ -320,3 +320,21 @@ def test_every_review_reaches_its_record(catalog):
         assert all(axes[key][axis] == value for axis, value in entry.items() if axis != "basis")
     for key in set(reviews["agentic"]) - set(reviews["axes"]):
         assert axes[key]["interaction"] == "agentic"
+
+
+@pytest.mark.parametrize(
+    "text", ["Evaluates multi-turn dialogues.", "Scores responses in multi-turn conversations."]
+)
+def test_plural_multi_turn_descriptions_are_multi_turn(text):
+    # MT-Bench-101 and HealthBench describe themselves in the plural.
+    assert axes_of(record(categories=["Language & Knowledge"], text=text))["interaction"] == (
+        "multi_turn"
+    )
+
+
+def test_code_generation_label_is_generation_unless_an_agent_writes_the_code():
+    # PLSQLBench: `Code generation` beside `Factuality`.
+    static = record(categories=["Code & Software", "Code generation", "Factuality"])
+    assert axes_of(static)["skill"] == "generation"
+    agent = record(categories=["Code generation", "Coding Agents"])
+    assert axes_of(agent)["skill"] == "tool_use"
