@@ -1331,6 +1331,61 @@ def search_order_key(
     return (missing, not exact, not on_topic, internal, -weighted, *rest), explanation
 
 
+_ARXIV_PAPER_YEAR = re.compile(
+    r"(?:arxiv\.org/abs/|huggingface\.co/papers/|doi\.org/10\.48550/arxiv\.)(\d{2})\d{2}\.\d{4,5}",
+    re.IGNORECASE,
+)
+
+
+def _leading_year(value: Any) -> str | None:
+    match = re.match(r"\d{4}", str(value or "").strip())
+    return match.group() if match else None
+
+
+def _is_update_only(item: dict[str, Any]) -> bool:
+    """Whether a row holds its last activity but no date of its own.
+
+    GitHub and Hugging Face snapshots before 2026-08-27 stored the update alone in
+    ``published_at``, and Agent Studies stores a study entry's last activity there
+    when the entry gives no publication date. A creation or publication date is
+    known only when a separate ``updated_at`` stands beside it.
+    """
+    if item.get("updated_at") not in {None, item.get("published_at")}:
+        return False
+    source = item.get("source")
+    return source == "Agent Studies" or (
+        source in {"GitHub", "Hugging Face"} and item.get("event_kind") == "updated"
+    )
+
+
+def _radar_publication_year(item: dict[str, Any], corpus_end: str) -> str | None:
+    """The year a Radar item was published, or None when its source does not say.
+
+    An address that names an arXiv paper carries the paper's own year, whichever
+    source found it. Otherwise ``published_at`` is used, except where it is
+    another date: the arXiv feed gives the day it announced a version, Kaggle the
+    last update, DataCite the DOI registration, OpenReview the submission's
+    creation, Brave the age of a web page, and Zenodo sometimes the deposit's
+    creation (#1166), beside the date its depositor set. A date counts once the
+    corpus, whose last day is ``corpus_end``, reaches it; "2026" and "2026-12" are
+    compared as a year and a month.
+    """
+    if match := _ARXIV_PAPER_YEAR.search(str(item.get("url") or "")):
+        value = f"20{match.group(1)}"
+    elif item.get("source") in {"arXiv", "Kaggle Dataset", "DataCite", "OpenReview", "Brave Web"}:
+        return None
+    elif _is_update_only(item):
+        return None
+    elif item.get("published_basis") == "created":
+        value = item.get("published_source_value")
+    else:
+        value = item.get("published_at")
+    stated = re.match(r"\d{4}(-\d{2}){0,2}", str(value or "").strip())
+    if not stated or stated.group() > corpus_end[: len(stated.group())]:
+        return None
+    return stated.group()[:4]
+
+
 def _unique_query_tokens(query: str) -> tuple[str, ...]:
     """Unique query words in first-seen order, except that the word the user typed
     last stays last, since it is the one treated as still being typed."""
@@ -1653,7 +1708,15 @@ class QueryService:
         return self._zenodo_version_map
 
     def _radar_candidates(self) -> list[dict[str, Any]]:
-        latest_by_identity: dict[tuple[str, str], dict[str, Any]] = {}
+        return [record for record, _ in self._radar_candidates_with_items()]
+
+    def _radar_candidates_with_items(self) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+        """Each Radar record with the snapshot item that dates it.
+
+        That is the item the record was built from, or an earlier one when the
+        latest holds only a repository's last update.
+        """
+        latest_by_identity: dict[tuple[str, str], tuple[dict[str, Any], dict[str, Any]]] = {}
         # Same filter as the site build (#1232), so a declared copy the web
         # search leaves out is not returned by CLI or HTTP search either.
         snapshots, _ = hide_copies_of_present_originals(self._load_snapshots())
@@ -1682,7 +1745,7 @@ class QueryService:
                         {"source": source, "source_id": source_id, "url": item.get("url")}
                     )
                 urls = [str(item.get("url") or ""), *(item.get("artifact_urls") or [])]
-                latest_by_identity[(source, identity)] = {
+                record = {
                     "kind": "radar",
                     "key": f"radar:{source.casefold()}:{identity}",
                     "slug": None,
@@ -1726,6 +1789,9 @@ class QueryService:
                         else {}
                     ),
                 }
+                previous = latest_by_identity.get((source, identity))
+                dated = previous[1] if previous and _is_update_only(item) else item
+                latest_by_identity[(source, identity)] = (record, dated)
         return list(latest_by_identity.values())
 
     def _provenance(self) -> dict[str, Any]:
@@ -1738,6 +1804,57 @@ class QueryService:
             **({"generated_at": self.paths.generated_at} if self.paths.generated_at else {}),
             **({"synced_at": self.paths.synced_at} if self.paths.synced_at else {}),
         }
+
+    @staticmethod
+    def _population_window(years: list[str | None]) -> dict[str, Any]:
+        counts = Counter(year for year in years if year)
+        return {
+            "record_count": len(years),
+            "publication_years": dict(sorted(counts.items())),
+            "undated_count": len(years) - counts.total(),
+        }
+
+    def _coverage_window(
+        self,
+        *,
+        scope: str,
+        catalog_years: list[str | None],
+        radar_years: list[str | None],
+    ) -> dict[str, Any]:
+        """Machine-readable corpus coverage window for search responses (#522 R3).
+
+        Catalog benchmark records and Radar discovery artifacts have different
+        units (principle.md) and are always reported separately rather than
+        summed into one count or histogram.
+        """
+        window: dict[str, Any] = {
+            "scope": scope,
+            "supports_novelty_claim": False,
+            "absence_caveat": (
+                "An empty or thin result reflects only records in this local corpus window, "
+                "not absence from the literature; do not cite it to support a novelty claim."
+            ),
+        }
+        if scope in {"catalog", "all"}:
+            window["catalog"] = self._population_window(catalog_years)
+        if scope in {"radar", "all"}:
+            snapshots = self._load_snapshots()
+            crawl_start = snapshots[0]["date"] if snapshots else None
+            snapshot_span = (
+                {
+                    "start": snapshots[0]["date"],
+                    "end": snapshots[-1]["date"],
+                    "snapshot_count": len(snapshots),
+                }
+                if snapshots
+                else None
+            )
+            window["radar"] = {
+                **self._population_window(radar_years),
+                "crawl_start": crawl_start,
+                "snapshot_span": snapshot_span,
+            }
+        return window
 
     def _data_summary(self, *, scope: str) -> dict[str, Any]:
         value = self._provenance()
@@ -1811,11 +1928,17 @@ class QueryService:
         }
         if sources is not None:
             filters["sources"] = sorted(_filter_value(value) for value in sources)
-        candidates: list[dict[str, Any]] = []
-        if scope in {"catalog", "all"}:
-            candidates.extend(self._catalog_candidates())
+        catalog_candidates = self._catalog_candidates() if scope in {"catalog", "all"} else []
+        catalog_years = [_leading_year(record.get("released")) for record in catalog_candidates]
+        candidates: list[dict[str, Any]] = [*catalog_candidates]
+        radar_years: list[str | None] = []
         if scope in {"radar", "all"}:
-            candidates.extend(self._radar_candidates())
+            dated_items = self._radar_candidates_with_items()
+            snapshots = self._load_snapshots()
+            corpus_end = snapshots[-1]["date"] if snapshots else ""
+            for record, item in dated_items:
+                candidates.append(record)
+                radar_years.append(_radar_publication_year(item, corpus_end))
 
         corpus = _build_search_corpus(candidates)
         scored: list[tuple[tuple[Any, ...], dict[str, Any]]] = []
@@ -1953,6 +2076,11 @@ class QueryService:
             "full_match_count": full_match_count,
             "partial_match_count": partial_match_count,
             "count": len(results),
+            "coverage_window": self._coverage_window(
+                scope=scope,
+                catalog_years=catalog_years,
+                radar_years=radar_years,
+            ),
             "data": self._data_summary(scope=scope),
             "required_citations": required_citations(),
             "results": results,

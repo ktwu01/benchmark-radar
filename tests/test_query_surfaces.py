@@ -7,6 +7,7 @@ import threading
 import urllib.parse
 import urllib.request
 from copy import deepcopy
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -3427,6 +3428,136 @@ def test_show_accepts_a_slug_from_before_the_slug_migration(tmp_path: Path) -> N
     with pytest.raises(QueryError) as error:
         service.show("opencompass-nothing")
     assert error.value.code == "not_found"
+
+
+def test_search_exposes_machine_readable_coverage_window(tmp_path: Path) -> None:
+    # Issue #522 R3: attach crawl start, snapshot span, and publication-year
+    # counts per population so absence is never mistaken for novelty and
+    # catalog records are never summed with Radar discovery artifacts.
+    paths = _catalog(tmp_path)
+    service = QueryService(paths)
+
+    cat = service.search("nonexistent_benchmark_xyz", scope="catalog")
+    cw_cat = cat["coverage_window"]
+    assert cw_cat["scope"] == "catalog"
+    assert cw_cat["supports_novelty_claim"] is False
+    assert isinstance(cw_cat["absence_caveat"], str) and cw_cat["absence_caveat"].strip()
+    assert "radar" not in cw_cat
+    assert "record_count" not in cw_cat
+    assert cw_cat["catalog"]["record_count"] == cat["data"]["catalog_count"]
+    assert (
+        sum(cw_cat["catalog"]["publication_years"].values()) + cw_cat["catalog"]["undated_count"]
+        == cw_cat["catalog"]["record_count"]
+    )
+
+    radar = service.search("nonexistent_benchmark_xyz", scope="radar")
+    cw_radar = radar["coverage_window"]
+    assert cw_radar["scope"] == "radar"
+    assert cw_radar["supports_novelty_claim"] is False
+    assert "catalog" not in cw_radar
+    assert cw_radar["radar"]["crawl_start"] is not None
+    assert cw_radar["radar"]["snapshot_span"]["start"] == cw_radar["radar"]["crawl_start"]
+    assert cw_radar["radar"]["snapshot_span"]["end"] == radar["data"]["latest_date"]
+    assert cw_radar["radar"]["snapshot_span"]["snapshot_count"] == radar["data"]["snapshot_count"]
+    assert (
+        sum(cw_radar["radar"]["publication_years"].values()) + cw_radar["radar"]["undated_count"]
+        == cw_radar["radar"]["record_count"]
+    )
+
+    both = service.search("agent", scope="all")
+    cw_all = both["coverage_window"]
+    assert cw_all["scope"] == "all"
+    assert cw_all["supports_novelty_claim"] is False
+    assert "record_count" not in cw_all
+    assert "publication_years" not in cw_all
+    assert cw_all["catalog"] == cw_cat["catalog"]
+    assert cw_all["radar"] == cw_radar["radar"]
+
+
+def test_coverage_window_counts_only_dates_that_are_publication_dates(tmp_path: Path) -> None:
+    # published_at places an item in the crawl window. For these sources it is an
+    # announcement, update, registration, submission or deposit date, so a 2026
+    # crawl made older work look like it was published in 2026.
+    paths = _catalog(tmp_path)
+    observed = datetime(2026, 8, 30, tzinfo=UTC)
+
+    def item(source: str, source_id: str, url: str = "", **fields) -> RadarItem:
+        return RadarItem(
+            source=source,
+            source_id=source_id,
+            title=f"Suite {source_id}",
+            url=url or f"https://example.com/{source_id}",
+            published_at=observed,
+            updated_at=observed,
+            **fields,
+        )
+
+    items = [
+        item("arXiv", "2511.16618", "https://arxiv.org/abs/2511.16618", event_kind="updated"),
+        item("Hugging Face Papers", "2504.15476", "https://huggingface.co/papers/2504.15476"),
+        item("DataCite", "10.48550/arxiv.2412.00001", "https://doi.org/10.48550/arxiv.2412.00001"),
+        item("DataCite", "10.1234/suite"),
+        item("Kaggle Dataset", "owner/suite"),
+        item("OpenReview", "forum1"),
+        item("Brave Web", "page"),
+        item("Zenodo", "101", published_basis="created", published_source_value="2020-12"),
+        item("Zenodo", "102", published_basis="created"),
+        # Later than the last snapshot, 2026-08-30, by a year, a month and a day.
+        item("Zenodo", "103", published_basis="created", published_source_value="2027"),
+        item("Zenodo", "104", published_basis="created", published_source_value="2026-09"),
+        item("Zenodo", "105", published_basis="created", published_source_value="2026-08-31"),
+        # Reached by then, at the precision each one gives.
+        item("Zenodo", "106", published_basis="created", published_source_value="2026"),
+        item("Zenodo", "107", published_basis="created", published_source_value="2026-08"),
+        item("Zenodo", "108", published_basis="created", published_source_value="2026-08-30"),
+        item("Crossref", "10.5555/suite"),
+        # Only the last update is known, unless the repository is new.
+        item("GitHub", "owner/updated", event_kind="updated"),
+        item("Hugging Face", "owner/updated", event_kind="updated"),
+        item("Hugging Face", "owner/new", event_kind="released"),
+        # An entry with no publication date is stored as released on its last activity.
+        item("Agent Studies", "study:undated", event_kind="released"),
+    ]
+    # A crawl accepts a date up to a day ahead, which can fall in the next year.
+    ahead = item("First-party feed", "ahead")
+    ahead.published_at = ahead.updated_at = observed + timedelta(days=1)
+    created = item("GitHub", "owner/created", event_kind="updated")
+    created.published_at = datetime(2023, 5, 1, tzinfo=UTC)
+    dated_study = item("Agent Studies", "study:dated", event_kind="updated")
+    dated_study.published_at = datetime(2024, 5, 1, tzinfo=UTC)
+    # Seen as a release the day before, so its year stays known after an update.
+    seen = item("GitHub", "owner/seen", event_kind="updated")
+    items += [ahead, created, dated_study, seen]
+    for generated_at, day in (
+        (observed - timedelta(days=1), [replace(seen, event_kind="released")]),
+        (observed, items),
+    ):
+        write_snapshot(
+            RadarRun(
+                generated_at=generated_at,
+                since=generated_at - timedelta(days=1),
+                items=day,
+                health=[SourceHealth(source="arxiv", ok=True, item_count=len(day), method="API")],
+            ),
+            paths.snapshots,
+        )
+    service = QueryService(paths)
+    payload = service.search("suite", scope="radar", limit=30)
+
+    window = payload["coverage_window"]["radar"]
+    # The fixture's own GitHub repository and the Crossref paper are from 2026 too.
+    assert window["publication_years"] == {"2020": 1, "2023": 1, "2024": 2, "2025": 2, "2026": 7}
+    assert window["undated_count"] == 12
+    assert window["record_count"] == len(items) + 1
+    assert payload["count"] == len(items)
+    [latest] = [row for row in payload["results"] if row["source_id"] == "owner/seen"]
+    assert latest["snapshot_date"] == "2026-08-30"
+    # The window describes the searched scope, whatever the filters and limit are.
+    narrow = service.search("suite", scope="radar", limit=1, source="Crossref")
+    assert narrow["coverage_window"] == payload["coverage_window"]
+    # Records keep their fields in both places that return them.
+    traced = service.trace("radar:arxiv:2511.16618")
+    assert "publication_year" not in json.dumps([payload["results"], traced])
 
 
 def test_show_returns_wrong_layer_for_radar_keys(tmp_path: Path, capsys) -> None:
