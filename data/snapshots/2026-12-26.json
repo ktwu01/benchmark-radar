@@ -143317,5 +143317,163 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Xia Hu",
+          "Shao-Xiong Yang",
+          "Yi-Bo Fan",
+          "Jun Xu",
+          "Meng-Shu Sun",
+          "Xing-Yu Lu",
+          "Wen Zhang",
+          "Hua-Jun Chen",
+          "Jun Zhou"
+        ],
+        "blurb": "The new EvolvingResearch benchmark tests whether deep-research agents follow requirements that change during a task, rather than only fixed, single-turn instructions.",
+        "blurb_zh": "新的 EvolvingResearch 基准测试深度研究智能体能否遵循任务进行过程中发生变化的要求，而非仅遵循固定的单轮指令。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-24T00:00:00+00:00",
+        "source": "Semantic Scholar",
+        "title": "EvolvingResearch Benchmark: How Well Do Deep Research Agents Adapt to Evolving User Requirements?",
+        "url": "https://www.semanticscholar.org/paper/59216a17dd72fe23091b1cc3c9d437d0f594bb77"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Yu Wang",
+          "Xiao-Fei Zhou",
+          "Han Yan",
+          "Bai-Cheng Chen",
+          "Zhi-Yuan Zeng",
+          "Wei Xu",
+          "Yin-Peng Dong",
+          "Xiao-Jian Li"
+        ],
+        "blurb": "The new Fail or Foul Benchmark tests unsafe goal-seeking after legitimate reward acquisition is blocked.",
+        "blurb_zh": "新的 Fail or Foul Benchmark 测试在通过正当方式获取奖励受阻后，系统是否会采取不安全的目标追求行为。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-24T00:00:00+00:00",
+        "source": "Semantic Scholar",
+        "title": "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked",
+        "url": "https://www.semanticscholar.org/paper/b7e0a6daa9c1af3fe5f23628d6c49941e11ce011"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Hong-Fu Gao",
+          "Yi-Ming Liu",
+          "Wang Zhou"
+        ],
+        "blurb": "Higher-Order Confidence Intervals introduces a lower-cost way to quantify uncertainty in performance differences between language models.",
+        "blurb_zh": "Higher-Order Confidence Intervals 提出了一种成本更低的方法，用于量化语言模型之间性能差异的不确定性。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-24T00:00:00+00:00",
+        "source": "Semantic Scholar",
+        "title": "Higher-Order Confidence Intervals for Large Language Model Evaluation",
+        "url": "https://www.semanticscholar.org/paper/2e3133ef2181a4fa259cbfc5730496e6028a5b3c"
+      },
+      {
+        "affiliations": [
+          "Wuhan Fourth Hospital",
+          "Shanghai Jiao Tong University",
+          "Wuhan Defa Electronic Information Co. LTD",
+          "Shanghai Yangzhi Rehabilitation Hospital",
+          "Wuhan Puai Hospital",
+          "Shanghai Sunshine Rehabilitation Center"
+        ],
+        "authors": [
+          "Wenyu Zhou",
+          "Chengzhe Wang",
+          "Huike Yi",
+          "Aifei Lu",
+          "Yixuan Li",
+          "Hang Shen",
+          "Jin Huang",
+          "Liyu Lin",
+          "Danhao Zheng",
+          "Fengdi Xi",
+          "Bo Yu",
+          "Dongyu Yang",
+          "Shuangping Tan",
+          "Ailian Du",
+          "Cui Lu",
+          "Jie Wang",
+          "Jinhua Yang",
+          "Jinfeng Wu",
+          "陆爱飞"
+        ],
+        "blurb": "A new rheumatology study evaluates retrieval-augmented generation—where a model consults retrieved documents—against both guideline questions and real clinical records, then has disagreements between the model and electronic medical record adjudicated to distinguish model errors from noise in the reference record.",
+        "blurb_zh": "一项新的风湿病学研究评估了检索增强生成——即模型查阅检索到的文档——在指南问题和真实临床记录上的表现，随后对模型与电子病历之间的分歧进行裁定，以区分模型错误与参考记录中的噪声。",
+        "categories": [
+          "benchmark",
+          "evaluation"
+        ],
+        "published_at": "2026-12-25T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "From guideline benchmarks to real-world discrepancy adjudication: evaluating retrieval-augmented large language models",
+        "url": "https://doi.org/10.21203/rs.3.rs-11317018/v1"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Sanaullah Mahar",
+          "Alia",
+          "Ghufran Arain",
+          "Syed Wajid Ali"
+        ],
+        "blurb": "The new ClinicalUNER dataset adds an Urdu clinical named-entity recognition benchmark, which tests extraction of structured items from medical text.",
+        "blurb_zh": "新的 ClinicalUNER 数据集新增了一个乌尔都语临床命名实体识别基准，用于测试从医学文本中抽取结构化条目的能力。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-26T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "CLINICALUNER: A BENCHMARK DATASET FOR CLINICAL NAMED ENTITY RECOGNITION IN URDU",
+        "url": "https://doi.org/10.84066/ijarv3i82026364"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "AHMAD TIJJANI GARBA",
+          "Aminu Bashir Suleiman"
+        ],
+        "blurb": "The updated PedOmicsBench packages 20 pediatric-cancer prediction tasks with fixed patient-level splits and explicit checks for label leakage, batch effects, and missing data.",
+        "blurb_zh": "更新后的 PedOmicsBench 封装了 20 项儿科癌症预测任务，采用固定的患者级数据划分，并明确检查标签泄漏、批次效应和缺失数据。",
+        "categories": [
+          "benchmark",
+          "evaluation"
+        ],
+        "published_at": "2026-12-23T00:00:00+00:00",
+        "source": "Zenodo",
+        "title": "PedOmicsBench: A Multi-Omics Benchmark for Paediatric Cancer with Controls for Label Leakage, Batch Effects and Missing Data",
+        "url": "https://zenodo.org/records/25529864"
+      }
+    ],
+    "date": "2026-12-26",
+    "schema_version": 1,
+    "top": [
+      "https://www.semanticscholar.org/paper/59216a17dd72fe23091b1cc3c9d437d0f594bb77",
+      "https://www.semanticscholar.org/paper/b7e0a6daa9c1af3fe5f23628d6c49941e11ce011",
+      "https://www.semanticscholar.org/paper/2e3133ef2181a4fa259cbfc5730496e6028a5b3c"
+    ]
+  },
   "since": "2026-12-24T11:21:42.487343+00:00"
 }
