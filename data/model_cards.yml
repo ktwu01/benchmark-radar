@@ -3321,12 +3321,14 @@ benchmarks:
   - id: aa_intelligence_index
     name: "AA Intelligence Index"
     aliases: ["AA Intelligence Index", "AA Intelligence Index v4.1", "AA Intelligence Index v4.1.1", "AA Intelligence Index v4.3", "AA Intelligence Index v5"]
-    domain: uncategorized
+    domain: general
     creator: "Artificial Analysis"
+    url: https://artificialanalysis.ai/methodology/intelligence-benchmarking
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 6 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      A weighted average of other benchmarks whose parts and weights change between
+      versions; v5.0 dropped GDPval-AA and AA-LCR, for example. Compare scores only within
+      one version. Several parts, such as HLE and Terminal-Bench, also have their own
+      entries here.
 
   - id: aa_omniscience
     name: "AA-Omniscience"
@@ -3916,11 +3918,12 @@ benchmarks:
     url: https://arxiv.org/abs/2610.17020
     released: 2026-10-12
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies reported it. Not
-      yet curated: protocol, task set and score comparability have not been checked against the
-      benchmark's own documentation. Also listed in the Agent Studies cybersecurity benchmark
-      study (snapshot updated through 2026-11-20; activities: Vulnerability detection,
-      Vulnerability repair).
+      250 repair tasks, of which 100 are public and 150 held out. The authors rank by
+      pass@1 on all 250 at high reasoning effort, with each model in its own coding agent;
+      pass@4 or a public-only score is a different number. A refusal by the model API
+      counts as a failure.
+      Also listed in the Agent Studies cybersecurity benchmark study (snapshot updated
+      through 2026-11-20; activities: Vulnerability detection, Vulnerability repair).
 
   - id: cybench
     name: "Cybench"
@@ -4352,12 +4355,15 @@ benchmarks:
   - id: graphwalks
     name: "GraphWalks"
     aliases: ["GraphWalks", "GraphWalks BFS 256K-1M"]
-    domain: uncategorized
+    domain: long_context
     creator: "OpenAI"
+    url: https://huggingface.co/datasets/openai/graphwalks
+    released: 2025-04-12
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 4 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Results cover either BFS or parent-finding tasks, at different context lengths, and
+      those subsets are not comparable. The dataset was corrected on 2026-02-27 (24 wrong
+      answers to parent questions and an ambiguous BFS prompt), so older scores may use the earlier
+      version.
 
   - id: gray_swan_red_teaming_arenas
     name: "Gray Swan red-teaming arenas (ART / IPI)"
@@ -4701,12 +4707,14 @@ benchmarks:
   - id: lvbench
     name: "LVBench"
     aliases: ["LVBench"]
-    domain: uncategorized
+    domain: multimodal
     creator: "Zhipu AI / Tsinghua"
+    url: https://arxiv.org/abs/2406.08035
+    released: 2024-06-12
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      1,549 questions on 103 YouTube videos of at least 30 minutes. The number of frames
+      a model sees moves the score: the authors found a large gain going from 50 frames
+      to one per second. Check the frame sampling before comparing two results.
 
   - id: makemesay
     name: "MakeMeSay"
@@ -5443,12 +5451,14 @@ benchmarks:
   - id: riemannbench
     name: "RiemannBench"
     aliases: ["RiemannBench"]
-    domain: uncategorized
+    domain: math
     creator: "Surge AI"
+    url: https://arxiv.org/abs/2604.06802
+    released: 2026-04-08
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      The paper describes 25 private problems, so one problem is worth 4 points. Its
+      results use 100 runs per problem with search and coding tools; a score from fewer
+      runs or without tools is not the same measurement.
 
   - id: robodojo_sim
     name: "RoboDojo Sim"
@@ -5673,11 +5683,14 @@ benchmarks:
   - id: swe_sweep
     name: "SWE-sweep"
     aliases: ["SWE-sweep"]
-    domain: uncategorized
+    domain: coding_agent
+    url: https://swesweep.com
+    released: 2026-10-01
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      The score is the share of all 4,068 bugs fixed, so repositories with many bugs
+      count for more. The agent scaffold moves it a lot: Google reports 39.0% for Gemini 4
+      Neon with Antigravity and 12.8% with mini-SWE-agent. Compare runs that use the same
+      scaffold.
 
   - id: tacit_knowledge_and_troubleshooting
     name: "Tacit Knowledge and Troubleshooting"
@@ -5711,12 +5724,15 @@ benchmarks:
   - id: terminal_bench_science
     name: "Terminal-Bench Science"
     aliases: ["Terminal-Bench Science 0.1"]
-    domain: uncategorized
+    domain: scientific_agent
     creator: "Stanford / Terminal-Bench team"
+    url: https://www.terminal-bench-science.ai/
+    released: 2026-08-27
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 6 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Version 0.1 has 70 tasks, so one task is worth about 1.4 points, and later releases
+      will change the task set. The authors ran each model in its vendor's own coding
+      agent or in Claude Code with three trials per task, so a score reflects the agent
+      as well as the model.
 
   - id: timespeak
     name: "TimeSpeak (internal)"
@@ -5808,12 +5824,14 @@ benchmarks:
   - id: vals_index
     name: "Vals Index"
     aliases: ["Vals Index", "Vals Index v2.2"]
-    domain: uncategorized
+    domain: professional
     creator: "Vals AI"
+    url: https://www.vals.ai/benchmarks/vals_index
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      An average over finance, coding, legal and tax benchmarks, weighted by each
+      sector's share of US GDP. Finance and coding carry about 89% of the weight. The
+      parts change between versions, and Vals notes that v2.1 scores are lower than v2
+      because it moved to a harder Terminal-Bench. Six of the eight parts are private.
 
   - id: vals_legal_index
     name: "Vals Legal Index"
@@ -10135,6 +10153,30 @@ benchmarks:
       suite, model, effort level and harness. The release date is the date the public
       repository was created. Not yet curated: score comparability has not been checked;
       no scores are recorded.
+  - id: mka
+    name: "Multimodal Knowledge Agent (MKA)"
+    aliases: ["MKA", "Multimodal Knowledge Agent", "MKA (Climb WSR)"]
+    domain: multimodal
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/
+    released: 2026-11-10
+    creator: "Google and Artificial Analysis"
+    caveat: >-
+      200 rubric-graded professional tasks across 10 industries that depend on
+      reading dense visual material, run by Artificial Analysis. The headline
+      Climb WSR averages only the harder rubric criteria, so it is not the same
+      number as the full weighted satisfaction rate.
+
+  - id: webexploitbench
+    name: "WebExploitBench"
+    aliases: ["WebExploitBench", "WebExploitBench v1.2"]
+    domain: security
+    url: https://huggingface.co/datasets/AgentCyberRange/WebExploitBench
+    creator: "AgentCyberRange"
+    caveat: >-
+      Black-box exploitation of multi-container web applications, graded by
+      runtime verifiers and an LLM judge. The dataset is gated and no public
+      source we could read states how the headline score is computed, so no
+      scores are recorded yet.
 
 model_cards:
   - id: openai_gpt_5_system_card
@@ -12158,3 +12200,13 @@ model_cards:
     source_urls: ["https://research.meta.ai/blog/muse-ember", "https://research.meta.ai/static/muse-ember-evaluation-report"]
     benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
     tracker_benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
+
+  - id: google_gemini_4_neon_model_card
+    organization: "Google"
+    model: "Gemini 4 Neon"
+    document_type: model_card
+    published: 2026-11-18
+    url: "https://deepmind.google/models/model-cards/gemini-4-neon/"
+    retrieved_at: 2026-12-23
+    source_urls: ["https://deepmind.google/models/model-cards/gemini-4-neon/", "https://deepmind.google/models/evals-methodology/gemini-4-neon/"]
+    benchmarks: [aa_intelligence_index, vals_index, cursor_bench, terminal_bench, frontiercode, swe_sweep, automationbench, agents_last_exam, riemannbench, terminal_bench_science, hle, mka, chartography, lvbench, graphwalks, cwe_bench, sec_bench_pro, webexploitbench]
