@@ -641,6 +641,7 @@ def _write_model_reports_catalog(tmp_path: Path, *, sync_index: bool = True) -> 
     from benchmark_radar.catalog import build_benchmark_index, write_catalog
     from benchmark_radar.catalog_evidence import attach_evidence
     from benchmark_radar.catalog_identity import IdentityIndex
+    from benchmark_radar.catalog_related import build_related_index, related_for_record
     from benchmark_radar.catalog_reports import normalize_reports
     from benchmark_radar.catalog_shards import build_shard
     from benchmark_radar.model_cards import load_registry
@@ -672,6 +673,10 @@ def _write_model_reports_catalog(tmp_path: Path, *, sync_index: bool = True) -> 
     for row in result["score_observations"]:
         observations_by_key.setdefault(row["key"], []).append(row)
     shard_dir = tmp_path / "site" / "data" / "benchmarks"
+    index_rows = json.loads(
+        (tmp_path / "site" / "data" / "benchmark-index.json").read_text(encoding="utf-8")
+    )["benchmarks"]
+    related_index = build_related_index(index_rows, {})
     for record in result["source_records"]:
         shard_path = shard_dir / f"{record['slug']}.json"
         if not shard_path.exists():
@@ -687,6 +692,7 @@ def _write_model_reports_catalog(tmp_path: Path, *, sync_index: bool = True) -> 
                 )["scores_by_source"]
             )
         )
+        shard["related"] = related_for_record(record, shard.get("siblings") or [], related_index)
         shard_path.write_text(json.dumps(shard), encoding="utf-8")
 
 
@@ -904,40 +910,41 @@ def _claire_catalog_record() -> dict:
 
 
 def _add_claire_record(paths: QueryPaths, tmp_path: Path, *, siblings: list[dict]) -> dict:
+    from benchmark_radar.catalog_related import build_related_index, related_for_record
+
     index = json.loads(paths.index.read_text(encoding="utf-8"))
     related = _claire_catalog_record()
     index["benchmarks"].append(related)
     index["count"] += 1
     paths.index.write_text(json.dumps(index), encoding="utf-8")
+    source_rows = [
+        {"key": "unrelated:record", "slug": "unrelated-record"},
+        {**related, "source_benchmark_id": "agent-workbench"},
+        # identity.yml is validated against the current source records,
+        # so the peer the rules name must exist there as it does in a
+        # real checkout.
+        {
+            **next(
+                row for row in index["benchmarks"] if row["key"] == "opencompass:agent-workbench"
+            ),
+            "source_benchmark_id": "agent-workbench",
+        },
+    ]
     (paths.shards / f"{related['slug']}.json").write_text(
         json.dumps(
             {
                 "schema_version": 1,
                 "record": related,
                 "siblings": siblings,
+                "related": related_for_record(
+                    related, siblings, build_related_index(source_rows, {})
+                ),
                 "scores_by_source": {},
             }
         ),
         encoding="utf-8",
     )
-    _source_records(
-        tmp_path,
-        [
-            {"key": "unrelated:record", "slug": "unrelated-record"},
-            {**related, "source_benchmark_id": "agent-workbench"},
-            # identity.yml is validated against the current source records,
-            # so the peer the rules name must exist there as it does in a
-            # real checkout.
-            {
-                **next(
-                    row
-                    for row in index["benchmarks"]
-                    if row["key"] == "opencompass:agent-workbench"
-                ),
-                "source_benchmark_id": "agent-workbench",
-            },
-        ],
-    )
+    _source_records(tmp_path, source_rows)
     return related
 
 

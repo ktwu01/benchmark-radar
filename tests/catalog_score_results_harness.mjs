@@ -94,6 +94,13 @@ assert.deepEqual(sourceNames(render.catalogSiblingsBlock({siblings: [
   {slug: 'a', name: 'A', key: 'arxiv:2607.27189', source: 'claire_radar', relation: 'equivalent'},
   {slug: 'b', name: 'B', key: 'llm-stats:b', source: 'llm_stats', relation: 'equivalent'},
 ]})), ['arXiv', 'LLM Stats']);
+// A relation reads the same here as on the static benchmark page, whose labels
+// the Python test passes in (#1507).
+for (const [relation, label] of Object.entries(JSON.parse(process.argv[2] || '{}'))) {
+  const block = render.catalogSiblingsBlock({related: [{slug: 'a', name: 'A', key: 'llm-stats:a', source: 'llm_stats', relation}]});
+  const [meta] = all(block, node => node.className === 'catalog-sibling-meta');
+  assert.equal(meta.textContent.split(' · ')[1], label, relation);
+}
 // A document is named by its own link, even when the record is keyed by another.
 assert.deepEqual(sourceNames(render.catalogDocumentsBlock({key: 'github:owner/bench', source: 'claire_radar', documents: [
   {title: 'Bench', source: 'claire_radar', source_url: 'https://github.com/owner/bench'},
