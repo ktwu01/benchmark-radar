@@ -175,6 +175,13 @@ def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[
                 "direction": track["direction"],
                 "direction_basis": "reported_metric",
                 "unit": track["unit"],
+                **({"ceiling": track["ceiling"]} if "ceiling" in track else {}),
+                **(
+                    {"baseline_value": track["baseline_value"]} if "baseline_value" in track else {}
+                ),
+                **(
+                    {"baseline_label": track["baseline_label"]} if "baseline_label" in track else {}
+                ),
                 "declared_max": bound,
                 "declared_min": (track.get("bounds") or {}).get("min"),
                 "observed_max": max(values),
