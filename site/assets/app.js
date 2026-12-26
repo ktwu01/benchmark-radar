@@ -6370,7 +6370,7 @@ function latestMatchingModel(record, needle) {
 
 function scoreRankingRows() {
   return scoreBrowseRows(100)
-    .filter((row) => (row.date === null || row.date >= SKYLINE_START_DATE) && matchesScoreCutoff(row.summary, 100))
+    .filter((row) => (row.date === null || (row.date.length === 7 ? `${row.date}-01` : row.date) >= SKYLINE_START_DATE) && matchesScoreCutoff(row.summary, 100))
     .map((row, index) => ({ ...row, rank: index + 1 }));
 }
 

@@ -26,8 +26,11 @@ export function validDate(value) {
   return false;
 }
 
-function dateSortKey(value) {
-  return value && value.length === 7 ? `${value}-01` : value;
+export function dateBounds(value) {
+  if (!value || value.length !== 7) return { start: value, end: value };
+  const [year, month] = value.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return { start: `${value}-01`, end: `${value}-${String(lastDay).padStart(2, "0")}` };
 }
 
 export function benchmarkDate(record, entry = {}) {
@@ -109,8 +112,8 @@ export function skylineModel(catalog = [], cutoff = 70, matchingIds = null, heig
   const inRange = (row) => {
     if (!from && !to) return true;
     if (!row.date) return true;
-    const key = dateSortKey(row.date);
-    return (!from || key >= from) && (!to || key <= to);
+    const { start, end } = dateBounds(row.date);
+    return (!from || end >= from) && (!to || start <= to);
   };
   const population = scorePopulation(catalog);
   const all = population.map((item) => {
@@ -145,7 +148,7 @@ export function skylineModel(catalog = [], cutoff = 70, matchingIds = null, heig
       id, name, source, summary, date, dateBasis,
       dateReference: dateBasis === "released" && record.released === date ? record.released_reference
         : dateBasis === "first_score" && record.first_score_reported_at === date ? record.first_score_source_reference : null,
-      time: date ? Date.parse(`${dateSortKey(date)}T00:00:00Z`) : null,
+      time: date ? Date.parse(`${dateBounds(date).start}T00:00:00Z`) : null,
       score, plotScore, displayScore, rawScore, rawUnit: unit, inverted, documentCount, modelCount, heightCount, missing,
       domain: Object.keys(SKYLINE_DOMAINS).find((domain) => SKYLINE_DOMAINS[domain].some((value) => domainValues.includes(value))) || "Other",
       sourceUrl: summary?.source_reference?.source_url || record.source_url,
@@ -155,9 +158,9 @@ export function skylineModel(catalog = [], cutoff = 70, matchingIds = null, heig
   });
   // The requested cohort starts on 2024-01-01. Within that cohort, only score
   // and the selected raw count determine dominance, before score or search.
-  const comparable = (row) => hasReportedScore(row.summary) && dateSortKey(row.date) >= SKYLINE_START_DATE
+  const comparable = (row) => hasReportedScore(row.summary) && dateBounds(row.date).end >= SKYLINE_START_DATE
     && row.score !== null && row.heightCount !== null;
-  const withinDates = all.filter((row) => row.date === null || dateSortKey(row.date) >= SKYLINE_START_DATE);
+  const withinDates = all.filter((row) => row.date === null || dateBounds(row.date).end >= SKYLINE_START_DATE);
   const cohort = withinDates.filter((row) => row.date !== null && hasReportedScore(row.summary));
   const eligible = cohort.filter(comparable);
   for (const row of all) {
