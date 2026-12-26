@@ -468,6 +468,7 @@ const I18N = {
     "Open in the Library": "在 Library 中打开",
     "The linked view could not be shown.": "无法显示链接里的视图。",
     "Undated counts every record in the direction that has no release date, whatever the window.": "“无日期”统计该方向下所有没有发布日期的记录，与所选时间段无关。",
+    "{n} records dated only to a month overlap this period; each counts only in a window that holds its whole month and in no weekly bar.": "{n} 条记录只有发布月份，且与本时段重叠；每条只计入完整包含该月份的时间段，不计入任何周柱。",
     "Newest {shown} of {n} releases": "{n} 个发布中最新的 {shown} 个",
     "Group": "分组",
     "Last 30 days": "最近 30 天",
