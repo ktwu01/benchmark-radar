@@ -10532,6 +10532,7 @@ model_cards:
   - id: openai_gpt_5_6_system_card
     organization: OpenAI
     model: GPT-5.6 (Sol, Terra, Luna)
+    release_id: openai_gpt_5_6
     document_type: system_card
     published: 2026-07-09
     url: https://deploymentsafety.openai.com/gpt-5-6-preview
@@ -10548,6 +10549,7 @@ model_cards:
   - id: openai_gpt_5_6_release
     organization: OpenAI
     model: GPT-5.6
+    release_id: openai_gpt_5_6
     document_type: release_post
     published: 2026-06-26
     url: https://openai.com/index/gpt-5-6/
@@ -10654,6 +10656,7 @@ model_cards:
   - id: deepseek_v4_model_card
     organization: DeepSeek
     model: DeepSeek-V4-Pro
+    release_id: deepseek_v4
     document_type: model_card
     published: 2026-04-22
     url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
@@ -10691,6 +10694,7 @@ model_cards:
   - id: deepseek_v4_technical_report
     organization: DeepSeek
     model: DeepSeek-V4
+    release_id: deepseek_v4
     document_type: technical_report
     published: 2026-06-25
     url: https://arxiv.org/abs/2606.19348
@@ -10756,6 +10760,7 @@ model_cards:
   - id: zai_glm_5_model_card
     organization: Z.ai
     model: GLM-5
+    release_id: zai_glm_5
     document_type: model_card
     published: 2026-02-11
     url: https://huggingface.co/zai-org/GLM-5
@@ -10779,6 +10784,7 @@ model_cards:
   - id: zai_glm_5_paper
     organization: Z.ai
     model: GLM-5
+    release_id: zai_glm_5
     document_type: technical_report
     published: 2026-02-11
     url: https://huggingface.co/papers/2602.15763
@@ -11089,6 +11095,7 @@ model_cards:
   - id: jw_z_ai_glm_image
     organization: "Z.ai"
     model: "GLM-Image"
+    model_kind: image_video
     document_type: release_post
     published: 2026-01-14
     url: "https://z.ai/blog/glm-image"
@@ -11143,6 +11150,7 @@ model_cards:
   - id: jw_deepseek_deepseek_ocr_2
     organization: "DeepSeek"
     model: "DeepSeek-OCR 2"
+    model_kind: specialized
     document_type: release_post
     published: 2026-01-28
     url: "https://github.com/deepseek-ai/DeepSeek-OCR-2"
@@ -11157,6 +11165,7 @@ model_cards:
   - id: jw_z_ai_glm_ocr
     organization: "Z.ai"
     model: "GLM-OCR"
+    model_kind: specialized
     document_type: release_post
     published: 2026-02-03
     url: "https://docs.z.ai/guides/vlm/glm-ocr"
@@ -11292,6 +11301,7 @@ model_cards:
   - id: jw_google_gemini_3_1_flash_image
     organization: "Google"
     model: "Gemini 3.1 Flash Image (Preview)"
+    model_kind: image_video
     document_type: model_card
     published: 2026-04-01
     url: "https://deepmind.google/models/model-cards/gemini-3-1-flash-image/"
@@ -11436,6 +11446,7 @@ model_cards:
   - id: jw_thinking_machines_lab_tml_interaction_small
     organization: "Thinking Machines Lab"
     model: "TML-Interaction-Small (research preview)"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-05-11
     url: "https://thinkingmachines.ai/blog/interaction-models/"
@@ -11714,6 +11725,7 @@ model_cards:
   - id: jw_google_gemini_3_5_transcribe_transcribe_live
     organization: "Google"
     model: "Gemini 3.5 Transcribe / Transcribe Live"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-08-26
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/"
@@ -11741,6 +11753,7 @@ model_cards:
   - id: jw_google_gemini_omni_1_1_flash
     organization: "Google"
     model: "Gemini Omni 1.1 Flash"
+    model_kind: image_video
     document_type: release_post
     published: 2026-08-27
     url: "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/"
@@ -11769,6 +11782,7 @@ model_cards:
   - id: jw_meta_muse_voice_transcribe
     organization: "Meta"
     model: "Muse Voice Transcribe"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-09-01
     url: "https://dev.meta.ai/models/muse-voice-transcribe/"
@@ -11918,6 +11932,7 @@ model_cards:
   - id: jw_google_embeddinggemma_2
     organization: "Google"
     model: "EmbeddingGemma 2"
+    model_kind: embedding
     document_type: release_post
     published: 2026-10-06
     url: "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/"
@@ -11932,6 +11947,7 @@ model_cards:
   - id: jw_google_nano_banana_2_1
     organization: "Google"
     model: "Nano Banana 2.1"
+    model_kind: image_video
     document_type: model_card
     published: 2026-10-06
     url: "https://deepmind.google/models/model-cards/nano-banana-2-1/"
@@ -11997,6 +12013,7 @@ model_cards:
   - id: jw_xai_grok_voice_3_0
     organization: "xAI"
     model: "Grok Voice 3.0"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-10-14
     url: "https://x.ai/news/grok-voice-3"

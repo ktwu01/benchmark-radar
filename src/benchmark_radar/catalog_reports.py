@@ -93,6 +93,8 @@ def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[
                 "document_type": card["document_type"],
                 "title": card["model"],
                 "model_name": card["model"],
+                "model_kind": card["model_kind"],
+                "release_id": card["release_id"],
                 "organization": card["organization"],
                 "published": card["published"],
                 "retrieved_at": str(cards[card["model_card_id"]].get("retrieved_at") or "") or None,

@@ -2111,16 +2111,24 @@ function replaceChildren(target, children) {
 
 function formatDate(value, options = { dateStyle: "long" }) {
   if (!value) return t("Unknown");
-  const withTime = value.length === 10 ? `${value}T00:00:00Z` : value;
+  const isMonthOnly = typeof value === "string" && /^\d{4}-\d{2}$/.test(value);
+  const effectiveOptions = isMonthOnly
+    ? { year: "numeric", month: options.dateStyle === "long" ? "long" : "short" }
+    : options;
+  const withTime = isMonthOnly
+    ? `${value}-01T00:00:00Z`
+    : value.length === 10
+      ? `${value}T00:00:00Z`
+      : value;
   const locale = getLang() === "zh" ? "zh" : "en";
   const cache = formatDate._formatters || (formatDate._formatters = new Map());
-  const optionKeys = Object.keys(options);
+  const optionKeys = Object.keys(effectiveOptions);
   const key = optionKeys.length === 1 && optionKeys[0] === "dateStyle"
-    ? `${locale}\u0000${options.dateStyle}`
-    : `${locale}\u0000${JSON.stringify(options)}`;
+    ? `${locale}\u0000${effectiveOptions.dateStyle}`
+    : `${locale}\u0000${JSON.stringify(effectiveOptions)}`;
   let formatter = cache.get(key);
   if (!formatter) {
-    formatter = new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...options });
+    formatter = new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...effectiveOptions });
     cache.set(key, formatter);
   }
   return formatter.format(new Date(withTime));
@@ -5935,7 +5943,8 @@ function isNewBenchmark(entry, board) {
   if (!latestPublished) return false;
   const cutoff = new Date(`${latestPublished}T00:00:00Z`);
   cutoff.setUTCDate(cutoff.getUTCDate() - 548);
-  return new Date(`${entry.released}T00:00:00Z`) >= cutoff;
+  const iso = entry.released.length === 7 ? `${entry.released}-01` : entry.released;
+  return new Date(`${iso}T00:00:00Z`) >= cutoff;
 }
 
 function frontierAdvances(entry) {
@@ -8310,7 +8319,7 @@ const DIRECTION_TREND_WEEKS = 16;
 const DISCOVERY_SOURCE = "claire_radar";
 
 function dayNumber(value) {
-  const [year, month, day] = value.split("-").map(Number);
+  const [year, month, day = 1] = value.split("-").map(Number);
   return Math.round(Date.UTC(year, month - 1, day) / 86400000);
 }
 

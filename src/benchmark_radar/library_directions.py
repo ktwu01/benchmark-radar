@@ -262,7 +262,8 @@ DISCOVERY_SOURCE = "claire_radar"
 
 
 def _day_number(value: str) -> int:
-    return date.fromisoformat(value).toordinal()
+    normalized = f"{value}-01" if len(value) == 7 else value
+    return date.fromisoformat(normalized).toordinal()
 
 
 def discovery_since(records: list[dict[str, Any]]) -> str | None:
