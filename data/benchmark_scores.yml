@@ -774,6 +774,10 @@ benchmarks:
     metric: accuracy
     direction: higher_is_better
     unit: percent
+  - benchmark_id: robocasa365
+    metric: average_task_success_rate
+    direction: higher_is_better
+    unit: percent
 
 results:
   - benchmark_id: harvey_lab
@@ -32246,3 +32250,1240 @@ results:
     reported_at: 2026-04-22
     value: 57.4
     read_from: html_text
+  # RoboCasa365 leaderboard (#1779): all 28 entries shown at
+  # https://robocasa.ai/leaderboard.html under "Updated 12/24/2026", read on
+  # 2026-12-25 from the page HTML (Wayback snapshot 20261225065504). Each entry
+  # has four rows: Overall (the page prints it without a percent sign; it is
+  # the task-weighted mean of the splits) and the Atomic-Seen, Composite-Seen
+  # and Composite-Unseen columns. Protocol details and who ran each entry come
+  # from the submission file the page links, at robocasa-benchmark/leaderboard
+  # commit b060b7f. The leaderboard's own policy decides `measured_by`: the
+  # RoboCasa team evaluates non-agentic submissions, and agentic submitters run
+  # the full evaluation themselves while the team reruns a subset; an entry's
+  # notes override that when they say who ran it. Every row is dated with the
+  # page's update date, because the page shows no per-entry date. The
+  # repository holds seven more non-agentic submissions (ABot-M0.6,
+  # Awomo-0.5I, Awomo-0.5V, Azero-Robotics-1, minionx, Paimon-0, Phasor-m7)
+  # that the page does not list; they are not recorded. Policies trained by the
+  # RoboCasa team from a public checkpoint name the checkpoint's maker as the
+  # organization and say in the model name that they are Human300 fine-tunes.
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: TermiAgent-RSI harness on the HexaShell execution layer, GPT-6.3 Astra at reasoning effort xhigh writes Python against a robot API with SAM 3 detections, no trained policy; fixed task notes for the 34 seen tasks only, Composite-Unseen run without notes; author-run and pending official verification: pretrain50 split, test seeds 20-49, 30 episodes per task; RoboCasa 1.0.1"
+    model: "TermiAgent-RSI"
+    organization: "TermiTech X-Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 93.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TermiTech X-Lab"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: TermiAgent-RSI harness on the HexaShell execution layer, GPT-6.3 Astra at reasoning effort xhigh writes Python against a robot API with SAM 3 detections, no trained policy; fixed task notes for the 34 seen tasks only, Composite-Unseen run without notes; author-run and pending official verification: pretrain50 split, test seeds 20-49, 30 episodes per task; RoboCasa 1.0.1"
+    model: "TermiAgent-RSI"
+    organization: "TermiTech X-Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 94.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TermiTech X-Lab"
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: TermiAgent-RSI harness on the HexaShell execution layer, GPT-6.3 Astra at reasoning effort xhigh writes Python against a robot API with SAM 3 detections, no trained policy; fixed task notes for the 34 seen tasks only, Composite-Unseen run without notes; author-run and pending official verification: pretrain50 split, test seeds 20-49, 30 episodes per task; RoboCasa 1.0.1"
+    model: "TermiAgent-RSI"
+    organization: "TermiTech X-Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 91.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TermiTech X-Lab"
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: TermiAgent-RSI harness on the HexaShell execution layer, GPT-6.3 Astra at reasoning effort xhigh writes Python against a robot API with SAM 3 detections, no trained policy; fixed task notes for the 34 seen tasks only, Composite-Unseen run without notes; author-run and pending official verification: pretrain50 split, test seeds 20-49, 30 episodes per task; RoboCasa 1.0.1"
+    model: "TermiAgent-RSI"
+    organization: "TermiTech X-Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 93.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TermiTech X-Lab"
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; agent listed as GPT-6.2 Astra at reasoning effort xhigh while the submission notes name gpt-6-astra; per-task skill notes for all 50 tasks, so Composite-Unseen is not zero-shot; listed values were replaced by the RoboCasa team on 2026-12-15 and 2026-12-17 and differ from the author run the submission notes describe (pretrain50 split, 30 episodes per task); RoboCasa 1.0.1"
+    model: "HexaShell"
+    organization: "HexaFuture"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 77.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "HexaFuture"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; agent listed as GPT-6.2 Astra at reasoning effort xhigh while the submission notes name gpt-6-astra; per-task skill notes for all 50 tasks, so Composite-Unseen is not zero-shot; listed values were replaced by the RoboCasa team on 2026-12-15 and 2026-12-17 and differ from the author run the submission notes describe (pretrain50 split, 30 episodes per task); RoboCasa 1.0.1"
+    model: "HexaShell"
+    organization: "HexaFuture"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 84.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "HexaFuture"
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; agent listed as GPT-6.2 Astra at reasoning effort xhigh while the submission notes name gpt-6-astra; per-task skill notes for all 50 tasks, so Composite-Unseen is not zero-shot; listed values were replaced by the RoboCasa team on 2026-12-15 and 2026-12-17 and differ from the author run the submission notes describe (pretrain50 split, 30 episodes per task); RoboCasa 1.0.1"
+    model: "HexaShell"
+    organization: "HexaFuture"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 70.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "HexaFuture"
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; agent listed as GPT-6.2 Astra at reasoning effort xhigh while the submission notes name gpt-6-astra; per-task skill notes for all 50 tasks, so Composite-Unseen is not zero-shot; listed values were replaced by the RoboCasa team on 2026-12-15 and 2026-12-17 and differ from the author run the submission notes describe (pretrain50 split, 30 episodes per task); RoboCasa 1.0.1"
+    model: "HexaShell"
+    organization: "HexaFuture"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 76.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "HexaFuture"
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-2"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 69.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-2"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 88.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-2"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 72.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-2"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 44.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic hybrid: Cog-Harness planner and memory with GPT-6 Astra at medium reasoning (Codex CLI 0.153.4) over a frozen Cog-WM LHMM policy (Xiaomi-Robotics-1-derived, one-epoch Human300 SFT); frozen task-scoped experience reused across episodes; submitter-run, 1629 successes in 2500 episodes; RoboCasa 1.0.1"
+    model: "Cog-WM LHMM"
+    organization: "Cog-WM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 65.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "Cog-WM Team"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic hybrid: Cog-Harness planner and memory with GPT-6 Astra at medium reasoning (Codex CLI 0.153.4) over a frozen Cog-WM LHMM policy (Xiaomi-Robotics-1-derived, one-epoch Human300 SFT); frozen task-scoped experience reused across episodes; submitter-run, 1629 successes in 2500 episodes; RoboCasa 1.0.1"
+    model: "Cog-WM LHMM"
+    organization: "Cog-WM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 87.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "Cog-WM Team"
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic hybrid: Cog-Harness planner and memory with GPT-6 Astra at medium reasoning (Codex CLI 0.153.4) over a frozen Cog-WM LHMM policy (Xiaomi-Robotics-1-derived, one-epoch Human300 SFT); frozen task-scoped experience reused across episodes; submitter-run, 1629 successes in 2500 episodes; RoboCasa 1.0.1"
+    model: "Cog-WM LHMM"
+    organization: "Cog-WM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 65.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "Cog-WM Team"
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic hybrid: Cog-Harness planner and memory with GPT-6 Astra at medium reasoning (Codex CLI 0.153.4) over a frozen Cog-WM LHMM policy (Xiaomi-Robotics-1-derived, one-epoch Human300 SFT); frozen task-scoped experience reused across episodes; submitter-run, 1629 successes in 2500 episodes; RoboCasa 1.0.1"
+    model: "Cog-WM LHMM"
+    organization: "Cog-WM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 40.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "Cog-WM Team"
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Motubrain 2.0"
+    organization: "Motubrain team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 62.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Motubrain 2.0"
+    organization: "Motubrain team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 83.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Motubrain 2.0"
+    organization: "Motubrain team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 64.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Motubrain 2.0"
+    organization: "Motubrain team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 35.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Axiom-0"
+    organization: "4Axiom Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 61.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Axiom-0"
+    organization: "4Axiom Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 86.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Axiom-0"
+    organization: "4Axiom Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 59.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Axiom-0"
+    organization: "4Axiom Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 35.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Innata-0-WAM"
+    organization: "BAAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 61.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Innata-0-WAM"
+    organization: "BAAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 87.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Innata-0-WAM"
+    organization: "BAAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 62.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Innata-0-WAM"
+    organization: "BAAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 29.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: GPT-6.2 Astra at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 59.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: GPT-6.2 Astra at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 60.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: GPT-6.2 Astra at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 55.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: GPT-6.2 Astra at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 61.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer v5"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 57.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer v5"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 82.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer v5"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 56.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer v5"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 31.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-1"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 57.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-1"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 80.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-1"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 57.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-1"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 32.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; 50 episodes per task; checkpoint reproduced by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Meituan-Robotics-0"
+    organization: "Meituan Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 54.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; 50 episodes per task; checkpoint reproduced by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Meituan-Robotics-0"
+    organization: "Meituan Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 77.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; 50 episodes per task; checkpoint reproduced by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Meituan-Robotics-0"
+    organization: "Meituan Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 56.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; 50 episodes per task; checkpoint reproduced by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Meituan-Robotics-0"
+    organization: "Meituan Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 26.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: hierarchical Qwen3-VL-4B planner over a π0.5-derived policy, with hardcoded language-steering rules; seed 7, 50 sequential trials per task; RoboCasa 1.0.1"
+    model: "MIRA"
+    organization: "Toyota Research Institute"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 54.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: hierarchical Qwen3-VL-4B planner over a π0.5-derived policy, with hardcoded language-steering rules; seed 7, 50 sequential trials per task; RoboCasa 1.0.1"
+    model: "MIRA"
+    organization: "Toyota Research Institute"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 80.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: hierarchical Qwen3-VL-4B planner over a π0.5-derived policy, with hardcoded language-steering rules; seed 7, 50 sequential trials per task; RoboCasa 1.0.1"
+    model: "MIRA"
+    organization: "Toyota Research Institute"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 51.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: hierarchical Qwen3-VL-4B planner over a π0.5-derived policy, with hardcoded language-steering rules; seed 7, 50 sequential trials per task; RoboCasa 1.0.1"
+    model: "MIRA"
+    organization: "Toyota Research Institute"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 28.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "LoopWAM"
+    organization: "LoopWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 48.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "LoopWAM"
+    organization: "LoopWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 78.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "LoopWAM"
+    organization: "LoopWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 48.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "LoopWAM"
+    organization: "LoopWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 15.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "ProWAM"
+    organization: "Meta"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 48.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "ProWAM"
+    organization: "Meta"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 76.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "ProWAM"
+    organization: "Meta"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 46.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "ProWAM"
+    organization: "Meta"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 18.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; seed 7, 50 trials per task; RoboCasa 1.0.1"
+    model: "PatchWAM"
+    organization: "PatchWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 47.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; seed 7, 50 trials per task; RoboCasa 1.0.1"
+    model: "PatchWAM"
+    organization: "PatchWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 78.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; seed 7, 50 trials per task; RoboCasa 1.0.1"
+    model: "PatchWAM"
+    organization: "PatchWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 46.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; seed 7, 50 trials per task; RoboCasa 1.0.1"
+    model: "PatchWAM"
+    organization: "PatchWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 13.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "ABot-M0.5"
+    organization: "AMAP CV Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 40.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "ABot-M0.5"
+    organization: "AMAP CV Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 75.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "ABot-M0.5"
+    organization: "AMAP CV Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 37.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "ABot-M0.5"
+    organization: "AMAP CV Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 3.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the TeleAI Rhodes team; RoboCasa 1.0.1"
+    model: "PRTS"
+    organization: "TeleAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 39.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TeleAI"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the TeleAI Rhodes team; RoboCasa 1.0.1"
+    model: "PRTS"
+    organization: "TeleAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 66.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TeleAI"
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the TeleAI Rhodes team; RoboCasa 1.0.1"
+    model: "PRTS"
+    organization: "TeleAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 30.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TeleAI"
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the TeleAI Rhodes team; RoboCasa 1.0.1"
+    model: "PRTS"
+    organization: "TeleAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 18.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TeleAI"
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "RLDX-1"
+    organization: "RLWRLD"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 36.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "RLDX-1"
+    organization: "RLWRLD"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 67.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "RLDX-1"
+    organization: "RLWRLD"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 27.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "RLDX-1"
+    organization: "RLWRLD"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 8.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 35.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 66.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 26.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 9.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.7 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 29.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.7 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 65.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.7 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 13.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.7 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 6.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: Claude Opus 5.5 at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 28.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: Claude Opus 5.5 at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 33.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: Claude Opus 5.5 at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 25.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: Claude Opus 5.5 at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 24.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; re-evaluated by the RoboCasa team with the 1.5x longer horizon; RoboCasa 1.0.1"
+    model: "GR00T N1.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 23.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; re-evaluated by the RoboCasa team with the 1.5x longer horizon; RoboCasa 1.0.1"
+    model: "GR00T N1.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 50.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; re-evaluated by the RoboCasa team with the 1.5x longer horizon; RoboCasa 1.0.1"
+    model: "GR00T N1.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 14.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; re-evaluated by the RoboCasa team with the 1.5x longer horizon; RoboCasa 1.0.1"
+    model: "GR00T N1.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 2.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: a GR00T-N1.5 fine-tune proposes four action candidates and a frozen world model with a reward head selects one; 50 episodes per task; RoboCasa 1.0.1"
+    model: "LY-GWM-RoboCasa"
+    organization: "SEIN-LYGWM"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 23.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: a GR00T-N1.5 fine-tune proposes four action candidates and a frozen world model with a reward head selects one; 50 episodes per task; RoboCasa 1.0.1"
+    model: "LY-GWM-RoboCasa"
+    organization: "SEIN-LYGWM"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 48.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: a GR00T-N1.5 fine-tune proposes four action candidates and a frozen world model with a reward head selects one; 50 episodes per task; RoboCasa 1.0.1"
+    model: "LY-GWM-RoboCasa"
+    organization: "SEIN-LYGWM"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 16.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: a GR00T-N1.5 fine-tune proposes four action candidates and a frozen world model with a reward head selects one; 50 episodes per task; RoboCasa 1.0.1"
+    model: "LY-GWM-RoboCasa"
+    organization: "SEIN-LYGWM"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 3.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.6 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 21.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.6 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 51.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.6 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 9.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.6 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 1.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GigaWorld-Policy 0.1"
+    organization: "GigaAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 20.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GigaWorld-Policy 0.1"
+    organization: "GigaAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 44.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GigaWorld-Policy 0.1"
+    organization: "GigaAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 11.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GigaWorld-Policy 0.1"
+    organization: "GigaAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 2.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 16.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 39.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 7.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 1.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 14.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 34.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 6.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 1.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "Diffusion Policy (RoboCasa Team, trained on Human300)"
+    organization: "Cheng Chi et al."
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 6.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "Diffusion Policy (RoboCasa Team, trained on Human300)"
+    organization: "Cheng Chi et al."
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 15.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "Diffusion Policy (RoboCasa Team, trained on Human300)"
+    organization: "Cheng Chi et al."
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 0.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "Diffusion Policy (RoboCasa Team, trained on Human300)"
+    organization: "Cheng Chi et al."
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 1.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
