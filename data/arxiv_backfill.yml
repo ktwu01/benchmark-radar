@@ -1,7 +1,10 @@
-# arXiv papers the daily collection can never deliver: the category feed only
-# announces new submissions, so a paper posted before collection began is never
-# seen (#585). Each row enters the corpus once, as a paper discovered that day,
-# not released that day, so it stays out of Latest releases and the daily cards.
+# arXiv papers the daily collection missed and cannot be relied on to deliver.
+# The category feed announces new submissions and later revisions, so a paper
+# posted before collection began is not seen (#585) unless its authors revise
+# it. A paper whose title and abstract match no rss_keywords phrase is filtered
+# out each time it is announced (#592). Each row enters the corpus once, as a
+# paper discovered that day, not released that day, so it stays out of Latest
+# releases and the daily cards.
 #
 # Before adding a row, open https://arxiv.org/abs/<id> and copy the title, the
 # submission date (published_at) and the date of the latest version
@@ -37,3 +40,13 @@ records:
       We evaluate prompts varying in language and geographic cues across 960
       social scenarios and six T2I configurations.
     requested_in: https://github.com/ktwu01/benchmark-radar/issues/1723
+  - id: "2608.22295"
+    url: https://arxiv.org/abs/2608.22295
+    title: "LLM Evaluation on Unseen Questions: Contextual Multidimensional IRT Model"
+    published_at: "2026-08-23"
+    updated_at: "2026-08-23"
+    abstract_excerpt: >-
+      In this paper, we study a model-based evaluation framework that combines
+      multidimensional item response theory model with question contexts to
+      predict LLM performance on unseen questions.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/592
