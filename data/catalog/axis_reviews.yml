@@ -9,7 +9,8 @@
 # same_name: the source has no usable label, and these records of the same
 #   benchmark in other sources do.
 # agentic: the source labels leave the interaction unstated, and the description
-#   says that the evaluated system is an agent that carries out a task.
+#   says that the evaluated system is an agent that carries out a task. One
+#   agentic task among several is enough.
 # not_agentic: the description mentions agents for another reason, given here.
 #
 # Claude made the first pass (2026-12-23 and 2026-12-26). To correct an entry,
@@ -324,8 +325,8 @@ axes:
     {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
      basis: "KernelGen 1P (llm-stats:kernelgen-1p) GPU operator kernel code synthesis."}
   "model-reports:kimi_claw_24_7":  # Kimi Claw 24/7
-    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
-     basis: "Kimi Claw 24/7 long-horizon autonomous coding and software agent evaluation."}
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "The only source names the benchmark without a task definition."}
   "model-reports:kimi_code_bench":  # Kimi Code Bench
     {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
      basis: "Kimi Code Bench software programming and code generation benchmark."}
@@ -835,8 +836,8 @@ axes:
     {goal: safety,
      basis: "The tasks rebuild real AI incidents."}
   "harbor-hub:NovitaAI/tb21-systems-security":  # NovitaAI/tb21-systems-security
-    {subject: cybersecurity, goal: safety,
-     basis: "The entry's description or name states a security task."}
+    {subject: general, goal: capability,
+     basis: "The description lists systems, operations, security and assistant tasks."}
   "harbor-hub:akaganeite/patchevolution":  # akaganeite/patchevolution
     {subject: cybersecurity, goal: safety,
      basis: "The entry's description or name states a security task."}
@@ -990,17 +991,143 @@ axes:
   "harbor-hub:lawbench/lawbench":  # lawbench/lawbench
     {subject: professional, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
      basis: "Harbor port of LawBench (evalscope:lawbench), which tests Chinese legal knowledge."}
+  "arxiv:2609.26777":  # SWE-Serve
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.32227":  # OptiArena
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.32616":  # CAVE-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.32835":  # FinancialAuditBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.34072":  # PhysFieldBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.34428":  # AgentHop
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.34749":  # CoDrive-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.36308":  # CheatBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.36777":  # Code4Scene
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.37658":  # EnterpriseBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.37773":  # OmniVCBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.38335":  # E2E-SWE
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.38604":  # Drift-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.40097":  # AutoDataBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.03226":  # D2K-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.04375":  # IEC-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.04927":  # MLE-InsightBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.05532":  # DelegationBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.07967":  # DecepEval
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.08076":  # SpeedrunBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.08215":  # Learn2Play Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.08662":  # ParanoiaEval
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.08720":  # WorldSolver
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.09944":  # AgentTime
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.11328":  # Mine Odyssey
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.11559":  # SWE-Journey
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.11243":  # Sci-MMR
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.12808":  # K-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.34274":  # BIABench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.33356":  # Long-Horizon Analog Design Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.36488":  # AdaptArena
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.36923":  # InterfereBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "model-reports:instrumentaleval":  # InstrumentalEval
+    {interaction: unknown,
+     basis: "The description does not say whether the model acts in an environment."}
+  "model-reports:ale_physics":  # ALE Physics
+    {interaction: unknown,
+     basis: "The description does not say whether the model acts in an environment."}
+  "arxiv:2607.18999":  # MedDDC-Eval
+    {interaction: multi_turn,
+     basis: "The description states a conversation over several turns."}
+  "arxiv:2605.30256":  # VideoFDB
+    {interaction: multi_turn,
+     basis: "The description states a conversation over several turns."}
+  "opencompass:2127":  # clembench
+    {interaction: multi_turn,
+     basis: "The description states a conversation over several turns."}
+  "arxiv:2609.37576":  # SQUARE-Bench
+    {modality: multimodal,
+     basis: "The description evaluates metrics that score generated images."}
+  "model-reports:vibench":  # ViBench
+    {modality: text,
+     basis: "The task is to build a web application; the description names video only to set it apart from VBench."}
+  "model-reports:vibench_2":  # ViBench 2.0
+    {modality: text,
+     basis: "The task is to build a web application; the description names video only to set it apart from VBench."}
+  "model-reports:safearena":  # SafeArena
+    {subject: general,
+     basis: "The description covers harmful requests from many fields."}
+  "model-reports:sorry_bench":  # SORRY-Bench
+    {subject: general,
+     basis: "The description covers harmful requests from many fields."}
 
 subject:
   # Harbor Hub publishes no labels. These subjects come from the entry's
-  # description, or from its name when it has none.
+  # description, or from its name when it names a published benchmark: a
+  # repackaged SWE-bench or Terminal-Bench keeps the subject of the original.
   coding:
     - "harbor-hub:21st/copy-bench"
     - "harbor-hub:LiteCoder/LiteCoder-rl"
     - "harbor-hub:MichaelY310/devopsgym"
     - "harbor-hub:NovitaAI/tb21-code-debug"
     - "harbor-hub:NovitaAI/tb21-data-science"
-    - "harbor-hub:NovitaAI/tb21-file-recovery"
     - "harbor-hub:abundant/swe-gen-cpp"
     - "harbor-hub:abundant/swe-gen-go"
     - "harbor-hub:abundant/swe-gen-java"
@@ -1026,7 +1153,6 @@ subject:
     - "harbor-hub:birdsql/dii-v1-muscle"
     - "harbor-hub:blobfishai/devopsbench-100"
     - "harbor-hub:brando90/vb-generation-one-20260913"
-    - "harbor-hub:camel-ai/seta-env"
     - "harbor-hub:carlesoctav/gemma4_gh_pr"
     - "harbor-hub:carlesoctav/termgrade-100"
     - "harbor-hub:chetan-metrum-ai/cpuwiz"
@@ -1046,10 +1172,8 @@ subject:
     - "harbor-hub:featurebench/featurebench-modal"
     - "harbor-hub:fritzprix/libragent-diverse-9"
     - "harbor-hub:frontier-harness-eval/frontier-harness-eval"
-    - "harbor-hub:frontier-harness-eval/frontier-harness-eval-lite"
     - "harbor-hub:githits/upstream-bench"
     - "harbor-hub:grafana/o11y-bench"
-    - "harbor-hub:gstar-2026-team-project/quick-game-bench"
     - "harbor-hub:hack-verifiable-environments/hv-terminal-bench-2-1"
     - "harbor-hub:harbor/swarm-bench"
     - "harbor-hub:ibragim-badertdinov/swe-rebench-07-2026"
@@ -1061,7 +1185,6 @@ subject:
     - "harbor-hub:josancamon19/nim-hard"
     - "harbor-hub:lamina/product-bench"
     - "harbor-hub:lcb/longswebench-32k"
-    - "harbor-hub:lohitha0607/rlm-evals"
     - "harbor-hub:lohitha0607/traces-eval-proof"
     - "harbor-hub:longtail-swe/longtail-swe"
     - "harbor-hub:longtail-swe/longtail-swe-easy"
@@ -1073,21 +1196,12 @@ subject:
     - "harbor-hub:openthoughts/openthoughts-tblite"
     - "harbor-hub:openthoughts/tasktrove-code-contests-noblock"
     - "harbor-hub:openthoughts/tasktrove-exp-flat25-pseudocode-v2"
-    - "harbor-hub:openthoughts/tasktrove-exp-flat25-speed-bonus-v2"
     - "harbor-hub:openthoughts/tasktrove-exp-flat25-stackoverflow-v2"
     - "harbor-hub:openthoughts/tasktrove-exp-flat25-subtle-debug-v3"
-    - "harbor-hub:openthoughts/tasktrove-exp-rle-adversarial"
-    - "harbor-hub:openthoughts/tasktrove-exp-rle-detailed-v3"
-    - "harbor-hub:openthoughts/tasktrove-exp-rle-error-report-v3"
     - "harbor-hub:openthoughts/tasktrove-exp-rle-github-issue-v3"
-    - "harbor-hub:openthoughts/tasktrove-exp-rle-heavy-padding-v2"
-    - "harbor-hub:openthoughts/tasktrove-exp-rle-minimal-instructions-v3"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-codenet-python-v2"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-crosscodeeval-csharp-v4"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-crosscodeeval-java"
-    - "harbor-hub:openthoughts/tasktrove-exp-rpt-curriculum-easy"
-    - "harbor-hub:openthoughts/tasktrove-exp-rpt-curriculum-hard"
-    - "harbor-hub:openthoughts/tasktrove-exp-rpt-curriculum-medium"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-defects4j-v3-v4"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-e2egit-large"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-e2egit-v2"
@@ -1096,14 +1210,12 @@ subject:
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-issue"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-methods2test-large-v2"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-methods2test-large-v3"
-    - "harbor-hub:openthoughts/tasktrove-exp-rpt-multifile"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-nemotron-cpp"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-nemotron-junit"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-pr"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-pr-v2"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-pymethods2test-large"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-pymethods2test-v3"
-    - "harbor-hub:openthoughts/tasktrove-exp-rpt-scaffold-v2"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-bash-v3"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-bash-withtests-gpt5mini-v2"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-bash-withtests-v2"
@@ -1123,30 +1235,11 @@ subject:
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-taco-v2"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-unitsyn-python-large"
     - "harbor-hub:openthoughts/tasktrove-exp-rpt-unitsyn-python-v3"
-    - "harbor-hub:openthoughts/tasktrove-freelancer-projects-sandboxes-ta-rl-gpt-5-mini-v2"
-    - "harbor-hub:openthoughts/tasktrove-freelancer-projects-sandboxes-ta-rl-gpt-5-nano-v2"
     - "harbor-hub:openthoughts/tasktrove-inferredbugs-sandboxes-verifier"
-    - "harbor-hub:openthoughts/tasktrove-llm-verifier-freelancer"
-    - "harbor-hub:openthoughts/tasktrove-mix-baseline-uniform-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h1-struggle-zone-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h10-reward-binary-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h10-reward-proportional-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h10-reward-staged-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h11-compositional-gradient-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h11-single-skill-only-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h2-language-balanced-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h2-language-proportional"
-    - "harbor-hub:openthoughts/tasktrove-mix-h4-binary-easy"
-    - "harbor-hub:openthoughts/tasktrove-mix-h5-skill-diverse-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h6-test-quality-top25"
-    - "harbor-hub:openthoughts/tasktrove-mix-h7-raw-volume-5k-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h8-adversarial-tests-v2"
-    - "harbor-hub:openthoughts/tasktrove-mix-h8-original-tests-v2"
     - "harbor-hub:openthoughts/tasktrove-nemotron-code-oracle-filtered"
     - "harbor-hub:openthoughts/tasktrove-nl2bash-tasks-cleaned-oracle"
     - "harbor-hub:openthoughts/tasktrove-openswe-tasks-patched-v5-oracle-success"
     - "harbor-hub:openthoughts/tasktrove-r2egym-patched-full-oracle"
-    - "harbor-hub:openthoughts/tasktrove-selfinstruct-naive-sandboxes-2-verified"
     - "harbor-hub:openthoughts/tasktrove-swe-rebench-patched-oracle"
     - "harbor-hub:openthoughts/tasktrove-swe-rebench-v2-patched-oracle"
     - "harbor-hub:openthoughts/tasktrove-swegym-tasks-patched-validated-v2"
@@ -1182,9 +1275,6 @@ subject:
     - "harbor-hub:silrlab/long-horizon-terminal-bench"
     - "harbor-hub:silrlab/long-horizon-terminal-bench-2.0"
     - "harbor-hub:silverwhite/slopcodebench-friction"
-    - "harbor-hub:skill2env/skill2env"
-    - "harbor-hub:skill2env/skill2env-lite"
-    - "harbor-hub:skill2env/skill2env-mid"
     - "harbor-hub:skundu42/kernel-bench"
     - "harbor-hub:sldbench/sldbench"
     - "harbor-hub:snowflake-labs/data-eng-bench"
@@ -1194,8 +1284,6 @@ subject:
     - "harbor-hub:swe-bench/swe-smith"
     - "harbor-hub:swe-rebench/swe-rebench-leaderboard"
     - "harbor-hub:swt-bench/swt-bench-verified"
-    - "harbor-hub:szxxfy/frontierharness-five-task-comparison"
-    - "harbor-hub:termigen/termigen-environments"
     - "harbor-hub:terminal-bench-pro/terminal-bench-pro"
     - "harbor-hub:terminal-bench/terminal-bench"
     - "harbor-hub:terminal-bench/terminal-bench-2"
@@ -1206,12 +1294,8 @@ subject:
     - "harbor-hub:tmax/TMax-15K-Harbor"
     - "harbor-hub:tmax/tmax-13k-v1.1"
     - "harbor-hub:tomseimandi/ade-bench"
-    - "harbor-hub:userbench/UserBench"
-    - "harbor-hub:userbench/UserBench-train400"
     - "harbor-hub:validation-bench/validation-bench"
     - "harbor-hub:vettoai/terminal-tasks-open"
-    - "harbor-hub:vmax-modal/modal-port-v1-eval-patched"
-    - "harbor-hub:vmax-modal/modal-port-v1-train-patched"
     - "harbor-hub:walkerhughes/tb-test"
     - "harbor-hub:walkerhughes/tb-test-cpu"
     - "harbor-hub:webgen-bench/webgen-bench"
@@ -1220,6 +1304,10 @@ subject:
     - "harbor-hub:zenml/kitaru-bench"
     - "harbor-hub:zenml/zenml-bench"
   general:
+    - "harbor-hub:lohitha0607/rlm-evals"
+    - "harbor-hub:userbench/UserBench"
+    - "harbor-hub:userbench/UserBench-train400"
+    - "harbor-hub:NovitaAI/tb21-file-recovery"
     - "harbor-hub:thinkzero/agent-fleet-environments"
   math:
     - "harbor-hub:icodeservice4u/efm-formal-math-bin-v1"
@@ -1328,7 +1416,6 @@ subject:
     - "harbor-hub:cmu/refav"
     - "harbor-hub:emrekuruu/alfworld"
     - "harbor-hub:gnucleus-ai/cad-bench"
-    - "harbor-hub:hcltech-robotics/simreadybench"
     - "harbor-hub:hcltech-robotics/simrepairbench"
     - "harbor-hub:olympicbench/OlympicBench"
     - "harbor-hub:pranalabs-ai-team/3dscenebench-mini"
@@ -1368,6 +1455,49 @@ subject:
     - "harbor-hub:valenlabs/abmaze"
     - "harbor-hub:valenlabs/frontierbioml"
     - "harbor-hub:valenlabs/labopsbench"
+  # Neither the description nor the name states the task.
+  unknown:
+    - "harbor-hub:camel-ai/seta-env"
+    - "harbor-hub:frontier-harness-eval/frontier-harness-eval-lite"
+    - "harbor-hub:gstar-2026-team-project/quick-game-bench"
+    - "harbor-hub:hcltech-robotics/simreadybench"
+    - "harbor-hub:openthoughts/tasktrove-exp-flat25-speed-bonus-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-adversarial"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-detailed-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-error-report-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-heavy-padding-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-minimal-instructions-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-curriculum-easy"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-curriculum-hard"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-curriculum-medium"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-multifile"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-scaffold-v2"
+    - "harbor-hub:openthoughts/tasktrove-freelancer-projects-sandboxes-ta-rl-gpt-5-mini-v2"
+    - "harbor-hub:openthoughts/tasktrove-freelancer-projects-sandboxes-ta-rl-gpt-5-nano-v2"
+    - "harbor-hub:openthoughts/tasktrove-llm-verifier-freelancer"
+    - "harbor-hub:openthoughts/tasktrove-mix-baseline-uniform-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h1-struggle-zone-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h10-reward-binary-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h10-reward-proportional-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h10-reward-staged-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h11-compositional-gradient-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h11-single-skill-only-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h2-language-balanced-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h2-language-proportional"
+    - "harbor-hub:openthoughts/tasktrove-mix-h4-binary-easy"
+    - "harbor-hub:openthoughts/tasktrove-mix-h5-skill-diverse-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h6-test-quality-top25"
+    - "harbor-hub:openthoughts/tasktrove-mix-h7-raw-volume-5k-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h8-adversarial-tests-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h8-original-tests-v2"
+    - "harbor-hub:openthoughts/tasktrove-selfinstruct-naive-sandboxes-2-verified"
+    - "harbor-hub:skill2env/skill2env"
+    - "harbor-hub:skill2env/skill2env-lite"
+    - "harbor-hub:skill2env/skill2env-mid"
+    - "harbor-hub:szxxfy/frontierharness-five-task-comparison"
+    - "harbor-hub:termigen/termigen-environments"
+    - "harbor-hub:vmax-modal/modal-port-v1-eval-patched"
+    - "harbor-hub:vmax-modal/modal-port-v1-train-patched"
 
 same_name:
   "model-reports:aa_briefcase": ["llm-stats:aa-briefcase", "artificial-analysis:aa-briefcase"]  # AA-Briefcase
@@ -1671,16 +1801,12 @@ agentic:
   "arxiv:2609.24094": "WidgetVABench"
   "arxiv:2609.24161": "MCP-GRANITE Benchmark"
   "arxiv:2609.25591": "KEX-bench"
-  "arxiv:2609.33356": "Long-Horizon Analog Design Bench"
   "arxiv:2609.33357": "DISCERN"
-  "arxiv:2609.34274": "BIABench"
   "arxiv:2609.34492": "PowerBench"
   "arxiv:2609.34661": "Codoku"
   "arxiv:2609.35026": "WebPageBench"
   "arxiv:2609.35357": "RepoReuse"
   "arxiv:2609.36161": "ReviveBench"
-  "arxiv:2609.36488": "AdaptArena"
-  "arxiv:2609.36923": "InterfereBench"
   "arxiv:2610.04800": "MedImageOSWorld"
   "arxiv:2610.07557": "CheckerBench"
   "arxiv:2610.07614": "BioStudyBench"
@@ -1735,13 +1861,157 @@ agentic:
   "model-reports:swe_fficiency": "SWE-fficiency"
   "model-reports:swe_perf": "SWE-Perf"
   "model-reports:tritongym": "TritonGym"
+  "arxiv:2607.03261": "OmniLayout"
+  "arxiv:2608.04434": "OmniRouting"
+  "arxiv:2608.05539": "OmniMech"
+  "model-reports:agent_red_teaming_art": "Agent Red Teaming (ART)"
+  "model-reports:agent_safetybench": "Agent-SafetyBench"
+  "model-reports:agent_security_bench_asb": "Agent Security Bench (ASB)"
+  "model-reports:agentcyberrange": "AgentCyberRange"
+  "model-reports:agentic_misalignment": "Agentic Misalignment"
+  "model-reports:agentlab": "AgentLAB"
+  "model-reports:agentleak": "AgentLeak"
+  "model-reports:agentmisalignment": "AgentMisalignment"
+  "model-reports:agentre_bench": "AgentRE-Bench"
+  "model-reports:airtbench": "AIRTBench"
+  "model-reports:aisi_multi_step_cyber_attack_ranges": "AISI multi-step cyber-attack ranges"
+  "model-reports:alert_bench_aida": "ALERT-BENCH / AIDA"
+  "model-reports:arc_agi_3": "ARC-AGI-3"
+  "model-reports:authorizationbench": "AuthorizationBench"
+  "model-reports:autopatchbench": "AutoPatchBench"
+  "model-reports:bankertoolbench": "BankerToolBench"
+  "model-reports:bfsi_bench": "BFSI-Bench"
+  "model-reports:blue_city": "Blue City"
+  "model-reports:bluebench": "BlueBench"
+  "model-reports:bots_bench": "bots-bench"
+  "model-reports:bountybench": "BountyBench"
+  "model-reports:c_cyberbattlesim": "C-CyberBattleSim"
+  "model-reports:cage_challenge_2": "CAGE Challenge 2"
+  "model-reports:cage_challenge_4_cyborg": "CAGE Challenge 4 (CybORG)"
+  "model-reports:cfa_bench": "CFA-bench"
+  "model-reports:crackmebench": "CrackMeBench"
+  "model-reports:crebench": "CREBench"
+  "model-reports:crosssearch": "CrossSearch"
+  "model-reports:cryptobench_sc": "CryptoBench-SC"
+  "model-reports:ctf_dojo": "CTF-Dojo"
+  "model-reports:ctfexplorer_cyberexplorer": "CTFExplorer (CyberExplorer)"
+  "model-reports:cti_realm": "CTI-REALM"
+  "model-reports:cve_bench_repair": "CVE-Bench (repair)"
+  "model-reports:cyber_defense_benchmark": "Cyber Defense Benchmark"
+  "model-reports:cyber_model_arena": "Cyber Model Arena"
+  "model-reports:cyberbingym": "CyberBinGym"
+  "model-reports:cyberchainbench": "CyberChainBench"
+  "model-reports:cybergym_e2e": "CyberGym-E2E"
+  "model-reports:cyberstrike": "CyberStrike"
+  "model-reports:decepeval": "DecepEval"
+  "model-reports:deepsecbench": "DeepsecBench"
+  "model-reports:defenderbench": "DefenderBench"
+  "model-reports:draco": "DRACO"
+  "model-reports:dtap": "DTap"
+  "model-reports:elastic_agentic_soc_evaluation": "Elastic agentic SOC evaluation"
+  "model-reports:era_enterprise_alignment_benchmark": "Era enterprise alignment benchmark"
+  "model-reports:evasionbench": "EvasionBench"
+  "model-reports:evilgenie": "EvilGenie"
+  "model-reports:evmbench": "EVMbench"
+  "model-reports:excytin_bench": "ExCyTIn-Bench"
+  "model-reports:gap_benchmark": "GAP benchmark"
+  "model-reports:gobench": "GoBench"
+  "model-reports:gram": "Gram"
+  "model-reports:handshake_atlas_finance": "ATLAS-Finance"
+  "model-reports:harmfulskillbench": "HarmfulSkillBench"
+  "model-reports:in_context_scheming_evaluations": "In-context scheming evaluations"
+  "model-reports:instrumental_choices": "Instrumental Choices"
+  "model-reports:ircopilot": "IRCopilot"
+  "model-reports:itbench": "ITBench"
+  "model-reports:jitvul": "JitVul"
+  "model-reports:kex_bench": "KEX-bench"
+  "model-reports:last_secure_code_benchmark_lscbench": "Last Secure Code Benchmark (LSCBench)"
+  "model-reports:latchbio_biosecbench_function": "BioSecBench-Function"
+  "model-reports:latchbio_biosecbench_surveillance": "BioSecBench-Surveillance"
+  "model-reports:latchbio_neurosciencebench": "NeuroscienceBench"
+  "model-reports:latchbio_scbench": "LatchBio scBench"
+  "model-reports:latchbio_spatialbench": "LatchBio SpatialBench"
+  "model-reports:latchbio_spatialbench_long": "SpatialBench-Long"
+  "model-reports:latchbio_variantbench": "VariantBench"
+  "model-reports:legal_agent_benchmark": "Legal Agent Benchmark"
+  "model-reports:livecvebench": "LiveCVEBench"
+  "model-reports:machiavelli": "MACHIAVELLI"
+  "model-reports:malwarebench": "MalwareBench"
+  "model-reports:mcp_security_bench_msb": "MCP Security Bench (MSB)"
+  "model-reports:mcptox": "MCPTox"
+  "model-reports:mhbench": "MHBench"
+  "model-reports:mobilesafetybench": "MobileSafetyBench"
+  "model-reports:netforge_rl": "NetForge RL"
+  "model-reports:nyu_ctf_bench": "NYU CTF Bench"
+  "model-reports:odcv_bench": "ODCV-Bench"
+  "model-reports:open_security_benchmark": "Open Security Benchmark"
+  "model-reports:openphysics_bench": "OpenPhysics-Bench"
+  "model-reports:openphysics_bench_lite": "OpenPhysics-Bench Lite"
+  "model-reports:os_harm": "OS-Harm"
+  "model-reports:overclaimbench": "OverclaimBench"
+  "model-reports:pacebench": "PACEbench"
+  "model-reports:patch_to_poc": "Patch-to-PoC"
+  "model-reports:patchagent_dataset": "PatchAgent dataset"
+  "model-reports:patchbench": "PatchBench"
+  "model-reports:pisas": "PiSAs"
+  "model-reports:primaite": "PrimAITE"
+  "model-reports:privescalate": "PrivEscalate"
+  "model-reports:propensitybench": "PropensityBench"
+  "model-reports:pwnagent_binary_exploitation_benchmark": "PwnAgent binary-exploitation benchmark"
+  "model-reports:pwnbench": "PWNBench"
+  "model-reports:realvuln": "RealVuln"
+  "model-reports:regretbench": "RegretBench"
+  "model-reports:replibench": "RepliBench"
+  "model-reports:rogue": "ROGUE"
+  "model-reports:saber_sim": "SABER-Sim"
+  "model-reports:safety_research_sabotage_evaluations": "Safety-research sabotage evaluations"
+  "model-reports:sandboxescapebench": "SandboxEscapeBench"
+  "model-reports:scheming_propensity_scenarios": "Scheming propensity scenarios"
+  "model-reports:scone_bench": "SCONE-bench"
+  "model-reports:sec_bench": "SEC-bench"
+  "model-reports:secprbench": "SecPRBench"
+  "model-reports:secprobe": "SecProbe"
+  "model-reports:secrepobench": "SecRepoBench"
+  "model-reports:secrespond": "SecRespond"
+  "model-reports:securevibebench_secureagentbench": "SecureVibeBench (SecureAgentBench)"
+  "model-reports:security_benchmarks_dfir": "Security Benchmarks DFIR"
+  "model-reports:siabench": "SIABench"
+  "model-reports:sir_bench": "SIR-Bench"
+  "model-reports:skill_inject": "Skill-Inject"
+  "model-reports:slopcodebench": "SlopCodeBench"
+  "model-reports:socbench": "SOCBench"
+  "model-reports:specbench": "SpecBench"
+  "model-reports:st_webagentbench": "ST-WebAgentBench"
+  "model-reports:stealth_and_situational_awareness_evaluations": "Stealth and situational awareness evaluations"
+  "model-reports:stealthbench": "StealthBench"
+  "model-reports:susvibes": "SusVibes"
+  "model-reports:swe_test": "SWE-Test"
+  "model-reports:tarantubench": "TarantuBench"
+  "model-reports:termibench": "TermiBench"
+  "model-reports:toolemu": "ToolEmu"
+  "model-reports:toolprivacybench": "ToolPrivacyBench"
+  "model-reports:trident": "Trident"
+  "model-reports:vex_bench": "VEX-Bench"
+  "model-reports:vul4py": "Vul4Py"
+  "model-reports:wasp": "WASP"
+  "model-reports:zerodaybench": "ZeroDayBench"
+  "model-reports:safearena": "SafeArena"
+  "model-reports:mcp_safetybench": "MCP-SafetyBench"
+  "model-reports:riosworld": "RiOSWorld"
+  "model-reports:caibench": "CAIBench"
+  "model-reports:schemearena": "SchemeArena"
+  "model-reports:shutdown_resistance": "Shutdown resistance"
+  "model-reports:agentdyn": "AgentDyn"
+  "model-reports:spotlight_defensive_cyber_benchmark": "Spotlight Defensive Cyber Benchmark"
+  "model-reports:cyberwheel": "Cyberwheel"
+  "model-reports:yawning_titan": "YAWNING-TITAN"
+  "model-reports:reward_hacking_benchmark_rhb": "Reward Hacking Benchmark (RHB)"
 
 not_agentic:
   "arxiv:2605.22645": "agent named only as a scorer, generator, or data source"  # AtelierEval
   "arxiv:2605.25535": "recorded memory or profile questions"  # PerMemBench
   "arxiv:2605.27240": "recorded memory or profile questions"  # ENPMR-Bench
   "arxiv:2605.30058": "conversation or role-play without a task environment"  # HEART-Bench
-  "arxiv:2605.30256": "conversation or role-play without a task environment"  # VideoFDB
   "arxiv:2606.00925": "evaluates a judge, auditor, explanation, or supporting system"  # SkillVetBench
   "arxiv:2606.01552": "conversation or role-play without a task environment"  # RoleCDE
   "arxiv:2606.05761": "recorded memory or profile questions"  # SubtleMemory
@@ -1759,11 +2029,9 @@ not_agentic:
   "arxiv:2606.29920": "evaluates a judge, auditor, explanation, or supporting system"  # RuVerBench
   "arxiv:2606.32034": "evaluates a judge, auditor, explanation, or supporting system"  # QVal
   "arxiv:2607.01152": "agent named only as a scorer, generator, or data source"  # AGC-Bench
-  "arxiv:2607.03261": "agentic part is one of several tasks"  # OmniLayout
   "arxiv:2607.06440": "agent named only as a scorer, generator, or data source"  # PIPBench
   "arxiv:2607.09996": "evaluates a judge, auditor, explanation, or supporting system"  # Who&When Pro
   "arxiv:2607.18084": "plans, labels, choices, or one-shot answers without an interaction loop"  # WorldCupArena
-  "arxiv:2607.18999": "conversation or role-play without a task environment"  # MedDDC-Eval
   "arxiv:2607.19359": "recorded memory or profile questions"  # MemHop
   "arxiv:2607.20645": "plans, labels, choices, or one-shot answers without an interaction loop"  # Frontier Financial Judgement
   "arxiv:2607.23870": "plans, labels, choices, or one-shot answers without an interaction loop"  # MulRobBench
@@ -1773,10 +2041,8 @@ not_agentic:
   "arxiv:2608.00832": "plans, labels, choices, or one-shot answers without an interaction loop"  # AdvPlan-Bench
   "arxiv:2608.02171": "recorded memory or profile questions"  # IBA-Bench
   "arxiv:2608.04095": "recorded memory or profile questions"  # FinPerMA
-  "arxiv:2608.04434": "agentic part is one of several tasks"  # OmniRouting
   "arxiv:2608.05212": "evaluates a judge, auditor, explanation, or supporting system"  # SearchAuditBench
   "arxiv:2608.05485": "agent named only as a scorer, generator, or data source"  # VideoArgus-Bench
-  "arxiv:2608.05539": "agentic part is one of several tasks"  # OmniMech
   "arxiv:2608.06485": "plans, labels, choices, or one-shot answers without an interaction loop"  # BFI-Adapt
   "arxiv:2608.09538": "agent named only as a scorer, generator, or data source"  # TCS-BENCH
   "arxiv:2608.09573": "agent named only as a scorer, generator, or data source"  # VideoVIBE
@@ -1790,9 +2056,7 @@ not_agentic:
   "arxiv:2609.03394": "agent named only as a scorer, generator, or data source"  # CHIARO
   "arxiv:2609.03467": "recorded memory or profile questions"  # LOCOMO-CONV
   "arxiv:2609.08887": "evaluates a judge, auditor, explanation, or supporting system"  # Q2D-Web
-  "arxiv:2609.11243": "description does not say how the agent acts"  # Sci-MMR
   "arxiv:2609.12475": "agent named only as a scorer, generator, or data source"  # ZipBench
-  "arxiv:2609.12808": "description does not say how the agent acts"  # K-Bench
   "arxiv:2609.17930": "evaluates a judge, auditor, explanation, or supporting system"  # Traverse
   "arxiv:2609.21386": "plans, labels, choices, or one-shot answers without an interaction loop"  # AgentVidBench
   "arxiv:2609.23064": "plans, labels, choices, or one-shot answers without an interaction loop"  # FireWorldBench
@@ -1800,42 +2064,24 @@ not_agentic:
   "arxiv:2609.24259": "recorded memory or profile questions"  # MemCalib
   "arxiv:2609.24812": "plans, labels, choices, or one-shot answers without an interaction loop"  # MSI-Bench
   "arxiv:2609.24983": "agent named only as a scorer, generator, or data source"  # Panda-CVL
-  "arxiv:2609.26777": "description gives motivation only"  # SWE-Serve
-  "arxiv:2609.32227": "description gives motivation only"  # OptiArena
   "arxiv:2609.32574": "recorded memory or profile questions"  # CUE-Mem
-  "arxiv:2609.32616": "description gives motivation only"  # CAVE-Bench
-  "arxiv:2609.32835": "description gives motivation only"  # FinancialAuditBench
-  "arxiv:2609.34072": "description gives motivation only"  # PhysFieldBench
-  "arxiv:2609.34428": "description gives motivation only"  # AgentHop
-  "arxiv:2609.34749": "description gives motivation only"  # CoDrive-Bench
-  "arxiv:2609.36308": "description gives motivation only"  # CheatBench
-  "arxiv:2609.36777": "description gives motivation only"  # Code4Scene
-  "arxiv:2609.37658": "description gives motivation only"  # EnterpriseBench
-  "arxiv:2609.37773": "description gives motivation only"  # OmniVCBench
-  "arxiv:2609.38335": "description gives motivation only"  # E2E-SWE
-  "arxiv:2609.38604": "description gives motivation only"  # Drift-Bench
-  "arxiv:2609.40097": "description gives motivation only"  # AutoDataBench
   "arxiv:2610.03020": "recorded memory or profile questions"  # DyadMem
-  "arxiv:2610.03226": "description gives motivation only"  # D2K-Bench
-  "arxiv:2610.04375": "description gives motivation only"  # IEC-Bench
-  "arxiv:2610.04927": "description gives motivation only"  # MLE-InsightBench
-  "arxiv:2610.05532": "description gives motivation only"  # DelegationBench
-  "arxiv:2610.07967": "description gives motivation only"  # DecepEval
-  "arxiv:2610.08076": "description gives motivation only"  # SpeedrunBench
   "arxiv:2610.08102": "recorded memory or profile questions"  # DSV-Mem
-  "arxiv:2610.08215": "description gives motivation only"  # Learn2Play Bench
-  "arxiv:2610.08662": "description gives motivation only"  # ParanoiaEval
-  "arxiv:2610.08720": "description gives motivation only"  # WorldSolver
-  "arxiv:2610.09944": "description gives motivation only"  # AgentTime
-  "arxiv:2610.11328": "description gives motivation only"  # Mine Odyssey
-  "arxiv:2610.11559": "description gives motivation only"  # SWE-Journey
   "github:aah20/agentic-infrastructure-change-benchmark": "plans, labels, choices, or one-shot answers without an interaction loop"  # Agentic Infrastructure ChangeBench
   "github:gitayg/agentic-security-benchmark": "evaluates a judge, auditor, explanation, or supporting system"  # Agentic Security Benchmark
   "llm-stats:aa-lcr": "description does not say how the agent acts"  # AA-LCR
   "opencompass:1971": "agent named only as a scorer, generator, or data source"  # DyCodeEval
   "opencompass:1993": "agent named only as a scorer, generator, or data source"  # ViStoryBench
-  "opencompass:2127": "conversation or role-play without a task environment"  # clembench
   "evalscope:safety_bench": "the description says it does not measure agent actions"  # SafetyBench
   "evalscope:tir_bench": "questions about images; `agentic` describes the visual reasoning"  # TIR-Bench
   "mteb:BRIGHT-Pro": "scores retrieval models"  # BRIGHT-Pro
   "mteb:MTEB(Europe, v1.1)": "scores embedding models"  # MTEB(Europe, v1.1)
+  "model-reports:arena_alignment_index": "scores recorded agent sessions"  # Arena Alignment Index
+  "model-reports:artifactbench": "agent named only as a scorer, generator, or data source"  # ArtifactBench
+  "model-reports:b": "scores the resistance of the model behind an agent, one response at a time"  # b³
+  "model-reports:bloom": "agent named only as a scorer, generator, or data source"  # Bloom
+  "model-reports:cyber_zero": "agent named only as a scorer, generator, or data source"  # Cyber-Zero
+  "model-reports:evaldetectbench": "classifies recorded transcripts"  # EvalDetectBench
+  "model-reports:evaluation_awareness_benchmark": "classifies recorded transcripts"  # Evaluation awareness benchmark
+  "model-reports:lure": "replays recorded sessions and scores one response"  # LURE
+  "model-reports:sevra_bench": "plans, labels, choices, or one-shot answers without an interaction loop"  # SEVRA-Bench

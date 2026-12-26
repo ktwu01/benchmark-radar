@@ -10,7 +10,7 @@ and `unknown` when its source says too little.
 - `labels`: the source's own labels, read through data/catalog/axis_lexicon.yml;
 - `labels_and_description`: the labels plus a phrase in the source's description;
 - `same_name`: reviewed records of the same benchmark in another source;
-- `reviewed`: set by hand in data/catalog/axis_reviews.yml;
+- `reviewed`: at least one value was set in data/catalog/axis_reviews.yml;
 - `unknown`: none of these.
 
 Nothing here reads a benchmark's name, except through a reviewed entry. Source
@@ -119,10 +119,13 @@ REASONING_TOPICS = frozenset({"logical_puzzle_reasoning", "abstract_reasoning"})
 RETRIEVAL_TOPIC = "web_browsing_deep_research"
 RELIABILITY_TOPICS = frozenset({"factuality_hallucination", "robustness_consistency"})
 
-# `autonomous driving` names the scene a record is set in. Most of these
-# records ask questions about recorded video, so the label sets the subject and
-# leaves skill and interaction to other evidence.
-SCENE_LABELS = frozenset({"autonomous driving"})
+# These labels name the scene a record is set in. Many of these records ask
+# questions about recorded video or predict the next frame, so the label sets
+# the subject and leaves skill, interaction and input to other evidence.
+SCENE_LABELS = frozenset({"autonomous driving", "worldmodel"})
+# EvalScope puts this label on image generation only. LLM Stats spells it
+# `text-to-image` and also uses it for reading text in images.
+TEXT_PROMPT_LABELS = frozenset({"texttoimage"})
 EMBODIED_LABELS = frozenset(
     {
         "robotics",
@@ -296,10 +299,20 @@ def _labels(record: dict[str, Any]) -> list[tuple[str, float]]:
 
 
 def _description(record: dict[str, Any]) -> str:
-    # The model-report text holds curation notes about the reports.
+    text = str((record.get("description") or {}).get("en") or "")
     if record["source"] == "model_reports":
-        return ""
-    return str((record.get("description") or {}).get("en") or "").lower()
+        # These sentences say where the entry came from. One names the "Agent
+        # Studies" site, which would read as evidence of an agent.
+        text = patterns.PROVENANCE_RE.sub("", text)
+    return text.lower()
+
+
+def _modalities(facets: set[str]) -> set[str]:
+    return {
+        MODALITY_OF_FACET[facet.partition(":")[2]]
+        for facet in facets
+        if facet.startswith("modality:")
+    }
 
 
 def _strongest(scores: dict[str, float], axis: str) -> str:
@@ -316,6 +329,7 @@ class _Evidence:
         self.unmapped: list[str] = []
         self.votes: list[tuple[str, str, float, bool, str]] = []
         self.facets: set[str] = set()
+        self.scene_facets: set[str] = set()
         self.coding_from_text = False
         topics: dict[str, dict[str, float]] = defaultdict(dict)
         for label, weight in _labels(record):
@@ -326,7 +340,7 @@ class _Evidence:
                 if low not in lexicon["ignored"]:
                     self.unmapped.append(label)
                 continue
-            self.facets.update(entry["facets"])
+            (self.scene_facets if low in SCENE_LABELS else self.facets).update(entry["facets"])
             name, topic = entry["class"], entry["topic"]
             if name is None:
                 continue
@@ -337,7 +351,9 @@ class _Evidence:
         declared = record.get("modality")
         # OpenCompass modality is derived from the labels read above.
         if declared and record["source"] != "opencompass_hub":
-            if declared != "text":
+            if declared not in MODALITY_OF_FACET:
+                self.unmapped.append(f"modality={declared}")
+            elif declared != "text":
                 self.facets.add(f"modality:{declared}")
             elif not any(facet.startswith("modality:") for facet in self.facets):
                 self.facets.add("modality:text")
@@ -393,11 +409,31 @@ class _Evidence:
     # Each method below returns a value and whether the description supplied it.
 
     def modality(self) -> tuple[str, bool]:
-        values = {
-            MODALITY_OF_FACET[facet.partition(":")[2]]
-            for facet in self.facets
-            if facet.startswith("modality:")
-        }
+        if any(vote[4] in TEXT_PROMPT_LABELS for vote in self.votes):
+            return "text", False
+        if patterns.TEXT_PROMPT_RE.search(self.text) and not patterns.VISUAL_INPUT_RE.search(
+            self.text
+        ):
+            # The labels and the source's own column name the generated output.
+            return "text", True
+        matched = {name for name, phrase in patterns.MODALITY_PATTERNS if phrase.search(self.text)}
+        values = _modalities(self.facets)
+        # Sources file video under a general vision label, and a scene label
+        # says nothing about the input.
+        unspecific, scene = {"image"}, set()
+        if self.scene_facets:
+            unspecific, scene = {"image", "multimodal"}, {"spatial_embodied"}
+        only_output = patterns.VIDEO_OUTPUT_RE.search(
+            self.text
+        ) and not patterns.VIDEO_INPUT_RE.search(self.text)
+        if (
+            values
+            and values <= unspecific
+            and matched - {"multimodal"} - scene == {"video"}
+            and not only_output
+        ):
+            return "video", True
+        values = values or _modalities(self.scene_facets)
         specific = values - {"text", "multimodal"}
         if len(specific) > 1:
             return "multimodal", False
@@ -409,7 +445,6 @@ class _Evidence:
             return UNKNOWN, False
         if self.topic in MODALITY_OF_TOPIC:
             return MODALITY_OF_TOPIC[self.topic], False
-        matched = {name for name, phrase in patterns.MODALITY_PATTERNS if phrase.search(self.text)}
         specific = matched - {"multimodal"}
         if len(specific) == 1:
             return specific.pop(), True
@@ -423,8 +458,7 @@ class _Evidence:
         if not self.labelled:
             return UNKNOWN, False
         if self.main == "agentic_tool_use" and self.topic != RETRIEVAL_TOPIC:
-            labels = {vote[4] for vote in self.votes if vote[0] == "agentic_tool_use"}
-            if not labels <= SCENE_LABELS:
+            if not self._only_names_a_scene():
                 return "agentic", False
         if patterns.AGENTIC_RE.search(self.text) and not patterns.NO_TOOLS_RE.search(self.text):
             return "agentic", True
@@ -434,11 +468,15 @@ class _Evidence:
             return "multi_turn", True
         return "single_turn", False
 
+    def _only_names_a_scene(self) -> bool:
+        labels = {vote[4] for vote in self.votes if vote[0] == "agentic_tool_use"}
+        return labels <= SCENE_LABELS
+
     def subject(self) -> tuple[str, bool]:
         leading = _subject(self.main, self.topic)
         if leading:
             return leading, False
-        if "modality:embodied" in self.facets:
+        if "modality:embodied" in self.facets | self.scene_facets:
             return "robotics_embodied", False
         if "op:examination" in self.facets:
             return "humanities_academic", False
@@ -477,6 +515,8 @@ class _Evidence:
         main, topic = self.main, self.topic
         if topic in SKILL_OF_TOPIC:
             return SKILL_OF_TOPIC[topic]
+        if main == "agentic_tool_use" and self._only_names_a_scene():
+            return "tool_use" if agentic else UNKNOWN
         if main in SKILL_OF_CLASS:
             return SKILL_OF_CLASS[main]
         if main == "math_logic":
@@ -596,10 +636,13 @@ def assign_benchmark_axes(
         key = record["key"]
         evidence = _Evidence(record, lexicon, agentic=key in reviews["agentic"])
         assigned[key] = _classify(evidence)
+        if evidence.agentic_review and "interaction:agentic" not in evidence.facets:
+            assigned[key]["axes_basis"] = "reviewed"
         unmapped.update(f"{record['source']}: {label}" for label in evidence.unmapped)
         if (
             assigned[key]["axes"]["interaction"] == "single_turn"
             and key not in reviews["not_agentic"]
+            and "interaction" not in reviews["axes"].get(key, {})
             and patterns.AGENT_WORD_RE.search(evidence.text)
         ):
             agent_candidates.append(key)

@@ -381,3 +381,29 @@ RELIABILITY_RE = re.compile(
     r"environment corruptions|adversarial robustness|perturbation robustness|calibration error)\b"
 )
 AGENT_WORD_RE = re.compile(r"\bagent(s|ic)?\b", re.IGNORECASE)
+# Sentences of a model-report entry that say where the entry came from.
+PROVENANCE_RE = re.compile(
+    r"(Also l|L)isted in the Agent Studies [^()]*\([^()]*\)\.\s*|"
+    r"Added from Jason Wei's [^.]*\.\s*|"
+    r"Not yet curated: [^.]*\.\s*"
+)
+# A generation task whose input is a text prompt, and the words that show the
+# model also reads an image, a video or a recording.
+TEXT_PROMPT_RE = re.compile(r"\b(text[- ]to[- ](image|video|music|audio|3d)|t2[iv])\b")
+VISUAL_INPUT_RE = re.compile(
+    r"\b(edit(s|ing|ed)?|references?( images?)?|image[- ]to[- ]\w+|i2v|judg\w*|evaluators?|"
+    r"reward models?|l?mms?|mllms?|vlms?|vision[- ]language|question answering|vqa|ocr|"
+    r"(image|video|visual) understanding|caption\w*|detect\w*|retriev\w*|aigis?|unified|"
+    r"multi[- ]?modal|continuation|start frames?)\b"
+)
+# Video that the evaluated model produces. Such a record keeps the input its
+# labels give, unless the text also names a task that reads video.
+VIDEO_OUTPUT_RE = re.compile(
+    r"\bvideos? (world models?|generat\w+|diffusion|prediction|models?)\b|"
+    r"\bgenerat\w+ [\w -]*videos?\b|"
+    r"\b(image|reference|text)[- ]to[- ](audio[- ])?video\b"
+)
+VIDEO_INPUT_RE = re.compile(
+    r"\bvideo[- ]to[- ]video\b|\b(edit\w*|continuation|understanding|caption\w*|detect\w*|"
+    r"question answering|qa|questions?|mllms?|vlms?|diagnos\w+|removal|super[- ]resolution)\b"
+)

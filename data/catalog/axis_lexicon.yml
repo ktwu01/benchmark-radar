@@ -265,7 +265,7 @@ tokens:
   "跨语言": [language_communication, multilingual_translation, [], false]
   "文本嵌入": [language_communication, language_general, [], false]
   "强化学习": [science_research, research_engineering_ml, [], false]
-  "fea基准测试": [science_research, physics, [], false]
+  "fea基准测试": [science_research, physics, [], false]  # source label, allow-基准
   "物理保真": [science_research, physics, [], false]
   "音频语言模型": [multimodal_perception, audio_speech, ["modality:audio"], false]
   "视频评估": [multimodal_perception, video_understanding, ["modality:video"], false]
