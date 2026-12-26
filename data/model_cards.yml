@@ -3057,6 +3057,54 @@ benchmarks:
       models and VLM agents) were evaluated, and the best reaches 8.3%
       latency-aligned temporal success.
 
+  # Backfilled for #1762: published before the discovery window, so no crawl
+  # picked it up. Facts read on 2026-12-25 from arXiv 2306.03310v2 (v1
+  # submitted 2023-06-05, v2 2023-10-14), Section 4.2 and Section 5 of the
+  # PDF, and the README of https://github.com/Lifelong-Robot-Learning/LIBERO
+  # (project page https://libero-project.github.io).
+  - id: libero
+    name: LIBERO
+    aliases:
+      - LIBERO
+      - "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning"
+    domain: robotics
+    url: https://arxiv.org/abs/2306.03310
+    released: 2023-06-05
+    caveat: >-
+      130 simulated manipulation tasks in four suites: LIBERO-Spatial,
+      LIBERO-Object and LIBERO-Goal (10 tasks each) and LIBERO-100, which the
+      paper splits into LIBERO-90 for pretraining and LIBERO-Long (LIBERO-10)
+      for evaluation, with human-teleoperated demonstrations for every task.
+      The paper scores lifelong learning with forward transfer, negative
+      backward transfer and area under the success curve over three seeds,
+      while later policy papers usually report plain success rate on one or
+      more suites. A number without its suite, metric, trial count and seeds
+      is not comparable with another.
+
+  # Backfilled for #1762: published before the discovery window, so no crawl
+  # picked it up. Facts read on 2026-12-25 from arXiv 2406.02523v1 (submitted
+  # 2024-06-04, RSS 2024), Sections IV and V of the PDF, the README of
+  # https://github.com/robocasa/robocasa and https://robocasa.ai. RoboCasa365
+  # (arXiv 2603.04356) and its leaderboard are a later release with a
+  # different task set and are not this record.
+  - id: robocasa
+    name: RoboCasa
+    aliases:
+      - RoboCasa
+      - "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots"
+    domain: robotics
+    url: https://arxiv.org/abs/2406.02523
+    released: 2024-06-04
+    caveat: >-
+      100 simulated kitchen tasks: 25 atomic tasks (pick and place, opening
+      doors, pressing buttons and similar skills) and 75 composite tasks
+      written with large language models. The paper evaluates each task over
+      50 trials across five fixed scenes with unseen objects and reports
+      multi-task success on 24 atomic tasks, with separate single-task results
+      for five composite tasks. RoboCasa365 (2026) changed the task set to
+      365 tasks and its leaderboard scores 50 of them in three splits, so a
+      RoboCasa number must name the release, task subset and training data.
+
   # Requested in #1568 on behalf of Utlyze. Facts from https://workgrade.org/,
   # https://workgrade.org/results/?study=core#scores,
   # https://workgrade.org/methodology/, WorkgradeAI/workgrade-benchmarks tag
