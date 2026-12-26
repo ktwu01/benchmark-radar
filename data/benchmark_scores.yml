@@ -787,6 +787,116 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  # Benchmarks linked to their reporting cards in #1698. A card that names the
+  # metric (DeepSeek's EM, Pass@1, ACC) sets it. Where the card names none
+  # (Qwen3.5, Kimi K3), the identity stays a generic score on the printed 0-100
+  # scale rather than a metric inferred from the kind of task.
+  - benchmark_id: deepplanning
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: nova_63
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: global_piqa
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: polymath
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: we_math
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: hallusionbench
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: mmlongbench_doc
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: ai2d
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: lingoqa
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: slake
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: pmc_vqa
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: chinese_simpleqa
+    metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: corpusqa_1m
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: cmmlu
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: multiloko
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: facts_parametric
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: triviaqa
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: bbh
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: cluewsc
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: bigcodebench
+    metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: mgsm
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: cmath
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: researchrubrics
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: spreadsheetbench_2
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: saas_bench
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  # Gemma 4's card prints CoVoST as bare numbers with no metric or scale.
+  - benchmark_id: covost
+    metric: score
+    direction: higher_is_better
+    unit: points
+
 results:
   - benchmark_id: harvey_lab
     instrument: harvey_lab_mercor_1749
@@ -32718,3 +32828,338 @@ results:
     value: 7.8
     read_from: html_text
     measurement_kind: benchmark_publisher_run
+
+  # #1698: scores the cards report for the benchmarks linked to them. Rows are
+  # for the models each card is about, as elsewhere in this file: Qwen3.5-397B-A17B,
+  # DeepSeek-V4-Pro (and its base models' table), Kimi K3, and Gemma 4's E4B and
+  # E2B, the variants its card scores on CoVoST. Left out, with nothing
+  # guessed: Qwen's Hypersim, SUNRGBD and Nuscene (no metric stated), Gemma 4's
+  # CoVoST for 12B Unified (released 2026-06-03, after the card's 2026-04-02
+  # release these rows are dated by), Gemini 3.1 Pro's RE-Bench and Claude Opus
+  # 5's protein task (no number), and Kimi K3's CorpFin v2 (71.6): the card cites it from
+  # Vals AI, and a row from a model card can only record a self-report, which
+  # would credit Moonshot with Vals AI's measurement.
+  - benchmark_id: deepplanning
+    instrument: deepplanning
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 34.3
+    read_from: html_text
+  - benchmark_id: nova_63
+    instrument: nova_63
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 59.1
+    read_from: html_text
+  - benchmark_id: global_piqa
+    instrument: global_piqa
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 89.8
+    read_from: html_text
+  - benchmark_id: polymath
+    instrument: polymath
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 73.3
+    read_from: html_text
+  - benchmark_id: we_math
+    instrument: we_math
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 87.9
+    read_from: html_text
+  - benchmark_id: hallusionbench
+    instrument: hallusionbench
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 71.4
+    read_from: html_text
+  - benchmark_id: mmlongbench_doc
+    instrument: mmlongbench_doc
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 61.5
+    read_from: html_text
+  - benchmark_id: ai2d
+    instrument: ai2d_test
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 93.9
+    read_from: html_text
+  - benchmark_id: lingoqa
+    instrument: lingoqa
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 81.6
+    read_from: html_text
+  - benchmark_id: slake
+    instrument: slake
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 79.9
+    read_from: html_text
+  - benchmark_id: pmc_vqa
+    instrument: pmc_vqa
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 64.2
+    read_from: html_text
+  - benchmark_id: cmmlu
+    instrument: cmmlu
+    protocol: "base model, 5-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 90.8
+    read_from: html_text
+  - benchmark_id: cmmlu
+    instrument: cmmlu
+    protocol: "base model, 5-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 90.4
+    read_from: html_text
+  - benchmark_id: multiloko
+    instrument: multiloko
+    protocol: "base model, 5-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 51.1
+    read_from: html_text
+  - benchmark_id: multiloko
+    instrument: multiloko
+    protocol: "base model, 5-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 42.2
+    read_from: html_text
+  - benchmark_id: facts_parametric
+    instrument: facts_parametric
+    protocol: "base model, 25-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 62.6
+    read_from: html_text
+  - benchmark_id: facts_parametric
+    instrument: facts_parametric
+    protocol: "base model, 25-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 33.9
+    read_from: html_text
+  - benchmark_id: triviaqa
+    instrument: triviaqa
+    protocol: "base model, 5-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 85.6
+    read_from: html_text
+  - benchmark_id: triviaqa
+    instrument: triviaqa
+    protocol: "base model, 5-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 82.8
+    read_from: html_text
+  - benchmark_id: bbh
+    instrument: bbh
+    protocol: "base model, 3-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 87.5
+    read_from: html_text
+  - benchmark_id: bbh
+    instrument: bbh
+    protocol: "base model, 3-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 86.9
+    read_from: html_text
+  - benchmark_id: cluewsc
+    instrument: cluewsc
+    protocol: "base model, 5-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 85.2
+    read_from: html_text
+  - benchmark_id: cluewsc
+    instrument: cluewsc
+    protocol: "base model, 5-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 82.2
+    read_from: html_text
+  - benchmark_id: bigcodebench
+    instrument: bigcodebench
+    protocol: "base model, 3-shot, pass@1"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 59.2
+    read_from: html_text
+  - benchmark_id: bigcodebench
+    instrument: bigcodebench
+    protocol: "base model, 3-shot, pass@1"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 56.8
+    read_from: html_text
+  - benchmark_id: mgsm
+    instrument: mgsm
+    protocol: "base model, 8-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 84.4
+    read_from: html_text
+  - benchmark_id: mgsm
+    instrument: mgsm
+    protocol: "base model, 8-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 85.7
+    read_from: html_text
+  - benchmark_id: cmath
+    instrument: cmath
+    protocol: "base model, 3-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 90.9
+    read_from: html_text
+  - benchmark_id: cmath
+    instrument: cmath
+    protocol: "base model, 3-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 93.6
+    read_from: html_text
+  - benchmark_id: chinese_simpleqa
+    instrument: chinese_simpleqa
+    protocol: "think max, pass@1"
+    model: DeepSeek-V4-Pro
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 84.4
+    read_from: html_text
+  - benchmark_id: corpusqa_1m
+    instrument: corpusqa_1m
+    protocol: "think max"
+    model: DeepSeek-V4-Pro
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 62.0
+    read_from: html_text
+  - benchmark_id: researchrubrics
+    instrument: researchrubrics
+    protocol: "reasoning=max"
+    model: Kimi K3
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_model_card
+    reported_at: 2026-07-27
+    value: 76.2
+    read_from: html_text
+  - benchmark_id: spreadsheetbench_2
+    instrument: spreadsheetbench_2
+    protocol: "reasoning=max, Claude Code harness"
+    model: Kimi K3
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_model_card
+    reported_at: 2026-07-27
+    value: 34.8
+    read_from: html_text
+  - benchmark_id: saas_bench
+    instrument: saas_bench
+    protocol: "reasoning=max"
+    model: Kimi K3
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_model_card
+    reported_at: 2026-07-27
+    value: 60.1
+    read_from: html_text
+  - benchmark_id: covost
+    instrument: covost
+    protocol: "as reported"
+    model: Gemma 4 (E4B)
+    organization: Google
+    source_id: google_gemma_4_model_card
+    reported_at: 2026-04-02
+    value: 35.54
+    read_from: html_text
+  - benchmark_id: covost
+    instrument: covost
+    protocol: "as reported"
+    model: Gemma 4 (E2B)
+    organization: Google
+    source_id: google_gemma_4_model_card
+    reported_at: 2026-04-02
+    value: 33.47
+    read_from: html_text
