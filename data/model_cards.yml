@@ -10007,6 +10007,21 @@ benchmarks:
       set and score comparability have not been checked against the benchmark's own
       documentation; no scores are recorded.
 
+  - id: vulcanbench
+    name: "VulcanBench"
+    aliases: ["VulcanBench", "Vulcan Bench"]
+    domain: coding_agent
+    url: https://github.com/morganlinton/VulcanBench
+    released: 2026-06-11
+    caveat: >-
+      Open-source (Apache-2.0) benchmark and harness for coding agents on software
+      engineering tasks, by Morgan Linton. Hidden tests decide the score, and each run
+      keeps its trace, final patch, tokens, time and cost. It has several versioned suites
+      and also runs suites that users build from their own code, so a result needs its
+      suite, model, effort level and harness. The release date is the date the public
+      repository was created. Not yet curated: score comparability has not been checked;
+      no scores are recorded.
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI

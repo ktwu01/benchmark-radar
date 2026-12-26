@@ -4508,6 +4508,7 @@ benchmarks:
   model-reports:vlmsareblind: vlmsareblind-2
   model-reports:voicebench: voicebench
   model-reports:vul4py: vul4py-2
+  model-reports:vulcanbench: vulcanbench
   model-reports:vulnlmp: vulnlmp
   model-reports:wandr: wandr
   model-reports:wasp: wasp
