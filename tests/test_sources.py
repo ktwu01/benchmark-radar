@@ -148,7 +148,7 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
                     "id": "alpha",
                     "name": "AlphaBench",
                     "summary": "An agent benchmark.",
-                    "publishDate": "2026-07-03",
+                    "publishDate": "2026-07",
                     "updated": "2026-07-04",
                     "sources": [
                         {"title": "Paper", "url": "https://arxiv.org/abs/2607.00001"},
@@ -160,7 +160,7 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
                     "id": "gamma",
                     "name": "GammaBench",
                     "summary": "Another benchmark whose paper AlphaBench cited as an eval.",
-                    "publishDate": "2026-07-03",
+                    "publishDate": "2023",
                     "updated": "2026-07-04",
                     "sources": [{"title": "Preprint", "url": "https://arxiv.org/abs/2607.00002"}],
                     "authors": [{"name": "C. Researcher", "affiliations": ["Third U"]}],
@@ -169,7 +169,7 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
                     "id": "beta",
                     "name": "BetaBench",
                     "summary": "A second benchmark without external source URLs.",
-                    "publishDate": "2026-07-03",
+                    "publishDate": None,
                     "updated": "2026-07-04",
                     "sources": [],
                     "authors": [{"name": "B. Researcher", "affiliations": ["Other U"]}],
@@ -215,6 +215,16 @@ def test_agent_studies_discovers_benchmark_studies_and_preserves_sources(monkeyp
     beta = by_id["benchmarks:beta"]
     assert beta.url == "https://agentstudies.org/studies/benchmarks/?record=beta"
     assert beta.artifact_urls == []
+    # Without a publication date the latest activity stands in, and says so.
+    assert (beta.published_at, beta.published_basis) == (
+        datetime(2026, 7, 4, tzinfo=UTC),
+        "activity",
+    )
+    # clembench: the source gives only a year.
+    gamma = by_id["benchmarks:gamma"]
+    assert (gamma.published_basis, gamma.published_source_value) == ("activity", "2023")
+    # Only the month is known, so its first day is no publication day.
+    assert (alpha.published_basis, alpha.published_source_value) == ("month", "2026-07")
 
     # Distinct primary URLs and keeping secondary citations out of artifact_urls
     # ensure records from the same study or citing each other never collapse.

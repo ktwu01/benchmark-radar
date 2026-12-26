@@ -151,6 +151,21 @@ def exact_artifact_key(item: dict[str, Any]) -> str:
     return _exact_candidates(item)[0][1]
 
 
+def observation_identity(item: dict[str, Any]) -> str:
+    """The id that separates one source's records from each other.
+
+    It is the source's own id, except on the Hugging Face Hub: a dataset and a
+    Space can share one owner/name, so the kind in the record's own URL is kept.
+    """
+    source = str(item.get("source") or "")
+    source_id = str(item.get("source_id") or "")
+    if source == "Hugging Face":
+        return exact_artifact_key(
+            {"source": source, "source_id": source_id, "url": item.get("url")}
+        )
+    return source_id
+
+
 class ArtifactAliases:
     """Exact-identifier identity, built up one batch of records at a time.
 

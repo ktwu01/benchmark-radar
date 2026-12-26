@@ -16,7 +16,7 @@ const constants = [
   source.match(/const LIBRARY_FOLLOWED_KEY = .*;/)[0],
   source.match(/let libraryFollowedMemory = null;/)[0],
 ].join("\n");
-const names = ["signedCount", "librarySavedSlugs", "setLibrarySaved", "libraryFollowedDirections", "setLibraryFollowed", "libraryInFollowed", "libraryInDirection", "codePointCompare", "libraryCompare", "libraryMatches", "libraryRows", "libraryDirectionCounts"];
+const names = ["signedCount", "librarySavedSlugs", "setLibrarySaved", "libraryFollowedDirections", "setLibraryFollowed", "libraryInFollowed", "libraryCategoryNames", "libraryDirectionFeed", "libraryInDirection", "codePointCompare", "libraryCompare", "libraryMatches", "libraryRows", "libraryDirectionCounts"];
 const record = (slug, name, released, categories, documents = 0) => ({
   slug, key: `k:${slug}`, name, released,
   library_direction: categories ? { primary: categories[0], categories } : null,
@@ -54,6 +54,11 @@ assert.deepEqual(lib.libraryRows().map((row) => row.slug), ["b"]);
 state.libraryDirection = "unclassified";
 assert.deepEqual(lib.libraryRows().map((row) => row.slug), ["c"]);
 state.libraryDirection = "";
+
+// Only a direction of the taxonomy has a feed to link.
+state.libraryTaxonomy = { categories: [{ id: "math", name: "Math" }] };
+assert.equal(lib.libraryDirectionFeed("math"), "/feeds/directions/math.xml");
+for (const direction of ["", "unclassified", "security"]) assert.equal(lib.libraryDirectionFeed(direction), "");
 const counts = lib.libraryDirectionCounts();
 assert.equal(counts.get(""), 3);
 assert.equal(counts.get("math"), 2);

@@ -8,6 +8,9 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
 - CLI and HTTP query surfaces must call that service and return the same stable
   JSON contract. Do not add interface-specific ranking, filtering, identity
   merging, or silent network fallback.
+- `--json` prints valid UTF-8 on any system. Where stdout uses another encoding,
+  as when it is redirected to a file on Windows, characters outside ASCII are
+  written as JSON escapes.
 - Query responses must state their local data provenance and retrieval mode.
   `search`, `show`, `trace`, `recent`, and `related-work` also carry top-level
   `required_citations`. Each item names the citation key, reason, and BibTeX
@@ -96,6 +99,16 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   preferred trust tier or change the shared query ranking. A search result is a candidate, not a suitability claim. Agent query
   expansion and final relevance judgment happen in the public Skill as a small
   number of short variants and never change service-side ranking per interface.
+- `QueryService` also exposes `topic_radar` (`benchmark-radar watch` and
+  `GET /api/v1/topic-radar`) for reusable topic monitoring by Library direction
+  and optional subtopic terms (issue #1591). Catalog benchmarks and recent Radar
+  updates are returned in separate sections and never summed into one count;
+  a Radar entry reads as newly published, older but newly added, updated, or
+  without a verified date. A catalog entry cannot say when it was added, because
+  the catalog records only when its source was last collected. Saved
+  watch configurations live in the CLI user data directory and never enter
+  `QueryService`. See `docs/topic-radar.md` for setup steps and the worked
+  cybersecurity example.
 - Installed clients read the active version under the cross-platform
   `.benchmark-radar` user data directory. `init` and `sync` are the only
   consumer update paths; search must stay offline and must not hide an update

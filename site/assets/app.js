@@ -7050,6 +7050,11 @@ function libraryCategoryNames() {
   return new Map((state.libraryTaxonomy?.categories || []).map((category) => [category.id, category.name]));
 }
 
+// Only the taxonomy's directions have a feed; `dir` in the URL can be anything.
+function libraryDirectionFeed(direction) {
+  return libraryCategoryNames().has(direction) ? `/feeds/directions/${encodeURIComponent(direction)}.xml` : "";
+}
+
 function libraryInDirection(record, direction) {
   if (!direction) return true;
   if (direction === LIBRARY_UNCLASSIFIED) return !record.library_direction;
@@ -7339,6 +7344,17 @@ function renderLibrary() {
     const following = followed.has(state.libraryDirection);
     followButton.setAttribute("aria-pressed", String(following));
     followButton.textContent = following ? `★ ${t("Following")}` : `☆ ${t("Follow this direction")}`;
+  }
+  const directionFeed = byId("library-direction-feed");
+  if (directionFeed) {
+    const feed = libraryDirectionFeed(state.libraryDirection);
+    directionFeed.hidden = !feed;
+    if (feed) {
+      directionFeed.setAttribute("href", feed);
+      directionFeed.setAttribute("aria-label", `${t("RSS feed")}: ${state.libraryDirection}`);
+    } else {
+      directionFeed.removeAttribute("href");
+    }
   }
   renderLibraryDirections();
   const rows = libraryRows();

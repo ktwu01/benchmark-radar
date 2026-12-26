@@ -642,7 +642,11 @@ def _write_model_reports_catalog(tmp_path: Path, *, sync_index: bool = True) -> 
     from benchmark_radar.catalog import build_benchmark_index, write_catalog
     from benchmark_radar.catalog_evidence import attach_evidence
     from benchmark_radar.catalog_identity import IdentityIndex
-    from benchmark_radar.catalog_reports import normalize_reports
+    from benchmark_radar.catalog_reports import (
+        AGENT_STUDIES_TAGS_PATH,
+        apply_radar_identity,
+        normalize_reports,
+    )
     from benchmark_radar.catalog_shards import build_shard
     from benchmark_radar.model_cards import load_registry
 
@@ -653,6 +657,10 @@ def _write_model_reports_catalog(tmp_path: Path, *, sync_index: bool = True) -> 
         if scores_path.exists()
         else {"schema_version": 1, "benchmarks": [], "results": []},
     )
+    if (tmp_path / AGENT_STUDIES_TAGS_PATH).exists():
+        result["source_records"] = apply_radar_identity(
+            result["source_records"], tmp_path / AGENT_STUDIES_TAGS_PATH
+        )
     result["source_records"] = attach_evidence(
         result["source_records"], result["score_series"], result["score_observations"]
     )
@@ -2944,6 +2952,42 @@ def test_trace_replays_model_report_inputs_before_accepting_normalization(
         for change in _trace_stages(payload)["normalization"]["changes"]
     }
     assert field in changed
+
+
+@pytest.mark.parametrize("change", ["link", "mapping", "missing study", "missing mapping"])
+def test_trace_replays_the_reviewed_agent_studies_identity(tmp_path: Path, change: str) -> None:
+    paths = _catalog(tmp_path)
+    _identity_rules(tmp_path)
+    _model_reports_inputs(tmp_path, _TWO_SCORES)
+    folder = tmp_path / "data" / "external"
+    folder.mkdir()
+    tags_path = folder / "agent_studies_cybersecurity_tags.json"
+    study_path = folder / "study.json"
+
+    def write(url: str, registry_id: str) -> None:
+        source = {"title": "Repository", "url": url}
+        study = {"records": [{"id": "aw", "name": "Agent Workbench", "sources": [source]}]}
+        study_path.write_text(json.dumps(study), encoding="utf-8")
+        tags = {
+            "source": {"study_id": "study", "snapshot": "data/external/study.json"},
+            "records": [{"id": "aw", "registry_id": registry_id}],
+        }
+        tags_path.write_text(json.dumps(tags), encoding="utf-8")
+
+    write("https://github.com/example/aw", "agent-workbench")
+    _write_model_reports_catalog(tmp_path)
+    assert QueryService(paths).trace("model-reports:agent-workbench")["first_change"] is None
+
+    if change == "link":
+        write("https://github.com/example/renamed", "agent-workbench")
+    elif change == "mapping":
+        write("https://github.com/example/aw", "another-benchmark")
+    else:
+        (study_path if change == "missing study" else tags_path).unlink()
+    payload = QueryService(paths).trace("model-reports:agent-workbench")
+    assert payload["first_change"] == "normalization"
+    changed = {row["field"] for row in _trace_stages(payload)["normalization"]["changes"]}
+    assert changed == ({"radar_links"} if change == "link" else {"radar_keys", "radar_links"})
 
 
 def test_trace_rebuilds_index_only_score_fields(tmp_path: Path) -> None:

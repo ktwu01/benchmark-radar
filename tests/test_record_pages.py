@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -114,6 +115,28 @@ def test_a_deposit_date_is_not_shown_as_a_plain_publication_date():
     item = _github("o/r", published_at="2026-11-07T00:00:00+00:00")
     item.update(published_basis="created", published_source_value="2020-12")
     assert "source publication_date was 2020-12" in page_html("github/o/r", item)
+
+
+def test_a_date_that_is_not_the_publication_day_says_so():
+    item = _github("o/r", published_at="2024-03-01T00:00:00+00:00")
+    plain, activity, year, month = (
+        page_html("github/o/r", {**item, **basis})
+        for basis in (
+            {},
+            {"published_basis": "activity"},
+            {"published_basis": "activity", "published_source_value": "2023"},
+            {"published_basis": "month", "published_source_value": "2024-03"},
+        )
+    )
+    assert len({plain, activity, year, month}) == 4
+    assert "2023" in year
+    # Only the month is a value the source gave, so only that page states it.
+    source_month = re.compile(r"2024-03(?!-)")
+    assert [bool(source_month.search(page)) for page in (plain, activity, month)] == [
+        False,
+        False,
+        True,
+    ]
 
 
 def test_an_inferred_deposit_date_claims_no_source_value():

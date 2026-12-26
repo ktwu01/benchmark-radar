@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import codecs
+import io
 import json
 import logging
 import os
@@ -15,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from .citation import cite_reminder
-from .data_store import DEFAULT_MANIFEST_URL, DataStore
+from .data_store import DEFAULT_MANIFEST_URL, DataStore, default_data_home
 from .query import (
     SEARCH_SCOPES,
     SEARCH_SORTS,
@@ -27,9 +29,31 @@ from .query import (
 )
 from .query_http import serve_query_api
 from .related_work import ManuscriptContext, append_missing_bibtex
+from .topic_radar import (
+    DEFAULT_LIMIT as TOPIC_RADAR_DEFAULT_LIMIT,
+)
+from .topic_radar import (
+    DEFAULT_WINDOW_DAYS as TOPIC_RADAR_DEFAULT_DAYS,
+)
+from .topic_radar import (
+    SavedRadarStore,
+    radar_date_text,
+    render_topic_radar_rss,
+)
 
 QUERY_COMMANDS = frozenset(
-    {"init", "sync", "search", "show", "trace", "recent", "status", "serve", "related-work"}
+    {
+        "init",
+        "sync",
+        "search",
+        "show",
+        "trace",
+        "recent",
+        "watch",
+        "status",
+        "serve",
+        "related-work",
+    }
 )
 RELATED_WORK_FORMATS = ("latex", "bibtex", "markdown")
 
@@ -82,6 +106,7 @@ def _parser() -> argparse.ArgumentParser:
     search.add_argument("--openness")
     search.add_argument("--modality")
     search.add_argument("--source")
+    search.add_argument("--direction")
     search.add_argument("--json", action="store_true")
 
     show = subparsers.add_parser(
@@ -106,6 +131,59 @@ def _parser() -> argparse.ArgumentParser:
     recent.add_argument("--source")
     recent.add_argument("--recommended", action="store_true")
     recent.add_argument("--json", action="store_true")
+
+    watch = subparsers.add_parser(
+        "watch",
+        help="Save and run reusable topic radars over the local catalog and Radar history.",
+    )
+    watch_sub = watch.add_subparsers(dest="watch_command", required=True)
+
+    watch_save = watch_sub.add_parser(
+        "save", parents=[data_parent], help="Save a named topic radar configuration."
+    )
+    watch_save.add_argument("name", help="Short lowercase identifier, e.g. cyber.")
+    watch_save.add_argument(
+        "--direction",
+        action="append",
+        dest="directions",
+        required=True,
+        help="Library direction id (repeatable), e.g. cybersecurity.",
+    )
+    watch_save.add_argument(
+        "--term",
+        action="append",
+        dest="terms",
+        default=[],
+        help="Optional subtopic refinement term (repeatable).",
+    )
+    watch_save.add_argument("--days", type=int, default=TOPIC_RADAR_DEFAULT_DAYS)
+    watch_save.add_argument("--limit", type=int, default=TOPIC_RADAR_DEFAULT_LIMIT)
+    watch_save.add_argument("--json", action="store_true")
+
+    watch_run = watch_sub.add_parser(
+        "run",
+        parents=[data_parent],
+        help="Run a saved topic radar by name, or run an ad-hoc radar with --direction.",
+    )
+    watch_run.add_argument("name", nargs="?", default=None)
+    watch_run.add_argument("--direction", action="append", dest="directions", default=[])
+    watch_run.add_argument("--term", action="append", dest="terms", default=[])
+    watch_run.add_argument("--days", type=int, default=None)
+    watch_run.add_argument("--limit", type=int, default=None)
+    watch_run_format = watch_run.add_mutually_exclusive_group()
+    watch_run_format.add_argument("--json", action="store_true")
+    watch_run_format.add_argument("--rss", action="store_true")
+
+    watch_list = watch_sub.add_parser(
+        "list", parents=[data_parent], help="List saved topic radars."
+    )
+    watch_list.add_argument("--json", action="store_true")
+
+    watch_delete = watch_sub.add_parser(
+        "delete", parents=[data_parent], help="Delete a saved topic radar."
+    )
+    watch_delete.add_argument("name")
+    watch_delete.add_argument("--json", action="store_true")
 
     related = subparsers.add_parser(
         "related-work",
@@ -176,8 +254,17 @@ def _search_query(args: argparse.Namespace) -> str:
     return validate_search_query(query)
 
 
+def _stdout_is_utf8() -> bool:
+    """Redirected to a file on Windows, stdout uses the system code page."""
+    return codecs.lookup(sys.stdout.encoding or "utf-8").name == "utf-8"
+
+
 def _print_json(payload: dict[str, Any]) -> None:
-    print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+    if _stdout_is_utf8():
+        print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        # ASCII reads the same in UTF-8 and in the code page a pipe may expect.
+        _write_utf8(json.dumps(payload, indent=2, sort_keys=True) + "\n")
 
 
 def _print_cite_reminder(args: argparse.Namespace) -> None:
@@ -454,6 +541,8 @@ def _reads_catalog(args: argparse.Namespace) -> bool:
         return False
     if args.command == "search":
         return args.scope != "radar"
+    if args.command == "watch":
+        return args.watch_command == "run"
     return True
 
 
@@ -480,6 +569,105 @@ def _print_status(payload: dict[str, Any]) -> None:
     print(f"required source gaps: {', '.join(gaps) if gaps else 'none'}")
 
 
+def _radar_store(args: argparse.Namespace) -> SavedRadarStore:
+    root = Path(args.data_dir).expanduser() if args.data_dir is not None else default_data_home()
+    return SavedRadarStore(root)
+
+
+def _write_utf8(document: str) -> None:
+    """Write a document that declares UTF-8, whatever encoding stdout has."""
+    sys.stdout.flush()
+    sys.stdout.buffer.write(document.encode("utf-8"))
+    sys.stdout.buffer.flush()
+
+
+def _print_rest_of_section(section: dict[str, Any]) -> None:
+    hidden = section["total_matching"] - section["count"]
+    if hidden:
+        print(f"     {hidden} more match; add --limit {section['total_matching']} to list them all")
+
+
+def _print_radar_section(heading: str, section: dict[str, Any]) -> None:
+    counts = section["summary_counts"]
+    print(
+        f"\n{heading} ({section['total_matching']} in "
+        f"{section['window_start']}..{section['window_end']}; "
+        f"newly published={counts['newly_published']}, "
+        f"older newly added={counts['older_newly_added']}, "
+        f"updated={counts['updated']}, date unverified={counts['date_unverified']}):"
+    )
+    for idx, item in enumerate(section["items"], start=1):
+        updated = f"  updated={radar_date_text(item, 'revised')}" if item["revised_at"] else ""
+        print(
+            f"{idx:>3}. {item['title']}  [{item['freshness']}]  "
+            f"published={radar_date_text(item, 'published')}  "
+            f"first_seen={item['first_seen_date']}{updated}  {item.get('url') or item['key']}"
+        )
+    _print_rest_of_section(section)
+
+
+def _print_topic_radar(payload: dict[str, Any]) -> None:
+    topic = payload["topic"]
+    labels = ", ".join(entry["name"] for entry in topic["direction_labels"])
+    terms = f" · terms: {', '.join(topic['terms'])}" if topic["terms"] else ""
+    print(f"Topic radar: {labels}{terms} (window: {topic['window_start']} .. {topic['as_of']})")
+    if payload.get("feed_urls"):
+        print("RSS feeds of the whole direction: " + ", ".join(payload["feed_urls"]))
+    if payload.get("library_urls"):
+        print("Library views: " + ", ".join(payload["library_urls"]))
+    catalog = payload["catalog"]
+    cs = catalog["summary_counts"]
+    print(
+        f"\nCatalog ({catalog['total_matching']} matching of "
+        f"{catalog['direction_total']} in direction; "
+        f"newly published={cs['newly_published']}, "
+        f"older recently collected={cs['older_recently_collected']}, "
+        f"established={cs['established']}, date unknown={cs['release_date_unknown']}):"
+    )
+    for idx, item in enumerate(catalog["items"], start=1):
+        print(
+            f"{idx:>3}. {item['name']}  [{item['freshness']}]  "
+            f"released={item.get('released') or 'unknown'}  {item.get('url') or item['key']}"
+        )
+    _print_rest_of_section(catalog)
+    _print_radar_section("Recent Radar updates", payload["radar_updates"])
+    term_matches = payload["radar_term_matches"]
+    if term_matches["total_matching"]:
+        _print_radar_section(
+            "Radar records that match the terms but no benchmark in these directions, "
+            "so they may be from another field",
+            term_matches,
+        )
+
+
+def _print_saved_radars(payload: dict[str, Any]) -> None:
+    radars = payload["radars"]
+    if not radars:
+        print("No saved topic radars.")
+    for path in payload["damaged_files"]:
+        print(f"Damaged, delete it or save the radar again: {path}")
+    for entry in radars:
+        terms = f" terms={','.join(entry['terms'])}" if entry.get("terms") else ""
+        print(
+            f"- {entry['name']}: directions={','.join(entry['directions'])}"
+            f"{terms} days={entry['days']} limit={entry['limit']}"
+        )
+
+
+def _print_saved_radar(payload: dict[str, Any]) -> None:
+    entry = payload["radar"]
+    print(
+        f"Saved radar {entry['name']!r}: directions={','.join(entry['directions'])} "
+        f"days={entry['days']} limit={entry['limit']}"
+    )
+    if payload.get("feed_urls"):
+        print("RSS feeds of the whole direction: " + ", ".join(payload["feed_urls"]))
+
+
+def _print_deleted_radar(payload: dict[str, Any]) -> None:
+    print(f"Deleted radar {payload['name']!r}.")
+
+
 def _print_sync(payload: dict[str, Any]) -> None:
     print(f"data: {payload['status']} ({payload['data_version']})")
     print(f"location: {payload['data_home']}")
@@ -491,6 +679,9 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
     """Run one query command and return a process-style exit code."""
 
     args = _parser().parse_args(argv)
+    if isinstance(sys.stdout, io.TextIOWrapper) and not _stdout_is_utf8():
+        # A title that the code page cannot write is escaped, as stderr does it.
+        sys.stdout.reconfigure(errors="backslashreplace")
     try:
         printer: Callable[[dict[str, Any]], None] | None = None
         payload: dict[str, Any]
@@ -500,6 +691,25 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
         elif args.command == "sync":
             payload = DataStore(root=args.data_dir).sync()
             printer = _print_json if args.json else _print_sync
+        elif args.command == "watch" and args.watch_command in {"list", "delete"}:
+            store = _radar_store(args)
+            if args.watch_command == "list":
+                radars, damaged = store.list_radars()
+                payload = {"radars": radars, "damaged_files": damaged}
+                printer = _print_json if args.json else _print_saved_radars
+            else:
+                try:
+                    deleted = store.delete(args.name)
+                except ValueError as error:
+                    raise QueryError(str(error), code="invalid_request", status=400) from error
+                if not deleted:
+                    raise QueryError(
+                        f"saved radar {args.name!r} was not found",
+                        code="not_found",
+                        status=404,
+                    )
+                payload = {"deleted": True, "name": args.name}
+                printer = _print_json if args.json else _print_deleted_radar
         else:
             query = _search_query(args) if args.command == "search" else None
             service = _service(args)
@@ -526,9 +736,87 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
                     openness=args.openness,
                     modality=args.modality,
                     source=args.source,
+                    direction=args.direction,
                     sort=args.sort,
                 )
                 printer = _print_json if args.json else _print_search
+            elif args.command == "watch" and args.watch_command == "save":
+                known = service.available_directions()
+                unknown = [d for d in args.directions if d.strip() not in known]
+                if unknown:
+                    raise QueryError(
+                        f"unknown direction(s): {', '.join(unknown)}",
+                        code="invalid_direction",
+                        status=400,
+                    )
+                try:
+                    saved = _radar_store(args).save(
+                        args.name,
+                        directions=args.directions,
+                        terms=args.terms,
+                        days=args.days,
+                        limit=args.limit,
+                    )
+                except ValueError as error:
+                    raise QueryError(str(error), code="invalid_request", status=400) from error
+                payload = {
+                    "saved": True,
+                    "radar": saved,
+                    "feed_urls": [
+                        f"https://benchmark-radar.org/feeds/directions/{d}.xml"
+                        for d in saved["directions"]
+                    ],
+                }
+                printer = _print_json if args.json else _print_saved_radar
+            elif args.command == "watch" and args.watch_command == "run":
+                saved_config: dict[str, Any] | None = None
+                if args.name is not None:
+                    try:
+                        saved_config = _radar_store(args).load(args.name)
+                    except FileNotFoundError as error:
+                        raise QueryError(str(error), code="not_found", status=404) from error
+                    except ValueError as error:
+                        raise QueryError(str(error), code="invalid_request", status=400) from error
+                directions = (
+                    list(args.directions)
+                    if args.directions
+                    else list((saved_config or {}).get("directions") or [])
+                )
+                if not directions:
+                    raise QueryError(
+                        "pass a saved radar name or at least one --direction",
+                        code="invalid_request",
+                        status=400,
+                    )
+                terms = (
+                    list(args.terms)
+                    if args.terms
+                    else list((saved_config or {}).get("terms") or [])
+                )
+                days = (
+                    args.days
+                    if args.days is not None
+                    else int((saved_config or {}).get("days", TOPIC_RADAR_DEFAULT_DAYS))
+                )
+                limit = (
+                    args.limit
+                    if args.limit is not None
+                    else int((saved_config or {}).get("limit", TOPIC_RADAR_DEFAULT_LIMIT))
+                )
+                payload = service.topic_radar(
+                    directions=directions,
+                    terms=terms,
+                    days=days,
+                    limit=limit,
+                )
+                if saved_config is not None:
+                    payload["saved_radar"] = saved_config["name"]
+                if args.rss:
+                    _warn_missing_sources(coverage_warning())
+                    _write_utf8(render_topic_radar_rss(payload))
+                    print(cite_reminder(), file=sys.stderr)
+                    return 0
+                printer = _print_json if args.json else _print_topic_radar
             elif args.command == "show":
                 payload = service.show(args.identifier)
                 printer = _print_json if args.json else _print_show
@@ -574,7 +862,9 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
         # bare error JSON agents parse; and before it prints, so the citation
         # prompt is still the last line an agent sees. related-work prints its
         # own, after its file writes can no longer fail.
-        if args.command not in {"init", "sync", "related-work"}:
+        if args.command not in {"init", "sync", "related-work"} and not (
+            args.command == "watch" and args.watch_command in {"list", "delete", "save"}
+        ):
             _warn_missing_sources(coverage_warning())
         printer(payload)
         if args.command != "related-work":

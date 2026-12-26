@@ -9,6 +9,8 @@ import math
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Mapping, Sequence
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -16,7 +18,7 @@ from typing import TYPE_CHECKING, Any
 import yaml
 
 from .citation import citation_block, required_citations
-from .corpus import exact_artifact_key
+from .corpus import observation_identity
 from .record_links import (
     DEFAULT_RECORD_LINKS_PATH,
     RecordLinksError,
@@ -33,6 +35,14 @@ from .search_impact import (
     search_order_fields,
 )
 from .snapshots import REQUIRED_SOURCES, load_snapshots
+from .topic_radar import (
+    DEFAULT_LIMIT,
+    DEFAULT_WINDOW_DAYS,
+    build_topic_radar,
+    latest_version,
+    load_catalog_anchors,
+    taxonomy_directions,
+)
 from .url_hosts import url_on_host
 from .zenodo_versions import (
     DEFAULT_ZENODO_VERSIONS_PATH,
@@ -395,6 +405,7 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
         load_llm_stats_identity_overrides,
         load_opencompass_overrides,
     )
+    from .catalog_reports import AGENT_STUDIES_TAGS_PATH, apply_radar_identity
 
     directory = normalized_path.parent
     root = directory.parent.parent
@@ -432,6 +443,10 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
             path = directory / filename
             if path.exists():
                 records = apply(records, load(population, path))
+        if record.get("source") == "model_reports":
+            # Without its inputs a stored identity reads as changed.
+            with suppress(FileNotFoundError):
+                records = apply_radar_identity(records, root / AGENT_STUDIES_TAGS_PATH)
     except (CatalogError, OSError, yaml.YAMLError, KeyError, TypeError, ValueError) as error:
         raise QueryError(f"cannot replay reviewed inputs: {error}", code="invalid_data") from error
     # Production stores checkout-relative lineage paths. Relativize the
@@ -479,6 +494,9 @@ def _trace_record_changes(
         # A record's first audit or its last one adds or removes the whole
         # field, which the key intersection above cannot see (#1547).
         "audits",
+        # Likewise for what the Agent Studies review adds (#1591).
+        "radar_keys",
+        "radar_links",
     }
     if record.get("identity_override") or normalized.get("identity_override"):
         fields |= {
@@ -1126,7 +1144,9 @@ def _trace_export_contains(root: Path, benchmark_id: str) -> dict[str, dict[str,
     return found
 
 
-def _validate_index_record(record: dict[str, Any], *, position: int) -> None:
+def _validate_index_record(
+    record: dict[str, Any], *, position: int, directions: Mapping[str, Any]
+) -> None:
     label = f"benchmark index record {position}"
     for field in ("key", "slug", "name", "source"):
         if not isinstance(record.get(field), str) or not record[field].strip():
@@ -1146,6 +1166,22 @@ def _validate_index_record(record: dict[str, Any], *, position: int) -> None:
     for field in ("has_paper", "has_repo", "has_dataset", "has_size"):
         if not isinstance(record.get(field), bool):
             raise QueryError(f"{label} {field} must be a boolean", code="invalid_data")
+    direction = record.get("library_direction")
+    if direction is not None:
+        # A record without a direction has none at all, so an empty one is an error.
+        value = direction.get("categories") if isinstance(direction, dict) else None
+        if not isinstance(value, list) or not value:
+            raise QueryError(
+                f"{label} library_direction categories must be a non-empty array",
+                code="invalid_data",
+            )
+        if not all(
+            isinstance(item, str) and (not directions or item in directions) for item in value
+        ):
+            raise QueryError(
+                f"{label} library_direction names a direction outside the Library taxonomy",
+                code="invalid_data",
+            )
 
 
 def _tokens(value: Any) -> tuple[str, ...]:
@@ -1189,6 +1225,16 @@ def _matches_filter(record: dict[str, Any], filters: dict[str, Any]) -> bool:
     sources = filters.get("sources")
     if sources is not None and _filter_value(record.get("source")) not in sources:
         return False
+    direction = filters.get("direction")
+    if direction is not None:
+        # Radar records have no direction, which is not the same as "unclassified".
+        if record.get("kind") == "radar":
+            return False
+        wanted = _filter_value(direction)
+        # The Library lists a record without a direction as "unclassified".
+        assigned = record.get("library_direction") or {"categories": ["unclassified"]}
+        if wanted not in {_filter_value(value) for value in assigned["categories"]}:
+            return False
     return True
 
 
@@ -1621,8 +1667,9 @@ class QueryService:
                     "benchmark index count does not match its records",
                     code="invalid_data",
                 )
+            directions = taxonomy_directions(index)
             for position, record in enumerate(records):
-                _validate_index_record(record, position=position)
+                _validate_index_record(record, position=position, directions=directions)
             keys = [record["key"] for record in records]
             slugs = [record["slug"] for record in records]
             if len(keys) != len(set(keys)) or len(slugs) != len(set(slugs)):
@@ -1736,14 +1783,7 @@ class QueryService:
             for item in snapshot["evidence_items"]:
                 source = str(item.get("source") or "")
                 source_id = str(item.get("source_id") or "")
-                identity = source_id
-                if source == "Hugging Face":
-                    # Hub kinds have independent owner/name namespaces. Use
-                    # the primary repository URL, excluding related artifacts,
-                    # to keep each kind's latest observation and public key.
-                    identity = exact_artifact_key(
-                        {"source": source, "source_id": source_id, "url": item.get("url")}
-                    )
+                identity = observation_identity(item)
                 urls = [str(item.get("url") or ""), *(item.get("artifact_urls") or [])]
                 record = {
                     "kind": "radar",
@@ -1767,6 +1807,8 @@ class QueryService:
                     "url": item.get("url"),
                     "artifact_urls": list(item.get("artifact_urls") or []),
                     "published_at": item.get("published_at"),
+                    # Says when that date is not the publication day.
+                    "published_basis": item.get("published_basis"),
                     "updated_at": item.get("updated_at"),
                     "score": item.get("total_score"),
                     "recommended": item.get("recommended", False),
@@ -1891,6 +1933,7 @@ class QueryService:
         openness: str | None = None,
         modality: str | None = None,
         source: str | None = None,
+        direction: str | None = None,
         sources: frozenset[str] | None = None,
         sort: str = "impact",
     ) -> dict[str, Any]:
@@ -1908,6 +1951,19 @@ class QueryService:
                 code="invalid_scope",
                 status=400,
             )
+        if direction is not None and scope == "radar":
+            raise QueryError(
+                "direction applies to catalog records only; use a topic radar for Radar records",
+                code="invalid_filter",
+                status=400,
+            )
+        if direction is not None and _filter_value(direction) not in {
+            "unclassified",
+            *self.available_directions(),
+        }:
+            raise QueryError(
+                f"unknown direction {direction!r}", code="invalid_direction", status=400
+            )
         if limit < 1 or limit > 200:
             raise QueryError(
                 "limit must be between 1 and 200",
@@ -1923,6 +1979,7 @@ class QueryService:
                 "openness": openness,
                 "modality": modality,
                 "source": source,
+                "direction": direction,
             }.items()
             if value is not None
         }
@@ -2267,15 +2324,22 @@ class QueryService:
         # identifier. A record that exists only in the normalized source rows
         # must still trace in a checkout without data/snapshots, where loading
         # Radar would raise data_unavailable before any stage is reported.
-        radar_matches = (
-            []
-            if catalog is not None or normalized_row is not None
-            else [
-                row
-                for row in self._radar_candidates()
-                if identifier in {str(row.get("key")), str(row.get("source_id"))}
-            ]
+        radar_rows = (
+            [] if catalog is not None or normalized_row is not None else self._radar_candidates()
         )
+        # A topic radar names a Zenodo deposit, not one of its versions, and
+        # shows the latest one.
+        versions = [
+            row
+            for row in radar_rows
+            if row.get("record_identity") and identifier == f"radar:{row['record_identity']}"
+        ]
+        radar_matches = [latest_version(versions)] if versions else []
+        radar_matches += [
+            row
+            for row in radar_rows
+            if identifier in {str(row.get("key")), str(row.get("source_id"))}
+        ]
         if len(radar_matches) > 1:
             raise QueryError(
                 "ambiguous Radar source identifier; use a full Radar key: "
@@ -2630,6 +2694,61 @@ class QueryService:
             "data": self._data_summary(scope="radar"),
             "required_citations": required_citations(),
             "results": results,
+        }
+
+    def available_directions(self) -> dict[str, dict[str, Any]]:
+        """Return Library taxonomy directions from the local catalog index."""
+        directions = taxonomy_directions(self._load_index())
+        if not directions:
+            raise QueryError(
+                f"benchmark index at {self.paths.index} has no Library directions",
+                code="invalid_data",
+            )
+        return directions
+
+    def topic_radar(
+        self,
+        *,
+        directions: Sequence[str],
+        terms: Sequence[str] = (),
+        days: int = DEFAULT_WINDOW_DAYS,
+        limit: int = DEFAULT_LIMIT,
+    ) -> dict[str, Any]:
+        """Return existing catalog benchmarks and recent Radar updates for a topic (#1591)."""
+        self.available_directions()
+        index = self._load_index()
+        snapshots = self._load_snapshots()
+        try:
+            anchors = load_catalog_anchors(
+                index, self.paths.shards, directions=[str(value).strip() for value in directions]
+            )
+        except (OSError, KeyError, TypeError, AttributeError, ValueError) as error:
+            raise QueryError(
+                f"cannot read benchmark detail shards from {self.paths.shards}: "
+                f"{type(error).__name__}: {error}",
+                code="invalid_data",
+            ) from error
+        try:
+            body = build_topic_radar(
+                index,
+                snapshots,
+                catalog_anchors=anchors,
+                version_map=self._version_map(),
+                directions=directions,
+                terms=terms,
+                days=days,
+                limit=limit,
+            )
+        except ValueError as error:
+            message = str(error)
+            code = "invalid_direction" if "unknown direction" in message else "invalid_request"
+            raise QueryError(message, code=code, status=400) from error
+        return {
+            "schema_version": QUERY_SCHEMA_VERSION,
+            "retrieval_mode": "topic_radar",
+            "data": self._data_summary(scope="all"),
+            "required_citations": required_citations(),
+            **body,
         }
 
     def catalog_sources(self) -> dict[str, Any]:

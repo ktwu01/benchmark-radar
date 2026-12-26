@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 from .benchmark_scores import score_progression
@@ -12,10 +13,52 @@ from .score_summary import score_summary
 from .url_hosts import url_on_host
 
 SOURCE = "model_reports"
+AGENT_STUDIES_TAGS_PATH = Path("data/external/agent_studies_cybersecurity_tags.json")
+# What the study calls a benchmark's own pages. It names its other sources
+# otherwise, such as "Leaderboard" or "Repository: reward definitions". A folder of
+# a repository, such as SecRespond's, matches as that page, not as the repository.
+_AGENT_STUDIES_OWN = frozenset(
+    {"Repository", "Code", "Dataset", "Website", "Blog post", "Technical report"}
+)
+# The paper of LiveCVEBench, which the study cites for one of its tables.
+_AGENT_STUDIES_OWN_LINKS = frozenset({"https://arxiv.org/pdf/2602.03012v1"})
 
 
 # Provenance a compiled-source card carries into every document built from it.
 COMPILED_KEYS = ("compiled_from", "compiled_as_of", "basis", "tracker_only")
+
+
+def _is_own_source(source: dict[str, str], name: str) -> bool:
+    """A source of the benchmark itself, such as "Repository" or "Repository: <its name>"."""
+    if source["url"] in _AGENT_STUDIES_OWN_LINKS:
+        return True
+    kind, _, subject = source["title"].partition(": ")
+    return kind in _AGENT_STUDIES_OWN and subject in {"", name}
+
+
+def apply_radar_identity(
+    records: list[dict[str, Any]], path: Path = AGENT_STUDIES_TAGS_PATH
+) -> list[dict[str, Any]]:
+    """Name what Radar can know a benchmark by that was reviewed against Agent Studies.
+
+    The registry holds one link per benchmark. The study also gives its paper,
+    repository, dataset and website, and has a Radar record of its own (#1591).
+    """
+    tags = json.loads(path.read_text(encoding="utf-8"))
+    study = json.loads(path.with_name(Path(tags["source"]["snapshot"]).name).read_text("utf-8"))
+    entries = {row["id"]: row for row in study["records"]}
+    identity = {
+        f"model-reports:{row['registry_id']}": {
+            "radar_keys": [f"radar:agent studies:{tags['source']['study_id']}:{row['id']}"],
+            "radar_links": [
+                source["url"]
+                for position, source in enumerate(entries[row["id"]]["sources"])
+                if position == 0 or _is_own_source(source, entries[row["id"]]["name"])
+            ],
+        }
+        for row in tags["records"]
+    }
+    return [{**record, **identity.get(record["key"], {})} for record in records]
 
 
 def normalize_reports(registry: dict[str, Any], scores: dict[str, Any]) -> dict[str, Any]:
