@@ -1210,7 +1210,7 @@ papers:
   '2610.38544':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-23'
+    retrieved_at: '2026-12-26'
     institutions: []
   '2610.38568':
     basis: null
@@ -2328,7 +2328,7 @@ papers:
   '2612.33656':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.33656
-    retrieved_at: '2026-12-23'
+    retrieved_at: '2026-12-26'
     institutions:
     - YSDA, Applied AI Institute
     - GigaCode Research Center
@@ -2344,7 +2344,7 @@ papers:
   '2612.34255':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.34255
-    retrieved_at: '2026-12-23'
+    retrieved_at: '2026-12-26'
     institutions:
     - Shanghai Jiao Tong University
     - Zhongguancun Academy
@@ -2356,15 +2356,15 @@ papers:
     - Ant Group
     - Shanghai Innovation Institute
   '2612.37373':
-    basis: arxiv_pdf_affiliations
-    source_url: https://arxiv.org/pdf/2612.37373
-    retrieved_at: '2026-12-23'
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7254195751
+    retrieved_at: '2026-12-26'
     institutions:
     - National University of Singapore
   '2612.37516':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.37516
-    retrieved_at: '2026-12-23'
+    retrieved_at: '2026-12-26'
     institutions:
     - The Hong Kong Polytechnic University
     - Nanyang Technological University
@@ -2374,10 +2374,15 @@ papers:
     - Shanghai Innovation Institute
     - Zhejiang University
   '2612.37602':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-12-23'
-    institutions: []
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7254164175
+    retrieved_at: '2026-12-26'
+    institutions:
+    - University of Illinois Urbana-Champaign
+    - Yale University
+    - University of Illinois Chicago
+    - University of Chicago
+    - New York University
   '2612.37946':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7254219244
