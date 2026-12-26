@@ -68,7 +68,12 @@ def _signals(entry: dict[str, Any], record_id: str, join: str, observed_on: str)
         "github_stars_30d": stars_gained(entry.get("github_stars_history") or [], as_of)
         if as_of
         else None,
+        # The record's own day, on which the 30-day gain ends.
         "as_of": as_of,
+        # The day of the export, by which every value above was read. ``as_of`` does
+        # not fit them all: most stars were refreshed after it, and a value whose
+        # refresh failed is older.
+        "collected_by": observed_on or as_of,
         "join": join,
         "source_record": record_id,
         # The observed repository, so a total can count it once however many

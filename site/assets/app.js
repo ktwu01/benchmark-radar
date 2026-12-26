@@ -430,7 +430,8 @@ const I18N = {
     "Most GitHub stars": "GitHub 星标最多",
     "Most stars gained (30 days)": "30 天新增星标最多",
     "in 30 days": "（30 天）",
-    "Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on {date}": "所链接 GitHub 仓库的星标数（多个 benchmark 可能共用一个仓库）；benchmark-radar.com 于 {date} 观测",
+    "Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on or before {date}": "所链接 GitHub 仓库的星标数（多个 benchmark 可能共用一个仓库）；由 benchmark-radar.com 观测，截至 {date}",
+    "the 30-day change ends on {date}": "30 天变化统计至 {date}",
     "My directions": "我关注的方向",
     "Following": "已关注",
     "Follow this direction": "关注这个方向",
@@ -1510,6 +1511,16 @@ const I18N = {
     "introduced in the same paper": "出自同一篇论文",
     "has a related variant": "存在相关变体",
     "Related records": "相关记录",
+    "GitHub and HF counts collected by {date}": "GitHub 和 HF 数据截至 {date}",
+    "HF downloads (30 days)": "次 HF 下载（30 天）",
+    "HF upvotes": "HF 点赞",
+    "model with scores": "个有分数的模型",
+    "models with scores": "个有分数的模型",
+    "How these results are ordered": "这些结果如何排序",
+    "Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the 30 days before they were read. Each count is compared with the other benchmarks that have it, and all counts weigh the same. With fewer counts, the change is pulled closer to zero. A missing count is unknown, not zero.":
+      "包含全部查询词的结果排在最前，其次是名称完全一致的，再次是名称或主要研究方向匹配的。厂商内部 benchmark 排在同组末尾。每组内，文本匹配分按以下数据上下调整，最多 25%：实验室报告数和有分数的模型数（按 Benchmark Radar 目录统计）、GitHub 星标数、Hugging Face（HF）论文点赞数，以及 HF 数据集在读取前 30 天内的下载量。每项数据都与其他有该数据的 benchmark 比较，各项权重相同；数据项越少，调整越向零靠拢。缺少的数据视为未知，不算作零。",
+    "lab report": "份实验室报告",
+    "lab reports": "份实验室报告",
     "Independent audits": "独立审计",
     "Independent audit": "独立审计",
     "Receipt": "凭证",
@@ -3825,6 +3836,7 @@ function renderTodayBenchmarks() {
   byId("today-benchmarks-note").textContent = [
     note, partialMatchNote(matches, query, (record) => record.slug, records || []), warning,
   ].filter(Boolean).join(" ");
+  renderSearchOrderNote("today-benchmarks-order", rows.length > 0);
   replaceChildren(byId("today-benchmarks-results"), rows);
   return !total && indexPending ? "pending" : total;
 }
@@ -6171,6 +6183,63 @@ function opennessChip(status) {
   });
 }
 
+function formatEvidenceCount(value) {
+  if (value >= 1000000) return `${(value / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (value >= 1000) return `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  return value.toLocaleString();
+}
+
+// Disclosed evidence badges for a catalog search row (#1545): concrete counts
+// the record actually carries, never a bare impact score and never filler for
+// missing signals. A measured zero is shown, because it lowers the rank. "Lab
+// reports" covers every counted document kind: model and system cards, technical
+// reports and release posts. Rows show badges only for a query, where impact
+// weights the order; the browse lists match their static seed.
+function benchmarkEvidenceBadges(counts, { starsInRow = false } = {}) {
+  if (!counts || typeof counts !== "object") return null;
+  const labels = [];
+  const known = (name) => Number.isFinite(counts[name]);
+  if (known("lab_reports")) {
+    labels.push(metricLabel(counts.lab_reports, "lab report", "lab reports"));
+  }
+  if (known("scored_models")) {
+    labels.push(metricLabel(counts.scored_models, "model with scores", "models with scores"));
+  }
+  if (known("github_stars") && !starsInRow) {
+    labels.push(`GitHub ★${formatEvidenceCount(counts.github_stars)}`);
+  }
+  if (known("hf_paper_upvotes")) {
+    labels.push(`▲${formatEvidenceCount(counts.hf_paper_upvotes)} ${t("HF upvotes")}`);
+  }
+  if (known("hf_dataset_downloads")) {
+    labels.push(`${formatEvidenceCount(counts.hf_dataset_downloads)} ${t("HF downloads (30 days)")}`);
+  }
+  const dated = counts.collected_by
+    && (known("github_stars") || known("hf_paper_upvotes") || known("hf_dataset_downloads"));
+  if (!labels.length && !dated) return null;
+  return element("span", { className: "benchmark-result-badges" }, [
+    ...labels.map((label) => element("span", { className: "benchmark-evidence-badge", text: label })),
+    dated ? element("span", {
+      className: "benchmark-evidence-date",
+      text: t("GitHub and HF counts collected by {date}", { date: formatDate(counts.collected_by, { dateStyle: "medium" }) }),
+    }) : null,
+  ]);
+}
+
+// How a searched list is ordered, beside the counts that order uses. A note the
+// reader opened stays open while the list re-renders.
+function renderSearchOrderNote(id, shown) {
+  const host = byId(id);
+  host.hidden = !shown;
+  if (!shown) return;
+  const note = element("details", {}, [
+    element("summary", { text: t("How these results are ordered") }),
+    element("p", { text: t("Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the 30 days before they were read. Each count is compared with the other benchmarks that have it, and all counts weigh the same. With fewer counts, the change is pulled closer to zero. A missing count is unknown, not zero.") }),
+  ]);
+  note.open = Boolean(host.querySelector("details")?.open);
+  replaceChildren(host, [note]);
+}
+
 function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
   // The name is the scanning target, and the count is the measure. Publisher,
   // size, openness and the source chip printed on every row -- three of them
@@ -6185,6 +6254,7 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
   const facts = record.score_count
     ? metricLabel(record.score_count, "reported score", "reported scores")
     : t("no scores collected");
+  const badges = benchmarkEvidenceBadges(record.impact_counts);
   const button = element("button", {
     className: "benchmark-result",
     attrs: {
@@ -6199,6 +6269,7 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
       className: "benchmark-result-facts",
       text: `${catalogSourceName(record)} · ${facts}`,
     }),
+    badges,
   ]);
   if (inert) {
     button.disabled = true;
@@ -6315,6 +6386,7 @@ function scoreBrowseResultRow(row) {
       matchesScoreCutoff(row.summary, 100) ? "" : t("No score reported"),
       matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : matchedModel.date_precision === "measurement" ? "Measured" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
     ].filter(Boolean).join(" · ") }),
+    state.benchmarkQuery ? benchmarkEvidenceBadges(record?.impact_counts) : null,
   ]);
   button.addEventListener("click", () => {
     openSaturation(row.id);
@@ -6408,6 +6480,8 @@ function renderBenchmarkSearch() {
   const rows = saturationRows();
   const shown = rows.slice(0, state.benchmarkVisibleLimit);
   replaceChildren(container, shown.map(scoreBrowseResultRow));
+  // A model filter lists the newest reported scores first instead.
+  renderSearchOrderNote("benchmark-search-order", Boolean(state.benchmarkQuery && !state.benchmarkModel && shown.length));
   const loading = !state.benchmarkIndexLoaded;
   const failed = state.benchmarkIndexLoaded && !state.benchmarkIndex;
   const coverage = loading ? t("Still checking the benchmark registry…")
@@ -7152,11 +7226,14 @@ function librarySignalFact(record) {
   const signals = record.attention_signals;
   if (!signals || signals.github_stars === null || signals.github_stars === undefined) return null;
   const gain = signals.github_stars_30d;
+  const hasGain = gain !== null && gain !== undefined;
   return element("span", {
     className: "library-signal",
     text: `★ ${signals.github_stars.toLocaleString()} GitHub`
-      + (gain !== null && gain !== undefined ? ` · ${signedCount(gain)} ${t("in 30 days")}` : ""),
-    attrs: { title: t("Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on {date}", { date: signals.as_of || "—" }) },
+      + (hasGain ? ` · ${signedCount(gain)} ${t("in 30 days")}` : ""),
+    // The stars are often read again after the day on which the gain ends.
+    attrs: { title: t("Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on or before {date}", { date: signals.collected_by || "—" })
+      + (hasGain ? ` · ${t("the 30-day change ends on {date}", { date: signals.as_of || "—" })}` : "") },
   });
 }
 
@@ -7215,6 +7292,8 @@ function libraryRow(record, names, saved) {
       element("a", { className: "library-row-name", text: record.name, attrs: { href: `/benchmarks/${record.slug}/` } }),
       record.description ? element("p", { className: "library-row-description", text: record.description }) : null,
       element("p", { className: "library-row-facts" }, facts),
+      // The stars are already in the facts above; their date is printed here.
+      state.libraryQuery ? benchmarkEvidenceBadges(record.impact_counts, { starsInRow: true }) : null,
     ]),
   ]);
 }
@@ -7272,6 +7351,7 @@ function renderLibrary() {
     }),
     partialMatchNote(rows, state.libraryQuery, (record) => record.slug),
   ].filter(Boolean).join(" · ");
+  renderSearchOrderNote("library-order", Boolean(state.libraryQuery && shown.length));
   replaceChildren(list, shown.length
     ? shown.flatMap((record) => [
       libraryRow(record, names, saved),

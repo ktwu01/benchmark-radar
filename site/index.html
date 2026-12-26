@@ -530,6 +530,7 @@
             <section class="today-benchmarks" id="today-benchmarks" hidden aria-labelledby="today-benchmarks-heading">
               <h3 class="today-benchmarks-heading" id="today-benchmarks-heading" data-i18n="Benchmarks with this name">Benchmarks with this name</h3>
               <p class="today-benchmarks-note" id="today-benchmarks-note"></p>
+              <div class="search-order-note" id="today-benchmarks-order" hidden></div>
               <div id="today-benchmarks-results"></div>
             </section>
             <div class="signal-list" id="today-list"></div>
@@ -656,6 +657,7 @@
         <div class="library-layout">
           <nav id="library-directions" class="library-directions" aria-label="Research directions" data-i18n-aria="Research directions"></nav>
           <div class="library-results">
+            <div id="library-order" class="search-order-note" hidden></div>
             <div id="library-list" class="library-list"></div>
             <button id="library-more" class="clear-button" type="button" data-i18n="Show more" hidden>Show more</button>
           </div>
@@ -1063,6 +1065,7 @@
                      placeholder="Filter by model, e.g. GPT-6 Sol"
                      aria-controls="benchmark-search-results" />
               <p id="benchmark-search-status" class="benchmark-search-status"></p>
+              <div id="benchmark-search-order" class="search-order-note" hidden></div>
               <div id="benchmark-search-results"></div>
               <button id="benchmark-search-more" class="clear-button" type="button" data-i18n="Show more" hidden>Show more</button>
               <div class="benchmark-example-heading" hidden>
