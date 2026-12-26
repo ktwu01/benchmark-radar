@@ -403,3 +403,15 @@ BESIDE_VIDEO_RE = re.compile(
     r"\b(audio\w*|audio[- ]?visual\w*|omni[- ]?(modal\w*|m?llms?)|"
     r"speech|spoken|sounds?|tabular|imu|image,? (and|or) video|text, image)\b|\bimage/video\b"
 )
+# A description that names generation as the task. A judge in the text can be the
+# scorer or the evaluated model, so such a record stays perception until its
+# review in axis_reviews.yml.
+GENERATION_TASK_RE = re.compile(
+    r"\b(text[- ]to[- ](image|video|music|audio|speech|3d)|t2[iv]|image[- ]to[- ]video|i2v|"
+    r"(image|video|visual|3d|music|audio|speech) (generation|synthesis|editing)|"
+    r"(image|video|visual) generat(ors?|ive models?))\b"
+)
+GENERATION_JUDGE_RE = re.compile(
+    r"\b(judg\w*|evaluators?|reward models?|detect\w*|quality assessment|"
+    r"(image|video|visual) understanding|question answering|vqa)\b"
+)

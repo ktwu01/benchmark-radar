@@ -5,7 +5,7 @@
 #   public documentation. `basis` says what was read. All `unknown` means that no
 #   public task definition was found.
 #   An entry may set only some axes; the others keep the value from the labels.
-# subject, modality: the same for one axis alone, grouped by value.
+# subject, skill, modality: the same for one axis alone, grouped by value.
 # same_name: the source has no usable label, and these records of the same
 #   benchmark in other sources do.
 # agentic: the source labels leave the interaction unstated, and the description
@@ -1495,6 +1495,100 @@ subject:
     - "harbor-hub:termigen/termigen-environments"
     - "harbor-hub:vmax-modal/modal-port-v1-eval-patched"
     - "harbor-hub:vmax-modal/modal-port-v1-train-patched"
+
+skill:
+  # The records whose description names generated or edited media. The skill is
+  # `generation` when the evaluated model makes the media, and `perception` when
+  # it judges or detects media that others made.
+  generation:
+    - "arxiv:2605.23699"  # CRONOS
+    - "arxiv:2605.24652"  # AVBench
+    - "arxiv:2605.24687"  # HoloFair
+    - "arxiv:2605.25874"  # WBench
+    - "arxiv:2605.26525"  # MSVE-Bench
+    - "arxiv:2605.26918"  # EduVideoBench
+    - "arxiv:2605.26978"  # PashtoTTS-Bench
+    - "arxiv:2605.28091"  # Qwen-Image-Bench
+    - "arxiv:2605.29360"  # MiraBench
+    - "arxiv:2605.30090"  # DirectorBench
+    - "arxiv:2605.30346"  # YoCausal
+    - "arxiv:2606.00188"  # PaintBench
+    - "arxiv:2606.00477"  # UniKE
+    - "arxiv:2606.00793"  # MBench
+    - "arxiv:2606.01481"  # SafeGen-Bench
+    - "arxiv:2606.01600"  # RoboTrustBench
+    - "arxiv:2606.01869"  # WorldCoder-Bench
+    - "arxiv:2606.05058"  # UniCAD
+    - "arxiv:2606.07229"  # MMAE
+    - "arxiv:2606.08091"  # VideoWeaver
+    - "arxiv:2606.08415"  # CoVEBench
+    - "arxiv:2606.08722"  # LilyBench
+    - "arxiv:2606.11129"  # WorldOlympiad
+    - "arxiv:2606.11152"  # P3D-Bench
+    - "arxiv:2606.15867"  # CogCanvas
+    - "arxiv:2606.17391"  # NarrativeWorldBench
+    - "arxiv:2606.21194"  # MEDLAYXPLAIN
+    - "arxiv:2606.24256"  # Tailor-Bench
+    - "arxiv:2606.24829"  # GeoT2V-Bench
+    - "arxiv:2606.25369"  # Joyo Kanji Yomi Benchmark
+    - "arxiv:2606.25592"  # VVA-Bench
+    - "arxiv:2606.27537"  # MemoBench
+    - "arxiv:2606.31672"  # WorldRoamBench
+    - "arxiv:2607.05365"  # SPEARBench
+    - "arxiv:2607.08515"  # INCLUDE-BENCH
+    - "arxiv:2607.10301"  # ChartSync
+    - "arxiv:2607.14189"  # MultiRef-Compass
+    - "arxiv:2607.14202"  # KeyFrame-Compass
+    - "arxiv:2607.19876"  # KineBench
+    - "arxiv:2607.21072"  # SpatialGen-Bench
+    - "arxiv:2607.24821"  # AVE-Compass
+    - "arxiv:2607.25641"  # OmniPhys
+    - "arxiv:2608.00548"  # DrawAI-Bench
+    - "arxiv:2608.05799"  # XEWorld
+    - "arxiv:2608.08070"  # SurgWMBench
+    - "arxiv:2608.08852"  # Teaching Monster Challenge
+    - "arxiv:2608.08964"  # Math-Vision Diagrams
+    - "arxiv:2608.09873"  # Sci-VBench
+    - "arxiv:2608.11452"  # TangPoetryBench
+    - "arxiv:2608.12549"  # StrAD
+    - "arxiv:2608.13049"  # H2R-Bench
+    - "arxiv:2608.13552"  # PlayWorld
+    - "arxiv:2608.14546"  # CPI-Bench
+    - "arxiv:2608.26105"  # VBVR-Pro
+    - "arxiv:2608.26535"  # Multi2AV-Safety
+    - "arxiv:2608.27328"  # R2M-Bench
+    - "arxiv:2608.29793"  # City3D-MultiGen
+    - "arxiv:2608.29847"  # ContextBench
+    - "arxiv:2609.00048"  # GUI-CC
+    - "arxiv:2609.01725"  # LongLSMDC
+    - "arxiv:2609.04200"  # Principia
+    - "arxiv:2609.04867"  # PRISM-Bench
+    - "arxiv:2609.05171"  # WeBench-MMGenEdit
+    - "arxiv:2609.06991"  # AV-SafetyBench
+    - "arxiv:2609.11172"  # EgoGenEval
+    - "arxiv:2609.24228"  # IMPLICIT-Bench
+    - "arxiv:2609.26314"  # TriWorldBench
+    - "arxiv:2609.34271"  # GEdit3D-Bench
+    - "arxiv:2609.34749"  # CoDrive-Bench
+    - "arxiv:2609.35052"  # OPIS
+    - "arxiv:2610.01092"  # Ego2Act
+    - "arxiv:2610.08684"  # RenderBench
+    - "arxiv:2610.11723"  # MultiWorldBench
+    - "arxiv:2610.15562"  # CausalCascade
+    - "evalscope:seed_tts_eval"  # Seed-TTS-Eval
+    - "harbor-hub:gnucleus-ai/cad-bench"  # cad-bench
+    - "huggingface:aymen-lassoued/abacus_bench"  # ABACUS
+    - "llm-stats:flame-vlm-code"  # Flame-VLM-Code
+    - "llm-stats:qwen-svg"  # QwenSVG
+    - "opencompass:1843"  # EWMBench
+    - "opencompass:2048"  # RISEBench
+    - "opencompass:2080"  # PhyGenBench
+  perception:
+    - "arxiv:2605.28035"  # MTAVG-Bench
+    - "arxiv:2607.03069"  # SafeVid
+    - "arxiv:2607.24016"  # DailyBench
+    - "opencompass:1623"  # MJ-Bench
+    - "opencompass:1970"  # EditInspector
 
 modality:
   # What the evaluated model reads. The records whose description names a

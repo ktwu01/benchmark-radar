@@ -14,7 +14,7 @@ from benchmark_radar.benchmark_axes import (
 )
 from benchmark_radar.catalog import CatalogError
 
-SECTIONS = ("axes", "subject", "modality", "same_name", "agentic", "not_agentic")
+SECTIONS = ("axes", "subject", "skill", "modality", "same_name", "agentic", "not_agentic")
 NO_REVIEWS = {name: {} for name in SECTIONS}
 
 
@@ -89,6 +89,46 @@ def test_generated_media_waits_for_a_review_of_the_input(text):
     assert assigned["arxiv:1"]["axes"]["modality"] == "text"
     assert assigned["arxiv:1"]["axes_basis"] == "reviewed"
     assert report["input_candidates"] == []
+
+
+def test_input_label_does_not_outvote_a_visual_generation_label():
+    # VBench's OpenCompass columns: `Multimodal` is a first-level dimension and
+    # weighs more than its `Visual Generation` card tag.
+    row = record(
+        key="opencompass:1",
+        source="opencompass_hub",
+        source_metadata={
+            "opencompass_hub": {
+                "dimensions": ["多模态", "Multimodal"],
+                "basic_tags": [],
+                "card_tags": ["视觉生成", "Visual Generation"],
+            }
+        },
+    )
+    assert axes_of(row)["skill"] == "generation"
+
+
+@pytest.mark.parametrize(
+    ("categories", "text", "skill"),
+    [
+        (["Vision & 3D"], "Evaluates text-to-image models on counting.", "generation"),
+        (["Vision & 3D"], "Evaluates video generation models on physics.", "generation"),
+        (["Vision & 3D"], "A judge benchmark for text-to-image reward models.", "perception"),
+        (["Vision & 3D"], "Questions about charts and diagrams.", "perception"),
+        (
+            ["multimodal", "psychology", "creativity"],
+            "Emotion recognition in dialogue.",
+            "perception",
+        ),
+    ],
+)
+def test_input_label_alone_yields_to_a_described_generation_task(categories, text, skill):
+    assert axes_of(record(categories=categories, text=text))["skill"] == skill
+
+
+def test_reading_text_in_images_is_perception_in_llm_stats():
+    row = record(source="llm_stats", categories=["multimodal", "text-to-image", "vision"])
+    assert axes_of(row)["skill"] == "perception"
 
 
 def test_text_to_image_source_column_names_the_output():
@@ -219,7 +259,7 @@ def catalog():
         name: {key: value for key, value in payload[name].items() if key in keys}
         for name in ("axes", "agentic", "not_agentic")
     }
-    for axis in ("subject", "modality"):
+    for axis in ("subject", "skill", "modality"):
         reviews[axis] = {
             key: value for value, listed in payload[axis].items() for key in listed if key in keys
         }
@@ -272,7 +312,7 @@ def test_no_record_is_lost_and_each_takes_one_value_on_each_axis(catalog):
 def test_every_review_reaches_its_record(catalog):
     _, classified, reviews = catalog
     axes = {row["key"]: row["axes"] for row in classified}
-    for axis in ("subject", "modality"):
+    for axis in ("subject", "skill", "modality"):
         assert all(axes[key][axis] == value for key, value in reviews[axis].items())
     for key, entry in reviews["axes"].items():
         assert all(axes[key][axis] == value for axis, value in entry.items() if axis != "basis")
