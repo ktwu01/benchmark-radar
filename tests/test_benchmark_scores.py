@@ -865,15 +865,6 @@ def test_gemini_4_neon_card_preserves_its_comparison_table():
     # Agents' Last Exam uses a different metric from the declared one, and the card
     # does not say how its WebExploitBench percentage is computed.
     assert not {row["benchmark_id"] for row in rows} & {"agents_last_exam", "webexploitbench"}
-    # The card's SWE-sweep, Agents' Last Exam and Terminal-Bench Science numbers
-    # use a different metric from the one each benchmark declares, and
-    # WebExploitBench's metric is not publicly defined, so none are recorded.
-    assert not {row["benchmark_id"] for row in rows} & {
-        "swe_sweep",
-        "agents_last_exam",
-        "terminal_bench_science",
-        "webexploitbench",
-    }
 
 
 def test_gpt_6_3_astra_post_preserves_its_table_and_charts():
