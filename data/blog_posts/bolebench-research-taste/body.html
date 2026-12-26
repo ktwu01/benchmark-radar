@@ -1,0 +1,167 @@
+<p><em>Switch to 中文 for the Chinese version. Based on <a href="https://arxiv.org/html/2612.35887v1">Do LLMs Have Research Taste? An Analysis Using BoLeBench</a> (Minglai Yang et al., Scale AI Research, University of Arizona, Microsoft, and UT Dallas; <a href="https://arxiv.org/abs/2612.35887">arXiv:2612.35887v1</a>, December 21, 2026) and <a href="https://arxiv.org/abs/2612.02337">Benchmarks' First Exam</a> (BFE 1.1, <a href="https://arxiv.org/abs/2612.02337">arXiv:2612.02337v3</a>, December 20, 2026). Every number below is checked directly against those two papers.</em></p>
+
+<p>Research taste now has observed ground truth, and current LLM judges fail to beat a one-line heuristic on it. In <a href="https://arxiv.org/abs/2612.35887">BoleBench</a> (arXiv:2612.35887v1), parallel autoresearch agents attempt the same ML and STEM tasks from a shared baseline under matched compute budgets, and a hidden evaluator scores every run, including failures. BoleBench hides the scores, pairs two attempts at the same task, and asks an LLM judge to pick the winner across <strong>4,059 blinded pairs</strong> from four corpora. On the 1,127 AI4AI pairs with a clear boldness gap, simply picking the bolder proposal scores <strong>77.9%</strong>, beating every full-description LLM judge on the same items. Asked to pick the best of ten executed attempts at one task, the top judge succeeds <strong>36.0%</strong> of the time against 10.0% chance.</p>
+
+<p>For anyone allocating GPUs with an automated research selector, this is an immediate warning: pairwise leaderboard accuracy hides heavy reliance on a boldness prior, sharp drops when exploration logs mislead, and correlated mistakes across model families. For Benchmark Radar's own framework, <a href="https://arxiv.org/abs/2612.02337">Benchmarks' First Exam</a> (BFE 1.1, arXiv:2612.02337v3), BoleBench raises a harder classification question. Our census of 4,525 levelled benchmarks found <strong>0</strong> at <strong>L11 (Taste &amp; judgment)</strong>. BoleBench looks like the clearest L11 candidate yet, except that its rollouts were already executed before the judge ran. That puts it right on the boundary of our own rubric and forces us to ask whether we drew the L11 line in the right place.</p>
+
+<h2>How BoleBench turns research taste into a counterfactual test</h2>
+
+<p>The benchmark takes its name from Bo Le (伯乐), the horse appraiser in Han Yu's 9th-century essay <em>On Horses</em> (《马说》): swift horses are common, but someone who can spot a winner before it races is rare. BoleBench's authors (16 researchers led by Minglai Yang at Scale AI Research, alongside coauthors from the University of Arizona, Microsoft, and the University of Texas at Dallas) sum up the design in five words: it grades foresight with hindsight.</p>
+
+<p>Here is how the pipeline works:</p>
+<ol>
+  <li><strong>Run parallel attempts under matched conditions.</strong> Multiple agents start from the exact same task statement, frozen baseline, and compute budget.</li>
+  <li><strong>Score everything with a hidden evaluator.</strong> A sealed evaluator grades every completed attempt, including crashes and runs that failed to beat the baseline.</li>
+  <li><strong>Blind and pair the attempts.</strong> The pipeline strips outcomes, file paths, verifier names, and model or harness names from the attempt descriptions, drops near-ties (48.2% of raw AI4AI pairs within a 0.015 score gap are excluded), and pairs two attempts at the same task.</li>
+  <li><strong>Commit before seeing the score.</strong> An LLM judge reads both blinded descriptions and predicts which attempt scored higher. Realized execution scores serve as ground truth, with no human outcome labels.</li>
+</ol>
+
+<p>Because both attempts in a pair were actually executed from the same starting point, every item has an <strong>observed counterfactual</strong>. You see what happened on the road taken and on the road not taken.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Corpus</th>
+      <th>Pairs</th>
+      <th>What it contains</th>
+      <th>Audit status in paper</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AI4AI</td>
+      <td>1,842</td>
+      <td>271 matched-budget attempts on 10 ML-research tasks (<a href="https://arxiv.org/abs/2608.20318">AI4AI-Bench</a>), scored by a sealed evaluator after every judge's training cutoff; also supports all 5 decision tracks and 4 information levels.</td>
+      <td>In headline aggregates</td>
+    </tr>
+    <tr>
+      <td>arXiv tasks</td>
+      <td>1,897</td>
+      <td>398 scored attempts by 15 models across 4 coding harnesses on 35 sealed tasks distilled from 2026 arXiv papers across 17 STEM fields.</td>
+      <td>In headline aggregates</td>
+    </tr>
+    <tr>
+      <td>RSI-Exam</td>
+      <td>221</td>
+      <td>Matched-budget parallel attempts passing all six corpus inclusion checks.</td>
+      <td>In headline aggregates</td>
+    </tr>
+    <tr>
+      <td>Paper ablations</td>
+      <td>99</td>
+      <td>Pairs built from 2026 paper ablations.</td>
+      <td>Excluded from headline aggregates after failing the learned-baseline audit (longer-description baseline alone scores 74.5%; kept as a labeled appendix defect).</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Excluding those 99 ablation pairs from headline numbers after they failed a learned-baseline leakage check is good evaluation hygiene. The full public release holds 4,059 pairs; the headline agent-attempt leaderboard runs on the remaining 3,960.</p>
+
+<h2>Why this was impossible before, and why it works now</h2>
+
+<p>Until recently, measuring research taste meant choosing between flawed proxies. You could ask human experts which unexecuted proposal they preferred (as in Anthropic's TASTE dataset of 92 AI safety proposal pairs), predict peer-review scores, or count citations years after publication. Every one of those methods suffers from the same missing data: failed ideas are rarely published, unchosen directions are never coded or trained, and hiring human researchers to execute every rejected alternative under matched compute budgets is too slow and expensive to scale.</p>
+
+<p>Three practical shifts made BoleBench feasible in 2026:</p>
+<ul>
+  <li><strong>Cheap parallel execution by agents.</strong> Autoresearch systems can generate, code, and run dozens of distinct attempts against the same baseline under identical budgets, leaving both winners and failures on disk.</li>
+  <li><strong>Sealed third-party evaluators.</strong> Hidden test splits and deterministic verifiers grade every attempt automatically without needing human raters to guess which idea worked.</li>
+  <li><strong>Post-cutoff, renewable item banks.</strong> Because tasks come from fresh 2026 papers and sealed benchmarks, BoleBench can mint dated banks as models retrain. In a forced-abstention memorization check across the 73 public source papers (35 arXiv-task papers and 38 ablation papers), four frontier judges returned <strong>0 knowledge claims in 292 probes</strong>.</li>
+</ul>
+
+<h2>What the numbers show</h2>
+
+<p>BoleBench tests 16 LLM judges across five decision tracks on AI4AI (select-best, reject-below-baseline, select-ambitious, weigh-evidence, and override-prior), four information levels (350-character gist, full blinded description, description plus exploration evidence, and description plus system identity), and direct selection from pools of ten. Six results stand out:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Test in BoleBench (arXiv:2612.35887v1)</th>
+      <th>Result</th>
+      <th>Reference baseline</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Clear boldness gap (1,127 AI4AI pairs, full description)</td>
+      <td>Best full-description judges: 70.9% to 71.9% (claude-sonnet-5 71.9%, kimi-k3 71.7%, claude-opus-5 71.3%, claude-fable-5-1 70.9%)</td>
+      <td>Pick-the-bolder rule: <strong>77.9%</strong> (95% CI [66.3, 84.2])</td>
+    </tr>
+    <tr>
+      <td>Boldness-tied pairs (333 AI4AI pairs, heuristic-silent margin)</td>
+      <td>Top judges: 60.1% to <strong>63.5%</strong> (kimi-k3 63.5%, claude-opus-5 63.1%); weakest (Kimi-K2.6): 50.6%</td>
+      <td>Chance: 50.0% (boldness rule abstains)</td>
+    </tr>
+    <tr>
+      <td>16-judge leaderboard (agent-attempt corpora, excl. 99 ablations)</td>
+      <td>Top judge (claude-fable-5-1): <strong>70.3%</strong> (70.8% across all 4,059 pairs); no adjacent judges separate statistically at p &lt; 0.05</td>
+      <td>Nine-judge majority: 66.4% (67.1% all); chance: 50.0%</td>
+    </tr>
+    <tr>
+      <td>Direct pick of best of 10 (603 pools: 200 AI4AI, 403 arXiv tasks)</td>
+      <td>Top judge (claude-fable-5-1): <strong>36.0%</strong> (95% CI [25.5, 47.0]), recovering 53.1% of random-to-oracle gain</td>
+      <td>Chance: 10.0%; longest description: 21.3%</td>
+    </tr>
+    <tr>
+      <td>Weigh-evidence traps (158 misleading exploration-log items)</td>
+      <td>14 of 15 judges drop to <strong>23% to 45%</strong> (versus 80% to 94% when evidence points right)</td>
+      <td>Chance: 50.0%</td>
+    </tr>
+    <tr>
+      <td>Override-prior pairs (249 clear-gap pairs where bolder lost)</td>
+      <td>All 16 judges: <strong>36.9% to 50.0%</strong></td>
+      <td>Chance: 50.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Most pairwise accuracy comes from a boldness prior.</strong> A two-model committee rated each blinded attempt on a 1-to-5 boldness scale with outcomes hidden (concordant human raters matched the committee's bolder side on 29 of 32 clear pairs, or 90.6%). Always picking the bolder attempt scores 77.9% on the 1,127 clear-gap pairs, ahead of every full-description LLM judge on the exact same set. The strongest judges do depart from boldness selectively on the right pairs (departing 25 to 27 percentage points more often when the bolder side loses than when it wins), yet they depart too rarely and succeed on only 21% to 39% of their overrides against a 50% break-even bar. Where boldness is tied, the top judges retain only 10 to 14 points above chance.</p>
+
+<p><strong>Judge rankings flip by decision, and pool size can break weaker selectors.</strong> On AI4AI, claude-opus-4-8 scores 60.6% on select-best yet leads reject-below-baseline at 68.4% balanced accuracy, while claude-sonnet-5 leads select-ambitious at 73% and drops to 23% on weigh-evidence traps. In one-of-<em>k</em> selection replay on AI4AI at <em>k</em> = 10, the strongest policy (claude-opus-5) recovers roughly three quarters (about 76%) of the oracle-over-random gain, slipping to about 71% at <em>k</em> = 20 as the oracle pulls ahead. Meanwhile, Kimi-K2.6 peaks at <em>k</em> = 3 and gains nothing over random by <em>k</em> = 10.</p>
+
+<p><strong>Errors cluster across model families, and blinding does not remove style bias.</strong> After removing 9 defective descriptions, all 8 grid judges spanning 4 model families jointly miss <strong>4.5%</strong> of pairs (81 of 1,821), roughly <strong>40 times</strong> the 2.1 unanimous misses expected under a task-and-gap-stratified permutation null (<em>p</em> &lt; 0.0005; 13 to 15 times under within-task gap deciles). Even with model names stripped, all 16 judges under-select the strongest executor (claude-opus-5) by 4.5 to 29.8 points relative to its actual win rate and over-select claude-sonnet-5 by 7.0 to 18.6 points. Asking for short rationales drops mean accuracy by 0.9 points. Masking numeric constants and identifiers (63% shorter text) leaves pooled accuracy almost flat (64.9% to 64.4%) while flipping <strong>21.0%</strong> of individual picks.</p>
+
+<p><strong>Humans and models make the same mistakes on a small sample.</strong> Eleven valid submissions from ten researchers on a 60-pair AI4AI subset averaged <strong>63.6%</strong> (individual scores ranged from 45% to 85%), ahead of six of eight matched judges. On the ten shared anchor pairs, the human majority and the model majority made identical choices: seven right and the exact same three errors. Matching human consensus does not guarantee picking the better executed experiment.</p>
+
+<h2>Who should care, and what to check before trusting a judge</h2>
+
+<div class="blog-panel">
+  <h3>Practical takeaways by role</h3>
+  <ul>
+    <li><strong>Teams building autoresearch loops or buying research preference models:</strong> Pairwise accuracy on mixed pairs will flatter a selector that mostly rewards ambitious wording. Before letting a judge allocate GPUs, check four numbers: its score on boldness-tied pairs, its score on the specific decision your loop makes (killing bad branches vs. picking the top one vs. reading noisy interim logs), its one-of-<em>k</em> gain at your actual pool size, and its error overlap with the other judges in your ensemble.</li>
+    <li><strong>Teams building AI-for-science and coding-agent benchmarks:</strong> Stop throwing away failed rollouts. Matched-budget failures from the same starting state turn static tasks into counterfactual judgment banks. BoleBench's audit battery (held-out learned text baselines, post-execution sentence filtering, memorization probes, and dropping leaky slices) is a direct blueprint for keeping those banks clean.</li>
+    <li><strong>Model buyers and leaderboard readers:</strong> When a release claims strong autonomous research judgment, ask how the selector performs in a 1-of-10 pick (currently 36.0% at the top) and whether it beats a simple boldness heuristic on the same pairs.</li>
+  </ul>
+</div>
+
+<h2>The Benchmarks' First Exam question: is BoleBench L11?</h2>
+
+<p>In <a href="https://arxiv.org/abs/2612.02337">Benchmarks' First Exam</a> (BFE 1.1, arXiv:2612.02337v3, updated December 20, 2026), we organize AI benchmarks on a 13-level scale (L0 to L12) across four structural bands defined by <strong>answer status at run start</strong> and <strong>task scope</strong>, not item difficulty. Across our primary census denominator of <strong>4,525</strong> exact-identifier deduplicated levelled benchmarks (screened from 33,735 records in <a href="https://arxiv.org/abs/2609.11115">Benchmark Radar</a> v0.16.0):</p>
+
+<ul>
+  <li><strong>81.1% (3,672 / 4,525)</strong> grade a single known answer (Band 1, L0 to L2).</li>
+  <li><strong>13.8% (623 / 4,525)</strong> grade multi-step work in an environment (Band 2, L3 to L5).</li>
+  <li><strong>5.1% (229 / 4,525)</strong> grade known-outcome research or baseline-bounded optimization (Band 3, L6 to L8).</li>
+  <li><strong>0.02% (1 / 4,525)</strong> grade an answer nobody held when the run started (Band 4, L9 to L12): a single live macroeconomic nowcasting benchmark at L10. Across 121 AI model cards from 18 organizations (169 levelled benchmarks, 1,613 levelled mentions), only two benchmarks reach Band 4 (ForecastBench and Prophet Arena, both L10, in 4 mentions total).</li>
+</ul>
+
+<p>Under BFE 1.1, <strong>L11 is Taste &amp; judgment</strong>: <em>"selecting or judging ideas, designs or norms without an oracle, scored after the cutoff."</em> In our census of 4,525 benchmarks, L11 has <strong>0</strong> entries. Across 121 model cards, it also has <strong>0</strong>. (An extra audit of 53 corpus records targeting taste, hypothesis generation, or problem formulation found none supplying both a run-start cutoff and a post-cutoff resolution.)</p>
+
+<p>BoleBench is the clearest real-world candidate for L11 we have seen, and it sits squarely on a sharp boundary in our own rubric.</p>
+
+<p><strong>The case for L11:</strong> BoleBench tests prospective research taste without relying on human preference votes or citation counts. Its corpora are post-cutoff relative to the evaluated judges (0 knowledge claims in 292 memorization probes), its outcomes come from real experimental payoffs under matched compute, and its pipeline is built to refresh dated banks from new corpora as models retrain.</p>
+
+<p><strong>Where strict BFE 1.1 says no (for now):</strong> To cross from Band 3 (L6 to L8) into Band 4 (L9 to L12), BFE 1.1 requires that <strong>nobody holds the answer at the run-start cutoff</strong>. Table 4 of BFE 1.1 states explicitly that <em>"forks mined from completed trajectories stay below L9,"</em> and Evidence Fields 7 and 8 require a run-start timestamp plus a post-cutoff execution outcome or blind post-cutoff evaluation. In BoleBench's released banks, the parallel rollouts were already executed and the sealed evaluator already holds the scores before any judge is queried. The BoleBench authors are candid about this limit in their own Limitations section and Appendix F: descriptions are written from completed programs, and stripping metric lines does not prove every detail was knowable before execution. (In Appendix I.2, they built a post-execution sentence filter that flagged 8.9% of AI4AI characters on average, median 3.6%, and showed that deleting those sentences shifted four judges' accuracy by at most 1.8 points, with no statistically significant change.)</p>
+
+<p><strong>How the same protocol crosses the line:</strong> Run BoleBench live. Freeze a submission cutoff, ask judges to pick among proposed patches or experiment plans <em>before</em> the sealed rollouts run, and execute the compute afterward to reveal the payoff. The task and metric stay identical; only the clock moves, and now nobody holds the answer at run start.</p>
+
+<p><strong>Did we label it right?</strong> That question is aimed at BFE's own rubric. The BoleBench authors built a transparent instrument and documented every audit and limit in full. The open design question sits on our side of the fence: should BFE 1.1 keep the strict "nobody holds the answer at run start" gate for L11 because hindsight-reconstructed descriptions can subtly leak execution cues, or does a sealed, post-cutoff execution bank already capture what L11 was meant to measure? We are leaving BoleBench's BFE label open rather than calling it settled L11, and we welcome reader feedback on where the rubric should draw the line.</p>
+
+<p>Related on Benchmark Radar: <a href="/bfe/">BFE model-card levels</a>, <a href="/blog/levels-of-benchmarks/">Levels of benchmarks</a> (our earlier BFE 1.0 overview), and <a href="/blog/all-benchmarks-are-wrong-some-are-useful/">All Benchmarks Are Wrong, Some Are Useful</a>.</p>
+
+<h2>Sources</h2>
+<ol>
+  <li><a href="https://arxiv.org/abs/2612.35887">Minglai Yang et al. (2026), Do LLMs Have Research Taste? An Analysis Using BoLeBench, arXiv:2612.35887v1</a> (<a href="https://arxiv.org/html/2612.35887v1">HTML full text</a>)</li>
+  <li><a href="https://arxiv.org/abs/2612.02337">Koutian Wu, Ergan Shang, Jiajun Xu, and Xinmei Yang (2026), Benchmarks' First Exam: 13 Levels of AI Benchmarks, arXiv:2612.02337v3 (BFE 1.1)</a></li>
+  <li><a href="https://arxiv.org/abs/2608.20318">Y. Chi et al. (2026), AI4AI-Bench: Benchmarking LLM agents in algorithmic design for recursive self-improvement, arXiv:2608.20318</a></li>
+  <li><a href="https://arxiv.org/abs/2609.11115">Koutian Wu et al. (2026), Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation, arXiv:2609.11115</a></li>
+</ol>

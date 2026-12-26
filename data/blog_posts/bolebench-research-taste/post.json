@@ -1,0 +1,35 @@
+{
+  "title": "BoleBench: research taste now has ground truth, and a simple boldness rule still beats every LLM judge",
+  "title_zh": "BoleBench：科研品味终于有了实测真值，但一条简单启发式仍赢过所有 LLM 裁判",
+  "description": "BoleBench (arXiv:2612.35887v1) grades LLM research taste on 4,059 blinded pairs of executed parallel agent attempts, including failures. On clear-gap AI4AI pairs, picking the bolder proposal (77.9%) beats every full-description LLM judge, and the paper tests the strict L11 Taste & judgment boundary in Benchmarks' First Exam (arXiv:2612.02337v3).",
+  "published": "2026-12-26",
+  "tags": [
+    "AI benchmarks",
+    "research taste",
+    "LLM judges",
+    "autoresearch",
+    "Benchmarks' First Exam"
+  ],
+  "sources": [
+    {
+      "title": "Minglai Yang et al. (2026), Do LLMs Have Research Taste? An Analysis Using BoLeBench (arXiv:2612.35887v1)",
+      "url": "https://arxiv.org/abs/2612.35887"
+    },
+    {
+      "title": "Minglai Yang et al. (2026), BoleBench HTML full text (arXiv:2612.35887v1)",
+      "url": "https://arxiv.org/html/2612.35887v1"
+    },
+    {
+      "title": "Koutian Wu, Ergan Shang, Jiajun Xu, and Xinmei Yang (2026), Benchmarks' First Exam: 13 Levels of AI Benchmarks (arXiv:2612.02337v3, BFE 1.1)",
+      "url": "https://arxiv.org/abs/2612.02337"
+    },
+    {
+      "title": "Y. Chi et al. (2026), AI4AI-Bench: Benchmarking LLM agents in algorithmic design for recursive self-improvement (arXiv:2608.20318)",
+      "url": "https://arxiv.org/abs/2608.20318"
+    },
+    {
+      "title": "Koutian Wu et al. (2026), Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation (arXiv:2609.11115)",
+      "url": "https://arxiv.org/abs/2609.11115"
+    }
+  ]
+}
