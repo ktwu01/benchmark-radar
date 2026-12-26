@@ -624,7 +624,7 @@ def main() -> None:
             f"-> {DEFAULT_CANDIDATES_PATH}\n"
             f"benchmark axes: {axes_report['basis']}\n"
             f"axes waiting for a review: {len(axes_report['unlabelled'])} records without labels, "
-            f"{len(axes_report['agent_candidates'])} descriptions that mention agents, "
+            f"{len(axes_report['agent_candidates'])} that mention agents or name only a topic, "
             f"{len(axes_report['input_candidates'])} that name generated media, "
             f"unmapped labels {axes_report['unmapped_labels']}\n"
             f"identity inherited: {inherited_count} records show a reviewed donor's identity\n"

@@ -73,7 +73,7 @@ AXES: dict[str, tuple[str, ...]] = {
 }
 
 # The axes that axis_reviews.yml can set alone, in a section of the same name.
-GROUPED_REVIEWS = ("subject", "skill", "modality")
+GROUPED_REVIEWS = ("subject", "skill", "modality", "interaction")
 
 # A label names one class. Subject classes say what the benchmark is about;
 # layer classes say what is exercised. When both have support, the subject
@@ -122,10 +122,34 @@ REASONING_TOPICS = frozenset({"logical_puzzle_reasoning", "abstract_reasoning"})
 RETRIEVAL_TOPIC = "web_browsing_deep_research"
 RELIABILITY_TOPICS = frozenset({"factuality_hallucination", "robustness_consistency"})
 
-# These labels name the scene a record is set in. Many of these records ask
-# questions about recorded video or predict the next frame, so the label sets
+# These labels name a topic. Sources put them on robot policies, on questions
+# about recorded video, and on image forgery ("manipulation"), so the label sets
 # the subject and leaves skill, interaction and input to other evidence.
-SCENE_LABELS = frozenset({"autonomous driving", "worldmodel"})
+SCENE_LABELS = frozenset(
+    {
+        "autonomous driving",
+        "worldmodel",
+        "robotics",
+        "embodied ai",
+        "具身智能",
+        "robotics & embodied ai",
+        "cs.ro",
+        "embodied",
+        "navigation",
+        "manipulate",
+        "embodied interaction",
+        "具身交互",
+        "embodied decision making",
+        "robot manipulation",
+        "embodied manipulation",
+        "multimodal robot manipulation",
+        "contact-rich control",
+        "force-aware manipulation",
+        "planning",
+        "self-evolution",
+        "mobile & personal computing",
+    }
+)
 # EvalScope puts this label on image generation only. LLM Stats spells it
 # `text-to-image` and also uses it for reading text in images.
 TEXT_PROMPT_LABELS = frozenset({"texttoimage"})
@@ -285,6 +309,9 @@ def load_axis_reviews(
         ("same_name", "subject"),
         ("same_name", "skill"),
         ("same_name", "modality"),
+        ("same_name", "interaction"),
+        ("agentic", "interaction"),
+        ("not_agentic", "interaction"),
         ("agentic", "not_agentic"),
     ):
         both = sorted(set(reviews[first]) & set(reviews[second]))
@@ -351,10 +378,17 @@ def _strongest(scores: dict[str, float], axis: str) -> str:
 class _Evidence:
     """What one record's labels and description say about it."""
 
-    def __init__(self, record: dict[str, Any], lexicon: dict[str, Any], agentic: bool) -> None:
+    def __init__(
+        self,
+        record: dict[str, Any],
+        lexicon: dict[str, Any],
+        agentic: bool = False,
+        not_agentic: bool = False,
+    ) -> None:
         self.text = _description(record)
         self.names_media_output = bool(patterns.MEDIA_OUTPUT_RE.search(self.text))
         self.agentic_review = agentic
+        self.not_agentic_review = not_agentic
         self.unmapped: list[str] = []
         self.votes: list[tuple[str, str, float, bool, str]] = []
         self.facets: set[str] = set()
@@ -387,6 +421,7 @@ class _Evidence:
             elif not any(facet.startswith("modality:") for facet in self.facets):
                 self.facets.add("modality:text")
         self.labelled = bool(topics)
+        self.names_a_scene = any(vote[4] in SCENE_LABELS for vote in self.votes)
         self.main = self.topic = ""
         if topics:
             self._choose(topics)
@@ -437,10 +472,11 @@ class _Evidence:
 
     # Each method below returns a value and whether the description supplied it.
 
-    def modality(self) -> tuple[str, bool]:
+    def modality(self, agentic: bool) -> tuple[str, bool]:
         if any(vote[4] in TEXT_PROMPT_LABELS for vote in self.votes):
             return "text", False
-        values = _modalities(self.facets)
+        # An agent in a robotics scene reads that scene; a question set may not.
+        values = _modalities(self.facets | (self.scene_facets if agentic else set()))
         matched = {name for name, phrase in patterns.MODALITY_PATTERNS if phrase.search(self.text)}
         if self.names_media_output:
             matched = set()
@@ -487,6 +523,8 @@ class _Evidence:
             return "multi_turn", False
         if patterns.MULTITURN_RE.search(self.text):
             return "multi_turn", True
+        if self.names_a_scene and not self.not_agentic_review:
+            return UNKNOWN, False
         return "single_turn", False
 
     def _only_names_a_scene(self) -> bool:
@@ -519,6 +557,8 @@ class _Evidence:
         input_weight = 0.0
         for name, topic, weight, broad, label in self.votes:
             value = _skill_of_label(name, topic, label)
+            if agentic and label in SCENE_LABELS and name == "agentic_tool_use":
+                value = "tool_use"
             if value is None or (self.coding_from_text and label == "language & knowledge"):
                 continue
             if label in INPUT_ONLY_LABELS and not broad:
@@ -614,8 +654,8 @@ def _skill_of_label(name: str, topic: str, label: str) -> str | None:
 
 
 def _classify(evidence: _Evidence) -> dict[str, Any]:
-    modality, by_modality = evidence.modality()
     interaction, by_interaction = evidence.interaction()
+    modality, by_modality = evidence.modality(interaction == "agentic")
     if not evidence.labelled:
         axes = dict.fromkeys(AXES, UNKNOWN) | {"modality": modality, "interaction": interaction}
         return {"axes": axes, "axes_basis": UNKNOWN}
@@ -671,16 +711,27 @@ def assign_benchmark_axes(
     input_candidates = []
     for record in records:
         key = record["key"]
-        evidence = _Evidence(record, lexicon, agentic=key in reviews["agentic"])
+        evidence = _Evidence(
+            record,
+            lexicon,
+            agentic=key in reviews["agentic"],
+            not_agentic=key in reviews["not_agentic"],
+        )
         assigned[key] = _classify(evidence)
         if evidence.agentic_review and "interaction:agentic" not in evidence.facets:
             assigned[key]["axes_basis"] = "reviewed"
         unmapped.update(f"{record['source']}: {label}" for label in evidence.unmapped)
+        interaction = assigned[key]["axes"]["interaction"]
+        names_agents = patterns.AGENT_WORD_RE.search(evidence.text)
         if (
-            assigned[key]["axes"]["interaction"] == "single_turn"
+            (
+                (interaction == "single_turn" and names_agents)
+                or (interaction == UNKNOWN and evidence.names_a_scene)
+            )
             and key not in reviews["not_agentic"]
+            and key not in reviews["interaction"]
+            and key not in reviews["same_name"]
             and "interaction" not in reviews["axes"].get(key, {})
-            and patterns.AGENT_WORD_RE.search(evidence.text)
         ):
             agent_candidates.append(key)
         if (

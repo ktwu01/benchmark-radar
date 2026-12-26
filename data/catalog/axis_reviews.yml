@@ -5,13 +5,14 @@
 #   public documentation. `basis` says what was read. All `unknown` means that no
 #   public task definition was found.
 #   An entry may set only some axes; the others keep the value from the labels.
-# subject, skill, modality: the same for one axis alone, grouped by value.
+# subject, skill, modality, interaction: the same for one axis alone, grouped by value.
 # same_name: the source has no usable label, and these records of the same
 #   benchmark in other sources do.
 # agentic: the source labels leave the interaction unstated, and the description
 #   says that the evaluated system is an agent that carries out a task. One
 #   agentic task among several is enough.
-# not_agentic: the description mentions agents for another reason, given here.
+# not_agentic: the evaluated system does not act in a loop, for the reason given.
+#   The description mentions agents, or a label names a topic such as robotics.
 #
 # Claude made the first pass (2026-12-23 and 2026-12-26). To correct an entry,
 # change it here in a pull request and say what was read.
@@ -1300,12 +1301,43 @@ subject:
     - "harbor-hub:withmartian/clojure-swerebench-v2-validated-51"
     - "harbor-hub:zenml/kitaru-bench"
     - "harbor-hub:zenml/zenml-bench"
+    - "arxiv:2607.28645"  # MobileForge
   general:
     - "harbor-hub:lohitha0607/rlm-evals"
     - "harbor-hub:userbench/UserBench"
     - "harbor-hub:userbench/UserBench-train400"
     - "harbor-hub:NovitaAI/tb21-file-recovery"
     - "harbor-hub:thinkzero/agent-fleet-environments"
+    - "arxiv:2606.00188"  # PaintBench
+    - "arxiv:2606.04098"  # EVID-Bench
+    - "arxiv:2606.04773"  # NextMotionQA
+    - "arxiv:2606.04867"  # AICompanionBench
+    - "arxiv:2606.06099"  # CogManip
+    - "arxiv:2606.22339"  # T-IMPACT
+    - "arxiv:2607.02680"  # K9-Bench
+    - "arxiv:2607.05363"  # SovereignPA-Bench
+    - "arxiv:2607.18867"  # HindsightBench
+    - "arxiv:2607.21471"  # FutureSurf
+    - "arxiv:2607.23332"  # AllocBench
+    - "arxiv:2607.24016"  # DailyBench
+    - "arxiv:2607.26232"  # BG-REAL
+    - "arxiv:2608.09593"  # MADBench
+    - "arxiv:2608.13239"  # Intentbench-Prime
+    - "arxiv:2608.28053"  # CNeo-Bench
+    - "arxiv:2609.28851"  # VisFlip
+    - "arxiv:2609.30952"  # MVVBench
+    - "arxiv:2610.01778"  # GIFTBench
+    - "arxiv:2610.10703"  # OcuBench
+    - "opencompass:1847"  # Massive-STEPS
+    - "opencompass:1922"  # MMSI-Bench
+    - "opencompass:1976"  # IntPhys2
+    - "opencompass:2080"  # PhyGenBench
+    - "opencompass:2092"  # Spatial457
+    - "opencompass:2154"  # MotionMillion
+    - "opencompass:2350"  # PICABench
+    - "opencompass:2370"  # ArgusInspection
+    - "opencompass:2388"  # VKnowU
+    - "opencompass:2422"  # LENS
   math:
     - "harbor-hub:icodeservice4u/efm-formal-math-bin-v1"
     - "harbor-hub:icodeservice4u/efm-formal-math-bin-v2"
@@ -1314,6 +1346,7 @@ subject:
     - "harbor-hub:openthoughts/tasktrove-nemotron-gym-math-advanced-calculations-v3"
     - "harbor-hub:reactive-labs/algorithm-theory-proofs"
     - "harbor-hub:reactive-labs/lean-formalization"
+    - "arxiv:2609.12606"  # GeoVAD-Bench
   professional:
     - "harbor-hub:Enterprise-Bench/l1-l2-bench"
     - "harbor-hub:Enterprise-Bench/l1-l2-bench-2.0"
@@ -1401,6 +1434,8 @@ subject:
     - "harbor-hub:vibrantlabsai/itsm-bench"
     - "harbor-hub:viratzzs/petct-pilot"
     - "harbor-hub:workgrade/changing-instructions"
+    - "arxiv:2608.09946"  # HoosierHelp
+    - "arxiv:2608.12197"  # NetlistBench
   robotics_embodied:
     - "harbor-hub:aletheia/plansetbench"
     - "harbor-hub:au12321ua/cadir-ci-benchmark"
@@ -1418,6 +1453,8 @@ subject:
     - "harbor-hub:pranalabs-ai-team/3dscenebench-mini"
     - "harbor-hub:reactive-labs/robot-commissioning"
     - "harbor-hub:reactive-labs/sim-to-real-robotics"
+    - "arxiv:2608.17962"  # PRISM
+    - "opencompass:1076"  # PCA-Bench
   science:
     - "harbor-hub:aarr/aarri-bench"
     - "harbor-hub:ale/rsi-post-training"
@@ -1452,6 +1489,7 @@ subject:
     - "harbor-hub:valenlabs/abmaze"
     - "harbor-hub:valenlabs/frontierbioml"
     - "harbor-hub:valenlabs/labopsbench"
+    - "arxiv:2607.20926"  # SciExplore
   # Neither the description nor the name states the task.
   unknown:
     - "harbor-hub:camel-ai/seta-env"
@@ -1495,6 +1533,8 @@ subject:
     - "harbor-hub:termigen/termigen-environments"
     - "harbor-hub:vmax-modal/modal-port-v1-eval-patched"
     - "harbor-hub:vmax-modal/modal-port-v1-train-patched"
+  cybersecurity:
+    - "arxiv:2605.29107"  # GEO-Bench
 
 skill:
   # The records whose description names generated or edited media. The skill is
@@ -1577,13 +1617,66 @@ skill:
     - "opencompass:1843"  # EWMBench
     - "opencompass:2048"  # RISEBench
     - "opencompass:2080"  # PhyGenBench
+    - "arxiv:2607.28645"  # MobileForge
+    - "arxiv:2609.30749"  # ORCA
+    - "arxiv:2608.05948"  # GAUGE
+    - "arxiv:2609.24308"  # HappyWorld-Bench
+    - "arxiv:2607.21471"  # FutureSurf
+    - "arxiv:2610.10703"  # OcuBench
   perception:
     - "arxiv:2605.28035"  # MTAVG-Bench
     - "arxiv:2607.03069"  # SafeVid
     - "arxiv:2607.24016"  # DailyBench
     - "opencompass:1623"  # MJ-Bench
     - "opencompass:1970"  # EditInspector
+    - "arxiv:2605.24777"  # MR-LiDAR
+    - "arxiv:2605.29074"  # Embodied3DBench
+    - "arxiv:2605.31196"  # TouchSafeBench
+    - "arxiv:2605.31251"  # ERGeoBench
+    - "arxiv:2606.02246"  # Ego-METAS
+    - "arxiv:2606.04098"  # EVID-Bench
+    - "arxiv:2606.04773"  # NextMotionQA
+    - "arxiv:2606.09243"  # EgoTactile
+    - "arxiv:2606.13040"  # RoboProcessBench
+    - "arxiv:2606.19161"  # HT-Bench
+    - "arxiv:2606.22339"  # T-IMPACT
+    - "arxiv:2606.25877"  # TacVerse
+    - "arxiv:2606.29937"  # REPAIR-Bench
+    - "arxiv:2607.00218"  # EgoSafetyBench
+    - "arxiv:2607.04610"  # RoboVista
+    - "arxiv:2607.12477"  # SIS-Bench
+    - "arxiv:2608.05747"  # GST-Bench
+    - "arxiv:2608.09593"  # MADBench
+    - "arxiv:2608.13239"  # Intentbench-Prime
+    - "arxiv:2608.14284"  # PRM-as-a-Judge 1.5
+    - "arxiv:2608.15410"  # FloodReasonBench
+    - "arxiv:2608.24094"  # SIREN-Bench-v1
+    - "arxiv:2608.30451"  # SeqAlign3DVG
+    - "arxiv:2609.03611"  # FailBench
+    - "arxiv:2609.05401"  # ROBORMBENCH
+    - "arxiv:2609.07135"  # NutriBench-Kitchen
+    - "arxiv:2609.08090"  # RevalExo
+    - "arxiv:2609.16919"  # NeuroSymbEAD
+    - "arxiv:2609.17843"  # RoboVAD
+    - "arxiv:2609.19533"  # SLAMSqueezeBench
+    - "arxiv:2609.27076"  # Pro-Bench
+    - "arxiv:2610.01778"  # GIFTBench
+    - "arxiv:2607.26232"  # BG-REAL
+    - "llm-stats:embspatialbench"  # EmbSpatialBench
+    - "llm-stats:robospatialhome"  # RoboSpatialHome
+    - "opencompass:1922"  # MMSI-Bench
+    - "opencompass:1976"  # IntPhys2
+    - "opencompass:2092"  # Spatial457
+    - "opencompass:2370"  # ArgusInspection
+    - "opencompass:2388"  # VKnowU
+    - "opencompass:2422"  # LENS
   unknown:
+    - "arxiv:2608.26807"  # Behavior2Trip
+    - "arxiv:2609.15625"  # FedLTLib
+    - "arxiv:2609.24663"  # EvoPathBench
+    - "arxiv:2609.34930"  # PDEU-Bench
+    - "arxiv:2610.02715"  # Ego2World
+    - "github:michailfragkiskos/edgemosaic"  # EdgeMosaic
     - "arxiv:2610.08684"  # RenderBench
     - "arxiv:2608.26535"  # Multi2AV-Safety
     - "arxiv:2610.11723"  # MultiWorldBench
@@ -1591,6 +1684,70 @@ skill:
     - "arxiv:2609.35052"  # OPIS
     - "arxiv:2610.01092"  # Ego2Act
     - "arxiv:2609.34271"  # GEdit3D-Bench
+    - "arxiv:2605.29107"  # GEO-Bench
+    - "arxiv:2606.03374"  # eMEM-Bench
+    - "arxiv:2606.14058"  # ReactSim-Bench
+    - "arxiv:2609.13082"  # Embodied-BenchForge
+    - "arxiv:2609.27275"  # BranchDrive
+    - "model-reports:faith_manip"  # FAITH-Manip
+    - "github:tiago369/cross-engine-humanoid-benchmark"  # Cross-Engine Humanoid Benchmark
+    - "github:hervemottaran/alzheimer-classification-benchmark"  # alzheimer-classification-benchmark
+    - "arxiv:2607.13245"  # JITOMA-Bench
+    - "arxiv:2608.17962"  # PRISM
+    - "arxiv:2609.17124"  # LOTUSim-Energy
+    - "arxiv:2609.32313"  # MemTransfer
+    - "arxiv:2609.34210"  # RLE-Bench
+    - "arxiv:2609.34687"  # VCN-Bench
+    - "arxiv:2609.35003"  # MAIL-Bench
+    - "arxiv:2609.36518"  # LIBERO-MAX
+    - "arxiv:2609.36605"  # RoboChrono
+    - "arxiv:2609.36691"  # Video2Skill
+    - "arxiv:2609.36915"  # AeroManip-VLA
+    - "arxiv:2609.37292"  # BAVO-Bench
+    - "arxiv:2609.38719"  # FlapKAD
+    - "arxiv:2609.38966"  # Video2SwimFish
+    - "arxiv:2609.39198"  # DynBench
+    - "arxiv:2610.03248"  # EmbPASS
+    - "arxiv:2610.03278"  # DexJoCo-X
+    - "arxiv:2610.05013"  # EMBER-Bench
+    - "arxiv:2610.05414"  # RMMBench
+    - "arxiv:2610.07922"  # OpenWAM
+    - "arxiv:2610.10388"  # RoboQuest
+    - "arxiv:2610.10409"  # RobotWorld
+    - "arxiv:2610.12069"  # LIVIN
+    - "arxiv:2610.12417"  # WOVEN
+    - "arxiv:2610.12881"  # GeoSpatialBench
+    - "arxiv:2610.13534"  # MAGMA-Bench
+    - "opencompass:2151"  # InternData-A1
+    - "opencompass:2152"  # InternData-N1
+    - "opencompass:2154"  # MotionMillion
+  reasoning:
+    - "arxiv:2606.09027"  # SafeRun
+    - "arxiv:2606.14574"  # SIMMER
+    - "arxiv:2606.01810"  # Causal-Plan-Bench
+    - "arxiv:2609.17910"  # Map2Route
+    - "arxiv:2606.03312"  # RobotValues
+    - "arxiv:2606.17639"  # ERQA-Plus
+    - "arxiv:2607.02680"  # K9-Bench
+    - "arxiv:2607.18867"  # HindsightBench
+    - "arxiv:2608.12197"  # NetlistBench
+    - "arxiv:2608.14721"  # AeroGround
+    - "arxiv:2608.21928"  # GuardianBench
+    - "arxiv:2609.10895"  # ReactHuman
+    - "arxiv:2609.12606"  # GeoVAD-Bench
+    - "arxiv:2609.15455"  # InterSocialBench
+    - "arxiv:2609.18549"  # DynoFluxBench
+    - "arxiv:2609.23695"  # PhysAI-Bench
+    - "arxiv:2609.25841"  # Metric-Bench
+    - "arxiv:2609.28851"  # VisFlip
+    - "arxiv:2609.30952"  # MVVBench
+    - "opencompass:1076"  # PCA-Bench
+    - "opencompass:1243"  # EmbodiedAgentInterface
+    - "opencompass:1847"  # Massive-STEPS
+  language:
+    - "arxiv:2606.04867"  # AICompanionBench
+    - "arxiv:2606.06099"  # CogManip
+    - "arxiv:2608.28053"  # CNeo-Bench
 
 modality:
   # What the evaluated model reads. The records whose description names a
@@ -1598,6 +1755,7 @@ modality:
   # wording point to different inputs. Two kinds of non-text input make a record
   # `multimodal`. `unknown`: the description does not state the input.
   text:
+    - "arxiv:2610.12975"  # SmartSalesBench
     - "arxiv:2605.24687"  # HoloFair
     - "arxiv:2605.26548"  # SEC-bench
     - "arxiv:2605.26978"  # PashtoTTS-Bench
@@ -1660,6 +1818,23 @@ modality:
     - "opencompass:1375"  # VBench
     - "opencompass:2080"  # PhyGenBench
     - "opencompass:531"  # HellaSwag
+    - "arxiv:2605.29107"  # GEO-Bench
+    - "arxiv:2605.30907"  # BlueFin
+    - "arxiv:2606.04867"  # AICompanionBench
+    - "arxiv:2606.06099"  # CogManip
+    - "arxiv:2606.11150"  # ABC-Bench
+    - "arxiv:2607.18867"  # HindsightBench
+    - "arxiv:2607.05363"  # SovereignPA-Bench
+    - "arxiv:2607.20926"  # SciExplore
+    - "arxiv:2607.23332"  # AllocBench
+    - "arxiv:2608.09946"  # HoosierHelp
+    - "arxiv:2608.12197"  # NetlistBench
+    - "arxiv:2608.28053"  # CNeo-Bench
+    - "arxiv:2609.23695"  # PhysAI-Bench
+    - "arxiv:2609.30749"  # ORCA
+    - "opencompass:1243"  # EmbodiedAgentInterface
+    - "opencompass:1847"  # Massive-STEPS
+    - "github:hervemottaran/alzheimer-classification-benchmark"  # alzheimer-classification-benchmark
   image:
     - "arxiv:2606.00188"  # PaintBench
     - "arxiv:2606.01481"  # SafeGen-Bench
@@ -1716,6 +1891,29 @@ modality:
     - "opencompass:1983"  # ByteMorph
     - "opencompass:1993"  # ViStoryBench
     - "opencompass:2048"  # RISEBench
+    - "arxiv:2605.31251"  # ERGeoBench
+    - "arxiv:2606.03312"  # RobotValues
+    - "arxiv:2606.17639"  # ERQA-Plus
+    - "arxiv:2606.22339"  # T-IMPACT
+    - "arxiv:2606.25877"  # TacVerse
+    - "arxiv:2607.04610"  # RoboVista
+    - "arxiv:2607.28645"  # MobileForge
+    - "arxiv:2608.15410"  # FloodReasonBench
+    - "arxiv:2608.21928"  # GuardianBench
+    - "arxiv:2608.29483"  # GeoAgent
+    - "arxiv:2609.12606"  # GeoVAD-Bench
+    - "arxiv:2609.27076"  # Pro-Bench
+    - "arxiv:2609.28851"  # VisFlip
+    - "arxiv:2610.01778"  # GIFTBench
+    - "arxiv:2610.10703"  # OcuBench
+    - "arxiv:2607.26232"  # BG-REAL
+    - "llm-stats:embspatialbench"  # EmbSpatialBench
+    - "llm-stats:robospatialhome"  # RoboSpatialHome
+    - "opencompass:1922"  # MMSI-Bench
+    - "opencompass:2092"  # Spatial457
+    - "opencompass:2350"  # PICABench
+    - "opencompass:2370"  # ArgusInspection
+    - "opencompass:2422"  # LENS
   video:
     - "mteb:MVEB(text, video, v1)"  # MVEB(text, video, v1)
     - "opencompass:2391"  # Threat-Signature_Eval
@@ -1759,12 +1957,14 @@ modality:
     - "opencompass:1277"  # VideoGUI
     - "opencompass:1976"  # IntPhys2
     - "opencompass:1999"  # MORSE-500
+    - "opencompass:2388"  # VKnowU
   audio:
     - "arxiv:2606.07229"  # MMAE
     - "arxiv:2607.05365"  # SPEARBench
     - "evalscope:seed_tts_eval"  # Seed-TTS-Eval
     - "github:kadirnar/voice-agent-next"  # voice-agent-next
     - "llm-stats:big-bench-audio"  # Big Bench Audio
+    - "arxiv:2608.09593"  # MADBench
   spatial_embodied:
     - "arxiv:2606.14058"  # ReactSim-Bench
     - "arxiv:2608.29793"  # City3D-MultiGen
@@ -1802,7 +2002,25 @@ modality:
     - "opencompass:1829"  # MMS-VPR
     - "opencompass:1926"  # VideoMathQA
     - "opencompass:2067"  # LongVALE
+    - "arxiv:2606.02246"  # Ego-METAS
+    - "arxiv:2606.19161"  # HT-Bench
+    - "arxiv:2606.26793"  # ART-SafeBench
+    - "arxiv:2606.29937"  # REPAIR-Bench
+    - "arxiv:2608.14721"  # AeroGround
+    - "arxiv:2608.17962"  # PRISM
+    - "arxiv:2608.24094"  # SIREN-Bench-v1
+    - "arxiv:2608.30451"  # SeqAlign3DVG
+    - "arxiv:2609.08090"  # RevalExo
+    - "arxiv:2609.23407"  # OmniEchoBench
+    - "opencompass:1076"  # PCA-Bench
+    - "arxiv:2609.19876"  # SlugTrails
+    - "arxiv:2608.14389"  # GBU-Palm
   unknown:
+    - "arxiv:2606.01810"  # Causal-Plan-Bench
+    - "arxiv:2609.37871"  # ExceptionDrive
+    - "arxiv:2610.13021"  # EmbodiedCLBench
+    - "arxiv:2609.15625"  # FedLTLib
+    - "github:michailfragkiskos/edgemosaic"  # EdgeMosaic
     - "arxiv:2610.08684"  # RenderBench
     - "arxiv:2608.26535"  # Multi2AV-Safety
     - "arxiv:2605.29360"  # MiraBench
@@ -1858,6 +2076,94 @@ modality:
     - "llm-stats:qwen-svg"  # QwenSVG
     - "opencompass:1917"  # Orak
     - "opencompass:2574"  # GAUGE
+    - "arxiv:2605.29074"  # Embodied3DBench
+    - "arxiv:2605.31196"  # TouchSafeBench
+    - "arxiv:2606.03374"  # eMEM-Bench
+    - "arxiv:2606.13040"  # RoboProcessBench
+    - "arxiv:2607.21471"  # FutureSurf
+    - "arxiv:2609.03611"  # FailBench
+    - "arxiv:2609.05401"  # ROBORMBENCH
+    - "arxiv:2609.10895"  # ReactHuman
+    - "arxiv:2609.13082"  # Embodied-BenchForge
+    - "arxiv:2609.15455"  # InterSocialBench
+    - "arxiv:2609.16919"  # NeuroSymbEAD
+    - "arxiv:2609.24308"  # HappyWorld-Bench
+    - "arxiv:2609.25841"  # Metric-Bench
+    - "arxiv:2609.27275"  # BranchDrive
+    - "arxiv:2608.01948"  # Event ActivityNet
+    - "arxiv:2607.13245"  # JITOMA-Bench
+    - "arxiv:2609.17124"  # LOTUSim-Energy
+    - "arxiv:2609.32313"  # MemTransfer
+    - "arxiv:2609.34210"  # RLE-Bench
+    - "arxiv:2609.34687"  # VCN-Bench
+    - "arxiv:2609.35003"  # MAIL-Bench
+    - "arxiv:2609.36518"  # LIBERO-MAX
+    - "arxiv:2609.36605"  # RoboChrono
+    - "arxiv:2609.36691"  # Video2Skill
+    - "arxiv:2609.36915"  # AeroManip-VLA
+    - "arxiv:2609.37292"  # BAVO-Bench
+    - "arxiv:2609.38719"  # FlapKAD
+    - "arxiv:2609.38966"  # Video2SwimFish
+    - "arxiv:2609.39198"  # DynBench
+    - "arxiv:2610.03248"  # EmbPASS
+    - "arxiv:2610.03278"  # DexJoCo-X
+    - "arxiv:2610.05013"  # EMBER-Bench
+    - "arxiv:2610.05414"  # RMMBench
+    - "arxiv:2610.07922"  # OpenWAM
+    - "arxiv:2610.10388"  # RoboQuest
+    - "arxiv:2610.10409"  # RobotWorld
+    - "arxiv:2610.12069"  # LIVIN
+    - "arxiv:2610.12417"  # WOVEN
+    - "arxiv:2610.13534"  # MAGMA-Bench
+    - "opencompass:2151"  # InternData-A1
+    - "opencompass:2152"  # InternData-N1
+    - "opencompass:2154"  # MotionMillion
+
+interaction:
+  # The labels name only a topic such as robotics or planning, and the
+  # description states only a motivation or a dataset.
+  unknown:
+    - "arxiv:2607.13245"  # JITOMA-Bench
+    - "arxiv:2608.17962"  # PRISM
+    - "arxiv:2609.17124"  # LOTUSim-Energy
+    - "arxiv:2609.32313"  # MemTransfer
+    - "arxiv:2609.34210"  # RLE-Bench
+    - "arxiv:2609.34687"  # VCN-Bench
+    - "arxiv:2609.35003"  # MAIL-Bench
+    - "arxiv:2609.36518"  # LIBERO-MAX
+    - "arxiv:2609.36605"  # RoboChrono
+    - "arxiv:2609.36691"  # Video2Skill
+    - "arxiv:2609.36915"  # AeroManip-VLA
+    - "arxiv:2609.37292"  # BAVO-Bench
+    - "arxiv:2609.38719"  # FlapKAD
+    - "arxiv:2609.38966"  # Video2SwimFish
+    - "arxiv:2609.39198"  # DynBench
+    - "arxiv:2609.35052"  # OPIS
+    - "arxiv:2610.01092"  # Ego2Act
+    - "arxiv:2610.03248"  # EmbPASS
+    - "arxiv:2610.03278"  # DexJoCo-X
+    - "arxiv:2610.05013"  # EMBER-Bench
+    - "arxiv:2610.05414"  # RMMBench
+    - "arxiv:2610.07922"  # OpenWAM
+    - "arxiv:2610.10388"  # RoboQuest
+    - "arxiv:2610.10409"  # RobotWorld
+    - "arxiv:2610.12069"  # LIVIN
+    - "arxiv:2610.12417"  # WOVEN
+    - "arxiv:2610.12881"  # GeoSpatialBench
+    - "arxiv:2610.13534"  # MAGMA-Bench
+    - "opencompass:2151"  # InternData-A1
+    - "opencompass:2152"  # InternData-N1
+    - "opencompass:2154"  # MotionMillion
+    - "arxiv:2609.24663"  # EvoPathBench
+    - "arxiv:2609.34930"  # PDEU-Bench
+    - "arxiv:2608.26807"  # Behavior2Trip
+    - "arxiv:2610.02715"  # Ego2World
+    - "arxiv:2610.12190"  # DataSense-Bench
+    - "arxiv:2609.37871"  # ExceptionDrive
+    - "arxiv:2610.13021"  # EmbodiedCLBench
+  multi_turn:
+    - "arxiv:2606.06099"  # CogManip
+    - "arxiv:2610.12975"  # SmartSalesBench
 
 same_name:
   "model-reports:aa_briefcase": ["llm-stats:aa-briefcase", "artificial-analysis:aa-briefcase"]  # AA-Briefcase
@@ -2366,6 +2672,140 @@ agentic:
   "model-reports:cyberwheel": "Cyberwheel"
   "model-reports:yawning_titan": "YAWNING-TITAN"
   "model-reports:reward_hacking_benchmark_rhb": "Reward Hacking Benchmark (RHB)"
+  "arxiv:2605.23187": "IntentionNav"
+  "arxiv:2605.24043": "ActiveSciBench"
+  "arxiv:2605.25200": "GroupTravelBench"
+  "arxiv:2605.27759": "Colosseum V2"
+  "arxiv:2605.27886": "Tabero"
+  "arxiv:2605.28237": "POINav-Bench"
+  "arxiv:2605.29710": "PhAIL (Physical AI Leaderboard)"
+  "arxiv:2605.30639": "PInVerify"
+  "arxiv:2605.30907": "BlueFin"
+  "arxiv:2605.30931": "MineExplorer"
+  "arxiv:2606.00773": "SafeVLA-Bench"
+  "arxiv:2606.01046": "TravelEval"
+  "arxiv:2606.01848": "RescueBench"
+  "arxiv:2606.02277": "RoboSemanticBench"
+  "arxiv:2606.04569": "MineXplore"
+  "arxiv:2606.08278": "SIMPLE"
+  "arxiv:2606.10382": "UMI-Bench"
+  "arxiv:2606.11150": "ABC-Bench"
+  "arxiv:2606.11901": "DuoBench"
+  "arxiv:2606.12936": "Pipette"
+  "arxiv:2606.13148": "TerraBench"
+  "arxiv:2606.13877": "ContactWorld"
+  "arxiv:2606.16178": "ReMemBench"
+  "arxiv:2606.16826": "ATOM-Bench"
+  "arxiv:2606.16953": "SidewalkBench"
+  "arxiv:2606.17833": "HumanoidArena"
+  "arxiv:2606.18097": "WireCraft"
+  "arxiv:2606.18239": "EBench"
+  "arxiv:2606.18847": "WorldLines"
+  "arxiv:2606.21011": "R2HandoverSim"
+  "arxiv:2606.22338": "RoboMME-Interference"
+  "arxiv:2606.26443": "WatchAct"
+  "arxiv:2606.26793": "ART-SafeBench"
+  "arxiv:2606.27079": "ForesightSafety-VLA"
+  "arxiv:2606.27826": "NormAct"
+  "arxiv:2606.28049": "AirGroundBench"
+  "arxiv:2606.29247": "SurgVLA-Bench"
+  "arxiv:2607.01938": "PhysMani-Bench"
+  "arxiv:2607.03920": "LH-AVLN"
+  "arxiv:2607.04234": "SoftVTBench"
+  "arxiv:2607.04434": "RoboDojo"
+  "arxiv:2607.05363": "SovereignPA-Bench"
+  "arxiv:2607.06052": "ThorArena"
+  "arxiv:2607.08751": "DexVerse"
+  "arxiv:2607.09190": "TactiDex"
+  "arxiv:2607.10180": "ActiveFly-Bench"
+  "arxiv:2607.13056": "HRIBench"
+  "arxiv:2607.13621": "UESF-Bench"
+  "arxiv:2607.13653": "REAL-Bench"
+  "arxiv:2607.14021": "Industrial Dexterity Benchmark"
+  "arxiv:2607.14341": "GCA-Bench"
+  "arxiv:2607.14543": "SafeRelBench"
+  "arxiv:2607.15641": "IMBench"
+  "arxiv:2607.19695": "NavVerse"
+  "arxiv:2607.20926": "SciExplore"
+  "arxiv:2607.21588": "AXIS"
+  "arxiv:2607.22014": "MissionBench"
+  "arxiv:2607.23332": "AllocBench"
+  "arxiv:2607.24481": "ArmnetBench"
+  "arxiv:2607.25886": "RSIBench-Data"
+  "arxiv:2607.26977": "TREK"
+  "arxiv:2607.27180": "HumanCLAW-Bench"
+  "arxiv:2608.08814": "360CityArena"
+  "arxiv:2608.09072": "SWE-RPG"
+  "arxiv:2608.09946": "HoosierHelp"
+  "arxiv:2608.12860": "HumanoidVLN"
+  "arxiv:2608.14049": "FlatLab"
+  "arxiv:2608.14379": "ReflexBench"
+  "arxiv:2608.17318": "CondVLN"
+  "arxiv:2608.17386": "ManiGuard-Bench"
+  "arxiv:2608.17600": "LIBERO-VIFO"
+  "arxiv:2608.18701": "SoftVTBench: A Deformation-Aware Visuo-Tactile Dataset and Benchmark for Deformable-Object Manipulation"
+  "arxiv:2608.20318": "AI4AI-Bench"
+  "arxiv:2608.22301": "The Imitator Game"
+  "arxiv:2608.22637": "OmniCAD"
+  "arxiv:2608.22990": "InstructMove"
+  "arxiv:2608.25039": "LifePlanner"
+  "arxiv:2608.26947": "4DSynth-Nav"
+  "arxiv:2608.29483": "GeoAgent"
+  "arxiv:2608.30536": "Behavior-Skill"
+  "arxiv:2608.31100": "S3Gym"
+  "arxiv:2608.31111": "ASPIRE"
+  "arxiv:2609.00641": "AM-Bench"
+  "arxiv:2609.00906": "Peg-in-Bench"
+  "arxiv:2609.02462": "VIPS"
+  "arxiv:2609.04667": "ERPBench"
+  "arxiv:2609.05079": "TruthInsightBench"
+  "arxiv:2609.05178": "LIBERO-Recover Benchmark"
+  "arxiv:2609.05260": "One Word, Different Action"
+  "arxiv:2609.05324": "RoboSPA"
+  "arxiv:2609.06368": "LANTERN"
+  "arxiv:2609.07047": "MEMOBench"
+  "arxiv:2609.08209": "RoboReel"
+  "arxiv:2609.08292": "EvoNav-Bench"
+  "arxiv:2609.08402": "AGOS-Bench"
+  "arxiv:2609.10243": "FolDeX"
+  "arxiv:2609.14857": "ModularRSI"
+  "arxiv:2609.15726": "Bench2Dex"
+  "arxiv:2609.16075": "AssemblyGrid v1"
+  "arxiv:2609.17106": "BRAVE-6D"
+  "arxiv:2609.17745": "REVERSAL-BENCH"
+  "arxiv:2609.19554": "VABench"
+  "arxiv:2609.21223": "SafeStage"
+  "arxiv:2609.22803": "ARCGym"
+  "arxiv:2609.23407": "OmniEchoBench"
+  "arxiv:2609.24124": "ActiveArena-Bench"
+  "arxiv:2609.24350": "LIBERO-VPro"
+  "arxiv:2609.24778": "H2RBench"
+  "arxiv:2609.25376": "VLAQuantBench"
+  "arxiv:2609.25562": "IndustrialVLA-Bench"
+  "arxiv:2609.25636": "RoboFollow"
+  "arxiv:2609.25689": "MotionForge"
+  "arxiv:2609.26292": "RoboTwin-Phys"
+  "arxiv:2609.26872": "MSK-Bench"
+  "arxiv:2609.27449": "X2Real"
+  "arxiv:2609.28236": "EmbodiedMemory-Bench"
+  "arxiv:2609.28952": "RoboRecover"
+  "arxiv:2609.31507": "SatNav"
+  "arxiv:2609.33807": "CodeActionBench"
+  "arxiv:2609.34782": "CoHuB: A Simulation Benchmark for Multi-Humanoid Collaboration"
+  "arxiv:2609.35025": "AutoDataBench"
+  "arxiv:2609.35032": "JRDB-AVR"
+  "arxiv:2610.10421": "AirGroundVLN"
+  "arxiv:2610.15425": "RoboCombine"
+  "github:guptabhishekumar/grit-benchmark": "GRIT"
+  "github:p20030920p/sim2real-algobench": "Sim2Real-AlgoBench"
+  "model-reports:libero": "LIBERO"
+  "model-reports:persona_robot_bench": "PersonaRobotBench"
+  "model-reports:robocasa": "RoboCasa"
+  "model-reports:roboclock": "RoboClock"
+  "opencompass:2129": "LangNavBench"
+  "arxiv:2605.26239": "Sentinel Challenge"
+  "arxiv:2607.07844": "Shift & Drift"
+  "arxiv:2608.27371": "ESRP-Bench"
 
 not_agentic:
   "arxiv:2605.22645": "agent named only as a scorer, generator, or data source"  # AtelierEval
@@ -2445,3 +2885,117 @@ not_agentic:
   "model-reports:evaluation_awareness_benchmark": "classifies recorded transcripts"  # Evaluation awareness benchmark
   "model-reports:lure": "replays recorded sessions and scores one response"  # LURE
   "model-reports:sevra_bench": "plans, labels, choices, or one-shot answers without an interaction loop"  # SEVRA-Bench
+  "arxiv:2605.24777": "recorded questions, detection, or prediction without an interaction loop"  # MR-LiDAR
+  "arxiv:2605.29074": "recorded questions, detection, or prediction without an interaction loop"  # Embodied3DBench
+  "arxiv:2605.31196": "recorded questions, detection, or prediction without an interaction loop"  # TouchSafeBench
+  "arxiv:2605.31251": "recorded questions, detection, or prediction without an interaction loop"  # ERGeoBench
+  "arxiv:2606.02246": "recorded questions, detection, or prediction without an interaction loop"  # Ego-METAS
+  "arxiv:2606.03374": "recorded questions, detection, or prediction without an interaction loop"  # eMEM-Bench
+  "arxiv:2606.04098": "recorded questions, detection, or prediction without an interaction loop"  # EVID-Bench
+  "arxiv:2606.04773": "recorded questions, detection, or prediction without an interaction loop"  # NextMotionQA
+  "arxiv:2606.09243": "recorded questions, detection, or prediction without an interaction loop"  # EgoTactile
+  "arxiv:2606.13040": "recorded questions, detection, or prediction without an interaction loop"  # RoboProcessBench
+  "arxiv:2606.17639": "recorded questions, detection, or prediction without an interaction loop"  # ERQA-Plus
+  "arxiv:2606.19161": "recorded questions, detection, or prediction without an interaction loop"  # HT-Bench
+  "arxiv:2606.22339": "recorded questions, detection, or prediction without an interaction loop"  # T-IMPACT
+  "arxiv:2606.25877": "recorded questions, detection, or prediction without an interaction loop"  # TacVerse
+  "arxiv:2606.29937": "recorded questions, detection, or prediction without an interaction loop"  # REPAIR-Bench
+  "arxiv:2607.00218": "recorded questions, detection, or prediction without an interaction loop"  # EgoSafetyBench
+  "arxiv:2607.02680": "recorded questions, detection, or prediction without an interaction loop"  # K9-Bench
+  "arxiv:2607.04610": "recorded questions, detection, or prediction without an interaction loop"  # RoboVista
+  "arxiv:2607.12477": "recorded questions, detection, or prediction without an interaction loop"  # SIS-Bench
+  "arxiv:2607.21471": "recorded questions, detection, or prediction without an interaction loop"  # FutureSurf
+  "arxiv:2607.24016": "recorded questions, detection, or prediction without an interaction loop"  # DailyBench
+  "arxiv:2607.26232": "recorded questions, detection, or prediction without an interaction loop"  # BG-REAL
+  "arxiv:2608.05747": "recorded questions, detection, or prediction without an interaction loop"  # GST-Bench
+  "arxiv:2608.09593": "recorded questions, detection, or prediction without an interaction loop"  # MADBench
+  "arxiv:2608.13239": "recorded questions, detection, or prediction without an interaction loop"  # Intentbench-Prime
+  "arxiv:2608.14721": "recorded questions, detection, or prediction without an interaction loop"  # AeroGround
+  "arxiv:2608.15410": "recorded questions, detection, or prediction without an interaction loop"  # FloodReasonBench
+  "arxiv:2608.24094": "recorded questions, detection, or prediction without an interaction loop"  # SIREN-Bench-v1
+  "arxiv:2608.30451": "recorded questions, detection, or prediction without an interaction loop"  # SeqAlign3DVG
+  "arxiv:2609.03611": "recorded questions, detection, or prediction without an interaction loop"  # FailBench
+  "arxiv:2609.07135": "recorded questions, detection, or prediction without an interaction loop"  # NutriBench-Kitchen
+  "arxiv:2609.08090": "recorded questions, detection, or prediction without an interaction loop"  # RevalExo
+  "arxiv:2609.16919": "recorded questions, detection, or prediction without an interaction loop"  # NeuroSymbEAD
+  "arxiv:2609.17843": "recorded questions, detection, or prediction without an interaction loop"  # RoboVAD
+  "arxiv:2609.19533": "recorded questions, detection, or prediction without an interaction loop"  # SLAMSqueezeBench
+  "arxiv:2609.27076": "recorded questions, detection, or prediction without an interaction loop"  # Pro-Bench
+  "arxiv:2609.27275": "recorded questions, detection, or prediction without an interaction loop"  # BranchDrive
+  "arxiv:2609.30952": "recorded questions, detection, or prediction without an interaction loop"  # MVVBench
+  "arxiv:2610.01778": "recorded questions, detection, or prediction without an interaction loop"  # GIFTBench
+  "github:hervemottaran/alzheimer-classification-benchmark": "recorded questions, detection, or prediction without an interaction loop"  # alzheimer-classification-benchmark
+  "llm-stats:embspatialbench": "recorded questions, detection, or prediction without an interaction loop"  # EmbSpatialBench
+  "llm-stats:robospatialhome": "recorded questions, detection, or prediction without an interaction loop"  # RoboSpatialHome
+  "opencompass:1922": "recorded questions, detection, or prediction without an interaction loop"  # MMSI-Bench
+  "opencompass:1976": "recorded questions, detection, or prediction without an interaction loop"  # IntPhys2
+  "opencompass:2092": "recorded questions, detection, or prediction without an interaction loop"  # Spatial457
+  "opencompass:2370": "recorded questions, detection, or prediction without an interaction loop"  # ArgusInspection
+  "opencompass:2388": "recorded questions, detection, or prediction without an interaction loop"  # VKnowU
+  "opencompass:2422": "recorded questions, detection, or prediction without an interaction loop"  # LENS
+  "arxiv:2605.23176": "recorded questions, detection, or prediction without an interaction loop"  # DRIVESPATIAL
+  "arxiv:2606.02482": "recorded questions, detection, or prediction without an interaction loop"  # X-Stream
+  "arxiv:2606.03890": "recorded questions, detection, or prediction without an interaction loop"  # OVO-S-Bench
+  "arxiv:2606.09746": "recorded questions, detection, or prediction without an interaction loop"  # ST-Bench
+  "arxiv:2606.31875": "recorded questions, detection, or prediction without an interaction loop"  # SENSE-VAD
+  "arxiv:2607.19911": "recorded questions, detection, or prediction without an interaction loop"  # LoRFT
+  "arxiv:2607.23537": "recorded questions, detection, or prediction without an interaction loop"  # ObsDriveBench
+  "arxiv:2608.15539": "recorded questions, detection, or prediction without an interaction loop"  # CrossView
+  "arxiv:2609.03677": "recorded questions, detection, or prediction without an interaction loop"  # AD-Diff Bench
+  "arxiv:2609.07547": "recorded questions, detection, or prediction without an interaction loop"  # OmniSmall
+  "arxiv:2606.03312": "plans, labels, choices, or one-shot answers without an interaction loop"  # RobotValues
+  "arxiv:2608.12197": "plans, labels, choices, or one-shot answers without an interaction loop"  # NetlistBench
+  "arxiv:2608.21928": "plans, labels, choices, or one-shot answers without an interaction loop"  # GuardianBench
+  "arxiv:2608.28053": "plans, labels, choices, or one-shot answers without an interaction loop"  # CNeo-Bench
+  "arxiv:2609.10895": "plans, labels, choices, or one-shot answers without an interaction loop"  # ReactHuman
+  "arxiv:2609.12606": "plans, labels, choices, or one-shot answers without an interaction loop"  # GeoVAD-Bench
+  "arxiv:2609.15455": "plans, labels, choices, or one-shot answers without an interaction loop"  # InterSocialBench
+  "arxiv:2609.18549": "plans, labels, choices, or one-shot answers without an interaction loop"  # DynoFluxBench
+  "arxiv:2609.23695": "plans, labels, choices, or one-shot answers without an interaction loop"  # PhysAI-Bench
+  "arxiv:2609.28851": "plans, labels, choices, or one-shot answers without an interaction loop"  # VisFlip
+  "arxiv:2609.30749": "plans, labels, choices, or one-shot answers without an interaction loop"  # ORCA
+  "arxiv:2609.25841": "plans, labels, choices, or one-shot answers without an interaction loop"  # Metric-Bench
+  "arxiv:2607.18867": "plans, labels, choices, or one-shot answers without an interaction loop"  # HindsightBench
+  "arxiv:2607.28645": "plans, labels, choices, or one-shot answers without an interaction loop"  # MobileForge
+  "opencompass:1076": "plans, labels, choices, or one-shot answers without an interaction loop"  # PCA-Bench
+  "opencompass:1243": "plans, labels, choices, or one-shot answers without an interaction loop"  # EmbodiedAgentInterface
+  "opencompass:1847": "plans, labels, choices, or one-shot answers without an interaction loop"  # Massive-STEPS
+  "arxiv:2605.30284": "plans, labels, choices, or one-shot answers without an interaction loop"  # ProjectionBench
+  "arxiv:2605.30329": "plans, labels, choices, or one-shot answers without an interaction loop"  # SoundnessBench
+  "arxiv:2606.02747": "plans, labels, choices, or one-shot answers without an interaction loop"  # Plan2Map
+  "arxiv:2606.05744": "plans, labels, choices, or one-shot answers without an interaction loop"  # PlanBench-V
+  "arxiv:2606.09027": "plans, labels, choices, or one-shot answers without an interaction loop"  # SafeRun
+  "arxiv:2606.14574": "plans, labels, choices, or one-shot answers without an interaction loop"  # SIMMER
+  "arxiv:2607.00491": "plans, labels, choices, or one-shot answers without an interaction loop"  # MindEdit-Bench
+  "arxiv:2607.11079": "plans, labels, choices, or one-shot answers without an interaction loop"  # SDABench
+  "arxiv:2608.06931": "plans, labels, choices, or one-shot answers without an interaction loop"  # Science Edge Evaluation
+  "arxiv:2608.20237": "plans, labels, choices, or one-shot answers without an interaction loop"  # RuleMaze
+  "arxiv:2608.24954": "plans, labels, choices, or one-shot answers without an interaction loop"  # AFDBench
+  "arxiv:2608.28062": "plans, labels, choices, or one-shot answers without an interaction loop"  # VisTarget-Bench
+  "arxiv:2609.15625": "plans, labels, choices, or one-shot answers without an interaction loop"  # FedLTLib
+  "arxiv:2605.29107": "evaluates a judge, auditor, explanation, or supporting system"  # GEO-Bench
+  "arxiv:2606.04867": "evaluates a judge, auditor, explanation, or supporting system"  # AICompanionBench
+  "arxiv:2608.14284": "evaluates a judge, auditor, explanation, or supporting system"  # PRM-as-a-Judge 1.5
+  "arxiv:2609.05401": "evaluates a judge, auditor, explanation, or supporting system"  # ROBORMBENCH
+  "arxiv:2609.13082": "evaluates a judge, auditor, explanation, or supporting system"  # Embodied-BenchForge
+  "model-reports:faith_manip": "evaluates a judge, auditor, explanation, or supporting system"  # FAITH-Manip
+  "github:tiago369/cross-engine-humanoid-benchmark": "evaluates a judge, auditor, explanation, or supporting system"  # Cross-Engine Humanoid Benchmark
+  "github:michailfragkiskos/edgemosaic": "evaluates a judge, auditor, explanation, or supporting system"  # EdgeMosaic
+  "arxiv:2606.14058": "evaluates a judge, auditor, explanation, or supporting system"  # ReactSim-Bench
+  "arxiv:2605.29360": "generates or edits media or a world without acting in it"  # MiraBench
+  "arxiv:2606.00188": "generates or edits media or a world without acting in it"  # PaintBench
+  "arxiv:2606.01600": "generates or edits media or a world without acting in it"  # RoboTrustBench
+  "arxiv:2606.11129": "generates or edits media or a world without acting in it"  # WorldOlympiad
+  "arxiv:2607.19876": "generates or edits media or a world without acting in it"  # KineBench
+  "arxiv:2608.05799": "generates or edits media or a world without acting in it"  # XEWorld
+  "arxiv:2608.05948": "generates or edits media or a world without acting in it"  # GAUGE
+  "arxiv:2608.13049": "generates or edits media or a world without acting in it"  # H2R-Bench
+  "arxiv:2609.11172": "generates or edits media or a world without acting in it"  # EgoGenEval
+  "arxiv:2609.24308": "generates or edits media or a world without acting in it"  # HappyWorld-Bench
+  "arxiv:2609.26314": "generates or edits media or a world without acting in it"  # TriWorldBench
+  "opencompass:2080": "generates or edits media or a world without acting in it"  # PhyGenBench
+  "opencompass:2350": "generates or edits media or a world without acting in it"  # PICABench
+  "arxiv:2610.10703": "generates or edits media or a world without acting in it"  # OcuBench
+  "arxiv:2606.01810": "plans, labels, choices, or one-shot answers without an interaction loop"  # Causal-Plan-Bench
+  "arxiv:2609.17910": "plans, labels, choices, or one-shot answers without an interaction loop"  # Map2Route
+  "arxiv:2608.08070": "recorded questions, detection, or prediction without an interaction loop"  # SurgWMBench
