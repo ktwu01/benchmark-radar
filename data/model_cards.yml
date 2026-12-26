@@ -550,6 +550,22 @@ source_documents:
     published: 2026-08-09
     retrieved_at: 2026-12-20
 
+  # EndlessPerf 1.0's official leaderboard data (#1752), pinned to the
+  # "Release EndlessPerf 1.0" commit (2026-12-17). The file's own snapshot
+  # field reads 2026-12-16; its scores match Table 13 of the technical report
+  # (https://tychoresearch.github.io/endlessperf/assets/endlessperf-tech-report.pdf),
+  # which prints them rounded to whole points. The team ran every system.
+  # Effort tiers in the score protocols come from leaderboard.html and
+  # assets/data/effort_pareto.json at the same commit.
+  - id: endlessperf_leaderboard_aeccb1f
+    name: EndlessPerf 1.0 leaderboard data (leaderboard.json at commit aeccb1f)
+    publisher: EndlessPerf Team
+    document_type: benchmark_leaderboard
+    url: https://github.com/tychoresearch/endlessperf/blob/aeccb1fe3ecff79feb73f49565575956f541f6fc/assets/data/leaderboard.json
+    benchmarks: [endlessperf]
+    published: 2026-12-17
+    retrieved_at: 2026-12-25
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -2635,6 +2651,35 @@ benchmarks:
       harness differs by row (Claude Code or Codex). The provider's safety
       system stopped three Claude Opus 5.5 runs, which count as zero; on its
       other 29 tasks it scores 65.6.
+
+  # Submitted by its authors in #1752. Released is the date of the
+  # "Release EndlessPerf 1.0" commit in tychoresearch/endlessperf; the
+  # technical report is dated December 17, 2026.
+  - id: endlessperf
+    name: EndlessPerf
+    aliases: ["EndlessPerf", "EndlessPerf 1.0", "EndlessPerf: Beyond-Human Repository-Level Code Optimization"]
+    domain: coding_agent
+    url: https://tychoresearch.github.io/endlessperf/
+    released: 2026-12-17
+    caveat: >-
+      Agents speed up 46 tasks from 43 real repositories in nine languages.
+      The score is
+      1000 times the geometric mean, over tasks, of the patch's speedup
+      divided by a repaired human PR's speedup, with no upper cap; a build,
+      test or fuzz failure counts as no speedup, so doing nothing scores
+      about 200, not 0. The recorded value is the Frozen Fuzz score; the
+      same checks without fuzzing can score far higher (Grok 4.6 1544
+      against 1112). Each system made one attempt per task, and the authors
+      report that all 18 adjacent-rank pairs overlap in 95% paired-bootstrap
+      intervals. The harness, turn limit and effort tier differ by row:
+      Claude Code with a hard 100-turn cap, Codex CLI and Kimi K3.1 Pro with
+      no hard cap, Gemini 4 Neon in Antigravity CLI, and MiniMax-M4 as a
+      100-turn cut of a 500-turn run. Effort ranges from medium (Claude
+      Opus, Sonnet and Haiku 5.5) to xhigh (Gemini 4 Neon and five GPT
+      models); the page states none for GPT-6.3 Astra, Kimi K3.1 Pro, Hy4
+      and MiniMax-M4. The authors found GLM-5.3, Grok 4.7 and Hy4 often
+      stopped by the cap, and on an earlier task set the GPT models scored
+      1.50x higher in Codex CLI than in OpenHands.
 
   # More LatchBio benchmarks for #1296. SpatialBench-Long and EpiBench carry
   # scores from pinned tables; VariantBench, TxBench-PP and OncologyBench

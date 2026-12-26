@@ -4016,6 +4016,7 @@ benchmarks:
   model-reports:elimination_game: elimination-game
   model-reports:embspatialbench: embspatialbench-2
   model-reports:emergent_misalignment_evaluation_questions: emergent-misalignment-evaluation-questions
+  model-reports:endlessperf: endlessperf
   model-reports:enterprisebench_corecraft: enterprisebench-corecraft
   model-reports:enterpriseops_gym: enterpriseops-gym
   model-reports:era_enterprise_alignment_benchmark: era-enterprise-alignment-benchmark
