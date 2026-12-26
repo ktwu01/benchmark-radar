@@ -562,6 +562,19 @@ source_documents:
     benchmarks: [openphysics_bench, openphysics_bench_lite]
     retrieved_at: 2026-12-22
 
+  # Continual-ARC's paper (#1807). Table 1 is the authors' own runs, so the rows are
+  # publisher runs. The numbers are read from Table 1 of arXiv 2611.14505v1; the
+  # authors' repository keeps that version's LaTeX source (paper/sections/tables/
+  # tests.tex), unchanged through v3 (15 November 2026).
+  - id: continual_arc_paper_2611_14505v1
+    name: "Continual-ARC: Measuring Skill Acquisition over a Working Lifetime (arXiv 2611.14505v1), Table 1"
+    publisher: unify
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2611.14505v1
+    benchmarks: [continual_arc]
+    published: 2026-11-10
+    retrieved_at: 2026-12-26
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -9903,6 +9916,33 @@ benchmarks:
         - https://github.com/OpenRSI-Foundation/openphysics-bench/blob/e6f0e43235d7a50a3b9d50a3af171cbd81a8540b/README.md#license-and-terms
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
+
+  # #1807. `released` is the first arXiv version, 10 November 2026.
+  - id: continual_arc
+    name: Continual-ARC
+    aliases: ["Continual-ARC", "Continual ARC", "Continual-ARC: Measuring Skill Acquisition over a Working Lifetime"]
+    domain: agent
+    creator: unify
+    url: https://arxiv.org/abs/2611.14505
+    released: 2026-11-10
+    caveat: >-
+      A continual-learning benchmark built from the three ARC-AGI editions. A
+      stream serves fresh instances of tasks that return after gaps while new
+      tasks keep arriving, and the learner pays from a fixed budget per
+      instance for demonstrations and wrong answers; an unsolved instance costs
+      the whole budget. A learner may keep anything between instances, so notes
+      in a harness and weight updates are scored on one scale. After the
+      stream the learner is frozen and tested on fresh instances of the tasks
+      it met (seen test) and on tasks it never met (held-out test). The
+      recorded score is the held-out share: the share of its reset's spend the
+      learner saves, where the reset is the same learner with its state wiped
+      before every instance. It measures improvement, not ability: a strong
+      model that learns nothing scores near 0 (GLM-5.3 Flash in prime-agent
+      solves 94.2% of the held-out test with or without its memory, per the
+      paper's appendix, and scores 0.00), and a learner that does worse than its reset scores below 0.
+      Shares compare only on the same ARC-AGI edition and number of users.
+      The paper's 95% intervals are wide, often crossing 0, and the seen-test
+      shares, which run higher, are in the same table but not recorded here.
 
   # ---- Split out of shared records (benchmark-radar-paper#125) ----
   - id: frontierswe
