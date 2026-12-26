@@ -1578,6 +1578,10 @@ def _direction_trends_seed(
             "add up to a total.",
             "Undated counts every record in the direction that has no release date, whatever "
             "the window.",
+            f"{model['month_only']:,} records dated only to a month overlap this period; each "
+            "counts only in a window that holds its whole month and in no weekly bar."
+            if model["month_only"]
+            else "",
             ""
             if model["comparable"]
             else "No comparison: the previous 30 days start before the discovery stream "

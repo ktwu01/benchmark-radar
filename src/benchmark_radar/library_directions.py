@@ -262,8 +262,21 @@ DISCOVERY_SOURCE = "claire_radar"
 
 
 def _day_number(value: str) -> int:
-    normalized = f"{value}-01" if len(value) == 7 else value
-    return date.fromisoformat(normalized).toordinal()
+    return date.fromisoformat(value).toordinal()
+
+
+def _day_span(value: str) -> tuple[int, int]:
+    """The first and last day a release date can mean, as day numbers.
+
+    A month-precision date ("2026-08") spans its whole month; placing it on
+    one day would invent a release day the source never gave."""
+    if len(value) != 7:
+        day = _day_number(value)
+        return day, day
+    year, month = (int(part) for part in value.split("-"))
+    first = date(year, month, 1)
+    following = date(year + month // 12, month % 12 + 1, 1)
+    return first.toordinal(), following.toordinal() - 1
 
 
 def discovery_since(records: list[dict[str, Any]]) -> str | None:
@@ -315,8 +328,11 @@ def direction_trend_rows(
     Nearly every recent record comes from Claire Radar's discovery stream, which
     starts at `discovery_since`. A window or week that begins before that date
     would undercount and fake growth, so `previous` is None and such weeks are
-    None rather than zero. directionTrendRows in app.js computes the same rows;
-    a test holds them equal.
+    None rather than zero. A record dated only to a month counts in a window
+    only when the window holds its whole month, and in no weekly bar, since a
+    month is longer than a week; `month_only` counts such records whose month
+    overlaps the windows or weeks shown. directionTrendRows in app.js computes
+    the same rows; a test holds them equal.
     """
     end = _day_number(anchor)
     since = discovery_since(records)
@@ -355,6 +371,8 @@ def direction_trend_rows(
         for category in taxonomy["categories"]
     }
     rows["unclassified"] = empty("unclassified", "Not yet classified", None)
+    shown_from = end - max(2 * window_days, 7 * DIRECTION_TREND_WEEKS) + 1
+    month_only = 0
     for record in records:
         direction = record.get("library_direction") or {}
         categories = direction.get("categories") or ["unclassified"]
@@ -376,19 +394,24 @@ def direction_trend_rows(
                 if category_id in rows:
                     rows[category_id]["undated"] += 1
             continue
-        age = end - _day_number(released)
-        if age < 0:
+        first_day, last_day = _day_span(released)
+        if first_day > end:
             continue
+        exact = first_day == last_day
+        if not exact and last_day >= shown_from:
+            month_only += 1
+        # Ages of the latest and earliest day the release can be.
+        young, old = end - last_day, end - first_day
         for category_id in categories:
             row = rows.get(category_id)
             if row is None:
                 continue
-            if age < window_days:
+            if young >= 0 and old < window_days:
                 row["current"] += 1
-            elif age < 2 * window_days and comparable:
+            elif young >= window_days and old < 2 * window_days and comparable:
                 row["previous"] += 1
-            week = DIRECTION_TREND_WEEKS - 1 - age // 7
-            if 0 <= week and row["weekly"][week] is not None:
+            week = DIRECTION_TREND_WEEKS - 1 - old // 7
+            if exact and 0 <= week and row["weekly"][week] is not None:
                 row["weekly"][week] += 1
     ordered = sorted(
         (row for key, row in rows.items() if key != "unclassified"),
@@ -399,6 +422,7 @@ def direction_trend_rows(
         "window_days": window_days,
         "discovery_since": since,
         "comparable": comparable,
+        "month_only": month_only,
         "rows": [
             {key: value for key, value in row.items() if key != "_observed"}
             for row in [*ordered, rows["unclassified"]]
@@ -464,8 +488,8 @@ def direction_focus_records(
         released = record.get("released")
         if direction not in categories or not released:
             continue
-        age = end - _day_number(released)
-        if 0 <= age < window_days:
+        first_day, last_day = _day_span(released)
+        if end - last_day >= 0 and end - first_day < window_days:
             found.append(record)
-    found.sort(key=lambda record: (-_day_number(record["released"]), record["name"]))
+    found.sort(key=lambda record: (-_day_span(record["released"])[0], record["name"]))
     return found[:DIRECTION_FOCUS_RECORDS]
