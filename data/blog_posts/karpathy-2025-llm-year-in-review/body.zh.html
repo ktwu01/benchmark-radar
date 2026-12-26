@@ -1,0 +1,35 @@
+<p><em>原作者：Andrej Karpathy（<a href="https://x.com/karpathy">@karpathy</a>）。来源：2025 年 12 月 19 日的 X 长文<a href="https://x.com/karpathy/status/2002118205729562949">《2025 LLM Year in Review》</a>，以及文中引用的 2025 年 11 月 17 日的文章<a href="https://karpathy.bearblog.dev/verifiability">《Verifiability》</a>。这是 Radar 用自己的话写的解读，不转载原文。</em></p>
+
+<p><strong>一句话：</strong>Karpathy 认为， benchmark 几乎天生就是“有自动判分器的任务”，而这类任务正是各家实验室现在直接拿来训练模型的那一类。所以一个 benchmark 的分数涨了，可能只是实验室在考题旁边搭了练习场，通用能力未必跟着涨。他说自己 2025 年对 benchmark 失去了信任。这是他的看法，文章里没有给出实测数据。</p>
+
+<h2>文章讲了什么</h2>
+<p>文章列出 Karpathy 眼里 2025 年“值得记一笔、又有点出乎意料”的几个范式变化。 benchmark 这一段放在第二条，谈 LLM 智能的“形状”，论据来自第一条。</p>
+<p><strong>第一步，他的叙述。</strong>2025 年各家多了一个训练阶段：可验证奖励的强化学习（RLVR）。模型在数学题、编程题这类能由程序自动判分的任务上反复练习。Karpathy 说这个阶段可以练得很长，同样的钱换来的能力更多，原本留给预训练的算力也被它吃掉了。按他的说法，今年大部分能力进步来自模型大小差不多、强化学习跑得更久。</p>
+<p><strong>第二步。</strong>在《Verifiability》里，Karpathy 说一个任务容易被训练，需要环境满足三条：可重置（能重新开始一次尝试）、高效（能便宜地试很多次）、可奖励（有自动流程给每次尝试打分）。他把这和 LLM 的“锯齿状”能力联系起来：答案能检查的地方进步快，不能检查的地方落后。</p>
+<p><strong>第三步，关于 benchmark 的判断。</strong>文章说，benchmark “几乎从构造上就是可验证的环境”，因此很容易被 RLVR 以及靠合成数据实现的弱化版本盯上。他描述了常见的“刷榜”（benchmaxxing）做法：团队在嵌入空间里 benchmark 占据的那些“小角落”旁边造环境，把能力的“锯齿”长到把它们盖住。他的原话是：“Training on the test set is a new art form.”（在测试集上训练成了一门新手艺。）这一段以一个没有回答的问题收尾：“What does it look like to crush all the benchmarks but still not get AGI?”（把所有 benchmark 都碾过去，却还没到 AGI，会是什么样子？）</p>
+<p>文章其余部分讲的是 Cursor 这类新的应用层、在本机运行的 Claude Code、vibe coding、以及 Google 的 Nano Banana 对 LLM 图形界面的启示。这些跟 benchmark 无关，这里不展开。</p>
+
+<h2>哪些是他的判断，哪些不是</h2>
+<ul>
+  <li><strong>Karpathy 的判断：</strong>benchmark 可以被 RLVR 式训练针对，实验室实际上也在这么做。文章把这写成他的看法，并说团队“inevitably”（难免）会这样做。文中没有点名任何实验室、benchmark 或分数。</li>
+  <li><strong>文章没有给出的：</strong>分数和真实能力之间的实测差距。把它当作训练模型的人提出的一个论证清楚的假说，不要当成实验结论。</li>
+  <li><strong>我们做了什么：</strong>读了全文和它链接的《Verifiability》，上面的引文都出自这两篇。我们没有针对任何具体 benchmark 验证这个判断。</li>
+</ul>
+
+<h2>跟你有什么关系</h2>
+<p><strong>做 benchmark 的人：</strong>自动判分器让 benchmark 跑起来便宜，按 Karpathy 的论证，它也让 benchmark 练起来便宜。值得在文档里回答的问题：有没有隐藏或定期更新的测试集，实验室能不能自己复刻这些任务，判分器看不到什么？<a href="/benchmarks/llm-stats-livebench/">LiveBench</a> 是一种应对设计，它按期发布新题。Radar 之前的文章<a href="/blog/why-ai-benchmarks-are-broken/">《Why AI benchmarks are broken》</a>谈的是相关的一条思路。</p>
+<p><strong>训模型、挑模型的人：</strong>在公开的、可验证的 benchmark 上拿高分，说明模型能做这类任务，对旁边没人搭过环境的任务说明得少一些。拿几道自己的、没有任何榜单收录的题，亲手测一遍。</p>
+<p><strong>刚入门的人：</strong>benchmark 就是一份带自动标准答案的试卷。Karpathy 担心的是：试卷公开、标准答案是个程序，学生就能对着这个程序刷到满分。</p>
+
+<h2>举个例子</h2>
+<p>想象一场听写考试，100 个词是公开的，由脚本判分。学校可以再编一千个相似的词让学生刷，考试分数就会往上走，可学生拼没见过的词，可能还跟以前一样差。Karpathy 的意思是，数学题和编程任务就是 AI 的听写考试：脚本好判，所以好刷。他因此觉得这类高分不如以前有信息量，也因此说模型是“锯齿状”的：能刷的地方很强，不能刷的地方弱一些。</p>
+<p>他还有一个比喻：我们不是在养动物，而是在“召唤幽灵”。文章里说，这些模型被优化去模仿文本、在数学题上拿奖励、在 LMArena 上赢得人的投票，这和塑造人类心智的压力不是一回事。</p>
+
+<h2>Radar 上的相关页面</h2>
+<ul>
+  <li><a href="/benchmarks/llm-stats-livebench/">LiveBench</a>：按 Radar 目录里的说明，每月发布新题，以减少测试集污染。</li>
+  <li><a href="/benchmarks/llm-stats-lmarena-text/">LMArena Text Leaderboard</a>：靠人投票的竞技场，Karpathy 点名它是模型承受的压力之一。</li>
+  <li><a href="/benchmarks/llm-stats-aime-2025/">AIME 2025</a>：数学竞赛题集。文章把数学题列为可验证的领域，这是其中一个例子。</li>
+  <li><a href="/benchmarks/llm-stats-arc-agi/">ARC-AGI</a>：按 Radar 目录里的说明，是看几个例子推断规则的视觉网格题。文章没有提到它。</li>
+  <li><a href="/blog/why-ai-benchmarks-are-broken/">Why AI benchmarks are broken and what Stanford AIMS is doing about it</a>：Radar 之前一篇讲 benchmark 可靠性的文章。</li>
+</ul>
