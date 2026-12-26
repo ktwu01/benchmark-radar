@@ -10641,7 +10641,8 @@ model_cards:
       - mathvision
       - mrcr
       # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
-      # the Audio section's CoVoST row, scored for the E4B and E2B models.
+      # the Audio section's CoVoST row, scored for the E4B and E2B models (and 12B
+      # Unified, released 2026-06-03 and added to the card later).
       - covost
 
   - id: qwen3_5_model_card

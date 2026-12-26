@@ -891,6 +891,11 @@ benchmarks:
     metric: score
     direction: higher_is_better
     unit: percent
+  # Gemma 4's card prints CoVoST as bare numbers with no metric or scale.
+  - benchmark_id: covost
+    metric: score
+    direction: higher_is_better
+    unit: points
 
 results:
   - benchmark_id: harvey_lab
@@ -32826,10 +32831,12 @@ results:
 
   # #1698: scores the cards report for the benchmarks linked to them. Rows are
   # for the models each card is about, as elsewhere in this file: Qwen3.5-397B-A17B,
-  # DeepSeek-V4-Pro (and its base models' table), Kimi K3. Left out, with nothing
+  # DeepSeek-V4-Pro (and its base models' table), Kimi K3, and Gemma 4's E4B and
+  # E2B, the variants its card scores on CoVoST. Left out, with nothing
   # guessed: Qwen's Hypersim, SUNRGBD and Nuscene (no metric stated), Gemma 4's
-  # CoVoST (no 31B score), Gemini 3.1 Pro's RE-Bench and Claude Opus 5's protein
-  # task (no number), and Kimi K3's CorpFin v2 (71.6): the card cites it from
+  # CoVoST for 12B Unified (released 2026-06-03, after the card's 2026-04-02
+  # release these rows are dated by), Gemini 3.1 Pro's RE-Bench and Claude Opus
+  # 5's protein task (no number), and Kimi K3's CorpFin v2 (71.6): the card cites it from
   # Vals AI, and a row from a model card can only record a self-report, which
   # would credit Moonshot with Vals AI's measurement.
   - benchmark_id: deepplanning
@@ -33137,4 +33144,22 @@ results:
     source_id: moonshot_kimi_k3_model_card
     reported_at: 2026-07-27
     value: 60.1
+    read_from: html_text
+  - benchmark_id: covost
+    instrument: covost
+    protocol: "as reported"
+    model: Gemma 4 (E4B)
+    organization: Google
+    source_id: google_gemma_4_model_card
+    reported_at: 2026-04-02
+    value: 35.54
+    read_from: html_text
+  - benchmark_id: covost
+    instrument: covost
+    protocol: "as reported"
+    model: Gemma 4 (E2B)
+    organization: Google
+    source_id: google_gemma_4_model_card
+    reported_at: 2026-04-02
+    value: 33.47
     read_from: html_text
