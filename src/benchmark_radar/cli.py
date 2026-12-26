@@ -434,7 +434,9 @@ def main() -> None:
         audit_facts = load_benchmark_audits(raw_records)
         from .catalog_overrides import (
             apply_llm_stats_identity_overrides,
+            apply_opencompass_overrides,
             load_llm_stats_identity_overrides,
+            load_opencompass_overrides,
             overridden_validation,
         )
         from .catalog_slugs import (
@@ -449,6 +451,11 @@ def main() -> None:
         # facts are applied before source records, the index, and shards are
         # written so the product actually receives them.
         overrides = load_llm_stats_identity_overrides(raw_records)
+        # The hub card's publishOrg is who published the card; a reviewed row
+        # can credit who made the benchmark instead (#599).
+        opencompass["source_records"] = apply_opencompass_overrides(
+            opencompass["source_records"], load_opencompass_overrides(raw_records)
+        )
         opencompass["source_records"] = apply_benchmark_audits(
             apply_benchmark_dates(opencompass["source_records"], date_facts), audit_facts
         )

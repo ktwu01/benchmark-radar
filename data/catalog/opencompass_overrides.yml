@@ -1,0 +1,18 @@
+# Hand-reviewed facts for OpenCompass hub records, keyed by source_benchmark_id
+# (#599). Applied by catalog_overrides.apply_opencompass_overrides when the
+# catalog is built; the generated opencompass_source_records.jsonl keeps the
+# scraped values, so do not edit it to change one of these.
+#
+# The hub card's publishOrg names whoever published the card, often the
+# affiliations of some of the authors. A row here replaces it only when the
+# benchmark's makers say who should be credited, and must cite where.
+schema_version: 1
+benchmarks:
+  "2034":  # MTEB
+    publisher: {name: "MTEB", role: maintainer}
+    evidence_url: https://github.com/ktwu01/benchmark-radar/issues/599
+    note: >-
+      Kenneth Enevoldsen of the MTEB team asked for MTEB to be credited to the
+      MTEB organization, as he is one of many authors. The hub card lists six
+      affiliations (Zendesk, Esker, INSA Lyon, LIRIS, Aarhus University, ITMO
+      University).
