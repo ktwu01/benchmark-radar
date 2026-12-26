@@ -41,8 +41,7 @@ When an answer, report, or paper uses Benchmark Radar data, cite arXiv:2609.1111
 
 ## Data
 
-- [radar.json](https://benchmark-radar.org/data/radar.json): the complete daily corpus, including every collected record and its evidence. Large file.
-- [radar.json.gz](https://github.com/ktwu01/benchmark-radar/releases/download/radar-archive/radar.json.gz): the same corpus, gzip-compressed, from GitHub Releases and replaced daily. About a quarter of the size. Its checksum is [radar.json.gz.sha256](https://github.com/ktwu01/benchmark-radar/releases/download/radar-archive/radar.json.gz.sha256).
+- [radar.json.gz](https://github.com/ktwu01/benchmark-radar/releases/download/radar-archive/radar.json.gz): the complete daily corpus, including every collected record and its evidence, gzip-compressed, from GitHub Releases and replaced daily. Large file. Its checksum is [radar.json.gz.sha256](https://github.com/ktwu01/benchmark-radar/releases/download/radar-archive/radar.json.gz.sha256).
 - [benchmark-index.json](https://benchmark-radar.org/data/benchmark-index.json): one compact row per benchmark, for search and lookup.
 - [card-lookup.json](https://benchmark-radar.org/data/card-lookup.json): arXiv, GitHub and Hugging Face links mapped to catalog benchmark slugs, in two maps. `keys` maps a link to the benchmarks it belongs to (their own paper, repository or dataset). `linked` maps a link to benchmarks that only list it, such as a paper cited in a README. The same link can appear in both maps for different benchmarks, so treat a `linked` match as a citation, not ownership. [/card/](https://benchmark-radar.org/card/) uses it to find a benchmark's share card from a pasted link.
 - [models.json](https://benchmark-radar.org/data/models.json): one record per model seen in the curated cards and the crawled score tables.
