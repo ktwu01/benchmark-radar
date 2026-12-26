@@ -64,6 +64,8 @@ def test_scene_label_alone_is_not_an_agent(label):
         (["Vision & 3D"], "Tracking animals in omnidirectional video.", "video"),
         (["Vision & 3D"], "Audio-video-text retrieval over 300 videos.", "multimodal"),
         (["Vision & 3D"], "Detection in tabular, video and image features.", "multimodal"),
+        (["Vision & 3D"], "Locates a target in a video with a reference image.", "multimodal"),
+        (["Vision & 3D"], "Links cues across multi-image sequences and videos.", "multimodal"),
     ],
 )
 def test_video_under_a_general_vision_label(categories, text, modality):

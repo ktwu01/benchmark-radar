@@ -1499,7 +1499,8 @@ subject:
 skill:
   # The records whose description names generated or edited media. The skill is
   # `generation` when the evaluated model makes the media, and `perception` when
-  # it judges or detects media that others made.
+  # it judges or detects media that others made. `unknown`: the description states
+  # only a motivation.
   generation:
     - "arxiv:2605.23699"  # CRONOS
     - "arxiv:2605.24652"  # AVBench
@@ -1555,7 +1556,6 @@ skill:
     - "arxiv:2608.13552"  # PlayWorld
     - "arxiv:2608.14546"  # CPI-Bench
     - "arxiv:2608.26105"  # VBVR-Pro
-    - "arxiv:2608.26535"  # Multi2AV-Safety
     - "arxiv:2608.27328"  # R2M-Bench
     - "arxiv:2608.29793"  # City3D-MultiGen
     - "arxiv:2608.29847"  # ContextBench
@@ -1568,12 +1568,6 @@ skill:
     - "arxiv:2609.11172"  # EgoGenEval
     - "arxiv:2609.24228"  # IMPLICIT-Bench
     - "arxiv:2609.26314"  # TriWorldBench
-    - "arxiv:2609.34271"  # GEdit3D-Bench
-    - "arxiv:2609.34749"  # CoDrive-Bench
-    - "arxiv:2609.35052"  # OPIS
-    - "arxiv:2610.01092"  # Ego2Act
-    - "arxiv:2610.08684"  # RenderBench
-    - "arxiv:2610.11723"  # MultiWorldBench
     - "arxiv:2610.15562"  # CausalCascade
     - "evalscope:seed_tts_eval"  # Seed-TTS-Eval
     - "harbor-hub:gnucleus-ai/cad-bench"  # cad-bench
@@ -1589,6 +1583,14 @@ skill:
     - "arxiv:2607.24016"  # DailyBench
     - "opencompass:1623"  # MJ-Bench
     - "opencompass:1970"  # EditInspector
+  unknown:
+    - "arxiv:2610.08684"  # RenderBench
+    - "arxiv:2608.26535"  # Multi2AV-Safety
+    - "arxiv:2610.11723"  # MultiWorldBench
+    - "arxiv:2609.34749"  # CoDrive-Bench
+    - "arxiv:2609.35052"  # OPIS
+    - "arxiv:2610.01092"  # Ego2Act
+    - "arxiv:2609.34271"  # GEdit3D-Bench
 
 modality:
   # What the evaluated model reads. The records whose description names a
@@ -1617,7 +1619,6 @@ modality:
     - "arxiv:2606.30262"  # OAO-AttackBench
     - "arxiv:2606.31689"  # ScratchWorld
     - "arxiv:2607.08515"  # INCLUDE-BENCH
-    - "arxiv:2607.13155"  # HEDGEHOG
     - "arxiv:2607.18789"  # Moving Alphabet
     - "arxiv:2607.25641"  # OmniPhys
     - "arxiv:2608.01942"  # CultureVidBench
@@ -1652,7 +1653,6 @@ modality:
     - "harbor-hub:NovitaAI/tb21-data-science"  # tb21-data-science
     - "llm-stats:cvtg-2k"  # CVTG-2K
     - "llm-stats:longtext-bench"  # LongText-Bench
-    - "llm-stats:mls-bench-lite"  # MLS-Bench Lite
     - "llm-stats:qwenworldbench"  # QwenWorldBench
     - "llm-stats:wmt24++"  # WMT24++
     - "model-reports:dfir_metric"  # DFIR-Metric
@@ -1766,18 +1766,12 @@ modality:
     - "github:kadirnar/voice-agent-next"  # voice-agent-next
     - "llm-stats:big-bench-audio"  # Big Bench Audio
   spatial_embodied:
-    - "arxiv:2605.29360"  # MiraBench
-    - "arxiv:2606.13877"  # ContactWorld
     - "arxiv:2606.14058"  # ReactSim-Bench
-    - "arxiv:2607.19876"  # KineBench
-    - "arxiv:2608.05799"  # XEWorld
     - "arxiv:2608.29793"  # City3D-MultiGen
-    - "arxiv:2609.26314"  # TriWorldBench
-    - "arxiv:2609.34271"  # GEdit3D-Bench
-    - "harbor-hub:reactive-labs/sim-to-real-robotics"  # sim-to-real-robotics
-    - "opencompass:1843"  # EWMBench
     - "opencompass:1876"  # Aneumo
   multimodal:
+    - "harbor-hub:reactive-labs/sim-to-real-robotics"  # sim-to-real-robotics
+    - "arxiv:2606.13877"  # ContactWorld
     - "arxiv:2605.26244"  # LongAV-Compass
     - "arxiv:2605.28035"  # MTAVG-Bench
     - "arxiv:2606.02642"  # SVHalluc
@@ -1796,12 +1790,10 @@ modality:
     - "arxiv:2608.13239"  # Intentbench-Prime
     - "arxiv:2608.18607"  # VA-Judger-Bench
     - "arxiv:2608.24160"  # D3-Omni
-    - "arxiv:2608.26535"  # Multi2AV-Safety
     - "arxiv:2609.04173"  # Last Translation Benchmark
     - "arxiv:2609.10394"  # Candor-LR
     - "arxiv:2609.15128"  # OST-DiagBench
     - "arxiv:2609.15562"  # PhysForensics-Bench
-    - "arxiv:2610.08684"  # RenderBench
     - "arxiv:2610.10624"  # SAVU-BENCH
     - "harbor-hub:gnucleus-ai/cad-bench"  # cad-bench
     - "llm-stats:perceptiontest"  # PerceptionTest
@@ -1811,6 +1803,16 @@ modality:
     - "opencompass:1926"  # VideoMathQA
     - "opencompass:2067"  # LongVALE
   unknown:
+    - "arxiv:2610.08684"  # RenderBench
+    - "arxiv:2608.26535"  # Multi2AV-Safety
+    - "arxiv:2605.29360"  # MiraBench
+    - "arxiv:2607.19876"  # KineBench
+    - "arxiv:2608.05799"  # XEWorld
+    - "opencompass:1843"  # EWMBench
+    - "arxiv:2609.34271"  # GEdit3D-Bench
+    - "arxiv:2609.26314"  # TriWorldBench
+    - "llm-stats:mls-bench-lite"  # MLS-Bench Lite
+    - "arxiv:2607.13155"  # HEDGEHOG
     - "arxiv:2605.22645"  # AtelierEval
     - "arxiv:2605.24652"  # AVBench
     - "arxiv:2605.25874"  # WBench

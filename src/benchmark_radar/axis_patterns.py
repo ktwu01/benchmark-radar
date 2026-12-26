@@ -401,7 +401,8 @@ MEDIA_OUTPUT_RE = re.compile(
 # Input that comes with the video, which makes a record multimodal.
 BESIDE_VIDEO_RE = re.compile(
     r"\b(audio\w*|audio[- ]?visual\w*|omni[- ]?(modal\w*|m?llms?)|"
-    r"speech|spoken|sounds?|tabular|imu|image,? (and|or) video|text, image)\b|\bimage/video\b"
+    r"speech|spoken|sounds?|tabular|imu|images?|photo(graph)?s?|rgb-?d|depth maps?|"
+    r"optical flow|lidar|point clouds?)\b"
 )
 # A description that names generation as the task. A judge in the text can be the
 # scorer or the evaluated model, so such a record stays perception until its
