@@ -1,0 +1,68 @@
+<p><em>Original author: Ryan Douglas (<a href="https://x.com/Galois1997">@Galois1997</a>), who describes themself on X as "MTS @ Reflection". Source: <a href="https://x.com/Galois1997/status/2136145474050462196">"Reflections on a Year of Training Data"</a>, an X article posted December 24, 2026, read on December 25. This is our reading of the article in our own words. The original is not reproduced here. The author says these are personal views and should not be read as their employer's data needs, buying practices or research priorities. Switch to 中文 for the Chinese version.</em></p>
+<p><strong>The takeaway:</strong> a technical staff member at an AI lab who has met dozens of data vendors thinks there is still a large opportunity in training data, but that a lot of the easy money has been made. The white space they name is tasks that look like real jobs, realistic cyber environments, and healthcare and biology tasks tied to commercial value. They also flag taste and agent personality as very early.</p>
+
+<h2>What Douglas saw this year</h2>
+<ul>
+  <li><strong>Small, narrow companies are multiplying.</strong> Many pull together very lean, technical teams around one field, and their founders skew young, often one or two years out of college or earlier. Douglas reads this as a market starting to split into niches.</li>
+  <li><strong>Company data brokers are everywhere.</strong> Douglas says "many dozens" of firms only move company data in bulk. Some are legitimate, but many are former crypto or real estate people flipping data, very often as pure middlemen who try to match companies with AI labs.</li>
+  <li><strong>New areas are appearing.</strong> New companies are starting to work on things with no checkable right answer, such as taste and an assistant's personality, which Douglas calls one of the most interesting problem areas and very early. Robotics and video game data grew a lot. People without domain expertise are moving into wet-lab biology, CAD and robotics data as simpler fields get crowded.</li>
+  <li><strong>MBA founders are starting to trickle in.</strong> Douglas calls this "not a binary red flag", but notes that MBA interest tends to arrive around the time a trend reaches a local top.</li>
+</ul>
+<p>On price, Douglas predicts a split. The rarest, highest-quality company data keeps getting more expensive, especially with personal information removed well and its context mapped. Most company data is "simply junk" in the author's words, and they expect an oversupply of average company data and code repositories that pulls prices down across the industry. This is a forecast; the article gives no price figures.</p>
+
+<h2>Where Douglas sees room</h2>
+<p>Douglas describes a large and fast-growing space that is also very fragmented and competitive, with little evidence that customers stick with a vendor. Within it, they name three areas.</p>
+<ul>
+  <li><strong>Real, representative enterprise tasks.</strong> Collect real context and turn it into tasks that match how people work and use AI. Douglas contrasts this with trying to hillclimb generic enterprise evals.</li>
+  <li><strong>Cyber.</strong> A clear growth area, where building a representative environment still takes art and expertise.</li>
+  <li><strong>Commercial healthcare and bio.</strong> The trap Douglas names is getting lost in clinical or academic areas that do not map cleanly to commercial value. Some companies already do parts of clinical work and drug discovery well.</li>
+</ul>
+
+<h2>Advice to vendors, from the buyer's side</h2>
+<p>Read in reverse, Douglas's advice lists what counts against a vendor: cold messages asking for a 30-minute call, no website or corporate email, websites that say almost nothing, slow follow-ups, overpricing and overpromising. Their fix is to state the edge clearly and send proof first, because researchers rarely have time for a call without it. Labs, Douglas adds, have enough data points to set a price baseline for most kinds of data, so overcharging shows unless the data is at the very frontier. They also see many data companies moving into deployment, post-training and evaluation work, which many labs are doing too, an arrangement Douglas calls "frenemy". It has an upside: a vendor can add value beyond data, for example through eval collaborations, industry notes or customer introductions.</p>
+
+<h2>Why it matters</h2>
+<p><strong>If you build benchmarks:</strong> "representative" is the hard word in Douglas's list. A benchmark can be difficult and still not resemble anyone's job. Say whose work a task comes from, how often they do it, and what they would accept as done. Douglas also stresses the mix: which tasks a set contains, and in what proportion, should follow how people work.</p>
+<p><strong>If you train models:</strong> if average data is about to get cheaper and more plentiful, sorting it becomes your job. A large catalog tells you little until you have opened the samples and checked the grader.</p>
+<p><strong>If you are new to this:</strong> training data is what a model learns from, and an eval is the test it takes afterwards. Picture two sellers of practice exams. One has 100,000 questions copied from old websites. The other has 200 questions written by people who do the job, each with a clear way to mark the answer. The first pile is bigger. The second tells you more about whether someone can do the work.</p>
+
+<h2>Five questions to ask of a sample</h2>
+<p>This section is our reading, not Douglas's. The same questions work for a dataset someone wants you to buy and for a benchmark someone wants you to trust.</p>
+<div class="blog-panel">
+  <h3>Before you rely on it</h3>
+  <ol>
+    <li><strong>Whose work is this?</strong> Ask who wrote or recorded the tasks, and how close each one is to something that person really does.</li>
+    <li><strong>Can it be passed without doing the work?</strong> One person interviewed for Epoch AI's <a href="https://epoch.ai/gradient-updates/state-of-rl-envs">FAQ on reinforcement learning environments</a> put it as "high reward must mean the task was actually solved, not hacked."</li>
+    <li><strong>Is every task solvable, and do they differ in difficulty?</strong> In the same FAQ, a founder warns that a task with a zero pass rate may be impossible, unless a second person has solved it without seeing the answer.</li>
+    <li><strong>Where did it come from?</strong> Check the right to use it, how personal information was removed, and whether the same material is already public.</li>
+    <li><strong>Does the result hold on a second run?</strong> Run the sample yourself, more than once, and read some of the transcripts.</li>
+  </ol>
+</div>
+<p>A public benchmark score shows how a model did on that benchmark's tasks. Whether those tasks look like your work is a separate question, and only a comparison with your own tasks answers it.</p>
+
+<h2>Public tests near these areas</h2>
+<p>These Radar pages are a starting point for seeing what is already public. Douglas does not mention or endorse any of them.</p>
+<ul>
+  <li>Enterprise work: <a href="/benchmarks/llm-stats-gdpval/">GDPval</a>, <a href="/benchmarks/llm-stats-automationbench-aa/">AutomationBench-AA</a>, <a href="/benchmarks/llm-stats-tau-bench/">Tau-bench</a>, <a href="/benchmarks/llm-stats-osworld-2-0/">OSWorld 2.0</a></li>
+  <li>Cyber: <a href="/benchmarks/llm-stats-cybench/">CyBench</a>, <a href="/benchmarks/llm-stats-cybergym/">CyberGym</a></li>
+  <li>Healthcare: <a href="/benchmarks/llm-stats-healthbench-professional/">HealthBench Professional</a></li>
+  <li>Writing: <a href="/benchmarks/llm-stats-writingbench/">WritingBench</a>, <a href="/benchmarks/llm-stats-creative-writing-v3/">Creative Writing v3</a></li>
+  <li>Games, CAD and robotics: <a href="/benchmarks/llm-stats-gameworld/">GameWorld</a>, <a href="/benchmarks/llm-stats-benchcad/">BenchCAD</a>, <a href="/benchmarks/robodojo-sim/">RoboDojo Sim</a></li>
+</ul>
+
+<h2>What we could check</h2>
+<p>Most of the article is first-hand observation and opinion, which outside readers cannot verify.</p>
+<table>
+<thead><tr><th>Point</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>The author works at Reflection</td><td>Consistent. Their X bio says so, and a <a href="https://bamos.github.io/presentations/2026.beam.pdf">Beam presentation</a> by Brandon Amos of Reflection lists a Ryan Douglas among its contributors.</td></tr>
+<tr><td>Recent Astra and Opus 5.6 releases make sense of the growth in robotics and video game data</td><td>Not confirmed. <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic's release</a> reports a robotics score (RoboDojo Sim) and <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI's GPT-6.3 Astra release</a> gives a game example. Both show related abilities, and neither says anything about training data, so the link to data growth is the author's inference.</td></tr>
+<tr><td>Many small companies and young founders, many dozens of brokers, MBAs arriving</td><td>Not checked. These are the author's own observations, with no counts or sample.</td></tr>
+<tr><td>Company data is saturating and average data will get cheaper</td><td>A forecast. No figures are given.</td></tr>
+</tbody>
+</table>
+
+<div class="blog-caveat">
+  <strong>Caveats:</strong> this is one person's view from one seat. Someone at a lab sees the vendors that reach them, which may not be the whole market, and a buyer has an interest in more supply and fair prices.
+</div>
+<p><em>Original author: Ryan Douglas (@Galois1997). Source: <a href="https://x.com/Galois1997/status/2136145474050462196">https://x.com/Galois1997/status/2136145474050462196</a>.</em></p>
