@@ -1,0 +1,32 @@
+<p><em>Original author: Geek Lite (<a href="https://x.com/QingQ77">@QingQ77</a>). Source: an <a href="https://x.com/QingQ77/status/2070170402219765943">X post in Chinese</a> dated June 25, 2026. This is our reading of the post in our own words. The original is not reproduced here.</em></p>
+
+<p><strong>The takeaway:</strong> BenchFlow's <a href="https://github.com/benchflow-ai/awesome-evals">awesome-evals</a> is a useful map of how to build and test AI agents, with a note on why each entry is there. Start with its section on benchmark integrity, which collects work on how a score can be wrong. Treat every count you see about the list as a snapshot.</p>
+
+<h2>What the post says</h2>
+<p>Geek Lite describes a library of papers, blog posts, talks, tools and benchmarks maintained by the BenchFlow team. The post reports a citation crawl covering 11.6k papers, notes from 47 talks and podcasts, more than 447 annotated links and 146 long reading notes in 10 themed sections. It also points to a playbook, PATTERNS.md, with code examples, and says dead links and abandoned tools are cleared out regularly.</p>
+
+<h2>What we found in the repository on December 25</h2>
+<ul>
+  <li><strong>The list grew.</strong> The README now says 540+ curated links and 143 deep notes, and has an 11th section on reinforcement learning for science.</li>
+  <li><strong>447+ was short-lived.</strong> The history shows that figure on June 24, lowered minutes later when duplicates were removed. When the post went up, the README said 443+. It said 146 notes then, while the notes folder held 143 files.</li>
+  <li><strong>The 47 talk notes are there.</strong> The 11.6k-paper crawl is described in the README, but we found no crawl data in the repository to check it against.</li>
+  <li><strong>Links mostly answer.</strong> We requested the 548 distinct URLs in the README. Two returned "404 not found". Some others refused our script, which does not show they are dead. The README itself marks three entries as having an unverified URL.</li>
+  <li><strong>The automatic update has stalled.</strong> A daily job is meant to find new material. Its last successful run was November 7. People still edit the list by hand, including a large addition dated December 7.</li>
+</ul>
+
+<h2>Why it matters</h2>
+<p><strong>If you build benchmarks:</strong> read section 6 before you publish. It gathers audits of wrong answer keys, broken tests, test data leaking into training and leaderboard gaming. Each one is a question to ask of your own tasks.</p>
+<p><strong>If you train models:</strong> the verdict on a benchmark can change after you adopt it. In July 2026, OpenAI <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">estimated that about 30% of SWE-Bench Pro tasks are broken</a> and withdrew its earlier recommendation to adopt it. That audit is in the list now. Look for the newest audit of a benchmark before you quote its score.</p>
+<p><strong>If you are new:</strong> do not try to read hundreds of links. The list opens with a short "must-read" set. Read that first, then go to the section that matches your problem.</p>
+
+<h2>In plain words</h2>
+<p>A benchmark is an exam for a model, and an exam can have mistakes. FutureHouse reported that <a href="https://www.futurehouse.org/research-announcements/hle-exam">29 ± 3.7% of the text-only chemistry and biology answers</a> in Humanity's Last Exam directly conflicted with published research. The same page notes that the exam team's own later review put the problem share of a biology and chemistry subset at about 18%, and that at least one of its three reviewers disagreed 25% of the time, which FutureHouse calls closer to its own figure. The figures differ, and they all say that a model marked "wrong" on a question is sometimes not wrong.</p>
+<p>A reading list ages too. A number copied in June can be out of date by December, so write down the day you saw it.</p>
+
+<h2>Related Radar pages</h2>
+<ul>
+  <li><a href="/benchmarks/llm-stats-swe-bench-pro/">SWE-Bench Pro</a>: the coding benchmark in the OpenAI audit above.</li>
+  <li><a href="/benchmarks/llm-stats-humanity-s-last-exam/">Humanity's Last Exam</a>: the exam in the FutureHouse check.</li>
+  <li><a href="/benchmarks/llm-stats-terminal-bench/">Terminal-Bench</a>: agents working in a command line. The list cites it as a benchmark that checks results by running tests.</li>
+  <li><a href="/benchmarks/llm-stats-tau2-airline/">Tau2 Airline</a>: part of the tau family, which grades an agent largely by what changed in a database.</li>
+</ul>
