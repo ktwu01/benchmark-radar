@@ -1,0 +1,27 @@
+<p><em>Original author: Morgan Linton (<a href="https://x.com/morganlinton">@morganlinton</a>). Source: <a href="https://x.com/morganlinton/status/2135834830294351992">an X post</a> of December 23, 2026, which links the author's essay <a href="https://blog.morganlinton.com/essays/why-you-cant-build-great-evals-using-only-ai/">"Why you can't build great evals using only AI"</a>. This is our reading of the post in our own words. The original is not reproduced here.</em></p>
+
+<p><strong>The takeaway:</strong> a model can write test questions and grade answers. Linton argues that it cannot decide which questions matter, or what "good enough" means for your use. That decision is a statement of what a person wants, so a person has to make it.</p>
+
+<h2>What the post says</h2>
+<p>Linton expects a lot of work to be automated over the next year, including work people never really needed to do. The tasks that still need people will then matter more, and Linton puts eval development near the top of that list, for coding and also for safety. In the author's words, "you can't build great evals using only AI, you need humans."</p>
+
+<p>The essay starts from a line by Ryan D'Onofrio: "the act of evals is the act of human alignment." Linton reads this to mean that an eval is mainly an attempt to write down what people expect a model to do, more than a measurement problem. The questions Linton works through are what success and failure look like, how to weigh efficiency, safety, accuracy and style against each other, what to do with ambiguity, and what "aligned with human intent" means.</p>
+
+<p>The evidence is first-hand. While building early evals for <a href="/benchmarks/vulcanbench/">VulcanBench</a>, a coding-agent benchmark Linton maintains, Linton found that even the best models wrote poor task instructions. The essay also points to Ivan Bercovich's <a href="https://github.com/harbor-framework/terminal-bench/discussions/224">notes on writing Terminal-Bench tasks</a>, which say that model-written instructions tend to be verbose and over-structured, and that good ones are written by hand or heavily edited.</p>
+
+<h2>Why it matters</h2>
+<p><strong>If you build benchmarks:</strong> generating a thousand items is now the cheap step. The work a reader should be able to inspect is the choosing: why these tasks, who wrote or edited the instructions, and what the checker counts as a pass. Publishing those three things says more about an eval than its item count.</p>
+
+<p><strong>If you train or pick models:</strong> a public score reflects what its authors decided was good. Before you act on it, check that their definition matches yours. A team that cares about cost or readable code can rank the same models differently from a test that only counts passing tasks. In <a href="https://blog.morganlinton.com/essays/benchmarks-for-the-work-engineers-actually-do/">an earlier essay</a>, Linton argued that routine coding work should be scored on accuracy, cost, time and code quality together.</p>
+
+<p><strong>If you are new to this:</strong> an eval is a test for an AI. Someone has to write the test and the answer key, and that person's choices are inside every score you read.</p>
+
+<h2>In plain words</h2>
+<p>VulcanBench's own starter example shows it. A function turns a title into a web address, and the task says <code>"Hello,  World!"</code>, with two spaces, should become <code>hello-world</code>. Hidden tests check exactly that. The grading is automatic, but a person first had to decide that a run of punctuation and spaces becomes one hyphen and that no hyphen is left at either end. A model can suggest those rules. Whether they are the right ones depends on what the person who owns the website wants.</p>
+
+<h2>On Benchmark Radar</h2>
+<ul>
+  <li><a href="/benchmarks/vulcanbench/">VulcanBench</a>: hidden tests decide the score and each run keeps its full trace. You can also build a suite from your own code.</li>
+  <li><a href="/benchmarks/terminal-bench-3/">Terminal-Bench</a>: agent tasks in a terminal, the setting of the instruction-writing notes above.</li>
+  <li><a href="/blog/clorissignal-agent-eval-map-2026-12/">Cloris's 2026.12 Agent Eval map</a>: our reading of a second post from this week, on how much an agent score is worth.</li>
+</ul>
