@@ -6568,39 +6568,6 @@ organizations:
       - vlm
   added_at: '2026-08-27'
   review_after: '2026-11-27'
-- login: SciPhi-AI
-  display_name: SciPhi-AI
-  tier: standard
-  source_evidence: https://github.com/SciPhi-AI
-  selection_evidence:
-    rank: 125
-    query_families:
-    - ai
-    - llm
-    queries:
-    - topic:artificial-intelligence
-    - topic:large-language-models
-    keyword_hits:
-    - agent
-    - eval
-    selection_score: 32
-    sample_repositories:
-    - full_name: SciPhi-AI/R2R
-      url: https://github.com/SciPhi-AI/R2R
-      description: SoTA production-ready AI retrieval system. Agentic Retrieval-Augmented Generation (RAG)
-        with a RESTful API.
-      stars: 7978
-      topics:
-      - artificial-intelligence
-      - large-language-models
-      - python
-      - question-answering
-      - rag
-      - retrieval-augmented-generation
-      - retrieval-systems
-      - search
-  added_at: '2026-08-27'
-  review_after: '2026-11-27'
 - login: screenpipe
   display_name: screenpipe
   tier: standard
