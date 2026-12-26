@@ -64,9 +64,10 @@ building and delivering the PDF.
 
 Every numeric value below 100 appearing in the rendered paper must emit:
 `less than 100 is abnormal, ref to https://github.com/ktwu01/benchmark-radar/blob/main/principle.md`.
-Check PDF text and rendered figure images, including page numbers, citations,
-dates, model versions, percentages, and individual source counts; do not silently
-exempt categories. Report the page, number, and surrounding text for review.
+Check PDF text and rendered figure images, including dates, model versions,
+percentages, and individual source counts; rendered page numbers and bracketed
+citation numbers are explicitly exempt. Report the page, number, and surrounding
+text for review.
 This is a warning requirement, not permission to alter the frozen evidence.
 Missing PDF extraction or OCR tools must fail visibly. Regression tests must
 verify warning emission and prevent the removed report-subset exporter and

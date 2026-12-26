@@ -1,15 +1,8 @@
 name: Update star history chart
 
+# Automatic runs are disabled because README.md and README.zh-CN.md embed
+# api.star-history.com directly. Kept on workflow_dispatch only.
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/star-history.yml"
-      - "scripts/generate_star_history.py"
-  watch:
-    types: [started]
-  schedule:
-    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:
