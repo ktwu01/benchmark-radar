@@ -8941,6 +8941,13 @@ const CATALOG_SOURCE_META = {
       "Benchmark description from EvalScope's own registry: its overview, tags, dataset and paper. EvalScope's registry records no scores.",
     emptyKey: "EvalScope's registry records no scores for this benchmark.",
   },
+  huggingface_bench: {
+    name: "Hugging Face Hub",
+    noteKey:
+      // #1806: popular Hub datasets named "bench", with the Hub's own facts.
+      "Dataset on the Hugging Face Hub with \"bench\" in its name and 10 or more likes: its Hub page, likes, downloads, licence and tags. The Hub lists no scores.",
+    emptyKey: "The Hugging Face Hub lists no scores for this dataset.",
+  },
 };
 
 // A record named after its own arXiv paper, GitHub repository or Hugging Face
