@@ -27,6 +27,7 @@ from .related_work_render import (
     latex_escape_plain,
     render_latex,
     render_markdown,
+    render_review,
     tex_name_to_unicode,
 )
 from .url_hosts import url_on_host
@@ -768,6 +769,7 @@ def build_related_work(
         "latex": latex,
         "bibtex": bibtex,
         "markdown": render_markdown(topic_rows, by_key, coverage=coverage),
+        "review": render_review(topic_rows, by_key, coverage=coverage),
         "data": service._data_summary(scope="all" if include_radar else "catalog"),
         "required_citations": requirements,
         "citation_placements": placements,

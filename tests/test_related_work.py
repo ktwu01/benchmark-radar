@@ -168,6 +168,59 @@ def test_coverage_statement_names_the_corpus_window(tmp_path: Path) -> None:
     assert "| Work | Cite key |" in payload["markdown"]
 
 
+def test_review_reuses_sources_across_topics_and_reports_empty_queries(tmp_path: Path) -> None:
+    payload = QueryService(_paths(tmp_path)).related_work(
+        ["First=agent workbench", "Second=workbench pro", "Other=zyxwvuts"]
+    )
+    review = payload["review"]
+    assert payload["coverage"]["statement"] in review
+    assert f"https://arxiv.org/abs/{ARXIV_ID}" in review
+
+    entries = payload["entries"]
+    sources = re.findall(r"^(\d+)\. (.+)$", review, re.MULTILINE)
+    numbers = {}
+    for (number, source), entry in zip(sources, entries, strict=True):
+        assert f"`{entry['cite_key']}`" in source
+        if entry["url"]:
+            assert f"[{entry['name']}]({entry['url']})" in source
+        if entry["summary"]:
+            assert review.count(entry["summary"]) == 1
+        numbers[entry["cite_key"]] = number
+    assert len(set(numbers.values())) == len(entries)
+
+    parts = re.split(r"^## (.+)$", review, flags=re.MULTILINE)
+    sections = dict(zip(parts[1::2], parts[2::2], strict=True))
+    by_key = {entry["cite_key"]: entry for entry in entries}
+    for topic in payload["topics"]:
+        section = sections[topic["label"]]
+        keys = topic["cite_keys"]
+        works = re.findall(r"^- (.*?) \[(\d+)\]", section, re.MULTILINE)
+        assert works == [(by_key[key]["name"], numbers[key]) for key in keys]
+        notes = re.sub(r"^- .*$", "", section, flags=re.MULTILINE)
+        assert re.findall(r"\[(\d+)\]", notes) == [
+            numbers[key] for key in keys if not by_key[key]["axes"]["has_dataset"]
+        ]
+        counts = re.findall(r"\b\d+/\d+\b", notes)
+        if not keys:
+            assert section.strip()
+            assert not counts
+            continue
+        expected = [
+            f"{sum(by_key[key]['axes'][axis] for key in keys)}/{len(keys)}"
+            for axis in ("has_paper", "has_dataset")
+        ]
+        assert sorted(counts) == sorted(expected)
+
+
+def test_cli_review_can_be_redirected_to_markdown(tmp_path: Path, capsys) -> None:
+    paths = _paths(tmp_path)
+    expected = QueryService(paths).related_work(["Agent benchmarks=agent workbench"])["review"]
+    assert _run_related_work_cli(paths, "--format", "review") == 0
+    output = capsys.readouterr()
+    assert output.out == expected
+    assert "--main" in output.err
+
+
 @pytest.mark.parametrize(
     "bibtex",
     [
