@@ -124,7 +124,7 @@ line-by-line translation. Use no em dashes in either language.
    runs the rest.
 4. Open the PR ready for review with the repository template and `Closes #N`.
    Fill "Before and after" with a screenshot of the rendered post. Skip the
-   four questions when the contributor is `ktwu01`. Comment `330226 <model-id>`
+   two questions when the contributor is `ktwu01`. Comment `330226 <model-id>`
    on it.
 5. Wait for `gh pr checks <N> --watch` and fix failures until all checks pass.
    Do not merge.

@@ -245,8 +245,9 @@ benchmark saturation, adoption trends, and the limits of score comparisons.
 
 <a href="https://www.star-history.com/#ktwu01/benchmark-radar&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ktwu01/benchmark-radar/star-history/assets/star-history-dark.svg" />
-    <img alt="Benchmark Radar star history chart" src="https://raw.githubusercontent.com/ktwu01/benchmark-radar/star-history/assets/star-history.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ktwu01/benchmark-radar&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ktwu01/benchmark-radar&type=Date" />
+    <img alt="Benchmark Radar star history chart" src="https://api.star-history.com/svg?repos=ktwu01/benchmark-radar&type=Date" />
   </picture>
 </a>
 
@@ -311,13 +312,6 @@ daily builder brief, [BuilderPulse](https://github.com/BuilderPulse/BuilderPulse
 
 - [SEO and indexing guide](docs/seo-indexing-guide.md)
 - [Benchmark logo gallery](https://benchmark-radar.org/logos.html)
-
-<details>
-<summary>contribute score</summary>
-
-[See the public contribution-score ledger and rules.](docs/contributor-points.md)
-
-</details>
 
 </details>
 

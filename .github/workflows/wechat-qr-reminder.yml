@@ -1,10 +1,8 @@
 name: WeChat QR Reminder
 
+# Scheduled runs are disabled because assets/wechat-group-qr.jpg now uses a
+# non-expiring personal WeChat QR code. Kept on workflow_dispatch only.
 on:
-  schedule:
-    # The QR code expires every seven days. Day-of-month */6 keeps the gap at
-    # seven days or less, including across month boundaries.
-    - cron: "0 1 */6 * *"
   workflow_dispatch:
 
 permissions:

@@ -11,7 +11,6 @@ follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 | Add a model card, benchmark or score | [`docs/sop-add-model-cards.md`](docs/sop-add-model-cards.md) |
 | Change a chart, search, table, count or export | [`principle.md`](principle.md) |
 | Touch a source, generator or generated file | [`docs/pipeline-and-data-map.md`](docs/pipeline-and-data-map.md) |
-| Earn points | [`docs/contributor-points.md`](docs/contributor-points.md) |
 | Work as an AI agent | [`AGENTS.md`](AGENTS.md) |
 
 ## License of your contribution
@@ -26,21 +25,14 @@ commercial use. Do not add data you are not allowed to share on these terms.
 
 ## Before you start a PR
 
-Answer these in the issue or PR, so reviewers can see who benefits:
+Answer these two questions in the issue or PR, so reviewers can see who benefits:
 
-1. What outcome do you really want?
-2. What is the highest-leverage variable that determines it?
-3. Will this work move that variable, or just keep you busy?
-4. Who is the customer, and what do they really want?
+1. Who is the reader or user, and what problem do they actually need solved?
+2. Is this change the highest-leverage way to solve it, rather than busywork?
 
 Then ask whether the outcome needs a PR at all. A bug fix must link evidence of
 a failure that already happened; see [What we don't merge](#2-what-we-dont-merge).
 AI agents: the human contributor answers, not you. Ask for missing answers and wait.
-
-Maintainers can copy and adapt this policy from
-[agent-pr-gate](https://github.com/ktwu01/agent-pr-gate), a standalone contribution
-guide with no bot or dependencies. It relies on agents reading and following
-the instructions; it does not enforce a PR block.
 
 ## 1. What we merge
 
@@ -231,12 +223,7 @@ one past that is closed automatically with a note, and can be reopened once
 earlier ones are merged or closed. Maintainers are exempt. Pick the few changes
 that matter most and finish them.
 
-## 3. How points work
-
-Points, scored issues, collaborator seats and the public ledger are described in
-[`docs/contributor-points.md`](docs/contributor-points.md).
-
-## 4. Other problems
+## 3. Other problems
 
 - **CI has not run on your PR.** Workflows from forks wait for a maintainer to
   approve them. On a fork PR awaiting approval, say in the PR that you ran the

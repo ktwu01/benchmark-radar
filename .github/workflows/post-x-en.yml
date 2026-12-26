@@ -1,13 +1,9 @@
 name: Post daily English briefing to X
 
-# Post the day's briefing to X every day at 13:00 UTC.
-# The day's snapshot and share cards are committed by daily-radar.yml hours
-# earlier (05:00 UTC run), so the material is always ready before this fires.
+# Post a briefing to X manually via workflow_dispatch (scheduled runs disabled).
+# The day's snapshot and share cards are committed by daily-radar.yml.
 # The ledger in data/x-posts.json keeps a re-run from ever double-posting.
-# Removed in #1415 and restored in #1538.
 on:
-  schedule:
-    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

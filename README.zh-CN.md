@@ -184,8 +184,9 @@ saturation 和趋势视图、每日 feed、可下载的证据数据，以及一�
 
 <a href="https://www.star-history.com/#ktwu01/benchmark-radar&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ktwu01/benchmark-radar/star-history/assets/star-history-dark.svg" />
-    <img alt="Benchmark Radar Star 历史图" src="https://raw.githubusercontent.com/ktwu01/benchmark-radar/star-history/assets/star-history.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ktwu01/benchmark-radar&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ktwu01/benchmark-radar&type=Date" />
+    <img alt="Benchmark Radar Star 历史图" src="https://api.star-history.com/svg?repos=ktwu01/benchmark-radar&type=Date" />
   </picture>
 </a>
 
