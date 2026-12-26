@@ -170,6 +170,24 @@ def _matched_terms(text: str, patterns: Mapping[str, re.Pattern[str]]) -> list[s
     return [term for term, pattern in patterns.items() if pattern.search(folded)]
 
 
+def _parse_release_bounds(value: Any) -> tuple[date, date] | None:
+    """Return (earliest_day, latest_day) for YYYY-MM-DD or month-precision YYYY-MM."""
+    exact = _parse_iso_date(value)
+    if exact is not None:
+        return (exact, exact)
+    if not value:
+        return None
+    text = str(value).strip()
+    if len(text) == 7 and text[4] == "-":
+        try:
+            year, month = int(text[:4]), int(text[5:7])
+            last_day = calendar.monthrange(year, month)[1]
+            return (date(year, month, 1), date(year, month, last_day))
+        except ValueError:
+            return None
+    return None
+
+
 def classify_catalog_freshness(
     record: dict[str, Any],
     *,
@@ -182,11 +200,14 @@ def classify_catalog_freshness(
     of a whole source moves it for records the catalog already held. The status
     therefore says "recently collected"; it does not claim a first addition.
     """
-    released = _parse_iso_date(record.get("released"))
-    if released is None:
+    bounds = _parse_release_bounds(record.get("released"))
+    if bounds is None:
         return "release_date_unknown"
-    if (as_of_date - released).days < window_days:
+    earliest, latest = bounds
+    if (as_of_date - earliest).days < window_days:
         return "newly_published"
+    if (as_of_date - latest).days < window_days:
+        return "release_date_unknown"
     collected = _parse_iso_date(record.get("collected_at"))
     if collected is not None and (as_of_date - collected).days < window_days:
         return "older_recently_collected"

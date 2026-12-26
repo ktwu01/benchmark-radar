@@ -68,12 +68,49 @@ def test_release_enrichment_keeps_records_scores_and_existing_dates(tmp_path):
     assert index["source:a"]["first_score_record"] is None
 
 
+def test_month_precision_release_date_is_preserved_without_fabricating_a_day(tmp_path):
+    from datetime import date
+
+    from benchmark_radar.app_seeds import _medium_date
+    from benchmark_radar.topic_radar import classify_catalog_freshness
+
+    records = [{"key": "source:a", "slug": "a", "name": "A", "source": "source", "released": None}]
+    path = tmp_path / "dates.yml"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "benchmarks": {"source:a": release_fact(released="2015-06")},
+            }
+        )
+    )
+    enriched = apply_benchmark_dates(records, load_benchmark_dates(records, path))
+    assert enriched[0]["released"] == "2015-06"
+    assert enriched[0]["released_reference"]["date_precision"] == "month"
+    index = {r["key"]: r for r in build_benchmark_index(enriched)}
+    assert index["source:a"]["released"] == "2015-06"
+    assert _medium_date("2015-06") == "Jun 2015"
+    assert (
+        classify_catalog_freshness({"released": "2015-06"}, as_of_date=date(2026, 12, 26))
+        == "established"
+    )
+    assert (
+        classify_catalog_freshness({"released": "2026-12"}, as_of_date=date(2026, 12, 26))
+        == "newly_published"
+    )
+    assert (
+        classify_catalog_freshness({"released": "2026-11"}, as_of_date=date(2026, 12, 26))
+        == "release_date_unknown"
+    )
+
+
 @pytest.mark.parametrize(
     "key, changes, error",
     [
         ("absent", {}, "unknown benchmark key"),
         ("source:a", {"released": "2024-02-30"}, "exact ISO date"),
-        ("source:a", {"released": "2024-02"}, "exact ISO date"),
+        ("source:a", {"released": "2024-13"}, "exact ISO date"),
+        ("source:a", {"released": "2024"}, "exact ISO date"),
         ("source:a", {"basis": "crawl"}, "unsupported release-date basis"),
         ("source:a", {"source_url": ""}, "primary-source HTTPS URL"),
         ("source:a", {"note": ""}, "explain which event"),
