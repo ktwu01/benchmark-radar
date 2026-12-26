@@ -77,10 +77,11 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   Generated LaTeX and BibTeX contain no citation notices or agent
   instructions. Before export, the service checks the canonical bibliography entry
   and nonempty placements. An incomplete contract fails with the machine-readable
-  `citation_contract_failed` error. Authors come
-  only from recorded snapshot metadata; a record without them is emitted with a
-  BibTeX `key` field and an `authors_missing` verification flag, never a guessed
-  author list. Every payload carries a coverage statement naming the corpus window.
+  `citation_contract_failed` error. Discovery observations use authors recorded in
+  the snapshot. Catalog entries use the recorded authors when their reference names
+  the same catalog key and arXiv paper as the citation. An entry without verified
+  authors carries a BibTeX `key` field and an `authors_missing` verification flag.
+  Every payload carries a coverage statement naming the corpus window.
 - Catalog records and daily discovery observations describe different things.
   Label a discovery observation as evidence of a mention or release, and retain
   the benchmark record it refers to. Source membership must not establish a
