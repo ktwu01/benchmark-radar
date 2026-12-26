@@ -1,0 +1,27 @@
+<p><em>原作者：Morgan Linton（<a href="https://x.com/morganlinton">@morganlinton</a>）。来源：2026 年 12 月 23 日的<a href="https://x.com/morganlinton/status/2135834830294351992">一条 X 帖子</a>，帖子链接到作者的文章<a href="https://blog.morganlinton.com/essays/why-you-cant-build-great-evals-using-only-ai/">《Why you can't build great evals using only AI》</a>。这是 Radar 用自己的话写的解读，不转载原文。</em></p>
+
+<p><strong>一句话：</strong>模型能出题，也能判卷。Linton 认为，哪些题要紧、做到什么程度算够好，模型定不了。定这件事等于说出人到底想要什么，得由人来说。</p>
+
+<h2>帖子讲了什么</h2>
+<p>Linton 预计，接下来一年很多工作会被自动化，其中不少本来就用不着人做。剩下离不开人的那些会变得更要紧，做评测（eval）就是其中之一，写代码的评测如此，安全评测也一样。原话是："you can't build great evals using only AI, you need humans."（好的评测光靠 AI 做不出来，得有人。）</p>
+
+<p>文章从 Ryan D'Onofrio 的一句话说起："the act of evals is the act of human alignment."（做评测就是在做人的对齐。）Linton 的理解是，评测主要是在把人对模型的期待写清楚，测量技术反倒在其次。要回答的问题包括：什么叫成功、什么叫失败；效率、安全、准确、风格怎么权衡；遇到模棱两可怎么办；“符合人的意图”究竟指什么。</p>
+
+<p>依据来自亲身经历。Linton 维护着一个编程 Agent 基准 <a href="/benchmarks/vulcanbench/">VulcanBench</a>，早期出题时发现，最好的模型写任务说明也写得很差。文章还引了 Ivan Bercovich 的<a href="https://github.com/harbor-framework/terminal-bench/discussions/224">Terminal-Bench 出题笔记</a>：模型写的说明往往啰嗦、结构过度，好的说明要么手写，要么在模型草稿上大改。</p>
+
+<h2>跟你有什么关系</h2>
+<p><strong>做基准的人：</strong>生成一千道题现在是最省事的一步。值得公开给人查的是筛选过程：为什么选这些任务，说明是谁写的、谁改的，判分器认什么算通过。这几样比题目数量更能说明一个评测的分量。</p>
+
+<p><strong>训模型、挑模型的人：</strong>公开分数反映的是出题人认定的“好”。照着分数做决定之前，先看看他们的标准跟你的是不是一回事。如果你在乎成本或代码可读性，排出来的名次可能和只数通过题数的榜单不一样。Linton 在<a href="https://blog.morganlinton.com/essays/benchmarks-for-the-work-engineers-actually-do/">之前一篇文章</a>里就主张，日常编码任务要把准确率、成本、时间和代码质量放在一起评。</p>
+
+<p><strong>刚入门的人：</strong>eval 就是给 AI 出的考试。题目和标准答案总得有人定，你看到的每个分数里都带着这个人的取舍。</p>
+
+<h2>举个例子</h2>
+<p>VulcanBench 自带的入门题就很说明问题。有个函数负责把标题转成网址，任务要求 <code>"Hello,  World!"</code>（中间两个空格）转成 <code>hello-world</code>，隐藏测试查的正是这一条。判分是全自动的，但在那之前得有人拍板：连着的标点和空格只留一个连字符，首尾不留连字符。模型可以提议这些规则，规则对不对，要看网站的主人想要什么。</p>
+
+<h2>Radar 上的相关页面</h2>
+<ul>
+  <li><a href="/benchmarks/vulcanbench/">VulcanBench</a>：分数由隐藏测试决定，每次运行都保留完整轨迹，也可以用自己的代码建题集。</li>
+  <li><a href="/benchmarks/terminal-bench-3/">Terminal-Bench</a>：终端里的 Agent 任务，上面那份出题笔记讲的就是它。</li>
+  <li><a href="/blog/clorissignal-agent-eval-map-2026-12/">Cloris 的 2026.12 Agent Eval 全景图</a>：本周另一篇帖子的解读，讲一个 Agent 分数到底值几分。</li>
+</ul>
