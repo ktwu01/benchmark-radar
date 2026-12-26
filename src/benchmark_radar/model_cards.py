@@ -51,6 +51,8 @@ DEFAULT_REGISTRY_PATH = Path("data/model_cards.yml")
 # spot-checked on the shipped one.
 _REQUIRED_BENCHMARK_FIELDS = ("id", "name", "domain", "caveat")
 _REQUIRED_CARD_FIELDS = ("id", "organization", "model", "url", "benchmarks")
+MODEL_KINDS = ("language_agent", "image_video", "speech_audio", "embedding", "specialized")
+DEFAULT_MODEL_KIND = "language_agent"
 # Documents that cite benchmarks without being a lab's report on its own model:
 # a benchmark publisher's leaderboard, or a third party's evaluation paper. Their
 # score rows stay citable; they never count as an adoption.
@@ -340,12 +342,44 @@ def load_registry(path: Path = DEFAULT_REGISTRY_PATH) -> dict[str, Any]:
 
     seen_cards: set[str] = set()
     seen_urls: dict[str, str] = {}
+    release_groups: dict[str, tuple[str, str, str]] = {}
     for index, card in enumerate(cards):
         _require(card, _REQUIRED_CARD_FIELDS, label=f"{path}: model card {index}")
         card_id = str(card["id"])
         if card_id in seen_cards:
             raise ModelCardRegistryError(f"{path}: duplicate model card id {card_id!r}")
         seen_cards.add(card_id)
+        model_kind = card.get("model_kind")
+        if model_kind is not None:
+            if not isinstance(model_kind, str) or model_kind not in MODEL_KINDS:
+                raise ModelCardRegistryError(
+                    f"{path}: model card {card_id!r} model_kind must be one of "
+                    f"{list(MODEL_KINDS)}, not {model_kind!r}"
+                )
+        resolved_kind = model_kind or DEFAULT_MODEL_KIND
+        release_id = card.get("release_id")
+        if release_id is not None:
+            if not isinstance(release_id, str) or not release_id.strip():
+                raise ModelCardRegistryError(
+                    f"{path}: model card {card_id!r} release_id must be a non-empty string"
+                )
+            release_id = release_id.strip()
+            organization = str(card["organization"])
+            existing_group = release_groups.get(release_id)
+            if existing_group is None:
+                release_groups[release_id] = (card_id, organization, resolved_kind)
+            else:
+                first_id, first_org, first_kind = existing_group
+                if organization != first_org:
+                    raise ModelCardRegistryError(
+                        f"{path}: release_id {release_id!r} spans organizations "
+                        f"{first_org!r} ({first_id}) and {organization!r} ({card_id})"
+                    )
+                if resolved_kind != first_kind:
+                    raise ModelCardRegistryError(
+                        f"{path}: release_id {release_id!r} spans model_kinds "
+                        f"{first_kind!r} ({first_id}) and {resolved_kind!r} ({card_id})"
+                    )
         # The counting unit is the document, so the same document entered twice
         # under two ids would add two adoptions to every benchmark it lists and
         # reorder the ranking. A distinct id is not evidence of a distinct
@@ -512,6 +546,8 @@ def adoption_rank(registry: dict[str, Any]) -> dict[str, Any]:
                 "model_card_id": str(card["id"]),
                 "organization": organization,
                 "model": str(card["model"]),
+                "model_kind": str(card.get("model_kind") or DEFAULT_MODEL_KIND),
+                "release_id": str(card.get("release_id") or card["id"]).strip(),
                 "document_type": str(card.get("document_type") or "model_card"),
                 "published": str(card["published"]) if card.get("published") else None,
                 "url": str(card["url"]),
@@ -596,6 +632,8 @@ def adoption_rank(registry: dict[str, Any]) -> dict[str, Any]:
                     "model_card_id": str(card["id"]),
                     "organization": str(card["organization"]),
                     "model": str(card["model"]),
+                    "model_kind": str(card.get("model_kind") or DEFAULT_MODEL_KIND),
+                    "release_id": str(card.get("release_id") or card["id"]).strip(),
                     "document_type": str(card.get("document_type") or "model_card"),
                     "published": str(card["published"]) if card.get("published") else None,
                     "url": str(card["url"]),
