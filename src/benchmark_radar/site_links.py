@@ -10,6 +10,8 @@ _PROVIDERS = {
     "arxiv.org": ("arXiv", "arxiv"),
     "news.ycombinator.com": ("Hacker News", "hackernews"),
     "semanticscholar.org": ("Semantic Scholar", "semanticscholar"),
+    "x.com": ("X", "x"),
+    "twitter.com": ("X", "x"),
 }
 
 

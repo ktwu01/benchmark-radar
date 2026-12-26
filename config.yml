@@ -829,6 +829,40 @@ attention:
       evaluation: [evaluation, eval, judge model]
       dataset: [dataset, corpus, training data, synthetic data]
       data_quality: [data quality, contamination, deduplication, provenance, leakage]
+  x:
+    enabled: true
+    # `auto` uses the first configured search API key (`TWITTERAPI_IO_KEY`,
+    # `SOCIALDATA_API_KEY`, `X_BEARER_TOKEN`, `X_RSSHUB_BASE_URL`) and falls
+    # back to `free_public` (HN Algolia + GitHub Search + Brave `site:x.com`
+    # link discovery hydrated through `api.fxtwitter.com`; see docs/x-ingestion.md).
+    provider: auto
+    producer: benchmark-x-signal
+    lookback_hours: 168
+    items_per_query: 25
+    queries:
+      - '"new benchmark" (arxiv.org OR github.com OR huggingface.co)'
+      - '"we release" benchmark (arxiv.org OR github.com OR huggingface.co)'
+      - '("agent benchmark" OR "evaluation suite") (arxiv.org OR github.com OR huggingface.co)'
+      - '"benchmark saturation" OR "benchmark contamination" OR "data contamination"'
+    hn_queries:
+      - x.com benchmark
+      - x.com leaderboard
+      - x.com evals
+      - x.com SWE-bench
+      - x.com ARC-AGI
+    github_queries:
+      - '"x.com/" "/status/" benchmark (LLM OR agent OR eval)'
+      - '"x.com/" "/status/" ("SWE-bench" OR "ARC-AGI" OR "GPQA" OR "LiveBench")'
+      - '"x.com/" "/status/" ("leaderboard" OR "model card") (AI OR LLM)'
+    brave_queries:
+      - 'site:x.com "new benchmark" (arxiv OR github OR huggingface)'
+      - 'site:x.com "agent benchmark" (arxiv OR github OR huggingface)'
+      - 'site:x.com "benchmark" ("we release" OR "leaderboard" OR "evaluation")'
+    taxonomy:
+      benchmark: [benchmark, benchmarks, leaderboard, test set, evaluation suite, arena]
+      evaluation: [evaluation, evaluating, eval, evals, judge model, harness]
+      dataset: [dataset, datasets, corpus, training data, synthetic data]
+      data_quality: [data quality, contamination, deduplication, provenance, leakage, saturation]
 
 # Dated, attributable counters for recently released benchmarks. The Latest
 # Releases leaderboard (issue #530) ranks a release by GitHub stars (55%),

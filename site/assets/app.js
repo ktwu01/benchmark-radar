@@ -997,6 +997,14 @@ const I18N = {
     "Other benchmarks": "其他 benchmark",
     "How is this scored?": "这个分数怎么来的?",
     "Not quality-scored": "未做质量评分",
+    Reposts: "转发",
+    Replies: "回复",
+    like: "赞",
+    likes: "赞",
+    repost: "转发",
+    reposts: "转发",
+    reply: "回复",
+    replies: "回复",
     "This is a public attention signal. Its activity is shown separately from scientific evidence and priority.":
       "这是一个公开的关注度信号。它的活跃度与科学证据和优先度分开展示。",
     "Supporting submissions": "支撑提交",
@@ -5091,6 +5099,11 @@ function observationAttention(item) {
     sum += points;
     count += 1;
   }
+  const reposts = metrics.reposts;
+  if (typeof reposts === "number" && Number.isFinite(reposts) && reposts >= 0) {
+    sum += reposts;
+    count += 1;
+  }
   return count ? sum : -1;
 }
 
@@ -5409,15 +5422,23 @@ function expandedRecord(item, teaser) {
   const primaryArtifact = item.primary_artifact_url || item.artifact_urls?.[0];
   const sourceDates = recordDateEntries(item);
   const scoreEntries = isAttention
-    ? [
-        [
-          t(item.source === "Hacker News" ? "HN points" : "Activity points"),
-          Number(item.metrics?.points || 0).toLocaleString(),
-        ],
-        [t("Comments"), Number(item.metrics?.comments || 0).toLocaleString()],
-        [t("Submissions"), Number(item.metrics?.submissions ?? 1).toLocaleString()],
-        [t("Published"), formatDate(item.published_at, { dateStyle: "medium" })],
-      ]
+    ? item.source === "X"
+      ? [
+          [t("Likes"), Number(item.metrics?.likes || 0).toLocaleString()],
+          [t("Reposts"), Number(item.metrics?.reposts || 0).toLocaleString()],
+          [t("Replies"), Number(item.metrics?.replies || 0).toLocaleString()],
+          [t("Submissions"), Number(item.metrics?.submissions ?? 1).toLocaleString()],
+          [t("Published"), formatDate(item.published_at, { dateStyle: "medium" })],
+        ]
+      : [
+          [
+            t(item.source === "Hacker News" ? "HN points" : "Activity points"),
+            Number(item.metrics?.points || 0).toLocaleString(),
+          ],
+          [t("Comments"), Number(item.metrics?.comments || 0).toLocaleString()],
+          [t("Submissions"), Number(item.metrics?.submissions ?? 1).toLocaleString()],
+          [t("Published"), formatDate(item.published_at, { dateStyle: "medium" })],
+        ]
     : [
         // Issue #908: expanding only adds. The header already shows the
         // priority and the source facts, so the grid holds the components
@@ -5467,7 +5488,11 @@ function expandedRecord(item, teaser) {
                   },
                 }),
                 element("span", {
-                  text: `${formatDate(record.published_at, { dateStyle: "medium" })} · ${metricLabel(record.metrics?.points, "point")} · ${metricLabel(record.metrics?.comments, "comment")}`,
+                  text: `${formatDate(record.published_at, { dateStyle: "medium" })} · ${
+                    (record.source || item.source) === "X"
+                      ? `${metricLabel(record.metrics?.likes, "like")} · ${metricLabel(record.metrics?.reposts, "repost")}`
+                      : `${metricLabel(record.metrics?.points, "point")} · ${metricLabel(record.metrics?.comments, "comment")}`
+                  }`,
                 }),
               ]),
             ),
@@ -8923,6 +8948,8 @@ function linkProvider(href) {
     "arxiv.org": "arXiv",
     "news.ycombinator.com": "Hacker News",
     "semanticscholar.org": "Semantic Scholar",
+    "x.com": "X",
+    "twitter.com": "X",
   }[host] || host;
 }
 
@@ -12512,6 +12539,13 @@ function renderTrendMap() {
 }
 
 function attentionActivity(item) {
+  if (item.source === "X") {
+    return element("div", { className: "attention-activity" }, [
+      element("strong", { text: metricLabel(item.metrics?.likes, "like") }),
+      element("span", { text: metricLabel(item.metrics?.reposts, "repost") }),
+      element("span", { text: metricLabel(item.metrics?.replies, "reply", "replies") }),
+    ]);
+  }
   return element("div", { className: "attention-activity" }, [
     element("strong", { text: metricLabel(item.metrics?.points, "point") }),
     element("span", { text: metricLabel(item.metrics?.comments, "comment") }),
@@ -12709,6 +12743,7 @@ const SOURCE_BRAND = {
   arXiv: "arxiv",
   "Hacker News": "hackernews",
   "Semantic Scholar": "semanticscholar",
+  X: "x",
 };
 
 function sourceChip(item, href) {

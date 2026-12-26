@@ -8,8 +8,10 @@ from urllib.parse import urlsplit
 from .hacker_news import collect_hacker_news
 from .http import get_json
 from .models import AttentionObservation, ProducerHealth, SourceHealth
+from .x_posts import collect_x_posts
 
 LEGACY_HACKER_NEWS_PRODUCER = "benchmark-social-signal"
+DEFAULT_X_PRODUCER = "benchmark-x-signal"
 
 
 def _date(value: str | None, *, fallback: datetime) -> datetime:
@@ -249,6 +251,61 @@ def fetch_attention_feeds(
                 ProducerHealth(
                     producer=producer,
                     source=str(raw_health.get("source") or "Hacker News"),
+                    ok=False,
+                    error=error,
+                )
+            )
+            restored = _restore_previous(previous_observations, producer=producer)
+            observations.update((item.observation_id, item) for item in restored)
+
+    x_config = config.get("x") or {}
+    if x_config.get("enabled", False):
+        name = "X collector"
+        producer = str(x_config.get("producer") or DEFAULT_X_PRODUCER)
+        prior_source_ids = {
+            str(value.get("source_id"))
+            for value in previous_observations
+            if isinstance(value, dict) and value.get("producer") == producer
+        }
+        raw_observations, raw_health = collect_x_posts(
+            x_config,
+            observed_at,
+            preferred_source_ids=prior_source_ids,
+        )
+        if raw_health.get("ok"):
+            payload = {
+                "schema_version": 1,
+                "producer": producer,
+                "generated_at": observed_at.astimezone(UTC).isoformat(),
+                "observations": raw_observations,
+                "health": [raw_health],
+            }
+            try:
+                parsed, health, reported, state = _normalize_feed(
+                    payload,
+                    name=name,
+                    observed_at=observed_at,
+                    state=state,
+                )
+                if raw_health.get("error"):
+                    health.error = str(raw_health["error"])
+                observations.update((item.observation_id, item) for item in parsed)
+                ingest_health.append(health)
+                producer_health.extend(reported)
+            except Exception as error:
+                raw_health = {
+                    "source": "X",
+                    "ok": False,
+                    "item_count": 0,
+                    "error": f"{type(error).__name__}: {error}",
+                }
+        if not raw_health.get("ok"):
+            error = str(raw_health.get("error") or "X collection failed")
+            ingest_health.append(SourceHealth(source=name, kind="attention", ok=False, error=error))
+            producer_health.append(
+                ProducerHealth(
+                    producer=producer,
+                    source=str(raw_health.get("source") or "X"),
                     ok=False,
                     error=error,
                 )
