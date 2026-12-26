@@ -550,6 +550,18 @@ source_documents:
     published: 2026-08-09
     retrieved_at: 2026-12-20
 
+  # OpenPhysics-Bench's own leaderboard (#1743), 23 models. The page is live: its
+  # data was built 2026-12-22 07:41, and the numbers below are what it printed
+  # that day in its "All 50" and "Lite 20" tables. The 20 models that Table 4 of
+  # the paper (arXiv 2612.18501v1) reports have the same scores there.
+  - id: openphysics_bench_leaderboard_2026_12_22
+    name: OpenPhysics-Bench leaderboard (2026-12-22)
+    publisher: OpenRSI Foundation
+    document_type: benchmark_leaderboard
+    url: https://openrsi.foundation/openrsi-physics/#leaderboard
+    benchmarks: [openphysics_bench, openphysics_bench_lite]
+    retrieved_at: 2026-12-22
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -9837,6 +9849,60 @@ benchmarks:
       attribute prediction and ranking, and agentic verification at 72.6% of
       263 pairs) use other metrics and are not recorded here.
 
+
+  # #1743. The release date and its source are in data/catalog/benchmark_dates.yml.
+  # Lite has its own record because a record shows its highest score, and the
+  # easier Lite tasks score higher (8.4 points on average in the paper).
+  - id: openphysics_bench
+    name: OpenPhysics-Bench
+    aliases: ["OpenPhysics-Bench", "OpenPhysics Bench", "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics"]
+    domain: science
+    creator: OpenRSI Foundation
+    url: https://arxiv.org/abs/2612.18501
+    caveat: >-
+      50 physics research tasks, 41 open problems and 9 reproductions of known
+      results. The score is the mean of 0-100 points per task, not a success
+      rate: matching the research reference usually earns 20 points, a clear
+      improvement up to 50, and an advance target set beforehand up to 100.
+      Models run in different agent programs, most with one run per task. The
+      two models with three runs moved by at most 1.8 points between runs, and
+      the paper's 95% intervals span about 7 to 15 points, so close ranks are
+      not a clear difference. The Claude Opus 5.6 score includes 14 tasks that
+      fell back to Claude Opus 5.5. Problem references are frozen at a cutoff
+      date, and checkers were corrected after release, so note the date of a
+      score.
+    openness:
+      status: restricted
+      basis: reviewed_data_gated
+      code_license: Apache-2.0
+      data_located: gated
+      evidence:
+        - https://github.com/OpenRSI-Foundation/openphysics-bench/blob/e6f0e43235d7a50a3b9d50a3af171cbd81a8540b/README.md#license-and-terms
+        - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
+        - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
+
+  - id: openphysics_bench_lite
+    name: OpenPhysics-Bench Lite
+    aliases: ["OpenPhysics-Bench Lite", "OpenPhysics-Bench Lite 20"]
+    domain: science
+    creator: OpenRSI Foundation
+    url: https://openrsi.foundation/openrsi-physics/#leaderboard
+    caveat: >-
+      The 20-task subset of OpenPhysics-Bench, 10 easy and 10 medium tasks
+      chosen by how earlier runs scored, for cheaper development. Its scores
+      average 8.4 points above the full set in the paper, so a Lite score must
+      not be compared with a score on all 50 tasks. The Claude Opus 5.6 score
+      includes 4 tasks that fell back to Claude Opus 5.5. Scoring, agent programs
+      and run counts are those of the full set, with fewer tasks to average over.
+    openness:
+      status: restricted
+      basis: reviewed_data_gated
+      code_license: Apache-2.0
+      data_located: gated
+      evidence:
+        - https://github.com/OpenRSI-Foundation/openphysics-bench/blob/e6f0e43235d7a50a3b9d50a3af171cbd81a8540b/README.md#license-and-terms
+        - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
+        - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
 
   # ---- Split out of shared records (benchmark-radar-paper#125) ----
   - id: frontierswe
