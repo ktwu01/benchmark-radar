@@ -1,0 +1,30 @@
+<p><em>Original author: Huiwen Chang (<a href="https://x.com/clover_chang_">@clover_chang_</a>). Source: <a href="https://x.com/clover_chang_/status/2099027935797936569">"What Is Science For?"</a>, an X article of September 13, 2026. This is our reading of the post in our own words. The original is not reproduced here.</em></p>
+
+<p><strong>The takeaway:</strong> working on a research problem gives you an answer, and it also changes the mind that searched for it. If AI produces the answers, science can keep advancing while the people who would have learned from the search fall further behind.</p>
+
+<h2>What the post says</h2>
+<p>Chang starts from <a href="https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/">"A Severe Misalignment of AI in Mathematics"</a>, a declaration posted two days earlier by Terence Tao, one of its 25 initial signatories, all Fields Medallists. It argues that solving problems serves the larger goal of understanding. Chang asks the question in training terms: when AI finds the answer, who gets the "gradient update", and who learns to ask better questions?</p>
+
+<p>The post recalls Ted Chiang's short story <a href="https://en.wikipedia.org/wiki/The_Evolution_of_Human_Science">"The Evolution of Human Science"</a>, in which human scientists interpret discoveries made by superior "metahumans". Chang, an AI researcher, can picture a near version: agents return overnight with a promising training method, and a person spends a week working out whether it works and why.</p>
+
+<p>Chang does not mind being second, since almost everything anyone learns was known to someone else first. Checking and explaining are science too. The worry is the case where AI can do those as well and move on without people. Then there could be two frontiers, one of discovery and one of human understanding, both advancing while the gap between them grows.</p>
+
+<p>The sharpest part is about money. A lab choosing between the next breakthrough and helping people understand the last one does not need anyone to oppose understanding. In Chang's words, it "would only have to keep losing the budget argument."</p>
+
+<h2>Why it matters</h2>
+<p><strong>If you build benchmarks:</strong> a pass rate records how far discovery got. It does not record whether any person can now explain the result or use the idea on the next problem. Our suggestion: where a task has a method behind it, report what a human needed to verify it (time, evidence, reruns) next to the score. In December, <a href="/blog/preserving-human-understanding/">OpenAI also called for benchmarks</a> that measure the gap between what AI produces and what people can understand or reliably check.</p>
+
+<p><strong>If you train models or run research agents:</strong> budget for the week after the overnight run. Ask the agent for the ablations that show why a method works and a record a reviewer can rerun. An improvement nobody on the team can explain is hard to debug when it stops working.</p>
+
+<p><strong>If you are new to this:</strong> copying an answer key and working the problem yourself put the same answer on the page. Only one of them leaves you able to do the next one.</p>
+
+<h2>In plain words</h2>
+<p>Picture that overnight agent. On Monday a team gets a training method that makes its model better. By Friday one researcher has found out why. If next Monday brings five more methods, the team can stop and understand them or ship them and move on. Each time it ships without understanding, the list of things that work for unknown reasons gets longer.</p>
+
+<h2>On Benchmark Radar</h2>
+<p>The post names no benchmark. These are close to its subject, and each one scores what the model produced:</p>
+<ul>
+  <li><a href="/benchmarks/opencompass-1252-re-bench/">RE-Bench</a>: open-ended machine learning research engineering tasks, with human expert attempts to compare against.</li>
+  <li><a href="/benchmarks/opencompass-1730-paperbench/">PaperBench</a>: whether agents can replicate recent AI research.</li>
+  <li><a href="/benchmarks/llm-stats-horizonmath/">HorizonMath</a>: research-level mathematics, the field the declaration is about.</li>
+</ul>
