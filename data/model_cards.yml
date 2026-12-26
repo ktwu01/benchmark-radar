@@ -9789,6 +9789,63 @@ benchmarks:
       attribute prediction and ranking, and agentic verification at 72.6% of
       263 pairs) use other metrics and are not recorded here.
 
+  # Canonical finance benchmarks seeded for domain search coverage (#1545).
+  - id: financebench
+    name: FinanceBench
+    aliases: ["FinanceBench", "FinanceBench: A New Benchmark for Financial Question Answering"]
+    domain: finance
+    url: https://arxiv.org/abs/2311.11944
+    released: 2023-11-20
+    caveat: >-
+      Open-book financial QA over public-company filings (10,231 total
+      questions), but the paper's benchmark evaluation and open-source release
+      cover a 150-case sample; scores depend on what the model is given:
+      GPT-4-Turbo answered 19% to 50% correctly with retrieval, 79% with the
+      filing in context (truncated to 95,000-100,000 tokens when too long) and
+      85% with only the evidence pages (oracle).
+
+  - id: convfinqa
+    name: ConvFinQA
+    aliases:
+      - "ConvFinQA"
+      - "ConvFinQA: Exploring the Chain of Numerical Reasoning in Conversational Finance Question Answering"
+    domain: finance
+    url: https://arxiv.org/abs/2210.03849
+    released: 2022-10-07
+    caveat: >-
+      Multi-turn conversational numerical reasoning over financial reports
+      (https://github.com/czyssrs/ConvFinQA); a public 2022 benchmark where
+      scores depend on turn-history conditioning and whether symbolic program
+      execution or free-form prompting is used.
+
+  - id: tat_qa
+    name: TAT-QA
+    aliases:
+      - "TAT-QA"
+      - "TATQA"
+      - "TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance"
+    domain: finance
+    url: https://arxiv.org/abs/2105.07624
+    released: 2021-05-17
+    caveat: >-
+      Hybrid tabular-and-textual financial QA extracted from real financial
+      reports requiring multi-step numerical reasoning; a public 2021
+      benchmark (expert human F1 90.8%). A numerical answer scores zero F1
+      unless the predicted number times its predicted scale (such as thousand
+      or million) equals the answer.
+
+  - id: finben
+    name: FinBen
+    aliases: ["FinBen", "FinBen: A Holistic Financial Benchmark for Large Language Models"]
+    domain: finance
+    url: https://arxiv.org/abs/2402.12659
+    released: 2024-02-20
+    caveat: >-
+      Composite financial LLM suite aggregating 36 datasets across 24 tasks
+      and 7 categories (IE, textual analysis, QA, text generation, risk
+      management, forecasting, and decision-making;
+      https://github.com/The-FinAI/PIXIU), so single aggregate numbers hide
+      wide per-task spread and mixed pre-existing datasets.
 
   # ---- Split out of shared records (benchmark-radar-paper#125) ----
   - id: frontierswe
