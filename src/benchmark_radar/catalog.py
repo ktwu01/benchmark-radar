@@ -53,6 +53,7 @@ SOURCES = {
     "aider_2026-11-27": ("aider", "aider"),
     "mteb_2026-12-19": ("mteb", "mteb"),
     "harbor_hub_2026-12-21": ("harbor_hub", "harbor-hub"),
+    "evalscope_2026-12-21": ("evalscope", "evalscope"),
 }
 # Sources a scheduled refresh re-exports (#1661). Each refresh renames the
 # snapshot after its crawl date, `claire_radar_2026-12-20`, so these are found

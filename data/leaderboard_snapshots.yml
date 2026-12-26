@@ -477,3 +477,36 @@ snapshots:
     columns:
       benchmark_id: benchmark_id
       benchmark_name: name
+
+  - id: evalscope_2026-12-21
+    source: EvalScope
+    source_url: https://github.com/modelscope/evalscope
+    crawled_at: "2026-12-21T23:55:00Z"
+    description: >-
+      Every benchmark EvalScope (ModelScope's evaluation framework,
+      Apache-2.0) describes in its registry metadata at release v1.16.0, git
+      tag commit 56b5ed2acca033568a76e627217bf7ac00491841: 315 entries in
+      evalscope/benchmarks/_meta, among them the vision, document, physics,
+      law and Indic-language benchmarks its v1.11.0 notes list (#360).
+      Exported with each entry's descriptive fields unchanged and EvalScope's
+      licence by scripts/export_evalscope_benchmarks.py to
+      evalscope/benchmarks.json, and reshaped by scripts/reshape_evalscope.py:
+      one record per benchmark, keyed by EvalScope's own name, with its
+      display name, the Overview of its description, its tags, a modality
+      from its category, its paper, its dataset (a ModelScope id as its
+      modelscope.cn page) and its metadata file in the tagged commit as the
+      source link. The 9 entries EvalScope tags Custom, adapters that run a
+      user's own data (General-MCQ, General-QA and the like), are records too
+      and say so in their metadata. Names other sources also record are not
+      merged. The registry carries no scores and
+      no release dates, so neither is published.
+    benchmark_file: leaderboard_snapshots/evalscope_benchmarks_2026-12-21.csv
+    benchmark_sha256: fda74e038c47c952368d9d1a50640faf4ae23488531446e545f0e202575bc8ab
+    benchmark_count: 315
+    score_series_policy: observed_only
+    benchmark_columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name
+    columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name

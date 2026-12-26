@@ -298,6 +298,9 @@ as its maintainer suggested. Thank you for describing each one so carefully.
 [Harbor Hub](https://hub.harborframework.com) adds every public dataset its
 agent evaluation framework runs, from Terminal-Bench to new task suites. Thank
 you for keeping the list open.
+[EvalScope](https://github.com/modelscope/evalscope)'s registry (Apache-2.0)
+adds the benchmarks it can run, from vision and document understanding to
+Indic languages. Thank you for documenting each one.
 
 A special thank you to [Xiaopai Liu](https://github.com/liuxiaopai-ai)
 ([@bourneliu66](https://x.com/bourneliu66)) for the shout-out on X, and to his
