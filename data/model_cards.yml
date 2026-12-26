@@ -5390,14 +5390,24 @@ benchmarks:
       reported it. Not yet curated: protocol, task set and score comparability
       have not been checked against the benchmark's own documentation.
 
+  # arXiv 2607.04434, "RoboDojo: A Unified Sim-and-Real Benchmark for
+  # Comprehensive Evaluation of Generalist Robot Manipulation Policies" (v1
+  # 2026-07-05; v3 2026-07-08 read). This id is the simulation track (Sec. 3.1,
+  # 5.1); the 18-task real-world track (Sec. 3.2, 5.2) is scored separately.
   - id: robodojo_sim
     name: "RoboDojo Sim"
-    aliases: ["RoboDojo Sim"]
-    domain: uncategorized
+    aliases: ["RoboDojo Sim", "RoboDojo Simulation Benchmark"]
+    domain: robotics
+    url: https://arxiv.org/abs/2607.04434
+    released: 2026-07-05
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      42 bimanual tasks on an ARX X5 in Isaac Sim, 50 episodes each. The
+      paper's headline averages its five capability dimensions, and verified
+      leaderboard entries need three random seeds, hidden layouts and a released
+      checkpoint. Frontier labs' numbers for LLMs, such as Anthropic's from its
+      own harness, state none of these and sit far above the paper's best robot
+      policy (8.80% success), so check harness, task subset and seeds before
+      comparing two numbers.
 
   - id: saas_bench
     name: "SaaS-Bench"
