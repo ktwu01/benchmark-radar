@@ -409,6 +409,8 @@ tokens:
   "imageediting": [multimodal_perception, visual_generation_editing, ["modality:image"], false]
   "imagecaptioning": [multimodal_perception, image_understanding_vqa, ["modality:image"], false]
   "evalscope/grounding": [multimodal_perception, image_understanding_vqa, ["modality:image"], false]
+  # LLM Stats puts `text-to-image` on reading text in images (CC-OCR, MTVQA).
+  "llm_stats/text-to-image": [multimodal_perception, ocr_document, ["modality:image"], false]
 
   # MTEB task types
   "classification": [language_communication, language_general, [], false]

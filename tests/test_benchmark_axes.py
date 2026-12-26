@@ -69,6 +69,56 @@ def test_modality_is_the_input_not_the_scene_or_the_output(categories, text, mod
     assert axes_of(record(categories=categories, text=text))["modality"] == modality
 
 
+def test_input_label_does_not_outvote_a_visual_generation_label():
+    # VBench's OpenCompass columns: `Multimodal` is a first-level dimension and
+    # weighs more than its `Visual Generation` card tag.
+    row = record(
+        key="opencompass:1",
+        source="opencompass_hub",
+        source_metadata={
+            "opencompass_hub": {
+                "dimensions": ["多模态", "Multimodal"],
+                "basic_tags": [],
+                "card_tags": ["视觉生成", "Visual Generation"],
+            }
+        },
+    )
+    assert axes_of(row)["skill"] == "generation"
+
+
+@pytest.mark.parametrize(
+    ("categories", "text", "skill"),
+    [
+        (["Vision & 3D"], "Evaluates text-to-image models on counting.", "generation"),
+        (["Vision & 3D"], "Evaluates video generation models on physics.", "generation"),
+        (["Vision & 3D"], "A judge benchmark for text-to-image reward models.", "perception"),
+        (["Vision & 3D"], "Questions about charts and diagrams.", "perception"),
+        (
+            ["multimodal", "psychology", "creativity"],
+            "Emotion recognition in dialogue.",
+            "perception",
+        ),
+    ],
+)
+def test_input_label_alone_yields_to_a_described_generation_task(categories, text, skill):
+    assert axes_of(record(categories=categories, text=text))["skill"] == skill
+
+
+def test_reading_text_in_images_is_perception_in_llm_stats():
+    row = record(source="llm_stats", categories=["multimodal", "text-to-image", "vision"])
+    assert axes_of(row)["skill"] == "perception"
+
+
+def test_edit_distance_metric_is_no_evidence_of_image_input():
+    # CVTG-2K scores text-to-image models with Normalized Edit Distance.
+    text = "Evaluates text-to-image models on rendering text. Metric: Normalized Edit Distance."
+    row = record(
+        source="llm_stats", categories=["image-generation", "language", "vision"], text=text
+    )
+    assert axes_of(row)["modality"] == "text"
+    assert axes_of(row)["skill"] == "generation"
+
+
 def test_text_to_image_source_column_names_the_output():
     row = record(source="evalscope", categories=["TextToImage"], modality="image")
     assert axes_of(row)["modality"] == "text"

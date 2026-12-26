@@ -388,13 +388,26 @@ PROVENANCE_RE = re.compile(
     r"Not yet curated: [^.]*\.\s*"
 )
 # A generation task whose input is a text prompt, and the words that show the
-# model also reads an image, a video or a recording.
+# model also reads an image, a video or a recording. `Edit distance` is a text
+# metric, so it is no evidence of image editing.
 TEXT_PROMPT_RE = re.compile(r"\b(text[- ]to[- ](image|video|music|audio|3d)|t2[iv])\b")
 VISUAL_INPUT_RE = re.compile(
-    r"\b(edit(s|ing|ed)?|references?( images?)?|image[- ]to[- ]\w+|i2v|judg\w*|evaluators?|"
+    r"\b(edit(s|ing|ed)?(?![- ]distances?\b)|references?( images?)?|image[- ]to[- ]\w+|i2v|"
+    r"judg\w*|evaluators?|"
     r"reward models?|l?mms?|mllms?|vlms?|vision[- ]language|question answering|vqa|ocr|"
     r"(image|video|visual) understanding|caption\w*|detect\w*|retriev\w*|aigis?|unified|"
     r"multi[- ]?modal|continuation|start frames?)\b"
+)
+# A description that names generation as the task. Judges, reward models and
+# detectors of generated media read the media, so they stay perception.
+GENERATION_TASK_RE = re.compile(
+    r"\b(text[- ]to[- ](image|video|music|audio|speech|3d)|t2[iv]|image[- ]to[- ]video|i2v|"
+    r"(image|video|visual|3d|music|audio|speech) (generation|synthesis|editing)|"
+    r"(image|video|visual) generat(ors?|ive models?))\b"
+)
+GENERATION_JUDGE_RE = re.compile(
+    r"\b(judg\w*|evaluators?|reward models?|detect\w*|quality assessment|"
+    r"(image|video|visual) understanding|question answering|vqa)\b"
 )
 # Video that the evaluated model produces. Such a record keeps the input its
 # labels give, unless the text also names a task that reads video.
@@ -404,6 +417,7 @@ VIDEO_OUTPUT_RE = re.compile(
     r"\b(image|reference|text)[- ]to[- ](audio[- ])?video\b"
 )
 VIDEO_INPUT_RE = re.compile(
-    r"\bvideo[- ]to[- ]video\b|\b(edit\w*|continuation|understanding|caption\w*|detect\w*|"
+    r"\bvideo[- ]to[- ]video\b|\b(edit\w*(?![- ]distances?\b)|continuation|understanding|"
+    r"caption\w*|detect\w*|"
     r"question answering|qa|questions?|mllms?|vlms?|diagnos\w+|removal|super[- ]resolution)\b"
 )

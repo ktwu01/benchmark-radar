@@ -153,6 +153,24 @@ CYBER_LABELS = frozenset(
     {"cybersecurity", "security", "cs.cr", "agentic physical security", "memory safety"}
 )
 ACADEMIC_LABELS = frozenset({"examination", "学科", "教育"})
+VISUAL_GENERATION_TOPIC = "visual_generation_editing"
+# These labels name only what the model reads, so they never outvote a label
+# that names visual generation (`Visual Generation` beside `Multimodal` on VBench).
+# When they are the only skill evidence, a description that names a generation
+# task sets the skill to generation; otherwise they vote for perception.
+INPUT_ONLY_LABELS = frozenset(
+    {
+        "multimodal",
+        "多模态",
+        "omni-modal",
+        "cs.mm",
+        "vision",
+        "image",
+        "video",
+        "vision & 3d",
+        "cs.cv",
+    }
+)
 
 SKILL_OF_CLASS = {
     "multimodal_perception": "perception",
@@ -495,13 +513,22 @@ class _Evidence:
     def skill(self, agentic: bool) -> tuple[str, bool]:
         specific: dict[str, float] = {}
         broad_scores: dict[str, float] = {}
+        input_weight = 0.0
         for name, topic, weight, broad, label in self.votes:
             value = _skill_of_label(name, topic, label)
             if value is None or (self.coding_from_text and label == "language & knowledge"):
                 continue
+            if label in INPUT_ONLY_LABELS and not broad:
+                input_weight = max(input_weight, weight)
+                continue
             pool = broad_scores if broad else specific
             pool[value] = max(pool.get(value, 0.0), weight)
         broad_scores.pop("composite", None)
+        visual_generation = any(vote[1] == VISUAL_GENERATION_TOPIC for vote in self.votes)
+        if input_weight and not visual_generation:
+            if not specific and self._states_generation_task():
+                return "generation", True
+            specific["perception"] = max(specific.get("perception", 0.0), input_weight)
         if specific:
             return _strongest(specific, "skill"), False
         if self.coding_from_text:
@@ -509,6 +536,12 @@ class _Evidence:
         if self.main not in SUBJECT_CLASSES and broad_scores:
             return _strongest(broad_scores, "skill"), False
         return self._skill_of_main(agentic), False
+
+    def _states_generation_task(self) -> bool:
+        return bool(
+            patterns.GENERATION_TASK_RE.search(self.text)
+            and not patterns.GENERATION_JUDGE_RE.search(self.text)
+        )
 
     def _skill_of_main(self, agentic: bool) -> str:
         """The skill implied when the labels name only a subject."""
