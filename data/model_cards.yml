@@ -10841,6 +10841,9 @@ model_cards:
       - mcp_atlas
       - tool_decathlon
       - longbench
+      # Re-read 2026-12-27 (#1698): Table 7 compares the sizes and reasoning modes.
+      - chinese_simpleqa
+      - corpusqa_1m
 
   - id: moonshot_kimi_k3_model_card
     organization: Moonshot AI
@@ -11082,6 +11085,8 @@ model_cards:
       - chartography
       - babyvision
       - zerobench
+      # Re-read 2026-12-27 (#1698): the base model table's BBH row.
+      - bbh
 
   - id: zai_glm_5_3_flash_model_card
     organization: Z.ai
