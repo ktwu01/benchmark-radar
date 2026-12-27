@@ -33281,7 +33281,7 @@ results:
   - benchmark_id: covost
     instrument: covost
     protocol: "as reported"
-    model: Gemma 4 (E4B)
+    model: Gemma 4 E4B
     organization: Google
     source_id: google_gemma_4_model_card
     reported_at: 2026-04-02
@@ -33290,7 +33290,7 @@ results:
   - benchmark_id: covost
     instrument: covost
     protocol: "as reported"
-    model: Gemma 4 (E2B)
+    model: Gemma 4 E2B
     organization: Google
     source_id: google_gemma_4_model_card
     reported_at: 2026-04-02
