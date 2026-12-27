@@ -4,7 +4,7 @@
 
 </div>
 
-# Benchmark Radar™
+# Benchmark Radar™：最大的开源 AI Benchmark 评测数据集
 
 [**在线门户**](https://benchmark-radar.org/) | [**Saturation**](https://benchmark-radar.org/saturation/) | [**Benchmark Frontier**](https://benchmark-radar.org/leaderboard/) | [**Trends**](https://benchmark-radar.org/trends/) | [**SWE 指南**](https://benchmark-radar.org/guides/swe/) | [**BFE 分级**](https://benchmark-radar.org/bfe/) | [**每日简报**](https://benchmark-radar.org/blog/zh/) | [**CLI**](https://benchmark-radar.org/cli/) | [**技术报告 (arXiv)**](https://arxiv.org/abs/2609.11115)
 

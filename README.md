@@ -4,7 +4,7 @@
 
 </div>
 
-# Benchmark Radar™
+# Benchmark Radar™: largest open source AI benchmark evaluation dataset
 
 [**Live Portal**](https://benchmark-radar.org/) | [**Saturation**](https://benchmark-radar.org/saturation/) | [**Benchmark Frontier**](https://benchmark-radar.org/leaderboard/) | [**Trends**](https://benchmark-radar.org/trends/) | [**SWE Guide**](https://benchmark-radar.org/guides/swe/) | [**BFE Levels**](https://benchmark-radar.org/bfe/) | [**Blog**](https://benchmark-radar.org/blog/) | [**CLI**](https://benchmark-radar.org/cli/) | [**Paper (arXiv)**](https://arxiv.org/abs/2609.11115)
 
