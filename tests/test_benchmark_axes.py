@@ -91,7 +91,9 @@ def test_topic_label_alone_waits_for_a_review(label):
     assert (axes["interaction"], axes["skill"]) == ("agentic", "tool_use")
 
 
-@pytest.mark.parametrize("label", ["AI Scientist", "productivity", "research planning"])
+@pytest.mark.parametrize(
+    "label", ["AI Scientist", "productivity", "research planning", "FunctionCalling"]
+)
 def test_subject_label_alone_waits_for_a_review_of_its_interaction(label):
     row = record(categories=[label], text="A dataset of recorded questions.")
     lexicon = load_axis_lexicon()
@@ -132,6 +134,20 @@ def test_only_labels_with_the_agentic_facet_make_a_record_agentic():
     for label, entry in lexicon["tokens"].items():
         agentic = assigned[label]["axes"]["interaction"] == "agentic"
         assert agentic == ("interaction:agentic" in entry["facets"]), label
+
+
+def test_static_function_calling_keeps_its_skill():
+    row = record(source="evalscope", categories=["FunctionCalling"], text="Predicts one call.")
+    axes = axes_of(row, {**NO_REVIEWS, "not_agentic": {"arxiv:1": "reason"}})
+    assert (axes["skill"], axes["interaction"]) == ("tool_use", "single_turn")
+
+
+def test_review_outranks_an_agent_label():
+    row = record(categories=["Agents"], text="Scores generated video.")
+    reviews = {**NO_REVIEWS, "not_agentic": {"arxiv:1": "reason"}}
+    assigned, _ = assign_benchmark_axes([row], load_axis_lexicon(), reviews)
+    assert assigned["arxiv:1"]["axes"]["interaction"] == "single_turn"
+    assert assigned["arxiv:1"]["axes_basis"] == "reviewed"
 
 
 def test_robot_agent_reads_its_scene_beside_a_general_vision_label():

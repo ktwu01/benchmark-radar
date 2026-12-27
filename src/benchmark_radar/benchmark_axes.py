@@ -159,9 +159,23 @@ SCENE_LABELS = frozenset(
         "ai assistant",
     }
 )
-# These labels name a subject too, and keep their skill. Neither set shows
-# whether an agent acts, so a record waits for a review of its interaction.
-TOPIC_LABELS = SCENE_LABELS | frozenset({"ai scientist", "productivity", "research planning"})
+# These labels name a subject or a skill, and keep it. Predicting one function
+# call is tool use without a loop. None of these labels shows whether an agent
+# acts, so a record waits for a review of its interaction.
+TOPIC_LABELS = SCENE_LABELS | frozenset(
+    {
+        "ai scientist",
+        "productivity",
+        "research planning",
+        "tool_calling",
+        "tool-use",
+        "tool_use",
+        "tool use",
+        "functioncalling",
+        "multimodal & tool-use reasoning",
+        "tool-use safety",
+    }
+)
 # EvalScope puts this label on image generation only. LLM Stats spells it
 # `text-to-image` and also uses it for reading text in images.
 TEXT_PROMPT_LABELS = frozenset({"texttoimage"})
@@ -520,7 +534,7 @@ class _Evidence:
         return ("multimodal", True) if matched else ("text", False)
 
     def interaction(self) -> tuple[str, bool]:
-        if "interaction:agentic" in self.facets:
+        if "interaction:agentic" in self.facets and not self.not_agentic_review:
             return "agentic", False
         if self.agentic_review:
             return "agentic", True
@@ -735,10 +749,10 @@ def assign_benchmark_axes(
             assigned[key]["axes_basis"] = "reviewed"
         if (
             evidence.not_agentic_review
-            and evidence.names_a_topic
+            and (evidence.names_a_topic or "interaction:agentic" in evidence.facets)
             and assigned[key]["axes"]["interaction"] == "single_turn"
         ):
-            # Without the review this record would be `unknown`.
+            # Without the review this record would be `unknown` or agentic.
             assigned[key]["axes_basis"] = "reviewed"
         unmapped.update(f"{record['source']}: {label}" for label in evidence.unmapped)
         interaction = assigned[key]["axes"]["interaction"]

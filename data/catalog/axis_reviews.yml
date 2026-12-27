@@ -25,6 +25,9 @@ axes:
   "evalscope:kimi_verifier":  # Kimi-Vendor-Verifier
     {skill: unknown, interaction: single_turn,
      basis: "The description checks which decoding parameters a deployment accepts, one request at a time."}
+  "evalscope:minimax_verifier":  # MiniMax-Vendor-Verifier
+    {skill: unknown, interaction: single_turn,
+     basis: "The description checks the answers of a deployment, one prompt at a time."}
   "llm-stats:qwenworldbench":  # QwenWorldBench
     {skill: unknown, interaction: unknown,
      basis: "The evaluated model simulates the environment of an agent. The description does not say how it is tested."}
@@ -2130,6 +2133,7 @@ interaction:
   # The labels name only a topic such as robotics or planning, and the
   # description states only a motivation or a dataset.
   unknown:
+    - "opencompass:2129"  # LangNavBench
     - "arxiv:2606.21011"  # R2HandoverSim
     - "arxiv:2607.13245"  # JITOMA-Bench
     - "arxiv:2608.17962"  # PRISM
@@ -2170,6 +2174,8 @@ interaction:
     - "arxiv:2609.37871"  # ExceptionDrive
     - "arxiv:2610.13021"  # EmbodiedCLBench
   multi_turn:
+    - "llm-stats:api-bank"  # API-Bank
+    - "model-reports:bfcl"  # BFCL
     - "arxiv:2606.06099"  # CogManip
     - "arxiv:2610.12975"  # SmartSalesBench
 
@@ -2299,6 +2305,21 @@ same_name:
 
 agentic:
   "arxiv:2605.22219": "SGR-Bench"
+  "artificial-analysis:terminal-bench-hard": "Terminal-Bench Hard"
+  "llm-stats:acebench": "ACEBench"
+  "llm-stats:bfcl-v3-multiturn": "BFCL_v3_MultiTurn"
+  "llm-stats:complexfuncbench": "ComplexFuncBench"
+  "llm-stats:tau-bench-airline": "TAU-bench Airline"
+  "llm-stats:tau-bench-retail": "TAU-bench Retail"
+  "llm-stats:tau2-airline": "Tau2 Airline"
+  "llm-stats:tau2-retail": "Tau2 Retail"
+  "llm-stats:tau2-telecom": "Tau2 Telecom"
+  "model-reports:mcp_atlas": "MCP Atlas"
+  "model-reports:mcp_mark": "MCPMark"
+  "model-reports:tau2_bench": "tau2-bench"
+  "model-reports:tau_bench": "tau-bench"
+  "model-reports:tool_decathlon": "Tool Decathlon"
+  "model-reports:toolathlon_verified": "Toolathlon Verified"
   "arxiv:2605.22366": "AgroTools"
   "arxiv:2605.24110": "EvoCode-Bench"
   "arxiv:2605.24117": "SkillEvolBench"
@@ -2809,12 +2830,15 @@ agentic:
   "model-reports:persona_robot_bench": "PersonaRobotBench"
   "model-reports:robocasa": "RoboCasa"
   "model-reports:roboclock": "RoboClock"
-  "opencompass:2129": "LangNavBench"
   "arxiv:2605.26239": "Sentinel Challenge"
   "arxiv:2607.07844": "Shift & Drift"
   "arxiv:2608.27371": "ESRP-Bench"
 
 not_agentic:
+  "evalscope:tool_bench": "plans, labels, choices, or one-shot answers without an interaction loop"  # ToolBench-Static
+  "llm-stats:bfcl-v2": "plans, labels, choices, or one-shot answers without an interaction loop"  # BFCL v2
+  "llm-stats:gorilla-benchmark-api-bench": "plans, labels, choices, or one-shot answers without an interaction loop"  # Gorilla Benchmark API Bench
+  "llm-stats:nexus": "plans, labels, choices, or one-shot answers without an interaction loop"  # Nexus
   "arxiv:2605.24777": "recorded questions, detection, or prediction without an interaction loop"  # MR-LiDAR
   "arxiv:2605.29074": "recorded questions, detection, or prediction without an interaction loop"  # Embodied3DBench
   "arxiv:2605.31196": "recorded questions, detection, or prediction without an interaction loop"  # TouchSafeBench
