@@ -3386,10 +3386,7 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation. The release
-      that reported it is GPT-5.6, but the registered GPT-5.6 document
-      (openai_gpt_5_6_release, the release post) does not mention it, so no
-      document links it yet (#1698).
+      have not been checked against the benchmark's own documentation.
 
   - id: agentdojo
     name: "AgentDojo"
@@ -5466,10 +5463,7 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation. The release
-      that reported it is GPT-5.6, but the registered GPT-5.6 document
-      (openai_gpt_5_6_release, the release post) does not mention it, so no
-      document links it yet (#1698).
+      have not been checked against the benchmark's own documentation.
 
   - id: researchrubrics
     name: "ResearchRubrics"
@@ -10628,6 +10622,11 @@ model_cards:
       - exploitbench
       - browsecomp
       - terminal_bench
+      # Re-read 2026-12-27 (#1698): Section 9.1.1.8, SecureBio's external evaluation.
+      # ReproBAIT is scored; ABC-Bench is named (a new high on Advanced Screening
+      # Evasion) with no value.
+      - reprobait
+      - abc_bench
 
   - id: openai_gpt_5_6_release
     organization: OpenAI
