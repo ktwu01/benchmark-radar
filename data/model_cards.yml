@@ -10187,6 +10187,65 @@ benchmarks:
       suite, model, effort level and harness. The release date is the date the public
       repository was created. Not yet curated: score comparability has not been checked;
       no scores are recorded.
+  - id: sesame_turnbench_v2
+    name: "Sesame TurnBench v2"
+    aliases: ["TurnBench v2", "Sesame TurnBench", "TurnBench"]
+    domain: uncategorized
+    url: https://github.com/SesameAILabs/turnbench
+    caveat: >-
+      Scores depend on the split. A dev-set score the vendor ran itself is not
+      comparable with the official hidden-test leaderboard, and the same system
+      can score a point or two apart on the two splits. End of turn and
+      interruption are separate tasks, and the threshold, the decision delay
+      (+0, +200 or +500 ms) and the amount of conversation context all move the
+      number. Not yet curated beyond that.
+
+  - id: livekit_eot_bench
+    name: "LiveKit eot-bench"
+    aliases: ["eot-bench", "eot-bench v1.1", "LiveKit eot-bench v1.1"]
+    domain: uncategorized
+    url: https://github.com/livekit/eot-bench
+    caveat: >-
+      The reported figure is average silence before the agent replies, at a
+      fixed 5% rate of false cutoffs, so lower is better and it is a latency,
+      not an accuracy. A submitter's own run of the harness is not the same
+      evidence as a figure LiveKit ran or reproduced. The average is taken over
+      14 languages and moves with the language mix, so a 14-language mean and
+      an English-only figure should not be read against each other.
+
+  - id: krisp_turn_taking_test_v1
+    name: "Krisp turn-taking-test-v1"
+    aliases: ["Krisp v1", "Krisp turn-taking test", "turn-taking-test-v1"]
+    domain: uncategorized
+    url: https://huggingface.co/datasets/Krisp-AI/turn-taking-test-v1
+    caveat: >-
+      A 2,730-clip audio-only set (917 turn shifts, 1,813 holds). ROC-AUC does
+      not depend on a threshold, but the balanced-accuracy and F1 figures
+      published next to it often use a threshold tuned on these same clips.
+      Not yet curated beyond that.
+
+  - id: pipecat_smart_turn_data_v3_2_test
+    name: "Pipecat smart-turn-data-v3.2-test"
+    aliases: ["SmartTurn v3.2 test", "smart-turn-data-v3.2-test"]
+    domain: uncategorized
+    url: https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test
+    caveat: >-
+      Reports use different clip subsets: the human-recorded clips (5,367) or
+      the balanced 10,887-clip sample Pipecat reports on. Figures from the two
+      subsets, or from the full set, are not comparable. Scores sit near the
+      ceiling (above 98%), so small gaps are within noise.
+
+  - id: easy_turn_testset
+    name: "Easy-Turn-Testset"
+    aliases: ["Easy-Turn", "ASLP-lab Easy-Turn-Testset"]
+    domain: uncategorized
+    url: https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset
+    caveat: >-
+      A 600-clip set, of which 300 are real speech, so one clip is about 0.2
+      points. Reports differ on whether they score the real-speech subset or
+      all clips. Not yet curated beyond that.
+
+
 
 model_cards:
   - id: openai_gpt_5_system_card
@@ -12227,3 +12286,13 @@ model_cards:
     source_urls: ["https://research.meta.ai/blog/muse-ember", "https://research.meta.ai/static/muse-ember-evaluation-report"]
     benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
     tracker_benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
+
+  - id: issen_eot_v1_3_model_card
+    organization: ISSEN
+    model: "ISSEN-EOT v1.3"
+    model_kind: speech_audio
+    document_type: model_card
+    published: 2026-12-27
+    url: https://huggingface.co/isseninc/issen-eot
+    retrieved_at: 2026-12-27
+    benchmarks: [sesame_turnbench_v2, livekit_eot_bench, krisp_turn_taking_test_v1, pipecat_smart_turn_data_v3_2_test, easy_turn_testset]

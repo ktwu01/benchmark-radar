@@ -791,6 +791,26 @@ benchmarks:
     metric: accuracy
     direction: higher_is_better
     unit: percent
+  - benchmark_id: sesame_turnbench_v2
+    metric: roc_auc_at_200ms
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: livekit_eot_bench
+    metric: mean_silence_at_5pct_false_cutoffs
+    direction: lower_is_better
+    unit: ms
+  - benchmark_id: krisp_turn_taking_test_v1
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: easy_turn_testset
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
 
 results:
   - benchmark_id: harvey_lab
@@ -32843,3 +32863,66 @@ results:
     value: -0.02
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard, where the only ISSEN entry is the older v1.0 (85.0%)"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.52
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption
+    protocol: "Interruption, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.93
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); validation split. ISSEN's own run of LiveKit's harness (livekit/eot-bench#43); LiveKit has not reproduced it. LiveKit published 652 ms for v1.0"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 598
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips. Measured by ISSEN, not by the benchmark's publisher. No Krisp audio used in training"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.9
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.86
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.22
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.8
+    read_from: html_text
