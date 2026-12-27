@@ -44,13 +44,23 @@ def _schema(page: str, kind: str) -> dict:
 
 def test_faq_carries_its_own_head_metadata(faq: str):
     assert f'<link rel="canonical" href="{SITE_URL}{FAQ_PATH}">' in faq
-    assert faq.count("<h1>") == 1
+    assert len(re.findall(r"<h1[ >]", faq)) == 1
     for placeholder in ("undefined", "NaN", ">None<", ">null<"):
         assert placeholder not in faq
 
 
+def _block(page: str, language: str) -> str:
+    match = re.search(rf'<div data-lang-content="{language}"[^>]*>(.*?)\n</div>', page, re.S)
+    assert match, f"no {language} block"
+    return match.group(1)
+
+
+def _headings(block: str) -> list[str]:
+    return re.findall(r"<section><h2>([^<]+)</h2>", block)
+
+
 def test_every_question_on_the_page_is_in_the_structured_data(faq: str):
-    questions = re.findall(r"<section><h2>([^<]+)</h2>", faq)
+    questions = _headings(_block(faq, "en"))
     schema = _schema(faq, "FAQPage")
     assert questions
     assert [entry["name"] for entry in schema["mainEntity"]] == questions
@@ -59,11 +69,23 @@ def test_every_question_on_the_page_is_in_the_structured_data(faq: str):
         assert answer and "<" not in answer
 
 
+def test_the_chinese_faq_asks_the_same_questions_behind_the_toggle(faq: str):
+    # The same contract as the blog and /fusion/: both languages in one page,
+    # Chinese hidden until the header's toggle shows it (#1833).
+    assert re.search(r'<div data-lang-content="zh" lang="zh-Hans" hidden>', faq)
+    english, chinese = _headings(_block(faq, "en")), _headings(_block(faq, "zh"))
+    assert len(chinese) == len(english)
+    assert all(re.search(r"[\u4e00-\u9fff]", question) for question in chinese)
+    assert '<h2 class="blog-title">' in _block(faq, "zh")
+
+
 def test_the_record_count_comes_from_the_build(tmp_path: Path, faq: str):
     assert "12,345 benchmark records over 150 days" in faq
+    assert "12,345 条 benchmark 记录" in faq
     # With no corpus the sentence is left out, not filled with a guess.
     empty = _faq(tmp_path / "empty")
     assert "benchmark records over" not in empty
+    assert "条 benchmark 记录" not in empty
 
 
 def test_the_answers_link_to_the_pages_that_do_the_thing(faq: str):
