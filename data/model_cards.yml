@@ -4358,7 +4358,7 @@ benchmarks:
     domain: long_context
     creator: "OpenAI"
     url: https://huggingface.co/datasets/openai/graphwalks
-    released: 2025-04-12
+    released: 2025-04-14
     caveat: >-
       Results cover either BFS or parent-finding tasks, at different context lengths, and
       those subsets are not comparable. The dataset was corrected on 2026-02-27 (24 wrong
@@ -10170,7 +10170,7 @@ benchmarks:
     name: "WebExploitBench"
     aliases: ["WebExploitBench", "WebExploitBench v1.2"]
     domain: security
-    url: https://huggingface.co/datasets/AgentCyberRange/WebExploitBench
+    url: https://huggingface.co/datasets/AgentCyberRange/WebExploitBench-v1.2
     creator: "AgentCyberRange"
     caveat: >-
       Black-box exploitation of multi-container web applications, graded by
