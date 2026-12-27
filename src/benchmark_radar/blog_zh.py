@@ -36,7 +36,7 @@ ZH_INDEX_TITLE = "Benchmark Radar 每日简报 | 官方 AI 评测研究日志"
 ZH_INDEX_HEADING = "Benchmark Radar 每日简报"
 ZH_INDEX_DESCRIPTION = (
     "Benchmark Radar（benchmark-radar.org / BenchmarkRadar.ai）官方每日评测简报："
-    "汇总新发布的 AI 基准与评测证据，明确标注记录边界与核验出处。"
+    "汇总新发布的 AI benchmark 与评测证据，明确标注记录边界与核验出处。"
 )
 ZH_ARCHIVE_TITLE = "每日简报归档 | Benchmark Radar"
 ZH_ARCHIVE_HEADING = "每日简报完整归档"
