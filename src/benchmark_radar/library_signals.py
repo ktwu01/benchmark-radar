@@ -93,7 +93,8 @@ def source_signals(record: dict[str, Any]) -> dict[str, Any] | None:
     """The record's own Hub downloads observation, shaped like an export signal."""
     hub = (record.get("source_metadata") or {}).get("huggingface_bench") or {}
     downloads, crawled_at = hub.get("downloads"), str(hub.get("crawled_at") or "")[:10]
-    if not isinstance(downloads, int) or not crawled_at:
+    # bool is an int in Python, so a stray true is no count.
+    if isinstance(downloads, bool) or not isinstance(downloads, int) or not crawled_at:
         return None
     return {
         "github_stars": None,

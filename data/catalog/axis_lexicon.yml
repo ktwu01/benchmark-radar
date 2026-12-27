@@ -446,7 +446,55 @@ tokens:
   "videozeroshotclassification": [multimodal_perception, video_understanding, ["modality:video"], false]
   "videocentricqa": [multimodal_perception, video_understanding, ["modality:video"], false]
 
+  # Hugging Face Hub task categories (#1806). These name the dataset's task as
+  # the Hub's tag list spells it, so they hold for that source only. Text tasks
+  # that sit on most Hub benchmarks (question-answering, text-generation,
+  # multiple-choice) are broad and decide only when nothing narrower does.
+  # Audio output has no topic of its own, so those labels say only the input.
+  "huggingface_bench/question-answering": [knowledge_factuality, world_knowledge_qa, [], true]
+  "huggingface_bench/text-generation": [language_communication, language_general, [], true]
+  "huggingface_bench/multiple-choice": [knowledge_factuality, knowledge_general, [], true]
+  "huggingface_bench/text-classification": [language_communication, language_general, [], false]
+  "huggingface_bench/token-classification": [language_communication, language_general, [], false]
+  "huggingface_bench/zero-shot-classification": [language_communication, language_general, [], false]
+  "huggingface_bench/sentence-similarity": [language_communication, language_general, [], false]
+  "huggingface_bench/translation": [language_communication, multilingual_translation, [], false]
+  "huggingface_bench/table-question-answering": [language_communication, reading_comprehension, [], false]
+  "huggingface_bench/text-retrieval": [agentic_tool_use, web_browsing_deep_research, [], false]
+  "huggingface_bench/text-ranking": [agentic_tool_use, web_browsing_deep_research, [], false]
+  "huggingface_bench/visual-document-retrieval": [multimodal_perception, ocr_document, ["modality:document"], false]
+  "huggingface_bench/document-question-answering": [multimodal_perception, ocr_document, ["modality:document"], false]
+  "huggingface_bench/visual-question-answering": [multimodal_perception, image_understanding_vqa, ["modality:image"], false]
+  "huggingface_bench/image-text-to-text": [multimodal_perception, image_understanding_vqa, ["modality:image"], false]
+  "huggingface_bench/image-to-text": [multimodal_perception, image_understanding_vqa, ["modality:image"], false]
+  "huggingface_bench/image-classification": [multimodal_perception, image_understanding_vqa, ["modality:image"], false]
+  "huggingface_bench/object-detection": [multimodal_perception, image_understanding_vqa, ["modality:image"], false]
+  "huggingface_bench/image-segmentation": [multimodal_perception, image_understanding_vqa, ["modality:image"], false]
+  "huggingface_bench/video-text-to-text": [multimodal_perception, video_understanding, ["modality:video"], false]
+  "huggingface_bench/video-classification": [multimodal_perception, video_understanding, ["modality:video"], false]
+  "huggingface_bench/text-to-video": [multimodal_perception, visual_generation_editing, ["modality:video"], false]
+  "huggingface_bench/image-to-video": [multimodal_perception, visual_generation_editing, ["modality:video"], false]
+  "huggingface_bench/video-to-video": [multimodal_perception, visual_generation_editing, ["modality:video"], false]
+  "huggingface_bench/image-to-image": [multimodal_perception, visual_generation_editing, ["modality:image"], false]
+  "huggingface_bench/image-text-to-image": [multimodal_perception, visual_generation_editing, ["modality:image"], false]
+  "huggingface_bench/text-to-3d": [multimodal_perception, visual_generation_editing, ["modality:3d"], false]
+  "huggingface_bench/image-to-3d": [multimodal_perception, visual_generation_editing, ["modality:3d"], false]
+  "huggingface_bench/automatic-speech-recognition": [multimodal_perception, audio_speech, ["modality:audio"], false]
+  "huggingface_bench/audio-classification": [multimodal_perception, audio_speech, ["modality:audio"], false]
+  "huggingface_bench/voice-activity-detection": [multimodal_perception, audio_speech, ["modality:audio"], false]
+  "huggingface_bench/audio-text-to-text": [multimodal_perception, audio_speech, ["modality:audio"], false]
+  "huggingface_bench/audio-to-audio": [null, null, ["modality:audio"], false]
+  "huggingface_bench/text-to-audio": [null, null, ["modality:audio"], false]
+  "huggingface_bench/text-to-speech": [null, null, ["modality:audio"], false]
+
 ignored:
+  # Hugging Face task categories that say how a dataset is used or shaped,
+  # not what a benchmark tests: the same tag sits on finance, industry and
+  # physics datasets, or on human-preference data for training (#1806).
+  "reinforcement-learning": "Hugging Face task category: how the data is used"
+  "time-series-forecasting": "Hugging Face task category: data shape across domains"
+  "tabular-classification": "Hugging Face task category: data shape across domains"
+  "tabular-regression": "Hugging Face task category: data shape across domains"
   "unsupported": "support_online_eval flag"
   "supported": "support_online_eval flag"
   "不支持": "support_online_eval flag"

@@ -155,6 +155,8 @@ def test_a_record_the_export_misses_keeps_its_own_hub_downloads():
     # A record without a dated count gets nothing rather than a guess.
     assert assign_library_signals([hub_record("huggingface-bench:a/b", None)], None) == {}
     assert assign_library_signals([hub_record("k", 5, crawled_at="")], None) == {}
+    # bool is an int in Python; a true or false is not a download count.
+    assert assign_library_signals([hub_record("k", True)], None) == {}
 
 
 def test_an_export_signal_wins_over_the_records_own_observation():
