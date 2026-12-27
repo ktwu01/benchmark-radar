@@ -34,8 +34,8 @@ axes:
     {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
      basis: "Undisclosed internal Anthropic evaluation ('100Q-Hard (internal)') with no public task specification."}
   "model-reports:3dcodebench":  # 3DCodeBench
-    {subject: coding, skill: generation, modality: spatial_embodied, interaction: single_turn, goal: capability,
-     basis: "3DCodeBench (claire-radar:2606.01057): generating Blender Python code for 3D scenes."}
+    {subject: coding, skill: generation, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "3DCodeBench (claire-radar:2606.01057): converts text and image references into Blender Python code."}
   "model-reports:aa_3d":  # AA-3D
     {subject: robotics_embodied, skill: perception, modality: spatial_embodied, interaction: single_turn, goal: capability,
      basis: "Artificial Analysis 3D spatial understanding benchmark."}
@@ -1087,6 +1087,30 @@ axes:
   "arxiv:2609.36923":  # InterfereBench
     {interaction: unknown,
      basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2608.26623":  # AgentJudgeBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.32574":  # CUE-Mem
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.03020":  # DyadMem
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.08102":  # DSV-Mem
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2606.01057":  # 3DCodeBench
+    {subject: coding, skill: generation, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "3DCodeBench converts text and image references into Blender Python scripts, matching model-reports:3dcodebench."}
+  "evalscope:tir_bench":  # TIR-Bench
+    {skill: tool_use, interaction: agentic,
+     basis: "TIR-Bench (Thinking-with-Images Reasoning) evaluates iterative visual tool use, matching llm-stats:tir-bench and model-reports:tir_bench."}
+  "model-reports:clembench":  # clembench
+    {skill: generation, interaction: multi_turn,
+     basis: "Multi-turn dialogue games such as Taboo and reference games, matching opencompass:2127."}
+  "opencompass:1976":  # IntPhys2
+    {subject: science, skill: perception, interaction: single_turn,
+     basis: "IntPhys 2 intuitive physics plausibility judgment over synthetic video scenes, matching model-reports:intphys_2."}
   "model-reports:instrumentaleval":  # InstrumentalEval
     {interaction: unknown,
      basis: "The description does not say whether the model acts in an environment."}
@@ -1607,6 +1631,7 @@ modality:
     - "arxiv:2606.05949"  # FEPBench
     - "arxiv:2606.08722"  # LilyBench
     - "arxiv:2606.08841"  # ZIPBench
+    - "arxiv:2606.13757"  # SEVRA-BENCH
     - "arxiv:2606.14574"  # SIMMER
     - "arxiv:2606.17391"  # NarrativeWorldBench
     - "arxiv:2606.20100"  # WeGenBench
@@ -2001,7 +2026,6 @@ agentic:
   "arxiv:2605.31042": "ClawTrojan"
   "arxiv:2606.00750": "I-WebGenBench"
   "arxiv:2606.00832": "Momento"
-  "arxiv:2606.01057": "3DCodeBench"
   "arxiv:2606.01498": "TimeSage-MT"
   "arxiv:2606.02240": "AgentRedBench"
   "arxiv:2606.02380": "SPADE-Bench"
@@ -2068,6 +2092,7 @@ agentic:
   "arxiv:2607.13465": "DevicesWorld"
   "arxiv:2607.14285": "ToolAlignBench"
   "arxiv:2607.16632": "CLOSER-Bench"
+  "arxiv:2607.18084": "WorldCupArena"
   "arxiv:2607.19262": "BioSecBench-Surveillance"
   "arxiv:2607.19409": "FORCE-Bench"
   "arxiv:2607.20498": "AISE-Bench"
@@ -2158,8 +2183,10 @@ agentic:
   "arxiv:2609.21293": "GameASG-Bench"
   "arxiv:2609.21562": "GameLogicBench"
   "arxiv:2609.23363": "TicTacBench"
+  "arxiv:2609.23570": "VibeMemBench"
   "arxiv:2609.24094": "WidgetVABench"
   "arxiv:2609.24161": "MCP-GRANITE Benchmark"
+  "arxiv:2609.24812": "MSI-Bench"
   "arxiv:2609.25591": "KEX-bench"
   "arxiv:2609.33357": "DISCERN"
   "arxiv:2609.34492": "PowerBench"
@@ -2335,6 +2362,7 @@ agentic:
   "model-reports:secrespond": "SecRespond"
   "model-reports:securevibebench_secureagentbench": "SecureVibeBench (SecureAgentBench)"
   "model-reports:security_benchmarks_dfir": "Security Benchmarks DFIR"
+  "model-reports:sevra_bench": "SEVRA-Bench"
   "model-reports:siabench": "SIABench"
   "model-reports:sir_bench": "SIR-Bench"
   "model-reports:skill_inject": "Skill-Inject"
@@ -2391,7 +2419,6 @@ not_agentic:
   "arxiv:2607.01152": "agent named only as a scorer, generator, or data source"  # AGC-Bench
   "arxiv:2607.06440": "agent named only as a scorer, generator, or data source"  # PIPBench
   "arxiv:2607.09996": "evaluates a judge, auditor, explanation, or supporting system"  # Who&When Pro
-  "arxiv:2607.18084": "plans, labels, choices, or one-shot answers without an interaction loop"  # WorldCupArena
   "arxiv:2607.19359": "recorded memory or profile questions"  # MemHop
   "arxiv:2607.20645": "plans, labels, choices, or one-shot answers without an interaction loop"  # Frontier Financial Judgement
   "arxiv:2607.23870": "plans, labels, choices, or one-shot answers without an interaction loop"  # MulRobBench
@@ -2412,7 +2439,6 @@ not_agentic:
   "arxiv:2608.13547": "plans, labels, choices, or one-shot answers without an interaction loop"  # QuoteBench
   "arxiv:2608.14680": "evaluates a judge, auditor, explanation, or supporting system"  # AGENTCHAOSBENCH
   "arxiv:2608.15127": "evaluates a judge, auditor, explanation, or supporting system"  # AgentSysBench
-  "arxiv:2608.26623": "evaluates a judge, auditor, explanation, or supporting system"  # AgentJudgeBench
   "arxiv:2609.03394": "agent named only as a scorer, generator, or data source"  # CHIARO
   "arxiv:2609.03467": "recorded memory or profile questions"  # LOCOMO-CONV
   "arxiv:2609.08887": "evaluates a judge, auditor, explanation, or supporting system"  # Q2D-Web
@@ -2420,20 +2446,14 @@ not_agentic:
   "arxiv:2609.17930": "evaluates a judge, auditor, explanation, or supporting system"  # Traverse
   "arxiv:2609.21386": "plans, labels, choices, or one-shot answers without an interaction loop"  # AgentVidBench
   "arxiv:2609.23064": "plans, labels, choices, or one-shot answers without an interaction loop"  # FireWorldBench
-  "arxiv:2609.23570": "recorded memory or profile questions"  # VibeMemBench
   "arxiv:2609.24259": "recorded memory or profile questions"  # MemCalib
-  "arxiv:2609.24812": "plans, labels, choices, or one-shot answers without an interaction loop"  # MSI-Bench
   "arxiv:2609.24983": "agent named only as a scorer, generator, or data source"  # Panda-CVL
-  "arxiv:2609.32574": "recorded memory or profile questions"  # CUE-Mem
-  "arxiv:2610.03020": "recorded memory or profile questions"  # DyadMem
-  "arxiv:2610.08102": "recorded memory or profile questions"  # DSV-Mem
   "github:aah20/agentic-infrastructure-change-benchmark": "plans, labels, choices, or one-shot answers without an interaction loop"  # Agentic Infrastructure ChangeBench
   "github:gitayg/agentic-security-benchmark": "evaluates a judge, auditor, explanation, or supporting system"  # Agentic Security Benchmark
-  "llm-stats:aa-lcr": "description does not say how the agent acts"  # AA-LCR
+  "llm-stats:aa-lcr": "Artificial Analysis Long-Context Reasoning: static long-context document QA (upstream source typo says 'Agent Arena')"  # AA-LCR
   "opencompass:1971": "agent named only as a scorer, generator, or data source"  # DyCodeEval
   "opencompass:1993": "agent named only as a scorer, generator, or data source"  # ViStoryBench
   "evalscope:safety_bench": "the description says it does not measure agent actions"  # SafetyBench
-  "evalscope:tir_bench": "questions about images; `agentic` describes the visual reasoning"  # TIR-Bench
   "mteb:BRIGHT-Pro": "scores retrieval models"  # BRIGHT-Pro
   "mteb:MTEB(Europe, v1.1)": "scores embedding models"  # MTEB(Europe, v1.1)
   "model-reports:arena_alignment_index": "scores recorded agent sessions"  # Arena Alignment Index
@@ -2444,4 +2464,3 @@ not_agentic:
   "model-reports:evaldetectbench": "classifies recorded transcripts"  # EvalDetectBench
   "model-reports:evaluation_awareness_benchmark": "classifies recorded transcripts"  # Evaluation awareness benchmark
   "model-reports:lure": "replays recorded sessions and scores one response"  # LURE
-  "model-reports:sevra_bench": "plans, labels, choices, or one-shot answers without an interaction loop"  # SEVRA-Bench
