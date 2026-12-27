@@ -123,24 +123,54 @@ def test_saturations_seed_marks_audited_benchmarks_like_its_renderer():
 
 def test_librarys_seed_links_audits_where_its_renderer_does():
     # Review on #1741: the server-rendered /library/ rows carry the same link
-    # libraryRow() draws, after the source label, before the artifact links.
-    def seed_facts(audit_count: int) -> str:
-        record = {
-            "slug": "alpha",
-            "key": "k:alpha",
-            "name": "Alpha",
-            "source": "model_reports",
-            "has_paper": True,
-            "audit_count": audit_count,
-        }
-        html = "".join(_library_seed([record], {"groups": [], "categories": []}).values())
-        return html.split('class="library-row-facts">', 1)[1].split("</p>", 1)[0]
+    # libraryRow() draws, right after the source label. Behaviour only: the
+    # link's target, its text against the renderer's, and its place.
+    from html.parser import HTMLParser
 
-    plain, two = seed_facts(0), seed_facts(2)
-    [row] = _rows([{"key": "k:alpha", "slug": "alpha", "name": "Alpha", "audit_count": 2}])
-    assert "audit" not in plain
-    link = f'<a class="library-audits" href="/benchmarks/alpha/#audits">{row["label"]}</a>'
-    assert link in two
-    # Removing the link leaves exactly the unaudited row: nothing else moves.
-    assert two.replace(f"{link} · ", "") == plain
-    assert two.index(link) < two.index("Paper")
+    from benchmark_radar.app_seeds import record_source_label
+
+    class Row(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.paragraphs, self.links, self._href = [], [], None
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "p":
+                self.paragraphs.append("")
+            if tag == "a":
+                self._href = dict(attrs).get("href")
+
+        def handle_data(self, data):
+            if self.paragraphs:
+                self.paragraphs[-1] += data
+            if self._href is not None:
+                self.links.append((self._href, data))
+                self._href = None
+
+    record = {
+        "slug": "alpha",
+        "key": "k:alpha",
+        "name": "Alpha",
+        "source": "model_reports",
+        "has_paper": True,
+    }
+
+    def seed(audit_count: int) -> Row:
+        row = Row()
+        html = _library_seed(
+            [{**record, "audit_count": audit_count}], {"groups": [], "categories": []}
+        )
+        row.feed("".join(html.values()))
+        return row
+
+    plain, two = seed(0), seed(2)
+    [rendered] = _rows([{"key": "k:alpha", "slug": "alpha", "name": "Alpha", "audit_count": 2}])
+    audit_links = [(href, text) for href, text in two.links if href.endswith("#audits")]
+    assert not [href for href, _ in plain.links if href.endswith("#audits")]
+    assert audit_links == [("/benchmarks/alpha/#audits", rendered["label"])]
+    # The link is the only difference, and it follows the source label.
+    [facts] = [p for p in two.paragraphs if rendered["label"] in p]
+    pieces = facts.split(" · ")
+    source_at = pieces.index(record_source_label(record))
+    assert pieces[source_at + 1] == rendered["label"]
+    assert " · ".join(pieces[: source_at + 1] + pieces[source_at + 2 :]) in plain.paragraphs
