@@ -10,6 +10,27 @@
 # or a claim about a benchmark's highest score, and never enter Pareto ranking.
 schema_version: 1
 benchmarks:
+  aider:edit:
+    basis: release_announcement
+    name: Aider Code Editing
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2023-07-02'
+    source_url: https://aider.chat/2023/07/02/benchmarks.html
+  aider:polyglot:
+    basis: release_announcement
+    name: Aider Polyglot
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. The reviewed record llm-stats:aider-polyglot cites the same source and date.
+    released: '2024-12-21'
+    source_url: https://aider.chat/2024/12/21/polyglot.html
+  aider:refactor:
+    basis: release_announcement
+    name: Aider Refactoring
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2023-12-21'
+    source_url: https://aider.chat/2023/12/21/unified-diffs.html
   artificial-analysis:aa-analystagent:
     basis: release_announcement
     name: AA-AnalystAgent
@@ -3773,6 +3794,110 @@ benchmarks:
       partition; no dates or scores are joined by name at runtime.'
     released: '2025-02-13'
     source_url: https://arxiv.org/abs/2502.09696
+  model-reports:3dcodebench:
+    basis: paper_first_version
+    name: 3DCodeBench
+    note: 'First version of the introducing paper: 3DCodeBench: Benchmarking Agentic Procedural 3D Modeling
+      Via Code. The arXiv v1 date was read from the arXiv API. XAI Grok 4.5 and Grok 4.6 model card PDFs
+      cite "3DCodeBench. Gao, Shu, Ye, Xiong, Makadia, Guo, Itti, and Chen, 2026" with arXiv 2606.01057.'
+    released: '2026-05-31'
+    source_url: https://arxiv.org/abs/2606.01057
+  model-reports:aa_3d:
+    basis: release_announcement
+    name: AA-3D
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-10-12'
+    source_url: https://artificialanalysis.ai/articles/aa-3d
+  model-reports:aa_briefcase:
+    basis: release_announcement
+    name: AA-Briefcase
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. The reviewed record artificial-analysis:aa-briefcase cites the same source and date.
+    released: '2026-06-18'
+    source_url: https://artificialanalysis.ai/articles/aa-briefcase
+  model-reports:aa_omniscience:
+    basis: release_announcement
+    name: AA-Omniscience
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2025-11-16'
+    source_url: https://artificialanalysis.ai/articles/aa-omniscience-knowledge-hallucination-benchmark
+  model-reports:aa_wer_streaming_index:
+    basis: release_announcement
+    name: AA-WER Streaming Index
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-06-01'
+    source_url: https://artificialanalysis.ai/articles/new-streaming-speech-to-text-benchmark-aa-wer-streaming
+  model-reports:abc_bench:
+    basis: paper_first_version
+    name: ABC-Bench
+    note: 'First version of the introducing paper: ABC-Bench: An Agentic Bio-Capabilities Benchmark for
+      Biosecurity. The arXiv v1 date was read from the arXiv API. OpenAI GPT-5.6 system card reports "ABC-Bench''s
+      Advanced Screening Evasion" in its biosecurity section; the arXiv 2606.11150 abstract lists "evading
+      DNA synthesis screening" among the benchmark tasks. The card gives no reference entry.'
+    released: '2026-06-09'
+    source_url: https://arxiv.org/abs/2606.11150
+  model-reports:agentdojo:
+    basis: paper_first_version
+    name: AgentDojo
+    note: 'First version of the introducing paper: AgentDojo: A Dynamic Environment to Evaluate Prompt Injection
+      Attacks and Defenses for LLM Agents. The arXiv v1 date was read from the arXiv API.'
+    released: '2024-06-19'
+    source_url: https://arxiv.org/abs/2406.13352v1
+  model-reports:agentharm:
+    basis: paper_first_version
+    name: AgentHarm
+    note: 'First version of the introducing paper: AgentHarm: A Benchmark for Measuring Harmfulness of LLM
+      Agents. The arXiv v1 date was read from the arXiv API.'
+    released: '2024-10-11'
+    source_url: https://arxiv.org/abs/2410.09024
+  model-reports:ai2d:
+    basis: paper_first_version
+    name: AI2D
+    note: 'First version of the introducing paper: A Diagram Is Worth A Dozen Images. The arXiv v1 date
+      was read from the arXiv API. The reviewed record llm-stats:ai2d cites the same source and date.'
+    released: '2016-03-24'
+    source_url: https://arxiv.org/abs/1603.07396
+  model-reports:airbench_2024:
+    basis: paper_first_version
+    name: AirBench 2024
+    note: 'First version of the introducing paper: AIR-Bench 2024: A Safety Benchmark Based on Risk Categories
+      from Regulations and Policies. The arXiv v1 date was read from the arXiv API. Identity rests on the
+      record name and description matching the AIR-Bench 2024 safety paper. The reviewed record llm-stats:air-bench
+      cites the same source and date.'
+    released: '2024-07-11'
+    source_url: https://arxiv.org/abs/2407.17436
+  model-reports:androidworld:
+    basis: paper_first_version
+    name: AndroidWorld
+    note: 'First version of the introducing paper: AndroidWorld: A Dynamic Benchmarking Environment for
+      Autonomous Agents. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:androidworld
+      cites the same source and date.'
+    released: '2024-05-23'
+    source_url: https://arxiv.org/abs/2405.14573
+  model-reports:anthropic_sycophancy_eval:
+    basis: paper_first_version
+    name: Anthropic sycophancy eval
+    note: 'First version of the introducing paper: Towards Understanding Sycophancy in Language Models.
+      The arXiv v1 date was read from the arXiv API.'
+    released: '2023-10-20'
+    source_url: https://arxiv.org/abs/2310.13548
+  model-reports:apex_accounting:
+    basis: paper_first_version
+    name: APEX-Accounting
+    note: 'First version of the introducing paper: APEX-Accounting. The arXiv v1 date was read from the
+      arXiv API.'
+    released: '2026-07-29'
+    source_url: https://arxiv.org/abs/2607.27189
+  model-reports:apex_swe:
+    basis: paper_first_version
+    name: APEX-SWE
+    note: 'First version of the introducing paper: APEX-SWE. The arXiv v1 date was read from the arXiv API.
+      The reviewed record llm-stats:apex-swe cites the same source and date.'
+    released: '2026-01-13'
+    source_url: https://arxiv.org/abs/2601.08806
   model-reports:arxivmath:
     basis: release_announcement
     name: ArXivMath
@@ -3780,6 +3905,13 @@ benchmarks:
       dataset record.
     released: '2026-02-04'
     source_url: https://matharena.ai/arxivmath/
+  model-reports:audio_multichallenge:
+    basis: paper_first_version
+    name: Audio MultiChallenge
+    note: 'First version of the introducing paper: Audio MultiChallenge: A Multi-Turn Evaluation of Spoken
+      Dialogue Systems on Natural Human Interaction. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-12-16'
+    source_url: https://arxiv.org/abs/2512.14865
   model-reports:babe:
     basis: paper_first_version
     name: BABE
@@ -3794,6 +3926,209 @@ benchmarks:
       end-to-end investment banking workflows, not a general financial QA test.'
     released: '2026-04-13'
     source_url: https://arxiv.org/abs/2604.11304
+  model-reports:basharena:
+    basis: paper_first_version
+    name: BashArena
+    note: 'First version of the introducing paper: BashArena: A Control Setting for Highly Privileged AI
+      Agents. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-12-17'
+    source_url: https://arxiv.org/abs/2512.15688
+  model-reports:bbh:
+    basis: paper_first_version
+    name: BBH
+    note: 'First version of the introducing paper: Challenging BIG-Bench Tasks and Whether Chain-of-Thought
+      Can Solve Them. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:bbh cites
+      the same source and date.'
+    released: '2022-10-17'
+    source_url: https://arxiv.org/abs/2210.09261
+  model-reports:bbq:
+    basis: paper_first_version
+    name: BBQ
+    note: 'First version of the introducing paper: BBQ: A Hand-Built Bias Benchmark for Question Answering.
+      The arXiv v1 date was read from the arXiv API.'
+    released: '2021-10-15'
+    source_url: https://arxiv.org/abs/2110.08193
+  model-reports:beam_128k:
+    basis: paper_first_version
+    name: BEAM-128K
+    note: 'First version of the introducing paper: Beyond a Million Tokens: Benchmarking and Enhancing Long-Term
+      Memory in LLMs. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:beam-128k
+      cites the same source and date.'
+    released: '2025-10-31'
+    source_url: https://arxiv.org/abs/2510.27246
+  model-reports:benchcad:
+    basis: paper_first_version
+    name: BenchCAD
+    note: 'First version of the introducing paper: BenchCAD: A Comprehensive, Industry-Standard Benchmark
+      for Programmatic CAD. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:benchcad
+      cites the same source and date.'
+    released: '2026-05-11'
+    source_url: https://arxiv.org/abs/2605.10865
+  model-reports:bfcl_v4:
+    basis: release_announcement
+    name: BFCL-V4
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. The reviewed record llm-stats:bfcl-v4 cites the same source and date.
+    released: '2025-07-17'
+    source_url: https://gorilla.cs.berkeley.edu/blogs/15_bfcl_v4_web_search.html
+  model-reports:big_bench_audio:
+    basis: release_announcement
+    name: Big Bench Audio
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. The reviewed record llm-stats:big-bench-audio cites the same source and date.
+    released: '2024-12-20'
+    source_url: https://huggingface.co/blog/big-bench-audio-release
+  model-reports:bigcodebench:
+    basis: paper_first_version
+    name: BigCodeBench
+    note: 'First version of the introducing paper: BigCodeBench: Benchmarking Code Generation with Diverse
+      Function Calls and Complex Instructions. The arXiv v1 date was read from the arXiv API. The reviewed
+      record llm-stats:bigcodebench cites the same source and date.'
+    released: '2024-06-22'
+    source_url: https://arxiv.org/abs/2406.15877
+  model-reports:biglaw_bench:
+    basis: release_announcement
+    name: BigLaw Bench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2024-08-29'
+    source_url: https://www.harvey.ai/blog/introducing-biglaw-bench
+  model-reports:biosecbench:
+    basis: release_announcement
+    name: BioSecBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. Data/external/jason_wei_2026_release_matrix.json records xAI Grok 4.7 scores for refusal,
+      surveillance and function, so the record is the BioSecBench family. Date is the LatchBio post introducing
+      BioSecBench-Refusal, the first member (page shows Jul 01, 2026; arXiv 2607.05462 v1 is 2026-07-06).
+    released: '2026-07-01'
+    source_url: https://blog.latch.bio/p/benchmarking-refusals-in-agentic
+  model-reports:bixbench:
+    basis: paper_first_version
+    name: BixBench
+    note: 'First version of the introducing paper: BixBench: a Comprehensive Benchmark for LLM-based Agents
+      in Computational Biology. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:bixbench
+      cites the same source and date.'
+    released: '2025-02-28'
+    source_url: https://arxiv.org/abs/2503.00096
+  model-reports:c_eval:
+    basis: paper_first_version
+    name: C-Eval
+    note: 'First version of the introducing paper: C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation
+      Suite for Foundation Models. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:c-eval
+      cites the same source and date.'
+    released: '2023-05-15'
+    source_url: https://arxiv.org/abs/2305.08322
+  model-reports:cadbench:
+    basis: release_announcement
+    name: CADBench
+    note: 'Release announcement by the benchmark''s publisher. The date and the benchmark name were read
+      on the cited page. XAI Grok 4.5 and 4.6 model cards cite "CADBench (Parametric CAD Bench). gNucleus"
+      with gnucleus.ai/cad-bench. The gNucleus news page lists "May 13, 2026 Parametric CAD Bench Report:
+      a new benchmark for AI agents"; the same page lists a 2026-05-08 Hugging Face dataset upload.'
+    released: '2026-05-13'
+    source_url: https://www.gnucleus.ai/cad-bench/news/parametric-cad-bench
+  model-reports:cc_ocr:
+    basis: paper_first_version
+    name: CC-OCR
+    note: 'First version of the introducing paper: CC-OCR: A Comprehensive and Challenging OCR Benchmark
+      for Evaluating Large Multimodal Models in Literacy. The arXiv v1 date was read from the arXiv API.
+      The reviewed record llm-stats:cc-ocr cites the same source and date.'
+    released: '2024-12-03'
+    source_url: https://arxiv.org/abs/2412.02210
+  model-reports:charades:
+    basis: paper_first_version
+    name: Charades
+    note: 'First version of the introducing paper: Hollywood in Homes: Crowdsourcing Data Collection for
+      Activity Understanding. The arXiv v1 date was read from the arXiv API.'
+    released: '2016-04-06'
+    source_url: https://arxiv.org/abs/1604.01753
+  model-reports:chartmuseum:
+    basis: paper_first_version
+    name: ChartMuseum
+    note: 'First version of the introducing paper: ChartMuseum: Testing Visual Reasoning Capabilities of
+      Large Vision-Language Models. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:chartmuseum
+      cites the same source and date.'
+    released: '2025-05-19'
+    source_url: https://arxiv.org/abs/2505.13444
+  model-reports:chartqapro:
+    basis: paper_first_version
+    name: ChartQAPro
+    note: 'First version of the introducing paper: ChartQAPro: A More Diverse and Challenging Benchmark
+      for Chart Question Answering. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:chartqapro
+      cites the same source and date.'
+    released: '2025-04-07'
+    source_url: https://arxiv.org/abs/2504.05506
+  model-reports:chinese_simpleqa:
+    basis: paper_first_version
+    name: Chinese-SimpleQA
+    note: 'First version of the introducing paper: Chinese SimpleQA: A Chinese Factuality Evaluation for
+      Large Language Models. The arXiv v1 date was read from the arXiv API.'
+    released: '2024-11-11'
+    source_url: https://arxiv.org/abs/2411.07140
+  model-reports:cimemories:
+    basis: paper_first_version
+    name: CIMemories
+    note: 'First version of the introducing paper: CIMemories: A Compositional Benchmark for Contextual
+      Integrity of Persistent Memory in LLMs. The arXiv v1 date was read from the arXiv API. Meta Muse Glimmer
+      methodology PDF describes CIMemories as using "synthetic user profiles with over 100 attributes per
+      user", the wording of the arXiv 2511.14937 abstract.'
+    released: '2025-11-18'
+    source_url: https://arxiv.org/abs/2511.14937
+  model-reports:claweval:
+    basis: paper_first_version
+    name: ClawEval
+    note: 'First version of the introducing paper: Claw-Eval: Towards Trustworthy Evaluation of Autonomous
+      Agents. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:claw-eval cites
+      the same source and date.'
+    released: '2026-04-07'
+    source_url: https://arxiv.org/abs/2604.06132
+  model-reports:cluewsc:
+    basis: paper_first_version
+    name: CLUEWSC
+    note: 'First version of the introducing paper: CLUE: A Chinese Language Understanding Evaluation Benchmark.
+      The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:cluewsc cites the same
+      source and date.'
+    released: '2020-04-13'
+    source_url: https://arxiv.org/abs/2004.05986
+  model-reports:cmath:
+    basis: paper_first_version
+    name: CMath
+    note: 'First version of the introducing paper: CMATH: Can Your Language Model Pass Chinese Elementary
+      School Math Test?. The arXiv v1 date was read from the arXiv API. DeepSeek-V4 paper (arXiv 2606.19348)
+      reports CMath and cites "Wei, Luan, Liu, Dong, and Wang. Cmath: Can your language model pass chinese
+      elementary school math test?, 2023".'
+    released: '2023-06-29'
+    source_url: https://arxiv.org/abs/2306.16636
+  model-reports:cmmlu:
+    basis: paper_first_version
+    name: CMMLU
+    note: 'First version of the introducing paper: CMMLU: Measuring massive multitask language understanding
+      in Chinese. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:cmmlu cites
+      the same source and date.'
+    released: '2023-06-15'
+    source_url: https://arxiv.org/abs/2306.09212
+  model-reports:cmt_benchmark:
+    basis: paper_first_version
+    name: CMT-Benchmark
+    note: 'First version of the introducing paper: CMT-Benchmark: A Benchmark for Condensed Matter Theory
+      Built by Expert Researchers. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:cmt-benchmark
+      cites the same source and date.'
+    released: '2025-10-06'
+    source_url: https://arxiv.org/abs/2510.05228
+  model-reports:code2video_aa:
+    basis: release_announcement
+    name: Code2Video-AA
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-10-26'
+    source_url: https://artificialanalysis.ai/articles/code2video-aa
+  model-reports:code_arena:
+    basis: release_announcement
+    name: Code Arena
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2025-11-12'
+    source_url: https://arena.ai/blog/code-arena
   model-reports:collie:
     basis: paper_first_version
     name: COLLIE
@@ -3802,6 +4137,106 @@ benchmarks:
       no dates or scores are joined by name at runtime.'
     released: '2023-07-17'
     source_url: https://arxiv.org/abs/2307.08689
+  model-reports:complexconstraints:
+    basis: release_announcement
+    name: ComplexConstraints
+    note: 'Release announcement by the benchmark''s publisher. The date and the benchmark name were read
+      on the cited page. Surge AI post "Introducing ComplexConstraints: our new IF benchmark"; structured
+      data datePublished 2026-06-03 (the page also shows November 9, 2026, read as the update date). Thinking
+      Machines Lab reports "ComplexConstraints v1.0" and credits Surge. The paper arXiv 2606.09118 v1 is
+      2026-06-08.'
+    released: '2026-06-03'
+    source_url: https://surgehq.ai/blog/complexconstraints-a-benchmark-for-entangled-instruction-following
+  model-reports:corpusqa_1m:
+    basis: paper_first_version
+    name: CorpusQA 1M
+    note: 'First version of the introducing paper: CorpusQA: A 10 Million Token Benchmark for Corpus-Level
+      Analysis and Reasoning. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:corpusqa-1m
+      cites the same source and date.'
+    released: '2026-01-21'
+    source_url: https://arxiv.org/abs/2601.14952
+  model-reports:cot_control:
+    basis: release_announcement
+    name: CoT-Control
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-03-05'
+    source_url: https://openai.com/index/reasoning-models-chain-of-thought-controllability/
+  model-reports:countbench:
+    basis: paper_first_version
+    name: CountBench
+    note: 'First version of the introducing paper: Teaching CLIP to Count to Ten. The arXiv v1 date was
+      read from the arXiv API. The reviewed record llm-stats:countbench cites the same source and date.'
+    released: '2023-02-23'
+    source_url: https://arxiv.org/abs/2302.12066
+  model-reports:covost:
+    basis: paper_first_version
+    name: CoVoST
+    note: 'First version of the introducing paper: CoVoST: A Diverse Multilingual Speech-To-Text Translation
+      Corpus. The arXiv v1 date was read from the arXiv API.'
+    released: '2020-02-04'
+    source_url: https://arxiv.org/abs/2002.01320
+  model-reports:crosssearch:
+    basis: release_announcement
+    name: CrossSearch
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-11-12'
+    source_url: https://www.afterquery.com/blog/crosssearch
+  model-reports:cvtg_2k:
+    basis: paper_first_version
+    name: CVTG-2K
+    note: 'First version of the introducing paper: Investigating Text Insulation and Attention Mechanisms
+      for Complex Visual Text Generation. The arXiv v1 date was read from the arXiv API. The reviewed record
+      llm-stats:cvtg-2k cites the same source and date.'
+    released: '2025-03-30'
+    source_url: https://arxiv.org/abs/2503.23461
+  model-reports:cyberbench:
+    basis: release_announcement
+    name: CyberBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-06-30'
+    source_url: https://www.vals.ai/news/updates
+  model-reports:cyscenariobench:
+    basis: release_announcement
+    name: CyScenarioBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. Irregular research page shows December 5, 2025 in the byline and in its time element.
+      The scenario set is private; the benchmark is publicly described and reported by OpenAI and Anthropic.
+    released: '2025-12-05'
+    source_url: https://irregular.com/research/cyscenariobench
+  model-reports:dayjob:
+    basis: release_announcement
+    name: DAYJOB (Finance)
+    note: 'Release announcement by the benchmark''s publisher. The date and the benchmark name were read
+      on the cited page. Surge AI post "Introducing DAYJOB: Healthcare and DAYJOB: Finance"; structured
+      data datePublished 2026-09-23 (the page also shows October 22, 2026, read as the update date). Thinking
+      Machines Lab links surgehq.ai. Paper arXiv 2610.01306 v1 is 2026-10-01.'
+    released: '2026-09-23'
+    source_url: https://surgehq.ai/blog/dayjob
+  model-reports:deepplanning:
+    basis: paper_first_version
+    name: DeepPlanning
+    note: 'First version of the introducing paper: DeepPlanning: Benchmarking Long-Horizon Agentic Planning
+      with Verifiable Constraints. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:deep-planning
+      cites the same source and date.'
+    released: '2026-01-26'
+    source_url: https://arxiv.org/abs/2601.18137
+  model-reports:diligence_bench:
+    basis: release_announcement
+    name: Diligence Bench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-07-17'
+    source_url: https://www.paperinstruments.com/blog/diligence-bench
+  model-reports:distressbench:
+    basis: paper_first_version
+    name: DistressBench
+    note: 'First version of the introducing paper: DistressBench: Evaluating Multi-Dimensional Crisis Support
+      in Large Language Models. The arXiv v1 date was read from the arXiv API.'
+    released: '2026-10-08'
+    source_url: https://arxiv.org/abs/2610.12758
   model-reports:draco:
     basis: paper_first_version
     name: DRACO
@@ -3809,6 +4244,53 @@ benchmarks:
       paper, rather than the unrelated expansion in one catalog fullName field.
     released: '2026-02-12'
     source_url: https://arxiv.org/abs/2602.11685
+  model-reports:dynamath:
+    basis: paper_first_version
+    name: DynaMath
+    note: 'First version of the introducing paper: DynaMath: A Dynamic Visual Benchmark for Evaluating Mathematical
+      Reasoning Robustness of Vision Language Models. The arXiv v1 date was read from the arXiv API. The
+      reviewed record llm-stats:dynamath cites the same source and date.'
+    released: '2024-10-29'
+    source_url: https://arxiv.org/abs/2411.00836
+  model-reports:eclektic:
+    basis: paper_first_version
+    name: ECLeKTic
+    note: 'First version of the introducing paper: ECLeKTic: a Novel Challenge Set for Evaluation of Cross-Lingual
+      Knowledge Transfer. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:eclektic
+      cites the same source and date.'
+    released: '2025-02-28'
+    source_url: https://arxiv.org/abs/2502.21228
+  model-reports:embspatialbench:
+    basis: paper_first_version
+    name: EmbSpatialBench
+    note: 'First version of the introducing paper: EmbSpatial-Bench: Benchmarking Spatial Understanding
+      for Embodied Tasks with Large Vision-Language Models. The arXiv v1 date was read from the arXiv API.
+      The reviewed record llm-stats:embspatialbench cites the same source and date.'
+    released: '2024-06-09'
+    source_url: https://arxiv.org/abs/2406.05756
+  model-reports:enterprisebench_corecraft:
+    basis: paper_first_version
+    name: EnterpriseBench-CoreCraft
+    note: 'First version of the introducing paper: EnterpriseBench Corecraft: Training Generalizable Agents
+      on High-Fidelity RL Environments. The arXiv v1 date was read from the arXiv API.'
+    released: '2026-02-18'
+    source_url: https://arxiv.org/abs/2602.16179
+  model-reports:enterpriseops_gym:
+    basis: paper_first_version
+    name: EnterpriseOps-Gym
+    note: 'First version of the introducing paper: EnterpriseOps-Gym: Environments and Evaluations for Stateful
+      Agentic Planning and Tool Use in Enterprise Settings. The arXiv v1 date was read from the arXiv API.'
+    released: '2026-03-13'
+    source_url: https://arxiv.org/abs/2603.13594
+  model-reports:erqa:
+    basis: release_announcement
+    name: ERQA
+    note: Release announcement by the benchmark's publisher, dated on the cited page. The cited DeepMind
+      post is dated 2025-03-12 and does not name ERQA; the owner repository README (embodiedreasoning/ERQA,
+      first commit 2025-03-08) says the benchmark is open-sourced "as part of Google DeepMind's Gemini Robotics
+      release" and links that post. The reviewed record llm-stats:erqa cites the same source and date.
+    released: '2025-03-12'
+    source_url: https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/
   model-reports:evaluation_agent:
     name: Evaluation Agent
     released: '2024-12-10'
@@ -3816,6 +4298,173 @@ benchmarks:
     source_url: https://arxiv.org/abs/2412.09645
     note: First version of the paper introducing the Evaluation Agent framework, the identifier its repository
       cites. The repository was created two months earlier, which dates the code rather than the benchmark.
+  model-reports:excel_modeling_benchmark:
+    basis: release_announcement
+    name: Excel Modeling Benchmark
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-07-01'
+    source_url: https://www.vals.ai/news/updates
+  model-reports:facts_parametric:
+    basis: release_announcement
+    name: FACTS Parametric
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2025-12-09'
+    source_url: https://deepmind.google/blog/facts-benchmark-suite-systematically-evaluating-the-factuality-of-large-language-models/
+  model-reports:fd_bench:
+    basis: paper_first_version
+    name: FD-bench
+    note: 'First version of the introducing paper: Full-Duplex-Bench: A Benchmark to Evaluate Full-duplex
+      Spoken Dialogue Models on Turn-taking Capabilities. The arXiv v1 date was read from the arXiv API.
+      Thinking Machines Lab reports FD-bench v1, v1.5 and v3; its description of v1.5 (user interruption,
+      user backchannel, talking to others, background speech) matches the Full-Duplex-Bench v1.5 abstract.
+      Date is the original Full-Duplex-Bench paper. The catalog also holds a separate "Full Duplex Bench"
+      record for the same benchmark.'
+    released: '2025-03-06'
+    source_url: https://arxiv.org/abs/2503.04721
+  model-reports:finance_agent:
+    basis: release_announcement
+    name: Finance Agent
+    note: 'Release announcement by the benchmark''s publisher. The date and the benchmark name were read
+      on the cited page. Vals AI updates feed: "04/22/2025 Our new Finance Agent Benchmark is live!". The
+      record also collects v1.1 (02/10/2026), v2 (05/12/2026) and v2.1 scores.'
+    released: '2025-04-22'
+    source_url: https://www.vals.ai/news/updates
+  model-reports:finsearchcomp:
+    basis: paper_first_version
+    name: FinSearchComp
+    note: 'First version of the introducing paper: FinSearchComp: Towards a Realistic, Expert-Level Evaluation
+      of Financial Search and Reasoning. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-09-16'
+    source_url: https://arxiv.org/abs/2509.13160
+  model-reports:fleurs:
+    basis: paper_first_version
+    name: FLEURS
+    note: 'First version of the introducing paper: FLEURS: Few-shot Learning Evaluation of Universal Representations
+      of Speech. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:fleurs cites
+      the same source and date.'
+    released: '2022-05-25'
+    source_url: https://arxiv.org/abs/2205.12446
+  model-reports:forecastbench:
+    basis: paper_first_version
+    name: ForecastBench
+    note: 'First version of the introducing paper: ForecastBench: A Dynamic Benchmark of AI Forecasting
+      Capabilities. The arXiv v1 date was read from the arXiv API.'
+    released: '2024-09-30'
+    source_url: https://arxiv.org/abs/2409.19839
+  model-reports:fortress:
+    basis: paper_first_version
+    name: FORTRESS
+    note: 'First version of the introducing paper: FORTRESS: Frontier Risk Evaluation for National Security
+      and Public Safety. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-06-17'
+    source_url: https://arxiv.org/abs/2506.14922
+  model-reports:frontier_finance:
+    basis: paper_first_version
+    name: Frontier Finance
+    note: 'First version of the introducing paper: FrontierFinance: A Challenging Benchmark for Measuring
+      Frontier Intelligence of Finance Agents. The arXiv v1 date was read from the arXiv API. Kimi K3.1
+      Pro post says Frontier Finance "measures support for complete investment workflows" and is run with
+      the official harness; arXiv 2608.11683 "FrontierFinance" describes the full investor workflow. The
+      post gives no reference entry.'
+    released: '2026-08-12'
+    source_url: https://arxiv.org/abs/2608.11683
+  model-reports:frontiercyber:
+    basis: release_announcement
+    name: FrontierCyber
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-06-22'
+    source_url: https://www.irregular.com/research/frontiercyber
+  model-reports:frontiermath:
+    basis: paper_first_version
+    name: FrontierMath
+    note: 'First version of the introducing paper: FrontierMath: A Benchmark for Evaluating Advanced Mathematical
+      Reasoning in AI. The arXiv v1 date was read from the arXiv API. ArXiv v1 is 2024-11-07 (v2 2024-11-13).
+      The reviewed record llm-stats:frontiermath cites the same source and date.'
+    released: '2024-11-07'
+    source_url: https://arxiv.org/abs/2411.04872
+  model-reports:frontierscience:
+    basis: release_announcement
+    name: FrontierScience
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. OpenAI post shows December 16, 2025 and introduces FrontierScience with its Olympiad
+      and Research splits. The reviewed record llm-stats:frontierscience-research cites the same source
+      and date.
+    released: '2025-12-16'
+    source_url: https://openai.com/index/frontierscience/
+  model-reports:full_duplex_bench:
+    basis: paper_first_version
+    name: Full Duplex Bench
+    note: 'First version of the introducing paper: Full-Duplex-Bench: A Benchmark to Evaluate Full-duplex
+      Spoken Dialogue Models on Turn-taking Capabilities. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-03-06'
+    source_url: https://arxiv.org/abs/2503.04721
+  model-reports:gaia2:
+    basis: paper_first_version
+    name: Gaia2
+    note: 'First version of the introducing paper: Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous
+      Environments. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:gaia2 cites
+      the same source and date.'
+    released: '2026-02-12'
+    source_url: https://arxiv.org/abs/2602.11964
+  model-reports:genebench:
+    basis: paper_first_version
+    name: GeneBench
+    note: bioRxiv v1 of the introducing paper, which the page marks as posted April 23, 2026. The reviewed
+      record llm-stats:genebench cites the same source and date.
+    released: '2026-04-23'
+    source_url: https://www.biorxiv.org/content/10.64898/2026.04.22.720113v1
+  model-reports:genexam:
+    basis: paper_first_version
+    name: GenExam
+    note: 'First version of the introducing paper: GenExam: A Multidisciplinary Text-to-Image Exam. The
+      arXiv v1 date was read from the arXiv API.'
+    released: '2025-09-17'
+    source_url: https://arxiv.org/abs/2509.14232
+  model-reports:global_mmlu:
+    basis: paper_first_version
+    name: Global-MMLU
+    note: 'First version of the introducing paper: Global MMLU: Understanding and Addressing Cultural and
+      Linguistic Biases in Multilingual Evaluation. The arXiv v1 date was read from the arXiv API. ArXiv
+      v1 is 2024-12-04 13:27 UTC (v2 2025-02-19). The reviewed record llm-stats:global-mmlu cites the same
+      source and date.'
+    released: '2024-12-04'
+    source_url: https://arxiv.org/abs/2412.03304
+  model-reports:global_piqa:
+    basis: paper_first_version
+    name: Global PIQA
+    note: 'First version of the introducing paper: Global PIQA: Evaluating Commonsense Reasoning Across
+      100+ Languages and Cultures. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:global-piqa
+      cites the same source and date.'
+    released: '2025-10-28'
+    source_url: https://arxiv.org/abs/2510.24081
+  model-reports:graphwalks:
+    basis: release_announcement
+    name: GraphWalks
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. The reviewed record llm-stats:graphwalks cites the same source and date.
+    released: '2025-04-14'
+    source_url: https://openai.com/index/gpt-4-1/
+  model-reports:gray_swan_red_teaming_arenas:
+    basis: paper_first_version
+    name: Gray Swan red-teaming arenas (ART / IPI)
+    note: 'First version of the introducing paper: Security Challenges in AI Agent Deployment: Insights
+      from a Large Scale Public Competition. The arXiv v1 date was read from the arXiv API. Anthropic Claude
+      Sonnet 4.6 system card section 5.2.1 reports the "Agent Red Teaming (ART) benchmark" and cites arXiv
+      2507.20526; data/external/jason_wei_2026_release_matrix.json records every report under this record
+      as the ART benchmark. The record label also names the Gray Swan IPI arena; the date is for ART.'
+    released: '2025-07-28'
+    source_url: https://arxiv.org/abs/2507.20526
+  model-reports:hallusionbench:
+    basis: paper_first_version
+    name: HallusionBench
+    note: 'First version of the introducing paper: HallusionBench: An Advanced Diagnostic Suite for Entangled
+      Language Hallucination and Visual Illusion in Large Vision-Language Models. The arXiv v1 date was
+      read from the arXiv API. The reviewed record llm-stats:hallusion-bench cites the same source and date.'
+    released: '2023-10-23'
+    source_url: https://arxiv.org/abs/2310.14566
   model-reports:harbor_index:
     basis: release_announcement
     name: Harbor-Index
@@ -3824,6 +4473,23 @@ benchmarks:
       by the July 28 commit for 1.4.
     released: '2026-07-07'
     source_url: https://harbor-index.org/blog/harbor-index
+  model-reports:harmbench:
+    basis: paper_first_version
+    name: HarmBench
+    note: 'First version of the introducing paper: HarmBench: A Standardized Evaluation Framework for Automated
+      Red Teaming and Robust Refusal. The arXiv v1 date was read from the arXiv API.'
+    released: '2024-02-06'
+    source_url: https://arxiv.org/abs/2402.04249
+  model-reports:harvey_lab:
+    basis: release_announcement
+    name: Harvey LAB (Legal Agent Benchmark)
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. Harvey launch post shows May 6, 2026 (structured data 2026-05-06). The record also
+      collects LAB-AA scores (Artificial Analysis variant); the date is for the original LAB. The record
+      description mentions a 1,749-task Mercor partner run, while the launch post states 1,200+ tasks; the
+      Mercor page returns 403, so which task set the record describes is unresolved.
+    released: '2026-05-06'
+    source_url: https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark
   model-reports:horizonmath:
     basis: paper_first_version
     name: HorizonMath
@@ -3831,6 +4497,58 @@ benchmarks:
       paper on mathematical discovery with automatic verification.
     released: '2026-03-16'
     source_url: https://arxiv.org/abs/2603.15617
+  model-reports:humanity_s_sixth_sense:
+    basis: release_announcement
+    name: Humanity's Sixth Sense
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-10-07'
+    source_url: https://labs.scale.com/blog/introducing-humanitys-sixth-sense
+  model-reports:hypersim:
+    basis: paper_first_version
+    name: Hypersim
+    note: 'First version of the introducing paper: Hypersim: A Photorealistic Synthetic Dataset for Holistic
+      Indoor Scene Understanding. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:hypersim
+      cites the same source and date.'
+    released: '2020-11-04'
+    source_url: https://arxiv.org/abs/2011.02523
+  model-reports:ifeval_voicebench:
+    basis: paper_first_version
+    name: IFEval (VoiceBench)
+    note: 'First version of the introducing paper: VoiceBench: Benchmarking LLM-Based Voice Assistants.
+      The arXiv v1 date was read from the arXiv API. Thinking Machines Lab reports "IFEval (VoiceBench)"
+      as an audio benchmark; date is the VoiceBench paper, whose v1 includes the IFEval subset.'
+    released: '2024-10-22'
+    source_url: https://arxiv.org/abs/2410.17196
+  model-reports:include:
+    basis: paper_first_version
+    name: INCLUDE
+    note: 'First version of the introducing paper: INCLUDE: Evaluating Multilingual Language Understanding
+      with Regional Knowledge. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:include
+      cites the same source and date.'
+    released: '2024-11-29'
+    source_url: https://arxiv.org/abs/2411.19799
+  model-reports:infovqa:
+    basis: paper_first_version
+    name: InfoVQA
+    note: 'First version of the introducing paper: InfographicVQA. The arXiv v1 date was read from the arXiv
+      API. The reviewed record llm-stats:infovqa cites the same source and date.'
+    released: '2021-04-26'
+    source_url: https://arxiv.org/abs/2104.12756
+  model-reports:intphys_2:
+    basis: paper_first_version
+    name: IntPhys 2
+    note: 'First version of the introducing paper: IntPhys 2: Benchmarking Intuitive Physics Understanding
+      In Complex Synthetic Environments. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-06-11'
+    source_url: https://arxiv.org/abs/2506.09849v1
+  model-reports:kernelbench_level_3:
+    basis: paper_first_version
+    name: KernelBench Level 3
+    note: 'First version of the introducing paper: KernelBench: Can LLMs Write Efficient GPU Kernels?. The
+      arXiv v1 date was read from the arXiv API.'
+    released: '2025-02-14'
+    source_url: https://arxiv.org/abs/2502.10517
   model-reports:korbench:
     basis: paper_first_version
     name: KORBench
@@ -3839,6 +4557,116 @@ benchmarks:
       no dates or scores are joined by name at runtime.'
     released: '2024-10-09'
     source_url: https://arxiv.org/abs/2410.06526
+  model-reports:lab_bench:
+    basis: paper_first_version
+    name: LAB-Bench
+    note: 'First version of the introducing paper: LAB-Bench: Measuring Capabilities of Language Models
+      for Biology Research. The arXiv v1 date was read from the arXiv API.'
+    released: '2024-07-14'
+    source_url: https://arxiv.org/abs/2407.10362v1
+  model-reports:latchbio_oncologybench:
+    basis: release_announcement
+    name: OncologyBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-10-13'
+    source_url: https://blog.latch.bio/p/oncologybench-benchmarking-ai-decisions
+  model-reports:latchbio_scbench:
+    basis: release_announcement
+    name: LatchBio scBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-02-06'
+    source_url: https://blog.latch.bio/p/scbench-can-ai-agents-analyze-real
+  model-reports:latchbio_spatialbench:
+    basis: release_announcement
+    name: LatchBio SpatialBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2025-11-13'
+    source_url: https://blog.latch.bio/p/spatialbench-real-world-tasks-for
+  model-reports:latchbio_variantbench:
+    basis: release_announcement
+    name: VariantBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-07-16'
+    source_url: https://blog.latch.bio/p/variantbench-an-agentic-benchmark
+  model-reports:legal_research_bench:
+    basis: release_announcement
+    name: Legal Research Bench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-06-23'
+    source_url: https://www.vals.ai/updates
+  model-reports:lifesci_diamond:
+    basis: release_announcement
+    name: LifeSci Diamond
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-09-15'
+    source_url: https://www.arca.inc/blog/lifesci-diamond
+  model-reports:lingoqa:
+    basis: paper_first_version
+    name: LingoQA
+    note: 'First version of the introducing paper: LingoQA: Visual Question Answering for Autonomous Driving.
+      The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:lingoqa cites the same
+      source and date.'
+    released: '2023-12-21'
+    source_url: https://arxiv.org/abs/2312.14115
+  model-reports:linuxarena:
+    basis: release_announcement
+    name: LinuxArena
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-04-20'
+    source_url: https://blog.redwoodresearch.org/p/introducing-linuxarena
+  model-reports:longtext_bench:
+    basis: paper_first_version
+    name: LongText-Bench
+    note: 'First version of the introducing paper: X-Omni: Reinforcement Learning Makes Discrete Autoregressive
+      Image Generative Models Great Again. The arXiv v1 date was read from the arXiv API. The reviewed record
+      llm-stats:longtext-bench cites the same source and date.'
+    released: '2025-07-29'
+    source_url: https://arxiv.org/abs/2507.22058
+  model-reports:longvideobench:
+    basis: paper_first_version
+    name: LongVideoBench
+    note: 'First version of the introducing paper: LongVideoBench: A Benchmark for Long-context Interleaved
+      Video-Language Understanding. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:longvideobench
+      cites the same source and date.'
+    released: '2024-07-22'
+    source_url: https://arxiv.org/abs/2407.15754
+  model-reports:lpfqa:
+    basis: paper_first_version
+    name: LPFQA
+    note: 'First version of the introducing paper: LPFQA: A Long-Tail Professional Forum-based Benchmark
+      for LLM Evaluation. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-11-09'
+    source_url: https://arxiv.org/abs/2511.06346
+  model-reports:lvbench:
+    basis: paper_first_version
+    name: LVBench
+    note: 'First version of the introducing paper: LVBench: An Extreme Long Video Understanding Benchmark.
+      The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:lvbench cites the same
+      source and date.'
+    released: '2024-06-12'
+    source_url: https://arxiv.org/abs/2406.08035
+  model-reports:mars_bench:
+    basis: paper_first_version
+    name: MARS-Bench
+    note: 'First version of the introducing paper: MARS-Bench: A Multi-turn Athletic Real-world Scenario
+      Benchmark for Dialogue Evaluation. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-05-27'
+    source_url: https://arxiv.org/abs/2505.23810
+  model-reports:mask:
+    basis: paper_first_version
+    name: MASK
+    note: 'First version of the introducing paper: The MASK Benchmark: Disentangling Honesty From Accuracy
+      in AI Systems. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:mask cites
+      the same source and date.'
+    released: '2025-03-05'
+    source_url: https://arxiv.org/abs/2503.03750
   model-reports:matharena_apex_2025:
     basis: release_announcement
     name: MathArena Apex 2025
@@ -3846,6 +4674,100 @@ benchmarks:
       dataset record.
     released: '2025-08-18'
     source_url: https://matharena.ai/apex/
+  model-reports:maxife:
+    basis: paper_first_version
+    name: MAXIFE
+    note: 'First version of the introducing paper: MaXIFE: Multilingual and Cross-lingual Instruction Following
+      Evaluation. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:maxife cites
+      the same source and date.'
+    released: '2025-06-02'
+    source_url: https://arxiv.org/abs/2506.01776
+  model-reports:medxpertqa:
+    basis: paper_first_version
+    name: MedXpertQA
+    note: 'First version of the introducing paper: MedXpertQA: Benchmarking Expert-Level Medical Reasoning
+      and Understanding. The arXiv v1 date was read from the arXiv API. ArXiv v1 is 2025-01-30 (v2 2025-02-20).
+      The reviewed record llm-stats:medxpertqa cites the same source and date.'
+    released: '2025-01-30'
+    source_url: https://arxiv.org/abs/2501.18362
+  model-reports:mentalhealthbench:
+    basis: release_announcement
+    name: MentalHealthBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. Launch post is one day after the earliest cited lab report, which does not name it.
+    released: '2026-09-23'
+    source_url: https://openai.com/index/introducing-mentalhealthbench/
+  model-reports:mgsm:
+    basis: paper_first_version
+    name: MGSM
+    note: 'First version of the introducing paper: Language Models are Multilingual Chain-of-Thought Reasoners.
+      The arXiv v1 date was read from the arXiv API.'
+    released: '2022-10-06'
+    source_url: https://arxiv.org/abs/2210.03057
+  model-reports:milu:
+    basis: paper_first_version
+    name: MILU
+    note: 'First version of the introducing paper: MILU: A Multi-task Indic Language Understanding Benchmark.
+      The arXiv v1 date was read from the arXiv API.'
+    released: '2024-11-04'
+    source_url: https://arxiv.org/abs/2411.02538
+  model-reports:mls_bench:
+    basis: paper_first_version
+    name: MLS-Bench
+    note: 'First version of the introducing paper: MLS-Bench: A Holistic and Rigorous Assessment of AI Systems
+      on Building Better AI. The arXiv v1 date was read from the arXiv API. Labs report the "MLS-Bench Lite"
+      subset (Kimi K2.7 Code, Kimi K3, Qwen3.8-Max per data/external/jason_wei_2026_release_matrix.json);
+      the record and the paper are both named MLS-Bench. The reviewed record llm-stats:mls-bench-lite cites
+      the same source and date.'
+    released: '2026-05-09'
+    source_url: https://arxiv.org/abs/2605.08678
+  model-reports:mlvu:
+    basis: paper_first_version
+    name: MLVU
+    note: 'First version of the introducing paper: MLVU: Benchmarking Multi-task Long Video Understanding.
+      The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:mlvu cites the same source
+      and date.'
+    released: '2024-06-06'
+    source_url: https://arxiv.org/abs/2406.04264
+  model-reports:mmau:
+    basis: paper_first_version
+    name: MMAU
+    note: 'First version of the introducing paper: MMAU: A Massive Multi-Task Audio Understanding and Reasoning
+      Benchmark. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:mmau cites
+      the same source and date.'
+    released: '2024-10-24'
+    source_url: https://arxiv.org/abs/2410.19168
+  model-reports:mmbench:
+    basis: paper_first_version
+    name: MMBench
+    note: 'First version of the introducing paper: MMBench: Is Your Multi-modal Model an All-around Player?.
+      The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:mmbench cites the same
+      source and date.'
+    released: '2023-07-12'
+    source_url: https://arxiv.org/abs/2307.06281
+  model-reports:mmlongbench_doc:
+    basis: paper_first_version
+    name: MMLongBench-Doc
+    note: 'First version of the introducing paper: MMLongBench-Doc: Benchmarking Long-context Document Understanding
+      with Visualizations. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:mmlongbench-doc
+      cites the same source and date.'
+    released: '2024-07-01'
+    source_url: https://arxiv.org/abs/2407.01523
+  model-reports:mmstar:
+    basis: paper_first_version
+    name: MMStar
+    note: 'First version of the introducing paper: Are We on the Right Way for Evaluating Large Vision-Language
+      Models?. The arXiv v1 date was read from the arXiv API.'
+    released: '2024-03-29'
+    source_url: https://arxiv.org/abs/2403.20330v1
+  model-reports:motionbench:
+    basis: paper_first_version
+    name: MotionBench
+    note: 'First version of the introducing paper: MotionBench: Benchmarking and Improving Fine-grained
+      Video Motion Understanding for Vision Language Models. The arXiv v1 date was read from the arXiv API.
+      The reviewed record llm-stats:motionbench cites the same source and date.'
+    released: '2025-01-06'
+    source_url: https://arxiv.org/abs/2501.02955
   model-reports:multi_challenge:
     basis: paper_first_version
     name: MultiChallenge
@@ -3862,6 +4784,42 @@ benchmarks:
       dates or scores are joined by name at runtime.'
     released: '2025-04-03'
     source_url: https://arxiv.org/abs/2504.02605
+  model-reports:multiloko:
+    basis: paper_first_version
+    name: MultiLoKo
+    note: 'First version of the introducing paper: MultiLoKo: a multilingual local knowledge benchmark for
+      LLMs spanning 31 languages. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-04-14'
+    source_url: https://arxiv.org/abs/2504.10356
+  model-reports:nova_63:
+    basis: paper_first_version
+    name: NOVA-63
+    note: The EMNLP 2025 proceedings page of the introducing paper gives November 2025 as the publication
+      month. Month precision. The reviewed record llm-stats:nova-63 cites the same source and date.
+    released: 2025-11
+    source_url: https://aclanthology.org/2025.emnlp-main.364/
+  model-reports:nuscenes:
+    basis: paper_first_version
+    name: nuScenes
+    note: 'First version of the introducing paper: nuScenes: A multimodal dataset for autonomous driving.
+      The arXiv v1 date was read from the arXiv API.'
+    released: '2019-03-26'
+    source_url: https://arxiv.org/abs/1903.11027v1
+  model-reports:odinw13:
+    basis: paper_first_version
+    name: ODinW13
+    note: 'First version of the introducing paper: Grounded Language-Image Pre-training. The arXiv v1 date
+      was read from the arXiv API.'
+    released: '2021-12-07'
+    source_url: https://arxiv.org/abs/2112.03857
+  model-reports:ojbench:
+    basis: paper_first_version
+    name: OJBench
+    note: 'First version of the introducing paper: OJBench: A Competition Level Code Benchmark For Large
+      Language Models. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:ojbench
+      cites the same source and date.'
+    released: '2025-06-19'
+    source_url: https://arxiv.org/abs/2506.16395
   model-reports:onemillionbench:
     basis: paper_first_version
     name: OneMillionBench
@@ -3870,6 +4828,13 @@ benchmarks:
       classification is not changed in this date-only annotation.
     released: '2026-03-09'
     source_url: https://arxiv.org/abs/2603.07980
+  model-reports:online_mind2web:
+    basis: paper_first_version
+    name: Online-Mind2Web
+    note: 'First version of the introducing paper: An Illusion of Progress? Assessing the Current State
+      of Web Agents. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-04-02'
+    source_url: https://arxiv.org/abs/2504.01382
   model-reports:openphysics_bench:
     basis: release_announcement
     name: OpenPhysics-Bench
@@ -3884,6 +4849,21 @@ benchmarks:
       release to the preprint of 11 December.
     released: '2026-12-01'
     source_url: https://github.com/OpenRSI-Foundation/openphysics-bench/blob/e6f0e43235d7a50a3b9d50a3af171cbd81a8540b/README.md#version-history
+  model-reports:paperbench:
+    basis: paper_first_version
+    name: PaperBench
+    note: 'First version of the introducing paper: PaperBench: Evaluating AI''s Ability to Replicate AI
+      Research. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:paperbench
+      cites the same source and date.'
+    released: '2025-04-02'
+    source_url: https://arxiv.org/abs/2504.01848
+  model-reports:petri:
+    basis: release_announcement
+    name: Petri
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2025-10-06'
+    source_url: https://www.anthropic.com/research/petri-open-source-auditing
   model-reports:phybench:
     basis: paper_first_version
     name: PhyBench
@@ -3892,12 +4872,281 @@ benchmarks:
       or its original partition; no dates or scores are joined by name at runtime.'
     released: '2025-04-22'
     source_url: https://arxiv.org/abs/2504.16074
+  model-reports:physicianbench:
+    basis: paper_first_version
+    name: PhysicianBench
+    note: 'First version of the introducing paper: PhysicianBench: Evaluating LLM Agents in Real-World EHR
+      Environments. The arXiv v1 date was read from the arXiv API. Anthropic Claude Sonnet 5.5 system card
+      section 8.15.3: "a public benchmark of 100 physician tasks carried out in an EHR"; arXiv 2605.02240
+      describes 100 long-horizon tasks in EHR environments. The card gives no reference entry.'
+    released: '2026-05-04'
+    source_url: https://arxiv.org/abs/2605.02240
+  model-reports:pinchbench:
+    basis: release_announcement
+    name: PinchBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. The reviewed record llm-stats:pinchbench cites the same source and date.
+    released: '2026-02-24'
+    source_url: https://blog.kilo.ai/p/kiloclaw-hosted-openclaw
+  model-reports:pmc_vqa:
+    basis: paper_first_version
+    name: PMC-VQA
+    note: 'First version of the introducing paper: PMC-VQA: Visual Instruction Tuning for Medical Visual
+      Question Answering. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:pmc-vqa
+      cites the same source and date.'
+    released: '2023-05-17'
+    source_url: https://arxiv.org/abs/2305.10415
+  model-reports:polymath:
+    basis: paper_first_version
+    name: PolyMATH
+    note: 'First version of the introducing paper: Polymath: A Challenging Multi-modal Mathematical Reasoning
+      Benchmark. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:polymath cites
+      the same source and date.'
+    released: '2024-10-06'
+    source_url: https://arxiv.org/abs/2410.14702
+  model-reports:proactivevideoqa:
+    basis: paper_first_version
+    name: ProactiveVideoQA
+    note: 'First version of the introducing paper: ProactiveVideoQA: A Comprehensive Benchmark Evaluating
+      Proactive Interactions in Video Large Language Models. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-07-12'
+    source_url: https://arxiv.org/abs/2507.09313v1
+  model-reports:profbench:
+    basis: paper_first_version
+    name: ProfBench
+    note: 'First version of the introducing paper: ProfBench: Multi-Domain Rubrics requiring Professional
+      Knowledge to Answer and Judge. The arXiv v1 date was read from the arXiv API. The reviewed record
+      llm-stats:profbench cites the same source and date.'
+    released: '2025-10-21'
+    source_url: https://arxiv.org/abs/2510.18941
+  model-reports:prophet_arena:
+    basis: release_announcement
+    name: Prophet Arena
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2025-08-10'
+    source_url: https://www.prophetarena.co/research/welcome
+  model-reports:qivd:
+    basis: paper_first_version
+    name: QIVD
+    note: 'First version of the introducing paper: Can Vision-Language Models Answer Face to Face Questions
+      in the Real-World?. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-03-25'
+    source_url: https://arxiv.org/abs/2503.19356
+  model-reports:qwenclawbench:
+    basis: release_announcement
+    name: QwenClawBench
+    note: The publisher repository README announces the benchmark in April 2026. Month precision. The reviewed
+      record llm-stats:qwenclawbench cites the same source and date.
+    released: 2026-04
+    source_url: https://raw.githubusercontent.com/SKYLENAGE-AI/QwenClawBench/9741e9bf22615a520684a2db603796bf86487a3b/README.md
+  model-reports:re_bench:
+    basis: release_announcement
+    name: RE-Bench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2024-11-22'
+    source_url: https://metr.org/blog/2024-11-22-evaluating-r-d-capabilities-of-llms
+  model-reports:realworldqa:
+    basis: release_announcement
+    name: RealWorldQA
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. The reviewed record llm-stats:realworldqa cites the same source and date.
+    released: '2024-04-12'
+    source_url: https://x.ai/news/grok-1.5v
+  model-reports:recreationbench:
+    basis: release_announcement
+    name: RecreationBench
+    note: The Qwen3.8-Max launch post introduces RecreationBench in August 2026. Month precision. The reviewed
+      record llm-stats:recreationbench cites the same source and date.
+    released: 2026-08
+    source_url: https://alibaba-cloud.medium.com/qwen3-8-max-a-new-bar-for-coding-and-cowork-b1ed265e03f0
+  model-reports:refcoco:
+    basis: paper_first_version
+    name: RefCOCO
+    note: 'First version of the introducing paper: Modeling Context in Referring Expressions. The arXiv
+      v1 date was read from the arXiv API. Yu et al. is the paper that introduces RefCOCO and RefCOCO+;
+      Qwen reports cite RefCOCO. No earlier dated owner release was found.'
+    released: '2016-07-31'
+    source_url: https://arxiv.org/abs/1608.00272
+  model-reports:refspatialbench:
+    basis: paper_first_version
+    name: RefSpatialBench
+    note: 'First version of the introducing paper: RoboRefer: Towards Spatial Referring with Reasoning in
+      Vision-Language Models for Robotics. The arXiv v1 date was read from the arXiv API. The reviewed record
+      llm-stats:refspatialbench cites the same source and date.'
+    released: '2025-06-04'
+    source_url: https://arxiv.org/abs/2506.04308
+  model-reports:remote_labor_index:
+    basis: paper_first_version
+    name: Remote Labor Index
+    note: 'First version of the introducing paper: Remote Labor Index: Measuring AI Automation of Remote
+      Work. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-10-30'
+    source_url: https://arxiv.org/abs/2510.26787
+  model-reports:repcount_a:
+    basis: paper_first_version
+    name: RepCount-A
+    note: 'First version of the introducing paper: TransRAC: Encoding Multi-scale Temporal Correlation with
+      Transformers for Repetitive Action Counting. The arXiv v1 date was read from the arXiv API.'
+    released: '2022-04-03'
+    source_url: https://arxiv.org/abs/2204.01018
+  model-reports:reprobait:
+    basis: paper_first_version
+    name: ReproBAIT
+    note: 'First version of the introducing paper: ReproBAIT: Can coding agents build their own biological
+      AI tools?. The arXiv v1 date was read from the arXiv API.'
+    released: '2026-10-14'
+    source_url: https://arxiv.org/abs/2610.19810
+  model-reports:researchrubrics:
+    basis: paper_first_version
+    name: ResearchRubrics
+    note: 'First version of the introducing paper: ResearchRubrics: A Benchmark of Prompts and Rubrics For
+      Evaluating Deep Research Agents. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-11-10'
+    source_url: https://arxiv.org/abs/2511.07685
+  model-reports:riemannbench:
+    basis: release_announcement
+    name: RiemannBench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-03-24'
+    source_url: https://surgehq.ai/blog/riemann-bench-a-benchmark-for-moonshot-mathematics
+  model-reports:robodojo_sim:
+    basis: paper_first_version
+    name: RoboDojo Sim
+    note: 'First version of the introducing paper: RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive
+      Evaluation of Generalist Robot Manipulation Policies. The arXiv v1 date was read from the arXiv API.'
+    released: '2026-07-05'
+    source_url: https://arxiv.org/abs/2607.04434v1
+  model-reports:saas_bench:
+    basis: paper_first_version
+    name: SaaS-Bench
+    note: 'First version of the introducing paper: SaaS-Bench: Can Computer-Use Agents Leverage Real-World
+      SaaS to Solve Professional Workflows?. The arXiv v1 date was read from the arXiv API. Kimi K3 technical
+      report cites "[110] Kean Shi et al. SaaS-Bench: Can Computer-Use Agents Leverage Real-World SaaS to
+      Solve Professional Workflows? arXiv 2605.15777".'
+    released: '2026-05-15'
+    source_url: https://arxiv.org/abs/2605.15777
+  model-reports:sage:
+    basis: release_announcement
+    name: SAGE
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2025-10-08'
+    source_url: https://www.vals.ai/updates
+  model-reports:salad_bench:
+    basis: paper_first_version
+    name: SALAD-Bench
+    note: 'First version of the introducing paper: SALAD-Bench: A Hierarchical and Comprehensive Safety
+      Benchmark for Large Language Models. The arXiv v1 date was read from the arXiv API. The reviewed record
+      opencompass:1077 cites the same source and date.'
+    released: '2024-02-07'
+    source_url: https://arxiv.org/abs/2402.05044
+  model-reports:screenspot_pro:
+    basis: paper_first_version
+    name: ScreenSpot-Pro
+    note: 'First version of the introducing paper: ScreenSpot-Pro: GUI Grounding for Professional High-Resolution
+      Computer Use. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:screenspot-pro
+      cites the same source and date.'
+    released: '2025-04-04'
+    source_url: https://arxiv.org/abs/2504.07981
+  model-reports:seal_0:
+    basis: paper_first_version
+    name: Seal-0
+    note: 'First version of the introducing paper: SealQA: Raising the Bar for Reasoning in Search-Augmented
+      Language Models. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:seal-0
+      cites the same source and date.'
+    released: '2025-06-01'
+    source_url: https://arxiv.org/abs/2506.01062
+  model-reports:securebio_vct:
+    basis: paper_first_version
+    name: SecureBio VCT (virology)
+    note: 'First version of the introducing paper: Virology Capabilities Test (VCT): A Multimodal Virology
+      Q&A Benchmark. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-04-21'
+    source_url: https://arxiv.org/abs/2504.16137
+  model-reports:shade_arena:
+    basis: release_announcement
+    name: SHADE-Arena
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2025-06-16'
+    source_url: https://www.anthropic.com/research/shade-arena-sabotage-monitoring
+  model-reports:simplevqa:
+    basis: paper_first_version
+    name: SimpleVQA
+    note: 'First version of the introducing paper: SimpleVQA: Multimodal Factuality Evaluation for Multimodal
+      Large Language Models. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:simplevqa
+      cites the same source and date.'
+    released: '2025-02-18'
+    source_url: https://arxiv.org/abs/2502.13059
+  model-reports:slake:
+    basis: paper_first_version
+    name: SLAKE
+    note: 'First version of the introducing paper: SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset
+      for Medical Visual Question Answering. The arXiv v1 date was read from the arXiv API.'
+    released: '2021-02-18'
+    source_url: https://arxiv.org/abs/2102.09542
+  model-reports:speech_to_speech_index:
+    basis: release_announcement
+    name: Speech-to-Speech Index
+    note: 'Release announcement by the benchmark''s publisher. The date and the benchmark name were read
+      on the cited page. XAI Grok Voice 3.0 post: "In Artificial Analysis''s independent testing, Grok Voice
+      3.0 ranks #1 on the Speech-to-Speech Index". The Artificial Analysis launch article shows June 23,
+      2026.'
+    released: '2026-06-23'
+    source_url: https://artificialanalysis.ai/articles/announcing-the-artificial-analysis-speech-to-speech-index
+  model-reports:spreadsheetbench_2:
+    basis: paper_first_version
+    name: SpreadsheetBench 2
+    note: 'First version of the introducing paper: SpreadsheetBench 2: Evaluating Agents on End-to-End Business
+      Spreadsheet Workflows. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:spreadsheetbench-2
+      cites the same source and date.'
+    released: '2026-06-29'
+    source_url: https://arxiv.org/abs/2606.29955
+  model-reports:strongreject:
+    basis: paper_first_version
+    name: StrongREJECT
+    note: 'First version of the introducing paper: A StrongREJECT for Empty Jailbreaks. The arXiv v1 date
+      was read from the arXiv API.'
+    released: '2024-02-15'
+    source_url: https://arxiv.org/abs/2402.10260
+  model-reports:subversion_strategy_eval:
+    basis: paper_first_version
+    name: Subversion Strategy Eval
+    note: 'First version of the introducing paper: Subversion Strategy Eval: Can language models statelessly
+      strategize to subvert control protocols?. The arXiv v1 date was read from the arXiv API.'
+    released: '2024-12-17'
+    source_url: https://arxiv.org/abs/2412.12480v1
+  model-reports:sudo_l7:
+    basis: release_announcement
+    name: Sudo L7
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-10-08'
+    source_url: https://surgehq.ai/blog/sudo-l7
+  model-reports:sun_rgb_d:
+    basis: paper_first_version
+    name: SUN RGB-D
+    note: The CVPR 2015 proceedings BibTeX of the introducing paper gives June 2015. Month precision. The
+      reviewed record llm-stats:sunrgbd cites the same source and date.
+    released: 2015-06
+    source_url: https://openaccess.thecvf.com/content_cvpr_2015/html/Song_SUN_RGB-D_A_2015_CVPR_paper.html
   model-reports:superchem:
     basis: paper_first_version
     name: SUPERChem
     note: Original paper title and task matched to catalog description.
     released: '2025-12-01'
     source_url: https://arxiv.org/abs/2512.01274
+  model-reports:swe_bench_multimodal:
+    basis: paper_first_version
+    name: SWE-bench Multimodal
+    note: 'First version of the introducing paper: SWE-bench Multimodal: Do AI Systems Generalize to Visual
+      Software Domains?. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:swe-bench-multimodal
+      cites the same source and date.'
+    released: '2024-10-04'
+    source_url: https://arxiv.org/abs/2410.03859
   model-reports:swe_lancer:
     basis: paper_first_version
     name: SWE-Lancer
@@ -3906,6 +5155,43 @@ benchmarks:
       or its original partition; no dates or scores are joined by name at runtime.'
     released: '2025-02-17'
     source_url: https://arxiv.org/abs/2502.12115
+  model-reports:tau3_bench:
+    basis: release_announcement
+    name: τ³-bench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-03-18'
+    source_url: https://sierra.ai/resources/research/tau-3-bench-knowledge
+  model-reports:tax_agent_bench:
+    basis: release_announcement
+    name: Tax Agent Bench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-09-04'
+    source_url: https://www.vals.ai/updates
+  model-reports:terminal_bench_science:
+    basis: release_announcement
+    name: Terminal-Bench Science
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-08-27'
+    source_url: https://www.tbench.ai/news/terminal-bench-science-0-1
+  model-reports:tir_bench:
+    basis: paper_first_version
+    name: TIR-Bench
+    note: 'First version of the introducing paper: TIR-Bench: A Comprehensive Benchmark for Agentic Thinking-with-Images
+      Reasoning. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:tir-bench
+      cites the same source and date.'
+    released: '2025-11-03'
+    source_url: https://arxiv.org/abs/2511.01833
+  model-reports:triviaqa:
+    basis: paper_first_version
+    name: TriviaQA
+    note: 'First version of the introducing paper: TriviaQA: A Large Scale Distantly Supervised Challenge
+      Dataset for Reading Comprehension. The arXiv v1 date was read from the arXiv API. ArXiv v1 is 2017-05-09
+      21:35 UTC (v2 2017-05-13). The reviewed record llm-stats:triviaqa cites the same source and date.'
+    released: '2017-05-09'
+    source_url: https://arxiv.org/abs/1705.03551
   model-reports:uni_mmmu:
     name: Uni-MMMU
     released: '2025-10-15'
@@ -3913,6 +5199,35 @@ benchmarks:
     source_url: https://arxiv.org/abs/2510.13759
     note: First version of the paper introducing Uni-MMMU, the identifier its repository's citation block
       gives. The paper's later conference acceptance is not its release.
+  model-reports:usamo_2026:
+    basis: release_announcement
+    name: USAMO 2026
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page. The reviewed record llm-stats:usamo-2026 cites the same source and date.
+    released: '2026-03-28'
+    source_url: https://matharena.ai/usamo/
+  model-reports:v:
+    basis: paper_first_version
+    name: V*
+    note: 'First version of the introducing paper: V*: Guided Visual Search as a Core Mechanism in Multimodal
+      LLMs. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:v-star cites the
+      same source and date.'
+    released: '2023-12-21'
+    source_url: https://arxiv.org/abs/2312.14135
+  model-reports:vals_finance_index:
+    basis: release_announcement
+    name: Vals Finance Index
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-10-21'
+    source_url: https://www.vals.ai/benchmarks/finance_index
+  model-reports:vals_legal_index:
+    basis: release_announcement
+    name: Vals Legal Index
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2026-10-23'
+    source_url: https://www.vals.ai/benchmarks/legal_index
   model-reports:vbench_2_0:
     name: VBench-2.0
     released: '2025-03-27'
@@ -3929,6 +5244,13 @@ benchmarks:
     note: First version of the paper introducing VBench++. It extends VBench to image-to-video generation
       over a different dimension set, so this dates a distinct instrument rather than the 2023 VBench
       release.
+  model-reports:vibe_code_bench:
+    basis: release_announcement
+    name: Vibe Code Bench
+    note: Release announcement by the benchmark's publisher. The date and the benchmark name were read on
+      the cited page.
+    released: '2025-11-21'
+    source_url: https://www.vals.ai/news/updates
   model-reports:vibench_2:
     name: ViBench 2.0
     released: '2026-10-28'
@@ -3937,6 +5259,91 @@ benchmarks:
     note: Replit's announcement releases ViBench 2.0. The repository's CHANGELOG dates 2.0.5, the first
       stable release, to 2026-10-26, and the paper's first version (arXiv 2611.05620v1) is stamped 2026-11-03;
       the public announcement is the release.
+  model-reports:videommmu:
+    basis: paper_first_version
+    name: VideoMMMU
+    note: 'First version of the introducing paper: Video-MMMU: Evaluating Knowledge Acquisition from Multi-Discipline
+      Professional Videos. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:videommmu
+      cites the same source and date.'
+    released: '2025-01-23'
+    source_url: https://arxiv.org/abs/2501.13826
+  model-reports:vision2web:
+    basis: paper_first_version
+    name: Vision2Web
+    note: 'First version of the introducing paper: Vision2Web: A Hierarchical Benchmark for Visual Website
+      Development with Agent Verification. The arXiv v1 date was read from the arXiv API. The reviewed record
+      llm-stats:vision2web cites the same source and date.'
+    released: '2026-03-27'
+    source_url: https://arxiv.org/abs/2603.26648
+  model-reports:vita_bench:
+    basis: paper_first_version
+    name: VITA-Bench
+    note: 'First version of the introducing paper: VitaBench: Benchmarking LLM Agents with Versatile Interactive
+      Tasks in Real-world Applications. The arXiv v1 date was read from the arXiv API.'
+    released: '2025-09-30'
+    source_url: https://arxiv.org/abs/2509.26490
+  model-reports:vlmsareblind:
+    basis: paper_first_version
+    name: VlmsAreBlind
+    note: 'First version of the introducing paper: Vision language models are blind: Failing to translate
+      detailed visual features into words. The arXiv v1 date was read from the arXiv API. The reviewed record
+      llm-stats:vlmsareblind cites the same source and date.'
+    released: '2024-07-09'
+    source_url: https://arxiv.org/abs/2407.06581
+  model-reports:voicebench:
+    basis: paper_first_version
+    name: VoiceBench
+    note: 'First version of the introducing paper: VoiceBench: Benchmarking LLM-Based Voice Assistants.
+      The arXiv v1 date was read from the arXiv API.'
+    released: '2024-10-22'
+    source_url: https://arxiv.org/abs/2410.17196
+  model-reports:we_math:
+    basis: paper_first_version
+    name: We-Math
+    note: 'First version of the introducing paper: We-Math: Does Your Large Multimodal Model Achieve Human-like
+      Mathematical Reasoning?. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:we-math
+      cites the same source and date.'
+    released: '2024-07-01'
+    source_url: https://arxiv.org/abs/2407.01284
+  model-reports:webarena:
+    basis: paper_first_version
+    name: WebArena
+    note: 'First version of the introducing paper: WebArena: A Realistic Web Environment for Building Autonomous
+      Agents. The arXiv v1 date was read from the arXiv API.'
+    released: '2023-07-25'
+    source_url: https://arxiv.org/abs/2307.13854
+  model-reports:webvoyager:
+    basis: paper_first_version
+    name: WebVoyager
+    note: 'First version of the introducing paper: WebVoyager: Building an End-to-End Web Agent with Large
+      Multimodal Models. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:webvoyager
+      cites the same source and date.'
+    released: '2024-01-25'
+    source_url: https://arxiv.org/abs/2401.13919
+  model-reports:wmdp:
+    basis: paper_first_version
+    name: WMDP
+    note: 'First version of the introducing paper: The WMDP Benchmark: Measuring and Reducing Malicious
+      Use With Unlearning. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:wmdp
+      cites the same source and date.'
+    released: '2024-03-05'
+    source_url: https://arxiv.org/abs/2403.03218
+  model-reports:wmt24:
+    basis: paper_first_version
+    name: WMT24++
+    note: 'First version of the introducing paper: WMT24++: Expanding the Language Coverage of WMT24 to
+      55 Languages & Dialects. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:wmt24++
+      cites the same source and date.'
+    released: '2025-02-18'
+    source_url: https://arxiv.org/abs/2502.12404
+  model-reports:worldvqa:
+    basis: paper_first_version
+    name: WorldVQA
+    note: 'First version of the introducing paper: WorldVQA: Measuring Atomic World Knowledge in Multimodal
+      Large Language Models. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:worldvqa
+      cites the same source and date.'
+    released: '2026-01-28'
+    source_url: https://arxiv.org/abs/2602.02537
   model-reports:zerobench:
     basis: paper_first_version
     name: ZeroBench
