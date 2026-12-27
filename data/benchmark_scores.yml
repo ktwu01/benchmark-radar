@@ -32718,3 +32718,201 @@ results:
     value: 7.8
     read_from: html_text
     measurement_kind: benchmark_publisher_run
+
+
+  # Scores read from the four primary documents added for issue #1822. Values
+  # are recorded only for benchmarks with an existing metric identity; SWE-sweep
+  # and several newer vendor/internal benchmarks remain unscored because their
+  # metric/protocol is not declared in the source or registry.
+  - benchmark_id: apex_agents
+    instrument: apex_agents
+    protocol: "vendor-reported score; evaluation harness/settings not stated"
+    model: Kimi K3.2 Flash
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_2_flash_quickstart
+    reported_at: 2026-12-27
+    value: 76.2
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench
+    protocol: "vendor-reported score; evaluation harness/settings not stated"
+    model: Kimi K3.2 Flash
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_2_flash_quickstart
+    reported_at: 2026-12-27
+    value: 76.0
+    read_from: html_text
+  - benchmark_id: gpqa_diamond
+    instrument: gpqa_diamond
+    protocol: "vendor-reported score; evaluation harness/settings not stated"
+    model: Kimi K3.2 Flash
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_2_flash_quickstart
+    reported_at: 2026-12-27
+    value: 93.2
+    read_from: html_text
+  - benchmark_id: mmmu_pro
+    instrument: mmmu_pro
+    protocol: "vendor-reported score; evaluation harness/settings not stated"
+    model: Kimi K3.2 Flash
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_2_flash_quickstart
+    reported_at: 2026-12-27
+    value: 83.9
+    read_from: html_text
+  - benchmark_id: osworld
+    instrument: osworld_2.1
+    protocol: "vendor-reported OSWorld v2.1 score; task subset and harness not stated"
+    model: Kimi K3.2 Flash
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_2_flash_quickstart
+    reported_at: 2026-12-27
+    value: 82.1
+    read_from: html_text
+
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; harness/settings not stated"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 60.0
+    read_from: html_text
+  - benchmark_id: agents_last_exam
+    instrument: agents_last_exam_1.1
+    protocol: "ALE Claw; harness/settings not stated"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 74.3
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench_1.5
+    protocol: "Pass^5; harness/settings not stated"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 52.0
+    read_from: html_text
+  - benchmark_id: video_mme
+    instrument: video_mme_v2
+    protocol: "Group score; harness/settings not stated"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 64.6
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond; harness/settings not stated"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 64.7
+    read_from: html_text
+
+  - benchmark_id: deepswe
+    instrument: deepswe_1.1
+    protocol: "model card table; harness/settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 58.0
+    read_from: html_text
+  - benchmark_id: programbench
+    instrument: programbench
+    protocol: "alm. res.; harness/settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 16.5
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_2.1
+    protocol: "accuracy; harness/settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 81.0
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench_1.0.6
+    protocol: "accuracy; harness/settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 74.5
+    read_from: html_text
+  - benchmark_id: apex_agents
+    instrument: apex_agents_1.1
+    protocol: "pass@1; harness/settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 64.3
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "text only; harness/settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 68.3
+    read_from: html_text
+
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "accuracy; Claude Code harness"
+    model: MiniMax-M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 56.6
+    read_from: pdf_text
+  - benchmark_id: swe_marathon
+    instrument: swe_marathon_v1.2
+    protocol: "accuracy; evaluation protocol not stated"
+    model: MiniMax-M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 44.0
+    read_from: pdf_text
+  - benchmark_id: programbench
+    instrument: programbench
+    protocol: "accuracy; evaluation protocol not stated"
+    model: MiniMax-M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 40.0
+    read_from: pdf_text
+  - benchmark_id: nl2repo
+    instrument: nl2repo_pro
+    protocol: "accuracy; evaluation protocol not stated"
+    model: MiniMax-M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 44.3
+    read_from: pdf_text
+  - benchmark_id: osworld
+    instrument: osworld_2.1
+    protocol: "accuracy; task subset and harness not stated"
+    model: MiniMax-M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 80.0
+    read_from: pdf_text

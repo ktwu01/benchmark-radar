@@ -12175,3 +12175,49 @@ model_cards:
     source_urls: ["https://research.meta.ai/blog/muse-ember", "https://research.meta.ai/static/muse-ember-evaluation-report"]
     benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
     tracker_benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
+
+
+  # Issue #1822: Moonshot Kimi K3.2 Flash quickstart (retrieved 2026-12-27).
+  # The page does not expose an explicit publication date; the issue dates it
+  # to December 2026. Internal Kimi benchmarks and SWE-sweep are mentioned but
+  # are not separately curated here because the registry has no metric identity
+  # for them.
+  - id: moonshot_kimi_k3_2_flash_quickstart
+    organization: Moonshot AI
+    model: Kimi K3.2 Flash
+    document_type: release_post
+    # The source page has no explicit publication date; use the issue curation date.
+    published: 2026-12-27
+    url: https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md
+    retrieved_at: 2026-12-27
+    benchmarks: [apex_agents, automationbench, gdp_pdf, swe_sweep, gpqa_diamond, mmmu_pro, osworld]
+
+  # Issue #1822: Google DeepMind Gemini Helium model card.
+  - id: google_gemini_helium_model_card
+    organization: Google
+    model: Gemini Helium
+    document_type: model_card
+    published: 2026-12-18
+    url: https://deepmind.google/models/model-cards/gemini-helium/
+    retrieved_at: 2026-12-27
+    benchmarks: [swe_sweep, terminal_bench, agents_last_exam, automationbench, video_mme, graphwalks, terminal_bench_science, hle]
+
+  # Issue #1822: Prime Intellect INTELLECT-4 release post.
+  - id: prime_intellect_intellect_4_release
+    organization: Prime Intellect
+    model: INTELLECT-4
+    document_type: release_post
+    published: 2026-12-18
+    url: https://www.primeintellect.ai/blog/intellect-4
+    retrieved_at: 2026-12-27
+    benchmarks: [deepswe, swe_sweep, programbench, terminal_bench, automationbench, apex_agents, gdp_pdf, hle]
+
+  # Issue #1822: MiniMax-M4 technical report.
+  - id: minimax_m4_technical_report
+    organization: MiniMax
+    model: MiniMax-M4
+    document_type: technical_report
+    published: 2026-12-07
+    url: https://arxiv.org/abs/2612.11484
+    retrieved_at: 2026-12-27
+    benchmarks: [frontiercode, terminal_bench, swe_marathon, swe_sweep, frontierswe, programbench, nl2repo, vibe_code_bench, code_arena, design_arena, pmpp_hard, terminal_bench_science, posttrainbench, osworld, finance_agent, tax_agent_bench]
