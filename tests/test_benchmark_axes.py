@@ -412,9 +412,43 @@ def test_driving_video_records_read_video(catalog_axes, name):
     assert catalog_axes[name]["modality"] == "video"
 
 
-@pytest.mark.parametrize("name", ["SGR-Bench", "τ-Rec", "LayerRAG-Bench", "VAKRA", "OmniRouting"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "SGR-Bench",
+        "τ-Rec",
+        "LayerRAG-Bench",
+        "VAKRA",
+        "OmniRouting",
+        "MSI-Bench",
+        "VibeMemBench",
+        "WorldCupArena",
+    ],
+)
 def test_reviewed_agent_records(catalog_axes, name):
     assert catalog_axes[name]["interaction"] == "agentic"
+
+
+@pytest.mark.parametrize("name", ["CUE-Mem", "DyadMem", "DSV-Mem", "AgentJudgeBench"])
+def test_motivation_only_records_stay_unknown_on_interaction(catalog_axes, name):
+    assert catalog_axes[name]["interaction"] == "unknown"
+
+
+def test_3dcodebench_and_sevra_claire_radar_axes(catalog_axes):
+    assert catalog_axes["3DCodeBench"] == {
+        "subject": "coding",
+        "skill": "generation",
+        "modality": "multimodal",
+        "interaction": "single_turn",
+        "goal": "capability",
+    }
+    assert catalog_axes["SEVRA-BENCH"] == {
+        "subject": "cybersecurity",
+        "skill": "tool_use",
+        "modality": "text",
+        "interaction": "agentic",
+        "goal": "safety",
+    }
 
 
 def test_no_record_is_lost_and_each_takes_one_value_on_each_axis(catalog):
