@@ -562,6 +562,19 @@ source_documents:
     benchmarks: [openphysics_bench, openphysics_bench_lite]
     retrieved_at: 2026-12-22
 
+  # Continual-ARC's paper (#1807). Table 1 is the authors' own runs, so the rows are
+  # publisher runs. The numbers are read from Table 1 of arXiv 2611.14505v1; the
+  # authors' repository keeps that version's LaTeX source (paper/sections/tables/
+  # tests.tex), unchanged through v3 (15 November 2026).
+  - id: continual_arc_paper_2611_14505v1
+    name: "Continual-ARC: Measuring Skill Acquisition over a Working Lifetime (arXiv 2611.14505v1), Table 1"
+    publisher: unify
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2611.14505v1
+    benchmarks: [continual_arc]
+    published: 2026-11-10
+    retrieved_at: 2026-12-26
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -9922,6 +9935,45 @@ benchmarks:
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
 
+  # #1807. `released` is the first arXiv version, 10 November 2026.
+  - id: continual_arc
+    name: Continual-ARC
+    aliases: ["Continual-ARC", "Continual ARC", "Continual-ARC: Measuring Skill Acquisition over a Working Lifetime"]
+    domain: agent
+    creator: unify
+    url: https://arxiv.org/abs/2611.14505
+    released: 2026-11-10
+    caveat: >-
+      A continual-learning benchmark built from the three ARC-AGI editions. A
+      stream serves fresh instances of tasks that return after gaps while new
+      tasks keep arriving, and the learner pays from a fixed budget per
+      instance for demonstrations and wrong answers; an unsolved instance costs
+      the whole budget. A learner may keep anything between instances, so notes
+      in a harness and weight updates are scored on one scale. After the
+      stream the learner is frozen and tested on fresh instances of the tasks
+      it met (seen test) and on tasks it never met (held-out test). The
+      recorded score is the held-out share: the share of its reset's spend the
+      learner saves, where the reset is the same learner with its state wiped
+      before every instance. It measures improvement, not ability: a strong
+      model that learns nothing scores near 0 (GLM-5.3 Flash in prime-agent
+      solves 94.2% of the held-out test with or without its memory, per the
+      paper's appendix, and scores 0.00), and a learner that does worse than its reset scores below 0.
+      Shares compare only on the same ARC-AGI edition and number of users.
+      The paper's 95% intervals are wide, often crossing 0, and the seen-test
+      shares, which run higher, are in the same table but not recorded here.
+    # Code and instances are public (#1807). The instances keep their sources'
+    # licences: ARC-AGI is Apache-2.0, Re-ARC and ARC-AGI-3 are MIT (README,
+    # License, at the commit below). The run records under runs/ are CC BY 4.0.
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: Apache-2.0
+      data_license: Apache-2.0 and MIT, as each instance's source
+      data_located: found
+      evidence:
+        - https://github.com/unifyai/continual-arc/blob/1abf1eb29e4d14b0dd09963b1c9161d3018d1ee6/README.md#license
+        - https://huggingface.co/datasets/unifyai/continual-arc
+
   # ---- Split out of shared records (benchmark-radar-paper#125) ----
   - id: frontierswe
     name: FrontierSWE
@@ -10574,6 +10626,7 @@ model_cards:
   - id: openai_gpt_5_6_system_card
     organization: OpenAI
     model: GPT-5.6 (Sol, Terra, Luna)
+    release_id: openai_gpt_5_6
     document_type: system_card
     published: 2026-07-09
     url: https://deploymentsafety.openai.com/gpt-5-6-preview
@@ -10590,6 +10643,7 @@ model_cards:
   - id: openai_gpt_5_6_release
     organization: OpenAI
     model: GPT-5.6
+    release_id: openai_gpt_5_6
     document_type: release_post
     published: 2026-06-26
     url: https://openai.com/index/gpt-5-6/
@@ -10696,6 +10750,7 @@ model_cards:
   - id: deepseek_v4_model_card
     organization: DeepSeek
     model: DeepSeek-V4-Pro
+    release_id: deepseek_v4
     document_type: model_card
     published: 2026-04-22
     url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
@@ -10733,6 +10788,7 @@ model_cards:
   - id: deepseek_v4_technical_report
     organization: DeepSeek
     model: DeepSeek-V4
+    release_id: deepseek_v4
     document_type: technical_report
     published: 2026-06-25
     url: https://arxiv.org/abs/2606.19348
@@ -10798,6 +10854,7 @@ model_cards:
   - id: zai_glm_5_model_card
     organization: Z.ai
     model: GLM-5
+    release_id: zai_glm_5
     document_type: model_card
     published: 2026-02-11
     url: https://huggingface.co/zai-org/GLM-5
@@ -10821,6 +10878,7 @@ model_cards:
   - id: zai_glm_5_paper
     organization: Z.ai
     model: GLM-5
+    release_id: zai_glm_5
     document_type: technical_report
     published: 2026-02-11
     url: https://huggingface.co/papers/2602.15763
@@ -11131,6 +11189,7 @@ model_cards:
   - id: jw_z_ai_glm_image
     organization: "Z.ai"
     model: "GLM-Image"
+    model_kind: image_video
     document_type: release_post
     published: 2026-01-14
     url: "https://z.ai/blog/glm-image"
@@ -11185,6 +11244,7 @@ model_cards:
   - id: jw_deepseek_deepseek_ocr_2
     organization: "DeepSeek"
     model: "DeepSeek-OCR 2"
+    model_kind: specialized
     document_type: release_post
     published: 2026-01-28
     url: "https://github.com/deepseek-ai/DeepSeek-OCR-2"
@@ -11199,6 +11259,7 @@ model_cards:
   - id: jw_z_ai_glm_ocr
     organization: "Z.ai"
     model: "GLM-OCR"
+    model_kind: specialized
     document_type: release_post
     published: 2026-02-03
     url: "https://docs.z.ai/guides/vlm/glm-ocr"
@@ -11334,6 +11395,7 @@ model_cards:
   - id: jw_google_gemini_3_1_flash_image
     organization: "Google"
     model: "Gemini 3.1 Flash Image (Preview)"
+    model_kind: image_video
     document_type: model_card
     published: 2026-04-01
     url: "https://deepmind.google/models/model-cards/gemini-3-1-flash-image/"
@@ -11478,6 +11540,7 @@ model_cards:
   - id: jw_thinking_machines_lab_tml_interaction_small
     organization: "Thinking Machines Lab"
     model: "TML-Interaction-Small (research preview)"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-05-11
     url: "https://thinkingmachines.ai/blog/interaction-models/"
@@ -11756,6 +11819,7 @@ model_cards:
   - id: jw_google_gemini_3_5_transcribe_transcribe_live
     organization: "Google"
     model: "Gemini 3.5 Transcribe / Transcribe Live"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-08-26
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/"
@@ -11783,6 +11847,7 @@ model_cards:
   - id: jw_google_gemini_omni_1_1_flash
     organization: "Google"
     model: "Gemini Omni 1.1 Flash"
+    model_kind: image_video
     document_type: release_post
     published: 2026-08-27
     url: "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/"
@@ -11811,6 +11876,7 @@ model_cards:
   - id: jw_meta_muse_voice_transcribe
     organization: "Meta"
     model: "Muse Voice Transcribe"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-09-01
     url: "https://dev.meta.ai/models/muse-voice-transcribe/"
@@ -11960,6 +12026,7 @@ model_cards:
   - id: jw_google_embeddinggemma_2
     organization: "Google"
     model: "EmbeddingGemma 2"
+    model_kind: embedding
     document_type: release_post
     published: 2026-10-06
     url: "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/"
@@ -11974,6 +12041,7 @@ model_cards:
   - id: jw_google_nano_banana_2_1
     organization: "Google"
     model: "Nano Banana 2.1"
+    model_kind: image_video
     document_type: model_card
     published: 2026-10-06
     url: "https://deepmind.google/models/model-cards/nano-banana-2-1/"
@@ -12039,6 +12107,7 @@ model_cards:
   - id: jw_xai_grok_voice_3_0
     organization: "xAI"
     model: "Grok Voice 3.0"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-10-14
     url: "https://x.ai/news/grok-voice-3"

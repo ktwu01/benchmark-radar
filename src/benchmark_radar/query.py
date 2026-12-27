@@ -846,9 +846,16 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
     production inputs so trace compares whole artifacts, not shared keys.
     Returns None when the current source records no longer contain ``key``.
     """
+    from .benchmark_axes import (
+        assign_benchmark_axes,
+        attach_benchmark_axes,
+        load_axis_lexicon,
+        load_axis_reviews,
+    )
     from .catalog import build_benchmark_index
     from .catalog_evidence import attach_evidence
     from .catalog_identity import apply_inherited_identity, load_identity
+    from .catalog_related import build_related_index, related_for_record
     from .catalog_shards import build_shard
     from .library_directions import (
         assign_library_directions,
@@ -860,12 +867,9 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
     catalog_dir = root / "data" / "catalog"
     try:
         identity = load_identity(population, catalog_dir / "identity.yml")
+        resolved_population = apply_inherited_identity(population, identity)
         record = next(
-            (
-                row
-                for row in apply_inherited_identity(population, identity)
-                if row.get("key") == key
-            ),
+            (row for row in resolved_population if row.get("key") == key),
             None,
         )
         if record is None:
@@ -883,6 +887,14 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
             if row.get("key") == key
         ]
         [record] = attach_evidence([record], series, observations)
+        lexicon_path = catalog_dir / "axis_lexicon.yml"
+        if lexicon_path.exists():
+            axes, _ = assign_benchmark_axes(
+                population,
+                load_axis_lexicon(lexicon_path),
+                load_axis_reviews(population, catalog_dir / "axis_reviews.yml"),
+            )
+            [record] = attach_benchmark_axes([record], axes)
         series_by_key = {row["key"]: row for row in series}
         directions = assign_library_directions(
             population,
@@ -900,11 +912,13 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
             directions_by_key=directions,
             signals_by_key=signals,
         )
+        related_index = build_related_index(resolved_population, identity.siblings_by_key)
         shard = build_shard(
             record,
             identity=identity,
             series_by_key=series_by_key,
             observations_by_key={key: observations} if observations else {},
+            related=related_for_record(record, identity.siblings_for(key), related_index),
         )
     except QueryError:
         raise
@@ -2540,6 +2554,7 @@ class QueryService:
             enrichment = {
                 "record": shard_record.copy(),
                 "scores_by_source": shard.get("scores_by_source", {}),
+                "related": shard.get("related", []),
             }
             if not shard_record_valid:
                 enrichment_changes.append(
@@ -2582,6 +2597,17 @@ class QueryService:
                     for change in _trace_field_changes(shard_record, rebuilt["shard"]["record"])
                     if change["field"] not in reported
                 )
+                rebuilt_related = rebuilt["shard"].get("related", [])
+                if "related" in shard or rebuilt_related:
+                    shard_related = shard.get("related")
+                    if _canon(shard_related) != _canon(rebuilt_related):
+                        enrichment_changes.append(
+                            {
+                                "field": "related",
+                                "before": shard_related,
+                                "after": rebuilt_related,
+                            }
+                        )
         add_stage(
             "enrichment",
             enrichment,

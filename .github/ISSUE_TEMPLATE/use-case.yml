@@ -1,11 +1,11 @@
 name: Show how you use Benchmark Radar / 展示你的使用场景
 description: Share a project, paper, evaluation, or workflow that Benchmark Radar helped. / 分享 Benchmark Radar 帮到的项目、论文、评测或工作流。
-title: "[6 points] 真实使用案例 / Real use case: "
+title: "真实使用案例 / Real use case: "
 labels: ["use-case"]
 body:
   - type: markdown
     attributes:
-      value: "Propose any real use case—not only the examples in the collaboration call. An accepted case is worth 6 points. After acceptance, comment `/claim`; one person gets 7 days to complete it. / 可以提出任何真实使用案例，不限于协作征集中的例子。通过后为 6 分；请评论 `/claim` 认领，每次仅一人，7 天内完成。"
+      value: "Share any real project, paper, evaluation, or workflow where Benchmark Radar helped. / 分享任何 Benchmark Radar 帮到的真实项目、论文、评测或工作流。"
 
   - type: textarea
     id: use

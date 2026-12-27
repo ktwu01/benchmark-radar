@@ -976,6 +976,26 @@ def test_related_benchmarks_link_siblings_in_the_same_category(tmp_path):
     assert alpha.count(f'href="{SITE_URL}/benchmarks/alpha-bench/"') == 1
 
 
+def test_related_heading_names_the_categories_the_first_link_shares(tmp_path):
+    """The heading describes the first link, whatever evidence ranked it first."""
+    paper = [{"kind": "paper", "url": "https://arxiv.org/abs/2601.00001"}]
+    shards = [
+        _shard("alpha-bench", "Alpha Bench", categories=["coding_agent"]),
+        _shard("beta-bench", "Beta Bench", categories=["coding_agent"]),
+        _shard("gamma-bench", "Gamma Bench", categories=["safety"]),
+    ]
+    for shard in shards:
+        shard["record"]["artifacts"] = paper
+    output = _generated_pages(tmp_path, *shards)
+    assert "coding agent" in _heading_above_link(_page_text(output, "alpha-bench"), "beta-bench")
+    assert "safety" not in _heading_above_link(_page_text(output, "gamma-bench"), "alpha-bench")
+
+
+def _heading_above_link(page: str, slug: str) -> str:
+    above = page[: page.index(f'href="{SITE_URL}/benchmarks/{slug}/"')]
+    return above.rsplit("<h2>", 1)[1].split("</h2>", 1)[0]
+
+
 def _related_targets(page: str) -> list[str]:
     section = page.split("<h2>Related", 1)[1].split("</ul>", 1)[0]
     return [chunk.split("/", 1)[0] for chunk in section.split(f"{SITE_URL}/benchmarks/")[1:]]

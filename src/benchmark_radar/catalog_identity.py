@@ -217,15 +217,32 @@ class IdentityIndex:
         return self.inheritance_by_key.get(key)
 
 
-def _sibling(record: dict[str, Any], relation: str) -> dict[str, Any]:
+def _sibling(
+    record: dict[str, Any],
+    relation: str,
+    *,
+    anchors: list[str] | None = None,
+    note: str | None = None,
+    reviewed_by: str | None = None,
+    reviewed_at: Any = None,
+) -> dict[str, Any]:
     """The lite descriptor a shard carries for a cross-linked record."""
-    return {
+    descriptor: dict[str, Any] = {
         "key": record["key"],
         "slug": record["slug"],
         "name": record["name"],
         "source": record["source"],
         "relation": relation,
     }
+    if anchors:
+        descriptor["anchors"] = [str(anchor) for anchor in anchors]
+    if note:
+        descriptor["note"] = str(note).strip()
+    if reviewed_by:
+        descriptor["reviewed_by"] = str(reviewed_by).strip()
+    if reviewed_at is not None and str(reviewed_at).strip():
+        descriptor["reviewed_at"] = str(reviewed_at).strip()
+    return descriptor
 
 
 def load_equivalent_groups(
@@ -361,11 +378,21 @@ def load_identity(
         # `of` may reference a canonical benchmark id that has no crawled record,
         # so it is only cross-linked as a sibling when it resolves to one here.
         if of_key in record_by_key:
+            metadata = {
+                "anchors": variant.get("anchors") or None,
+                "note": variant.get("note") or None,
+                "reviewed_by": variant.get("reviewed_by") or None,
+                "reviewed_at": variant.get("reviewed_at"),
+            }
             siblings_by_key.setdefault(of_key, []).append(
-                _sibling(record_by_key[key], f"variant:{variant.get('relation', 'related')}")
+                _sibling(
+                    record_by_key[key],
+                    f"variant:{variant.get('relation', 'related')}",
+                    **metadata,
+                )
             )
             siblings_by_key.setdefault(key, []).append(
-                _sibling(record_by_key[of_key], "variant:of")
+                _sibling(record_by_key[of_key], "variant:of", **metadata)
             )
 
     return IdentityIndex(

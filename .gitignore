@@ -96,6 +96,9 @@ graphify-out/
 !/data/catalog/legacy_benchmark_slugs.yml
 # Independent audits are reviewed, cited findings, not derivations (#1547).
 !/data/catalog/benchmark_audits.yml
+# Labels and reviews behind the five axes of every record (#1815).
+!/data/catalog/axis_lexicon.yml
+!/data/catalog/axis_reviews.yml
 
 # Written by the same `benchmark-radar normalize-catalog` run as the ignored
 # catalog above, from the same committed crawl CSVs, and rebuilt by pages.yml on

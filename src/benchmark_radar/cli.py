@@ -542,6 +542,19 @@ def main() -> None:
         identity = load_identity(all_records)
         resolved_records = apply_inherited_identity(all_records, identity)
         resolved_records = attach_evidence(resolved_records, all_series, all_observations)
+        from .benchmark_axes import (
+            assign_benchmark_axes,
+            attach_benchmark_axes,
+            load_axis_lexicon,
+            load_axis_reviews,
+        )
+
+        # Read from each source's own record, so borrowed identity never moves
+        # a benchmark on the axes (#1815).
+        axes, axes_report = assign_benchmark_axes(
+            all_records, load_axis_lexicon(), load_axis_reviews(all_records)
+        )
+        resolved_records = attach_benchmark_axes(resolved_records, axes)
         inherited_count = sum(1 for row in resolved_records if "identity_inheritance" in row)
 
         # One index over every source, one row per source record. Two sources
@@ -609,6 +622,11 @@ def main() -> None:
             f"{candidates['name_only_count']} name-only, "
             f"{candidates['same_source_name_only_count']} same-source name-only "
             f"-> {DEFAULT_CANDIDATES_PATH}\n"
+            f"benchmark axes: {axes_report['basis']}\n"
+            f"axes waiting for a review: {len(axes_report['unlabelled'])} records without labels, "
+            f"{len(axes_report['agent_candidates'])} descriptions that mention agents, "
+            f"{len(axes_report['input_candidates'])} that name generated media, "
+            f"unmapped labels {axes_report['unmapped_labels']}\n"
             f"identity inherited: {inherited_count} records show a reviewed donor's identity\n"
             f"llm-stats identity overrides: {overrides.validation['override_count']} reviewed "
             f"records, {overrides.validation['resolution_status_counts']['resolved']} resolved\n"

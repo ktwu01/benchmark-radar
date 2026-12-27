@@ -468,6 +468,7 @@ const I18N = {
     "Open in the Library": "在 Library 中打开",
     "The linked view could not be shown.": "无法显示链接里的视图。",
     "Undated counts every record in the direction that has no release date, whatever the window.": "“无日期”统计该方向下所有没有发布日期的记录，与所选时间段无关。",
+    "{n} records dated only to a month overlap this period; each counts only in a window that holds its whole month and in no weekly bar.": "{n} 条记录只有发布月份，且与本时段重叠；每条只计入完整包含该月份的时间段，不计入任何周柱。",
     "Newest {shown} of {n} releases": "{n} 个发布中最新的 {shown} 个",
     "Group": "分组",
     "Last 30 days": "最近 30 天",
@@ -1509,7 +1510,14 @@ const I18N = {
     "related split": "相关子集",
     "same framework": "同一框架",
     "introduced in the same paper": "出自同一篇论文",
-    "has a related variant": "存在相关变体",
+    "revised version": "修订版本",
+    "benchmark and its harness": "benchmark 与其评测框架",
+    "release window": "分期版本",
+    "related benchmark": "相关benchmark",
+    "related variant": "相关变体",
+    "shared resource": "共享资源",
+    "same category": "同类目",
+    "reviewed": "已审阅",
     "Related records": "相关记录",
     "GitHub and HF counts collected by {date}": "GitHub 和 HF 数据截至 {date}",
     "HF downloads (30 days)": "次 HF 下载（30 天）",
@@ -2111,16 +2119,24 @@ function replaceChildren(target, children) {
 
 function formatDate(value, options = { dateStyle: "long" }) {
   if (!value) return t("Unknown");
-  const withTime = value.length === 10 ? `${value}T00:00:00Z` : value;
+  const isMonthOnly = typeof value === "string" && /^\d{4}-\d{2}$/.test(value);
+  const effectiveOptions = isMonthOnly
+    ? { year: "numeric", month: options.dateStyle === "long" ? "long" : "short" }
+    : options;
+  const withTime = isMonthOnly
+    ? `${value}-01T00:00:00Z`
+    : value.length === 10
+      ? `${value}T00:00:00Z`
+      : value;
   const locale = getLang() === "zh" ? "zh" : "en";
   const cache = formatDate._formatters || (formatDate._formatters = new Map());
-  const optionKeys = Object.keys(options);
+  const optionKeys = Object.keys(effectiveOptions);
   const key = optionKeys.length === 1 && optionKeys[0] === "dateStyle"
-    ? `${locale}\u0000${options.dateStyle}`
-    : `${locale}\u0000${JSON.stringify(options)}`;
+    ? `${locale}\u0000${effectiveOptions.dateStyle}`
+    : `${locale}\u0000${JSON.stringify(effectiveOptions)}`;
   let formatter = cache.get(key);
   if (!formatter) {
-    formatter = new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...options });
+    formatter = new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...effectiveOptions });
     cache.set(key, formatter);
   }
   return formatter.format(new Date(withTime));
@@ -5935,7 +5951,8 @@ function isNewBenchmark(entry, board) {
   if (!latestPublished) return false;
   const cutoff = new Date(`${latestPublished}T00:00:00Z`);
   cutoff.setUTCDate(cutoff.getUTCDate() - 548);
-  return new Date(`${entry.released}T00:00:00Z`) >= cutoff;
+  const iso = entry.released.length === 7 ? `${entry.released}-01` : entry.released;
+  return new Date(`${iso}T00:00:00Z`) >= cutoff;
 }
 
 function frontierAdvances(entry) {
@@ -6361,7 +6378,7 @@ function latestMatchingModel(record, needle) {
 
 function scoreRankingRows() {
   return scoreBrowseRows(100)
-    .filter((row) => (row.date === null || row.date >= SKYLINE_START_DATE) && matchesScoreCutoff(row.summary, 100))
+    .filter((row) => (row.date === null || (row.date.length === 7 ? `${row.date}-01` : row.date) >= SKYLINE_START_DATE) && matchesScoreCutoff(row.summary, 100))
     .map((row, index) => ({ ...row, rank: index + 1 }));
 }
 
@@ -8314,6 +8331,18 @@ function dayNumber(value) {
   return Math.round(Date.UTC(year, month - 1, day) / 86400000);
 }
 
+// The first and last day a release date can mean. A month-precision date
+// ("2026-08") spans its whole month; placing it on one day would invent a
+// release day the source never gave. Mirrors library_directions._day_span.
+function daySpan(value) {
+  if (value.length !== 7) {
+    const day = dayNumber(value);
+    return [day, day];
+  }
+  const [year, month] = value.split("-").map(Number);
+  return [Math.round(Date.UTC(year, month - 1, 1) / 86400000), Math.round(Date.UTC(year, month, 0) / 86400000)];
+}
+
 // The day the catalog's discovery stream was last collected. Windows end here,
 // not at the daily radar's latest day: the radar advances every day while the
 // catalog stays pinned to its crawl, so windows would slide over unchanged
@@ -8358,6 +8387,8 @@ function directionTrendRows(records, taxonomy, anchor, windowDays) {
   });
   const rows = new Map(taxonomy.categories.map((category) => [category.id, empty(category.id, category.name, category.group)]));
   rows.set("unclassified", empty("unclassified", "Not yet classified", null));
+  const shownFrom = end - Math.max(2 * windowDays, 7 * DIRECTION_TREND_WEEKS) + 1;
+  let monthOnly = 0;
   const observed = new Map([...rows.keys()].map((id) => [id, new Set()]));
   for (const record of records) {
     const categories = record.library_direction?.categories?.length ? record.library_direction.categories : ["unclassified"];
@@ -8378,21 +8409,27 @@ function directionTrendRows(records, taxonomy, anchor, windowDays) {
       for (const id of categories) if (rows.has(id)) rows.get(id).undated += 1;
       continue;
     }
-    const age = end - dayNumber(record.released);
-    if (age < 0) continue;
+    // A month-only date counts in a window only when the window holds its
+    // whole month, and in no weekly bar: a month is longer than a week.
+    const [firstDay, lastDay] = daySpan(record.released);
+    if (firstDay > end) continue;
+    const exact = firstDay === lastDay;
+    if (!exact && lastDay >= shownFrom) monthOnly += 1;
+    const young = end - lastDay;
+    const old = end - firstDay;
     for (const id of categories) {
       const row = rows.get(id);
       if (!row) continue;
-      if (age < windowDays) row.current += 1;
-      else if (age < 2 * windowDays && comparable) row.previous += 1;
-      const week = DIRECTION_TREND_WEEKS - 1 - Math.floor(age / 7);
-      if (week >= 0 && row.weekly[week] !== null) row.weekly[week] += 1;
+      if (young >= 0 && old < windowDays) row.current += 1;
+      else if (young >= windowDays && old < 2 * windowDays && comparable) row.previous += 1;
+      const week = DIRECTION_TREND_WEEKS - 1 - Math.floor(old / 7);
+      if (exact && week >= 0 && row.weekly[week] !== null) row.weekly[week] += 1;
     }
   }
   const ordered = [...rows.values()]
     .filter((row) => row.id !== "unclassified")
     .sort((a, b) => b.current - a.current || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  return { anchor, windowDays, discoverySince: since, comparable, rows: [...ordered, rows.get("unclassified")] };
+  return { anchor, windowDays, discoverySince: since, comparable, monthOnly, rows: [...ordered, rows.get("unclassified")] };
 }
 
 function directionSparkline(weekly) {
@@ -8454,10 +8491,10 @@ function directionFocusRecords(records, direction, anchor, windowDays) {
     .filter((record) => {
       const categories = record.library_direction?.categories?.length ? record.library_direction.categories : ["unclassified"];
       if (!categories.includes(direction) || !record.released) return false;
-      const age = end - dayNumber(record.released);
-      return age >= 0 && age < windowDays;
+      const [firstDay, lastDay] = daySpan(record.released);
+      return end - lastDay >= 0 && end - firstDay < windowDays;
     })
-    .sort((a, b) => dayNumber(b.released) - dayNumber(a.released) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    .sort((a, b) => daySpan(b.released)[0] - daySpan(a.released)[0] || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
     .slice(0, DIRECTION_FOCUS_RECORDS);
 }
 
@@ -8552,7 +8589,7 @@ function directionFocusPanel(row, model, taxonomy, records) {
 // latest days are incomplete, that rows overlap, and when no comparison is
 // possible. The seed carries the same facts as data attributes, so a failed
 // catalog can rebuild them in the reader's language.
-function directionTrendNote({ anchor, windowDays, comparable, discoverySince }) {
+function directionTrendNote({ anchor, windowDays, comparable, discoverySince, monthOnly }) {
   return [
     t("New benchmark records by release date, {days} days to {date}.", {
       days: windowDays, date: formatDate(anchor, { dateStyle: "medium" }),
@@ -8560,6 +8597,9 @@ function directionTrendNote({ anchor, windowDays, comparable, discoverySince }) 
     t("The latest days are still filling in as new papers are collected."),
     t("A record counts in every direction it is filed under, so rows overlap and do not add up to a total."),
     t("Undated counts every record in the direction that has no release date, whatever the window."),
+    monthOnly ? t("{n} records dated only to a month overlap this period; each counts only in a window that holds its whole month and in no weekly bar.", {
+      n: monthOnly.toLocaleString(),
+    }) : "",
     comparable ? "" : t("No comparison: the previous {days} days start before the discovery stream ({since}).", {
       days: windowDays, since: discoverySince ? formatDate(discoverySince, { dateStyle: "medium" }) : "—",
     }),
@@ -9720,17 +9760,33 @@ function catalogScoreResults(source, rows) {
 // related record the reader may have been looking for, and each link selects
 // that record's own shard rather than folding it into this one.
 function catalogSiblingsBlock(shard) {
-  const siblings = shard.siblings || [];
-  if (!siblings.length) return null;
+  const equivalent = (shard.siblings || []).filter((sibling) => sibling.relation === "equivalent");
+  const related = Array.isArray(shard.related)
+    ? shard.related
+    : (shard.siblings || []).filter((sibling) => sibling.relation !== "equivalent");
+  const seenSlugs = new Set();
+  const entries = [];
+  for (const sibling of [...equivalent, ...related]) {
+    if (!sibling || !sibling.slug || seenSlugs.has(sibling.slug)) continue;
+    seenSlugs.add(sibling.slug);
+    entries.push(sibling);
+  }
+  if (!entries.length) return null;
   const relationLabel = (relation) =>
     ({
       equivalent: t("same benchmark, other source"),
       "variant:split_sibling": t("related split"),
       "variant:framework_sibling": t("same framework"),
       "variant:introduced_in": t("introduced in the same paper"),
-      "variant:of": t("has a related variant"),
-    })[relation] || String(relation).replaceAll("_", " ");
-  const items = siblings.map((sibling) => {
+      "variant:version_refinement": t("revised version"),
+      "variant:auto_judge_harness": t("benchmark and its harness"),
+      "variant:version_split": t("release window"),
+      "variant:related": t("related benchmark"),
+      "variant:of": t("related variant"),
+      shared_artifact: t("shared resource"),
+      shared_category: t("same category"),
+    })[relation] || String(relation).replace(/^variant:/, "").replaceAll("_", " ");
+  const items = entries.map((sibling) => {
     const link = element("button", {
       className: "catalog-sibling-link",
       text: sibling.name,
@@ -9741,12 +9797,23 @@ function catalogSiblingsBlock(shard) {
       renderAdoptionFrontier(catalogDocumentBoard());
       writeUrl("push");
     });
+    const metaParts = [
+      catalogSourceName(sibling),
+      relationLabel(sibling.relation),
+      sibling.basis === "reviewed" ? t("reviewed") : "",
+    ].filter(Boolean);
     return element("li", {}, [
       link,
       element("span", {
         className: "catalog-sibling-meta",
-        text: `${catalogSourceName(sibling)} · ${relationLabel(sibling.relation)}`,
+        text: metaParts.join(" · "),
       }),
+      sibling.note
+        ? element("p", {
+            className: "catalog-sibling-meta",
+            text: sibling.note,
+          })
+        : null,
     ]);
   });
   return element("section", { className: "catalog-block" }, [
