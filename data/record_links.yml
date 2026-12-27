@@ -184,3 +184,41 @@ records:
         url: https://leaderboard.mteb.org/
       - label: "MTEB evaluation framework (GitHub)"
         url: https://github.com/embeddings-benchmark/mteb
+  # The repository moved from the author's account to the agent-vigilo
+  # organization; github.com/gregl83/agent-vigilo now resolves to
+  # agent-vigilo/vigilo (same HEAD, 19f8a23). The radar has a record under each
+  # name, so the old one links to the new. The licences are read from the
+  # repository's README "License" section and its three LICENSE files at that
+  # commit. The longer description the author suggested in the issue is not
+  # used: the repository's own description already states what the project is.
+  - source: GitHub
+    source_id: gregl83/agent-vigilo
+    requested_by: "The author, Gregory Langlais (GitHub user gregl83), in the issue"
+    issue: 1832
+    links:
+      - label: "Moved to agent-vigilo/vigilo (GitHub)"
+        url: https://github.com/agent-vigilo/vigilo
+      - label: "Website"
+        url: https://agentvigilo.com/
+      - label: "Documentation"
+        url: https://agentvigilo.com/docs/guides/getting-started
+    licenses: &agent_vigilo_licenses
+      - applies_to: Agent Vigilo (repository root)
+        license: FSL-1.1-ALv2
+        note: each version becomes available under Apache 2.0 two years after release
+      - applies_to: Public evaluators and templates (evaluators/)
+        license: Apache 2.0
+      - applies_to: Interface definitions (vigilo/wit/)
+        license: Apache 2.0
+    licenses_source: https://github.com/agent-vigilo/vigilo/blob/19f8a2389ed32680761623351d0f6bf7a61c5716/README.md#license
+  - source: GitHub
+    source_id: agent-vigilo/vigilo
+    requested_by: "The author, Gregory Langlais (GitHub user gregl83), in the issue"
+    issue: 1832
+    links:
+      - label: "Website"
+        url: https://agentvigilo.com/
+      - label: "Documentation"
+        url: https://agentvigilo.com/docs/guides/getting-started
+    licenses: *agent_vigilo_licenses
+    licenses_source: https://github.com/agent-vigilo/vigilo/blob/19f8a2389ed32680761623351d0f6bf7a61c5716/README.md#license
