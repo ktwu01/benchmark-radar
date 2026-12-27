@@ -1,8 +1,13 @@
 # Benchmark Radar
 
-> Benchmark Radar tracks new AI benchmarks and evaluations every day, records
-> which ones frontier labs actually report in their model cards, and publishes
-> the whole collection as an open, evidence-linked dataset anyone can download.
+> Benchmark Radar is the official open, living database and search engine for AI
+> benchmarks and evaluation. It tracks new AI benchmarks daily, records which
+> ones frontier labs report in their model cards, and publishes the collection
+> as an evidence-linked dataset.
+>
+> Official domains: https://benchmark-radar.org/ (canonical) and
+> https://benchmarkradar.ai/, backed by https://github.com/ktwu01/benchmark-radar
+> and arXiv:2609.11115. Not affiliated with unrelated .com domains.
 
 Every claim on the site links back to the document it came from. Scores are
 kept partitioned by the source that reported them and are never merged into a

@@ -80,13 +80,6 @@ papers:
     - Alibaba Group (China)
     - Shanghai Jiao Tong University
     - Zhejiang University
-  '2609.31507':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214617521
-    retrieved_at: '2026-11-05'
-    institutions:
-    - The Hong Kong University of Science and Technology (Guangzhou)
-    - Hong Kong University of Science and Technology
   '2609.32534':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7214793578
@@ -113,28 +106,6 @@ papers:
     institutions:
     - Zhejiang University
     - Tsinghua University
-  '2609.34274':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214743407
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of Notre Dame
-    - Leibniz Institute for Analytical Sciences - ISAS
-    - University of Tartu
-  '2609.34972':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214717629
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Nanyang Technological University
-    - Shanghai Jiao Tong University
-    - Fudan University
-  '2609.35279':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214734896
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Nanyang Technological University
   '2609.35342':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7214737922
@@ -152,15 +123,6 @@ papers:
     - UCAS
     - ZJU
     - UTokyo
-  '2609.35760':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214776154
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Sun Yat-sen University
-    - Rensselaer Polytechnic Institute
-    - Southeast University
-    - Hong Kong University of Science and Technology
   '2609.36218':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7214950309

@@ -54,17 +54,18 @@ from .site_shell import breadcrumb_schema, esc, organization_reference, webpage_
 
 LATEST_POST_LIMIT = 30
 
-_INDEX_TITLE = "AI benchmark daily brief | Benchmark Radar"
-_INDEX_HEADING = "What changed in AI evaluation, and why it matters"
+_INDEX_TITLE = "Benchmark Radar Daily Brief | Official AI Evaluation Research Log"
+_INDEX_HEADING = "Benchmark Radar Daily Brief"
 _INDEX_DESCRIPTION = (
-    "One page per collection day: what new benchmarks and evaluations appeared, "
-    "how strong the evidence was, and which claims the record does not support."
+    "Official daily research briefs from Benchmark Radar (benchmark-radar.org / "
+    "BenchmarkRadar.ai): newly published AI benchmarks, primary evidence strength, "
+    "and explicit scope limits."
 )
-_ARCHIVE_TITLE = "Daily brief archive | Benchmark Radar"
-_ARCHIVE_HEADING = "Every collection day on record"
+_ARCHIVE_TITLE = "Daily Brief Archive | Benchmark Radar"
+_ARCHIVE_HEADING = "Complete Daily Brief Archive"
 _ARCHIVE_DESCRIPTION = (
-    "The complete archive of Benchmark Radar daily briefs, one page for every "
-    "day the radar collected evidence."
+    "The complete chronological archive of official Benchmark Radar daily briefs, "
+    "one evidence-linked record for every collection day."
 )
 
 
@@ -102,12 +103,12 @@ def _post_page(
         "datePublished": post.published,
         "dateModified": post.updated,
         "inLanguage": ["en", "zh-Hans"] if post.translated else "en",
-        "author": {"@type": "Organization", "name": "Benchmark Radar"},
+        "author": organization_reference(),
         "publisher": organization_reference(),
         "isPartOf": {
             "@type": "Blog",
             "@id": f"{SITE_URL}{BLOG_PATH}#blog",
-            "name": "Benchmark Radar blog",
+            "name": "Benchmark Radar Daily Brief",
             "url": SITE_URL + BLOG_PATH,
         },
         "citation": [url for _, _, url in post.sources],
@@ -169,12 +170,9 @@ def _index_page(
         title, heading, description = _INDEX_TITLE, _INDEX_HEADING, _INDEX_DESCRIPTION
         action = f'<a class="secondary-link" href="{BLOG_ARCHIVE_PATH}">Full archive</a>'
         crumb = "Blog"
-    details = ""
+    details = f'<p class="blog-lede">{esc(description)}</p>'
     if archive:
-        details = (
-            f'<p class="blog-lede">{esc(description)}</p>'
-            f'<p class="blog-meta">{len(posts)} collection days</p>'
-        )
+        details += f'<p class="blog-meta">{len(posts)} collection days</p>'
     if has_zh:
         action += f'\n    <a class="secondary-link" href="{BLOG_ZH_PATH}" lang="zh-Hans">中文</a>'
     body = f"""<header class="blog-hero">
