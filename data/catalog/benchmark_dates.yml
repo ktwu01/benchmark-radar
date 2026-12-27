@@ -4324,13 +4324,13 @@ benchmarks:
     released: '2025-03-06'
     source_url: https://arxiv.org/abs/2503.04721
   model-reports:finance_agent:
-    basis: release_announcement
+    basis: paper_first_version
     name: Finance Agent
-    note: 'Release announcement by the benchmark''s publisher. The date and the benchmark name were read
-      on the cited page. Vals AI updates feed: "04/22/2025 Our new Finance Agent Benchmark is live!". The
-      record also collects v1.1 (02/10/2026), v2 (05/12/2026) and v2.1 scores.'
-    released: '2025-04-22'
-    source_url: https://www.vals.ai/news/updates
+    note: 'First version of the introducing paper: Finance Agent Benchmark: Benchmarking LLMs on Real-world
+      Financial Research Tasks. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:finance-agent
+      cites the same source and date. The record also collects v1.1, v2 and v2.1 scores.'
+    released: '2025-05-20'
+    source_url: https://arxiv.org/abs/2508.00828
   model-reports:finsearchcomp:
     basis: paper_first_version
     name: FinSearchComp
