@@ -209,8 +209,8 @@ Join the Discord or WeChat group for daily benchmark updates and evaluation disc
 | --- | --- |
 | **Web UI (`site/`)** | [AGPL-3.0](site/LICENSE) — modified public deployments must make source code available to visitors. |
 | **Software (pipeline, CLI, query service)** | [MIT License](LICENSE) |
-| **Data files** | **Benchmark Radar Data Terms** — free for non-commercial use with citation to [arXiv:2609.11115](https://arxiv.org/abs/2609.11115) (and [arXiv:2612.02337](https://arxiv.org/abs/2612.02337) when using BFE level classifications). Commercial use, resale, bulk redistribution, and automated scraping of `benchmark-radar.org` require a written license from Koutian Wu. Third-party source material retains its original terms. |
-| **Technical report & original editorial content** | [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) — commercial republication, resale, or paid newsletters require prior written permission from Koutian Wu. |
+| **Data files** | **Benchmark Radar Data Terms** — free for non-commercial use with citation to [arXiv:2609.11115](https://arxiv.org/abs/2609.11115) (and [arXiv:2612.02337](https://arxiv.org/abs/2612.02337) when using BFE level classifications). Commercial use, resale, bulk redistribution, and automated scraping of `benchmark-radar.org` require a written license from Koutian Wu ([k@benchmark-radar.org](mailto:k@benchmark-radar.org)). Third-party source material retains its original terms. |
+| **Technical report & original editorial content** | [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) — commercial republication, resale, or paid newsletters require prior written permission from Koutian Wu ([k@benchmark-radar.org](mailto:k@benchmark-radar.org)). |
 
 ---
 

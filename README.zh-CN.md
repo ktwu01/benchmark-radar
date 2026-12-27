@@ -196,8 +196,8 @@ npx skills add ktwu01/benchmark-radar
 | --- | --- |
 | **网站前端（`site/`）** | [AGPL-3.0](site/LICENSE) — 公开部署修改版须向访问者提供对应源码。 |
 | **软件代码（采集管线、CLI、查询服务）** | [MIT License](LICENSE) |
-| **数据文件** | **Benchmark Radar 数据条款** — 非商业使用免费，使用数据的论文、报告或产品须引用技术报告（[arXiv:2609.11115](https://arxiv.org/abs/2609.11115)）；用到 benchmark 能力等级分类的须同时引用 Benchmarks' First Exam（[arXiv:2612.02337](https://arxiv.org/abs/2612.02337)）。商业使用、转售、批量再分发与自动抓取须获得 Koutian Wu 书面授权。第三方来源数据保留其原有许可条款。 |
-| **技术报告与原创编辑内容** | [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) — 商业转载、转售或用于付费订阅通讯须事先获得 Koutian Wu 书面许可。 |
+| **数据文件** | **Benchmark Radar 数据条款** — 非商业使用免费，使用数据的论文、报告或产品须引用技术报告（[arXiv:2609.11115](https://arxiv.org/abs/2609.11115)）；用到 benchmark 能力等级分类的须同时引用 Benchmarks' First Exam（[arXiv:2612.02337](https://arxiv.org/abs/2612.02337)）。商业使用、转售、批量再分发与自动抓取须获得 Koutian Wu（[k@benchmark-radar.org](mailto:k@benchmark-radar.org)）书面授权。第三方来源数据保留其原有许可条款。 |
+| **技术报告与原创编辑内容** | [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) — 商业转载、转售或用于付费订阅通讯须事先获得 Koutian Wu（[k@benchmark-radar.org](mailto:k@benchmark-radar.org)）书面许可。 |
 
 ---
 
