@@ -322,7 +322,8 @@ def test_the_committed_file_links_agent_vigilos_old_record_to_its_new_address():
         if (item["source"], item["source_id"]) == ("GitHub", "gregl83/agent-vigilo")
     ]
     apply_author_corrections(sighting)
-    assert sighting["author_links"][0]["label"] == "Moved to agent-vigilo/vigilo (GitHub)"
+    assert sighting["author_links"] == old["links"]
+    assert sighting["author_links"][0]["url"] == "https://github.com/agent-vigilo/vigilo"
     assert sighting["author_licenses_source"].startswith(
         "https://github.com/agent-vigilo/vigilo/blob/19f8a23"
     )
