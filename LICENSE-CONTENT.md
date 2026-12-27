@@ -73,6 +73,16 @@ name, description and task count were published to the hub by the
 organization named with it, and each record links its hub page. The hub
 states no licence for this list; the catalog keeps only these short facts and
 the link, and no account identifiers.
+The EvalScope benchmark descriptions are read from EvalScope's registry
+metadata (`evalscope/benchmarks/_meta/*.json`), release v1.16.0
+(<https://github.com/modelscope/evalscope>, tag commit
+56b5ed2acca033568a76e627217bf7ac00491841, Copyright 2022-2023 Alibaba
+ModelScope), by `scripts/export_evalscope_benchmarks.py` into
+`data/leaderboard_snapshots/evalscope/benchmarks.json`, keeping each
+benchmark's descriptive fields unchanged, with EvalScope's licence beside it as
+`LICENSE.txt`; `scripts/reshape_evalscope.py` turns them into catalog rows.
+EvalScope publishes no NOTICE file. They are used under the Apache License 2.0,
+whose text follows the Aider notice below.
 
 The Aider leaderboard scores are read from <https://github.com/Aider-AI/aider>
 (`aider/website/_data/polyglot_leaderboard.yml`, `edit_leaderboard.yml` and

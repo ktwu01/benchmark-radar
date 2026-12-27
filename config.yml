@@ -316,10 +316,10 @@ sources:
     required: false
     registry_path: data/priority_github_organizations.yml
     tiers: [priority, standard, probation]
-    max_organizations: 361
+    max_organizations: 375
     page_size: 30
     max_pages_per_organization: 1
-    max_requests: 361
+    max_requests: 375
     attempts: 2
     timeout_seconds: 30
 

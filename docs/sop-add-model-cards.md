@@ -55,6 +55,8 @@ an entry missing any of them.
 | --- | --- |
 | `id` | Unique. Score rows cite it, so treat it as a stable key. |
 | `document_type` | One of `model_card`, `system_card`, `technical_report`, `release_post`, `benchmark_leaderboard`. Set it whenever the document is not literally a model card. The loader accepts its absence and the catalog then labels the document `model_card`, so an omitted value publishes a system card or technical report under a document type it does not have. |
+| `model_kind` | Optional; defaults to `language_agent`. Set to `image_video`, `speech_audio`, `embedding`, or `specialized` when the report covers a non-language/agent model so release-level analyses can scope without a manual exclusion list. |
+| `release_id` | Optional; defaults to `id`. Set the same `release_id` on multiple documents that describe one model release (for example a release post and its system card) so downstream consumers can count one entry per release. |
 | `published` | The document's own date, not the model's release date. ISO `YYYY-MM-DD`. |
 | `retrieved_at` | When you read it. It is not refreshed automatically. |
 | `url` | Must be HTTP(S), and one URL per document. |

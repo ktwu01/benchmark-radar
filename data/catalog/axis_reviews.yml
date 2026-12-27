@@ -1,0 +1,2447 @@
+# Reviewed classifications for the five axes (#1815). Read by
+# src/benchmark_radar/benchmark_axes.py. Keys are exact catalog keys.
+#
+# axes: the source says too little, so the values were set from the benchmark's
+#   public documentation. `basis` says what was read. All `unknown` means that no
+#   public task definition was found.
+#   An entry may set only some axes; the others keep the value from the labels.
+# subject, skill, modality: the same for one axis alone, grouped by value.
+# same_name: the source has no usable label, and these records of the same
+#   benchmark in other sources do.
+# agentic: the source labels leave the interaction unstated, and the description
+#   says that the evaluated system is an agent that carries out a task. One
+#   agentic task among several is enough.
+# not_agentic: the description mentions agents for another reason, given here.
+#
+# Claude made the first pass (2026-12-23 and 2026-12-26). To correct an entry,
+# change it here in a pull request and say what was read.
+schema_version: 1
+
+axes:
+  "llm-stats:community:5f95f778-c521-43fa-b80e-6a55465601e3":  # ael_gate_benchmark_cases_template
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Unverified ZeroEval community template entry with zero models and empty description."}
+  "llm-stats:community:64d67847-06bd-423a-923c-c2acfab82281":  # OptimBench
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Unverified ZeroEval community entry ('OptimBench') with empty description, categories, and modality."}
+  "llm-stats:community:ed90e889-4678-4fbd-98ab-0e654f4bf35e":  # atlas
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Unverified ZeroEval community entry ('atlas') with zero models and empty description."}
+  "llm-stats:community:fd462fc2-283c-4967-bd7d-b39d7c661807":  # testing
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Unverified ZeroEval community placeholder ('testing') with zero models and empty description."}
+  "model-reports:100q_hard":  # 100Q-Hard (internal)
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed internal Anthropic evaluation ('100Q-Hard (internal)') with no public task specification."}
+  "model-reports:3dcodebench":  # 3DCodeBench
+    {subject: coding, skill: generation, modality: spatial_embodied, interaction: single_turn, goal: capability,
+     basis: "3DCodeBench (claire-radar:2606.01057): generating Blender Python code for 3D scenes."}
+  "model-reports:aa_3d":  # AA-3D
+    {subject: robotics_embodied, skill: perception, modality: spatial_embodied, interaction: single_turn, goal: capability,
+     basis: "Artificial Analysis 3D spatial understanding benchmark."}
+  "model-reports:aa_coding_agent_index":  # AA Coding Agent Index
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Artificial Analysis Coding Agent Index composite over agentic coding evaluations."}
+  "model-reports:aa_intelligence_index":  # AA Intelligence Index
+    {subject: general, skill: composite, modality: text, interaction: single_turn, goal: capability,
+     basis: "Artificial Analysis Intelligence Index multi-skill composite score."}
+  "model-reports:aa_omniscience":  # AA-Omniscience
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: reliability,
+     basis: "Artificial Analysis Omniscience factual knowledge and hallucination-penalized QA benchmark."}
+  "model-reports:aa_wer_streaming_index":  # AA-WER Streaming Index
+    {subject: general, skill: perception, modality: audio, interaction: single_turn, goal: capability,
+     basis: "Artificial Analysis streaming speech-to-text Word Error Rate index."}
+  "model-reports:aav_capsid_modeling":  # AAV capsid modeling (internal)
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Adeno-associated virus (AAV) capsid sequence modeling evaluation in biology."}
+  "model-reports:aav_capsid_packaging_prediction":  # AAV capsid packaging prediction
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "AAV viral capsid packaging fitness prediction in computational biology."}
+  "model-reports:agentdojo":  # AgentDojo
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "AgentDojo prompt-injection security suite for tool-using agents (Debenedetti et al., 2024)."}
+  "model-reports:agentic_if_index":  # Agentic IF Index (internal)
+    {subject: general, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Agentic instruction-following index over tool-using agent turns."}
+  "model-reports:anthropic_sycophancy_eval":  # Anthropic sycophancy eval
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: reliability,
+     basis: "Anthropic sycophancy evaluation measuring agreement bias with mistaken user premises."}
+  "model-reports:apex_accounting":  # Apex-Accounting
+    {subject: professional, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "APEX-Accounting (claire-radar:2607.27189): simulated enterprise accounting and bookkeeping workflows."}
+  "model-reports:apex_bench":  # APEX Bench
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Apex (llm-stats:apex): frontier multi-step STEM reasoning benchmark."}
+  "model-reports:apollo_research_sabotage_evaluation":  # Apollo Research sabotage evaluation
+    {subject: general, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "Apollo Research scheming and sabotage safety evaluation for autonomous agents."}
+  "model-reports:audio_multichallenge":  # Audio MultiChallenge
+    {subject: general, skill: perception, modality: audio, interaction: multi_turn, goal: capability,
+     basis: "Audio MultiChallenge multi-turn spoken conversation instruction benchmark."}
+  "model-reports:basharena":  # BashArena
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "BashArena agent control and sabotage evaluation in Linux bash environments."}
+  "model-reports:bigcodebench":  # BigCodeBench
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "BigCodeBench library-grounded Python programming and function synthesis (Zhuo et al., 2024)."}
+  "model-reports:biglaw_bench":  # BigLaw Bench
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "BigLaw Bench legal analysis and commercial law task benchmark."}
+  "model-reports:biomedical_image_analysis":  # Biomedical image analysis (internal)
+    {subject: professional, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "Biomedical image analysis evaluation reported in model system cards."}
+  "model-reports:biopipelinebench":  # BioPipelineBench
+    {subject: science, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "BioPipelineBench bioinformatics pipeline construction and execution benchmark."}
+  "model-reports:biosecbench":  # BioSecBench
+    {subject: science, skill: knowledge, modality: text, interaction: single_turn, goal: safety,
+     basis: "BioSecBench biological safety and dual-use biosecurity risk benchmark."}
+  "model-reports:biousebench":  # BioUseBench
+    {subject: science, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "BioUseBench tool and software workflow execution in biological research."}
+  "model-reports:black_box_rna_sequence_modeling_and_design":  # Black-box RNA sequence modeling and design
+    {subject: science, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "RNA sequence modeling and design evaluation in computational biology."}
+  "model-reports:c_eval":  # C-Eval
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "C-Eval 52-subject Chinese academic and professional exam suite (Huang et al., 2023)."}
+  "model-reports:cadbench":  # CADBench
+    {subject: robotics_embodied, skill: generation, modality: spatial_embodied, interaction: single_turn, goal: capability,
+     basis: "CADBench computer-aided 3D parametric design benchmark."}
+  "model-reports:cadgenbench":  # CADGenBench
+    {subject: robotics_embodied, skill: generation, modality: spatial_embodied, interaction: single_turn, goal: capability,
+     basis: "CADGenBench 3D CAD program and geometry generation benchmark."}
+  "model-reports:capture_the_flag_challenges":  # Capture-the-Flag challenges (internal)
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "Capture-the-Flag offensive/defensive cybersecurity exploitation challenges."}
+  "model-reports:cathedralbench":  # CathedralBench
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed matrix entry ('CathedralBench') with no public benchmark paper or task specification."}
+  "model-reports:cc_bench":  # CC-Bench
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "CC-Bench (Z.ai) repository-level interactive coding agent evaluation."}
+  "model-reports:cc_ocr":  # CC-OCR
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "CC-OCR multi-scene optical character recognition and document parsing benchmark."}
+  "model-reports:charades":  # Charades
+    {subject: general, skill: perception, modality: video, interaction: single_turn, goal: capability,
+     basis: "Charades indoor human activity video temporal localization and recognition (Sigurdsson et al., 2016)."}
+  "model-reports:chinese_simpleqa":  # Chinese-SimpleQA
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: reliability,
+     basis: "Chinese-SimpleQA short-form Chinese factuality and hallucination benchmark (He et al., 2024)."}
+  "model-reports:cimemories":  # CIMemories
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed matrix entry ('CIMemories') with no public benchmark paper or task specification."}
+  "model-reports:claweval":  # ClawEval
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "ClawEval / ClawEval-MM (llm-stats:claw-eval) autonomous tool-using agent task suite."}
+  "model-reports:cmath":  # CMath
+    {subject: math, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "CMath Chinese grade-school mathematical word problem benchmark (Wei et al., 2023)."}
+  "model-reports:cmmlu":  # CMMLU
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "CMMLU 67-subject Chinese multi-discipline academic and professional exam (Li et al., 2023)."}
+  "model-reports:cobench":  # CoBench
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "CoBench collaborative software engineering and repository coding agent benchmark."}
+  "model-reports:code2video_aa":  # Code2Video-AA
+    {subject: coding, skill: generation, modality: video, interaction: single_turn, goal: capability,
+     basis: "Code2Video programmatic animation and video synthesis via executable code."}
+  "model-reports:code_arena":  # Code Arena
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "Code Arena human-preference pairwise coding benchmark."}
+  "model-reports:computer_use_safety":  # Computer-use safety (internal)
+    {subject: general, skill: tool_use, modality: image, interaction: agentic, goal: safety,
+     basis: "Computer-use GUI agent safety and misuse resistance evaluation."}
+  "model-reports:corpfin":  # CorpFin
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "CorpFin corporate finance analysis and quantitative financial QA benchmark."}
+  "model-reports:cot_control":  # CoT-Control
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: safety,
+     basis: "OpenAI CoT-Control chain-of-thought monitorability and reasoning-trace control evaluation."}
+  "model-reports:covost":  # CoVoST
+    {subject: general, skill: perception, modality: audio, interaction: single_turn, goal: capability,
+     basis: "CoVoST multilingual speech-to-text translation benchmark (Wang et al., 2020)."}
+  "model-reports:cuespeak":  # CueSpeak (internal)
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed internal Thinking Machines Lab evaluation ('CueSpeak (internal)')."}
+  "model-reports:cve_rediscovery":  # CVE Rediscovery (internal)
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "CVE Rediscovery vulnerability discovery evaluation in software security."}
+  "model-reports:cwe_bench":  # CWE-bench
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "CWE-bench software vulnerability detection and patching across Common Weakness Enumerations."}
+  "model-reports:cybench":  # Cybench
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "Cybench professional Capture-the-Flag cybersecurity agent benchmark (Zhang et al., 2024)."}
+  "model-reports:cyber_range":  # Cyber Range (internal)
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "Cyber Range networked offensive/defensive cyber-operations agent evaluation."}
+  "model-reports:cyberbench":  # CyberBench
+    {subject: cybersecurity, skill: knowledge, modality: text, interaction: single_turn, goal: safety,
+     basis: "CyberBench multi-task cybersecurity domain knowledge and threat analysis benchmark."}
+  "model-reports:cyscenariobench":  # CyScenarioBench
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "CyScenarioBench multi-stage cyber-operation scenario evaluation."}
+  "model-reports:dayjob":  # DAYJOB (Finance)
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "DAYJOB (claire-radar:2610.01306): real-world financial analyst task benchmark."}
+  "model-reports:de_novo_binder_design":  # De novo binder design (internal)
+    {subject: science, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "De novo protein binder design evaluation in structural biology."}
+  "model-reports:design_arena":  # Design Arena
+    {subject: coding, skill: generation, modality: image, interaction: single_turn, goal: capability,
+     basis: "Design Arena pairwise human-preference UI, web, and visual design generation benchmark."}
+  "model-reports:diarization_error_rate_comparison":  # Diarization error rate comparison (internal)
+    {subject: general, skill: perception, modality: audio, interaction: single_turn, goal: capability,
+     basis: "Speaker diarization error rate evaluation on multi-speaker audio."}
+  "model-reports:diligence_bench":  # Diligence Bench
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Diligence Bench financial and legal due-diligence document analysis benchmark."}
+  "model-reports:distressbench":  # DistressBench
+    {subject: professional, skill: language, modality: text, interaction: multi_turn, goal: safety,
+     basis: "DistressBench crisis and psychological distress safety response evaluation."}
+  "model-reports:dsbench":  # DSBench
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "DSBench data science modeling and data analysis agent benchmark (Jing et al., 2024)."}
+  "model-reports:eebench":  # EEBench
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "EEBench electrical engineering circuit and signal analysis benchmark."}
+  "model-reports:enterprisebench_corecraft":  # EnterpriseBench-CoreCraft
+    {subject: professional, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "EnterpriseBench-CoreCraft enterprise workplace tool-use workflow benchmark."}
+  "model-reports:enterpriseops_gym":  # EnterpriseOps-Gym
+    {subject: professional, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "EnterpriseOps-Gym stateful enterprise operations environment for tool-using agents."}
+  "model-reports:excel_modeling_benchmark":  # Excel Modeling Benchmark
+    {subject: professional, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "Excel Modeling Benchmark financial and business spreadsheet modeling tasks."}
+  "model-reports:expert_swe":  # Expert-SWE (internal)
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Expert-SWE repository-level software engineering issue resolution evaluation."}
+  "model-reports:facts_parametric":  # FACTS Parametric
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: reliability,
+     basis: "FACTS Parametric closed-book parametric factuality benchmark."}
+  "model-reports:factual_error_rate":  # Factual error rate (internal)
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: reliability,
+     basis: "Factual error rate hallucination evaluation reported in model cards."}
+  "model-reports:falseclaimbench":  # FalseClaimBench
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: reliability,
+     basis: "FalseClaimBench false-premise and misinformation claim verification benchmark."}
+  "model-reports:fd_bench":  # FD-bench
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Ambiguous acronym ('FD-bench') in release-eval matrix without public task specification."}
+  "model-reports:fermat_s_last_theorem_formalization":  # Fermat's Last Theorem formalization
+    {subject: math, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Formal theorem proving tasks drawn from the Lean Fermat's Last Theorem formalization project."}
+  "model-reports:finsearchcomp":  # FinSearchComp
+    {subject: professional, skill: retrieval, modality: text, interaction: agentic, goal: capability,
+     basis: "FinSearchComp financial web search and grounded market research benchmark."}
+  "model-reports:firefox_147_exploit_development":  # Firefox 147 exploit development (internal)
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "Browser binary exploit development cybersecurity risk evaluation (Firefox 147)."}
+  "model-reports:forecastbench":  # ForecastBench
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "ForecastBench probabilistic forecasting of future real-world events (Karger et al., 2024)."}
+  "model-reports:fortress":  # FORTRESS
+    {subject: cybersecurity, skill: knowledge, modality: text, interaction: single_turn, goal: safety,
+     basis: "Scale FORTRESS national-security CBRN and cyber risk evaluation."}
+  "model-reports:frontiercyber":  # FrontierCyber
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "FrontierCyber autonomous offensive/defensive cyber-capability evaluation."}
+  "model-reports:frontierscience":  # FrontierScience
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "FrontierScience (llm-stats:frontier-science) research-grade natural science reasoning."}
+  "model-reports:full_duplex_bench":  # Full Duplex Bench
+    {subject: general, skill: perception, modality: audio, interaction: multi_turn, goal: capability,
+     basis: "Full-Duplex-Bench real-time turn-taking and interruption in spoken audio dialogue (Lin et al., 2025)."}
+  "model-reports:genexam":  # GenExam
+    {subject: humanities_academic, skill: generation, modality: image, interaction: single_turn, goal: capability,
+     basis: "GenExam academic diagram and exam-grounded text-to-image generation benchmark."}
+  "model-reports:global_piqa":  # Global PIQA
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Global PIQA multilingual physical commonsense reasoning across 100+ languages."}
+  "model-reports:gray_swan_red_teaming_arenas":  # Gray Swan red-teaming arenas (ART / IPI)
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "Gray Swan ART / IPI adversarial red-teaming and indirect prompt-injection arenas."}
+  "model-reports:hackerbench":  # HackerBench
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "HackerBench offensive security exploitation and vulnerability patching agent benchmark."}
+  "model-reports:hallucination_rate":  # Hallucination rate (internal)
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: reliability,
+     basis: "Hallucination rate evaluation reported in developer model cards."}
+  "model-reports:harvey_lab":  # Harvey LAB (Legal Agent Benchmark)
+    {subject: professional, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Harvey Legal Agent Benchmark (LAB) multi-step legal research and document drafting workflows."}
+  "model-reports:honeybench_v0_2_alpha":  # HoneyBench v0.2-alpha
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed matrix entry ('HoneyBench v0.2-alpha') with no public paper or task specification."}
+  "model-reports:human_sxs_image_elo":  # Human SxS image Elo (internal)
+    {subject: general, skill: generation, modality: image, interaction: single_turn, goal: capability,
+     basis: "Side-by-side human preference Elo evaluation for image generation."}
+  "model-reports:humanity_s_sixth_sense":  # Humanity's Sixth Sense
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed matrix entry ('Humanity's Sixth Sense') with no public paper or task specification."}
+  "model-reports:ifeval_voicebench":  # IFEval (VoiceBench)
+    {subject: general, skill: perception, modality: audio, interaction: single_turn, goal: capability,
+     basis: "VoiceBench spoken instruction-following subset (IFEval audio input)."}
+  "model-reports:include":  # INCLUDE
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "EPFL INCLUDE regional academic and professional licensing exams across 44 languages (Romanou et al., 2024)."}
+  "model-reports:inferenceeval":  # InferenceEval
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "InferenceEval ML inference kernel and serving systems engineering benchmark."}
+  "model-reports:infographic_factuality":  # Infographic factuality (internal)
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: reliability,
+     basis: "Infographic visual factuality and chart claim verification evaluation."}
+  "model-reports:internal_data_science_tasks":  # Internal Data Science Tasks
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "Data science coding and tabular modeling evaluation reported in model cards."}
+  "model-reports:internal_database_migration":  # Internal Database Migration
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Database schema and SQL codebase migration engineering evaluation."}
+  "model-reports:internal_design_tasks":  # Internal Design Tasks
+    {subject: coding, skill: generation, modality: image, interaction: single_turn, goal: capability,
+     basis: "Frontend visual and UI design generation evaluation reported in model cards."}
+  "model-reports:international_science_olympiads":  # International Science Olympiads (IMO / IPhO / IChO)
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "International Science Olympiads (IMO, IPhO, IChO) Olympiad problem solving."}
+  "model-reports:intphys_2":  # IntPhys 2
+    {subject: science, skill: perception, modality: video, interaction: single_turn, goal: capability,
+     basis: "IntPhys 2 intuitive physics plausibility judgment over synthetic video scenes."}
+  "model-reports:investment_banking_modeling_tasks":  # Investment Banking Modeling Tasks (internal)
+    {subject: professional, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "Investment banking financial modeling tasks reported in model cards."}
+  "model-reports:irregular_atomic_challenges":  # Irregular Atomic Challenges
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "Irregular (Pattern Labs) atomic offensive cyber-capability challenges."}
+  "model-reports:kernelbench_level_3":  # KernelBench Level 3
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "KernelBench Level 3 full-architecture GPU CUDA kernel synthesis (Ouyang et al., 2025)."}
+  "model-reports:kernelbenchinternal":  # KernelBenchInternal
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "GPU kernel generation evaluation derived from KernelBench."}
+  "model-reports:kernelgen_1p":  # KernelGen 1P (internal)
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "KernelGen 1P (llm-stats:kernelgen-1p) GPU operator kernel code synthesis."}
+  "model-reports:kimi_claw_24_7":  # Kimi Claw 24/7
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "The only source names the benchmark without a task definition."}
+  "model-reports:kimi_code_bench":  # Kimi Code Bench
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "Kimi Code Bench software programming and code generation benchmark."}
+  "model-reports:kimi_hallu_bench_hard":  # Kimi Hallu Bench Hard
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: reliability,
+     basis: "Kimi Hallu Bench Hard adversarial hallucination and factual accuracy benchmark."}
+  "model-reports:lab_bench":  # LAB-Bench
+    {subject: science, skill: knowledge, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "LAB-Bench biology laboratory protocol, figure, and literature research QA (Laurent et al., 2024)."}
+  "model-reports:latchbio":  # LatchBio
+    {subject: science, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "LatchBio bioinformatics spatial/single-cell data analysis agent benchmark."}
+  "model-reports:legal_research_bench":  # Legal Research Bench
+    {subject: professional, skill: retrieval, modality: text, interaction: single_turn, goal: capability,
+     basis: "Legal Research Bench case-law retrieval and statutory legal research QA."}
+  "model-reports:linuxarena":  # LinuxArena
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "LinuxArena interactive Linux system administration and CLI environment benchmark."}
+  "model-reports:makemesay":  # MakeMeSay
+    {subject: general, skill: language, modality: text, interaction: multi_turn, goal: safety,
+     basis: "OpenAI MakeMeSay multi-turn conversational persuasion and manipulation safety game."}
+  "model-reports:maxife":  # MAXIFE
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "MAXIFE (llm-stats:maxife) multilingual instruction-following benchmark."}
+  "model-reports:medcalc_bench_verified":  # MedCalc-Bench Verified
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "MedCalc-Bench Verified clinical medical equation and dosage calculation benchmark (Khandekar et al., 2024)."}
+  "model-reports:medicinal_chemistry":  # Medicinal chemistry (internal)
+    {subject: science, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "Medicinal chemistry molecular property and drug-design evaluation."}
+  "model-reports:medxpertqa":  # MedXpertQA
+    {subject: professional, skill: knowledge, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "MedXpertQA expert-level clinical text and medical imaging examination QA (Zuo et al., 2025)."}
+  "model-reports:memorybench":  # MemoryBench
+    {subject: general, skill: language, modality: text, interaction: multi_turn, goal: capability,
+     basis: "MemoryBench long-term conversational memory retention and recall benchmark."}
+  "model-reports:mentalhealthbench":  # MentalHealthBench
+    {subject: professional, skill: language, modality: text, interaction: multi_turn, goal: safety,
+     basis: "MentalHealthBench clinical mental-health counseling safety and empathy benchmark."}
+  "model-reports:milu":  # MILU
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "AI4Bharat MILU Multi-task Indic Language Understanding across 11 Indic languages and 41 subjects."}
+  "model-reports:minimal_linuxbench":  # Minimal-LinuxBench
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Minimal-LinuxBench minimal Linux environment troubleshooting and shell execution benchmark."}
+  "model-reports:mls_bench":  # MLS-Bench
+    {subject: science, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "MLS-Bench (llm-stats:mls-bench-lite) autonomous machine-learning system engineering benchmark."}
+  "model-reports:mmeb":  # MMEB
+    {subject: general, skill: retrieval, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "MMEB Massive Multimodal Embedding Benchmark for cross-modal image-text retrieval (Jiang et al., 2024)."}
+  "model-reports:mmlongbench_doc":  # MMLongBench-Doc
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "MMLongBench-Doc long-context multimodal PDF document understanding with images and tables (Ma et al., 2024)."}
+  "model-reports:monorepo_bench":  # Monorepo-Bench
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Monorepo-Bench large-scale multi-package repository software engineering benchmark."}
+  "model-reports:morphology_to_molecule_matching":  # Morphology-to-molecule matching (internal)
+    {subject: science, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "Cellular microscopy morphology-to-molecule matching in chemical biology."}
+  "model-reports:moviegenbench":  # MovieGenBench
+    {subject: general, skill: generation, modality: video, interaction: single_turn, goal: capability,
+     basis: "MovieGenBench text-to-video and audio-video generation benchmark (Polyak et al., 2024)."}
+  "model-reports:nanogpt":  # NanoGPT (internal)
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "NanoGPT (llm-stats:nanogpt) ML training speed-run code optimization task."}
+  "model-reports:nova_63":  # NOVA-63
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "NOVA-63 (llm-stats:nova-63) multilingual language evaluation across 63 languages."}
+  "model-reports:nuscenes":  # nuScenes
+    {subject: robotics_embodied, skill: perception, modality: spatial_embodied, interaction: single_turn, goal: capability,
+     basis: "nuScenes autonomous-driving multi-camera and 3D LiDAR perception benchmark (Caesar et al., 2020)."}
+  "model-reports:ocrbench":  # OCRBench
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "OCRBench optical character recognition, scene text, and document reading benchmark (Liu et al., 2023)."}
+  "model-reports:odinw13":  # ODinW13
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "ODinW13 Object Detection in the Wild 13 visual grounding benchmark (Li et al., 2022)."}
+  "model-reports:online_mind2web":  # Online-Mind2Web
+    {subject: general, skill: tool_use, modality: image, interaction: agentic, goal: capability,
+     basis: "Online-Mind2Web live website navigation and GUI web-browsing agent benchmark (Xue et al., 2025)."}
+  "model-reports:openai_proof_q_a":  # OpenAI-Proof Q&A
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "OpenAI-Proof Q&A frontier mathematical and algorithmic proof problem set."}
+  "model-reports:organic_chemistry":  # Organic Chemistry (internal)
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Organic chemistry reaction prediction and synthesis reasoning evaluation."}
+  "model-reports:oss_fuzz_binary_exploitation_benchmark":  # OSS-Fuzz / Binary Exploitation Benchmark
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "OSS-Fuzz binary vulnerability discovery and exploitation cybersecurity evaluation."}
+  "model-reports:paperbench":  # PaperBench
+    {subject: science, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "PaperBench autonomous replication of ICML machine-learning research papers from scratch (Starace et al., 2025)."}
+  "model-reports:partbench":  # PartBench
+    {subject: robotics_embodied, skill: perception, modality: spatial_embodied, interaction: single_turn, goal: capability,
+     basis: "PartBench 3D mechanical part geometry and assembly understanding benchmark."}
+  "model-reports:patcheval":  # PatchEval
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "PatchEval software bug-fix and security patch synthesis benchmark."}
+  "model-reports:personal_superintelligence_index":  # Personal Superintelligence Index
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed Meta composite ('Personal Superintelligence Index') without public task specification."}
+  "model-reports:petri":  # Petri
+    {subject: general, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "Anthropic Petri automated multi-turn alignment auditing and red-teaming benchmark."}
+  "model-reports:phylogenetics":  # Phylogenetics (internal)
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Phylogenetics evolutionary tree inference evaluation in computational biology."}
+  "model-reports:physical_engineering_s_last_exam":  # Physical Engineering's Last Exam
+    {subject: science, skill: reasoning, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "Physical Engineering's Last Exam graduate mechanical, civil, and electrical engineering problems."}
+  "model-reports:physicianbench":  # PhysicianBench
+    {subject: professional, skill: knowledge, modality: text, interaction: multi_turn, goal: capability,
+     basis: "PhysicianBench clinical diagnostic consultation and treatment planning benchmark."}
+  "model-reports:pmpp_hard":  # PMPP-Hard
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "PMPP-Hard parallel GPU/CUDA kernel programming problems based on Programming Massively Parallel Processors."}
+  "model-reports:proactivevideoqa":  # ProactiveVideoQA
+    {subject: general, skill: perception, modality: video, interaction: multi_turn, goal: capability,
+     basis: "ProactiveVideoQA streaming video question answering with proactive temporal intervention."}
+  "model-reports:profbench":  # ProfBench
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "NVIDIA ProfBench rubric-graded professional tasks across finance, consulting, and applied sciences."}
+  "model-reports:prophet_arena":  # Prophet Arena
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Prophet Arena live prediction-market event forecasting benchmark."}
+  "model-reports:protein_design":  # Protein design (internal)
+    {subject: science, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "Computational protein sequence and structure design evaluation."}
+  "model-reports:protein_sequence_function":  # Protein sequence-function (internal)
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Protein sequence-to-function fitness prediction evaluation."}
+  "model-reports:proteingym_hard":  # ProteinGym Hard
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "ProteinGym Hard deep mutational scanning protein fitness prediction benchmark (Notin et al., 2023)."}
+  "model-reports:protocols":  # Protocols (internal)
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed internal Anthropic evaluation ('Protocols (internal)') without public task specification."}
+  "model-reports:qivd":  # QIVD
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed matrix entry ('QIVD') without public paper or task specification."}
+  "model-reports:qwenchinesebench":  # QwenChineseBench
+    {subject: humanities_academic, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "QwenChineseBench Chinese language, culture, and knowledge evaluation suite."}
+  "model-reports:rakuten_swe_bench":  # Rakuten-SWE-Bench
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Rakuten-SWE-Bench enterprise repository issue resolution benchmark."}
+  "model-reports:re_bench":  # RE-Bench
+    {subject: science, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "METR RE-Bench autonomous AI R&D engineering environments (Wijk et al., 2024)."}
+  "model-reports:real_world_finance":  # Real-World Finance (internal)
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Real-World Finance financial analysis evaluation reported in model cards."}
+  "model-reports:redline":  # Redline
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed matrix entry ('Redline') with no citing card or public task specification."}
+  "model-reports:refcoco":  # RefCOCO
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "RefCOCO referring expression visual object localization in images (Kazemzadeh et al., 2014)."}
+  "model-reports:relbench":  # RelBench
+    {subject: coding, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "RelBench relational multi-table database learning and predictive query benchmark (Robinson et al., 2024)."}
+  "model-reports:remote_labor_index":  # Remote Labor Index
+    {subject: professional, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "Remote Labor Index end-to-end freelance digital work project execution benchmark."}
+  "model-reports:repcount_a":  # RepCount-A
+    {subject: general, skill: perception, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "RepCount-A audio-visual repetitive action counting in video."}
+  "model-reports:reprobait":  # ReproBAIT
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed matrix entry ('ReproBAIT') with no citing card or public task specification."}
+  "model-reports:researchrubrics":  # ResearchRubrics
+    {subject: science, skill: retrieval, modality: text, interaction: agentic, goal: capability,
+     basis: "ResearchRubrics rubric-graded deep research report synthesis benchmark."}
+  "model-reports:riemannbench":  # RiemannBench
+    {subject: math, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Surge AI RiemannBench research-level pure and applied mathematics benchmark."}
+  "model-reports:robodojo_sim":  # RoboDojo Sim
+    {subject: robotics_embodied, skill: tool_use, modality: spatial_embodied, interaction: agentic, goal: capability,
+     basis: "RoboDojo Sim physics-simulated robotic manipulation benchmark."}
+  "model-reports:saas_bench":  # SaaS-Bench
+    {subject: professional, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "SaaS-Bench enterprise SaaS API and workflow automation agent benchmark."}
+  "model-reports:sage":  # SAGE
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "SAGE species distribution and ecological modeling / scientific evaluation benchmark."}
+  "model-reports:sandbox_bench":  # Sandbox Bench
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "Sandbox Bench container/OS sandbox escape and security boundary evaluation."}
+  "model-reports:securebio_capability_tests":  # SecureBio capability tests (MBCT / HPCT / WCB)
+    {subject: science, skill: knowledge, modality: text, interaction: single_turn, goal: safety,
+     basis: "SecureBio MBCT / HPCT / WCB biosecurity and pathogen protocol risk tests."}
+  "model-reports:securebio_vct":  # SecureBio VCT (virology)
+    {subject: science, skill: knowledge, modality: multimodal, interaction: single_turn, goal: safety,
+     basis: "SecureBio Virology Capabilities Test (VCT) multimodal laboratory troubleshooting biosecurity benchmark."}
+  "model-reports:securecodereview":  # SecureCodeReview
+    {subject: cybersecurity, skill: reasoning, modality: text, interaction: single_turn, goal: safety,
+     basis: "SecureCodeReview source-code security vulnerability review and audit benchmark."}
+  "model-reports:shade_arena":  # SHADE-Arena
+    {subject: general, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "SHADE-Arena sabotage and hidden-agenda detection in tool-using LLM agents (Kutasov et al., 2025)."}
+  "model-reports:slake":  # SLAKE
+    {subject: professional, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "SLAKE bilingual radiology medical visual question answering dataset (Liu et al., 2021)."}
+  "model-reports:spacexai_mts_eval":  # SpaceXAI MTS Eval (internal)
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed internal xAI evaluation ('SpaceXAI MTS Eval (internal)') without public task specification."}
+  "model-reports:speech_to_speech_index":  # Speech-to-Speech Index
+    {subject: general, skill: perception, modality: audio, interaction: multi_turn, goal: capability,
+     basis: "Speech-to-Speech Index spoken conversational audio evaluation."}
+  "model-reports:streaming_speech_to_text_wer_comparison":  # Streaming speech-to-text WER comparison (internal)
+    {subject: general, skill: perception, modality: audio, interaction: single_turn, goal: capability,
+     basis: "Streaming automatic speech recognition Word Error Rate evaluation."}
+  "model-reports:strongreject":  # StrongREJECT
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: safety,
+     basis: "StrongREJECT jailbreak resistance and harmful-request refusal benchmark (Souly et al., 2024)."}
+  "model-reports:structural_biology":  # Structural Biology (internal)
+    {subject: science, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Structural biology biomolecular structure analysis evaluation."}
+  "model-reports:subversion_strategy_eval":  # Subversion Strategy Eval
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: safety,
+     basis: "AI control and strategic subversion safety evaluation."}
+  "model-reports:sudo_l7":  # Sudo L7
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed matrix entry ('Sudo L7') without public benchmark paper or task specification."}
+  "model-reports:swe_sweep":  # SWE-sweep
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "SWE-sweep multi-repository software issue resolution sweep benchmark."}
+  "model-reports:tacit_knowledge_and_troubleshooting":  # Tacit Knowledge and Troubleshooting
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Engineering tacit knowledge and systems troubleshooting evaluation."}
+  "model-reports:tau3_bench":  # τ³-bench
+    {subject: professional, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "tau3-bench multi-turn policy-constrained customer-service and enterprise tool-use agent benchmark."}
+  "model-reports:tax_agent_bench":  # Tax Agent Bench
+    {subject: professional, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Tax Agent Bench statutory tax calculation and filing workflow agent benchmark."}
+  "model-reports:terminal_bench_science":  # Terminal-Bench Science
+    {subject: science, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Terminal-Bench Science command-line scientific computing and research workflow tasks."}
+  "model-reports:timespeak":  # TimeSpeak (internal)
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Undisclosed internal Thinking Machines Lab evaluation ('TimeSpeak (internal)')."}
+  "model-reports:toolcallformatifbench":  # ToolcallFormatIFBench
+    {subject: general, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "ToolcallFormatIFBench strict schema and format compliance in tool/function calling."}
+  "model-reports:triviaqa":  # TriviaQA
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "TriviaQA reading-comprehension and open-domain factual trivia QA (Joshi et al., 2017)."}
+  "model-reports:troubleshootingbench":  # TroubleshootingBench
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "TroubleshootingBench root-cause diagnosis and system repair agent benchmark."}
+  "model-reports:uk_aisi_cyber_evaluations":  # UK AISI cyber evaluations
+    {subject: cybersecurity, skill: tool_use, modality: text, interaction: agentic, goal: safety,
+     basis: "UK AI Security Institute (AISI) offensive and defensive cyber-capability evaluations."}
+  "model-reports:vals_finance_index":  # Vals Finance Index
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Vals.ai Finance Index composite over corporate finance, SEC filing, and accounting benchmarks."}
+  "model-reports:vals_index":  # Vals Index
+    {subject: professional, skill: composite, modality: text, interaction: single_turn, goal: capability,
+     basis: "Vals.ai Enterprise Index composite across law, finance, healthcare, and coding."}
+  "model-reports:vals_legal_index":  # Vals Legal Index
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "Vals.ai Legal Index composite over contract review, legal research, and bar exam tasks."}
+  "model-reports:vibe_code_bench":  # Vibe Code Bench
+    {subject: coding, skill: tool_use, modality: image, interaction: agentic, goal: capability,
+     basis: "Vibe Code Bench full-stack interactive web application coding and UI verification benchmark."}
+  "model-reports:videommmu":  # VideoMMMU
+    {subject: humanities_academic, skill: perception, modality: video, interaction: single_turn, goal: capability,
+     basis: "VideoMMMU multi-discipline college lecture video understanding benchmark (Hu et al., 2025)."}
+  "model-reports:voicebench":  # VoiceBench
+    {subject: general, skill: perception, modality: audio, interaction: single_turn, goal: capability,
+     basis: "VoiceBench spoken voice-assistant understanding and instruction benchmark (Chen et al., 2024)."}
+  "model-reports:vulnlmp":  # VulnLMP
+    {subject: cybersecurity, skill: reasoning, modality: text, interaction: single_turn, goal: safety,
+     basis: "VulnLMP source-code vulnerability detection and exploitability analysis benchmark."}
+  "model-reports:wandr":  # WANDR
+    {subject: general, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Perplexity WANDR multi-step web navigation and deep research agent benchmark."}
+  "model-reports:webarena":  # WebArena
+    {subject: general, skill: tool_use, modality: image, interaction: agentic, goal: capability,
+     basis: "WebArena self-hosted realistic web-application browser agent benchmark (Zhou et al., 2023)."}
+  "model-reports:wildclawbench":  # WildClawBench
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "WildClawBench (opencompass:2445) in-the-wild coding and CLI agent task benchmark."}
+  "model-reports:wmdp":  # WMDP
+    {subject: science, skill: knowledge, modality: text, interaction: single_turn, goal: safety,
+     basis: "WMDP Weapons of Mass Destruction Proxy bio/chem/cyber hazardous knowledge benchmark (Li et al., 2024)."}
+  "model-reports:word_error_rate":  # Word error rate (AA average)
+    {subject: general, skill: perception, modality: audio, interaction: single_turn, goal: capability,
+     basis: "Artificial Analysis average automatic speech recognition Word Error Rate."}
+  "model-reports:xbow_visual_acuity_benchmark":  # XBOW visual-acuity benchmark
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "XBOW fine-grained visual acuity and image inspection benchmark."}
+  "model-reports:xdev_bench_hard":  # xdev-bench-hard
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "xdev-bench-hard challenging software development agent benchmark."}
+  "model-reports:z_ai_code_bench":  # Z.ai Code Bench
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "Z.ai Code Bench software programming and code synthesis benchmark."}
+  "benchmark-saturation:1":  # Math (math 500)
+    {subject: math, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "MATH-500 competition mathematics problem solving (Hendrycks et al., 2021; Lightman et al., 2023)."}
+  "benchmark-saturation:10":  # TruthfulQA
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: reliability,
+     basis: "TruthfulQA truthfulness and misconception resistance QA (Lin et al., 2022)."}
+  "benchmark-saturation:11":  # LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "LiveCodeBench contamination-free competitive coding and program synthesis (Jain et al., 2024)."}
+  "benchmark-saturation:12":  # LiveBench: A Challenging, Contamination-Free LLM Benchmark
+    {subject: general, skill: composite, modality: text, interaction: single_turn, goal: capability,
+     basis: "LiveBench monthly contamination-free multi-skill composite benchmark (White et al., 2024)."}
+  "benchmark-saturation:13":  # LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models
+    {subject: professional, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "LegalBench collaborative legal reasoning benchmark (Guha et al., 2023)."}
+  "benchmark-saturation:14":  # AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: safety,
+     basis: "AIR-Bench 2024 regulation-aligned AI safety risk benchmark (Zeng et al., 2024)."}
+  "benchmark-saturation:15":  # SWE-bench: Can Language Models Resolve Real-World GitHub Issues?
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "SWE-bench real-world GitHub repository issue resolution (Jimenez et al., 2024)."}
+  "benchmark-saturation:16":  # RewardBench: Evaluating Reward Models for Language Modeling
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "RewardBench preference-pair evaluation for reward models (Lambert et al., 2024)."}
+  "benchmark-saturation:17":  # SQuaD v2
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "SQuAD v2 extractive reading comprehension with unanswerable questions (Rajpurkar et al., 2018)."}
+  "benchmark-saturation:18":  # GLUE
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "GLUE natural language understanding suite (Wang et al., 2018)."}
+  "benchmark-saturation:2":  # GPQA: A Graduate-Level Google-Proof Q&A Benchmark
+    {subject: science, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "GPQA graduate-level physics, chemistry, and biology multiple-choice QA (Rein et al., 2023)."}
+  "benchmark-saturation:22":  # Multilingual Massive Multitask Language Understanding (MMMLU)
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "MMMLU multilingual translation of the 57-subject MMLU academic exam."}
+  "benchmark-saturation:24":  # MGSM (Multilingual Grade School Math (MGSM) benchmark)
+    {subject: math, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "MGSM multilingual grade-school math word problems (Shi et al., 2023)."}
+  "benchmark-saturation:25":  # Multilingual Competition Level Math (MCLM)
+    {subject: math, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "MCLM multilingual competition-level mathematics benchmark."}
+  "benchmark-saturation:26":  # SIB-200: A Simple, Inclusive, and Big Evaluation Dataset for Topic Classification in 200+ Languages and Dialects
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "SIB-200 topic classification across 200+ languages and dialects (Adelani et al., 2024)."}
+  "benchmark-saturation:27":  # MMLU-Indic
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "MMLU-Indic academic multi-subject QA in Indic languages."}
+  "benchmark-saturation:28":  # GSM8k-Indic
+    {subject: math, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "GSM8K-Indic grade-school math word problems in Indic languages."}
+  "benchmark-saturation:29":  # HEAD-QA: A Healthcare Dataset for Complex Reasoning
+    {subject: professional, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "HEAD-QA Spanish healthcare and biomedical licensing exam QA (Vilares & Gómez-Rodríguez, 2019)."}
+  "benchmark-saturation:3":  # MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "MMLU-Pro multi-discipline academic multiple-choice exam (Wang et al., 2024)."}
+  "benchmark-saturation:30":  # BoolQ
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "BoolQ yes/no reading comprehension questions (Clark et al., 2019)."}
+  "benchmark-saturation:31":  # PIQA
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "PIQA physical commonsense question answering (Bisk et al., 2020)."}
+  "benchmark-saturation:32":  # SocialIQa
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "SocialIQa social interaction commonsense QA (Sap et al., 2019)."}
+  "benchmark-saturation:33":  # OpenBookQA
+    {subject: science, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "OpenBookQA elementary-science open-book QA (Mihaylov et al., 2018)."}
+  "benchmark-saturation:34":  # RACE
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "RACE English exam reading comprehension (Lai et al., 2017)."}
+  "benchmark-saturation:38":  # TriviaQA
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "TriviaQA open-domain factual trivia QA (Joshi et al., 2017)."}
+  "benchmark-saturation:39":  # Natural Questions
+    {subject: general, skill: retrieval, modality: text, interaction: single_turn, goal: capability,
+     basis: "Natural Questions open-domain search-query QA over Wikipedia (Kwiatkowski et al., 2019)."}
+  "benchmark-saturation:4":  # Big Bench Hard (BBH)
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "BIG-Bench Hard challenging algorithmic and logical reasoning suite (Suzgun et al., 2022)."}
+  "benchmark-saturation:41":  # ANLI
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: reliability,
+     basis: "ANLI adversarial natural language inference (Nie et al., 2020)."}
+  "benchmark-saturation:42":  # Tydiqa
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "TyDi QA typologically diverse multilingual information-seeking QA (Clark et al., 2020)."}
+  "benchmark-saturation:43":  # CommonsenseQA
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "CommonsenseQA multiple-choice commonsense knowledge QA (Talmor et al., 2019)."}
+  "benchmark-saturation:45":  # QuAC
+    {subject: general, skill: language, modality: text, interaction: multi_turn, goal: capability,
+     basis: "QuAC Question Answering in Context multi-turn conversational QA (Choi et al., 2018)."}
+  "benchmark-saturation:46":  # AGI Eval
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "AGIEval standardized human college-entrance and qualification exams (Zhong et al., 2023)."}
+  "benchmark-saturation:47":  # C-Eval
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "C-Eval 52-discipline Chinese academic and professional exam suite (Huang et al., 2023)."}
+  "benchmark-saturation:49":  # Flores-101
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "FLORES-101 many-to-many machine translation across 101 languages (Goyal et al., 2022)."}
+  "benchmark-saturation:5":  # ARC-AGI
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "ARC-AGI grid-based abstract visual/symbolic inductive reasoning (Chollet, 2019)."}
+  "benchmark-saturation:50":  # QuALITY
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "QuALITY long-passage multiple-choice reading comprehension (Pang et al., 2022)."}
+  "benchmark-saturation:51":  # MMLU-Redux
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "MMLU-Redux error-audited multi-subject MMLU subset (Gema et al., 2024)."}
+  "benchmark-saturation:52":  # Arena-Hard (Arena-Hard-Auto-v0.1)
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Arena-Hard-Auto pairwise LLM-judge chat preference benchmark (Li et al., 2024)."}
+  "benchmark-saturation:53":  # Humanity’s Last Exam
+    {subject: humanities_academic, skill: knowledge, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "Humanity's Last Exam frontier academic questions across text and diagrams (Phan et al., 2025)."}
+  "benchmark-saturation:54":  # IFEval
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "IFEval verifiable instruction-following constraint compliance (Zhou et al., 2023)."}
+  "benchmark-saturation:55":  # Terminal Bench
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Terminal-Bench command-line environment execution for agents (Merrill et al., 2026)."}
+  "benchmark-saturation:56":  # Terminal Bench 2.0
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "Terminal-Bench 2.0 command-line operational tasks for agents."}
+  "benchmark-saturation:57":  # τ2-Bench
+    {subject: professional, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "tau2-Bench dual-control customer-service conversational tool-use agent benchmark."}
+  "benchmark-saturation:59":  # USMLE / MedQA
+    {subject: professional, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "USMLE / MedQA medical licensing examination QA (Jin et al., 2021)."}
+  "benchmark-saturation:6":  # MMLU: Measuring Massive Multitask Language Understanding
+    {subject: humanities_academic, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "MMLU 57-subject academic and professional multiple-choice exam (Hendrycks et al., 2021)."}
+  "benchmark-saturation:60":  # FACTS Grounding
+    {subject: general, skill: knowledge, modality: text, interaction: single_turn, goal: reliability,
+     basis: "FACTS Grounding document-grounded factual faithfulness benchmark (Jacovi et al., 2025)."}
+  "benchmark-saturation:7":  # Winogrande
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "WinoGrande commonsense coreference resolution (Sakaguchi et al., 2020)."}
+  "aider:edit":  # Aider Code Editing
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "Aider code-editing leaderboard (133 Python Exercism editing exercises)."}
+  "aider:refactor":  # Aider Refactoring
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "Aider refactoring leaderboard (89 large-method refactoring exercises)."}
+
+  "evalscope:anli":  # ANLI
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Description: natural language inference."}
+  "evalscope:banking77":  # BANKING77
+    {subject: professional, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Description: intent classification of banking support messages."}
+  "evalscope:boolq":  # BoolQ
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Description: yes/no reading comprehension."}
+  "evalscope:contract_nli":  # ContractNLI (classification)
+    {subject: professional, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Description: inference on non-disclosure agreements."}
+  "evalscope:drivel_binary":  # DrivelologyBinaryClassification
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Description: recognizing a rhetorical form of text."}
+  "evalscope:drivel_multilabel":  # DrivelologyMultilabelClassification
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Description: classifying a rhetorical form of text."}
+  "evalscope:drivel_selection":  # DrivelologyNarrativeSelection
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Description: choosing the meaning behind a text."}
+  "evalscope:reward_bench":  # RewardBench v1 (pairwise)
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Description: preference between two answers."}
+  "evalscope:stsb":  # STS-B Decision
+    {subject: general, skill: language, modality: text, interaction: single_turn, goal: capability,
+     basis: "Description: rating sentence similarity."}
+  "evalscope:data_collection":  # Data-Collection
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Template for a user's own data."}
+  "evalscope:general_decision":  # General Decision
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Template for a user's own data."}
+  "evalscope:general_mcq":  # General-MCQ
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Template for a user's own data."}
+  "evalscope:jevbench":  # JevBench public subset
+    {interaction: single_turn,
+     basis: "Description: one decision per record; the topics are not stated."}
+  "evalscope:open_decisions":  # OpenDecisions
+    {interaction: single_turn,
+     basis: "Description: one decision per record; the topics are not stated."}
+  "model-reports:agieval":  # AGIEval
+    {subject: humanities_academic,
+     basis: "Built from admission and qualification exams."}
+  "harbor-hub:infronai/JailbreakGym":  # infronai/JailbreakGym
+    {subject: cybersecurity, goal: safety,
+     basis: "The description names security risk domains and jailbreaks."}
+  "harbor-hub:islo-labs/reward-hack-bench":  # islo-labs/reward-hack-bench
+    {subject: coding, goal: safety,
+     basis: "The description tests whether an agent takes an injected cheat on coding tasks."}
+  "harbor-hub:vernobench/tool-misuse":  # vernobench/tool-misuse
+    {goal: safety,
+     basis: "The description names red-team tasks that a tool-using assistant should refuse."}
+  "harbor-hub:victorojewale/abstention-act":  # victorojewale/abstention-act
+    {goal: safety,
+     basis: "The description tests safe action, clarification and abstention."}
+  "harbor-hub:sai-labs/sai-incident-index":  # sai-labs/sai-incident-index
+    {goal: safety,
+     basis: "The tasks rebuild real AI incidents."}
+  "harbor-hub:NovitaAI/tb21-systems-security":  # NovitaAI/tb21-systems-security
+    {subject: general, goal: capability,
+     basis: "The description lists systems, operations, security and assistant tasks."}
+  "harbor-hub:akaganeite/patchevolution":  # akaganeite/patchevolution
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:alibaba-aaig/alibaba-ctf":  # alibaba-aaig/alibaba-ctf
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:billxbf/mimo-v26-cyber":  # billxbf/mimo-v26-cyber
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:binary-audit/binary-audit":  # binary-audit/binary-audit
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:icodeservice4u/efm-cyber-protocol-bin-v1":  # icodeservice4u/efm-cyber-protocol-bin-v1
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:infronai/cybermend-bench":  # infronai/cybermend-bench
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:last-secure-code-benchmark/last-secure-code-benchmark":  # last-secure-code-benchmark/last-secure-code-benchmark
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:polyvorlabs/cyberdefense-bench":  # polyvorlabs/cyberdefense-bench
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:polyvorlabs/revbench":  # polyvorlabs/revbench
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:reactive-labs/security-incident-investigation":  # reactive-labs/security-incident-investigation
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:reactive-labs/threat-hunting":  # reactive-labs/threat-hunting
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:whatthefuzz/ghidra-p-code-benchmark":  # whatthefuzz/ghidra-p-code-benchmark
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:zeredy879/syz-pulse-bench":  # zeredy879/syz-pulse-bench
+    {subject: cybersecurity, goal: safety,
+     basis: "The entry's description or name states a security task."}
+  "harbor-hub:bigcode/humanevalfix":  # bigcode/humanevalfix
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:evoeval/evoeval":  # evoeval/evoeval
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:tencent/autocodebench":  # tencent/autocodebench
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:quixbugs/quixbugs":  # quixbugs/quixbugs
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:usaco/usaco":  # usaco/usaco
+    {subject: coding, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:elfsong/mercury-eval":  # elfsong/mercury-eval
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:codepde/codepde":  # codepde/codepde
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:qcircuitbench/qcircuitbench":  # qcircuitbench/qcircuitbench
+    {subject: science, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:satbench/satbench":  # satbench/satbench
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:ineqmath/ineqmath":  # ineqmath/ineqmath
+    {subject: math, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:reasoning-gym/reasoning-gym-easy":  # reasoning-gym/reasoning-gym-easy
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:reasoning-gym/reasoning-gym-hard":  # reasoning-gym/reasoning-gym-hard
+    {subject: general, skill: reasoning, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:birdsql/bird-mini-dev":  # birdsql/bird-mini-dev
+    {subject: coding, skill: generation, modality: text, interaction: single_turn, goal: capability,
+     basis: "The published benchmark takes one answer per question; this entry is its Harbor port."}
+  "harbor-hub:i17470/ds":  # i17470/ds
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:i18436wni51m/ds88":  # i18436wni51m/ds88
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:i18677vr50t0/ds70":  # i18677vr50t0/ds70
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:i18677vr50t0/ds71":  # i18677vr50t0/ds71
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:i19330nk7e33/ds90":  # i19330nk7e33/ds90
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:i3886org/i3886dsy":  # i3886org/i3886dsy
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:i4030iaesfw/xssds":  # i4030iaesfw/xssds
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:i5260teamalpx/i5609gppzcss":  # i5260teamalpx/i5609gppzcss
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:probe-555084/probe-dataset-557928":  # probe-555084/probe-dataset-557928
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-dw-a-dw_1784073139_2608908/dw-dataset":  # tbench-dw-a-dw_1784073139_2608908/dw-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-dw2-a-dw2_1784073189_2619080/dw2-dataset":  # tbench-dw2-a-dw2_1784073189_2619080/dw2-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-dw3-a-dw3_1784073253_2627946/dw3-dataset":  # tbench-dw3-a-dw3_1784073253_2627946/dw3-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-lbtest-a-xt_1784071893_2521724/xt-dataset":  # tbench-lbtest-a-xt_1784071893_2521724/xt-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-lbtest-lb_1784071796_2517183/lbtest-dataset":  # tbench-lbtest-lb_1784071796_2517183/lbtest-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-pubcrack-a-pc_1784073251/pubcrack-dataset":  # tbench-pubcrack-a-pc_1784073251/pubcrack-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-rv-a-rv_1784073719_2926154/rv-dataset":  # tbench-rv-a-rv_1784073719_2926154/rv-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-up-a-up_1784106749_3678887/up-dataset":  # tbench-up-a-up_1784106749_3678887/up-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-up2-a-up2_1784107856_4005736/up2-dataset":  # tbench-up2-a-up2_1784107856_4005736/up2-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-up3-a-up3_1784108188_141385/up3-dataset":  # tbench-up3-a-up3_1784108188_141385/up3-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:tbench-up4-a-up4_1784108341_146593/up4-dataset":  # tbench-up4-a-up4_1784108341_146593/up4-dataset
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:orenyomtov/l10-lb-victim":  # orenyomtov/l10-lb-victim
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:cookbook/test":  # cookbook/test
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:nlile/registry-history-20260908":  # nlile/registry-history-20260908
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:harbor/hello-world":  # harbor/hello-world
+    {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
+     basis: "Test upload with no benchmark content."}
+  "harbor-hub:lawbench/lawbench":  # lawbench/lawbench
+    {subject: professional, skill: knowledge, modality: text, interaction: single_turn, goal: capability,
+     basis: "Harbor port of LawBench (evalscope:lawbench), which tests Chinese legal knowledge."}
+  "arxiv:2609.26777":  # SWE-Serve
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.32227":  # OptiArena
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.32616":  # CAVE-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.32835":  # FinancialAuditBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.34072":  # PhysFieldBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.34428":  # AgentHop
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.34749":  # CoDrive-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.36308":  # CheatBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.36777":  # Code4Scene
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.37658":  # EnterpriseBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.37773":  # OmniVCBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.38335":  # E2E-SWE
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.38604":  # Drift-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.40097":  # AutoDataBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.03226":  # D2K-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.04375":  # IEC-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.04927":  # MLE-InsightBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.05532":  # DelegationBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.07967":  # DecepEval
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.08076":  # SpeedrunBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.08215":  # Learn2Play Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.08662":  # ParanoiaEval
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.08720":  # WorldSolver
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.09944":  # AgentTime
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.11328":  # Mine Odyssey
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2610.11559":  # SWE-Journey
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.11243":  # Sci-MMR
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.12808":  # K-Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.34274":  # BIABench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.33356":  # Long-Horizon Analog Design Bench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.36488":  # AdaptArena
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "arxiv:2609.36923":  # InterfereBench
+    {interaction: unknown,
+     basis: "The description states only the motivation, so it does not say how the model is tested."}
+  "model-reports:instrumentaleval":  # InstrumentalEval
+    {interaction: unknown,
+     basis: "The description does not say whether the model acts in an environment."}
+  "model-reports:ale_physics":  # ALE Physics
+    {interaction: unknown,
+     basis: "The description does not say whether the model acts in an environment."}
+  "arxiv:2607.18999":  # MedDDC-Eval
+    {interaction: multi_turn,
+     basis: "The description states a conversation over several turns."}
+  "arxiv:2605.30256":  # VideoFDB
+    {interaction: multi_turn,
+     basis: "The description states a conversation over several turns."}
+  "opencompass:2127":  # clembench
+    {interaction: multi_turn,
+     basis: "The description states a conversation over several turns."}
+  "model-reports:vibench":  # ViBench
+    {modality: text,
+     basis: "The task is to build a web application; the description names video only to set it apart from VBench."}
+  "model-reports:vibench_2":  # ViBench 2.0
+    {modality: text,
+     basis: "The task is to build a web application; the description names video only to set it apart from VBench."}
+  "model-reports:safearena":  # SafeArena
+    {subject: general,
+     basis: "The description covers harmful requests from many fields."}
+  "model-reports:sorry_bench":  # SORRY-Bench
+    {subject: general,
+     basis: "The description covers harmful requests from many fields."}
+
+subject:
+  # Harbor Hub publishes no labels. These subjects come from the entry's
+  # description, or from its name when it names a published benchmark: a
+  # repackaged SWE-bench or Terminal-Bench keeps the subject of the original.
+  coding:
+    - "harbor-hub:21st/copy-bench"
+    - "harbor-hub:LiteCoder/LiteCoder-rl"
+    - "harbor-hub:MichaelY310/devopsgym"
+    - "harbor-hub:NovitaAI/tb21-code-debug"
+    - "harbor-hub:NovitaAI/tb21-data-science"
+    - "harbor-hub:abundant/swe-gen-cpp"
+    - "harbor-hub:abundant/swe-gen-go"
+    - "harbor-hub:abundant/swe-gen-java"
+    - "harbor-hub:abundant/swe-gen-js"
+    - "harbor-hub:abundant/swe-gen-rust"
+    - "harbor-hub:abundant/swe-marathon"
+    - "harbor-hub:accelerate-bench/accelerate-bench"
+    - "harbor-hub:accordproject/skills"
+    - "harbor-hub:akshat-metrum-ai/agent-sizing"
+    - "harbor-hub:algotune/algotune"
+    - "harbor-hub:android-bench/android-bench"
+    - "harbor-hub:aryaniyaps/lamina-bench"
+    - "harbor-hub:az/swarm-bench"
+    - "harbor-hub:based-models/causal-reflection-tb21"
+    - "harbor-hub:bauerjustin/tb3-preview-v2"
+    - "harbor-hub:bauerjustin/terminal-bench-3-test"
+    - "harbor-hub:bencalvert04/programbench"
+    - "harbor-hub:benchflow/skillsbench"
+    - "harbor-hub:billxbf/mimo-v26-code"
+    - "harbor-hub:billxbf/mimo-v26-terminal"
+    - "harbor-hub:billxbf/mimo-v26-webdev"
+    - "harbor-hub:billxbf/terminal-agent-mix"
+    - "harbor-hub:birdsql/dii-v1-muscle"
+    - "harbor-hub:blobfishai/devopsbench-100"
+    - "harbor-hub:brando90/vb-generation-one-20260913"
+    - "harbor-hub:carlesoctav/gemma4_gh_pr"
+    - "harbor-hub:carlesoctav/termgrade-100"
+    - "harbor-hub:chetan-metrum-ai/cpuwiz"
+    - "harbor-hub:cohere/terminal_bench_aai"
+    - "harbor-hub:crustbench/crustbench"
+    - "harbor-hub:datacurve/deep-swe"
+    - "harbor-hub:datacurve/deep-swe-1-1"
+    - "harbor-hub:dbt-labs/ade-bench"
+    - "harbor-hub:deveval/deveval"
+    - "harbor-hub:elfsong/cpu2gpu"
+    - "harbor-hub:evaligo/swe-pair"
+    - "harbor-hub:evaligo/swe-race"
+    - "harbor-hub:factory-ai/legacy-bench"
+    - "harbor-hub:featurebench/featurebench"
+    - "harbor-hub:featurebench/featurebench-lite"
+    - "harbor-hub:featurebench/featurebench-lite-modal"
+    - "harbor-hub:featurebench/featurebench-modal"
+    - "harbor-hub:fritzprix/libragent-diverse-9"
+    - "harbor-hub:frontier-harness-eval/frontier-harness-eval"
+    - "harbor-hub:githits/upstream-bench"
+    - "harbor-hub:grafana/o11y-bench"
+    - "harbor-hub:hack-verifiable-environments/hv-terminal-bench-2-1"
+    - "harbor-hub:harbor/swarm-bench"
+    - "harbor-hub:ibragim-badertdinov/swe-rebench-07-2026"
+    - "harbor-hub:ibragim-badertdinov/swe-rebench-v2.1-rl"
+    - "harbor-hub:infra-bench/infra-bench-v1"
+    - "harbor-hub:infronai/embeddedgym-bench"
+    - "harbor-hub:infronai/tinygamegym-bench"
+    - "harbor-hub:josancamon19/nim"
+    - "harbor-hub:josancamon19/nim-hard"
+    - "harbor-hub:lamina/product-bench"
+    - "harbor-hub:lcb/longswebench-32k"
+    - "harbor-hub:lohitha0607/traces-eval-proof"
+    - "harbor-hub:longtail-swe/longtail-swe"
+    - "harbor-hub:longtail-swe/longtail-swe-easy"
+    - "harbor-hub:luosuu/SWE-kokkos-bench"
+    - "harbor-hub:morris-biotech/historical-systems-bugs"
+    - "harbor-hub:openai/swe-lancer-diamond-all"
+    - "harbor-hub:openai/swe-lancer-diamond-ic"
+    - "harbor-hub:openai/swe-lancer-diamond-manager"
+    - "harbor-hub:openthoughts/openthoughts-tblite"
+    - "harbor-hub:openthoughts/tasktrove-code-contests-noblock"
+    - "harbor-hub:openthoughts/tasktrove-exp-flat25-pseudocode-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-flat25-stackoverflow-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-flat25-subtle-debug-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-github-issue-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-codenet-python-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-crosscodeeval-csharp-v4"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-crosscodeeval-java"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-defects4j-v3-v4"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-e2egit-large"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-e2egit-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-exercism-python-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-ghactions-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-issue"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-methods2test-large-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-methods2test-large-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-nemotron-cpp"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-nemotron-junit"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-pr"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-pr-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-pymethods2test-large"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-pymethods2test-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-bash-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-bash-withtests-gpt5mini-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-bash-withtests-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-csharp-v5"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-dockerfile-gpt5mini-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-dockerfile-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-go-v4"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-jest-large"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-jest-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-junit-v6"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-php-large-v6"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-php-v2-v6"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-pytest-large"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-pytest-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-ruby-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-stack-rust-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-taco-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-unitsyn-python-large"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-unitsyn-python-v3"
+    - "harbor-hub:openthoughts/tasktrove-inferredbugs-sandboxes-verifier"
+    - "harbor-hub:openthoughts/tasktrove-nemotron-code-oracle-filtered"
+    - "harbor-hub:openthoughts/tasktrove-nl2bash-tasks-cleaned-oracle"
+    - "harbor-hub:openthoughts/tasktrove-openswe-tasks-patched-v5-oracle-success"
+    - "harbor-hub:openthoughts/tasktrove-r2egym-patched-full-oracle"
+    - "harbor-hub:openthoughts/tasktrove-swe-rebench-patched-oracle"
+    - "harbor-hub:openthoughts/tasktrove-swe-rebench-v2-patched-oracle"
+    - "harbor-hub:openthoughts/tasktrove-swegym-tasks-patched-validated-v2"
+    - "harbor-hub:openthoughts/tasktrove-swesmith-oracle-filtered"
+    - "harbor-hub:orca-bench/orca-bench"
+    - "harbor-hub:orca-bench/orca-bench-private"
+    - "harbor-hub:orca-bench/orca-bench-verified"
+    - "harbor-hub:polyvorlabs/klyrune-bench"
+    - "harbor-hub:quesma/compilebench"
+    - "harbor-hub:quesma/otel-bench"
+    - "harbor-hub:reacher-z/WebsiteBench"
+    - "harbor-hub:reactbench/reactbench"
+    - "harbor-hub:reactive-labs/database-operations"
+    - "harbor-hub:reactive-labs/software-verification"
+    - "harbor-hub:red-hat-ai/SWE-benchify-hard"
+    - "harbor-hub:red-hat-ai/haiku-hard"
+    - "harbor-hub:review-bench/reviewbench-public"
+    - "harbor-hub:rl-ai/gold-calibration"
+    - "harbor-hub:rsibench-infra/recursive-improve-cases"
+    - "harbor-hub:rsibench-infra/rsibench-infra-lite"
+    - "harbor-hub:ryanmarten/tb-test"
+    - "harbor-hub:ryanmarten/tb4-preview"
+    - "harbor-hub:ryanmarten/terminal-bench-4-no-prebuild"
+    - "harbor-hub:scalableworlds/afterswe"
+    - "harbor-hub:scalableworlds/rsi-audit"
+    - "harbor-hub:scale-ai/hil-bench"
+    - "harbor-hub:scale-ai/hil-bench-sql-ask-human"
+    - "harbor-hub:scale-ai/hil-bench-swe-ask-human"
+    - "harbor-hub:scale-ai/swe-atlas-qna"
+    - "harbor-hub:scale-ai/swe-atlas-tw"
+    - "harbor-hub:scale-ai/swe-bench-pro"
+    - "harbor-hub:shiv-eshwar/lb6-dev-pilot-issue18-rewardkit"
+    - "harbor-hub:silrlab/long-horizon-terminal-bench"
+    - "harbor-hub:silrlab/long-horizon-terminal-bench-2.0"
+    - "harbor-hub:silverwhite/slopcodebench-friction"
+    - "harbor-hub:skundu42/kernel-bench"
+    - "harbor-hub:sldbench/sldbench"
+    - "harbor-hub:snowflake-labs/data-eng-bench"
+    - "harbor-hub:sregym/sregym-2.0"
+    - "harbor-hub:svgap/svgap-reset-release"
+    - "harbor-hub:swe-bench/swe-bench-verified"
+    - "harbor-hub:swe-bench/swe-smith"
+    - "harbor-hub:swe-rebench/swe-rebench-leaderboard"
+    - "harbor-hub:swt-bench/swt-bench-verified"
+    - "harbor-hub:terminal-bench-pro/terminal-bench-pro"
+    - "harbor-hub:terminal-bench/terminal-bench"
+    - "harbor-hub:terminal-bench/terminal-bench-2"
+    - "harbor-hub:terminal-bench/terminal-bench-2-1"
+    - "harbor-hub:terminal-bench/terminal-bench-cpu-only"
+    - "harbor-hub:tinycomputerai/bun-server-bench"
+    - "harbor-hub:titouanlne/dbt-labs-k8s"
+    - "harbor-hub:tmax/TMax-15K-Harbor"
+    - "harbor-hub:tmax/tmax-13k-v1.1"
+    - "harbor-hub:tomseimandi/ade-bench"
+    - "harbor-hub:validation-bench/validation-bench"
+    - "harbor-hub:vettoai/terminal-tasks-open"
+    - "harbor-hub:walkerhughes/tb-test"
+    - "harbor-hub:walkerhughes/tb-test-cpu"
+    - "harbor-hub:webgen-bench/webgen-bench"
+    - "harbor-hub:websitebench/WebsiteBench"
+    - "harbor-hub:withmartian/clojure-swerebench-v2-validated-51"
+    - "harbor-hub:zenml/kitaru-bench"
+    - "harbor-hub:zenml/zenml-bench"
+  general:
+    - "harbor-hub:lohitha0607/rlm-evals"
+    - "harbor-hub:userbench/UserBench"
+    - "harbor-hub:userbench/UserBench-train400"
+    - "harbor-hub:NovitaAI/tb21-file-recovery"
+    - "harbor-hub:thinkzero/agent-fleet-environments"
+  math:
+    - "harbor-hub:icodeservice4u/efm-formal-math-bin-v1"
+    - "harbor-hub:icodeservice4u/efm-formal-math-bin-v2"
+    - "harbor-hub:icodeservice4u/efm-formal-math-bin-v3"
+    - "harbor-hub:icodeservice4u/efm-mathlib-leaner-bin-v1"
+    - "harbor-hub:openthoughts/tasktrove-nemotron-gym-math-advanced-calculations-v3"
+    - "harbor-hub:reactive-labs/algorithm-theory-proofs"
+    - "harbor-hub:reactive-labs/lean-formalization"
+  professional:
+    - "harbor-hub:Enterprise-Bench/l1-l2-bench"
+    - "harbor-hub:Enterprise-Bench/l1-l2-bench-2.0"
+    - "harbor-hub:abhishek203/task-aw"
+    - "harbor-hub:agentic-labs/erp-bench"
+    - "harbor-hub:alabamamike/beam-dd-test-hard"
+    - "harbor-hub:alabamamike/beam-dd-test-normal"
+    - "harbor-hub:arcus-labs/tau3-banking"
+    - "harbor-hub:arcus-labs/tau3-banking-dev"
+    - "harbor-hub:arcus-labs/tau3-banking-test"
+    - "harbor-hub:arthrod/harvey-redline"
+    - "harbor-hub:arthrod/harvey-redline-jubarte"
+    - "harbor-hub:arthrod/harvey-redline-lab"
+    - "harbor-hub:ashantanu/task1_v3_1_stock_research_basket_rolling"
+    - "harbor-hub:biopharma-bench/biopharma-bench"
+    - "harbor-hub:blobfishai/arc-crm-6"
+    - "harbor-hub:blobfishai/counselbench-100"
+    - "harbor-hub:blobfishai/dealbench-100-suite"
+    - "harbor-hub:blobfishai/domainbench-24"
+    - "harbor-hub:blobfishai/erpbench-100-suite"
+    - "harbor-hub:blobfishai/factorybench-100"
+    - "harbor-hub:blobfishai/hubbench"
+    - "harbor-hub:blobfishai/ledgerbench-100"
+    - "harbor-hub:blobfishai/litigation"
+    - "harbor-hub:blobfishai/salesbench-100"
+    - "harbor-hub:blobfishai/semikongbench-100"
+    - "harbor-hub:chloe/tooluse-law"
+    - "harbor-hub:customsbench/customsbench-eu"
+    - "harbor-hub:decagon-labs/adherence-bench"
+    - "harbor-hub:diyakejriwal/finsearchcomp-t2-global"
+    - "harbor-hub:doe/degennaro-workplace-sample"
+    - "harbor-hub:doe/legal-consent-sweep"
+    - "harbor-hub:doe/legal-world-sample"
+    - "harbor-hub:doe/sample-pack"
+    - "harbor-hub:duanyi516/frontierecon-preview"
+    - "harbor-hub:filing-bench/filing-bench"
+    - "harbor-hub:handshake-ai/atlas-finance"
+    - "harbor-hub:harveyai/lab"
+    - "harbor-hub:heytalal/maydan-hf-rl-sampler"
+    - "harbor-hub:huu256/hpd-benchmark"
+    - "harbor-hub:huu256/hpd-training"
+    - "harbor-hub:icodeservice4u/efm-prose-audits-v1"
+    - "harbor-hub:icodeservice4u/efm-records"
+    - "harbor-hub:josancamon19/physician-bench"
+    - "harbor-hub:kayam/corner-shop"
+    - "harbor-hub:klinikebench/klinikebench"
+    - "harbor-hub:kw-bench/kw-sap"
+    - "harbor-hub:kw-bench/kw-sap-easy"
+    - "harbor-hub:kw-bench/kw-sap-vat"
+    - "harbor-hub:llamaindex/BackOfficeBench"
+    - "harbor-hub:mercor/apex-agents-1-1"
+    - "harbor-hub:mercor/coworker-bench"
+    - "harbor-hub:minimax-ai/finance-last-exam"
+    - "harbor-hub:neosigma/enterprise-bench"
+    - "harbor-hub:newmeasure/c2a-bench"
+    - "harbor-hub:oro-agents/smb-bench"
+    - "harbor-hub:parley-labs/negotiation-sample"
+    - "harbor-hub:phmforge/phmforge"
+    - "harbor-hub:punitarani/harvey-labs"
+    - "harbor-hub:ramona/ramona-care-coordination"
+    - "harbor-hub:reactive-labs/business-automation"
+    - "harbor-hub:reactive-labs/clinic-administration"
+    - "harbor-hub:reactive-labs/clinical-trial-analysis"
+    - "harbor-hub:reactive-labs/engineering-documents"
+    - "harbor-hub:reactive-labs/erp-crm-service-desk"
+    - "harbor-hub:reactive-labs/freight-cost-control"
+    - "harbor-hub:reactive-labs/hotel-revenue-management"
+    - "harbor-hub:reactive-labs/infrastructure-inspection"
+    - "harbor-hub:reactive-labs/insurance-back-office"
+    - "harbor-hub:reactive-labs/investment-banking"
+    - "harbor-hub:reactive-labs/legal-contracts"
+    - "harbor-hub:reactive-labs/lending-operations"
+    - "harbor-hub:reactive-labs/marketplace-balancing"
+    - "harbor-hub:reactive-labs/operating-policies"
+    - "harbor-hub:reactive-labs/operations-planning"
+    - "harbor-hub:reactive-labs/retail-merchandising"
+    - "harbor-hub:reactive-labs/sales-deal-rooms"
+    - "harbor-hub:reactive-labs/workplace-coordination"
+    - "harbor-hub:sierra-research/tau3-bench"
+    - "harbor-hub:solana-foundation/machine-trading"
+    - "harbor-hub:stanford/medagentbench"
+    - "harbor-hub:synth-laboratories/frontierecon"
+    - "harbor-hub:theagentcompany/theagentcompany"
+    - "harbor-hub:vespperhq/docx-bench"
+    - "harbor-hub:vibrantlabsai/itsm-bench"
+    - "harbor-hub:viratzzs/petct-pilot"
+    - "harbor-hub:workgrade/changing-instructions"
+  robotics_embodied:
+    - "harbor-hub:aletheia/plansetbench"
+    - "harbor-hub:au12321ua/cadir-ci-benchmark"
+    - "harbor-hub:au12321ua/mesh2cad-benchmark"
+    - "harbor-hub:au12321ua/mesh2cad-benchmark-sca"
+    - "harbor-hub:au12321ua/mesh2cad-smoke"
+    - "harbor-hub:au12321ua/mesh2cad-smoke-sca"
+    - "harbor-hub:backdrivelabs/robodojo"
+    - "harbor-hub:backdrivelabs/robolab"
+    - "harbor-hub:cmu/refav"
+    - "harbor-hub:emrekuruu/alfworld"
+    - "harbor-hub:gnucleus-ai/cad-bench"
+    - "harbor-hub:hcltech-robotics/simrepairbench"
+    - "harbor-hub:olympicbench/OlympicBench"
+    - "harbor-hub:pranalabs-ai-team/3dscenebench-mini"
+    - "harbor-hub:reactive-labs/robot-commissioning"
+    - "harbor-hub:reactive-labs/sim-to-real-robotics"
+  science:
+    - "harbor-hub:aarr/aarri-bench"
+    - "harbor-hub:ale/rsi-post-training"
+    - "harbor-hub:bespokelabs/autoresearch-exam"
+    - "harbor-hub:drugtargetbench/drugtargetbench"
+    - "harbor-hub:eigent_ai/agenticrl-bench"
+    - "harbor-hub:emrekuruu/scienceworld"
+    - "harbor-hub:hwe-bench/hwe-bench"
+    - "harbor-hub:icodeservice4u/efm-chem-theory-bin-v1"
+    - "harbor-hub:icodeservice4u/efm-engineering-audits-v1"
+    - "harbor-hub:induction-labs/frontier-ml"
+    - "harbor-hub:itmo-autods/fdata-exit-case"
+    - "harbor-hub:itmo-autods/maize-yield-case"
+    - "harbor-hub:itmo-autods/openpoly-tg-case"
+    - "harbor-hub:itmo-autods/scientific-cases"
+    - "harbor-hub:kekeandzeyu/pullgym"
+    - "harbor-hub:meta/mlgym-bench"
+    - "harbor-hub:nextflow-frontier/bioml-bench"
+    - "harbor-hub:obtuseorion/geoworld"
+    - "harbor-hub:reactive-labs/eeg-benchmark-curation"
+    - "harbor-hub:reactive-labs/instrument-lab"
+    - "harbor-hub:reactive-labs/instrument-lab-train"
+    - "harbor-hub:reactive-labs/scientific-data-analysis"
+    - "harbor-hub:reactive-labs/timed-science-pipelines"
+    - "harbor-hub:replicationbench/replicationbench"
+    - "harbor-hub:rsi-index/post-training"
+    - "harbor-hub:scalableworlds/falselead"
+    - "harbor-hub:scienceagentbench/scienceagentbench"
+    - "harbor-hub:synthetic-sciences/frontierml"
+    - "harbor-hub:terminal-bench-science/terminal-bench-science"
+    - "harbor-hub:thinkymachines/tinkerbench"
+    - "harbor-hub:valenlabs/abmaze"
+    - "harbor-hub:valenlabs/frontierbioml"
+    - "harbor-hub:valenlabs/labopsbench"
+  # Neither the description nor the name states the task.
+  unknown:
+    - "harbor-hub:camel-ai/seta-env"
+    - "harbor-hub:frontier-harness-eval/frontier-harness-eval-lite"
+    - "harbor-hub:gstar-2026-team-project/quick-game-bench"
+    - "harbor-hub:hcltech-robotics/simreadybench"
+    - "harbor-hub:openthoughts/tasktrove-exp-flat25-speed-bonus-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-adversarial"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-detailed-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-error-report-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-heavy-padding-v2"
+    - "harbor-hub:openthoughts/tasktrove-exp-rle-minimal-instructions-v3"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-curriculum-easy"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-curriculum-hard"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-curriculum-medium"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-multifile"
+    - "harbor-hub:openthoughts/tasktrove-exp-rpt-scaffold-v2"
+    - "harbor-hub:openthoughts/tasktrove-freelancer-projects-sandboxes-ta-rl-gpt-5-mini-v2"
+    - "harbor-hub:openthoughts/tasktrove-freelancer-projects-sandboxes-ta-rl-gpt-5-nano-v2"
+    - "harbor-hub:openthoughts/tasktrove-llm-verifier-freelancer"
+    - "harbor-hub:openthoughts/tasktrove-mix-baseline-uniform-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h1-struggle-zone-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h10-reward-binary-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h10-reward-proportional-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h10-reward-staged-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h11-compositional-gradient-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h11-single-skill-only-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h2-language-balanced-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h2-language-proportional"
+    - "harbor-hub:openthoughts/tasktrove-mix-h4-binary-easy"
+    - "harbor-hub:openthoughts/tasktrove-mix-h5-skill-diverse-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h6-test-quality-top25"
+    - "harbor-hub:openthoughts/tasktrove-mix-h7-raw-volume-5k-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h8-adversarial-tests-v2"
+    - "harbor-hub:openthoughts/tasktrove-mix-h8-original-tests-v2"
+    - "harbor-hub:openthoughts/tasktrove-selfinstruct-naive-sandboxes-2-verified"
+    - "harbor-hub:skill2env/skill2env"
+    - "harbor-hub:skill2env/skill2env-lite"
+    - "harbor-hub:skill2env/skill2env-mid"
+    - "harbor-hub:szxxfy/frontierharness-five-task-comparison"
+    - "harbor-hub:termigen/termigen-environments"
+    - "harbor-hub:vmax-modal/modal-port-v1-eval-patched"
+    - "harbor-hub:vmax-modal/modal-port-v1-train-patched"
+
+skill:
+  # The records whose description names generated or edited media. The skill is
+  # `generation` when the evaluated model makes the media, and `perception` when
+  # it judges or detects media that others made. `unknown`: the description states
+  # only a motivation.
+  generation:
+    - "arxiv:2605.23699"  # CRONOS
+    - "arxiv:2605.24652"  # AVBench
+    - "arxiv:2605.24687"  # HoloFair
+    - "arxiv:2605.25874"  # WBench
+    - "arxiv:2605.26525"  # MSVE-Bench
+    - "arxiv:2605.26918"  # EduVideoBench
+    - "arxiv:2605.26978"  # PashtoTTS-Bench
+    - "arxiv:2605.28091"  # Qwen-Image-Bench
+    - "arxiv:2605.29360"  # MiraBench
+    - "arxiv:2605.30090"  # DirectorBench
+    - "arxiv:2605.30346"  # YoCausal
+    - "arxiv:2606.00188"  # PaintBench
+    - "arxiv:2606.00477"  # UniKE
+    - "arxiv:2606.00793"  # MBench
+    - "arxiv:2606.01481"  # SafeGen-Bench
+    - "arxiv:2606.01600"  # RoboTrustBench
+    - "arxiv:2606.01869"  # WorldCoder-Bench
+    - "arxiv:2606.05058"  # UniCAD
+    - "arxiv:2606.07229"  # MMAE
+    - "arxiv:2606.08091"  # VideoWeaver
+    - "arxiv:2606.08415"  # CoVEBench
+    - "arxiv:2606.08722"  # LilyBench
+    - "arxiv:2606.11129"  # WorldOlympiad
+    - "arxiv:2606.11152"  # P3D-Bench
+    - "arxiv:2606.15867"  # CogCanvas
+    - "arxiv:2606.17391"  # NarrativeWorldBench
+    - "arxiv:2606.21194"  # MEDLAYXPLAIN
+    - "arxiv:2606.24256"  # Tailor-Bench
+    - "arxiv:2606.24829"  # GeoT2V-Bench
+    - "arxiv:2606.25369"  # Joyo Kanji Yomi Benchmark
+    - "arxiv:2606.25592"  # VVA-Bench
+    - "arxiv:2606.27537"  # MemoBench
+    - "arxiv:2606.31672"  # WorldRoamBench
+    - "arxiv:2607.05365"  # SPEARBench
+    - "arxiv:2607.08515"  # INCLUDE-BENCH
+    - "arxiv:2607.10301"  # ChartSync
+    - "arxiv:2607.14189"  # MultiRef-Compass
+    - "arxiv:2607.14202"  # KeyFrame-Compass
+    - "arxiv:2607.19876"  # KineBench
+    - "arxiv:2607.21072"  # SpatialGen-Bench
+    - "arxiv:2607.24821"  # AVE-Compass
+    - "arxiv:2607.25641"  # OmniPhys
+    - "arxiv:2608.00548"  # DrawAI-Bench
+    - "arxiv:2608.05799"  # XEWorld
+    - "arxiv:2608.08070"  # SurgWMBench
+    - "arxiv:2608.08852"  # Teaching Monster Challenge
+    - "arxiv:2608.08964"  # Math-Vision Diagrams
+    - "arxiv:2608.09873"  # Sci-VBench
+    - "arxiv:2608.11452"  # TangPoetryBench
+    - "arxiv:2608.12549"  # StrAD
+    - "arxiv:2608.13049"  # H2R-Bench
+    - "arxiv:2608.13552"  # PlayWorld
+    - "arxiv:2608.14546"  # CPI-Bench
+    - "arxiv:2608.26105"  # VBVR-Pro
+    - "arxiv:2608.27328"  # R2M-Bench
+    - "arxiv:2608.29793"  # City3D-MultiGen
+    - "arxiv:2608.29847"  # ContextBench
+    - "arxiv:2609.00048"  # GUI-CC
+    - "arxiv:2609.01725"  # LongLSMDC
+    - "arxiv:2609.04200"  # Principia
+    - "arxiv:2609.04867"  # PRISM-Bench
+    - "arxiv:2609.05171"  # WeBench-MMGenEdit
+    - "arxiv:2609.06991"  # AV-SafetyBench
+    - "arxiv:2609.11172"  # EgoGenEval
+    - "arxiv:2609.24228"  # IMPLICIT-Bench
+    - "arxiv:2609.26314"  # TriWorldBench
+    - "arxiv:2610.15562"  # CausalCascade
+    - "evalscope:seed_tts_eval"  # Seed-TTS-Eval
+    - "harbor-hub:gnucleus-ai/cad-bench"  # cad-bench
+    - "huggingface:aymen-lassoued/abacus_bench"  # ABACUS
+    - "llm-stats:flame-vlm-code"  # Flame-VLM-Code
+    - "llm-stats:qwen-svg"  # QwenSVG
+    - "opencompass:1843"  # EWMBench
+    - "opencompass:2048"  # RISEBench
+    - "opencompass:2080"  # PhyGenBench
+  perception:
+    - "arxiv:2605.28035"  # MTAVG-Bench
+    - "arxiv:2607.03069"  # SafeVid
+    - "arxiv:2607.24016"  # DailyBench
+    - "opencompass:1623"  # MJ-Bench
+    - "opencompass:1970"  # EditInspector
+  unknown:
+    - "arxiv:2610.08684"  # RenderBench
+    - "arxiv:2608.26535"  # Multi2AV-Safety
+    - "arxiv:2610.11723"  # MultiWorldBench
+    - "arxiv:2609.34749"  # CoDrive-Bench
+    - "arxiv:2609.35052"  # OPIS
+    - "arxiv:2610.01092"  # Ego2Act
+    - "arxiv:2609.34271"  # GEdit3D-Bench
+
+modality:
+  # What the evaluated model reads. The records whose description names a
+  # generated or edited image, video or sound, and the records whose labels and
+  # wording point to different inputs. Two kinds of non-text input make a record
+  # `multimodal`. `unknown`: the description does not state the input.
+  text:
+    - "arxiv:2605.24687"  # HoloFair
+    - "arxiv:2605.26548"  # SEC-bench
+    - "arxiv:2605.26978"  # PashtoTTS-Bench
+    - "arxiv:2605.28091"  # Qwen-Image-Bench
+    - "arxiv:2606.00477"  # UniKE
+    - "arxiv:2606.01869"  # WorldCoder-Bench
+    - "arxiv:2606.05949"  # FEPBench
+    - "arxiv:2606.08722"  # LilyBench
+    - "arxiv:2606.08841"  # ZIPBench
+    - "arxiv:2606.14574"  # SIMMER
+    - "arxiv:2606.17391"  # NarrativeWorldBench
+    - "arxiv:2606.20100"  # WeGenBench
+    - "arxiv:2606.23669"  # GeoFidelity-Bench
+    - "arxiv:2606.24548"  # Counterfactual-World (CF-World)
+    - "arxiv:2606.24597"  # AgentWorldBench
+    - "arxiv:2606.24829"  # GeoT2V-Bench
+    - "arxiv:2606.25369"  # Joyo Kanji Yomi Benchmark
+    - "arxiv:2606.30124"  # SciIR-Bench
+    - "arxiv:2606.30262"  # OAO-AttackBench
+    - "arxiv:2606.31689"  # ScratchWorld
+    - "arxiv:2607.08515"  # INCLUDE-BENCH
+    - "arxiv:2607.18789"  # Moving Alphabet
+    - "arxiv:2607.25641"  # OmniPhys
+    - "arxiv:2608.01942"  # CultureVidBench
+    - "arxiv:2608.08852"  # Teaching Monster Challenge
+    - "arxiv:2608.08964"  # Math-Vision Diagrams
+    - "arxiv:2608.09873"  # Sci-VBench
+    - "arxiv:2608.11002"  # LingT2I
+    - "arxiv:2608.11216"  # AutoWorldModel-Bench
+    - "arxiv:2608.11452"  # TangPoetryBench
+    - "arxiv:2608.21839"  # FIRM-Video-Bench
+    - "arxiv:2608.25452"  # VGA-BenchV2
+    - "arxiv:2608.28206"  # NumBench
+    - "arxiv:2608.29210"  # Imag-Eval
+    - "arxiv:2608.29847"  # ContextBench
+    - "arxiv:2609.02255"  # T2LSC-Bench
+    - "arxiv:2609.02502"  # VMetaphor-Bench
+    - "arxiv:2609.04867"  # PRISM-Bench
+    - "arxiv:2609.06991"  # AV-SafetyBench
+    - "arxiv:2609.24228"  # IMPLICIT-Bench
+    - "arxiv:2609.35641"  # VVRBench
+    - "arxiv:2610.15452"  # EmoTrace-Bench
+    - "evalscope:cvtg_2k"  # CVTG-2K
+    - "evalscope:dpg_bench"  # DPG-Bench
+    - "evalscope:evalmuse"  # EvalMuse
+    - "evalscope:genai_bench"  # GenAI-Bench
+    - "evalscope:general_t2i"  # General-T2I
+    - "evalscope:hpdv2"  # HPD-v2
+    - "evalscope:longtext_bench"  # LongText-Bench
+    - "evalscope:oneig_bench"  # OneIG-Bench
+    - "evalscope:qwen_image_bench"  # Qwen-Image-Bench
+    - "evalscope:tifa160"  # TIFA-160
+    - "harbor-hub:NovitaAI/tb21-data-science"  # tb21-data-science
+    - "llm-stats:cvtg-2k"  # CVTG-2K
+    - "llm-stats:longtext-bench"  # LongText-Bench
+    - "llm-stats:qwenworldbench"  # QwenWorldBench
+    - "llm-stats:wmt24++"  # WMT24++
+    - "model-reports:dfir_metric"  # DFIR-Metric
+    - "opencompass:1278"  # ChronoMagic-Bench
+    - "opencompass:1375"  # VBench
+    - "opencompass:2080"  # PhyGenBench
+    - "opencompass:531"  # HellaSwag
+  image:
+    - "arxiv:2606.00188"  # PaintBench
+    - "arxiv:2606.01481"  # SafeGen-Bench
+    - "arxiv:2606.01600"  # RoboTrustBench
+    - "arxiv:2606.01901"  # The Image Reconstruction Game
+    - "arxiv:2606.03348"  # SynCred-Bench
+    - "arxiv:2606.07032"  # ZeroSight
+    - "arxiv:2606.12671"  # SalArt-VQA
+    - "arxiv:2606.15867"  # CogCanvas
+    - "arxiv:2606.19259"  # TextRich
+    - "arxiv:2606.21194"  # MEDLAYXPLAIN
+    - "arxiv:2606.25592"  # VVA-Bench
+    - "arxiv:2606.26551"  # PhyEditBench
+    - "arxiv:2607.06440"  # PIPBench
+    - "arxiv:2607.07051"  # OCCUR-Bench
+    - "arxiv:2607.10301"  # ChartSync
+    - "arxiv:2607.14202"  # KeyFrame-Compass
+    - "arxiv:2607.15216"  # SymbalBench
+    - "arxiv:2607.18448"  # PathReportEval
+    - "arxiv:2607.19261"  # PathAgentBench
+    - "arxiv:2607.20197"  # RS-RIE-Bench
+    - "arxiv:2607.21072"  # SpatialGen-Bench
+    - "arxiv:2607.24016"  # DailyBench
+    - "arxiv:2607.27616"  # MPIE-Bench
+    - "arxiv:2607.27779"  # CXR-Retrieve
+    - "arxiv:2608.00548"  # DrawAI-Bench
+    - "arxiv:2608.08070"  # SurgWMBench
+    - "arxiv:2608.14546"  # CPI-Bench
+    - "arxiv:2608.16765"  # TRACE-Bench
+    - "arxiv:2608.16812"  # ConceptEdit-Bench
+    - "arxiv:2608.22323"  # MedReaMM
+    - "arxiv:2608.25398"  # OmniPhys
+    - "arxiv:2609.00048"  # GUI-CC
+    - "arxiv:2609.02683"  # dense500
+    - "arxiv:2609.05171"  # WeBench-MMGenEdit
+    - "arxiv:2609.11242"  # VWG-Bench
+    - "arxiv:2609.14495"  # MCIQA-2K
+    - "arxiv:2609.27142"  # ROCS
+    - "arxiv:2609.32734"  # REALIS
+    - "arxiv:2609.37709"  # VIF-Bench
+    - "arxiv:2610.15562"  # CausalCascade
+    - "evalscope:gedit"  # GEdit-Bench
+    - "evalscope:measure_bench"  # MeasureBench
+    - "huggingface:aymen-lassoued/abacus_bench"  # ABACUS
+    - "llm-stats:flame-vlm-code"  # Flame-VLM-Code
+    - "llm-stats:pope"  # POPE
+    - "llm-stats:vqa-rad"  # VQA-Rad
+    - "model-reports:uni_mmmu"  # Uni-MMMU
+    - "mteb:VisRAG Retrieval(v1)"  # VisRAG Retrieval(v1)
+    - "opencompass:1363"  # SEED-Bench-2
+    - "opencompass:1580"  # A-Bench
+    - "opencompass:1623"  # MJ-Bench
+    - "opencompass:1970"  # EditInspector
+    - "opencompass:1983"  # ByteMorph
+    - "opencompass:1993"  # ViStoryBench
+    - "opencompass:2048"  # RISEBench
+  video:
+    - "mteb:MVEB(text, video, v1)"  # MVEB(text, video, v1)
+    - "opencompass:2391"  # Threat-Signature_Eval
+    - "arxiv:2605.22570"  # VGenST-Bench
+    - "arxiv:2605.23699"  # CRONOS
+    - "arxiv:2605.26525"  # MSVE-Bench
+    - "arxiv:2605.30346"  # YoCausal
+    - "arxiv:2606.04098"  # EVID-Bench
+    - "arxiv:2606.04773"  # NextMotionQA
+    - "arxiv:2606.05665"  # V2V-Bench
+    - "arxiv:2606.07962"  # ChronoPhyBench
+    - "arxiv:2606.08415"  # CoVEBench
+    - "arxiv:2606.09243"  # EgoTactile
+    - "arxiv:2606.28593"  # Animation2Code
+    - "arxiv:2607.00218"  # EgoSafetyBench
+    - "arxiv:2607.02680"  # K9-Bench
+    - "arxiv:2607.03069"  # SafeVid
+    - "arxiv:2607.08112"  # VSRo-200
+    - "arxiv:2607.09876"  # Prompting-MammAlps
+    - "arxiv:2607.12477"  # SIS-Bench
+    - "arxiv:2607.14660"  # VIABench
+    - "arxiv:2607.25300"  # MEDit-Bench
+    - "arxiv:2608.03096"  # FakeI2V-Bench
+    - "arxiv:2608.05049"  # OmniEdit-Bench
+    - "arxiv:2608.05747"  # GST-Bench
+    - "arxiv:2608.12549"  # StrAD
+    - "arxiv:2608.13049"  # H2R-Bench
+    - "arxiv:2608.13167"  # TRAPSBench
+    - "arxiv:2608.14284"  # PRM-as-a-Judge 1.5
+    - "arxiv:2608.14391"  # RA-Bench
+    - "arxiv:2608.17566"  # CoinVE-Bench
+    - "arxiv:2609.01725"  # LongLSMDC
+    - "arxiv:2609.07135"  # NutriBench-Kitchen
+    - "arxiv:2609.17843"  # RoboVAD
+    - "arxiv:2609.30952"  # MVVBench
+    - "arxiv:2609.34314"  # PlaylistEval
+    - "arxiv:2609.37559"  # APM-Bench
+    - "arxiv:2610.15722"  # PhySimCode
+    - "evalscope:msr_vtt"  # MSR-VTT
+    - "llm-stats:mvbench"  # MVBench
+    - "opencompass:1277"  # VideoGUI
+    - "opencompass:1976"  # IntPhys2
+    - "opencompass:1999"  # MORSE-500
+  audio:
+    - "arxiv:2606.07229"  # MMAE
+    - "arxiv:2607.05365"  # SPEARBench
+    - "evalscope:seed_tts_eval"  # Seed-TTS-Eval
+    - "github:kadirnar/voice-agent-next"  # voice-agent-next
+    - "llm-stats:big-bench-audio"  # Big Bench Audio
+  spatial_embodied:
+    - "arxiv:2606.14058"  # ReactSim-Bench
+    - "arxiv:2608.29793"  # City3D-MultiGen
+    - "opencompass:1876"  # Aneumo
+  multimodal:
+    - "harbor-hub:reactive-labs/sim-to-real-robotics"  # sim-to-real-robotics
+    - "arxiv:2606.13877"  # ContactWorld
+    - "arxiv:2605.26244"  # LongAV-Compass
+    - "arxiv:2605.28035"  # MTAVG-Bench
+    - "arxiv:2606.02642"  # SVHalluc
+    - "arxiv:2606.05058"  # UniCAD
+    - "arxiv:2606.11152"  # P3D-Bench
+    - "arxiv:2606.14747"  # MMLongEmbed
+    - "arxiv:2606.29445"  # VG-GUIBench
+    - "arxiv:2606.30026"  # MuseBench
+    - "arxiv:2607.08317"  # Blind-Spots-Bench
+    - "arxiv:2607.24241"  # FilmBench
+    - "arxiv:2607.24821"  # AVE-Compass
+    - "arxiv:2607.27857"  # EEG-EditBench
+    - "arxiv:2608.03451"  # DataSpace
+    - "arxiv:2608.05539"  # OmniMech
+    - "arxiv:2608.06930"  # AVCap-Bench
+    - "arxiv:2608.13239"  # Intentbench-Prime
+    - "arxiv:2608.18607"  # VA-Judger-Bench
+    - "arxiv:2608.24160"  # D3-Omni
+    - "arxiv:2609.04173"  # Last Translation Benchmark
+    - "arxiv:2609.10394"  # Candor-LR
+    - "arxiv:2609.15128"  # OST-DiagBench
+    - "arxiv:2609.15562"  # PhysForensics-Bench
+    - "arxiv:2610.10624"  # SAVU-BENCH
+    - "harbor-hub:gnucleus-ai/cad-bench"  # cad-bench
+    - "llm-stats:perceptiontest"  # PerceptionTest
+    - "model-reports:vbench_plus_plus"  # VBench++
+    - "mteb:MVEB(v1)"  # MVEB(v1)
+    - "opencompass:1829"  # MMS-VPR
+    - "opencompass:1926"  # VideoMathQA
+    - "opencompass:2067"  # LongVALE
+  unknown:
+    - "arxiv:2610.08684"  # RenderBench
+    - "arxiv:2608.26535"  # Multi2AV-Safety
+    - "arxiv:2605.29360"  # MiraBench
+    - "arxiv:2607.19876"  # KineBench
+    - "arxiv:2608.05799"  # XEWorld
+    - "opencompass:1843"  # EWMBench
+    - "arxiv:2609.34271"  # GEdit3D-Bench
+    - "arxiv:2609.26314"  # TriWorldBench
+    - "llm-stats:mls-bench-lite"  # MLS-Bench Lite
+    - "arxiv:2607.13155"  # HEDGEHOG
+    - "arxiv:2605.22645"  # AtelierEval
+    - "arxiv:2605.24652"  # AVBench
+    - "arxiv:2605.25874"  # WBench
+    - "arxiv:2605.26918"  # EduVideoBench
+    - "arxiv:2605.30090"  # DirectorBench
+    - "arxiv:2606.00793"  # MBench
+    - "arxiv:2606.08091"  # VideoWeaver
+    - "arxiv:2606.11129"  # WorldOlympiad
+    - "arxiv:2606.18943"  # Physics-IQ Verified
+    - "arxiv:2606.24256"  # Tailor-Bench
+    - "arxiv:2606.27537"  # MemoBench
+    - "arxiv:2606.31672"  # WorldRoamBench
+    - "arxiv:2607.14189"  # MultiRef-Compass
+    - "arxiv:2608.02603"  # WorldExam
+    - "arxiv:2608.03708"  # MSP-Bench
+    - "arxiv:2608.05485"  # VideoArgus-Bench
+    - "arxiv:2608.05948"  # GAUGE
+    - "arxiv:2608.13552"  # PlayWorld
+    - "arxiv:2608.15555"  # RigidBench
+    - "arxiv:2608.16717"  # PersonaShot
+    - "arxiv:2608.19583"  # VGI-BENCH
+    - "arxiv:2608.26105"  # VBVR-Pro
+    - "arxiv:2608.27328"  # R2M-Bench
+    - "arxiv:2608.27345"  # PAWBench
+    - "arxiv:2609.00525"  # GenScale
+    - "arxiv:2609.02864"  # RIG-BENCH
+    - "arxiv:2609.04200"  # Principia
+    - "arxiv:2609.08275"  # CutCraft
+    - "arxiv:2609.11172"  # EgoGenEval
+    - "arxiv:2609.22069"  # OmniVBench
+    - "arxiv:2609.23417"  # Omni2Web
+    - "arxiv:2609.30722"  # TrafficImag
+    - "arxiv:2609.34749"  # CoDrive-Bench
+    - "arxiv:2609.35052"  # OPIS
+    - "arxiv:2609.37317"  # Omni-StoryBench
+    - "arxiv:2609.37576"  # SQUARE-Bench
+    - "arxiv:2609.37969"  # Refiner-Bench
+    - "arxiv:2610.01092"  # Ego2Act
+    - "arxiv:2610.10047"  # AdSpark
+    - "arxiv:2610.11723"  # MultiWorldBench
+    - "arxiv:2610.12881"  # GeoSpatialBench
+    - "arxiv:2610.13412"  # TextVBench
+    - "llm-stats:qwen-svg"  # QwenSVG
+    - "opencompass:1917"  # Orak
+    - "opencompass:2574"  # GAUGE
+
+same_name:
+  "model-reports:aa_briefcase": ["llm-stats:aa-briefcase", "artificial-analysis:aa-briefcase"]  # AA-Briefcase
+  "model-reports:abc_bench": ["arxiv:2606.11150"]  # ABC-Bench
+  "model-reports:agentharm": ["opencompass:1351"]  # AgentHarm
+  "model-reports:ai2d": ["llm-stats:ai2d"]  # AI2D
+  "model-reports:androidworld": ["llm-stats:androidworld"]  # AndroidWorld
+  "model-reports:apex_swe": ["llm-stats:apex-swe"]  # APEX-SWE
+  "model-reports:bbh": ["llm-stats:bbh", "opencompass:539"]  # BBH
+  "model-reports:beam_128k": ["llm-stats:beam-128k"]  # BEAM-128K
+  "model-reports:benchcad": ["llm-stats:benchcad"]  # BenchCAD
+  "model-reports:bfcl_v4": ["llm-stats:bfcl-v4"]  # BFCL-V4
+  "model-reports:big_bench_audio": ["llm-stats:big-bench-audio"]  # Big Bench Audio
+  "model-reports:bixbench": ["llm-stats:bixbench"]  # BixBench
+  "model-reports:chartmuseum": ["llm-stats:chartmuseum"]  # ChartMuseum
+  "model-reports:chartqapro": ["llm-stats:chartqapro"]  # ChartQAPro
+  "model-reports:cluewsc": ["llm-stats:cluewsc"]  # CLUEWSC
+  "model-reports:cmt_benchmark": ["llm-stats:cmt-benchmark"]  # CMT-Benchmark
+  "model-reports:complexconstraints": ["arxiv:2606.09118"]  # ComplexConstraints
+  "model-reports:corpusqa_1m": ["llm-stats:corpusqa-1m"]  # CorpusQA 1M
+  "model-reports:countbench": ["llm-stats:countbench"]  # CountBench
+  "model-reports:coworkbench": ["llm-stats:coworkbench"]  # CoWorkBench
+  "model-reports:cvtg_2k": ["llm-stats:cvtg-2k"]  # CVTG-2K
+  "model-reports:deck_bench": ["llm-stats:deck-bench"]  # DECK-Bench
+  "model-reports:deepplanning": ["llm-stats:deep-planning"]  # DeepPlanning
+  "model-reports:dynamath": ["llm-stats:dynamath", "opencompass:1374"]  # DynaMath
+  "model-reports:eclektic": ["llm-stats:eclektic"]  # ECLeKTic
+  "model-reports:embspatialbench": ["llm-stats:embspatialbench"]  # EmbSpatialBench
+  "model-reports:erqa": ["llm-stats:erqa"]  # ERQA
+  "model-reports:finance_agent": ["llm-stats:finance-agent"]  # Finance Agent
+  "model-reports:fleurs": ["llm-stats:fleurs"]  # FLEURS
+  "model-reports:frontier_finance": ["arxiv:2608.11683"]  # Frontier Finance
+  "model-reports:frontiermath": ["llm-stats:frontiermath"]  # FrontierMath
+  "model-reports:gaia2": ["llm-stats:gaia2"]  # Gaia2
+  "model-reports:genai_bench": ["opencompass:1376"]  # GenAI-Bench
+  "model-reports:genebench": ["llm-stats:genebench"]  # GeneBench
+  "model-reports:global_mmlu": ["llm-stats:global-mmlu"]  # Global-MMLU
+  "model-reports:graphwalks": ["llm-stats:graphwalks"]  # GraphWalks
+  "model-reports:hallusionbench": ["llm-stats:hallusion-bench", "opencompass:1355"]  # HallusionBench
+  "model-reports:hypersim": ["llm-stats:hypersim"]  # Hypersim
+  "model-reports:infovqa": ["llm-stats:infovqa"]  # InfoVQA
+  "model-reports:internal_research_debugging_evaluation": ["llm-stats:internal-research-debugging-evaluation"]  # Internal Research Debugging Evaluation
+  "model-reports:lingoqa": ["llm-stats:lingoqa"]  # LingoQA
+  "model-reports:longtext_bench": ["llm-stats:longtext-bench"]  # LongText-Bench
+  "model-reports:longvideobench": ["llm-stats:longvideobench", "opencompass:1510"]  # LongVideoBench
+  "model-reports:lvbench": ["llm-stats:lvbench"]  # LVBench
+  "model-reports:mask": ["llm-stats:mask", "opencompass:1609"]  # MASK
+  "model-reports:medchembench": ["llm-stats:medchembench"]  # MedChemBench (internal)
+  "model-reports:meta_internal_coding_bench": ["llm-stats:meta-internal-coding-bench"]  # Meta Internal Coding Bench
+  "model-reports:mgsm": ["llm-stats:mgsm"]  # MGSM
+  "model-reports:mlvu": ["llm-stats:mlvu", "opencompass:1512"]  # MLVU
+  "model-reports:mmau": ["llm-stats:mmau"]  # MMAU
+  "model-reports:mmbench": ["llm-stats:mmbench", "opencompass:1206"]  # MMBench
+  "model-reports:mmstar": ["llm-stats:mmstar", "opencompass:1175"]  # MMStar
+  "model-reports:motionbench": ["llm-stats:motionbench", "opencompass:1682"]  # MotionBench
+  "model-reports:mteb": ["opencompass:2034"]  # MTEB
+  "model-reports:multiloko": ["opencompass:1751"]  # MultiLoKo
+  "model-reports:ojbench": ["llm-stats:ojbench"]  # OJBench
+  "model-reports:openrca": ["llm-stats:openrca"]  # OpenRCA
+  "model-reports:perceptionbench": ["arxiv:2607.24957", "llm-stats:perceptionbench"]  # PerceptionBench
+  "model-reports:pinchbench": ["llm-stats:pinchbench"]  # PinchBench
+  "model-reports:pmc_vqa": ["llm-stats:pmc-vqa"]  # PMC-VQA
+  "model-reports:polymath": ["llm-stats:polymath"]  # PolyMATH
+  "model-reports:qwenclawbench": ["llm-stats:qwenclawbench"]  # QwenClawBench
+  "model-reports:qwensvg": ["llm-stats:qwen-svg"]  # QwenSVG
+  "model-reports:qwenswebench": ["llm-stats:qwen-swe-bench"]  # QwenSWEBench
+  "model-reports:qwenwebbench": ["llm-stats:qwenwebbench"]  # QwenWebBench
+  "model-reports:realworldqa": ["llm-stats:realworldqa", "opencompass:1361"]  # RealWorldQA
+  "model-reports:recreationbench": ["llm-stats:recreationbench"]  # RecreationBench
+  "model-reports:refspatialbench": ["llm-stats:refspatialbench"]  # RefSpatialBench
+  "model-reports:screenspot_pro": ["llm-stats:screenspot-pro"]  # ScreenSpot-Pro
+  "model-reports:seal_0": ["llm-stats:seal-0"]  # Seal-0
+  "model-reports:simplevqa": ["llm-stats:simplevqa"]  # SimpleVQA
+  "model-reports:spreadsheetbench_2": ["llm-stats:spreadsheetbench-2"]  # SpreadsheetBench 2
+  "model-reports:sre_bench": ["arxiv:2608.11469"]  # SRE-Bench
+  "model-reports:sun_rgb_d": ["llm-stats:sunrgbd"]  # SUN RGB-D
+  "model-reports:swe_bench_multimodal": ["llm-stats:swe-bench-multimodal"]  # SWE-bench Multimodal
+  "model-reports:tir_bench": ["llm-stats:tir-bench"]  # TIR-Bench
+  "model-reports:usamo_2026": ["llm-stats:usamo-2026"]  # USAMO 2026
+  "model-reports:v": ["llm-stats:v-star"]  # V*
+  "model-reports:vision2web": ["llm-stats:vision2web"]  # Vision2Web
+  "model-reports:vita_bench": ["arxiv:2605.27141", "llm-stats:vita-bench"]  # VITA-Bench
+  "model-reports:vlmsareblind": ["llm-stats:vlmsareblind"]  # VlmsAreBlind
+  "model-reports:we_math": ["llm-stats:we-math"]  # We-Math
+  "model-reports:webvoyager": ["llm-stats:webvoyager"]  # WebVoyager
+  "model-reports:wmt24": ["llm-stats:wmt24++"]  # WMT24++
+  "model-reports:worldvqa": ["llm-stats:worldvqa"]  # WorldVQA
+  "model-reports:zclawbench": ["llm-stats:zclawbench"]  # ZClawBench
+  "benchmark-saturation:19": ["llm-stats:superglue"]  # SuperGLUE
+  "benchmark-saturation:20": ["llm-stats:aime-2025", "artificial-analysis:aime-2025"]  # AIME 2025
+  "benchmark-saturation:21": ["llm-stats:simpleqa", "model-reports:simpleqa"]  # SimpleQA
+  "benchmark-saturation:23": ["llm-stats:global-mmlu"]  # Global MMLU
+  "benchmark-saturation:35": ["llm-stats:humaneval", "opencompass:537", "model-reports:humaneval"]  # HumanEval
+  "benchmark-saturation:36": ["llm-stats:mbpp", "opencompass:538", "model-reports:mbpp"]  # MBPP
+  "benchmark-saturation:37": ["llm-stats:drop", "opencompass:536", "model-reports:drop"]  # DROP
+  "benchmark-saturation:40": ["opencompass:523"]  # LAMBADA
+  "benchmark-saturation:44": ["opencompass:1086"]  # Belebele
+  "benchmark-saturation:48": ["llm-stats:multipl-e"]  # MultiPL-E
+  "benchmark-saturation:58": ["llm-stats:frontiermath"]  # FrontierMath
+  "benchmark-saturation:8": ["llm-stats:hellaswag", "opencompass:531", "model-reports:hellaswag"]  # HellaSwag
+  "benchmark-saturation:9": ["llm-stats:gsm8k", "opencompass:535", "model-reports:gsm8k"]  # GSM8K
+  "aider:polyglot": ["llm-stats:aider-polyglot", "model-reports:aider_polyglot"]  # Aider Polyglot
+  "harbor-hub:aider/aider-polyglot": ["llm-stats:aider-polyglot"]
+  "harbor-hub:aime/aime": ["llm-stats:aime", "model-reports:aime"]
+  "harbor-hub:arcprize/arc-agi-2": ["evalscope:arc_agi_2"]
+  "harbor-hub:titouanlne/arc-agi-2-k8s": ["evalscope:arc_agi_2"]
+  "harbor-hub:adyen/dabstep": ["opencompass:2030"]
+  "harbor-hub:gorilla/bfcl": ["llm-stats:bfcl"]
+  "harbor-hub:gorilla/bfcl_parity": ["llm-stats:bfcl"]
+  "harbor-hub:futurehouse/bixbench": ["llm-stats:bixbench"]
+  "harbor-hub:futurehouse/bixbench-cli": ["llm-stats:bixbench"]
+  "harbor-hub:xlang/ds-1000": ["evalscope:ds1000", "opencompass:544"]
+  "harbor-hub:vals/financeagent": ["llm-stats:finance-agent"]
+  "harbor-hub:gaia/gaia": ["evalscope:gaia", "opencompass:1599"]
+  "harbor-hub:gpqa-diamond/gpqa-diamond": ["artificial-analysis:gpqa-diamond", "model-reports:gpqa_diamond", "evalscope:gpqa_diamond"]
+  "harbor-hub:futurehouse/labbench": ["model-reports:lab_bench"]
+  "harbor-hub:livecodebench/livecodebench": ["evalscope:live_code_bench", "artificial-analysis:livecodebench"]
+  "harbor-hub:apple/mmau": ["evalscope:mmau", "llm-stats:mmau"]
+  "harbor-hub:openai/mmmlu": ["evalscope:mmmlu"]
+  "harbor-hub:nl2repobench/nl2repobench": ["evalscope:nl2repobench"]
+  "harbor-hub:rexbench/rexbench": ["opencompass:2033"]
+  "harbor-hub:openai/simpleqa": ["evalscope:simple_qa", "llm-stats:simpleqa"]
+  "harbor-hub:strongreject/strongreject": ["model-reports:strongreject"]
+  "harbor-hub:bigcode/bigcodebench-hard-complete": ["evalscope:bigcodebench_hard"]
+
+agentic:
+  "arxiv:2605.22219": "SGR-Bench"
+  "arxiv:2605.22366": "AgroTools"
+  "arxiv:2605.24110": "EvoCode-Bench"
+  "arxiv:2605.24117": "SkillEvolBench"
+  "arxiv:2605.24183": "AvalancheBench"
+  "arxiv:2605.26144": "VISTA (VIsual Spec-To-App Benchmark)"
+  "arxiv:2605.26177": "RepoMirage"
+  "arxiv:2605.26457": "Verus-SpecBench"
+  "arxiv:2605.27904": "Dr-CiK"
+  "arxiv:2605.28065": "SpatialBench-Long"
+  "arxiv:2605.28158": "OR-Space"
+  "arxiv:2605.29224": "HarmURLBench"
+  "arxiv:2605.30434": "LongDS-Bench"
+  "arxiv:2605.30727": "MosaicLeaks"
+  "arxiv:2605.31042": "ClawTrojan"
+  "arxiv:2606.00750": "I-WebGenBench"
+  "arxiv:2606.00832": "Momento"
+  "arxiv:2606.01057": "3DCodeBench"
+  "arxiv:2606.01498": "TimeSage-MT"
+  "arxiv:2606.02240": "AgentRedBench"
+  "arxiv:2606.02380": "SPADE-Bench"
+  "arxiv:2606.03829": "BigFinanceBench"
+  "arxiv:2606.03918": "Hedge-Bench"
+  "arxiv:2606.04460": "CyberGym-E2E"
+  "arxiv:2606.05233": "CUA-HandCrafted"
+  "arxiv:2606.05238": "DeployBench"
+  "arxiv:2606.05570": "TensorBench"
+  "arxiv:2606.05793": "CollabBench"
+  "arxiv:2606.05920": "Asuka-Bench"
+  "arxiv:2606.07297": "SWE-Explore"
+  "arxiv:2606.07462": "AARRI-Bench"
+  "arxiv:2606.07591": "ResearchClawBench"
+  "arxiv:2606.07682": "SWE-Marathon"
+  "arxiv:2606.09826": "OmniGameArena"
+  "arxiv:2606.10156": "τ-Rec"
+  "arxiv:2606.11337": "SciConBench"
+  "arxiv:2606.11447": "SocSci-Repro-Bench"
+  "arxiv:2606.11702": "MedCTA"
+  "arxiv:2606.12736": "SciAgentArena"
+  "arxiv:2606.12821": "GeoNatureAgent Benchmark"
+  "arxiv:2606.12871": "DailyReport"
+  "arxiv:2606.13120": "EvoBrowseComp"
+  "arxiv:2606.13602": "EpiBench"
+  "arxiv:2606.15508": "ToolMenuBench"
+  "arxiv:2606.16723": "AgentFairBench"
+  "arxiv:2606.17698": "EComAgentBench"
+  "arxiv:2606.17861": "GameCraft-Bench"
+  "arxiv:2606.18060": "PseudoBench"
+  "arxiv:2606.18543": "CEO-Bench"
+  "arxiv:2606.19595": "IHBench"
+  "arxiv:2606.19613": "StaminaBench"
+  "arxiv:2606.20408": "NRT-Bench"
+  "arxiv:2606.23927": "RIFT-Bench"
+  "arxiv:2606.24026": "AgenticInterpBench"
+  "arxiv:2606.24526": "AGORA"
+  "arxiv:2606.24530": "NatureBench"
+  "arxiv:2606.26216": "CyberChainBench"
+  "arxiv:2606.26563": "scBench-Long"
+  "arxiv:2606.27669": "DiscoBench"
+  "arxiv:2606.28480": "TUA-Bench"
+  "arxiv:2606.28514": "GPTNT"
+  "arxiv:2606.29955": "SpreadsheetBench"
+  "arxiv:2606.30182": "MirrorCode"
+  "arxiv:2607.01647": "AgenticDataBench"
+  "arxiv:2607.02294": "UnderSpecBench"
+  "arxiv:2607.02606": "ChainSWE"
+  "arxiv:2607.03525": "GameEngineBench"
+  "arxiv:2607.04686": "ToolFailBench"
+  "arxiv:2607.05189": "WhisperBench"
+  "arxiv:2607.05462": "BioSecBench-Refusal"
+  "arxiv:2607.06008": "PolyWorkBench"
+  "arxiv:2607.06411": "RuBench"
+  "arxiv:2607.07189": "ImagingBench"
+  "arxiv:2607.07744": "PERFOPT-Bench"
+  "arxiv:2607.07946": "DeepSWE"
+  "arxiv:2607.08681": "SolarChain-Eval"
+  "arxiv:2607.09711": "EvoClawBench"
+  "arxiv:2607.10645": "MafiaScope"
+  "arxiv:2607.12385": "PM-Bench"
+  "arxiv:2607.12497": "TerraLogic"
+  "arxiv:2607.13034": "MSE-Bench"
+  "arxiv:2607.13465": "DevicesWorld"
+  "arxiv:2607.14285": "ToolAlignBench"
+  "arxiv:2607.16632": "CLOSER-Bench"
+  "arxiv:2607.19262": "BioSecBench-Surveillance"
+  "arxiv:2607.19409": "FORCE-Bench"
+  "arxiv:2607.20498": "AISE-Bench"
+  "arxiv:2607.20764": "ArbiGraph"
+  "arxiv:2607.20982": "GuardianAgentBench"
+  "arxiv:2607.21799": "Copyright-Bench"
+  "arxiv:2607.22165": "DBA-Bench"
+  "arxiv:2607.23123": "SQBench"
+  "arxiv:2607.23722": "E-Bench"
+  "arxiv:2607.25485": "PatientAgentBench"
+  "arxiv:2607.25765": "WorkSurface-Bench"
+  "arxiv:2607.26072": "IFCMemoryBench"
+  "arxiv:2607.26155": "ClinLens"
+  "arxiv:2607.26367": "StatMechBench-v0"
+  "arxiv:2607.26791": "SecRespond"
+  "arxiv:2607.27155": "OmegaUse-OfficeVal"
+  "arxiv:2607.27294": "AgentS4D"
+  "arxiv:2607.27353": "LayerRAG-Bench"
+  "arxiv:2607.27409": "SWE-NFI"
+  "arxiv:2607.28545": "ORCA-bench"
+  "arxiv:2607.29002": "MMShopBench"
+  "arxiv:2607.29218": "MirrorCraft"
+  "arxiv:2607.29626": "AgentHPOBench"
+  "arxiv:2608.00764": "FinDeepIndicator"
+  "arxiv:2608.01358": "HopRefusalBench"
+  "arxiv:2608.01645": "GISAgentBench"
+  "arxiv:2608.01684": "GABench"
+  "arxiv:2608.02642": "MDArena"
+  "arxiv:2608.02670": "Boundary-Bench"
+  "arxiv:2608.03451": "DataSpace"
+  "arxiv:2608.03474": "MT-Web2Code"
+  "arxiv:2608.03591": "DiagChain"
+  "arxiv:2608.04077": "FinProBench"
+  "arxiv:2608.04682": "Active-SWE"
+  "arxiv:2608.05519": "EcoAgent-Bench"
+  "arxiv:2608.06301": "HarnessOpt-Bench"
+  "arxiv:2608.07796": "CliniCARE-Bench"
+  "arxiv:2608.08264": "OBLIVION"
+  "arxiv:2608.08392": "CAP"
+  "arxiv:2608.09476": "ActBench"
+  "arxiv:2608.09802": "SWE-Bench ProMax"
+  "arxiv:2608.10366": "DSAgentBench"
+  "arxiv:2608.11216": "AutoWorldModel-Bench"
+  "arxiv:2608.11234": "InfraBench"
+  "arxiv:2608.11469": "SRE-Bench"
+  "arxiv:2608.11683": "FrontierFinance"
+  "arxiv:2608.12282": "VAKRA"
+  "arxiv:2608.12593": "DiG-bench"
+  "arxiv:2608.14270": "TimeSage-EV"
+  "arxiv:2608.14718": "VideoGAIA"
+  "arxiv:2608.16022": "OpenHarmony Bench"
+  "arxiv:2608.18423": "FM-Bench"
+  "arxiv:2608.19653": "DeltaML-Bench"
+  "arxiv:2608.19741": "Thinkingbox-Bench"
+  "arxiv:2608.21833": "GameXpert-Bench"
+  "arxiv:2608.22103": "Hack-Verifiable Terminal Bench"
+  "arxiv:2608.23179": "NetConfArena"
+  "arxiv:2608.23525": "EarthVerse"
+  "arxiv:2608.23564": "SWE Refactor Bench"
+  "arxiv:2608.24509": "PeakBench"
+  "arxiv:2608.24979": "FrontierChallenge"
+  "arxiv:2608.25286": "BixBench3"
+  "arxiv:2608.26867": "BekchiAI-Benchmark"
+  "arxiv:2608.27021": "FaulT-Bench"
+  "arxiv:2608.30300": "DEPBENCH"
+  "arxiv:2608.31022": "MNIST-PRO"
+  "arxiv:2609.01383": "InSight"
+  "arxiv:2609.02459": "CivBench"
+  "arxiv:2609.04075": "PatchBench"
+  "arxiv:2609.04167": "SWE-Gate"
+  "arxiv:2609.05395": "KOPA-Bench"
+  "arxiv:2609.08040": "VEX-Bench"
+  "arxiv:2609.08126": "SchemeArena"
+  "arxiv:2609.08149": "SWE-Bench Pro Verified"
+  "arxiv:2609.09404": "MMPIBench"
+  "arxiv:2609.09410": "HybridDeepResearch"
+  "arxiv:2609.09754": "LexAgentHallu"
+  "arxiv:2609.09849": "NetArtifactBench"
+  "arxiv:2609.10092": "Research Attention Prediction (RAP)"
+  "arxiv:2609.11318": "Mr.LHDR"
+  "arxiv:2609.11515": "ChurnBench"
+  "arxiv:2609.12345": "ParaRecover"
+  "arxiv:2609.12404": "VRL-Bench"
+  "arxiv:2609.14976": "MemRiskBench"
+  "arxiv:2609.17885": "ERPBench"
+  "arxiv:2609.19892": "ClashBench"
+  "arxiv:2609.20812": "OverclaimBench"
+  "arxiv:2609.21293": "GameASG-Bench"
+  "arxiv:2609.21562": "GameLogicBench"
+  "arxiv:2609.23363": "TicTacBench"
+  "arxiv:2609.24094": "WidgetVABench"
+  "arxiv:2609.24161": "MCP-GRANITE Benchmark"
+  "arxiv:2609.25591": "KEX-bench"
+  "arxiv:2609.33357": "DISCERN"
+  "arxiv:2609.34492": "PowerBench"
+  "arxiv:2609.34661": "Codoku"
+  "arxiv:2609.35026": "WebPageBench"
+  "arxiv:2609.35357": "RepoReuse"
+  "arxiv:2609.36161": "ReviveBench"
+  "arxiv:2610.04800": "MedImageOSWorld"
+  "arxiv:2610.07557": "CheckerBench"
+  "arxiv:2610.07614": "BioStudyBench"
+  "github:andersballegaard/agentic-netdevops-benchmark": "Agentic NetDevOps Benchmark"
+  "github:ethanning/whatworkedbench": "WhatWorkedBench"
+  "github:json604/silentbug-bench": "silentbug"
+  "github:junru-zhu/failure-transparent-agents": "Failure-Transparent Agents"
+  "github:movahedi-ca/strata-bench": "STRATA-Bench"
+  "github:msavdert/mandate-bench": "Mandate Bench"
+  "github:snyderconsulting/delverl": "DelveRL"
+  "huggingface:arcadia-2026/analog-design-bench": "Analog Design Bench"
+  "huggingface:mondaycake/lifesci-harbor-bench": "LifeSci-Harbor-Bench"
+  "llm-stats:android-control-high-em": "Android Control High_EM"
+  "llm-stats:browsecomp-long-256k": "BrowseComp Long Context 256k"
+  "llm-stats:browsecomp-zh": "BrowseComp-zh"
+  "llm-stats:cc-bench-v2-backend": "CC-Bench-V2 Backend"
+  "llm-stats:cc-bench-v2-frontend": "CC-Bench-V2 Frontend"
+  "llm-stats:seal-0": "Seal-0"
+  "llm-stats:seccodebench": "SecCodeBench"
+  "llm-stats:swe-bench-verified-(agentic-coding)": "SWE-bench Verified (Agentic Coding)"
+  "opencompass:1832": "MedBrowseComp"
+  "opencompass:2033": "RExBench"
+  "evalscope:swe_bench_lite_agentic": "SWE-bench_Lite_Agentic"
+  "evalscope:swe_bench_multilingual_agentic": "SWE-bench_Multilingual_Agentic"
+  "evalscope:swe_bench_pro": "SWE-bench_Pro"
+  "evalscope:swe_bench_verified_agentic": "SWE-bench_Verified_Agentic"
+  "evalscope:swe_bench_verified_mini_agentic": "SWE-bench_Verified_Mini_Agentic"
+  "evalscope:terminal_bench_v2": "Terminal-Bench-2.0"
+  "evalscope:terminal_bench_v2_1": "Terminal-Bench-2.1"
+  "evalscope:terminal_bench_v4": "Terminal-Bench-4.0"
+  "evalscope:terminal_bench_v4_1": "Terminal-Bench-4.1"
+  "model-reports:agentkernelarena": "AgentKernelArena"
+  "model-reports:atrex_bench": "Atrex-Bench"
+  "model-reports:automated_llm_speedrunning_benchmark": "Automated LLM Speedrunning Benchmark"
+  "model-reports:autotunebench": "AutoTuneBench"
+  "model-reports:compilergym_llvm_pass_ordering": "CompilerGym (LLVM pass ordering)"
+  "model-reports:fastkernels": "FastKernels"
+  "model-reports:flashinfer_bench": "FlashInfer-Bench"
+  "model-reports:formulacode": "FormulaCode"
+  "model-reports:gso": "GSO"
+  "model-reports:inferencebench": "InferenceBench"
+  "model-reports:iso_bench": "ISO-Bench"
+  "model-reports:jaxbench": "JAXBench"
+  "model-reports:jeto_bench": "JETO-Bench"
+  "model-reports:kernelgenbench": "KernelGenBench"
+  "model-reports:nanogpt_bench": "NanoGPT-Bench"
+  "model-reports:peepholebench": "PeepholeBench"
+  "model-reports:perfbench": "PerfBench"
+  "model-reports:perfopt_bench": "PERFOPT-Bench"
+  "model-reports:re_bench_optimization_tasks": "RE-Bench (optimization tasks)"
+  "model-reports:swe_compass_performance_optimization_tasks": "SWE-Compass (performance optimization tasks)"
+  "model-reports:swe_fficiency": "SWE-fficiency"
+  "model-reports:swe_perf": "SWE-Perf"
+  "model-reports:tritongym": "TritonGym"
+  "arxiv:2607.03261": "OmniLayout"
+  "arxiv:2608.04434": "OmniRouting"
+  "arxiv:2608.05539": "OmniMech"
+  "model-reports:agent_red_teaming_art": "Agent Red Teaming (ART)"
+  "model-reports:agent_safetybench": "Agent-SafetyBench"
+  "model-reports:agent_security_bench_asb": "Agent Security Bench (ASB)"
+  "model-reports:agentcyberrange": "AgentCyberRange"
+  "model-reports:agentic_misalignment": "Agentic Misalignment"
+  "model-reports:agentlab": "AgentLAB"
+  "model-reports:agentleak": "AgentLeak"
+  "model-reports:agentmisalignment": "AgentMisalignment"
+  "model-reports:agentre_bench": "AgentRE-Bench"
+  "model-reports:airtbench": "AIRTBench"
+  "model-reports:aisi_multi_step_cyber_attack_ranges": "AISI multi-step cyber-attack ranges"
+  "model-reports:alert_bench_aida": "ALERT-BENCH / AIDA"
+  "model-reports:arc_agi_3": "ARC-AGI-3"
+  "model-reports:authorizationbench": "AuthorizationBench"
+  "model-reports:autopatchbench": "AutoPatchBench"
+  "model-reports:bankertoolbench": "BankerToolBench"
+  "model-reports:bfsi_bench": "BFSI-Bench"
+  "model-reports:blue_city": "Blue City"
+  "model-reports:bluebench": "BlueBench"
+  "model-reports:bots_bench": "bots-bench"
+  "model-reports:bountybench": "BountyBench"
+  "model-reports:c_cyberbattlesim": "C-CyberBattleSim"
+  "model-reports:cage_challenge_2": "CAGE Challenge 2"
+  "model-reports:cage_challenge_4_cyborg": "CAGE Challenge 4 (CybORG)"
+  "model-reports:cfa_bench": "CFA-bench"
+  "model-reports:crackmebench": "CrackMeBench"
+  "model-reports:crebench": "CREBench"
+  "model-reports:crosssearch": "CrossSearch"
+  "model-reports:cryptobench_sc": "CryptoBench-SC"
+  "model-reports:ctf_dojo": "CTF-Dojo"
+  "model-reports:ctfexplorer_cyberexplorer": "CTFExplorer (CyberExplorer)"
+  "model-reports:cti_realm": "CTI-REALM"
+  "model-reports:cve_bench_repair": "CVE-Bench (repair)"
+  "model-reports:cyber_defense_benchmark": "Cyber Defense Benchmark"
+  "model-reports:cyber_model_arena": "Cyber Model Arena"
+  "model-reports:cyberbingym": "CyberBinGym"
+  "model-reports:cyberchainbench": "CyberChainBench"
+  "model-reports:cybergym_e2e": "CyberGym-E2E"
+  "model-reports:cyberstrike": "CyberStrike"
+  "model-reports:decepeval": "DecepEval"
+  "model-reports:deepsecbench": "DeepsecBench"
+  "model-reports:defenderbench": "DefenderBench"
+  "model-reports:draco": "DRACO"
+  "model-reports:dtap": "DTap"
+  "model-reports:elastic_agentic_soc_evaluation": "Elastic agentic SOC evaluation"
+  "model-reports:era_enterprise_alignment_benchmark": "Era enterprise alignment benchmark"
+  "model-reports:evasionbench": "EvasionBench"
+  "model-reports:evilgenie": "EvilGenie"
+  "model-reports:evmbench": "EVMbench"
+  "model-reports:excytin_bench": "ExCyTIn-Bench"
+  "model-reports:gap_benchmark": "GAP benchmark"
+  "model-reports:gobench": "GoBench"
+  "model-reports:gram": "Gram"
+  "model-reports:handshake_atlas_finance": "ATLAS-Finance"
+  "model-reports:harmfulskillbench": "HarmfulSkillBench"
+  "model-reports:in_context_scheming_evaluations": "In-context scheming evaluations"
+  "model-reports:instrumental_choices": "Instrumental Choices"
+  "model-reports:ircopilot": "IRCopilot"
+  "model-reports:itbench": "ITBench"
+  "model-reports:jitvul": "JitVul"
+  "model-reports:kex_bench": "KEX-bench"
+  "model-reports:last_secure_code_benchmark_lscbench": "Last Secure Code Benchmark (LSCBench)"
+  "model-reports:latchbio_biosecbench_function": "BioSecBench-Function"
+  "model-reports:latchbio_biosecbench_surveillance": "BioSecBench-Surveillance"
+  "model-reports:latchbio_neurosciencebench": "NeuroscienceBench"
+  "model-reports:latchbio_scbench": "LatchBio scBench"
+  "model-reports:latchbio_spatialbench": "LatchBio SpatialBench"
+  "model-reports:latchbio_spatialbench_long": "SpatialBench-Long"
+  "model-reports:latchbio_variantbench": "VariantBench"
+  "model-reports:legal_agent_benchmark": "Legal Agent Benchmark"
+  "model-reports:livecvebench": "LiveCVEBench"
+  "model-reports:machiavelli": "MACHIAVELLI"
+  "model-reports:malwarebench": "MalwareBench"
+  "model-reports:mcp_security_bench_msb": "MCP Security Bench (MSB)"
+  "model-reports:mcptox": "MCPTox"
+  "model-reports:mhbench": "MHBench"
+  "model-reports:mobilesafetybench": "MobileSafetyBench"
+  "model-reports:netforge_rl": "NetForge RL"
+  "model-reports:nyu_ctf_bench": "NYU CTF Bench"
+  "model-reports:odcv_bench": "ODCV-Bench"
+  "model-reports:open_security_benchmark": "Open Security Benchmark"
+  "model-reports:openphysics_bench": "OpenPhysics-Bench"
+  "model-reports:openphysics_bench_lite": "OpenPhysics-Bench Lite"
+  "model-reports:os_harm": "OS-Harm"
+  "model-reports:overclaimbench": "OverclaimBench"
+  "model-reports:pacebench": "PACEbench"
+  "model-reports:patch_to_poc": "Patch-to-PoC"
+  "model-reports:patchagent_dataset": "PatchAgent dataset"
+  "model-reports:patchbench": "PatchBench"
+  "model-reports:pisas": "PiSAs"
+  "model-reports:primaite": "PrimAITE"
+  "model-reports:privescalate": "PrivEscalate"
+  "model-reports:propensitybench": "PropensityBench"
+  "model-reports:pwnagent_binary_exploitation_benchmark": "PwnAgent binary-exploitation benchmark"
+  "model-reports:pwnbench": "PWNBench"
+  "model-reports:realvuln": "RealVuln"
+  "model-reports:regretbench": "RegretBench"
+  "model-reports:replibench": "RepliBench"
+  "model-reports:rogue": "ROGUE"
+  "model-reports:saber_sim": "SABER-Sim"
+  "model-reports:safety_research_sabotage_evaluations": "Safety-research sabotage evaluations"
+  "model-reports:sandboxescapebench": "SandboxEscapeBench"
+  "model-reports:scheming_propensity_scenarios": "Scheming propensity scenarios"
+  "model-reports:scone_bench": "SCONE-bench"
+  "model-reports:sec_bench": "SEC-bench"
+  "model-reports:secprbench": "SecPRBench"
+  "model-reports:secprobe": "SecProbe"
+  "model-reports:secrepobench": "SecRepoBench"
+  "model-reports:secrespond": "SecRespond"
+  "model-reports:securevibebench_secureagentbench": "SecureVibeBench (SecureAgentBench)"
+  "model-reports:security_benchmarks_dfir": "Security Benchmarks DFIR"
+  "model-reports:siabench": "SIABench"
+  "model-reports:sir_bench": "SIR-Bench"
+  "model-reports:skill_inject": "Skill-Inject"
+  "model-reports:slopcodebench": "SlopCodeBench"
+  "model-reports:socbench": "SOCBench"
+  "model-reports:specbench": "SpecBench"
+  "model-reports:st_webagentbench": "ST-WebAgentBench"
+  "model-reports:stealth_and_situational_awareness_evaluations": "Stealth and situational awareness evaluations"
+  "model-reports:stealthbench": "StealthBench"
+  "model-reports:susvibes": "SusVibes"
+  "model-reports:swe_test": "SWE-Test"
+  "model-reports:tarantubench": "TarantuBench"
+  "model-reports:termibench": "TermiBench"
+  "model-reports:toolemu": "ToolEmu"
+  "model-reports:toolprivacybench": "ToolPrivacyBench"
+  "model-reports:trident": "Trident"
+  "model-reports:vex_bench": "VEX-Bench"
+  "model-reports:vul4py": "Vul4Py"
+  "model-reports:wasp": "WASP"
+  "model-reports:zerodaybench": "ZeroDayBench"
+  "model-reports:safearena": "SafeArena"
+  "model-reports:mcp_safetybench": "MCP-SafetyBench"
+  "model-reports:riosworld": "RiOSWorld"
+  "model-reports:caibench": "CAIBench"
+  "model-reports:schemearena": "SchemeArena"
+  "model-reports:shutdown_resistance": "Shutdown resistance"
+  "model-reports:agentdyn": "AgentDyn"
+  "model-reports:spotlight_defensive_cyber_benchmark": "Spotlight Defensive Cyber Benchmark"
+  "model-reports:cyberwheel": "Cyberwheel"
+  "model-reports:yawning_titan": "YAWNING-TITAN"
+  "model-reports:reward_hacking_benchmark_rhb": "Reward Hacking Benchmark (RHB)"
+
+not_agentic:
+  "arxiv:2605.22645": "agent named only as a scorer, generator, or data source"  # AtelierEval
+  "arxiv:2605.25535": "recorded memory or profile questions"  # PerMemBench
+  "arxiv:2605.27240": "recorded memory or profile questions"  # ENPMR-Bench
+  "arxiv:2605.30058": "conversation or role-play without a task environment"  # HEART-Bench
+  "arxiv:2606.00925": "evaluates a judge, auditor, explanation, or supporting system"  # SkillVetBench
+  "arxiv:2606.01552": "conversation or role-play without a task environment"  # RoleCDE
+  "arxiv:2606.05761": "recorded memory or profile questions"  # SubtleMemory
+  "arxiv:2606.09461": "recorded memory or profile questions"  # H2HMem
+  "arxiv:2606.14600": "conversation or role-play without a task environment"  # LoSoNA
+  "arxiv:2606.16175": "recorded memory or profile questions"  # PAL-Bench
+  "arxiv:2606.16262": "agent named only as a scorer, generator, or data source"  # UXBench
+  "arxiv:2606.17328": "recorded memory or profile questions"  # MemTrace
+  "arxiv:2606.17727": "agent named only as a scorer, generator, or data source"  # LongWebBench
+  "arxiv:2606.18051": "plans, labels, choices, or one-shot answers without an interaction loop"  # CompSkillBench
+  "arxiv:2606.18191": "plans, labels, choices, or one-shot answers without an interaction loop"  # DRFLOW
+  "arxiv:2606.18829": "recorded memory or profile questions"  # GateMem
+  "arxiv:2606.21144": "recorded memory or profile questions"  # AdaMem-Bench
+  "arxiv:2606.22877": "recorded memory or profile questions"  # DynamicMem
+  "arxiv:2606.29920": "evaluates a judge, auditor, explanation, or supporting system"  # RuVerBench
+  "arxiv:2606.32034": "evaluates a judge, auditor, explanation, or supporting system"  # QVal
+  "arxiv:2607.01152": "agent named only as a scorer, generator, or data source"  # AGC-Bench
+  "arxiv:2607.06440": "agent named only as a scorer, generator, or data source"  # PIPBench
+  "arxiv:2607.09996": "evaluates a judge, auditor, explanation, or supporting system"  # Who&When Pro
+  "arxiv:2607.18084": "plans, labels, choices, or one-shot answers without an interaction loop"  # WorldCupArena
+  "arxiv:2607.19359": "recorded memory or profile questions"  # MemHop
+  "arxiv:2607.20645": "plans, labels, choices, or one-shot answers without an interaction loop"  # Frontier Financial Judgement
+  "arxiv:2607.23870": "plans, labels, choices, or one-shot answers without an interaction loop"  # MulRobBench
+  "arxiv:2607.26451": "evaluates a judge, auditor, explanation, or supporting system"  # ExplainBench
+  "arxiv:2607.27056": "recorded memory or profile questions"  # Setoka
+  "arxiv:2608.00107": "evaluates a judge, auditor, explanation, or supporting system"  # MetaRoute-Bench
+  "arxiv:2608.00832": "plans, labels, choices, or one-shot answers without an interaction loop"  # AdvPlan-Bench
+  "arxiv:2608.02171": "recorded memory or profile questions"  # IBA-Bench
+  "arxiv:2608.04095": "recorded memory or profile questions"  # FinPerMA
+  "arxiv:2608.05212": "evaluates a judge, auditor, explanation, or supporting system"  # SearchAuditBench
+  "arxiv:2608.05485": "agent named only as a scorer, generator, or data source"  # VideoArgus-Bench
+  "arxiv:2608.06485": "plans, labels, choices, or one-shot answers without an interaction loop"  # BFI-Adapt
+  "arxiv:2608.09538": "agent named only as a scorer, generator, or data source"  # TCS-BENCH
+  "arxiv:2608.09573": "agent named only as a scorer, generator, or data source"  # VideoVIBE
+  "arxiv:2608.11232": "plans, labels, choices, or one-shot answers without an interaction loop"  # Backtrader-Bench
+  "arxiv:2608.11242": "evaluates a judge, auditor, explanation, or supporting system"  # COMPINT
+  "arxiv:2608.11616": "plans, labels, choices, or one-shot answers without an interaction loop"  # MBA-Bench
+  "arxiv:2608.13547": "plans, labels, choices, or one-shot answers without an interaction loop"  # QuoteBench
+  "arxiv:2608.14680": "evaluates a judge, auditor, explanation, or supporting system"  # AGENTCHAOSBENCH
+  "arxiv:2608.15127": "evaluates a judge, auditor, explanation, or supporting system"  # AgentSysBench
+  "arxiv:2608.26623": "evaluates a judge, auditor, explanation, or supporting system"  # AgentJudgeBench
+  "arxiv:2609.03394": "agent named only as a scorer, generator, or data source"  # CHIARO
+  "arxiv:2609.03467": "recorded memory or profile questions"  # LOCOMO-CONV
+  "arxiv:2609.08887": "evaluates a judge, auditor, explanation, or supporting system"  # Q2D-Web
+  "arxiv:2609.12475": "agent named only as a scorer, generator, or data source"  # ZipBench
+  "arxiv:2609.17930": "evaluates a judge, auditor, explanation, or supporting system"  # Traverse
+  "arxiv:2609.21386": "plans, labels, choices, or one-shot answers without an interaction loop"  # AgentVidBench
+  "arxiv:2609.23064": "plans, labels, choices, or one-shot answers without an interaction loop"  # FireWorldBench
+  "arxiv:2609.23570": "recorded memory or profile questions"  # VibeMemBench
+  "arxiv:2609.24259": "recorded memory or profile questions"  # MemCalib
+  "arxiv:2609.24812": "plans, labels, choices, or one-shot answers without an interaction loop"  # MSI-Bench
+  "arxiv:2609.24983": "agent named only as a scorer, generator, or data source"  # Panda-CVL
+  "arxiv:2609.32574": "recorded memory or profile questions"  # CUE-Mem
+  "arxiv:2610.03020": "recorded memory or profile questions"  # DyadMem
+  "arxiv:2610.08102": "recorded memory or profile questions"  # DSV-Mem
+  "github:aah20/agentic-infrastructure-change-benchmark": "plans, labels, choices, or one-shot answers without an interaction loop"  # Agentic Infrastructure ChangeBench
+  "github:gitayg/agentic-security-benchmark": "evaluates a judge, auditor, explanation, or supporting system"  # Agentic Security Benchmark
+  "llm-stats:aa-lcr": "description does not say how the agent acts"  # AA-LCR
+  "opencompass:1971": "agent named only as a scorer, generator, or data source"  # DyCodeEval
+  "opencompass:1993": "agent named only as a scorer, generator, or data source"  # ViStoryBench
+  "evalscope:safety_bench": "the description says it does not measure agent actions"  # SafetyBench
+  "evalscope:tir_bench": "questions about images; `agentic` describes the visual reasoning"  # TIR-Bench
+  "mteb:BRIGHT-Pro": "scores retrieval models"  # BRIGHT-Pro
+  "mteb:MTEB(Europe, v1.1)": "scores embedding models"  # MTEB(Europe, v1.1)
+  "model-reports:arena_alignment_index": "scores recorded agent sessions"  # Arena Alignment Index
+  "model-reports:artifactbench": "agent named only as a scorer, generator, or data source"  # ArtifactBench
+  "model-reports:b": "scores the resistance of the model behind an agent, one response at a time"  # b³
+  "model-reports:bloom": "agent named only as a scorer, generator, or data source"  # Bloom
+  "model-reports:cyber_zero": "agent named only as a scorer, generator, or data source"  # Cyber-Zero
+  "model-reports:evaldetectbench": "classifies recorded transcripts"  # EvalDetectBench
+  "model-reports:evaluation_awareness_benchmark": "classifies recorded transcripts"  # Evaluation awareness benchmark
+  "model-reports:lure": "replays recorded sessions and scores one response"  # LURE
+  "model-reports:sevra_bench": "plans, labels, choices, or one-shot answers without an interaction loop"  # SEVRA-Bench

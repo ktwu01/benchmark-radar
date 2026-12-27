@@ -1,0 +1,68 @@
+<p><em>原作者：Ryan Douglas（<a href="https://x.com/Galois1997">@Galois1997</a>），X 简介写的是“MTS @ Reflection”。原文：<a href="https://x.com/Galois1997/status/2136145474050462196">《Reflections on a Year of Training Data》</a>，2026 年 12 月 24 日发布的 X 长文，本文依据 12 月 25 日读到的版本。下面是我们用自己的话写的解读，没有转载原文。作者声明这些是个人看法，不代表雇主的数据需求、采购做法或研究重点。</em></p>
+<p><strong>先说结论：</strong>一位见过几十家训练数据供应商的 AI 实验室技术人员认为，训练数据里机会仍然很大，但好挣的钱已经被挣走不少。作者点出的空白是贴近真实工作的任务、逼真的网络安全环境、和商业价值挂钩的医疗与生物任务；品味和 AI 性格这类方向则还很早期。</p>
+
+<h2>Douglas 这一年看到了什么</h2>
+<ul>
+  <li><strong>小而专的公司多了起来。</strong>团队很精简，技术能力强，只做一个垂直领域，创始人偏年轻，常常毕业才一两年，甚至更早。Douglas 据此判断市场开始分化成一个个细分赛道。</li>
+  <li><strong>做公司数据买卖的中间商很多。</strong>纯做这门生意的公司有好几十家，批量出手原始数据。其中有正经公司，但不少是原来做加密货币或房地产的人，想倒一手快钱，常常纯当中间人，在企业和 AI 实验室之间牵线。</li>
+  <li><strong>新方向开始有人进场。</strong>有新公司开始做没有标准答案的东西，比如品味、AI 的性格。作者认为这是最有意思的问题之一，而且还很早期。机器人和电子游戏数据增长很快。简单领域挤满之后，没有专业背景的人也进了湿实验生物、CAD、机器人数据。</li>
+  <li><strong>MBA 创业者开始零星出现。</strong>Douglas 认为这不能直接当危险信号，但 MBA 开始感兴趣的时间，往往和一波热度的局部高点对得上。</li>
+</ul>
+<p>价格上，Douglas 预计会两极分化。最稀缺、质量最高的公司数据继续涨价，尤其是个人信息清理得扎实、上下文梳理清楚的那种。作者直言绝大多数公司数据纯属垃圾，预计普通的公司数据和代码仓库很快供过于求，拉低整个行业的价格。这是预测，原文没有给价格数字。</p>
+
+<h2>他认为哪里还有空间</h2>
+<p>Douglas 说这个市场很大、增长很快，同时极度分散、竞争激烈，也看不出客户会认准哪一家。他点了三个方向。</p>
+<ul>
+  <li><strong>真实、有代表性的企业任务。</strong>从头想清楚怎么采集真实场景，再做成贴合人们实际工作和使用 AI 方式的任务。作者拿它和另一种做法对照：盯着通用企业评测一点点刷分。</li>
+  <li><strong>网络安全。</strong>明确在增长，而且造一个有代表性的环境仍然很考手艺和专业功底。</li>
+  <li><strong>商业医疗与生物。</strong>作者提醒的陷阱是一头扎进临床或学术问题，做出来的东西对不上商业价值。临床、药物研发里的一些环节，已经有公司做得不错。</li>
+</ul>
+
+<h2>买方眼里的供应商</h2>
+<p>Douglas 给供应商的建议，反过来看就是哪些做法会减分：发陌生私信约对方开 30 分钟电话会，没有官网和公司邮箱，官网几乎什么都不写，跟进拖沓，乱抬价，许诺过头。作者希望供应商把优势说清楚，先把证据发过来，因为研究员很少有时间为一封没有证据的陌生邮件开会。实验室手里的参照也够多，大部分数据该值多少钱，心里有数，除非是最前沿的数据，要高了一眼就能看出来。作者还看到不少数据公司在转做垂直部署、后训练和评测，很多实验室也在做这些事，双方既合作又竞争。这种关系也有好处：供应商可以在数据之外帮上忙，比如一起做评测、分享行业观察、介绍客户。</p>
+
+<h2>这对读者意味着什么</h2>
+<p><strong>做 benchmark 的人：</strong>我们认为，Douglas 这份清单里最不好落实的词是“有代表性”。一道题可以很难，却和任何人的工作都不像。要交代清楚任务来自谁的工作、这件事多久做一次、做到什么程度本人才认可。作者还强调任务的构成：一套题里放哪些任务、各占多少，要跟着人们实际怎么工作来定。</p>
+<p><strong>训练模型的团队：</strong>如果普通数据即将又多又便宜，挑数据就得自己下功夫。目录再大也说明不了什么，要打开样本、查过评分器才知道。</p>
+<p><strong>刚接触这个领域的人：</strong>训练数据是模型学习用的材料，评测是学完之后考的试。假设有两家卖模拟题的，一家有从旧网站抄来的 10 万道题，另一家只有 200 道，但出题人每天就干这份工作，每道题都有明确的判分办法。前者题量大，后者更能看出一个人能不能胜任。</p>
+
+<h2>拿到样本先问五个问题</h2>
+<p>这一节是我们的看法，Douglas 没有这样写。别人想卖给你的数据集、想让你相信的 benchmark，都可以照这几条问。</p>
+<div class="blog-panel">
+  <h3>用之前先查</h3>
+  <ol>
+    <li><strong>这是谁的工作？</strong>问清任务由谁编写或记录，和这个人日常做的事有多接近。</li>
+    <li><strong>不干活能不能混过去？</strong>Epoch AI 那篇<a href="https://epoch.ai/gradient-updates/state-of-rl-envs">强化学习环境问答</a>里，一位受访者的要求是：拿到高奖励，必须代表任务真的解决了，钻空子不算。</li>
+    <li><strong>每道题都做得出来吗，难度有没有梯度？</strong>同一篇问答里有位创始人提醒，通过率为零的题可能根本做不出来，除非另一个人在不看答案的情况下解出来过。</li>
+    <li><strong>数据从哪来？</strong>查使用权、个人信息怎么清理的、同样的材料是不是早已公开。</li>
+    <li><strong>再跑一次结果还成立吗？</strong>自己多跑几遍样本，抽一些运行记录读一读。</li>
+  </ol>
+</div>
+<p>公开 benchmark 的分数说明模型在那批题上表现如何。那批题像不像你的工作，要拿自己的任务对照过才知道。</p>
+
+<h2>这些方向附近的公开测试</h2>
+<p>想知道哪些东西已经公开，可以从下面这些 Radar 页面看起。原文没有提到它们，也没有替它们背书。</p>
+<ul>
+  <li>企业工作：<a href="/benchmarks/llm-stats-gdpval/">GDPval</a>、<a href="/benchmarks/llm-stats-automationbench-aa/">AutomationBench-AA</a>、<a href="/benchmarks/llm-stats-tau-bench/">Tau-bench</a>、<a href="/benchmarks/llm-stats-osworld-2-0/">OSWorld 2.0</a></li>
+  <li>网络安全：<a href="/benchmarks/llm-stats-cybench/">CyBench</a>、<a href="/benchmarks/llm-stats-cybergym/">CyberGym</a></li>
+  <li>医疗：<a href="/benchmarks/llm-stats-healthbench-professional/">HealthBench Professional</a></li>
+  <li>写作：<a href="/benchmarks/llm-stats-writingbench/">WritingBench</a>、<a href="/benchmarks/llm-stats-creative-writing-v3/">Creative Writing v3</a></li>
+  <li>游戏、CAD、机器人：<a href="/benchmarks/llm-stats-gameworld/">GameWorld</a>、<a href="/benchmarks/llm-stats-benchcad/">BenchCAD</a>、<a href="/benchmarks/robodojo-sim/">RoboDojo Sim</a></li>
+</ul>
+
+<h2>哪些能核实</h2>
+<p>原文大部分是作者的亲身观察和判断，外人无法验证。</p>
+<table>
+<thead><tr><th>内容</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>作者在 Reflection 工作</td><td>吻合。X 简介如此，Reflection 员工 Brandon Amos 的 <a href="https://bamos.github.io/presentations/2026.beam.pdf">Beam 演讲材料</a>贡献者名单里也有 Ryan Douglas。</td></tr>
+<tr><td>近期发布的 Astra 和 Opus 5.6 能解释机器人、游戏数据为什么增长</td><td>无法证实。<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic 的发布页</a>报告了机器人成绩（RoboDojo Sim），<a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI 的 GPT-6.3 Astra 发布页</a>举了游戏的例子。两页展示了相关能力，都没有谈训练数据，数据增长和发布之间的关系是作者的推断。</td></tr>
+<tr><td>小公司和年轻创始人增多、大量中间商、MBA 进场</td><td>未核实。都是作者个人观察，没有计数和样本。</td></tr>
+<tr><td>公司数据趋于饱和、普通数据会降价</td><td>属于预测，原文没有数字。</td></tr>
+</tbody>
+</table>
+
+<div class="blog-caveat">
+  <strong>注意：</strong>这是一个人从一个位置看到的情况。实验室里的人看到的是找上门的供应商，未必是整个市场；买方本身也希望供给更多、价格合理。
+</div>
+<p><em>原作者：Ryan Douglas（@Galois1997）。原文链接：<a href="https://x.com/Galois1997/status/2136145474050462196">https://x.com/Galois1997/status/2136145474050462196</a>。</em></p>

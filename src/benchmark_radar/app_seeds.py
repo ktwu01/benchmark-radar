@@ -613,14 +613,23 @@ def _benchmark_date(
 ) -> tuple[str | None, str | None]:
     """Mirror skyline.js: release, score publication, then a labelled score-date proxy."""
 
-    def valid(value: Any) -> bool:
-        try:
-            return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
-        except ValueError:
+    def valid(value: Any, *, allow_month: bool = False) -> bool:
+        if not isinstance(value, str):
             return False
+        try:
+            if date.fromisoformat(value).isoformat() == value:
+                return True
+        except ValueError:
+            pass
+        if allow_month and len(value) == 7 and value[4] == "-":
+            try:
+                return date.fromisoformat(f"{value}-01").isoformat()[:7] == value
+            except ValueError:
+                return False
+        return False
 
     for released in [(entry or {}).get("released"), record.get("released")]:
-        if valid(released):
+        if valid(released, allow_month=True):
             return released, "Released"
     reports = [record.get("first_reported_at"), record.get("first_score_reported_at")]
     reports += [
@@ -825,7 +834,13 @@ _MEDIUM_MONTHS = (
 def _medium_date(value: str) -> str:
     """Match formatDate(value, {dateStyle: "medium"}) for the en locale."""
     try:
-        year, month, day = (int(part) for part in value.split("-")[:3])
+        parts = value.split("-")
+        if len(parts) == 2 and len(parts[0]) == 4 and len(parts[1]) == 2:
+            year, month = int(parts[0]), int(parts[1])
+            if 1 <= month <= 12:
+                return f"{_MEDIUM_MONTHS[month - 1]} {year}"
+            return "Unknown"
+        year, month, day = (int(part) for part in parts[:3])
         return f"{_MEDIUM_MONTHS[month - 1]} {day}, {year}"
     except (AttributeError, IndexError, ValueError):
         return "Unknown"
@@ -1563,6 +1578,10 @@ def _direction_trends_seed(
             "add up to a total.",
             "Undated counts every record in the direction that has no release date, whatever "
             "the window.",
+            f"{model['month_only']:,} records dated only to a month overlap this period; each "
+            "counts only in a window that holds its whole month and in no weekly bar."
+            if model["month_only"]
+            else "",
             ""
             if model["comparable"]
             else "No comparison: the previous 30 days start before the discovery stream "

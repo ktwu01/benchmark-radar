@@ -1308,7 +1308,7 @@ def benchmark_slugs(shard_dir: Path) -> list[str]:
 
 
 def _is_calendar_date(value: str) -> bool:
-    """True only for a real `YYYY-MM-DD` day.
+    """True only for a real `YYYY-MM-DD` day or `YYYY-MM` month.
 
     Shape alone is not enough: `2023-02-29` matches the pattern and would reach
     structured data as an invalid `datePublished`. The round trip also rejects the forms
@@ -1316,9 +1316,16 @@ def _is_calendar_date(value: str) -> bool:
     `20230101`.
     """
     try:
-        return date.fromisoformat(value).isoformat() == value
+        if date.fromisoformat(value).isoformat() == value:
+            return True
     except ValueError:
-        return False
+        pass
+    if len(value) == 7 and value[4] == "-":
+        try:
+            return date.fromisoformat(f"{value}-01").isoformat()[:7] == value
+        except ValueError:
+            return False
+    return False
 
 
 def benchmark_sitemap_entries(shard_dir: Path) -> list[tuple[str, str | None]]:

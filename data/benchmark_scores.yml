@@ -732,6 +732,18 @@ benchmarks:
     unit: score
     min_score: 0
     max_score: 1
+  - benchmark_id: openphysics_bench
+    metric: mean_points
+    direction: higher_is_better
+    unit: points
+    min_score: 0
+    max_score: 100
+  - benchmark_id: openphysics_bench_lite
+    metric: mean_points
+    direction: higher_is_better
+    unit: points
+    min_score: 0
+    max_score: 100
   - benchmark_id: persona_cua_bench
     metric: task_completion
     direction: higher_is_better
@@ -32246,3 +32258,463 @@ results:
     reported_at: 2026-04-22
     value: 57.4
     read_from: html_text
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI 0.177.3, persistent reasoning"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 54.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 50.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code 2.1.354, max reasoning; 14 of the 50 problems fell back to Claude Opus 5.5"
+    model: "Claude Opus 5.6"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 50.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.2 Sol"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 46.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Fable 5.2"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 45.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 42.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 3 runs per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 41.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI 1.6.1, xhigh reasoning"
+    model: "Gemini Helium"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 41.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, xhigh reasoning"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 41.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.1 Terra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 38.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Sonnet 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 37.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, high reasoning"
+    model: "Gemini 4 Carbon"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 35.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, xhigh reasoning"
+    model: "Gemini 4 Hydrogen"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 31.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 27.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "MiniMax M4"
+    organization: MiniMax
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 26.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Grok Build, xhigh reasoning"
+    model: "Grok 4.7"
+    organization: xAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 24.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Haiku 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 22.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 3 runs per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, high reasoning"
+    model: "Hy4"
+    organization: Tencent
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 21.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6 Luna"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 20.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 20.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "GLM-5.3"
+    organization: Z.ai
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 19.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 17.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, full thinking"
+    model: "Nemotron 3 Ultra"
+    organization: NVIDIA
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 6.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI 0.177.3, persistent reasoning"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 64.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 63.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code 2.1.354, max reasoning; 4 of the 20 problems fell back to Claude Opus 5.5"
+    model: "Claude Opus 5.6"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 61.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.2 Sol"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 59.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, xhigh reasoning"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 58.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Fable 5.2"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 57.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 53.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 3 runs per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 52.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI 1.6.1, xhigh reasoning"
+    model: "Gemini Helium"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 51.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, high reasoning"
+    model: "Gemini 4 Carbon"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 49.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.1 Terra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 49.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Sonnet 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 45.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, xhigh reasoning"
+    model: "Gemini 4 Hydrogen"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 41.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 33.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "MiniMax M4"
+    organization: MiniMax
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 33.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Grok Build, xhigh reasoning"
+    model: "Grok 4.7"
+    organization: xAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 31.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Haiku 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 29.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 3 runs per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, high reasoning"
+    model: "Hy4"
+    organization: Tencent
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 26.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6 Luna"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 24.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 24.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 23.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "GLM-5.3"
+    organization: Z.ai
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 21.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, full thinking"
+    model: "Nemotron 3 Ultra"
+    organization: NVIDIA
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 7.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run

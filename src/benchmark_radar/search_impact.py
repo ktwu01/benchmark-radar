@@ -32,10 +32,10 @@ from bisect import bisect_left, bisect_right
 from collections.abc import Iterable
 from typing import Any
 
+# Read from GitHub and Hugging Face, each on or before the record's ``collected_by``.
+ATTENTION_SIGNALS = ("github_stars", "hf_paper_upvotes", "hf_dataset_downloads")
 IMPACT_SIGNALS = (
-    "github_stars",
-    "hf_paper_upvotes",
-    "hf_dataset_downloads",
+    *ATTENTION_SIGNALS,
     "scored_models",
     "lab_reports",
 )
@@ -87,6 +87,22 @@ def impact_signals(record: dict[str, Any]) -> dict[str, float]:
     return {
         name: number for name, value in values.items() if (number := _number(value)) is not None
     }
+
+
+def impact_counts(record: dict[str, Any]) -> dict[str, int | str]:
+    """The counts behind a record's impact score, for search evidence badges (#1545).
+
+    A measured zero lowers the score, so it is kept; a missing signal is unknown
+    and is left out. Every GitHub and Hugging Face count was read on or before
+    ``collected_by``; HF downloads cover the 30 days before they were read.
+    """
+    counts: dict[str, int | str] = {
+        name: int(round(value)) for name, value in impact_signals(record).items()
+    }
+    collected_by = (record.get("attention_signals") or {}).get("collected_by")
+    if collected_by and not counts.keys().isdisjoint(ATTENTION_SIGNALS):
+        counts["collected_by"] = str(collected_by)
+    return counts
 
 
 def primary_direction(record: dict[str, Any]) -> str | None:
