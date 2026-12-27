@@ -140,6 +140,7 @@ def as_python(model):
         "window_days": model["windowDays"],
         "discovery_since": model["discoverySince"],
         "comparable": model["comparable"],
+        "month_only": model["monthOnly"],
         "rows": model["rows"],
     }
 
@@ -181,6 +182,9 @@ def test_site_and_python_agree_on_rule_cases():
         record("2026-10-01"),
         record("2026-05-01", ["math"]),
         record("2026-01-01", ["science"], source="opencompass_hub"),
+        record("2026-09", ["math"], source="opencompass_hub"),
+        record("2026-08", ["science"], source="opencompass_hub"),
+        record("2026-10", ["math"], source="opencompass_hub"),
     ]
     for model in site_rows(records, TAXONOMY, "2026-10-14", [30, 60, 90]):
         assert as_python(model) == direction_trend_rows(
@@ -231,6 +235,30 @@ def test_seed_shows_the_section_with_default_window_rows():
     assert '<svg viewBox="0 0 96 20" class="direction-spark" aria-hidden="true">' in body
     # Without a discovery crawl there is no window to anchor.
     assert _direction_trends_seed({}, [record("2026-10-10", ["math"], source="x")], TAXONOMY) == {}
+
+
+def test_month_only_dates_count_only_where_the_whole_month_fits():
+    # 30 days to Oct 14 run Sep 15 to Oct 14, so "2026-09" may or may not fall
+    # inside; 90 days run Jul 17 to Oct 14, which holds all of August.
+    records = [
+        record("2026-05-01", ["science"]),
+        record("2026-09", ["math"], source="opencompass_hub"),
+        record("2026-08", ["math"], source="opencompass_hub"),
+        record("2026-10", ["math"], source="opencompass_hub"),  # may be after the anchor
+    ]
+    month = direction_trend_rows(records, TAXONOMY, "2026-10-14", 30)
+    math = next(row for row in month["rows"] if row["id"] == "math")
+    assert (math["current"], math["previous"]) == (0, 0)
+    assert set(math["weekly"]) == {0}
+    assert month["month_only"] == 3
+    quarter = direction_trend_rows(records, TAXONOMY, "2026-10-14", 90)
+    math = next(row for row in quarter["rows"] if row["id"] == "math")
+    assert math["current"] == 2
+    assert [r["name"] for r in direction_focus_records(records, "math", "2026-10-14", 90)] == [
+        records[1]["name"],
+        records[2]["name"],
+    ]
+    assert direction_focus_records(records, "math", "2026-10-14", 30) == []
 
 
 def test_undated_records_are_counted_not_dropped():

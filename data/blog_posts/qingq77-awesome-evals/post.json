@@ -1,0 +1,13 @@
+{
+  "title": "An agent evaluation reading list needs a date on it",
+  "title_zh": "一份 Agent 评测书单，看数字要连日期一起看",
+  "description": "QingQ77 recommends BenchFlow's awesome-evals. Its section on benchmark integrity is a good place to start, and the figures shared about the list in June have since changed.",
+  "published": "2026-12-25",
+  "tags": ["agent evaluation", "benchmark integrity", "reading list", "evals"],
+  "sources": [
+    {"title": "Geek Lite (@QingQ77), recommendation of BenchFlow's awesome-evals (X post, Chinese), 2026-06-25", "url": "https://x.com/QingQ77/status/2070170402219765943"},
+    {"title": "BenchFlow, awesome-evals (GitHub repository)", "url": "https://github.com/benchflow-ai/awesome-evals"},
+    {"title": "OpenAI, \"Separating signal from noise in coding evaluations\", 2026-07-08", "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/"},
+    {"title": "FutureHouse, \"About 30% of Humanity's Last Exam Chemistry/Biology Answers are Likely Wrong\", 2025-07-23", "url": "https://www.futurehouse.org/research-announcements/hle-exam"}
+  ]
+}

@@ -5,7 +5,11 @@ cases:
     query: math reasoning
     scope: catalog
     kind: topical
-    must_include: [MATH, MATH-500, SAT Math]
+    # SAT Math left this case in #360: EvalScope's registry adds
+    # Competition-MATH (the MATH dataset under its EvalScope name), which ranks
+    # 20th, so SAT Math is 21st behind twenty math benchmarks. A rank cutoff
+    # is not what this case checks; that MATH and MATH-500 surface is.
+    must_include: [MATH, MATH-500]
 
   - id: visual-reasoning
     query: visual reasoning
@@ -17,7 +21,9 @@ cases:
     query: long horizon agent
     scope: catalog
     kind: topical
-    must_include: [CoWorkBench, Legal Agent Benchmark]
+    # CoWorkBench ranks 21st once EvalScope's Toolathlon wrapper, itself a
+    # long-horizon tool-use benchmark, joins the catalog (#360).
+    must_include: [Long-Horizon-Terminal-Bench, Legal Agent Benchmark]
 
   - id: coding-benchmark
     query: coding benchmark

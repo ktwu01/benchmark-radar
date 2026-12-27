@@ -15500,3 +15500,253 @@ organizations:
       url: https://github.com/sunblaze-ucb/vero
   added_at: '2026-09-06'
   review_after: '2026-12-06'
+- login: Einsia
+  display_name: Einsia
+  tier: standard
+  source_evidence: https://github.com/Einsia
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Requested in #406. Einsia publishes SWE-Refactor-Bench, a catalog benchmark of whole-repository stack migrations by coding agents, and ProgramBench-Pro, which the Latest releases cohort tracks (data/release_repos.yml).'
+    sample_repositories:
+    - full_name: Einsia/SWE-Refactor-Bench
+      url: https://github.com/Einsia/SWE-Refactor-Bench
+    - full_name: Einsia/ProgramBench-Pro
+      url: https://github.com/Einsia/ProgramBench-Pro
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: latchbio
+  display_name: latchbio
+  tier: standard
+  source_evidence: https://github.com/latchbio
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 10 catalog benchmarks: BioSecBench-Function (latchbio/biosecbench-function), BioSecBench-Surveillance (latchbio/biosecbench-surveillance), EpiBench (latchbio/epibench), NeuroscienceBench (latchbio/neurobench), OncologyBench (latchbio/oncologybench), LatchBio scBench (latchbio/scbench), LatchBio SpatialBench (latchbio/spatialbench), SpatialBench-Long (latchbio/spatialbench-long), TxBench-PP (latchbio/txbench), VariantBench (latchbio/variantbench). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: latchbio/biosecbench-function
+      url: https://github.com/latchbio/biosecbench-function
+    - full_name: latchbio/biosecbench-surveillance
+      url: https://github.com/latchbio/biosecbench-surveillance
+    - full_name: latchbio/epibench
+      url: https://github.com/latchbio/epibench
+    - full_name: latchbio/neurobench
+      url: https://github.com/latchbio/neurobench
+    - full_name: latchbio/oncologybench
+      url: https://github.com/latchbio/oncologybench
+    - full_name: latchbio/scbench
+      url: https://github.com/latchbio/scbench
+    - full_name: latchbio/spatialbench
+      url: https://github.com/latchbio/spatialbench
+    - full_name: latchbio/spatialbench-long
+      url: https://github.com/latchbio/spatialbench-long
+    - full_name: latchbio/txbench
+      url: https://github.com/latchbio/txbench
+    - full_name: latchbio/variantbench
+      url: https://github.com/latchbio/variantbench
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: scaleapi
+  display_name: scaleapi
+  tier: standard
+  source_evidence: https://github.com/scaleapi
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 5 catalog benchmarks: GSM1k (scaleapi/gsm1k_eval), MCP Atlas (scaleapi/mcp-atlas), SWE Atlas (scaleapi/swe-atlas), SWE-Bench Pro (scaleapi/swe-bench_pro-os), SWE-INTERACT (scaleapi/swe-interact). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: scaleapi/gsm1k_eval
+      url: https://github.com/scaleapi/gsm1k_eval
+    - full_name: scaleapi/mcp-atlas
+      url: https://github.com/scaleapi/mcp-atlas
+    - full_name: scaleapi/swe-atlas
+      url: https://github.com/scaleapi/swe-atlas
+    - full_name: scaleapi/swe-bench_pro-os
+      url: https://github.com/scaleapi/swe-bench_pro-os
+    - full_name: scaleapi/swe-interact
+      url: https://github.com/scaleapi/swe-interact
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: opendatalab
+  display_name: opendatalab
+  tier: standard
+  source_evidence: https://github.com/opendatalab
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 3 catalog benchmarks: CHARM (opendatalab/charm), LOKI (opendatalab/loki), OmniDocBench (opendatalab/omnidocbench). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: opendatalab/charm
+      url: https://github.com/opendatalab/charm
+    - full_name: opendatalab/loki
+      url: https://github.com/opendatalab/loki
+    - full_name: opendatalab/omnidocbench
+      url: https://github.com/opendatalab/omnidocbench
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: nju-link
+  display_name: nju-link
+  tier: standard
+  source_evidence: https://github.com/nju-link
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 5 catalog benchmarks: AVE-Compass (nju-link/ave-compass), CoVEBench (nju-link/covebench), TELBench (nju-link/drift), GameLogicBench (nju-link/gamelogicbench), OmniCap-IF (nju-link/omnicap-if). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: nju-link/ave-compass
+      url: https://github.com/nju-link/ave-compass
+    - full_name: nju-link/covebench
+      url: https://github.com/nju-link/covebench
+    - full_name: nju-link/drift
+      url: https://github.com/nju-link/drift
+    - full_name: nju-link/gamelogicbench
+      url: https://github.com/nju-link/gamelogicbench
+    - full_name: nju-link/omnicap-if
+      url: https://github.com/nju-link/omnicap-if
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: thunlp
+  display_name: thunlp
+  tier: standard
+  source_evidence: https://github.com/thunlp
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 4 catalog benchmarks: DebugBench (thunlp/debugbench), LexKairos (thunlp/lexkairos), PACE-Bench (thunlp/pace-bench), StudyBench (thunlp/studybench). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: thunlp/debugbench
+      url: https://github.com/thunlp/debugbench
+    - full_name: thunlp/lexkairos
+      url: https://github.com/thunlp/lexkairos
+    - full_name: thunlp/pace-bench
+      url: https://github.com/thunlp/pace-bench
+    - full_name: thunlp/studybench
+      url: https://github.com/thunlp/studybench
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: harbor-framework
+  display_name: harbor-framework
+  tier: standard
+  source_evidence: https://github.com/harbor-framework
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 4 catalog benchmarks: Harbor-Index (harbor-framework/harbor-index), Terminal-Bench (harbor-framework/terminal-bench-1), Terminal-Bench 2.0 (harbor-framework/terminal-bench-2), Terminal-Bench 2.1 (harbor-framework/terminal-bench-2-1). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: harbor-framework/harbor-index
+      url: https://github.com/harbor-framework/harbor-index
+    - full_name: harbor-framework/terminal-bench-1
+      url: https://github.com/harbor-framework/terminal-bench-1
+    - full_name: harbor-framework/terminal-bench-2
+      url: https://github.com/harbor-framework/terminal-bench-2
+    - full_name: harbor-framework/terminal-bench-2-1
+      url: https://github.com/harbor-framework/terminal-bench-2-1
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: handshake-ai-research
+  display_name: handshake-ai-research
+  tier: standard
+  source_evidence: https://github.com/handshake-ai-research
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 4 catalog benchmarks: ATLAS-Finance (handshake-ai-research/atlas-finance), BankerToolBench (handshake-ai-research/bankertoolbench), StudentBench (handshake-ai-research/studentbench), ATLAS - Visual Life Sciences (VIALS) (handshake-ai-research/vials). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: handshake-ai-research/atlas-finance
+      url: https://github.com/handshake-ai-research/atlas-finance
+    - full_name: handshake-ai-research/bankertoolbench
+      url: https://github.com/handshake-ai-research/bankertoolbench
+    - full_name: handshake-ai-research/studentbench
+      url: https://github.com/handshake-ai-research/studentbench
+    - full_name: handshake-ai-research/vials
+      url: https://github.com/handshake-ai-research/vials
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: mbzuai-oryx
+  display_name: mbzuai-oryx
+  tier: standard
+  source_evidence: https://github.com/mbzuai-oryx
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 3 catalog benchmarks: KITAB-Bench (mbzuai-oryx/kitab-bench), TimeTravel (mbzuai-oryx/timetravel), VideoMathQA (mbzuai-oryx/videomathqa). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: mbzuai-oryx/kitab-bench
+      url: https://github.com/mbzuai-oryx/kitab-bench
+    - full_name: mbzuai-oryx/timetravel
+      url: https://github.com/mbzuai-oryx/timetravel
+    - full_name: mbzuai-oryx/videomathqa
+      url: https://github.com/mbzuai-oryx/videomathqa
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: internrobotics
+  display_name: internrobotics
+  tier: standard
+  source_evidence: https://github.com/internrobotics
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 3 catalog benchmarks: EBench (internrobotics/ebench), EgoGenEval (internrobotics/egogeneval), REAL-Bench (internrobotics/real). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: internrobotics/ebench
+      url: https://github.com/internrobotics/ebench
+    - full_name: internrobotics/egogeneval
+      url: https://github.com/internrobotics/egogeneval
+    - full_name: internrobotics/real
+      url: https://github.com/internrobotics/real
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: genintel
+  display_name: genintel
+  tier: standard
+  source_evidence: https://github.com/genintel
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 3 catalog benchmarks: CRONOS (genintel/cronos-benchmark), HouseCorr3D (genintel/housecorr3d), SOCO (genintel/omniprobe). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: genintel/cronos-benchmark
+      url: https://github.com/genintel/cronos-benchmark
+    - full_name: genintel/housecorr3d
+      url: https://github.com/genintel/housecorr3d
+    - full_name: genintel/omniprobe
+      url: https://github.com/genintel/omniprobe
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: deepsoftwareanalytics
+  display_name: deepsoftwareanalytics
+  tier: standard
+  source_evidence: https://github.com/deepsoftwareanalytics
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 3 catalog benchmarks: OmniGIRL (deepsoftwareanalytics/omnigirl), SWE-Factory (deepsoftwareanalytics/swe-factory), SWE-Gate (deepsoftwareanalytics/swe-gate). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: deepsoftwareanalytics/omnigirl
+      url: https://github.com/deepsoftwareanalytics/omnigirl
+    - full_name: deepsoftwareanalytics/swe-factory
+      url: https://github.com/deepsoftwareanalytics/swe-factory
+    - full_name: deepsoftwareanalytics/swe-gate
+      url: https://github.com/deepsoftwareanalytics/swe-gate
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: centerforaisafety
+  display_name: centerforaisafety
+  tier: standard
+  source_evidence: https://github.com/centerforaisafety
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 3 catalog benchmarks: CheatBench (centerforaisafety/cheatbench), Humanity''s Last Exam (centerforaisafety/hle), MASK (centerforaisafety/mask). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: centerforaisafety/cheatbench
+      url: https://github.com/centerforaisafety/cheatbench
+    - full_name: centerforaisafety/hle
+      url: https://github.com/centerforaisafety/hle
+    - full_name: centerforaisafety/mask
+      url: https://github.com/centerforaisafety/mask
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'
+- login: amap-ml
+  display_name: amap-ml
+  tier: standard
+  source_evidence: https://github.com/amap-ml
+  selection_evidence:
+    issue: https://github.com/ktwu01/benchmark-radar/issues/406
+    review_basis: 'Owns the repositories of 3 catalog benchmarks: LoopArena (amap-ml/looparena), R2M-Bench (amap-ml/r2mbench), Statebench (amap-ml/stateagent). Added under the #406 rule: a GitHub organization that owns at least three repositories that are catalog benchmarks'' own repositories.'
+    sample_repositories:
+    - full_name: amap-ml/looparena
+      url: https://github.com/amap-ml/looparena
+    - full_name: amap-ml/r2mbench
+      url: https://github.com/amap-ml/r2mbench
+    - full_name: amap-ml/stateagent
+      url: https://github.com/amap-ml/stateagent
+  added_at: '2026-12-22'
+  review_after: '2027-03-22'

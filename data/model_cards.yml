@@ -550,6 +550,18 @@ source_documents:
     published: 2026-08-09
     retrieved_at: 2026-12-20
 
+  # OpenPhysics-Bench's own leaderboard (#1743), 23 models. The page is live: its
+  # data was built 2026-12-22 07:41, and the numbers below are what it printed
+  # that day in its "All 50" and "Lite 20" tables. The 20 models that Table 4 of
+  # the paper (arXiv 2612.18501v1) reports have the same scores there.
+  - id: openphysics_bench_leaderboard_2026_12_22
+    name: OpenPhysics-Bench leaderboard (2026-12-22)
+    publisher: OpenRSI Foundation
+    document_type: benchmark_leaderboard
+    url: https://openrsi.foundation/openrsi-physics/#leaderboard
+    benchmarks: [openphysics_bench, openphysics_bench_lite]
+    retrieved_at: 2026-12-22
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -3056,6 +3068,54 @@ benchmarks:
       easy level with 10 seeds per task. Over 30 methods (VLAs, world-action
       models and VLM agents) were evaluated, and the best reaches 8.3%
       latency-aligned temporal success.
+
+  # Backfilled for #1762: published before the discovery window, so no crawl
+  # picked it up. Facts read on 2026-12-25 from arXiv 2306.03310v2 (v1
+  # submitted 2023-06-05, v2 2023-10-14), Section 4.2 and Section 5 of the
+  # PDF, and the README of https://github.com/Lifelong-Robot-Learning/LIBERO
+  # (project page https://libero-project.github.io).
+  - id: libero
+    name: LIBERO
+    aliases:
+      - LIBERO
+      - "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning"
+    domain: robotics
+    url: https://arxiv.org/abs/2306.03310
+    released: 2023-06-05
+    caveat: >-
+      130 simulated manipulation tasks in four suites: LIBERO-Spatial,
+      LIBERO-Object and LIBERO-Goal (10 tasks each) and LIBERO-100, which the
+      paper splits into LIBERO-90 for pretraining and LIBERO-Long (LIBERO-10)
+      for evaluation, with human-teleoperated demonstrations for every task.
+      The paper scores lifelong learning with forward transfer, negative
+      backward transfer and area under the success curve over three seeds,
+      while later policy papers usually report plain success rate on one or
+      more suites. A number without its suite, metric, trial count and seeds
+      is not comparable with another.
+
+  # Backfilled for #1762: published before the discovery window, so no crawl
+  # picked it up. Facts read on 2026-12-25 from arXiv 2406.02523v1 (submitted
+  # 2024-06-04, RSS 2024), Sections IV and V of the PDF, the README of
+  # https://github.com/robocasa/robocasa and https://robocasa.ai. RoboCasa365
+  # (arXiv 2603.04356) and its leaderboard are a later release with a
+  # different task set and are not this record.
+  - id: robocasa
+    name: RoboCasa
+    aliases:
+      - RoboCasa
+      - "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots"
+    domain: robotics
+    url: https://arxiv.org/abs/2406.02523
+    released: 2024-06-04
+    caveat: >-
+      100 simulated kitchen tasks: 25 atomic tasks (pick and place, opening
+      doors, pressing buttons and similar skills) and 75 composite tasks
+      written with large language models. The paper evaluates each task over
+      50 trials across five fixed scenes with unseen objects and reports
+      multi-task success on 24 atomic tasks, with separate single-task results
+      for five composite tasks. RoboCasa365 (2026) changed the task set to
+      365 tasks and its leaderboard scores 50 of them in three splits, so a
+      RoboCasa number must name the release, task subset and training data.
 
   # Requested in #1568 on behalf of Utlyze. Facts from https://workgrade.org/,
   # https://workgrade.org/results/?study=core#scores,
@@ -9790,6 +9850,60 @@ benchmarks:
       263 pairs) use other metrics and are not recorded here.
 
 
+  # #1743. The release date and its source are in data/catalog/benchmark_dates.yml.
+  # Lite has its own record because a record shows its highest score, and the
+  # easier Lite tasks score higher (8.4 points on average in the paper).
+  - id: openphysics_bench
+    name: OpenPhysics-Bench
+    aliases: ["OpenPhysics-Bench", "OpenPhysics Bench", "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics"]
+    domain: science
+    creator: OpenRSI Foundation
+    url: https://arxiv.org/abs/2612.18501
+    caveat: >-
+      50 physics research tasks, 41 open problems and 9 reproductions of known
+      results. The score is the mean of 0-100 points per task, not a success
+      rate: matching the research reference usually earns 20 points, a clear
+      improvement up to 50, and an advance target set beforehand up to 100.
+      Models run in different agent programs, most with one run per task. The
+      two models with three runs moved by at most 1.8 points between runs, and
+      the paper's 95% intervals span about 7 to 15 points, so close ranks are
+      not a clear difference. The Claude Opus 5.6 score includes 14 tasks that
+      fell back to Claude Opus 5.5. Problem references are frozen at a cutoff
+      date, and checkers were corrected after release, so note the date of a
+      score.
+    openness:
+      status: restricted
+      basis: reviewed_data_gated
+      code_license: Apache-2.0
+      data_located: gated
+      evidence:
+        - https://github.com/OpenRSI-Foundation/openphysics-bench/blob/e6f0e43235d7a50a3b9d50a3af171cbd81a8540b/README.md#license-and-terms
+        - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
+        - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
+
+  - id: openphysics_bench_lite
+    name: OpenPhysics-Bench Lite
+    aliases: ["OpenPhysics-Bench Lite", "OpenPhysics-Bench Lite 20"]
+    domain: science
+    creator: OpenRSI Foundation
+    url: https://openrsi.foundation/openrsi-physics/#leaderboard
+    caveat: >-
+      The 20-task subset of OpenPhysics-Bench, 10 easy and 10 medium tasks
+      chosen by how earlier runs scored, for cheaper development. Its scores
+      average 8.4 points above the full set in the paper, so a Lite score must
+      not be compared with a score on all 50 tasks. The Claude Opus 5.6 score
+      includes 4 tasks that fell back to Claude Opus 5.5. Scoring, agent programs
+      and run counts are those of the full set, with fewer tasks to average over.
+    openness:
+      status: restricted
+      basis: reviewed_data_gated
+      code_license: Apache-2.0
+      data_located: gated
+      evidence:
+        - https://github.com/OpenRSI-Foundation/openphysics-bench/blob/e6f0e43235d7a50a3b9d50a3af171cbd81a8540b/README.md#license-and-terms
+        - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
+        - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
+
   # ---- Split out of shared records (benchmark-radar-paper#125) ----
   - id: frontierswe
     name: FrontierSWE
@@ -10006,6 +10120,21 @@ benchmarks:
       perspectives and two automated evaluation pipelines. Not yet curated: protocol, task
       set and score comparability have not been checked against the benchmark's own
       documentation; no scores are recorded.
+
+  - id: vulcanbench
+    name: "VulcanBench"
+    aliases: ["VulcanBench", "Vulcan Bench"]
+    domain: coding_agent
+    url: https://github.com/morganlinton/VulcanBench
+    released: 2026-06-11
+    caveat: >-
+      Open-source (Apache-2.0) benchmark and harness for coding agents on software
+      engineering tasks, by Morgan Linton. Hidden tests decide the score, and each run
+      keeps its trace, final patch, tokens, time and cost. It has several versioned suites
+      and also runs suites that users build from their own code, so a result needs its
+      suite, model, effort level and harness. The release date is the date the public
+      repository was created. Not yet curated: score comparability has not been checked;
+      no scores are recorded.
 
 model_cards:
   - id: openai_gpt_5_system_card
@@ -10403,6 +10532,7 @@ model_cards:
   - id: openai_gpt_5_6_system_card
     organization: OpenAI
     model: GPT-5.6 (Sol, Terra, Luna)
+    release_id: openai_gpt_5_6
     document_type: system_card
     published: 2026-07-09
     url: https://deploymentsafety.openai.com/gpt-5-6-preview
@@ -10419,6 +10549,7 @@ model_cards:
   - id: openai_gpt_5_6_release
     organization: OpenAI
     model: GPT-5.6
+    release_id: openai_gpt_5_6
     document_type: release_post
     published: 2026-06-26
     url: https://openai.com/index/gpt-5-6/
@@ -10525,6 +10656,7 @@ model_cards:
   - id: deepseek_v4_model_card
     organization: DeepSeek
     model: DeepSeek-V4-Pro
+    release_id: deepseek_v4
     document_type: model_card
     published: 2026-04-22
     url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
@@ -10562,6 +10694,7 @@ model_cards:
   - id: deepseek_v4_technical_report
     organization: DeepSeek
     model: DeepSeek-V4
+    release_id: deepseek_v4
     document_type: technical_report
     published: 2026-06-25
     url: https://arxiv.org/abs/2606.19348
@@ -10627,6 +10760,7 @@ model_cards:
   - id: zai_glm_5_model_card
     organization: Z.ai
     model: GLM-5
+    release_id: zai_glm_5
     document_type: model_card
     published: 2026-02-11
     url: https://huggingface.co/zai-org/GLM-5
@@ -10650,6 +10784,7 @@ model_cards:
   - id: zai_glm_5_paper
     organization: Z.ai
     model: GLM-5
+    release_id: zai_glm_5
     document_type: technical_report
     published: 2026-02-11
     url: https://huggingface.co/papers/2602.15763
@@ -10960,6 +11095,7 @@ model_cards:
   - id: jw_z_ai_glm_image
     organization: "Z.ai"
     model: "GLM-Image"
+    model_kind: image_video
     document_type: release_post
     published: 2026-01-14
     url: "https://z.ai/blog/glm-image"
@@ -11014,6 +11150,7 @@ model_cards:
   - id: jw_deepseek_deepseek_ocr_2
     organization: "DeepSeek"
     model: "DeepSeek-OCR 2"
+    model_kind: specialized
     document_type: release_post
     published: 2026-01-28
     url: "https://github.com/deepseek-ai/DeepSeek-OCR-2"
@@ -11028,6 +11165,7 @@ model_cards:
   - id: jw_z_ai_glm_ocr
     organization: "Z.ai"
     model: "GLM-OCR"
+    model_kind: specialized
     document_type: release_post
     published: 2026-02-03
     url: "https://docs.z.ai/guides/vlm/glm-ocr"
@@ -11163,6 +11301,7 @@ model_cards:
   - id: jw_google_gemini_3_1_flash_image
     organization: "Google"
     model: "Gemini 3.1 Flash Image (Preview)"
+    model_kind: image_video
     document_type: model_card
     published: 2026-04-01
     url: "https://deepmind.google/models/model-cards/gemini-3-1-flash-image/"
@@ -11307,6 +11446,7 @@ model_cards:
   - id: jw_thinking_machines_lab_tml_interaction_small
     organization: "Thinking Machines Lab"
     model: "TML-Interaction-Small (research preview)"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-05-11
     url: "https://thinkingmachines.ai/blog/interaction-models/"
@@ -11585,6 +11725,7 @@ model_cards:
   - id: jw_google_gemini_3_5_transcribe_transcribe_live
     organization: "Google"
     model: "Gemini 3.5 Transcribe / Transcribe Live"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-08-26
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5-transcribe/"
@@ -11612,6 +11753,7 @@ model_cards:
   - id: jw_google_gemini_omni_1_1_flash
     organization: "Google"
     model: "Gemini Omni 1.1 Flash"
+    model_kind: image_video
     document_type: release_post
     published: 2026-08-27
     url: "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/"
@@ -11640,6 +11782,7 @@ model_cards:
   - id: jw_meta_muse_voice_transcribe
     organization: "Meta"
     model: "Muse Voice Transcribe"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-09-01
     url: "https://dev.meta.ai/models/muse-voice-transcribe/"
@@ -11789,6 +11932,7 @@ model_cards:
   - id: jw_google_embeddinggemma_2
     organization: "Google"
     model: "EmbeddingGemma 2"
+    model_kind: embedding
     document_type: release_post
     published: 2026-10-06
     url: "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/"
@@ -11803,6 +11947,7 @@ model_cards:
   - id: jw_google_nano_banana_2_1
     organization: "Google"
     model: "Nano Banana 2.1"
+    model_kind: image_video
     document_type: model_card
     published: 2026-10-06
     url: "https://deepmind.google/models/model-cards/nano-banana-2-1/"
@@ -11868,6 +12013,7 @@ model_cards:
   - id: jw_xai_grok_voice_3_0
     organization: "xAI"
     model: "Grok Voice 3.0"
+    model_kind: speech_audio
     document_type: release_post
     published: 2026-10-14
     url: "https://x.ai/news/grok-voice-3"

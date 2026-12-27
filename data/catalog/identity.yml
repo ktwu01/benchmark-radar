@@ -948,3 +948,12 @@ variants:
     note: FrontierCode 1.1 is Cognition's revised version, kept separate from unversioned FrontierCode.
     reviewed_by: ktwu01
     reviewed_at: 2026-12-18
+
+  # #1743: the Lite subset has its own leaderboard column and easier tasks.
+  - of: model-reports:openphysics_bench
+    key: model-reports:openphysics_bench_lite
+    relation: split_sibling
+    anchors: [arxiv:2612.18501]
+    note: >-
+      OpenPhysics-Bench Lite is a 20-task subset of the 50 tasks, 10 easy and 10
+      medium, so its scores are not scores on the full set.

@@ -8,6 +8,9 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
 - CLI and HTTP query surfaces must call that service and return the same stable
   JSON contract. Do not add interface-specific ranking, filtering, identity
   merging, or silent network fallback.
+- `--json` prints valid UTF-8 on any system. Where stdout uses another encoding,
+  as when it is redirected to a file on Windows, characters outside ASCII are
+  written as JSON escapes.
 - Query responses must state their local data provenance and retrieval mode.
   `search`, `show`, `trace`, `recent`, and `related-work` also carry top-level
   `required_citations`. Each item names the citation key, reason, and BibTeX
@@ -42,7 +45,10 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   impact score (`search_impact.py`) averages the percentiles of the signals a
   record discloses (GitHub stars, HF paper upvotes, HF dataset downloads,
   scored models, and lab reports for model-report records), shrunk toward 0.5,
-  so a missing signal is unknown, not zero. It is computed once in Python and
+  so a missing signal is unknown, not zero. Catalog results carry those raw
+  counts as `impact_counts`, which the site shows as badges on searched rows;
+  every GitHub and HF count was read on or before its `collected_by`. The score is
+  computed once in Python and
   shipped in `benchmark-search.json`, so the site orders by the same values.
   IDF coverage is a tie-breaker and explanation. Every result must expose matched and missing tokens,
   fields, coverage, `retrieval_score`, `idf_coverage`, and score components.
@@ -53,9 +59,15 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   only matches an active filter excluded; `weak_filtered_count` and
   `filter_excluded_match_count` say how many of each). The payload also carries
   a top-level `decision` (`matches` when at least one candidate covers every
-  query token, otherwise `no_confident_match`) and a `decision_reason`, so a
-  caller can abstain without parsing prose; the raw retrieval score is never
-  called confidence. Semantic acceptance belongs to the consuming Agent/Skill,
+  query token, otherwise `no_confident_match`), a `decision_reason`, and a
+  machine-readable `coverage_window` (per-population `catalog` and/or `radar`
+  counts, crawl start, snapshot span, and publication-year distributions kept
+  separate rather than summed across units, plus `supports_novelty_claim: false`
+  and `absence_caveat`, issue #522 R3; `undated_count` holds the records whose
+  source gives another date, such as a last update or a DOI registration, instead
+  of a publication date, or a publication date after the last snapshot), so a
+  caller can abstain without parsing prose or mistaking an empty result for proof
+  of novelty; the raw retrieval score is never called confidence. Semantic acceptance belongs to the consuming Agent/Skill,
   which may issue focused query variants and inspect `show` details before
   making a suitability claim.
 - Tokenization keeps existing ASCII words and numbers intact, indexes Han text
@@ -87,6 +99,16 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   preferred trust tier or change the shared query ranking. A search result is a candidate, not a suitability claim. Agent query
   expansion and final relevance judgment happen in the public Skill as a small
   number of short variants and never change service-side ranking per interface.
+- `QueryService` also exposes `topic_radar` (`benchmark-radar watch` and
+  `GET /api/v1/topic-radar`) for reusable topic monitoring by Library direction
+  and optional subtopic terms (issue #1591). Catalog benchmarks and recent Radar
+  updates are returned in separate sections and never summed into one count;
+  a Radar entry reads as newly published, older but newly added, updated, or
+  without a verified date. A catalog entry cannot say when it was added, because
+  the catalog records only when its source was last collected. Saved
+  watch configurations live in the CLI user data directory and never enter
+  `QueryService`. See `docs/topic-radar.md` for setup steps and the worked
+  cybersecurity example.
 - Installed clients read the active version under the cross-platform
   `.benchmark-radar` user data directory. `init` and `sync` are the only
   consumer update paths; search must stay offline and must not hide an update

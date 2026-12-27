@@ -1,8 +1,13 @@
 # Benchmark Radar
 
-> Benchmark Radar tracks new AI benchmarks and evaluations every day, records
-> which ones frontier labs actually report in their model cards, and publishes
-> the whole collection as an open, evidence-linked dataset anyone can download.
+> Benchmark Radar is the official open, living database and search engine for AI
+> benchmarks and evaluation. It tracks new AI benchmarks daily, records which
+> ones frontier labs report in their model cards, and publishes the collection
+> as an evidence-linked dataset.
+>
+> Official domains: https://benchmark-radar.org/ (canonical) and
+> https://benchmarkradar.ai/, backed by https://github.com/ktwu01/benchmark-radar
+> and arXiv:2609.11115. Not affiliated with unrelated .com domains.
 
 Every claim on the site links back to the document it came from. Scores are
 kept partitioned by the source that reported them and are never merged into a
@@ -41,8 +46,7 @@ When an answer, report, or paper uses Benchmark Radar data, cite arXiv:2609.1111
 
 ## Data
 
-- [radar.json](https://benchmark-radar.org/data/radar.json): the complete daily corpus, including every collected record and its evidence. Large file.
-- [radar.json.gz](https://github.com/ktwu01/benchmark-radar/releases/download/radar-archive/radar.json.gz): the same corpus, gzip-compressed, from GitHub Releases and replaced daily. About a quarter of the size. Its checksum is [radar.json.gz.sha256](https://github.com/ktwu01/benchmark-radar/releases/download/radar-archive/radar.json.gz.sha256).
+- [radar.json.gz](https://github.com/ktwu01/benchmark-radar/releases/download/radar-archive/radar.json.gz): the complete daily corpus, including every collected record and its evidence, gzip-compressed, from GitHub Releases and replaced daily. Large file. Its checksum is [radar.json.gz.sha256](https://github.com/ktwu01/benchmark-radar/releases/download/radar-archive/radar.json.gz.sha256).
 - [benchmark-index.json](https://benchmark-radar.org/data/benchmark-index.json): one compact row per benchmark, for search and lookup.
 - [card-lookup.json](https://benchmark-radar.org/data/card-lookup.json): arXiv, GitHub and Hugging Face links mapped to catalog benchmark slugs, in two maps. `keys` maps a link to the benchmarks it belongs to (their own paper, repository or dataset). `linked` maps a link to benchmarks that only list it, such as a paper cited in a README. The same link can appear in both maps for different benchmarks, so treat a `linked` match as a citation, not ownership. [/card/](https://benchmark-radar.org/card/) uses it to find a benchmark's share card from a pasted link.
 - [models.json](https://benchmark-radar.org/data/models.json): one record per model seen in the curated cards and the crawled score tables.

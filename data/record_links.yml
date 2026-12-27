@@ -159,3 +159,15 @@ records:
       understanding in MLLMs, calling for future models that can jointly
       reason about complex events across space and time. Code and annotations
       are available at https://github.com/THU-KEG/EventSTVG
+  # The Space's crawled summary is the single word "Decker". The author's
+  # description in the issue names the project and its creator; the summary
+  # keeps only what it states in English. Its Amharic text is not translated
+  # here, and the citation and verification notes have no field in this file.
+  - source: Hugging Face
+    source_id: abdulkerim-nlp/Amharic-NLP-Evaluation
+    requested_by: "The author, Abdulkerim Mussa (GitHub user abdulkerim27), in the issue"
+    issue: 1742
+    summary_was: Decker
+    summary: >-
+      Amharic NLP search engine built with FastAPI, created by Abdulkerim Mussa
+      (Hugging Face: abdulkerim-nlp, GitHub: abdulkerim27).
