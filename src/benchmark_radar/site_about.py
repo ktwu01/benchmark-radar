@@ -218,8 +218,9 @@ _STORY = (
         "pipeline and CLI are MIT-licensed, and data files are governed by the Benchmark "
         "Radar Data Terms (free for non-commercial use with citation to arXiv:2609.11115; "
         "commercial use, resale, bulk redistribution, and automated scraping require a "
-        "written license from Koutian Wu (k@benchmark-radar.org)). Every published page is generated deterministically from the "
-        "same public corpus so claims remain independently auditable.",
+        "written license from Koutian Wu (k@benchmark-radar.org)). Every published page "
+        "is generated deterministically from the same public corpus so claims remain "
+        "independently auditable.",
     ),
 )
 

@@ -40,7 +40,9 @@ ZH_INDEX_DESCRIPTION = (
 )
 ZH_ARCHIVE_TITLE = "每日简报归档 | Benchmark Radar"
 ZH_ARCHIVE_HEADING = "每日简报完整归档"
-ZH_ARCHIVE_DESCRIPTION = "Benchmark Radar 官方中文每日简报完整归档，每个含中文译文的收录日独立成页。"
+ZH_ARCHIVE_DESCRIPTION = (
+    "Benchmark Radar 官方中文每日简报完整归档，每个含中文译文的收录日独立成页。"
+)
 _FEED_TITLE_ZH = "Benchmark Radar 每日简报"
 # A CJK character carries about a word, and search results show about 80.
 _DESCRIPTION_LIMIT_ZH = 80
