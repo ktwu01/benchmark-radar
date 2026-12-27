@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from benchmark_radar.app_seeds import _score_browser_seed
+from benchmark_radar.app_seeds import _library_seed, _score_browser_seed
 from benchmark_radar.catalog import BENCHMARK_SEARCH_FIELDS, benchmark_search_payload
 from benchmark_radar.site_pages import _audits_section
 
@@ -119,3 +119,28 @@ def test_saturations_seed_marks_audited_benchmarks_like_its_renderer():
     assert one.startswith(plain) and two.startswith(plain)
     assert one != two
     assert two.endswith(row["label"])
+
+
+def test_librarys_seed_links_audits_where_its_renderer_does():
+    # Review on #1741: the server-rendered /library/ rows carry the same link
+    # libraryRow() draws, after the source label, before the artifact links.
+    def seed_facts(audit_count: int) -> str:
+        record = {
+            "slug": "alpha",
+            "key": "k:alpha",
+            "name": "Alpha",
+            "source": "model_reports",
+            "has_paper": True,
+            "audit_count": audit_count,
+        }
+        html = "".join(_library_seed([record], {"groups": [], "categories": []}).values())
+        return html.split('class="library-row-facts">', 1)[1].split("</p>", 1)[0]
+
+    plain, two = seed_facts(0), seed_facts(2)
+    [row] = _rows([{"key": "k:alpha", "slug": "alpha", "name": "Alpha", "audit_count": 2}])
+    assert "audit" not in plain
+    link = f'<a class="library-audits" href="/benchmarks/alpha/#audits">{row["label"]}</a>'
+    assert link in two
+    # Removing the link leaves exactly the unaudited row: nothing else moves.
+    assert two.replace(f"{link} · ", "") == plain
+    assert two.index(link) < two.index("Paper")
