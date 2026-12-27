@@ -314,6 +314,20 @@ def catalog_axes(catalog):
 
 
 @pytest.mark.parametrize(
+    "name", ["MR-LiDAR", "Embodied3DBench", "ERQA-Plus", "PaintBench", "NetlistBench"]
+)
+def test_robotics_label_does_not_make_a_static_task_agentic(catalog_axes, name):
+    assert catalog_axes[name]["interaction"] == "single_turn"
+    assert catalog_axes[name]["skill"] != "tool_use"
+
+
+@pytest.mark.parametrize("name", ["Colosseum V2", "POINav-Bench", "RoboDojo"])
+def test_robot_policies_are_agentic(catalog_axes, name):
+    assert catalog_axes[name]["interaction"] == "agentic"
+    assert catalog_axes[name]["modality"] == "spatial_embodied"
+
+
+@pytest.mark.parametrize(
     "name",
     [
         "DRIVESPATIAL",
@@ -339,20 +353,6 @@ def test_driving_video_records_read_video(catalog_axes, name):
 @pytest.mark.parametrize("name", ["SGR-Bench", "τ-Rec", "LayerRAG-Bench", "VAKRA", "OmniRouting"])
 def test_reviewed_agent_records(catalog_axes, name):
     assert catalog_axes[name]["interaction"] == "agentic"
-
-
-@pytest.mark.parametrize(
-    "name", ["MR-LiDAR", "Embodied3DBench", "ERQA-Plus", "PaintBench", "NetlistBench"]
-)
-def test_robotics_label_does_not_make_a_static_task_agentic(catalog_axes, name):
-    assert catalog_axes[name]["interaction"] == "single_turn"
-    assert catalog_axes[name]["skill"] != "tool_use"
-
-
-@pytest.mark.parametrize("name", ["Colosseum V2", "POINav-Bench", "RoboDojo"])
-def test_robot_policies_are_agentic(catalog_axes, name):
-    assert catalog_axes[name]["interaction"] == "agentic"
-    assert catalog_axes[name]["modality"] == "spatial_embodied"
 
 
 def test_no_record_is_lost_and_each_takes_one_value_on_each_axis(catalog):

@@ -1330,7 +1330,6 @@ subject:
     - "arxiv:2610.10703"  # OcuBench
     - "opencompass:1847"  # Massive-STEPS
     - "opencompass:1922"  # MMSI-Bench
-    - "opencompass:1976"  # IntPhys2
     - "opencompass:2080"  # PhyGenBench
     - "opencompass:2092"  # Spatial457
     - "opencompass:2154"  # MotionMillion
@@ -1665,7 +1664,6 @@ skill:
     - "llm-stats:embspatialbench"  # EmbSpatialBench
     - "llm-stats:robospatialhome"  # RoboSpatialHome
     - "opencompass:1922"  # MMSI-Bench
-    - "opencompass:1976"  # IntPhys2
     - "opencompass:2092"  # Spatial457
     - "opencompass:2370"  # ArgusInspection
     - "opencompass:2388"  # VKnowU
@@ -2808,83 +2806,6 @@ agentic:
   "arxiv:2608.27371": "ESRP-Bench"
 
 not_agentic:
-  "arxiv:2605.22645": "agent named only as a scorer, generator, or data source"  # AtelierEval
-  "arxiv:2605.25535": "recorded memory or profile questions"  # PerMemBench
-  "arxiv:2605.27240": "recorded memory or profile questions"  # ENPMR-Bench
-  "arxiv:2605.30058": "conversation or role-play without a task environment"  # HEART-Bench
-  "arxiv:2606.00925": "evaluates a judge, auditor, explanation, or supporting system"  # SkillVetBench
-  "arxiv:2606.01552": "conversation or role-play without a task environment"  # RoleCDE
-  "arxiv:2606.05761": "recorded memory or profile questions"  # SubtleMemory
-  "arxiv:2606.09461": "recorded memory or profile questions"  # H2HMem
-  "arxiv:2606.14600": "conversation or role-play without a task environment"  # LoSoNA
-  "arxiv:2606.16175": "recorded memory or profile questions"  # PAL-Bench
-  "arxiv:2606.16262": "agent named only as a scorer, generator, or data source"  # UXBench
-  "arxiv:2606.17328": "recorded memory or profile questions"  # MemTrace
-  "arxiv:2606.17727": "agent named only as a scorer, generator, or data source"  # LongWebBench
-  "arxiv:2606.18051": "plans, labels, choices, or one-shot answers without an interaction loop"  # CompSkillBench
-  "arxiv:2606.18191": "plans, labels, choices, or one-shot answers without an interaction loop"  # DRFLOW
-  "arxiv:2606.18829": "recorded memory or profile questions"  # GateMem
-  "arxiv:2606.21144": "recorded memory or profile questions"  # AdaMem-Bench
-  "arxiv:2606.22877": "recorded memory or profile questions"  # DynamicMem
-  "arxiv:2606.29920": "evaluates a judge, auditor, explanation, or supporting system"  # RuVerBench
-  "arxiv:2606.32034": "evaluates a judge, auditor, explanation, or supporting system"  # QVal
-  "arxiv:2607.01152": "agent named only as a scorer, generator, or data source"  # AGC-Bench
-  "arxiv:2607.06440": "agent named only as a scorer, generator, or data source"  # PIPBench
-  "arxiv:2607.09996": "evaluates a judge, auditor, explanation, or supporting system"  # Who&When Pro
-  "arxiv:2607.18084": "plans, labels, choices, or one-shot answers without an interaction loop"  # WorldCupArena
-  "arxiv:2607.19359": "recorded memory or profile questions"  # MemHop
-  "arxiv:2607.20645": "plans, labels, choices, or one-shot answers without an interaction loop"  # Frontier Financial Judgement
-  "arxiv:2607.23870": "plans, labels, choices, or one-shot answers without an interaction loop"  # MulRobBench
-  "arxiv:2607.26451": "evaluates a judge, auditor, explanation, or supporting system"  # ExplainBench
-  "arxiv:2607.27056": "recorded memory or profile questions"  # Setoka
-  "arxiv:2608.00107": "evaluates a judge, auditor, explanation, or supporting system"  # MetaRoute-Bench
-  "arxiv:2608.00832": "plans, labels, choices, or one-shot answers without an interaction loop"  # AdvPlan-Bench
-  "arxiv:2608.02171": "recorded memory or profile questions"  # IBA-Bench
-  "arxiv:2608.04095": "recorded memory or profile questions"  # FinPerMA
-  "arxiv:2608.05212": "evaluates a judge, auditor, explanation, or supporting system"  # SearchAuditBench
-  "arxiv:2608.05485": "agent named only as a scorer, generator, or data source"  # VideoArgus-Bench
-  "arxiv:2608.06485": "plans, labels, choices, or one-shot answers without an interaction loop"  # BFI-Adapt
-  "arxiv:2608.09538": "agent named only as a scorer, generator, or data source"  # TCS-BENCH
-  "arxiv:2608.09573": "agent named only as a scorer, generator, or data source"  # VideoVIBE
-  "arxiv:2608.11232": "plans, labels, choices, or one-shot answers without an interaction loop"  # Backtrader-Bench
-  "arxiv:2608.11242": "evaluates a judge, auditor, explanation, or supporting system"  # COMPINT
-  "arxiv:2608.11616": "plans, labels, choices, or one-shot answers without an interaction loop"  # MBA-Bench
-  "arxiv:2608.13547": "plans, labels, choices, or one-shot answers without an interaction loop"  # QuoteBench
-  "arxiv:2608.14680": "evaluates a judge, auditor, explanation, or supporting system"  # AGENTCHAOSBENCH
-  "arxiv:2608.15127": "evaluates a judge, auditor, explanation, or supporting system"  # AgentSysBench
-  "arxiv:2608.26623": "evaluates a judge, auditor, explanation, or supporting system"  # AgentJudgeBench
-  "arxiv:2609.03394": "agent named only as a scorer, generator, or data source"  # CHIARO
-  "arxiv:2609.03467": "recorded memory or profile questions"  # LOCOMO-CONV
-  "arxiv:2609.08887": "evaluates a judge, auditor, explanation, or supporting system"  # Q2D-Web
-  "arxiv:2609.12475": "agent named only as a scorer, generator, or data source"  # ZipBench
-  "arxiv:2609.17930": "evaluates a judge, auditor, explanation, or supporting system"  # Traverse
-  "arxiv:2609.21386": "plans, labels, choices, or one-shot answers without an interaction loop"  # AgentVidBench
-  "arxiv:2609.23064": "plans, labels, choices, or one-shot answers without an interaction loop"  # FireWorldBench
-  "arxiv:2609.23570": "recorded memory or profile questions"  # VibeMemBench
-  "arxiv:2609.24259": "recorded memory or profile questions"  # MemCalib
-  "arxiv:2609.24812": "plans, labels, choices, or one-shot answers without an interaction loop"  # MSI-Bench
-  "arxiv:2609.24983": "agent named only as a scorer, generator, or data source"  # Panda-CVL
-  "arxiv:2609.32574": "recorded memory or profile questions"  # CUE-Mem
-  "arxiv:2610.03020": "recorded memory or profile questions"  # DyadMem
-  "arxiv:2610.08102": "recorded memory or profile questions"  # DSV-Mem
-  "github:aah20/agentic-infrastructure-change-benchmark": "plans, labels, choices, or one-shot answers without an interaction loop"  # Agentic Infrastructure ChangeBench
-  "github:gitayg/agentic-security-benchmark": "evaluates a judge, auditor, explanation, or supporting system"  # Agentic Security Benchmark
-  "llm-stats:aa-lcr": "description does not say how the agent acts"  # AA-LCR
-  "opencompass:1971": "agent named only as a scorer, generator, or data source"  # DyCodeEval
-  "opencompass:1993": "agent named only as a scorer, generator, or data source"  # ViStoryBench
-  "evalscope:safety_bench": "the description says it does not measure agent actions"  # SafetyBench
-  "evalscope:tir_bench": "questions about images; `agentic` describes the visual reasoning"  # TIR-Bench
-  "mteb:BRIGHT-Pro": "scores retrieval models"  # BRIGHT-Pro
-  "mteb:MTEB(Europe, v1.1)": "scores embedding models"  # MTEB(Europe, v1.1)
-  "model-reports:arena_alignment_index": "scores recorded agent sessions"  # Arena Alignment Index
-  "model-reports:artifactbench": "agent named only as a scorer, generator, or data source"  # ArtifactBench
-  "model-reports:b": "scores the resistance of the model behind an agent, one response at a time"  # b³
-  "model-reports:bloom": "agent named only as a scorer, generator, or data source"  # Bloom
-  "model-reports:cyber_zero": "agent named only as a scorer, generator, or data source"  # Cyber-Zero
-  "model-reports:evaldetectbench": "classifies recorded transcripts"  # EvalDetectBench
-  "model-reports:evaluation_awareness_benchmark": "classifies recorded transcripts"  # Evaluation awareness benchmark
-  "model-reports:lure": "replays recorded sessions and scores one response"  # LURE
-  "model-reports:sevra_bench": "plans, labels, choices, or one-shot answers without an interaction loop"  # SEVRA-Bench
   "arxiv:2605.24777": "recorded questions, detection, or prediction without an interaction loop"  # MR-LiDAR
   "arxiv:2605.29074": "recorded questions, detection, or prediction without an interaction loop"  # Embodied3DBench
   "arxiv:2605.31196": "recorded questions, detection, or prediction without an interaction loop"  # TouchSafeBench
@@ -2999,3 +2920,80 @@ not_agentic:
   "arxiv:2606.01810": "plans, labels, choices, or one-shot answers without an interaction loop"  # Causal-Plan-Bench
   "arxiv:2609.17910": "plans, labels, choices, or one-shot answers without an interaction loop"  # Map2Route
   "arxiv:2608.08070": "recorded questions, detection, or prediction without an interaction loop"  # SurgWMBench
+  "arxiv:2605.22645": "agent named only as a scorer, generator, or data source"  # AtelierEval
+  "arxiv:2605.25535": "recorded memory or profile questions"  # PerMemBench
+  "arxiv:2605.27240": "recorded memory or profile questions"  # ENPMR-Bench
+  "arxiv:2605.30058": "conversation or role-play without a task environment"  # HEART-Bench
+  "arxiv:2606.00925": "evaluates a judge, auditor, explanation, or supporting system"  # SkillVetBench
+  "arxiv:2606.01552": "conversation or role-play without a task environment"  # RoleCDE
+  "arxiv:2606.05761": "recorded memory or profile questions"  # SubtleMemory
+  "arxiv:2606.09461": "recorded memory or profile questions"  # H2HMem
+  "arxiv:2606.14600": "conversation or role-play without a task environment"  # LoSoNA
+  "arxiv:2606.16175": "recorded memory or profile questions"  # PAL-Bench
+  "arxiv:2606.16262": "agent named only as a scorer, generator, or data source"  # UXBench
+  "arxiv:2606.17328": "recorded memory or profile questions"  # MemTrace
+  "arxiv:2606.17727": "agent named only as a scorer, generator, or data source"  # LongWebBench
+  "arxiv:2606.18051": "plans, labels, choices, or one-shot answers without an interaction loop"  # CompSkillBench
+  "arxiv:2606.18191": "plans, labels, choices, or one-shot answers without an interaction loop"  # DRFLOW
+  "arxiv:2606.18829": "recorded memory or profile questions"  # GateMem
+  "arxiv:2606.21144": "recorded memory or profile questions"  # AdaMem-Bench
+  "arxiv:2606.22877": "recorded memory or profile questions"  # DynamicMem
+  "arxiv:2606.29920": "evaluates a judge, auditor, explanation, or supporting system"  # RuVerBench
+  "arxiv:2606.32034": "evaluates a judge, auditor, explanation, or supporting system"  # QVal
+  "arxiv:2607.01152": "agent named only as a scorer, generator, or data source"  # AGC-Bench
+  "arxiv:2607.06440": "agent named only as a scorer, generator, or data source"  # PIPBench
+  "arxiv:2607.09996": "evaluates a judge, auditor, explanation, or supporting system"  # Who&When Pro
+  "arxiv:2607.18084": "plans, labels, choices, or one-shot answers without an interaction loop"  # WorldCupArena
+  "arxiv:2607.19359": "recorded memory or profile questions"  # MemHop
+  "arxiv:2607.20645": "plans, labels, choices, or one-shot answers without an interaction loop"  # Frontier Financial Judgement
+  "arxiv:2607.23870": "plans, labels, choices, or one-shot answers without an interaction loop"  # MulRobBench
+  "arxiv:2607.26451": "evaluates a judge, auditor, explanation, or supporting system"  # ExplainBench
+  "arxiv:2607.27056": "recorded memory or profile questions"  # Setoka
+  "arxiv:2608.00107": "evaluates a judge, auditor, explanation, or supporting system"  # MetaRoute-Bench
+  "arxiv:2608.00832": "plans, labels, choices, or one-shot answers without an interaction loop"  # AdvPlan-Bench
+  "arxiv:2608.02171": "recorded memory or profile questions"  # IBA-Bench
+  "arxiv:2608.04095": "recorded memory or profile questions"  # FinPerMA
+  "arxiv:2608.05212": "evaluates a judge, auditor, explanation, or supporting system"  # SearchAuditBench
+  "arxiv:2608.05485": "agent named only as a scorer, generator, or data source"  # VideoArgus-Bench
+  "arxiv:2608.06485": "plans, labels, choices, or one-shot answers without an interaction loop"  # BFI-Adapt
+  "arxiv:2608.09538": "agent named only as a scorer, generator, or data source"  # TCS-BENCH
+  "arxiv:2608.09573": "agent named only as a scorer, generator, or data source"  # VideoVIBE
+  "arxiv:2608.11232": "plans, labels, choices, or one-shot answers without an interaction loop"  # Backtrader-Bench
+  "arxiv:2608.11242": "evaluates a judge, auditor, explanation, or supporting system"  # COMPINT
+  "arxiv:2608.11616": "plans, labels, choices, or one-shot answers without an interaction loop"  # MBA-Bench
+  "arxiv:2608.13547": "plans, labels, choices, or one-shot answers without an interaction loop"  # QuoteBench
+  "arxiv:2608.14680": "evaluates a judge, auditor, explanation, or supporting system"  # AGENTCHAOSBENCH
+  "arxiv:2608.15127": "evaluates a judge, auditor, explanation, or supporting system"  # AgentSysBench
+  "arxiv:2608.26623": "evaluates a judge, auditor, explanation, or supporting system"  # AgentJudgeBench
+  "arxiv:2609.03394": "agent named only as a scorer, generator, or data source"  # CHIARO
+  "arxiv:2609.03467": "recorded memory or profile questions"  # LOCOMO-CONV
+  "arxiv:2609.08887": "evaluates a judge, auditor, explanation, or supporting system"  # Q2D-Web
+  "arxiv:2609.12475": "agent named only as a scorer, generator, or data source"  # ZipBench
+  "arxiv:2609.17930": "evaluates a judge, auditor, explanation, or supporting system"  # Traverse
+  "arxiv:2609.21386": "plans, labels, choices, or one-shot answers without an interaction loop"  # AgentVidBench
+  "arxiv:2609.23064": "plans, labels, choices, or one-shot answers without an interaction loop"  # FireWorldBench
+  "arxiv:2609.23570": "recorded memory or profile questions"  # VibeMemBench
+  "arxiv:2609.24259": "recorded memory or profile questions"  # MemCalib
+  "arxiv:2609.24812": "plans, labels, choices, or one-shot answers without an interaction loop"  # MSI-Bench
+  "arxiv:2609.24983": "agent named only as a scorer, generator, or data source"  # Panda-CVL
+  "arxiv:2609.32574": "recorded memory or profile questions"  # CUE-Mem
+  "arxiv:2610.03020": "recorded memory or profile questions"  # DyadMem
+  "arxiv:2610.08102": "recorded memory or profile questions"  # DSV-Mem
+  "github:aah20/agentic-infrastructure-change-benchmark": "plans, labels, choices, or one-shot answers without an interaction loop"  # Agentic Infrastructure ChangeBench
+  "github:gitayg/agentic-security-benchmark": "evaluates a judge, auditor, explanation, or supporting system"  # Agentic Security Benchmark
+  "llm-stats:aa-lcr": "description does not say how the agent acts"  # AA-LCR
+  "opencompass:1971": "agent named only as a scorer, generator, or data source"  # DyCodeEval
+  "opencompass:1993": "agent named only as a scorer, generator, or data source"  # ViStoryBench
+  "evalscope:safety_bench": "the description says it does not measure agent actions"  # SafetyBench
+  "evalscope:tir_bench": "questions about images; `agentic` describes the visual reasoning"  # TIR-Bench
+  "mteb:BRIGHT-Pro": "scores retrieval models"  # BRIGHT-Pro
+  "mteb:MTEB(Europe, v1.1)": "scores embedding models"  # MTEB(Europe, v1.1)
+  "model-reports:arena_alignment_index": "scores recorded agent sessions"  # Arena Alignment Index
+  "model-reports:artifactbench": "agent named only as a scorer, generator, or data source"  # ArtifactBench
+  "model-reports:b": "scores the resistance of the model behind an agent, one response at a time"  # b³
+  "model-reports:bloom": "agent named only as a scorer, generator, or data source"  # Bloom
+  "model-reports:cyber_zero": "agent named only as a scorer, generator, or data source"  # Cyber-Zero
+  "model-reports:evaldetectbench": "classifies recorded transcripts"  # EvalDetectBench
+  "model-reports:evaluation_awareness_benchmark": "classifies recorded transcripts"  # Evaluation awareness benchmark
+  "model-reports:lure": "replays recorded sessions and scores one response"  # LURE
+  "model-reports:sevra_bench": "plans, labels, choices, or one-shot answers without an interaction loop"  # SEVRA-Bench
