@@ -33245,7 +33245,7 @@ results:
     read_from: html_text
   - benchmark_id: researchrubrics
     instrument: researchrubrics
-    protocol: "reasoning=max"
+    protocol: "reasoning=max, temperature 1.0, top-p 1.0"
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
@@ -33254,7 +33254,7 @@ results:
     read_from: html_text
   - benchmark_id: spreadsheetbench_2
     instrument: spreadsheetbench_2
-    protocol: "reasoning=max, Claude Code harness"
+    protocol: "reasoning=max, temperature 1.0, top-p 1.0, Claude Code harness"
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
@@ -33263,7 +33263,7 @@ results:
     read_from: html_text
   - benchmark_id: saas_bench
     instrument: saas_bench
-    protocol: "reasoning=max"
+    protocol: "reasoning=max, temperature 1.0, top-p 1.0"
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
