@@ -66,6 +66,9 @@ def test_driving_scene_alone_is_perception_not_an_agent():
         "Planning",
         "Self-Evolution",
         "Mobile & Personal Computing",
+        "Imitation learning",
+        "simulation",
+        "learning from feedback",
     ],
 )
 def test_topic_label_alone_waits_for_a_review(label):
@@ -86,6 +89,20 @@ def test_topic_label_alone_waits_for_a_review(label):
     agent = {**NO_REVIEWS, "agentic": {"arxiv:1": "x"}}
     axes = axes_of(row, agent)
     assert (axes["interaction"], axes["skill"]) == ("agentic", "tool_use")
+
+
+@pytest.mark.parametrize("label", ["AI Scientist", "productivity", "research planning"])
+def test_subject_label_alone_waits_for_a_review_of_its_interaction(label):
+    row = record(categories=[label], text="A dataset of recorded questions.")
+    lexicon = load_axis_lexicon()
+    assigned, report = assign_benchmark_axes([row], lexicon, NO_REVIEWS)
+    assert assigned["arxiv:1"]["axes"]["interaction"] == "unknown"
+    assert report["agent_candidates"] == ["arxiv:1"]
+
+    static = {**NO_REVIEWS, "not_agentic": {"arxiv:1": "reason"}}
+    assigned, _ = assign_benchmark_axes([row], lexicon, static)
+    assert assigned["arxiv:1"]["axes"]["interaction"] == "single_turn"
+    assert assigned["arxiv:1"]["axes_basis"] == "reviewed"
 
 
 def test_robot_agent_reads_its_scene_beside_a_general_vision_label():

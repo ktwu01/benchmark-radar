@@ -19,6 +19,12 @@
 schema_version: 1
 
 axes:
+  "arxiv:2605.30090":  # DirectorBench
+    {interaction: single_turn,
+     basis: "The description scores long-form video generation and names no agent that acts."}
+  "llm-stats:qwenworldbench":  # QwenWorldBench
+    {skill: unknown, interaction: unknown,
+     basis: "The evaluated model simulates the environment of an agent. The description does not say how it is tested."}
   "llm-stats:community:5f95f778-c521-43fa-b80e-6a55465601e3":  # ael_gate_benchmark_cases_template
     {subject: unknown, skill: unknown, modality: unknown, interaction: unknown, goal: unknown,
      basis: "Unverified ZeroEval community template entry with zero models and empty description."}
@@ -2121,6 +2127,7 @@ interaction:
   # The labels name only a topic such as robotics or planning, and the
   # description states only a motivation or a dataset.
   unknown:
+    - "arxiv:2606.21011"  # R2HandoverSim
     - "arxiv:2607.13245"  # JITOMA-Bench
     - "arxiv:2608.17962"  # PRISM
     - "arxiv:2609.17124"  # LOTUSim-Energy
@@ -2699,7 +2706,6 @@ agentic:
   "arxiv:2606.18097": "WireCraft"
   "arxiv:2606.18239": "EBench"
   "arxiv:2606.18847": "WorldLines"
-  "arxiv:2606.21011": "R2HandoverSim"
   "arxiv:2606.22338": "RoboMME-Interference"
   "arxiv:2606.26443": "WatchAct"
   "arxiv:2606.26793": "ART-SafeBench"

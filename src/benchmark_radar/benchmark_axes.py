@@ -148,8 +148,20 @@ SCENE_LABELS = frozenset(
         "planning",
         "self-evolution",
         "mobile & personal computing",
+        "imitation learning",
+        "simulation",
+        "task planning",
+        "in-the-wild tasks",
+        "cross-app planning",
+        "mobile",
+        "environment learning",
+        "learning from feedback",
+        "ai assistant",
     }
 )
+# These labels name a subject too, and keep their skill. Neither set shows
+# whether an agent acts, so a record waits for a review of its interaction.
+TOPIC_LABELS = SCENE_LABELS | frozenset({"ai scientist", "productivity", "research planning"})
 # EvalScope puts this label on image generation only. LLM Stats spells it
 # `text-to-image` and also uses it for reading text in images.
 TEXT_PROMPT_LABELS = frozenset({"texttoimage"})
@@ -421,7 +433,7 @@ class _Evidence:
             elif not any(facet.startswith("modality:") for facet in self.facets):
                 self.facets.add("modality:text")
         self.labelled = bool(topics)
-        self.names_a_scene = any(vote[4] in SCENE_LABELS for vote in self.votes)
+        self.names_a_topic = any(vote[4] in TOPIC_LABELS for vote in self.votes)
         self.main = self.topic = ""
         if topics:
             self._choose(topics)
@@ -523,7 +535,7 @@ class _Evidence:
             return "multi_turn", False
         if patterns.MULTITURN_RE.search(self.text):
             return "multi_turn", True
-        if self.names_a_scene and not self.not_agentic_review:
+        if self.names_a_topic and not self.not_agentic_review:
             return UNKNOWN, False
         return "single_turn", False
 
@@ -724,13 +736,20 @@ def assign_benchmark_axes(
         assigned[key] = _classify(evidence)
         if evidence.agentic_review and "interaction:agentic" not in evidence.facets:
             assigned[key]["axes_basis"] = "reviewed"
+        if (
+            evidence.not_agentic_review
+            and evidence.names_a_topic
+            and assigned[key]["axes"]["interaction"] == "single_turn"
+        ):
+            # Without the review this record would be `unknown`.
+            assigned[key]["axes_basis"] = "reviewed"
         unmapped.update(f"{record['source']}: {label}" for label in evidence.unmapped)
         interaction = assigned[key]["axes"]["interaction"]
         names_agents = patterns.AGENT_WORD_RE.search(evidence.text)
         if (
             (
                 (interaction == "single_turn" and names_agents)
-                or (interaction == UNKNOWN and evidence.names_a_scene)
+                or (interaction == UNKNOWN and evidence.names_a_topic)
             )
             and key not in reviews["not_agentic"]
             and key not in reviews["interaction"]
