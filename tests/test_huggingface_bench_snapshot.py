@@ -19,6 +19,7 @@ import yaml
 
 from benchmark_radar.catalog import normalize_snapshot
 from benchmark_radar.leaderboard_snapshots import load_snapshots
+from benchmark_radar.query import QueryService
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPORT = ROOT / "data/leaderboard_snapshots/huggingface_bench/datasets.json"
@@ -115,8 +116,21 @@ def test_records_keep_short_facts_and_no_card_text_or_paper_link():
     extra = json.loads(longbench["extra_json"])
     assert len(extra["arxiv_tags"]) == 11
     assert extra["likes"] == 193
-    assert longbench["released"] == "2023-07-29"
-    assert longbench["released_basis"] == "first_public"
+    # Repository creation is not first publication (a repository can be made
+    # public later), so it is kept as a fact and no release date is set.
+    assert "released" not in longbench
+    assert extra["hub_created_at"] == "2023-07-29T14:33:21.000Z"
+
+
+def test_a_record_with_no_release_date_is_still_found():
+    record = _records()["zai-org/LongBench"]
+    assert not record.get("released")
+    assert record["name"] == "LongBench"
+    index = ROOT / "site/data/benchmark-index.json"
+    if index.exists():
+        found = QueryService().search("LongBench", scope="catalog", limit=50)
+        keys = [item["key"] for item in found["results"]]
+        assert record["key"] in keys
 
 
 def test_modality_follows_the_hub_tags():

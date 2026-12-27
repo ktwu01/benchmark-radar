@@ -20,8 +20,10 @@ WHAT EACH COLUMN READS
     categories      the Hub's task_categories tags
     modality        the Hub's modality tag when there is one, multimodal when
                     there are several, empty when there is none
-    released        the date the Hub repository was created, as first_public:
-                    a repository can be created before its data is public
+    released        not set: the Hub records when a repository was created,
+                    and a repository can be created private and made public
+                    later, so creation is no evidence of first publication.
+                    The creation time stays in extra_json as hub_created_at.
     dataset_url     the dataset's Hub page, also the detail source link
 
 NO PAPER LINK
@@ -52,8 +54,6 @@ COLUMNS = (
     "description",
     "categories",
     "modality",
-    "released",
-    "released_basis",
     "detail_source_url",
     "dataset_url",
     "extra_json",
@@ -73,7 +73,6 @@ def row(dataset: dict, crawled_at: str) -> dict[str, str]:
     name = repo_name
     url = f"https://huggingface.co/datasets/{dataset_id}"
     arxiv = list(dataset.get("arxiv") or [])
-    created = str(dataset.get("created_at") or "")[:10]
     extra = {
         "hub_id": dataset_id,
         "likes": dataset["likes"],
@@ -81,6 +80,7 @@ def row(dataset: dict, crawled_at: str) -> dict[str, str]:
         "gated": dataset.get("gated") or False,
         "license": dataset.get("license") or [],
         "arxiv_tags": arxiv,
+        "hub_created_at": dataset.get("created_at"),
         "crawled_at": crawled_at,
     }
     canonical = json.dumps(dataset, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -91,8 +91,6 @@ def row(dataset: dict, crawled_at: str) -> dict[str, str]:
         "description": "",
         "categories": json.dumps(list(dataset.get("task_categories") or []), ensure_ascii=False),
         "modality": modality(list(dataset.get("modalities") or [])),
-        "released": created,
-        "released_basis": "first_public" if created else "",
         "detail_source_url": url,
         "dataset_url": url,
         "extra_json": json.dumps(extra, ensure_ascii=False, sort_keys=True),
