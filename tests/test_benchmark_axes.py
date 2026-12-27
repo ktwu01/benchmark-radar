@@ -105,6 +105,35 @@ def test_subject_label_alone_waits_for_a_review_of_its_interaction(label):
     assert assigned["arxiv:1"]["axes_basis"] == "reviewed"
 
 
+@pytest.mark.parametrize("scene", ["Robotics", "worldmodel", "Imitation learning", "Planning"])
+@pytest.mark.parametrize("other", ["search", "retrieval", "Information retrieval", "grounding"])
+def test_topic_label_beside_a_static_label_is_not_an_agent(scene, other):
+    row = record(categories=[scene, other], text="Answers questions about recorded scenes.")
+    lexicon = load_axis_lexicon()
+    assigned, report = assign_benchmark_axes([row], lexicon, NO_REVIEWS)
+    assert assigned["arxiv:1"]["axes"]["interaction"] == "unknown"
+    assert report["agent_candidates"] == ["arxiv:1"]
+
+
+def test_only_labels_with_the_agentic_facet_make_a_record_agentic():
+    lexicon = load_axis_lexicon()
+    rows = []
+    for label in lexicon["tokens"]:
+        source, slash, plain = label.partition("/")
+        scoped = slash and source in ("claire_radar", "llm_stats", "evalscope", "mteb")
+        rows.append(
+            record(
+                key=label,
+                source=source if scoped else "claire_radar",
+                categories=[plain if scoped else label],
+            )
+        )
+    assigned, _ = assign_benchmark_axes(rows, lexicon, NO_REVIEWS)
+    for label, entry in lexicon["tokens"].items():
+        agentic = assigned[label]["axes"]["interaction"] == "agentic"
+        assert agentic == ("interaction:agentic" in entry["facets"]), label
+
+
 def test_robot_agent_reads_its_scene_beside_a_general_vision_label():
     row = record(categories=["Multimodal", "Robotics & Embodied AI"], text="Robot policies.")
     axes = axes_of(row, {**NO_REVIEWS, "agentic": {"arxiv:1": "x"}})

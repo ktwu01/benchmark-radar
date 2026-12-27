@@ -22,6 +22,9 @@ axes:
   "arxiv:2605.30090":  # DirectorBench
     {interaction: single_turn,
      basis: "The description scores long-form video generation and names no agent that acts."}
+  "evalscope:kimi_verifier":  # Kimi-Vendor-Verifier
+    {skill: unknown, interaction: single_turn,
+     basis: "The description checks which decoding parameters a deployment accepts, one request at a time."}
   "llm-stats:qwenworldbench":  # QwenWorldBench
     {skill: unknown, interaction: unknown,
      basis: "The evaluated model simulates the environment of an agent. The description does not say how it is tested."}

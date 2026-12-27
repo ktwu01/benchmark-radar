@@ -526,9 +526,6 @@ class _Evidence:
             return "agentic", True
         if not self.labelled:
             return UNKNOWN, False
-        if self.main == "agentic_tool_use" and self.topic != RETRIEVAL_TOPIC:
-            if not self._only_names_a_scene():
-                return "agentic", False
         if patterns.AGENTIC_RE.search(self.text) and not patterns.NO_TOOLS_RE.search(self.text):
             return "agentic", True
         if self.topic == "dialogue_roleplay" or "interaction:multi_turn" in self.facets:
