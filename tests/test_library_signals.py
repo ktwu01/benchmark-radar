@@ -125,3 +125,48 @@ def test_repository_is_carried_and_negative_growth_has_no_plus():
     rows = _library_seed([record], taxonomy)['<div id="library-list" class="library-list"></div>']
     assert "★ 40 GitHub · -5 in 30 days" in rows
     assert "+-5" not in rows
+
+
+def hub_record(key, downloads, crawled_at="2026-12-26T20:31:05Z", **extra):
+    return {
+        "key": key,
+        "source": "huggingface_bench",
+        "source_metadata": {
+            "huggingface_bench": {"downloads": downloads, "crawled_at": crawled_at}
+        },
+        **extra,
+    }
+
+
+def test_a_record_the_export_misses_keeps_its_own_hub_downloads():
+    # #1806: the Hub reports downloads over the last 30 days, the export's window.
+    own = assign_library_signals([hub_record("huggingface-bench:a/WebBench", 10595)], None)
+    assert own["huggingface-bench:a/WebBench"] == {
+        "github_stars": None,
+        "hf_paper_upvotes": None,
+        "hf_dataset_downloads": 10595,
+        "github_stars_30d": None,
+        "as_of": "2026-12-26",
+        "collected_by": "2026-12-26",
+        "join": "source_metadata",
+        "source_record": "huggingface-bench:a/WebBench",
+        "repository": None,
+    }
+    # A record without a dated count gets nothing rather than a guess.
+    assert assign_library_signals([hub_record("huggingface-bench:a/b", None)], None) == {}
+    assert assign_library_signals([hub_record("k", 5, crawled_at="")], None) == {}
+
+
+def test_an_export_signal_wins_over_the_records_own_observation():
+    record = hub_record(
+        "claire-radar:1",
+        7,
+        source="claire_radar",
+        source_metadata={
+            "claire_radar": {"id": "bm_a"},
+            "huggingface_bench": {"downloads": 7, "crawled_at": "2026-12-26T00:00:00Z"},
+        },
+    )
+    signals = assign_library_signals([record], document({"bm_a": entry(12, artifacts=["gh:o/a"])}))
+    assert signals["claire-radar:1"]["github_stars"] == 12
+    assert signals["claire-radar:1"]["join"] != "source_metadata"

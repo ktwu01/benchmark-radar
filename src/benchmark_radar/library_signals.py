@@ -13,6 +13,13 @@ date, read from the sparse history (a value is stored only when it changes). The
 history starts 2026-08-19, so a longer window would really measure "since
 collection began"; when the history does not reach back 30 days the gain is
 None rather than a guess.
+
+A record the export does not reach may carry its own dated observation: the
+Hugging Face "bench" snapshot (#1806) records each dataset's downloads, which
+the Hub reports as the last 30 days, the same window as `hf_dataset_downloads`.
+Such a record gets that one signal, dated by the snapshot's crawl, with
+`join: "source_metadata"`. An export signal always wins, so one record never
+mixes two observation dates.
 """
 
 from __future__ import annotations
@@ -82,12 +89,42 @@ def _signals(entry: dict[str, Any], record_id: str, join: str, observed_on: str)
     }
 
 
+def source_signals(record: dict[str, Any]) -> dict[str, Any] | None:
+    """The record's own Hub downloads observation, shaped like an export signal."""
+    hub = (record.get("source_metadata") or {}).get("huggingface_bench") or {}
+    downloads, crawled_at = hub.get("downloads"), str(hub.get("crawled_at") or "")[:10]
+    if not isinstance(downloads, int) or not crawled_at:
+        return None
+    return {
+        "github_stars": None,
+        "hf_paper_upvotes": None,
+        "hf_dataset_downloads": downloads,
+        "github_stars_30d": None,
+        "as_of": crawled_at,
+        "collected_by": crawled_at,
+        "join": "source_metadata",
+        "source_record": record["key"],
+        "repository": None,
+    }
+
+
 def assign_library_signals(
     records: list[dict[str, Any]], document: dict[str, Any] | None
 ) -> dict[str, dict[str, Any]]:
-    """Map catalog record keys to their observed signals, by exact identity only."""
-    if not document:
-        return {}
+    """Map catalog record keys to their observed signals, by exact identity only.
+
+    Records the export does not reach keep their own observation, if any.
+    """
+    signals = _export_signals(records, document) if document else {}
+    for record in records:
+        if record["key"] not in signals and (own := source_signals(record)):
+            signals[record["key"]] = own
+    return signals
+
+
+def _export_signals(
+    records: list[dict[str, Any]], document: dict[str, Any]
+) -> dict[str, dict[str, Any]]:
     entries: dict[str, Any] = document["records"]
     observed_on = str((document.get("source") or {}).get("observed_on") or "")
     signals: dict[str, dict[str, Any]] = {}
