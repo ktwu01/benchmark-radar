@@ -64,7 +64,7 @@ tokens:
   "automatic test augmentation": [coding_se, code_generation, [], false]
   "frontend_development": [coding_se, frontend_ui, [], false]
   "data_analysis": [coding_se, data_sql, [], false]
-  "structured_output": [coding_se, code_general, [], false]
+  "structured_output": [language_communication, instruction_following, [], false]
   "systems": [coding_se, code_general, [], false]
   "lean4": [math_logic, formal_theorem_proving, [], false]
   "eda": [coding_se, hardware_eda, [], false]
