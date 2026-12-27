@@ -65,7 +65,13 @@ def test_the_rebuild_gives_the_record_its_author_links_without_touching_its_iden
     [record] = [item for item in items if item["source_id"] == "2608.29109"]
     assert [link["url"] for link in record["author_links"]] == [ACL, DATASET]
     assert record["artifact_urls"] == original["artifact_urls"]
-    assert all("author_links" not in item for item in items if item is not record)
+    # Only records the file names get links; every other record is untouched.
+    named = set(load_record_links(Path(__file__).parents[1] / "data/record_links.yml"))
+    assert all(
+        "author_links" not in item
+        for item in items
+        if (item["source"], item["source_id"]) not in named
+    )
     assert copy.read_bytes() == before
 
 

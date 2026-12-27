@@ -171,3 +171,16 @@ records:
     summary: >-
       Amharic NLP search engine built with FastAPI, created by Abdulkerim Mussa
       (Hugging Face: abdulkerim-nlp, GitHub: abdulkerim27).
+  # The MTEB team asked in #599 for the leaderboard to be tied to MTEB. The
+  # Space shows the leaderboard website, and the framework that produces its
+  # results lives in the MTEB repository. These are displayed links only, so the
+  # Space and MTEB's other records stay separate records (option 2A on #599).
+  - source: Hugging Face
+    source_id: mteb/leaderboard
+    requested_by: "Kenneth Enevoldsen of the MTEB team, in the issue"
+    issue: 599
+    links:
+      - label: "Leaderboard website"
+        url: https://leaderboard.mteb.org/
+      - label: "MTEB evaluation framework (GitHub)"
+        url: https://github.com/embeddings-benchmark/mteb
