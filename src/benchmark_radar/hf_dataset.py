@@ -159,6 +159,18 @@ Contains {catalog_count:,} normalized benchmark records.
 - `source_url`: URL to original source entry
 - `description`: Plaintext description and task summary
 - `categories`: Assigned category tags (e.g. `Reasoning`, `Code`, `Multimodal`)
+- `subject`: What the benchmark is about (`coding`, `math`, `science`, `professional`,
+  `robotics_embodied`, `cybersecurity`, `humanities_academic`, `general`)
+- `skill`: What it exercises (`tool_use`, `retrieval`, `perception`, `generation`,
+  `reasoning`, `knowledge`, `language`, `composite`)
+- `input_modality`: What the model reads (`text`, `image`, `video`, `audio`,
+  `spatial_embodied`, `multimodal`)
+- `interaction`: How a task runs (`single_turn`, `multi_turn`, `agentic`)
+- `goal`: Why it is run (`capability`, `safety`, `reliability`)
+- `axes_basis`: Evidence behind the five columns above: `labels` (the source's own
+  labels), `labels_and_description`, `same_name` (the same benchmark in another source),
+  `reviewed` (set by hand) or `unknown`. Every column holds `unknown` when the source
+  says too little
 - `languages`: Languages evaluated (e.g. `en`, `zh`)
 - `modality`: Evaluated modality (`text`, `multimodal`, `code`, etc.)
 - `publisher`: Creator organization or research lab
@@ -427,6 +439,7 @@ def export_hf_dataset(
         saturation_index = saturation.get("saturation_index") or None
         saturation_index_interpreted = saturation.get("saturation_index_interpreted") or None
 
+        axes = b.get("axes") or {}
         catalog_rows.append(
             {
                 "benchmark_id": b.get("key"),
@@ -436,6 +449,13 @@ def export_hf_dataset(
                 "source_url": b.get("source_url"),
                 "description": b.get("description"),
                 "categories": b.get("categories", []),
+                "subject": axes.get("subject"),
+                "skill": axes.get("skill"),
+                # `modality` below is the source's own column.
+                "input_modality": axes.get("modality"),
+                "interaction": axes.get("interaction"),
+                "goal": axes.get("goal"),
+                "axes_basis": b.get("axes_basis"),
                 "languages": b.get("languages", []),
                 "modality": b.get("modality"),
                 "publisher": b.get("publisher"),

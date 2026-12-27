@@ -920,6 +920,10 @@ def build_benchmark_index(
                 "repo_resolution_status": repository.get("resolution_status"),
                 "has_dataset": any(item["kind"] == "dataset" for item in artifacts),
                 "has_size": bool(record.get("sizes")),
+                # Subject, skill, modality, interaction and goal, one value each,
+                # with the evidence they came from (benchmark_axes.py, #1815).
+                "axes": record.get("axes"),
+                "axes_basis": record.get("axes_basis"),
                 # A reviewed classification from benchmark-radar.com's Library,
                 # kept apart from the source `categories` that search ranks on
                 # and labelled with its basis and join (library_directions.py).
