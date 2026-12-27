@@ -119,7 +119,7 @@ Benchmark Radar originated as internal research infrastructure to track new eval
 
 ---
 
-## Query it locally (CLI & Agent Skill)
+## Query it locally (CLI version)
 
 ```bash
 npx skills add ktwu01/benchmark-radar

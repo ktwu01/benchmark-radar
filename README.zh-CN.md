@@ -40,7 +40,7 @@ Best Practices badge stays out until the project is registered. -->
   <a href="https://huggingface.co/papers/date/2026-09-14"><img src="site/assets/hf-paper-of-the-day.svg" alt="Hugging Face 每日论文第 1 名，2026 年 9 月 14 日" width="360"></a>
 </p>
 
-**Benchmark Radar** 是官方开源、持续更新的 AI Benchmark 数据库与评测搜索引擎。系统每天从 42 个公开来源采集最新评测信号，将每条模型报告分数溯源至原始文档，并持续追踪基准测试的饱和演进过程。
+**Benchmark Radar** 是官方开源、持续更新的 AI Benchmark 数据库与评测搜索引擎。系统每天从 42 个公开来源采集最新评测信号，将每条模型报告分数溯源至原始文档，并持续追踪 benchmark 的饱和演进过程。
 
 > **官方域名与核验：** Benchmark Radar 的官方门户为 **[benchmark-radar.org](https://benchmark-radar.org/)**（主规范域名）与 **[BenchmarkRadar.ai](https://benchmarkradar.ai/)**，对应唯一官方代码仓库 [`ktwu01/benchmark-radar`](https://github.com/ktwu01/benchmark-radar)、技术报告 [arXiv:2609.11115](https://arxiv.org/abs/2609.11115) 及 [Hugging Face 数据集](https://huggingface.co/datasets/ktwu01/benchmark-radar)。本项目与任何无关 `.com` 网站均无关联。
 
@@ -68,9 +68,9 @@ Best Practices badge stays out until the project is registered. -->
 
 ## 持续更新的评测地图能发现什么
 
-在构建新的评测之前，研究团队必须先核查是否已有基准覆盖相同能力、代码是否仍可复现，以及该基准是否已趋于饱和。相关证据分散在 arXiv、GitHub、数据集平台、模型卡、技术报告与各类排行榜中，单凭一个名称无法确认评测条件、提示词设置或分数来源。
+在构建新的评测之前，研究团队必须先核查是否已有 benchmark 覆盖相同能力、代码是否仍可复现，以及该 benchmark 是否已趋于饱和。相关证据分散在 arXiv、GitHub、数据集平台、模型卡、技术报告与各类排行榜中，单凭一个名称无法确认评测条件、提示词设置或分数来源。
 
-**典型案例 — 实时观测 SWE-bench Verified 走向饱和：** 通过将每条公开分数绑定至原始发布日期与模型报告，Benchmark Radar 能够直观呈现基准测试从提出到逼近饱和的全过程。点击下方动图可进入 Saturation 视图交互浏览。
+**典型案例 — 实时观测 SWE-bench Verified 走向饱和：** 通过将每条公开分数绑定至原始发布日期与模型报告，Benchmark Radar 能够直观呈现 benchmark 从提出到逼近饱和的全过程。点击下方动图可进入 Saturation 视图交互浏览。
 
 <p align="center">
   <a href="https://benchmark-radar.org/saturation/?lscore=70&lfrontier=llm-stats-swe-bench-verified">
@@ -138,7 +138,7 @@ npx skills add ktwu01/benchmark-radar
 | --- | --- |
 | **方法论与规范** | [设计原则](design.md) · [评分规则](https://benchmark-radar.org/rubric/) · [技术报告](https://arxiv.org/abs/2609.11115) |
 | **数据结构与契约** | [目录数据结构](docs/catalog/STRUCTURE.md) · [模型报告登记册](data/model_cards.yml) · [公开语料 schema](docs/cumulative-corpus.schema.json) · [配置](config.yml) |
-| **指南与演讲** | [SWE 基准指南](https://benchmark-radar.org/guides/swe/) · [演讲幻灯片与讲稿](https://benchmark-radar.org/talks/) · [引用信息](https://benchmark-radar.org/cite/) · [媒体报道](https://benchmark-radar.org/media/) |
+| **指南与演讲** | [SWE benchmark 指南](https://benchmark-radar.org/guides/swe/) · [演讲幻灯片与讲稿](https://benchmark-radar.org/talks/) · [引用信息](https://benchmark-radar.org/cite/) · [媒体报道](https://benchmark-radar.org/media/) |
 | **开发环境** | `python -m pip install -e '.[dev]' && benchmark-radar normalize-catalog` |
 
 ---
