@@ -17,11 +17,26 @@ from pathlib import Path
 
 import yaml
 
+from benchmark_radar.benchmark_axes import (
+    assign_benchmark_axes,
+    load_axis_lexicon,
+)
 from benchmark_radar.catalog import normalize_snapshot
 from benchmark_radar.leaderboard_snapshots import load_snapshots
 from benchmark_radar.query import QueryService
 
 ROOT = Path(__file__).resolve().parents[1]
+# No reviewed entries, so the labels alone decide.
+REVIEW_SECTIONS = (
+    "axes",
+    "subject",
+    "skill",
+    "modality",
+    "interaction",
+    "same_name",
+    "agentic",
+    "not_agentic",
+)
 EXPORT = ROOT / "data/leaderboard_snapshots/huggingface_bench/datasets.json"
 CSV = ROOT / "data/leaderboard_snapshots/huggingface_bench_datasets_2026-12-26.csv"
 SNAPSHOT_ID = "huggingface_bench_2026-12-26"
@@ -131,6 +146,19 @@ def test_a_record_with_no_release_date_is_still_found():
         found = QueryService().search("LongBench", scope="catalog", limit=50)
         keys = [item["key"] for item in found["results"]]
         assert record["key"] in keys
+
+
+def test_a_generation_task_takes_its_modality_from_what_the_model_reads():
+    # Modality is the input (hf_dataset.py: "what the model reads"), so a
+    # text-to-video benchmark reads text and an image-to-video one an image.
+    records = _records()
+    picked = [records["tencent/Hy-Nomas-Bench"], records["HiDream-ai/ReCo-Bench"]]
+    assert "text-to-video" in picked[0]["categories"]
+    assert "image-to-video" in picked[1]["categories"]
+    reviews = {name: {} for name in REVIEW_SECTIONS}
+    assigned, _ = assign_benchmark_axes(picked, load_axis_lexicon(), reviews)
+    assert assigned[picked[0]["key"]]["axes"]["modality"] == "text"
+    assert assigned[picked[1]["key"]]["axes"]["modality"] == "image"
 
 
 def test_modality_follows_the_hub_tags():

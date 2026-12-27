@@ -472,20 +472,22 @@ tokens:
   "huggingface_bench/image-segmentation": [multimodal_perception, image_understanding_vqa, ["modality:image"], false]
   "huggingface_bench/video-text-to-text": [multimodal_perception, video_understanding, ["modality:video"], false]
   "huggingface_bench/video-classification": [multimodal_perception, video_understanding, ["modality:video"], false]
-  "huggingface_bench/text-to-video": [multimodal_perception, visual_generation_editing, ["modality:video"], false]
-  "huggingface_bench/image-to-video": [multimodal_perception, visual_generation_editing, ["modality:video"], false]
+  # Modality is what the model reads, so a generation task gives its input
+  # side: text-to-video reads text, image-to-3d reads an image.
+  "huggingface_bench/text-to-video": [multimodal_perception, visual_generation_editing, ["modality:text"], false]
+  "huggingface_bench/image-to-video": [multimodal_perception, visual_generation_editing, ["modality:image"], false]
   "huggingface_bench/video-to-video": [multimodal_perception, visual_generation_editing, ["modality:video"], false]
   "huggingface_bench/image-to-image": [multimodal_perception, visual_generation_editing, ["modality:image"], false]
   "huggingface_bench/image-text-to-image": [multimodal_perception, visual_generation_editing, ["modality:image"], false]
-  "huggingface_bench/text-to-3d": [multimodal_perception, visual_generation_editing, ["modality:3d"], false]
-  "huggingface_bench/image-to-3d": [multimodal_perception, visual_generation_editing, ["modality:3d"], false]
+  "huggingface_bench/text-to-3d": [multimodal_perception, visual_generation_editing, ["modality:text"], false]
+  "huggingface_bench/image-to-3d": [multimodal_perception, visual_generation_editing, ["modality:image"], false]
   "huggingface_bench/automatic-speech-recognition": [multimodal_perception, audio_speech, ["modality:audio"], false]
   "huggingface_bench/audio-classification": [multimodal_perception, audio_speech, ["modality:audio"], false]
   "huggingface_bench/voice-activity-detection": [multimodal_perception, audio_speech, ["modality:audio"], false]
   "huggingface_bench/audio-text-to-text": [multimodal_perception, audio_speech, ["modality:audio"], false]
   "huggingface_bench/audio-to-audio": [null, null, ["modality:audio"], false]
-  "huggingface_bench/text-to-audio": [null, null, ["modality:audio"], false]
-  "huggingface_bench/text-to-speech": [null, null, ["modality:audio"], false]
+  "huggingface_bench/text-to-audio": [null, null, ["modality:text"], false]
+  "huggingface_bench/text-to-speech": [null, null, ["modality:text"], false]
 
 ignored:
   # Hugging Face task categories that say how a dataset is used or shaped,
