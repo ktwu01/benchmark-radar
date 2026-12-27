@@ -9943,6 +9943,18 @@ benchmarks:
       Shares compare only on the same ARC-AGI edition and number of users.
       The paper's 95% intervals are wide, often crossing 0, and the seen-test
       shares, which run higher, are in the same table but not recorded here.
+    # Code and instances are public (#1807). The instances keep their sources'
+    # licences: ARC-AGI is Apache-2.0, Re-ARC and ARC-AGI-3 are MIT (README,
+    # License, at the commit below). The run records under runs/ are CC BY 4.0.
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: Apache-2.0
+      data_license: Apache-2.0 and MIT, as each instance's source
+      data_located: found
+      evidence:
+        - https://github.com/unifyai/continual-arc/blob/1abf1eb29e4d14b0dd09963b1c9161d3018d1ee6/README.md#license
+        - https://huggingface.co/datasets/unifyai/continual-arc
 
   # ---- Split out of shared records (benchmark-radar-paper#125) ----
   - id: frontierswe

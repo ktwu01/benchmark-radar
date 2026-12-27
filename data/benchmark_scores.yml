@@ -32725,8 +32725,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "Qwen3.5-9B in prime-agent (Q)"
+    protocol: "Q: in prime-agent, as released; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
     organization: Qwen
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32735,8 +32735,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "Qwen3.5-9B in prime-agent with expert guidance (QE)"
+    protocol: "QE: in prime-agent, given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
     organization: Qwen
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32745,8 +32745,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "Qwen3.5-9B in prime-agent with notes GLM-5.3 Flash writes (QT)"
+    protocol: "QT: in prime-agent, with notes GLM-5.3 Flash writes; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
     organization: Qwen
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32755,8 +32755,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "Qwen3.5-9B in prime-agent with notes GLM-5.3 Flash writes given expert guidance (QTE)"
+    protocol: "QTE: in prime-agent, with notes GLM-5.3 Flash writes given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
     organization: Qwen
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32765,8 +32765,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "Qwen3.5-9B in prime-agent with notes GLM-5.3 Flash writes, both given expert guidance (QETE)"
+    protocol: "QETE: in prime-agent, with notes GLM-5.3 Flash writes, both given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
     organization: Qwen
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32775,8 +32775,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "Qwen3.5-9B in prime-agent, LoRA trained by DAgger to imitate GLM-5.3 Flash given expert guidance (QDE)"
+    protocol: "QDE: in prime-agent, LoRA-trained during the stream by DAgger to imitate GLM-5.3 Flash given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
     organization: Qwen
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32785,8 +32785,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "Qwen3.5-9B with a program library (QP)"
+    protocol: "QP: with a program library; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
     organization: Qwen
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32795,8 +32795,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "Qwen3.5-9B with a demo-cache (QC)"
+    protocol: "QC: with a demo-cache; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
     organization: Qwen
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32805,8 +32805,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "GLM-5.3 Flash in prime-agent (G)"
+    protocol: "G: in prime-agent, as released; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: GLM-5.3-Flash
     organization: Z.ai
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32815,8 +32815,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "GLM-5.3 Flash in prime-agent with expert guidance (GE)"
+    protocol: "GE: in prime-agent, given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: GLM-5.3-Flash
     organization: Z.ai
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32825,8 +32825,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "GLM-5.3 Flash with a program library (GP)"
+    protocol: "GP: with a program library; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: GLM-5.3-Flash
     organization: Z.ai
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
@@ -32835,8 +32835,8 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: continual_arc
     instrument: continual_arc_arc_agi_1_held_out
-    protocol: "ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
-    model: "GLM-5.3 Flash with a demo-cache (GC)"
+    protocol: "GC: with a demo-cache; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: GLM-5.3-Flash
     organization: Z.ai
     source_id: continual_arc_paper_2611_14505v1
     reported_at: 2026-11-10
