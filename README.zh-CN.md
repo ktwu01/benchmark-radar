@@ -6,7 +6,17 @@
 
 # Benchmark Radar™：最大的开源 AI Benchmark 评测数据集
 
-[**在线门户**](https://benchmark-radar.org/) | [**Saturation**](https://benchmark-radar.org/saturation/) | [**Benchmark Frontier**](https://benchmark-radar.org/leaderboard/) | [**Trends**](https://benchmark-radar.org/trends/) | [**SWE 指南**](https://benchmark-radar.org/guides/swe/) | [**BFE 分级**](https://benchmark-radar.org/bfe/) | [**每日简报**](https://benchmark-radar.org/blog/zh/) | [**CLI**](https://benchmark-radar.org/cli/) | [**技术报告 (arXiv)**](https://arxiv.org/abs/2609.11115)
+<p align="center">
+  <a href="https://benchmark-radar.org/"><strong>在线门户</strong></a> ·
+  <a href="https://benchmark-radar.org/saturation/"><strong>Saturation</strong></a> ·
+  <a href="https://benchmark-radar.org/leaderboard/"><strong>Benchmark Frontier</strong></a> ·
+  <a href="https://benchmark-radar.org/trends/"><strong>Trends</strong></a> ·
+  <a href="https://benchmark-radar.org/guides/swe/"><strong>SWE 指南</strong></a> ·
+  <a href="https://benchmark-radar.org/bfe/"><strong>BFE 分级</strong></a> ·
+  <a href="https://benchmark-radar.org/blog/zh/"><strong>每日简报</strong></a> ·
+  <a href="https://benchmark-radar.org/cli/"><strong>CLI</strong></a> ·
+  <a href="https://arxiv.org/abs/2609.11115"><strong>技术报告 (arXiv)</strong></a>
+</p>
 
 <!-- 记录数 badge 由数据驱动：每次采集都会根据语料重新生成，因此它反映的是项目实际收集到的数据量；下方开头的来源数量由 tests/test_readme.py 与代码库配置校验同步 -->
 
@@ -62,9 +72,11 @@ Best Practices badge stays out until the project is registered. -->
 
 **典型案例 — 实时观测 SWE-bench Verified 走向饱和：** 通过将每条公开分数绑定至原始发布日期与模型报告，Benchmark Radar 能够直观呈现基准测试从提出到逼近饱和的全过程。点击下方动图可进入 Saturation 视图交互浏览。
 
-<a href="https://benchmark-radar.org/saturation/?lscore=70&lfrontier=llm-stats-swe-bench-verified">
-  <img src="assets/swe-bench-verified.gif" alt="Benchmark Radar Saturation 页面的动画演示：LLM Stats 上的 SWE-bench Verified，模型成绩按时间出现，最高报告成绩升到 95" width="720" />
-</a>
+<p align="center">
+  <a href="https://benchmark-radar.org/saturation/?lscore=70&lfrontier=llm-stats-swe-bench-verified">
+    <img src="assets/swe-bench-verified.gif" alt="Benchmark Radar Saturation 页面的动画演示：LLM Stats 上的 SWE-bench Verified，模型成绩按时间出现，最高报告成绩升到 95" width="720" />
+  </a>
+</p>
 
 ### 项目缘起与演进方向
 
@@ -76,21 +88,27 @@ Benchmark Radar 最初构建为面向评测研究的内部基础设施，旨在�
 
 **Today：** 过去 24 小时新发现的 benchmark 信号，按公开指标排序，并附带引用原始证据的每日简报。
 
-<a href="https://benchmark-radar.org/">
-  <img src="assets/intro-today-page.gif" alt="Today 页面动画演示：新发现 benchmark 的排序信息流，以及附带证据引用的每日简报" width="720" />
-</a>
+<p align="center">
+  <a href="https://benchmark-radar.org/">
+    <img src="assets/intro-today-page.gif" alt="Today 页面动画演示：新发现 benchmark 的排序信息流，以及附带证据引用的每日简报" width="720" />
+  </a>
+</p>
 
 **Benchmark Frontier：** 综合对比高难度 benchmark 的最高报告分数、发布日期与参与评测的模型数量。
 
-<a href="https://benchmark-radar.org/leaderboard/">
-  <img src="assets/benchmark-frontier.jpg" alt="Benchmark Frontier 展示模型数量、分数和日期；图例在图下方，说明收进一个信息按钮" width="720" />
-</a>
+<p align="center">
+  <a href="https://benchmark-radar.org/leaderboard/">
+    <img src="assets/benchmark-frontier.jpg" alt="Benchmark Frontier 展示模型数量、分数和日期；图例在图下方，说明收进一个信息按钮" width="720" />
+  </a>
+</p>
 
 **Trends：** 按研究方向对比最近 30 天与前 30 天的新增 benchmark 数量，并呈现 16 周趋势与最新发布。
 
-<a href="https://benchmark-radar.org/trends/">
-  <img src="assets/trends-research-directions.png" alt="Trends 页面：按研究方向统计最近 30 天的新 benchmark 记录，对比上一周期，并展示 Deep Research & Search 方向的每周柱状图和最新发布" width="720" />
-</a>
+<p align="center">
+  <a href="https://benchmark-radar.org/trends/">
+    <img src="assets/trends-research-directions.png" alt="Trends 页面：按研究方向统计最近 30 天的新 benchmark 记录，对比上一周期，并展示 Deep Research & Search 方向的每周柱状图和最新发布" width="720" />
+  </a>
+</p>
 
 ---
 
@@ -145,12 +163,13 @@ npx skills add ktwu01/benchmark-radar
 
 扫码加入 Discord 或微信群，获取每日 benchmark 更新并交流评测研究：
 
-<p>
-  <a href="https://discord.com/invite/JX9Caj4fMF"><img src="assets/discord-group-qr.jpg" alt="加入 Benchmark Radar Discord 群组的永久二维码" width="320" /></a>
-  <img src="assets/wechat-group-qr.jpg" alt="微信群二维码" width="240" />
+<p align="center">
+  <a href="https://discord.com/invite/JX9Caj4fMF"><img src="assets/discord-group-qr.jpg" alt="加入 Benchmark Radar Discord 群组的永久二维码" height="260" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/wechat-group-qr.jpg" alt="微信群二维码" height="260" />
 </p>
 
-<p>
+<p align="center">
   <a href="https://github.com/sponsors/ktwu01"><img alt="Sponsor ktwu01 on GitHub" src="https://img.shields.io/badge/Sponsor-ea4aaa?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=white"></a>
   <a href="https://x.com/ktwu01"><img alt="X" src="https://img.shields.io/badge/X-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white"></a>
   <a href="https://www.linkedin.com/in/ktwu01"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white"></a>
@@ -186,9 +205,11 @@ npx skills add ktwu01/benchmark-radar
 
 感谢所有为 Benchmark Radar 做出贡献的社区成员。
 
-<a href="https://github.com/ktwu01/benchmark-radar/graphs/contributors">
-  <img src="assets/contributors.svg" alt="Benchmark Radar 贡献者" />
-</a>
+<p align="center">
+  <a href="https://github.com/ktwu01/benchmark-radar/graphs/contributors">
+    <img src="assets/contributors.svg" alt="Benchmark Radar 贡献者" />
+  </a>
+</p>
 
 ---
 

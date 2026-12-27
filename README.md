@@ -6,7 +6,17 @@
 
 # Benchmark Radar™: largest open source AI benchmark evaluation dataset
 
-[**Live Portal**](https://benchmark-radar.org/) | [**Saturation**](https://benchmark-radar.org/saturation/) | [**Benchmark Frontier**](https://benchmark-radar.org/leaderboard/) | [**Trends**](https://benchmark-radar.org/trends/) | [**SWE Guide**](https://benchmark-radar.org/guides/swe/) | [**BFE Levels**](https://benchmark-radar.org/bfe/) | [**Blog**](https://benchmark-radar.org/blog/) | [**CLI**](https://benchmark-radar.org/cli/) | [**Paper (arXiv)**](https://arxiv.org/abs/2609.11115)
+<p align="center">
+  <a href="https://benchmark-radar.org/"><strong>Live Portal</strong></a> ·
+  <a href="https://benchmark-radar.org/saturation/"><strong>Saturation</strong></a> ·
+  <a href="https://benchmark-radar.org/leaderboard/"><strong>Benchmark Frontier</strong></a> ·
+  <a href="https://benchmark-radar.org/trends/"><strong>Trends</strong></a> ·
+  <a href="https://benchmark-radar.org/guides/swe/"><strong>SWE Guide</strong></a> ·
+  <a href="https://benchmark-radar.org/bfe/"><strong>BFE Levels</strong></a> ·
+  <a href="https://benchmark-radar.org/blog/"><strong>Blog</strong></a> ·
+  <a href="https://benchmark-radar.org/cli/"><strong>CLI</strong></a> ·
+  <a href="https://arxiv.org/abs/2609.11115"><strong>Paper (arXiv)</strong></a>
+</p>
 
 <!-- The record-count badge is data-driven: it is regenerated from the corpus on
 every collection, so it states what the project actually holds rather than a
@@ -69,9 +79,11 @@ Before designing a new evaluation, researchers need to verify whether an existin
 
 **Example — watching SWE-bench Verified approach saturation:** By tying every reported score to its release date and source document, Benchmark Radar makes saturation visible as it happens rather than months later in a survey paper. Click the animation below to inspect the live trajectory on the Saturation view.
 
-<a href="https://benchmark-radar.org/saturation/?lscore=70&lfrontier=llm-stats-swe-bench-verified">
-  <img src="assets/swe-bench-verified.gif" alt="Animated demo of the Benchmark Radar Saturation page: SWE-bench Verified on LLM Stats, with model scores filling in over time as the best reported score climbs to 95" width="720" />
-</a>
+<p align="center">
+  <a href="https://benchmark-radar.org/saturation/?lscore=70&lfrontier=llm-stats-swe-bench-verified">
+    <img src="assets/swe-bench-verified.gif" alt="Animated demo of the Benchmark Radar Saturation page: SWE-bench Verified on LLM Stats, with model scores filling in over time as the best reported score climbs to 95" width="720" />
+  </a>
+</p>
 
 ### Origin & roadmap
 
@@ -83,21 +95,27 @@ Benchmark Radar originated as internal research infrastructure to track new eval
 
 **Today:** Every benchmark signal discovered in the past 24 hours, ranked by disclosed signals, paired with a daily brief citing its primary evidence.
 
-<a href="https://benchmark-radar.org/">
-  <img src="assets/intro-today-page.gif" alt="Animated tour of the Today page: the ranked feed of newly found benchmarks and the daily briefing with its cited evidence" width="720" />
-</a>
+<p align="center">
+  <a href="https://benchmark-radar.org/">
+    <img src="assets/intro-today-page.gif" alt="Animated tour of the Today page: the ranked feed of newly found benchmarks and the daily briefing with its cited evidence" width="720" />
+  </a>
+</p>
 
 **Benchmark Frontier:** Compare difficult benchmarks by best reported score, release date, and number of models evaluated.
 
-<a href="https://benchmark-radar.org/leaderboard/">
-  <img src="assets/benchmark-frontier.jpg" alt="Benchmark Frontier with tested-model counts, scores and dates; legends below the chart and explanations inside one information note" width="720" />
-</a>
+<p align="center">
+  <a href="https://benchmark-radar.org/leaderboard/">
+    <img src="assets/benchmark-frontier.jpg" alt="Benchmark Frontier with tested-model counts, scores and dates; legends below the chart and explanations inside one information note" width="720" />
+  </a>
+</p>
 
 **Trends:** Track which research directions are producing new benchmarks, comparing the past 30 days against the prior 30-day window alongside a 16-week trend.
 
-<a href="https://benchmark-radar.org/trends/">
-  <img src="assets/trends-research-directions.png" alt="Trends page: new benchmark records by research direction over the last 30 days, compared with the previous period, with a weekly chart and newest releases for Deep Research and Search" width="720" />
-</a>
+<p align="center">
+  <a href="https://benchmark-radar.org/trends/">
+    <img src="assets/trends-research-directions.png" alt="Trends page: new benchmark records by research direction over the last 30 days, compared with the previous period, with a weekly chart and newest releases for Deep Research and Search" width="720" />
+  </a>
+</p>
 
 ---
 
@@ -121,7 +139,11 @@ Then ask your coding agent about benchmarks. On first use, it installs the offli
 - **Understanding AI Benchmarks** — open-source 14-chapter quantitative monograph on benchmark validity, statistical power, saturation, contamination, and verifiers ([English](https://ai-benchmark-book.com/) · [简体中文](https://ai-benchmark-book.com/zh-CN/) · [code](https://github.com/ktwu01/ai-benchmark-book))
 - **Cohere Labs Open Science Community talk** — *Benchmark Radar: Keeping a Living Map of AI Evaluation*
 
-[![Benchmark Radar: Keeping a Living Map of AI Evaluation — Cohere Labs Open Science Community](https://img.youtube.com/vi/1J4scKjeUoI/hqdefault.jpg)](https://www.youtube.com/watch?v=1J4scKjeUoI)
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=1J4scKjeUoI">
+    <img src="https://img.youtube.com/vi/1J4scKjeUoI/hqdefault.jpg" alt="Benchmark Radar: Keeping a Living Map of AI Evaluation — Cohere Labs Open Science Community" width="480" />
+  </a>
+</p>
 
 ### Reference documentation
 
@@ -154,12 +176,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for review criteria and data-entry proced
 
 Join the Discord or WeChat group for daily benchmark updates and evaluation discussions:
 
-<p>
-  <a href="https://discord.com/invite/JX9Caj4fMF"><img src="assets/discord-group-qr.jpg" alt="Join the Benchmark Radar Discord via the permanent invitation link: https://discord.com/invite/JX9Caj4fMF" width="320" /></a>
-  <img src="assets/wechat-group-qr.jpg" alt="WeChat group QR code" width="240" />
+<p align="center">
+  <a href="https://discord.com/invite/JX9Caj4fMF"><img src="assets/discord-group-qr.jpg" alt="Join the Benchmark Radar Discord via the permanent invitation link: https://discord.com/invite/JX9Caj4fMF" height="260" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/wechat-group-qr.jpg" alt="WeChat group QR code" height="260" />
 </p>
 
-<p>
+<p align="center">
   <a href="https://github.com/sponsors/ktwu01"><img alt="Sponsor ktwu01 on GitHub" src="https://img.shields.io/badge/Sponsor-ea4aaa?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=white"></a>
   <a href="https://x.com/ktwu01"><img alt="X" src="https://img.shields.io/badge/-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white"></a>
   <a href="https://www.linkedin.com/in/ktwu01"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white"></a>
@@ -195,9 +218,11 @@ Join the Discord or WeChat group for daily benchmark updates and evaluation disc
 
 Thanks to everyone who helps maintain and expand Benchmark Radar.
 
-<a href="https://github.com/ktwu01/benchmark-radar/graphs/contributors">
-  <img src="assets/contributors.svg" alt="Benchmark Radar contributors" />
-</a>
+<p align="center">
+  <a href="https://github.com/ktwu01/benchmark-radar/graphs/contributors">
+    <img src="assets/contributors.svg" alt="Benchmark Radar contributors" />
+  </a>
+</p>
 
 ---
 
