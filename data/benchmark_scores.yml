@@ -799,47 +799,47 @@ benchmarks:
   - benchmark_id: deepplanning
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: nova_63
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: global_piqa
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: polymath
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: we_math
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: hallusionbench
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: mmlongbench_doc
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: ai2d
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: lingoqa
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: slake
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: pmc_vqa
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: chinese_simpleqa
     metric: pass@1
     direction: higher_is_better
@@ -887,15 +887,15 @@ benchmarks:
   - benchmark_id: researchrubrics
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: spreadsheetbench_2
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   - benchmark_id: saas_bench
     metric: score
     direction: higher_is_better
-    unit: percent
+    unit: score
   # Gemma 4's card prints CoVoST as bare numbers with no metric or scale.
   - benchmark_id: covost
     metric: score
