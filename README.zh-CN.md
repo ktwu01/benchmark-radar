@@ -4,7 +4,7 @@
 
 </div>
 
-# Benchmark Radar™：最大的开源 AI Benchmark 评测数据集
+# Benchmark Radar™：最大的可核验开源 AI Benchmark 与评测数据集
 
 <p align="center">
   <a href="https://benchmark-radar.org/"><strong>在线门户</strong></a> ·

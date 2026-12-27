@@ -4,7 +4,7 @@
 
 </div>
 
-# Benchmark Radar™: largest open source AI benchmark evaluation dataset
+# Benchmark Radar™: The Largest Verifiable Open-Source AI Benchmark & Evaluation Dataset
 
 <p align="center">
   <a href="https://benchmark-radar.org/"><strong>Live Portal</strong></a> ·
