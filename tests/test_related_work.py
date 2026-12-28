@@ -168,6 +168,31 @@ def test_coverage_statement_names_the_corpus_window(tmp_path: Path) -> None:
     assert "| Work | Cite key |" in payload["markdown"]
 
 
+@pytest.mark.parametrize("cited_id", ["2504.19314v2", "2501.12345"])
+def test_catalog_authors_follow_the_exported_paper(tmp_path: Path, cited_id: str) -> None:
+    paths = _paths(tmp_path)
+    shard = paths.shards / "opencompass-agent-workbench.json"
+    detail = json.loads(shard.read_text())
+    record = detail["record"]
+    record["authors"] = ["First Author", "Second Author"]
+    record["authors_reference"] = {
+        "source_key": record["key"],
+        "basis": "arxiv_metadata",
+        "source_url": "https://arxiv.org/abs/2504.19314",
+    }
+    record["artifacts"] = [{"kind": "paper", "url": f"https://arxiv.org/abs/{cited_id}"}]
+    shard.write_text(json.dumps(detail))
+    payload = QueryService(paths).related_work(["agent workbench"], include_radar=False)
+    entry = next(row for row in payload["entries"] if row["key"] == record["key"])
+    if cited_id == "2504.19314v2":
+        assert entry["authors"] == record["authors"]
+        assert "First Author and Second Author" in entry["bibtex"]
+        assert "authors_missing" not in entry["verification"]
+    else:
+        assert entry["authors"] == []
+        assert "authors_missing" in entry["verification"]
+
+
 @pytest.mark.parametrize(
     "bibtex",
     [

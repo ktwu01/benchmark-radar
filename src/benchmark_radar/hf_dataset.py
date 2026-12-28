@@ -121,7 +121,8 @@ combines two complementary systems:
    Apache-2.0, license in LICENSE-CONTENT.md), MTEB's benchmark registry
    (github.com/embeddings-benchmark/mteb; Apache-2.0), Harbor Hub's public
    dataset list (hub.harborframework.com), EvalScope's benchmark registry
-   (github.com/modelscope/evalscope; Apache-2.0), and model technical reports.
+   (github.com/modelscope/evalscope; Apache-2.0), popular Hugging Face Hub
+   datasets named "bench" (huggingface.co), and model technical reports.
 2. **Radar Discoveries**: A 24/7 automated intelligence pipeline tracking emerging
    papers, code repositories, datasets, and community attention across 37+ sources,
    capturing **{artifacts_count:,}** research artifacts and **{observations_count:,}**
