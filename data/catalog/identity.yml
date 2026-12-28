@@ -411,6 +411,21 @@ equivalent:
     reviewed_at: 2026-12-17
     note: Both are TCS-Bench (Cohen-Addad, Paparas, van Wijland et al., 2026).
 
+  # The registry's ConfidenceBench entry (#1772) and the Claire import are the
+  # same benchmark: both name it and cite the introducing paper,
+  # arXiv:2607.20526, whose authors list github.com/mattffc/confidencebench as
+  # its code. The Claire record carries only the paper and an unknown openness,
+  # so it inherits the registry entry's reviewed openness (MIT harness,
+  # questions on request). Scores stay on the registry record.
+  - group_id: confidencebench-2607-20526
+    basis: reviewer_asserted
+    members: [arxiv:2607.20526, model-reports:confidencebench]
+    inherit_from: model-reports:confidencebench
+    anchors: [arxiv:2607.20526]
+    reviewed_by: ktwu01
+    reviewed_at: 2026-12-25
+    note: Both are ConfidenceBench (ffrench-Constant, Yang, Huang, Kapoor, 2026).
+
   # LatchBio benchmarks from #1296 that Claire Radar already lists from
   # arXiv. Each pair was checked by author list and description, not by name:
   # arxiv:2608.06022 is also called EpiBench but is a different,

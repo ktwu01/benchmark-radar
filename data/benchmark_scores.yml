@@ -667,6 +667,14 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  # EndlessPerf has no upper bound by design, so no max_score. Its floor is not
+  # 0 either: a failed task counts as no speedup, which leaves doing nothing at
+  # about 200, so no min_score is recorded.
+  - benchmark_id: endlessperf
+    metric: frozen_fuzz_speedup_score
+    direction: higher_is_better
+    unit: score
+
   - benchmark_id: bfsi_bench
     metric: accuracy
     direction: higher_is_better
@@ -840,8 +848,14 @@ benchmarks:
     metric: pass@1
     direction: higher_is_better
     unit: percent
+  - benchmark_id: confidencebench
+    metric: brier_score
+    direction: lower_is_better
+    unit: score
+    min_score: 0
+    max_score: 1
   - benchmark_id: sesame_turnbench_v2
-    metric: roc_auc_at_200ms
+    metric: roc_auc
     direction: higher_is_better
     unit: percent
   - benchmark_id: livekit_eot_bench
@@ -10028,6 +10042,214 @@ results:
     source_id: accelerate_bench_readme_d53a88a
     reported_at: 2026-11-23
     value: 25.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+
+  # endlessperf: the official leaderboard data at aeccb1f (#1752), the
+  # "score" field, which is the Frozen Fuzz score. Every system is a model in
+  # one coding-agent harness, and protocol names the harness and its turn
+  # limit (technical report, Appendix D and Table 17): the Claude Code runs
+  # use --max-turns 100 (Claude Code 2.1.296; 2.1.280 for Claude Opus 5.5),
+  # except Kimi K3.1 Pro, which ran with no hard cap; the GPT models run in
+  # Codex CLI 0.167.2 with no hard cap; Gemini 4 Neon runs in Antigravity CLI;
+  # MiniMax-M4 (marked with a double dagger on the leaderboard) is the
+  # 100-turn cut of a 500-turn run. Protocol also names the effort tier the
+  # leaderboard page states for the main-board run (leaderboard.html and
+  # assets/data/effort_pareto.json at the same commit); it states none for
+  # GPT-6.3 Astra, Kimi K3.1 Pro, Hy4 or MiniMax-M4. Names map to registry
+  # labels: "Gemini 4 Neon*" -> Gemini 4 Neon, "DeepSeek V4.1 Flash (1017)" ->
+  # DeepSeek-V4.1-Flash-1017; GLM models use Z.ai. Not recorded: the
+  # reference rows (Human-Fixed 1000, merged human PRs 895, Best of 19 2604,
+  # do nothing 200), which are not models, and the unranked EndlessPerf 1.1
+  # preview of MiniMax-M4 at 500 turns, which uses the 1.1 settings.
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1956.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1853.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Antigravity CLI harness; xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1629.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; medium effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1622.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1550.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1409.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-5.6 Sol
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1386.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, no hard turn cap (100-step budget in the prompt only); effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Kimi K3.1 Pro
+    organization: Moonshot AI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1306.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1285.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; medium effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Claude Haiku 5.5
+    organization: Anthropic
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1250.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Grok 4.7
+    organization: xAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1144.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; medium effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1135.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Grok 4.6
+    organization: xAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1112.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Hy4
+    organization: Tencent
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1045.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: DeepSeek-V4.1-Flash-1017
+    organization: DeepSeek
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1033.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GLM-5.3
+    organization: Z.ai
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1019.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, 100-turn truncated snapshot of a 500-turn run; effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 893.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-5.6 Luna
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 875.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GLM-5.3-Flash
+    organization: Z.ai
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 753.9
     read_from: html_text
     measurement_kind: benchmark_publisher_run
 
@@ -33389,6 +33611,322 @@ results:
     reported_at: 2026-11-18
     value: 68.0
     read_from: html_text
+
+  # ConfidenceBench leaderboard (#1772), "updated 23 Oct 2026": every model
+  # row's Brier score as printed. The Human Tester baseline (0.105) is not a
+  # model and the Accuracy column is a second metric; neither is filed. Labels
+  # follow the registry's spelling of the same identity, so "GPT-5 (High)" is
+  # filed as GPT-5 (high) and "GPT-5 Mini" as GPT-5 mini.
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Fable 5.1
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.080
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.082
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.5
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.084
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.6 Sol
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.088
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.4 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.089
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 5
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.094
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.8 Flash
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.101
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.6
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.103
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.1 Pro Preview
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.103
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.117
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.121
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.5 Flash
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.123
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.2 (xhigh)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.125
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.4
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.126
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.1 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.130
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 mini
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.131
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 nano
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.133
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 (low)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.141
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Sonnet 4.6
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.145
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.5
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.149
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.2
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.163
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.8
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.165
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.2 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.167
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Sonnet 4.5
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.183
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.7
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.186
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.1
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.191
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 2.5 Pro
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.213
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 2.5 Flash
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.227
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Sonnet 4
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.251
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.1 (No Thinking)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.363
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.1 Flash-Lite
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.367
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
   - benchmark_id: sesame_turnbench_v2
     instrument: sesame_turnbench_v2_dev_end_of_turn
     protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard, where the only ISSEN entry is the older v1.0 (85.0%)"
