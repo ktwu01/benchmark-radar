@@ -35145,3 +35145,265 @@ results:
     read_from: html_text
     measurement_kind: benchmark_publisher_run
     cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+
+  # Scores read from the dated primary documents added for issue #1822.
+  # Kimi K3.2 Flash's five quickstart scores (apex_agents, automationbench,
+  # gpqa_diamond, mmmu_pro, osworld) are deferred until a dated primary source
+  # establishes when they were reported. MiniMax-M4's FrontierCode-AA 2.0 (33.0)
+  # is evaluated by Artificial Analysis using Stirrup (Appendix B) rather than
+  # self-run, so it stays linked on the card without a self-reported score row.
+
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.1
+    protocol: "Artificial Analysis Intelligence Index v5.1; sourced from Artificial Analysis"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 55
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep_mini_swe
+    protocol: "subtask-weighted reward (bugs fixed over all bugs, SWE-sweep's primary resolved metric) across 100 tasks; self-computed using mini-swe-agent harness (single attempt per task), Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 9.1
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep_antigravity_cli
+    protocol: "subtask-weighted reward (bugs fixed over all bugs, SWE-sweep's primary resolved metric); self-computed using public Google Antigravity CLI harness, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 18.9
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; self-computed using Google Antigravity CLI harness averaged over 5 attempts per task, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 60.0
+    read_from: html_text
+  - benchmark_id: agents_last_exam
+    instrument: agents_last_exam_1.1
+    protocol: "averaged rubric score across 122-task v1.1 benchmark; self-computed using default ALE-Claw harness and 5-hour window, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 74.3
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench_1.5
+    protocol: "Pass^5 headline rate across 100 tasks; sourced from Zapier's official AutomationBench v1.5.3 public leaderboard"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 52.0
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka_climb_wsr
+    protocol: "Climb WSR (weighted satisfaction rate); sourced from the Artificial Analysis leaderboard"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 53.8
+    read_from: html_text
+  - benchmark_id: video_mme
+    instrument: video_mme_v2
+    protocol: "Group score; self-computed without tools using video and audio inputs, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 64.6
+    read_from: html_text
+  - benchmark_id: graphwalks
+    instrument: graphwalks_bfs_256k_1m
+    protocol: "BFS F1 on 200 problems with 256k to 1M token contexts; self-computed via Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 86.8
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "average reward; self-computed using Google Antigravity CLI harness averaged over 3 attempts per task, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 61.0
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond; sourced from the Artificial Analysis leaderboard"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 64.7
+    read_from: html_text
+
+  - benchmark_id: deepswe
+    instrument: deepswe_1.1
+    protocol: "RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 58.0
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 2.35
+    read_from: html_text
+  - benchmark_id: programbench
+    instrument: programbench
+    protocol: "alm. res.; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 16.5
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_2.1
+    protocol: "accuracy; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 81.0
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench_1.0.6
+    protocol: "accuracy; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 74.5
+    read_from: html_text
+  - benchmark_id: apex_agents
+    instrument: apex_agents_1.1
+    protocol: "pass@1; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 64.3
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "text only; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 68.3
+    read_from: html_text
+
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "accuracy; Table 2 / Appendix B (source: artificialanalysis.ai/evaluations/terminalbench-4-1; M4 harness not stated); Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 56.6
+    read_from: pdf_text
+  - benchmark_id: swe_marathon
+    instrument: swe_marathon_v1.2
+    protocol: "accuracy; source cited in Appendix B as abundant.ai; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 44.0
+    read_from: pdf_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "resolved (bugs resolved); evaluated internally using mini-swe-agent 2.4.5, 4 runs per task; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 3.9
+    read_from: pdf_text
+  - benchmark_id: programbench
+    instrument: programbench
+    protocol: "accuracy; evaluated internally using OpenCode v2.2.7; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 40.0
+    read_from: pdf_text
+  - benchmark_id: nl2repo
+    instrument: nl2repo_pro
+    protocol: "pass@1; source cited in Appendix B as tokenwave.ai; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 44.3
+    read_from: pdf_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science
+    protocol: "accuracy; Table 2 / Appendix B (evaluation configuration varies by model); Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 42.9
+    read_from: pdf_text
+  - benchmark_id: posttrainbench
+    instrument: posttrainbench_v1.2
+    protocol: "accuracy; evaluated internally under the official Posttrain Bench v1.2 configuration; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 38.2
+    read_from: pdf_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.2
+    protocol: "Vals Index v2.2, evaluated and provided by Vals.ai (Appendix B); Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 61.7
+    read_from: pdf_text
+  - benchmark_id: osworld
+    instrument: osworld_2.1
+    protocol: "accuracy; Full Set, evaluated internally using Claude Code and MiniMax Computer-Use MCP; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 80.0
+    read_from: pdf_text
+  - benchmark_id: bankertoolbench
+    instrument: bankertoolbench
+    protocol: "weighted rubric score; evaluated internally using OpenCode 1.17.18 with M3.1-Flash as judge model (Appendix B); Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 75.5
+    read_from: pdf_text

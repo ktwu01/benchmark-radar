@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1235,
+  "model_count": 1237,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 483
+    "model_reports": 485
   },
   "multiple_sources": 185,
   "organizations": [
@@ -4246,7 +4246,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 14
       }
     },
     {
@@ -6487,7 +6487,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 3
+        "model_reports": 14
       }
     },
     {
@@ -7471,6 +7471,17 @@
     {
       "key": "moonshot-ai-kimi-k3-1-pro-max",
       "model": "Kimi K3.1 Pro (Max)",
+      "organization": "Moonshot AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "moonshot-ai-kimi-k3-2-flash",
+      "model": "Kimi K3.2 Flash",
       "organization": "Moonshot AI",
       "provenance_sources": [
         "model_reports"
@@ -10278,6 +10289,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "prime-intellect-intellect-4",
+      "model": "INTELLECT-4",
+      "organization": "Prime Intellect",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 8
       }
     },
     {
