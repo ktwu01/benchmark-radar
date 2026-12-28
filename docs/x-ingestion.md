@@ -41,6 +41,22 @@ An explicit `provider: brave_fxtwitter` mode is also available when you want
 `site:x.com` Brave Search discovery + FxTwitter hydration without HN/GitHub
 link discovery.
 
+### Cost & Request Volume Disclosure (`provider: auto`)
+
+With `provider: auto` (the default in `config.yml`), adding any of the three
+metered repository secrets (`TWITTERAPI_IO_KEY`, `SOCIALDATA_API_KEY`, or
+`X_BEARER_TOKEN`) immediately switches the daily workflow off the zero-cost
+`free_public` path and begins paid usage on every daily run:
+
+- **Requests per daily run:** `len(attention.x.queries)` × pages fetched per
+  query. With the default 4 queries in `config.yml` and `max_pages: 5` (default),
+  each daily run makes **4 to 20 search requests** (typically 4–8 when a query
+  fits in 1–2 pages; up to 20 if all 4 queries paginate to `max_pages`, in which
+  case any remaining `next_cursor` / `next_token` is reported in source health
+  rather than silently dropped).
+- **Keeping zero-cost daily runs:** Leave those three secrets unset, or set
+  `attention.x.provider: free_public` explicitly in `config.yml`.
+
 ## On-Demand Free Batch Collection
 
 To pull a standalone batch (for example, 1,000 verified historical + recent AI

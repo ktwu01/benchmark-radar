@@ -740,7 +740,9 @@ def _collect_twitterapi_io(
     if not isinstance(queries, list) or not queries:
         raise ValueError("X queries must be a non-empty list")
     query_type = str(config.get("query_type") or "Latest")
+    max_pages = max(1, int(config.get("max_pages", 5)))
     found: dict[str, dict[str, Any]] = {}
+    warnings: list[str] = []
     for raw_query in queries:
         query = str(raw_query).strip()
         if not query:
@@ -752,53 +754,71 @@ def _collect_twitterapi_io(
         )
         if exclude_retweets and "-is:retweet" not in bounded.lower():
             bounded = f"{bounded} -is:retweet"
-        payload = json_fetcher(
-            TWITTERAPI_IO_SEARCH_URL,
-            params={"query": bounded, "queryType": query_type},
-            headers={"X-API-Key": api_key},
-        )
-        if not isinstance(payload, dict) or not isinstance(payload.get("tweets"), list):
-            raise ValueError("TwitterAPI.io search response is missing a tweets array")
-        for row in payload["tweets"]:
-            if not isinstance(row, dict):
-                continue
-            status_id = str(row.get("id") or "").strip()
-            published = parse_x_time(row.get("createdAt") or row.get("created_at"))
-            if not status_id or published is None:
-                continue
-            author = row.get("author") if isinstance(row.get("author"), dict) else {}
-            quote = row.get("quoted_tweet") if isinstance(row.get("quoted_tweet"), dict) else {}
-            external_urls = extract_external_urls(
-                row.get("entities"),
-                quote.get("entities"),
-                str(row.get("text") or ""),
-                str(quote.get("text") or ""),
+        cursor = ""
+        seen_cursors: set[str] = set()
+        for page in range(max_pages):
+            params: dict[str, Any] = {"query": bounded, "queryType": query_type}
+            if cursor:
+                params["cursor"] = cursor
+            payload = json_fetcher(
+                TWITTERAPI_IO_SEARCH_URL,
+                params=params,
+                headers={"X-API-Key": api_key},
             )
-            obs = _build_observation(
-                status_id=status_id,
-                handle=str(author.get("userName") or author.get("screen_name") or ""),
-                author_name=str(author.get("name") or ""),
-                author_bio=str(author.get("description") or ""),
-                published=published,
-                now=now,
-                since=since,
-                text=str(row.get("text") or ""),
-                quote_text=str(quote.get("text") or ""),
-                article_title="",
-                article_preview="",
-                external_urls=external_urls,
-                likes=float(row.get("likeCount") or 0),
-                reposts=float(row.get("retweetCount") or 0),
-                replies=float(row.get("replyCount") or 0),
-                matched_reason=f"Public X post matched TwitterAPI.io query: {query}",
-                taxonomy=taxonomy,
-                ai_terms=ai_terms,
-                exclude_retweets=exclude_retweets,
-                is_retweet=bool(row.get("retweeted_tweet")),
-            )
-            if obs is not None:
-                _merge_observation(found, obs)
-    return found, []
+            if not isinstance(payload, dict) or not isinstance(payload.get("tweets"), list):
+                raise ValueError("TwitterAPI.io search response is missing a tweets array")
+            for row in payload["tweets"]:
+                if not isinstance(row, dict):
+                    continue
+                status_id = str(row.get("id") or "").strip()
+                published = parse_x_time(row.get("createdAt") or row.get("created_at"))
+                if not status_id or published is None:
+                    continue
+                author = row.get("author") if isinstance(row.get("author"), dict) else {}
+                quote = row.get("quoted_tweet") if isinstance(row.get("quoted_tweet"), dict) else {}
+                external_urls = extract_external_urls(
+                    row.get("entities"),
+                    quote.get("entities"),
+                    str(row.get("text") or ""),
+                    str(quote.get("text") or ""),
+                )
+                obs = _build_observation(
+                    status_id=status_id,
+                    handle=str(author.get("userName") or author.get("screen_name") or ""),
+                    author_name=str(author.get("name") or ""),
+                    author_bio=str(author.get("description") or ""),
+                    published=published,
+                    now=now,
+                    since=since,
+                    text=str(row.get("text") or ""),
+                    quote_text=str(quote.get("text") or ""),
+                    article_title="",
+                    article_preview="",
+                    external_urls=external_urls,
+                    likes=float(row.get("likeCount") or 0),
+                    reposts=float(row.get("retweetCount") or 0),
+                    replies=float(row.get("replyCount") or 0),
+                    matched_reason=f"Public X post matched TwitterAPI.io query: {query}",
+                    taxonomy=taxonomy,
+                    ai_terms=ai_terms,
+                    exclude_retweets=exclude_retweets,
+                    is_retweet=bool(row.get("retweeted_tweet")),
+                )
+                if obs is not None:
+                    _merge_observation(found, obs)
+            next_cursor = str(payload.get("next_cursor") or "").strip()
+            has_next = payload.get("has_next_page")
+            if not next_cursor or has_next is False or next_cursor in seen_cursors:
+                break
+            if page + 1 == max_pages:
+                warnings.append(
+                    f"TwitterAPI.io ({query}): inspected {max_pages} page(s); "
+                    f"remaining results at next_cursor={next_cursor}"
+                )
+                break
+            seen_cursors.add(next_cursor)
+            cursor = next_cursor
+    return found, warnings
 
 
 def _collect_socialdata(
@@ -818,7 +838,9 @@ def _collect_socialdata(
     if not isinstance(queries, list) or not queries:
         raise ValueError("X queries must be a non-empty list")
     query_type = str(config.get("query_type") or "Latest")
+    max_pages = max(1, int(config.get("max_pages", 5)))
     found: dict[str, dict[str, Any]] = {}
+    warnings: list[str] = []
     for raw_query in queries:
         query = str(raw_query).strip()
         if not query:
@@ -826,55 +848,74 @@ def _collect_socialdata(
         bounded = f"({query}) since_time:{int(since.timestamp())}" if since is not None else query
         if exclude_retweets and "-is:retweet" not in bounded.lower():
             bounded = f"{bounded} -is:retweet"
-        payload = json_fetcher(
-            SOCIALDATA_SEARCH_URL,
-            params={"query": bounded, "type": query_type},
-            headers={"Authorization": f"Bearer {api_key}"},
-        )
-        if not isinstance(payload, dict) or not isinstance(payload.get("tweets"), list):
-            raise ValueError("SocialData search response is missing a tweets array")
-        for row in payload["tweets"]:
-            if not isinstance(row, dict):
-                continue
-            status_id = str(row.get("id_str") or row.get("id") or "").strip()
-            published = parse_x_time(row.get("tweet_created_at") or row.get("created_at"))
-            if not status_id or published is None:
-                continue
-            user = row.get("user") if isinstance(row.get("user"), dict) else {}
-            quote = row.get("quoted_status") if isinstance(row.get("quoted_status"), dict) else {}
-            text = str(row.get("full_text") or row.get("text") or "")
-            quote_text = str(quote.get("full_text") or quote.get("text") or "")
-            external_urls = extract_external_urls(
-                row.get("entities"),
-                quote.get("entities"),
-                text,
-                quote_text,
+        cursor = ""
+        seen_cursors: set[str] = set()
+        for page in range(max_pages):
+            params: dict[str, Any] = {"query": bounded, "type": query_type}
+            if cursor:
+                params["cursor"] = cursor
+            payload = json_fetcher(
+                SOCIALDATA_SEARCH_URL,
+                params=params,
+                headers={"Authorization": f"Bearer {api_key}"},
             )
-            obs = _build_observation(
-                status_id=status_id,
-                handle=str(user.get("screen_name") or ""),
-                author_name=str(user.get("name") or ""),
-                author_bio=str(user.get("description") or ""),
-                published=published,
-                now=now,
-                since=since,
-                text=text,
-                quote_text=quote_text,
-                article_title="",
-                article_preview="",
-                external_urls=external_urls,
-                likes=float(row.get("favorite_count") or 0),
-                reposts=float(row.get("retweet_count") or 0),
-                replies=float(row.get("reply_count") or 0),
-                matched_reason=f"Public X post matched SocialData query: {query}",
-                taxonomy=taxonomy,
-                ai_terms=ai_terms,
-                exclude_retweets=exclude_retweets,
-                is_retweet=bool(row.get("retweeted_status")),
-            )
-            if obs is not None:
-                _merge_observation(found, obs)
-    return found, []
+            if not isinstance(payload, dict) or not isinstance(payload.get("tweets"), list):
+                raise ValueError("SocialData search response is missing a tweets array")
+            for row in payload["tweets"]:
+                if not isinstance(row, dict):
+                    continue
+                status_id = str(row.get("id_str") or row.get("id") or "").strip()
+                published = parse_x_time(row.get("tweet_created_at") or row.get("created_at"))
+                if not status_id or published is None:
+                    continue
+                user = row.get("user") if isinstance(row.get("user"), dict) else {}
+                quote = (
+                    row.get("quoted_status") if isinstance(row.get("quoted_status"), dict) else {}
+                )
+                text = str(row.get("full_text") or row.get("text") or "")
+                quote_text = str(quote.get("full_text") or quote.get("text") or "")
+                external_urls = extract_external_urls(
+                    row.get("entities"),
+                    quote.get("entities"),
+                    text,
+                    quote_text,
+                )
+                obs = _build_observation(
+                    status_id=status_id,
+                    handle=str(user.get("screen_name") or ""),
+                    author_name=str(user.get("name") or ""),
+                    author_bio=str(user.get("description") or ""),
+                    published=published,
+                    now=now,
+                    since=since,
+                    text=text,
+                    quote_text=quote_text,
+                    article_title="",
+                    article_preview="",
+                    external_urls=external_urls,
+                    likes=float(row.get("favorite_count") or 0),
+                    reposts=float(row.get("retweet_count") or 0),
+                    replies=float(row.get("reply_count") or 0),
+                    matched_reason=f"Public X post matched SocialData query: {query}",
+                    taxonomy=taxonomy,
+                    ai_terms=ai_terms,
+                    exclude_retweets=exclude_retweets,
+                    is_retweet=bool(row.get("retweeted_status")),
+                )
+                if obs is not None:
+                    _merge_observation(found, obs)
+            next_cursor = str(payload.get("next_cursor") or "").strip()
+            if not next_cursor or next_cursor in seen_cursors:
+                break
+            if page + 1 == max_pages:
+                warnings.append(
+                    f"SocialData ({query}): inspected {max_pages} page(s); "
+                    f"remaining results at next_cursor={next_cursor}"
+                )
+                break
+            seen_cursors.add(next_cursor)
+            cursor = next_cursor
+    return found, warnings
 
 
 def _collect_x_api_v2(
@@ -899,8 +940,10 @@ def _collect_x_api_v2(
     earliest_recent = now - timedelta(days=7) + timedelta(minutes=2)
     effective_since = max(since, earliest_recent) if since is not None else earliest_recent
     max_results = max(10, min(limit, 100))
+    max_pages = max(1, int(config.get("max_pages", 5)))
 
     found: dict[str, dict[str, Any]] = {}
+    warnings: list[str] = []
     for raw_query in queries:
         query = str(raw_query).strip()
         if not query:
@@ -910,7 +953,7 @@ def _collect_x_api_v2(
             if exclude_retweets and "-is:retweet" not in query.lower()
             else query
         )
-        params: dict[str, Any] = {
+        base_params: dict[str, Any] = {
             "query": bounded,
             "start_time": effective_since.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "max_results": max_results,
@@ -919,75 +962,98 @@ def _collect_x_api_v2(
             ),
         }
         if expand_authors:
-            params["expansions"] = "author_id"
-            params["user.fields"] = "username,name,description"
-        payload = json_fetcher(
-            X_API_V2_RECENT_SEARCH_URL,
-            params=params,
-            headers={"Authorization": f"Bearer {token}"},
-        )
-        if not isinstance(payload, dict):
-            raise ValueError("X API v2 response must be a JSON object")
-        meta = payload.get("meta")
-        rows = payload.get("data")
-        if rows is None:
-            if isinstance(meta, dict) and meta.get("result_count") == 0:
-                continue
-            raise ValueError("X API v2 response is missing data array")
-        if not isinstance(rows, list):
-            raise ValueError("X API v2 data field must be an array")
-        users_by_id: dict[str, dict[str, Any]] = {}
-        includes = payload.get("includes")
-        if isinstance(includes, dict):
-            for user in includes.get("users") or []:
-                if isinstance(user, dict) and user.get("id"):
-                    users_by_id[str(user["id"])] = user
+            base_params["expansions"] = "author_id"
+            base_params["user.fields"] = "username,name,description"
+        next_token = ""
+        seen_tokens: set[str] = set()
+        for page in range(max_pages):
+            params = dict(base_params)
+            if next_token:
+                params["next_token"] = next_token
+            payload = json_fetcher(
+                X_API_V2_RECENT_SEARCH_URL,
+                params=params,
+                headers={"Authorization": f"Bearer {token}"},
+            )
+            if not isinstance(payload, dict):
+                raise ValueError("X API v2 response must be a JSON object")
+            meta = payload.get("meta")
+            rows = payload.get("data")
+            if rows is None:
+                if isinstance(meta, dict) and meta.get("result_count") == 0:
+                    break
+                raise ValueError("X API v2 response is missing data array")
+            if not isinstance(rows, list):
+                raise ValueError("X API v2 data field must be an array")
+            users_by_id: dict[str, dict[str, Any]] = {}
+            includes = payload.get("includes")
+            if isinstance(includes, dict):
+                for user in includes.get("users") or []:
+                    if isinstance(user, dict) and user.get("id"):
+                        users_by_id[str(user["id"])] = user
 
-        for row in rows:
-            if not isinstance(row, dict):
-                continue
-            status_id = str(row.get("id") or "").strip()
-            published = parse_x_time(row.get("created_at"))
-            if not status_id or published is None:
-                continue
-            note_tweet = row.get("note_tweet") if isinstance(row.get("note_tweet"), dict) else {}
-            text = str(note_tweet.get("text") or row.get("text") or "")
-            user = users_by_id.get(str(row.get("author_id") or ""), {})
-            refs = row.get("referenced_tweets") or []
-            is_rt = any(isinstance(ref, dict) and ref.get("type") == "retweeted" for ref in refs)
-            external_urls = extract_external_urls(
-                note_tweet.get("entities"),
-                row.get("entities"),
-                text,
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                status_id = str(row.get("id") or "").strip()
+                published = parse_x_time(row.get("created_at"))
+                if not status_id or published is None:
+                    continue
+                note_tweet = (
+                    row.get("note_tweet") if isinstance(row.get("note_tweet"), dict) else {}
+                )
+                text = str(note_tweet.get("text") or row.get("text") or "")
+                user = users_by_id.get(str(row.get("author_id") or ""), {})
+                refs = row.get("referenced_tweets") or []
+                is_rt = any(
+                    isinstance(ref, dict) and ref.get("type") == "retweeted" for ref in refs
+                )
+                external_urls = extract_external_urls(
+                    note_tweet.get("entities"),
+                    row.get("entities"),
+                    text,
+                )
+                pub_metrics = (
+                    row.get("public_metrics") if isinstance(row.get("public_metrics"), dict) else {}
+                )
+                obs = _build_observation(
+                    status_id=status_id,
+                    handle=str(user.get("username") or ""),
+                    author_name=str(user.get("name") or ""),
+                    author_bio=str(user.get("description") or ""),
+                    published=published,
+                    now=now,
+                    since=since,
+                    text=text,
+                    quote_text="",
+                    article_title="",
+                    article_preview="",
+                    external_urls=external_urls,
+                    likes=float(pub_metrics.get("like_count") or 0),
+                    reposts=float(pub_metrics.get("retweet_count") or 0),
+                    replies=float(pub_metrics.get("reply_count") or 0),
+                    matched_reason=f"Public X post matched X API v2 query: {query}",
+                    taxonomy=taxonomy,
+                    ai_terms=ai_terms,
+                    exclude_retweets=exclude_retweets,
+                    is_retweet=is_rt,
+                )
+                if obs is not None:
+                    _merge_observation(found, obs)
+            continuation = (
+                str(meta.get("next_token") or "").strip() if isinstance(meta, dict) else ""
             )
-            pub_metrics = (
-                row.get("public_metrics") if isinstance(row.get("public_metrics"), dict) else {}
-            )
-            obs = _build_observation(
-                status_id=status_id,
-                handle=str(user.get("username") or ""),
-                author_name=str(user.get("name") or ""),
-                author_bio=str(user.get("description") or ""),
-                published=published,
-                now=now,
-                since=since,
-                text=text,
-                quote_text="",
-                article_title="",
-                article_preview="",
-                external_urls=external_urls,
-                likes=float(pub_metrics.get("like_count") or 0),
-                reposts=float(pub_metrics.get("retweet_count") or 0),
-                replies=float(pub_metrics.get("reply_count") or 0),
-                matched_reason=f"Public X post matched X API v2 query: {query}",
-                taxonomy=taxonomy,
-                ai_terms=ai_terms,
-                exclude_retweets=exclude_retweets,
-                is_retweet=is_rt,
-            )
-            if obs is not None:
-                _merge_observation(found, obs)
-    return found, []
+            if not continuation or continuation in seen_tokens:
+                break
+            if page + 1 == max_pages:
+                warnings.append(
+                    f"X API v2 ({query}): inspected {max_pages} page(s); "
+                    f"remaining results at next_token={continuation}"
+                )
+                break
+            seen_tokens.add(continuation)
+            next_token = continuation
+    return found, warnings
 
 
 def _xml_local(tag: str) -> str:

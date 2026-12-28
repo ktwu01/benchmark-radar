@@ -650,3 +650,133 @@ def test_hn_traverses_multiple_pages_and_brave_fallback_isolates_result_url():
     )
     assert b_health["ok"] is True
     assert [row["source_id"] for row in b_obs] == ["33333333333333"]
+
+
+def test_metered_search_adapters_paginate_and_report_remaining_cursors():
+    now = datetime(2026, 12, 22, 18, 0, tzinfo=UTC)
+
+    # 1. SocialData follows next_cursor across pages and warns with cursor if max_pages is hit
+    sd_calls: list[dict] = []
+
+    def sd_fetcher(url: str, params=None, headers=None):
+        sd_calls.append(dict(params or {}))
+        cursor = (params or {}).get("cursor")
+        if not cursor:
+            return {
+                "tweets": [
+                    {
+                        "id_str": "5001",
+                        "tweet_created_at": "2026-12-22T12:00:00Z",
+                        "full_text": "New LLM evaluation benchmark https://arxiv.org/abs/2612.00001",
+                        "user": {"screen_name": "lab_a", "name": "Lab A"},
+                    }
+                ],
+                "next_cursor": "sd_cur_2",
+            }
+        return {
+            "tweets": [
+                {
+                    "id_str": "5002",
+                    "tweet_created_at": "2026-12-22T11:00:00Z",
+                    "full_text": "Second LLM evaluation benchmark https://arxiv.org/abs/2612.00002",
+                    "user": {"screen_name": "lab_b", "name": "Lab B"},
+                }
+            ],
+            "next_cursor": "sd_cur_3",
+        }
+
+    obs, health = collect_x_posts(
+        base_config(provider="socialdata", queries=["benchmark"], max_pages=2),
+        now,
+        json_fetcher=sd_fetcher,
+        env={"SOCIALDATA_API_KEY": "sd-key"},
+        cluster=False,
+    )
+    assert health["ok"] is True
+    assert {r["source_id"] for r in obs} == {"5001", "5002"}
+    assert len(sd_calls) == 2 and sd_calls[1].get("cursor") == "sd_cur_2"
+    assert "next_cursor=sd_cur_3" in (health["error"] or "")
+
+    # 2. TwitterAPI.io follows next_cursor and reports remaining cursor at max_pages
+    tw_calls: list[dict] = []
+
+    def tw_fetcher(url: str, params=None, headers=None):
+        tw_calls.append(dict(params or {}))
+        if not (params or {}).get("cursor"):
+            return {
+                "tweets": [
+                    {
+                        "id": "6001",
+                        "createdAt": "2026-12-22T12:00:00Z",
+                        "text": "New agent benchmark release https://github.com/org/bench1",
+                        "author": {"userName": "lab_c", "name": "Lab C"},
+                    }
+                ],
+                "has_next_page": True,
+                "next_cursor": "tw_cur_2",
+            }
+        return {
+            "tweets": [
+                {
+                    "id": "6002",
+                    "createdAt": "2026-12-22T11:00:00Z",
+                    "text": "Another agent benchmark release https://github.com/org/bench2",
+                    "author": {"userName": "lab_d", "name": "Lab D"},
+                }
+            ],
+            "has_next_page": True,
+            "next_cursor": "tw_cur_3",
+        }
+
+    obs, health = collect_x_posts(
+        base_config(provider="twitterapi_io", queries=["benchmark"], max_pages=2),
+        now,
+        json_fetcher=tw_fetcher,
+        env={"TWITTERAPI_IO_KEY": "tw-key"},
+        cluster=False,
+    )
+    assert health["ok"] is True
+    assert {r["source_id"] for r in obs} == {"6001", "6002"}
+    assert len(tw_calls) == 2 and tw_calls[1].get("cursor") == "tw_cur_2"
+    assert "next_cursor=tw_cur_3" in (health["error"] or "")
+
+    # 3. X API v2 follows meta.next_token and reports remaining token at max_pages
+    x_calls: list[dict] = []
+
+    def x_fetcher(url: str, params=None, headers=None):
+        x_calls.append(dict(params or {}))
+        if not (params or {}).get("next_token"):
+            return {
+                "data": [
+                    {
+                        "id": "7001",
+                        "created_at": "2026-12-22T12:00:00Z",
+                        "text": "New reasoning benchmark https://arxiv.org/abs/2612.00010",
+                        "public_metrics": {},
+                    }
+                ],
+                "meta": {"result_count": 1, "next_token": "x_tok_2"},
+            }
+        return {
+            "data": [
+                {
+                    "id": "7002",
+                    "created_at": "2026-12-22T11:00:00Z",
+                    "text": "Second reasoning benchmark https://arxiv.org/abs/2612.00011",
+                    "public_metrics": {},
+                }
+            ],
+            "meta": {"result_count": 1, "next_token": "x_tok_3"},
+        }
+
+    obs, health = collect_x_posts(
+        base_config(provider="x_api_v2", queries=["benchmark"], max_pages=2),
+        now,
+        json_fetcher=x_fetcher,
+        env={"X_BEARER_TOKEN": "x-tok"},
+        cluster=False,
+    )
+    assert health["ok"] is True
+    assert {r["source_id"] for r in obs} == {"7001", "7002"}
+    assert len(x_calls) == 2 and x_calls[1].get("next_token") == "x_tok_2"
+    assert "next_token=x_tok_3" in (health["error"] or "")
