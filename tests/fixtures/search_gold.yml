@@ -23,11 +23,11 @@ domains:
       - name: Finance Agent
         keys: [llm-stats:finance-agent, model-reports:finance_agent]
       - name: FinanceBench
-        names: [FinanceBench]
+        keys: [model-reports:financebench]
       - name: ConvFinQA
-        names: [ConvFinQA]
+        keys: [model-reports:convfinqa]
       - name: TAT-QA
-        names: [TAT-QA]
+        keys: [model-reports:tat_qa]
 
   - id: math
     query: math
