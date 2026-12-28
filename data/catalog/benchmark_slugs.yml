@@ -4864,6 +4864,7 @@ benchmarks:
   model-reports:complexconstraints: complexconstraints-2
   model-reports:computer_use_safety: computer-use-safety-internal
   model-reports:continual_arc: continual-arc
+  model-reports:confidencebench: confidencebench-2
   model-reports:converse: converse
   model-reports:cooperbench: cooperbench
   model-reports:coopeval: coopeval
