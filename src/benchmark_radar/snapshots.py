@@ -62,6 +62,7 @@ from .science_domains import science_domains_for_record
 from .search_index import source_record_key, write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
+from .site_faq import write_faq
 from .site_fusion import write_fusion
 from .site_not_found import write_not_found
 from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
@@ -2303,6 +2304,13 @@ def rebuild_dashboard(
         site_updated = site_lastmod(snapshots)
         about = write_about(sitemap_output.parent)
         page_entries = [(path, site_updated) for path in about["paths"]]
+        # /faq/ states the README badge's record count, so it is dated like it.
+        faq = write_faq(
+            sitemap_output.parent,
+            records=value["corpus"]["observation_count"],
+            days=value.get("snapshot_count") or None,
+        )
+        page_entries.extend((path, site_updated) for path in faq["paths"])
         # /guides/swe/ and /logos.html are hand-written, but wear the shared
         # chrome like every other page (#1540), so they are written here too.
         write_standalone_pages(sitemap_output.parent)
