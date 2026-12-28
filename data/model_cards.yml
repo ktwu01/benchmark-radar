@@ -11807,10 +11807,15 @@ model_cards:
   - id: jw_xai_grok_4_20
     organization: "xAI"
     model: "Grok 4.20"
-    document_type: release_post
-    published: 2026-03-09
-    url: "https://docs.x.ai/developers/models/grok-4.20"
-    retrieved_at: 2026-12-06
+    # Re-pointed 2026-12-27 (#1698): the import's url was the xAI API docs page, which names
+    # no benchmark; every benchmark below is in the Grok 4.20 System Card (sections 2 to 4,
+    # Tables 1, 2 and 4; LAB-Bench through its ProtocolQA, FigQA and CloningScenarios
+    # subtasks), so the record is that card. It is dated 2026-04-07; the import had used
+    # the model's 2026-03-09 API date.
+    document_type: system_card
+    published: 2026-04-07
+    url: "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf"
+    retrieved_at: 2026-12-27
     compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
     compiled_as_of: 2026-11-10
     basis: official+tracker
