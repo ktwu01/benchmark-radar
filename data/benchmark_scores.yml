@@ -858,6 +858,30 @@ benchmarks:
     metric: average_task_success_rate
     direction: higher_is_better
     unit: percent
+  - benchmark_id: sesame_turnbench_v2
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: livekit_eot_bench
+    metric: mean_silence_at_5pct_false_cutoffs
+    direction: lower_is_better
+    unit: ms
+  - benchmark_id: krisp_turn_taking_test_v1
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: easy_turn_testset
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: issen_learner_calls_500_pauses
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
 
 results:
   - benchmark_id: harvey_lab
@@ -35407,3 +35431,1606 @@ results:
     reported_at: 2026-12-07
     value: 75.5
     read_from: pdf_text
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard, where the only ISSEN entry is the older v1.0 (85.0%)"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.52
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption
+    protocol: "Interruption, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.93
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_40s_window
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), default 40-second window (predict_stereo()), two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.9
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_40s_window
+    protocol: "Interruption, ROC-AUC at +200 ms; public dev set (38 conversations), default 40-second window (predict_stereo()), two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.6
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness (card notes LiveKit also ran v1.3 in livekit/eot-bench#43 with 598 ms overall / 875 ms English)"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 598
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 576
+    read_from: html_text
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 888
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ja
+    protocol: "Mean silence before reply at 5% false cutoffs, Japanese; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 265
+    read_from: html_text
+    cohort: "Japanese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_fr
+    protocol: "Mean silence before reply at 5% false cutoffs, French; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 408
+    read_from: html_text
+    cohort: "French"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_hi
+    protocol: "Mean silence before reply at 5% false cutoffs, Hindi; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 426
+    read_from: html_text
+    cohort: "Hindi"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ko
+    protocol: "Mean silence before reply at 5% false cutoffs, Korean; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 429
+    read_from: html_text
+    cohort: "Korean"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_es
+    protocol: "Mean silence before reply at 5% false cutoffs, Spanish; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 540
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ar
+    protocol: "Mean silence before reply at 5% false cutoffs, Arabic; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 581
+    read_from: html_text
+    cohort: "Arabic"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_pt
+    protocol: "Mean silence before reply at 5% false cutoffs, Portuguese; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 595
+    read_from: html_text
+    cohort: "Portuguese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_nl
+    protocol: "Mean silence before reply at 5% false cutoffs, Dutch; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 596
+    read_from: html_text
+    cohort: "Dutch"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_it
+    protocol: "Mean silence before reply at 5% false cutoffs, Italian; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 612
+    read_from: html_text
+    cohort: "Italian"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_de
+    protocol: "Mean silence before reply at 5% false cutoffs, German; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 612
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_zh
+    protocol: "Mean silence before reply at 5% false cutoffs, Chinese; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 673
+    read_from: html_text
+    cohort: "Chinese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_tr
+    protocol: "Mean silence before reply at 5% false cutoffs, Turkish; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 875
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_id
+    protocol: "Mean silence before reply at 5% false cutoffs, Indonesian; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 877
+    read_from: html_text
+    cohort: "Indonesian"
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips. Measured by ISSEN, not by the benchmark's publisher. No Krisp audio used in training"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.9
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.86
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.22
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.8
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset_real_speech
+    protocol: "ROC-AUC on the 300 real-speech clips of ASLP-lab/Easy-Turn-Testset. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.1
+    read_from: html_text
+    cohort: "300 real-speech clips"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages), with agent previous line as context. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.6
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_no_prev_line
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses without the agent's previous line as context. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.3
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_loud_noise
+    protocol: "ROC-AUC on 500 blind human-labeled learner-call pauses under loud noise. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.3
+    read_from: html_text
+    cohort: "Loud noise"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 96.6
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.2
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 94.4
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.2
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.8
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_0ms
+    protocol: "End of turn, ROC-AUC at +0 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.73
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_500ms
+    protocol: "End of turn, ROC-AUC at +500 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.32
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_0ms
+    protocol: "Interruption, ROC-AUC at +0 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 72.89
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_500ms
+    protocol: "Interruption, ROC-AUC at +500 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.86
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard, where the only ISSEN entry is the older v1.0 (85.0%)"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.52
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption
+    protocol: "Interruption, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.93
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_0ms
+    protocol: "End of turn, ROC-AUC at +0 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.73
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_500ms
+    protocol: "End of turn, ROC-AUC at +500 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.32
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_0ms
+    protocol: "Interruption, ROC-AUC at +0 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 72.89
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_500ms
+    protocol: "Interruption, ROC-AUC at +500 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.86
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_0ms
+    protocol: "End of turn, ROC-AUC at +0 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.7
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.5
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_500ms
+    protocol: "End of turn, ROC-AUC at +500 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.3
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption
+    protocol: "Interruption, ROC-AUC at +200 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 87.1
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_500ms
+    protocol: "Interruption, ROC-AUC at +500 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.7
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_0ms
+    protocol: "End of turn, ROC-AUC at +0 ms; public dev set (38 conversations), one channel with Silero gate. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 56.57
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), one channel with Silero gate. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 84.48
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_500ms
+    protocol: "End of turn, ROC-AUC at +500 ms; public dev set (38 conversations), one channel with Silero gate. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 83.59
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips. Measured by ISSEN, not by the benchmark's publisher. No Krisp audio used in training"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.0
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips. Measured by ISSEN, not by the benchmark's publisher. No Krisp audio used in training"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.0
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips; Sprag reported figure (threshold tuned per Sprag) cited by ISSEN"
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.7
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips; Krisp published figure cited by ISSEN"
+    model: Krisp Turn Prediction v3
+    organization: Krisp
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 94.6
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips; Krisp published figure cited by ISSEN"
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.8
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips; Krisp published figure cited by ISSEN"
+    model: LiveKit Turn Detector
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.7
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_loud_noise
+    protocol: "ROC-AUC on 500 blind human-labeled learner-call pauses under loud noise. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.5
+    read_from: html_text
+    cohort: "Loud noise"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_loud_noise
+    protocol: "ROC-AUC on 500 blind human-labeled learner-call pauses under loud noise. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.8
+    read_from: html_text
+    cohort: "Loud noise"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages), with agent previous line as context. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.3
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 96.6
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.4
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 94.0
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.2
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.0
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages), with agent previous line as context. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.3
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.0
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.9
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.3
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.2
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.1
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.3
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.2
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.5
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 85.0
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 85.9
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.1
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 87.2
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.2
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.7
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.1
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 87.5
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 82.1
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.2
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 91.5
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 95.5
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 84.4
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 79.7
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 82.7
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 83.8
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.1
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.9
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.8
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 70.3
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 74.2
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 81.5
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.5
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 82.8
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 72.3
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 75.0
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 83.4
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 76.9
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 79.3
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.6
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 75.4
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 76.6
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 76.3
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.73
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.93
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.84
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.33
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.5
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on; comparison figure reported in ISSEN-EOT v1.3 card."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.0
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.32
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.76
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on; comparison figure reported in ISSEN-EOT v1.3 card."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.67
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.0
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset_real_speech
+    protocol: "ROC-AUC on the 300 real-speech clips of ASLP-lab/Easy-Turn-Testset. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.9
+    read_from: html_text
+    cohort: "300 real-speech clips"
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.3
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 78.9
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.5
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.2
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (livekit/eot-bench#43, commit 0d70af46)"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: livekit_eot_bench_pr43_2026_12_28
+    reported_at: 2026-12-28
+    value: 597.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (livekit/eot-bench#43, commit 0d70af46)"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: livekit_eot_bench_pr43_2026_12_28
+    reported_at: 2026-12-28
+    value: 875
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 542
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 521
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 810
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 652
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 626
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 998
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1-mini
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 744
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1-mini
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 715
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1-mini
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 1124
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ultraVAD
+    organization: Fixie.ai
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 881
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ultraVAD
+    organization: Fixie.ai
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 847
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ultraVAD
+    organization: Fixie.ai
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 1321
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 917
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 881
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 1384
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ja
+    protocol: "Mean silence before reply at 5% false cutoffs, Japanese; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 303
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Japanese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_fr
+    protocol: "Mean silence before reply at 5% false cutoffs, French; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 454
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "French"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_hi
+    protocol: "Mean silence before reply at 5% false cutoffs, Hindi; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 577
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Hindi"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ko
+    protocol: "Mean silence before reply at 5% false cutoffs, Korean; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 441
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Korean"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_es
+    protocol: "Mean silence before reply at 5% false cutoffs, Spanish; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 671
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Spanish"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ar
+    protocol: "Mean silence before reply at 5% false cutoffs, Arabic; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 600
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Arabic"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_pt
+    protocol: "Mean silence before reply at 5% false cutoffs, Portuguese; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 687
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Portuguese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_nl
+    protocol: "Mean silence before reply at 5% false cutoffs, Dutch; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 687
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Dutch"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_it
+    protocol: "Mean silence before reply at 5% false cutoffs, Italian; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 798
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Italian"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_de
+    protocol: "Mean silence before reply at 5% false cutoffs, German; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 692
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "German"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_zh
+    protocol: "Mean silence before reply at 5% false cutoffs, Chinese; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 694
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Chinese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_tr
+    protocol: "Mean silence before reply at 5% false cutoffs, Turkish; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 788
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Turkish"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_id
+    protocol: "Mean silence before reply at 5% false cutoffs, Indonesian; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 742
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Indonesian"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. ISSEN's own script"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 651
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. ISSEN's own script"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 632
+    read_from: html_text
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. ISSEN's own script"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 901
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. Sprag's submission (cited by ISSEN)"
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 602
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. Sprag's submission (cited by ISSEN)"
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 593
+    read_from: html_text
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. Sprag's submission (cited by ISSEN)"
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 730
+    read_from: html_text
+    cohort: "English"

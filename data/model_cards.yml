@@ -617,6 +617,31 @@ source_documents:
     published: 2026-04-06
     retrieved_at: 2026-12-25
 
+  # LiveKit's eot-bench v1.1 pre-PR#43 snapshot (commit 3694f05, #1829):
+  # contains LiveKit's official runs for ISSEN-EOT v1.0, LiveKit v1.1 Cloud,
+  # LiveKit v1.1-mini, ultraVAD, and Pipecat SmartTurn v3.2.
+  - id: livekit_eot_bench_3694f05
+    name: LiveKit eot-bench v1.1 leaderboard (commit 3694f05)
+    publisher: LiveKit
+    document_type: benchmark_leaderboard
+    url: https://github.com/livekit/eot-bench/tree/3694f05eac7755c909a31f8fad3aa86233ba7504
+    benchmarks: [livekit_eot_bench]
+    published: 2026-12-27
+    retrieved_at: 2026-12-28
+
+  # LiveKit's eot-bench v1.1 PR #43 (merged 2026-12-28 at commit 0d70af46):
+  # LiveKit's independent reproduction of ISSEN-EOT v1.3 across all 14 languages
+  # (597.7 ms mean wait at 5% false cutoffs in maintainer chenghao-mou's PR #43
+  # comment; 875 ms English in the merged README at commit 0d70af46).
+  - id: livekit_eot_bench_pr43_2026_12_28
+    name: LiveKit eot-bench v1.1 PR #43 reproduction of ISSEN-EOT v1.3 (commit 0d70af46)
+    publisher: LiveKit
+    document_type: benchmark_leaderboard
+    url: https://github.com/livekit/eot-bench/pull/43
+    benchmarks: [livekit_eot_bench]
+    published: 2026-12-28
+    retrieved_at: 2026-12-28
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -10533,6 +10558,79 @@ benchmarks:
       runtime verifiers and an LLM judge. The dataset is gated and no public
       source we could read states how the headline score is computed, so no
       scores are recorded yet.
+  - id: sesame_turnbench_v2
+    name: "Sesame TurnBench v2"
+    aliases: ["TurnBench v2", "Sesame TurnBench", "TurnBench"]
+    domain: uncategorized
+    url: https://github.com/SesameAILabs/turnbench
+    caveat: >-
+      Scores depend on the split. A dev-set score the vendor ran itself is not
+      comparable with the official hidden-test leaderboard, and the same system
+      can score a point or two apart on the two splits. End of turn and
+      interruption are separate tasks, and the threshold, the decision delay
+      (+0, +200 or +500 ms) and the amount of conversation context all move the
+      number. Not yet curated beyond that.
+
+  - id: livekit_eot_bench
+    name: "LiveKit eot-bench"
+    aliases: ["eot-bench", "eot-bench v1.1", "LiveKit eot-bench v1.1"]
+    domain: uncategorized
+    url: https://github.com/livekit/eot-bench
+    caveat: >-
+      The reported figure is average silence before the agent replies, at a
+      fixed 5% rate of false cutoffs, so lower is better and it is a latency,
+      not an accuracy. A submitter's own run of the harness is not the same
+      evidence as a figure LiveKit ran or reproduced. The average is taken over
+      14 languages and moves with the language mix, so a 14-language mean and
+      an English-only figure should not be read against each other.
+
+  - id: krisp_turn_taking_test_v1
+    name: "Krisp turn-taking-test-v1"
+    aliases: ["Krisp v1", "Krisp turn-taking test", "turn-taking-test-v1"]
+    domain: uncategorized
+    url: https://huggingface.co/datasets/Krisp-AI/turn-taking-test-v1
+    caveat: >-
+      A 2,730-clip audio-only set (917 turn shifts, 1,813 holds). ROC-AUC does
+      not depend on a threshold, but the balanced-accuracy and F1 figures
+      published next to it often use a threshold tuned on these same clips.
+      Not yet curated beyond that.
+
+  - id: pipecat_smart_turn_data_v3_2_test
+    name: "Pipecat smart-turn-data-v3.2-test"
+    aliases: ["SmartTurn v3.2 test", "smart-turn-data-v3.2-test"]
+    domain: uncategorized
+    url: https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test
+    caveat: >-
+      Reports use different clip subsets: the human-recorded clips (5,367) or
+      the balanced 10,887-clip sample Pipecat reports on. Figures from the two
+      subsets, or from the full set, are not comparable. Scores sit near the
+      ceiling (above 98%), so small gaps are within noise.
+
+  - id: easy_turn_testset
+    name: "Easy-Turn-Testset"
+    aliases: ["Easy-Turn", "ASLP-lab Easy-Turn-Testset"]
+    domain: uncategorized
+    url: https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset
+    caveat: >-
+      A 600-clip set, of which 300 are real speech, so one clip is about 0.2
+      points. Reports differ on whether they score the real-speech subset or
+      all clips. Not yet curated beyond that.
+
+  - id: issen_learner_calls_500_pauses
+    name: "ISSEN Learner Calls (500 blind pauses)"
+    aliases: ["ISSEN learner calls", "Turn-Taking Bench"]
+    domain: uncategorized
+    creator: ISSEN
+    url: https://multilingualsttbench.com/turn-taking
+    caveat: >-
+      First-party benchmark of 500 blind human-labeled pauses from nine speakers
+      in live language-learning calls across five languages (English, Turkish,
+      Spanish, Cantonese, German). Because the set has only nine speakers, the
+      authors note differences of roughly one point are within noise. Results
+      also differ between quiet audio, degraded sound conditions, and whether
+      the agent's previous line is supplied as context.
+
+
 
 model_cards:
   - id: openai_gpt_5_system_card
@@ -12631,3 +12729,12 @@ model_cards:
     url: https://arxiv.org/abs/2612.11484
     retrieved_at: 2026-12-27
     benchmarks: [frontiercode_aa_2_0, terminal_bench, swe_marathon, swe_sweep, frontierswe, programbench, nl2repo, vibe_code_bench, code_plus_plus_minimax, code_arena, design_arena, pmpp_hard, terminal_bench_science, frontiercs_2, frontierrsi, posttrainbench, rsi_infra_bench, agent_arena, vals_index, gdpx, osworld, analog_design_bench, razavi_bench, finance_agent, vals_finance_index, frontier_finance, bankertoolbench, excel_modeling_benchmark, tax_agent_bench, yc_bench]
+  - id: issen_eot_v1_3_model_card
+    organization: ISSEN
+    model: "ISSEN-EOT v1.3"
+    model_kind: speech_audio
+    document_type: model_card
+    published: 2026-12-27
+    url: https://huggingface.co/isseninc/issen-eot
+    retrieved_at: 2026-12-27
+    benchmarks: [sesame_turnbench_v2, livekit_eot_bench, krisp_turn_taking_test_v1, pipecat_smart_turn_data_v3_2_test, easy_turn_testset, issen_learner_calls_500_pauses]

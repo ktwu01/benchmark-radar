@@ -4941,6 +4941,7 @@ benchmarks:
   model-reports:dtap: dtap
   model-reports:duellab_gamebench_2: duellab-gamebench-2
   model-reports:dynamath: dynamath-3
+  model-reports:easy_turn_testset: easy-turn-testset
   model-reports:ecco: ecco
   model-reports:eclektic: eclektic-2
   model-reports:eebench: eebench
@@ -5068,6 +5069,7 @@ benchmarks:
   model-reports:ircopilot: ircopilot
   model-reports:irregular_atomic_challenges: irregular-atomic-challenges
   model-reports:iso_bench: iso-bench
+  model-reports:issen_learner_calls_500_pauses: issen-learner-calls-500-blind-pauses
   model-reports:itbench: itbench-2
   model-reports:jailbreakbench: jailbreakbench
   model-reports:jaxbench: jaxbench
@@ -5092,6 +5094,7 @@ benchmarks:
   model-reports:kimi_finance_bench_research: kimi-finance-bench-research-internal
   model-reports:kimi_hallu_bench_hard: kimi-hallu-bench-hard
   model-reports:korbench: korbench
+  model-reports:krisp_turn_taking_test_v1: krisp-turn-taking-test-v1
   model-reports:lab_bench: lab-bench
   model-reports:last_secure_code_benchmark_lscbench: last-secure-code-benchmark-lscbench
   model-reports:latchbio: latchbio
@@ -5115,6 +5118,7 @@ benchmarks:
   model-reports:livecodebench: livecodebench-4
   model-reports:livecodebench_pro: livecodebench-pro
   model-reports:livecvebench: livecvebench
+  model-reports:livekit_eot_bench: livekit-eot-bench
   model-reports:llm_abstract_reasoning: llm-abstract-reasoning-benchmark
   model-reports:llm_cryptanalysis_side_channel: benchmarking-large-language-models-for-cryptanalysis-and
   model-reports:llm_crypto_rust_code_security: an-empirical-security-evaluation-of-llm-generated
@@ -5267,6 +5271,7 @@ benchmarks:
   model-reports:pie_performance_improving_edits: pie-performance-improving-edits
   model-reports:piearena: piearena
   model-reports:pinchbench: pinchbench-2
+  model-reports:pipecat_smart_turn_data_v3_2_test: pipecat-smart-turn-data-v3-2-test
   model-reports:pisas: pisas
   model-reports:pmc_vqa: pmc-vqa-2
   model-reports:pmpp_hard: pmpp-hard
@@ -5358,6 +5363,7 @@ benchmarks:
   model-reports:securevibebench_secureagentbench: securevibebench-secureagentbench
   model-reports:security_benchmarks_dfir: security-benchmarks-dfir
   model-reports:secvuleval: secvuleval
+  model-reports:sesame_turnbench_v2: sesame-turnbench-v2
   model-reports:sevra_bench: sevra-bench-2
   model-reports:shade_arena: shade-arena
   model-reports:shutdown_resistance: shutdown-resistance

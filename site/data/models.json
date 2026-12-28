@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1237,
+  "model_count": 1250,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 485
+    "model_reports": 498
   },
   "multiple_sources": 185,
   "organizations": [
@@ -42,24 +42,29 @@
     "DeepSeek",
     "EPFL-INL",
     "Fireworks AI",
+    "Fixie.ai",
     "GigaAI",
     "Google",
     "HexaFuture",
     "HuggingFaceTB",
     "HumanOmni",
     "IBM",
+    "ISSEN",
     "Inception",
     "InclusionAI",
     "Infera-Neuro",
     "Jina AI",
     "Jinliang Zheng et al.",
     "KT",
+    "KTH Royal Institute of Technology",
     "Kevin Black et al.",
     "Korea Telecom",
+    "Krisp",
     "KwaiKAT",
     "LG AI Research",
     "LLaVA",
     "Liquid AI",
+    "LiveKit",
     "LongCat",
     "LoopWAM Team",
     "MBZUAI Institute of Foundation Models",
@@ -91,6 +96,7 @@
     "PatchWAM Team",
     "Perplexity",
     "Physical Intelligence",
+    "Pipecat",
     "Poolside",
     "Prime Intellect",
     "Qwen",
@@ -107,6 +113,7 @@
     "ServiceNow",
     "Shanghai Jiao Tong University",
     "Shlizerman Lab",
+    "Sprag",
     "Stanford NPTL",
     "StepFun",
     "Swiss AI Initiative",
@@ -138,6 +145,7 @@
     "Zhipu AI",
     "dots-studio",
     "elorian",
+    "p99lab",
     "recursive",
     "xAI"
   ],
@@ -3215,6 +3223,17 @@
       }
     },
     {
+      "key": "fixie-ai-ultravad",
+      "model": "ultraVAD",
+      "organization": "Fixie.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 11
+      }
+    },
+    {
       "key": "gigaai-gigaworld-policy-0-1",
       "model": "GigaWorld-Policy 0.1",
       "organization": "GigaAI",
@@ -5063,6 +5082,39 @@
       }
     },
     {
+      "key": "issen-issen-eot-v1-0",
+      "model": "ISSEN-EOT v1.0",
+      "organization": "ISSEN",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 30
+      }
+    },
+    {
+      "key": "issen-issen-eot-v1-2",
+      "model": "ISSEN-EOT v1.2",
+      "organization": "ISSEN",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 21
+      }
+    },
+    {
+      "key": "issen-issen-eot-v1-3",
+      "model": "ISSEN-EOT v1.3",
+      "organization": "ISSEN",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 40
+      }
+    },
+    {
       "key": "jina-ai-jina-v2-graph",
       "model": "Jina-v2+graph",
       "organization": "Jina AI",
@@ -5151,6 +5203,17 @@
       }
     },
     {
+      "key": "krisp-krisp-turn-prediction-v3",
+      "model": "Krisp Turn Prediction v3",
+      "organization": "Krisp",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "kt-midm-k-3-0-pro",
       "model": "Midm K 3.0 Pro",
       "organization": "KT",
@@ -5159,6 +5222,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "kth-royal-institute-of-technology-vap-2",
+      "model": "VAP-2",
+      "organization": "KTH Royal Institute of Technology",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 5
       }
     },
     {
@@ -5403,6 +5477,39 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "livekit-livekit-turn-detector",
+      "model": "LiveKit Turn Detector",
+      "organization": "LiveKit",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "livekit-livekit-v1-1-cloud",
+      "model": "LiveKit v1.1 Cloud",
+      "organization": "LiveKit",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
+      }
+    },
+    {
+      "key": "livekit-livekit-v1-1-mini",
+      "model": "LiveKit v1.1-mini",
+      "organization": "LiveKit",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 3
       }
     },
     {
@@ -10180,6 +10287,17 @@
       }
     },
     {
+      "key": "p99lab-p99lab-turn-1",
+      "model": "p99lab/turn-1",
+      "organization": "p99lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
+      }
+    },
+    {
       "key": "particle-ai-particle-1",
       "model": "Particle-1",
       "organization": "Particle AI",
@@ -10254,6 +10372,17 @@
       ],
       "source_counts": {
         "model_reports": 4
+      }
+    },
+    {
+      "key": "pipecat-pipecat-smartturn-v3-2",
+      "model": "Pipecat SmartTurn v3.2",
+      "organization": "Pipecat",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 13
       }
     },
     {
@@ -12295,6 +12424,28 @@
       ],
       "source_counts": {
         "artificial_analysis": 11
+      }
+    },
+    {
+      "key": "sprag-sprag-spev",
+      "model": "Sprag SPEV",
+      "organization": "Sprag",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 6
+      }
+    },
+    {
+      "key": "sprag-sprag-turns",
+      "model": "Sprag Turns",
+      "organization": "Sprag",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 10
       }
     },
     {
