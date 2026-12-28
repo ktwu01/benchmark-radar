@@ -12516,6 +12516,7 @@ model_cards:
   - id: jw_xai_grok_4_7
     organization: "xAI"
     model: "Grok 4.7"
+    release_id: jw_xai_grok_4_7
     document_type: release_post
     published: 2026-09-21
     url: "https://x.ai/news/grok-4-7"
@@ -12524,8 +12525,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://x.ai/news/grok-4-7", "https://media.x.ai/v1/website/card4p7-3a96f40b.pdf"]
-    benchmarks: [cursor_bench, deepswe, terminal_bench, frontierswe, eebench, harvey_lab, healthbench_professional, gdpval, aa_briefcase, latchbio, hackerbench, swe_marathon, cadgenbench, cybergym, cvebench, cathedralbench, biosecbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
+    # Split 2026-12-27 (#1698): the import read the post and the model card together.
+    # Kept here: what the post's benchmark charts and text name (read from a full-page
+    # screenshot). The card is xai_grok_4_7_model_card.
+    benchmarks: [cursor_bench, deepswe, terminal_bench, eebench, harvey_lab, healthbench_professional, gdpval, aa_briefcase, latchbio, hackerbench]
     tracker_benchmarks: [gdpval, aa_briefcase]
+
+  - id: xai_grok_4_7_model_card
+    organization: "xAI"
+    model: "Grok 4.7"
+    release_id: jw_xai_grok_4_7
+    document_type: model_card
+    published: 2026-09-21
+    url: "https://media.x.ai/v1/website/card4p7-3a96f40b.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): each benchmark has its own section (2.1 to 11.1; Legal
+    # Agent Benchmark for Harvey LAB, Virology Capabilities Test for SecureBio VCT). It does
+    # not name GDPval or AA-Briefcase, which only the post reports.
+    benchmarks: [cursor_bench, deepswe, terminal_bench, frontierswe, eebench, harvey_lab, healthbench_professional, latchbio, hackerbench, swe_marathon, cadgenbench, cybergym, cvebench, cathedralbench, biosecbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
 
   - id: jw_openai_gpt_6_sol_luna
     organization: "OpenAI"

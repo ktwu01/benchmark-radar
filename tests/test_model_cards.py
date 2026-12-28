@@ -1368,4 +1368,8 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
             "jw_xai_grok_4_6",
             "xai_grok_4_6_model_card",
         ],
+        "jw_xai_grok_4_7": [
+            "jw_xai_grok_4_7",
+            "xai_grok_4_7_model_card",
+        ],
     }
