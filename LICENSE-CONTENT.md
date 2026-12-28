@@ -83,6 +83,14 @@ benchmark's descriptive fields unchanged, with EvalScope's licence beside it as
 `LICENSE.txt`; `scripts/reshape_evalscope.py` turns them into catalog rows.
 EvalScope publishes no NOTICE file. They are used under the Apache License 2.0,
 whose text follows the Aider notice below.
+The Hugging Face "bench" dataset list is read from the Hugging Face Hub's
+public dataset API (<https://huggingface.co/api/datasets>, sorted by likes) by
+`scripts/export_huggingface_bench_datasets.py` into
+`data/leaderboard_snapshots/huggingface_bench/datasets.json`;
+`scripts/reshape_huggingface_bench.py` turns it into catalog rows. Each
+dataset's id, dates, likes, downloads, gating and tags were published by the
+Hub, and each record links its Hub page. The catalog keeps only these short
+facts and the link, never a dataset card's text, and no account identifiers.
 
 The Aider leaderboard scores are read from <https://github.com/Aider-AI/aider>
 (`aider/website/_data/polyglot_leaderboard.yml`, `edit_leaderboard.yml` and

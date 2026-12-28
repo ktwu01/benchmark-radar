@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1206,
+  "model_count": 1207,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 449
+    "model_reports": 450
   },
   "multiple_sources": 182,
   "organizations": [
@@ -41,6 +41,7 @@
     "HuggingFaceTB",
     "HumanOmni",
     "IBM",
+    "ISSEN",
     "Inception",
     "InclusionAI",
     "Infera-Neuro",
@@ -1419,7 +1420,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 130
+        "model_reports": 146
       }
     },
     {
@@ -4126,7 +4127,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 9
+        "model_reports": 27
       }
     },
     {
@@ -4962,6 +4963,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "issen-issen-eot-v1-3",
+      "model": "ISSEN-EOT v1.3",
+      "organization": "ISSEN",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 8
       }
     },
     {
@@ -9471,7 +9483,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 8
+        "model_reports": 24
       }
     },
     {

@@ -1,8 +1,8 @@
 {
   "note": "Frozen IDs for the logo audit page (site/logos.html). An ID is assigned once and never reused, so review feedback citing it stays valid across rebuilds. Which models and organizations exist is decided by models.json, not here.",
   "high_water": {
-    "O": 119,
-    "M": 1421
+    "O": 120,
+    "M": 1422
   },
   "organizations": {
     "AI21 Labs": "O-01",
@@ -37,6 +37,7 @@
     "ArtifactBench authors": "O-118",
     "Jina AI": "O-119",
     "LG AI Research": "O-12",
+    "ISSEN": "O-120",
     "Liquid AI": "O-13",
     "Meituan": "O-14",
     "Meta": "O-15",
@@ -568,6 +569,7 @@
     "LongCat-Flash-Thinking-2601␟Meituan": "M-142",
     "MiniMax M4␟MiniMax": "M-1420",
     "GPT-6.3 Astra␟OpenAI": "M-1421",
+    "ISSEN-EOT v1.3␟ISSEN": "M-1422",
     "Llama 3.1 405B Instruct␟Meta": "M-143",
     "Llama 3.1 70B Instruct␟Meta": "M-144",
     "Llama 3.1 8B Instruct␟Meta": "M-145",

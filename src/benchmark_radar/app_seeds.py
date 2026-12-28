@@ -669,6 +669,7 @@ def _catalog_score_rows(catalog_index: list[dict[str, Any]]) -> list[dict[str, A
             "source_label": record_source_label(record),
             "summary": _browser_score_summary(record),
             "date": _benchmark_date(record),
+            "audit_count": int(record.get("audit_count") or 0),
         }
         for record in catalog_index
     ]
@@ -717,6 +718,10 @@ def _score_browser_seed(
         facts = f"{label} · {date_label}"
         if not _has_reported_score(row):
             facts += " · No score reported"
+        # Cited third-party findings, as the renderer shows them (#1547).
+        if row["audit_count"]:
+            noun = "independent audit" if row["audit_count"] == 1 else "independent audits"
+            facts += f" · {row['audit_count']:,} {noun}"
         pressed = "true" if index == 0 else "false"
         # The button opens the benchmark's saturation chart here; the link
         # beside it is the benchmark's own page, which a crawler or a reader
@@ -1085,6 +1090,9 @@ def _library_seed(
         if record.get("institutions"):
             facts.append(" · ".join(str(name) for name in record["institutions"][:3]))
         facts.append(record_source_label(record))
+        # Cited third-party findings, linked to where the page lists them, in the
+        # place libraryRow() puts them (#1547).
+        audit_at = len(facts)
         # The same artifact and star facts the live row shows.
         facts.extend(
             label
@@ -1102,6 +1110,15 @@ def _library_seed(
                 f"★ {signals['github_stars']:,} GitHub"
                 + (f" · {_signed(gain)} in 30 days" if gain is not None else "")
             )
+        pieces = [esc(fact) for fact in facts]
+        audits = int(record.get("audit_count") or 0)
+        if audits:
+            noun = "independent audit" if audits == 1 else "independent audits"
+            pieces.insert(
+                audit_at,
+                f'<a class="library-audits" href="/benchmarks/{esc(record["slug"])}/#audits">'
+                f"{audits:,} {noun}</a>",
+            )
         description = (
             f'<p class="library-row-description">{esc(record["description"])}</p>'
             if record.get("description")
@@ -1111,7 +1128,7 @@ def _library_seed(
             '<article class="library-row"><div class="library-row-body">'
             f'<a class="library-row-name" href="/benchmarks/{esc(record["slug"])}/">'
             f"{esc(record['name'])}</a>{description}"
-            f'<p class="library-row-facts">{" · ".join(esc(fact) for fact in facts)}</p>'
+            f'<p class="library-row-facts">{" · ".join(pieces)}</p>'
             "</div></article>"
         )
     return {

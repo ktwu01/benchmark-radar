@@ -91,3 +91,12 @@ repositories:
   - full_name: zucanlv/VisionValueBench
     issue: https://github.com/ktwu01/benchmark-radar/issues/1723
     requested_at: 2026-12-21
+  - full_name: OpenRSI-Foundation/openphysics-bench
+    issue: https://github.com/ktwu01/benchmark-radar/issues/1744
+    requested_at: 2026-12-23
+  - full_name: wenjun-ke/FrontierPhysics
+    issue: https://github.com/ktwu01/benchmark-radar/issues/1744
+    requested_at: 2026-12-23
+  - full_name: OpenRSI-Foundation/OpenRSI-AI-Infra-Bench
+    issue: https://github.com/ktwu01/benchmark-radar/issues/1744
+    requested_at: 2026-12-23
