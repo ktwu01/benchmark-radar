@@ -12055,7 +12055,9 @@ model_cards:
   - id: jw_nvidia_nemotron_3_ultra
     organization: "NVIDIA"
     model: "Nemotron 3 Ultra"
-    document_type: release_post
+    release_id: jw_nvidia_nemotron_3_ultra
+    # Retyped 2026-12-27 (#1698): the url is the Nemotron 3 Ultra technical report PDF.
+    document_type: technical_report
     published: 2026-06-04
     url: "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf"
     retrieved_at: 2026-12-06
@@ -12063,8 +12065,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16", "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard"]
+    # Split 2026-12-27 (#1698): the import read the technical report and the model card
+    # together. The report names all of these (Tables 3, 5, 10 and 18); the model card
+    # is nvidia_nemotron_3_ultra_model_card.
     benchmarks: [swe_bench_verified, livecodebench, imo_answer_bench, terminal_bench, mmlu_prox, gdpval, swe_bench_multilingual, profbench, pinchbench, gpqa_diamond, hle, tau3_bench, browsecomp, scicode, critpt, ifbench, aa_omniscience, aa_lcr, multichallenge]
     tracker_benchmarks: [livecodebench, imo_answer_bench, mmlu_prox]
+
+  - id: nvidia_nemotron_3_ultra_model_card
+    organization: "NVIDIA"
+    model: "Nemotron 3 Ultra"
+    release_id: jw_nvidia_nemotron_3_ultra
+    document_type: model_card
+    published: 2026-06-04
+    url: "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the Benchmarks table names each (TauBench V3 for tau3-bench,
+    # OmniScience for AA-Omniscience, GPQA for GPQA Diamond); the same card is on Hugging Face.
+    benchmarks: [swe_bench_verified, terminal_bench, gdpval, swe_bench_multilingual, profbench, pinchbench, gpqa_diamond, hle, tau3_bench, browsecomp, scicode, critpt, ifbench, aa_omniscience, aa_lcr]
 
   - id: jw_moonshot_ai_kimi_k2_7_code
     organization: "Moonshot AI"
