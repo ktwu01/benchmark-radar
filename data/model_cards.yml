@@ -1549,8 +1549,19 @@ benchmarks:
     caveat: >-
       Version 1.1 (150 public tasks on the Mercor card: Main = 100 hardest,
       Extended = 150, Diamond retired; blocker-gated weighted rubric score).
-      Keep separate from unversioned FrontierCode and any FrontierCode 2.0
-      (no separate 2.0 record was found in the directory search on 2026-12-17).
+      Keep separate from unversioned FrontierCode and FrontierCode-AA 2.0.
+
+  - id: frontiercode_aa_2_0
+    name: FrontierCode-AA 2.0
+    aliases: ["FrontierCode-AA 2.0", "FrontierCode 2.0"]
+    domain: coding_agent
+    creator: "Artificial Analysis"
+    url: https://artificialanalysis.ai/evaluations/frontiercode-2-0
+    caveat: >-
+      Artificial Analysis's FrontierCode 2.0 coding evaluation run with the
+      Stirrup harness. Keep separate from Cognition's original FrontierCode
+      (`frontiercode`) and Mercor/Cognition's FrontierCode 1.1
+      (`frontiercode_1_1`), which use different harnesses and task sets.
 
   - id: blueprint_bench_2
     name: Blueprint-Bench 2
@@ -12178,21 +12189,18 @@ model_cards:
 
 
   # Issue #1822: Moonshot Kimi K3.2 Flash quickstart (retrieved 2026-12-27).
-  # The page does not expose an explicit publication date; the issue dates it
-  # to December 2026. Internal Kimi benchmarks and SWE-sweep are mentioned but
-  # are not separately curated here because the registry has no metric identity
-  # for them.
+  # The page does not expose an explicit publication date, so `published` is left
+  # unset and the five numeric scores on the page are deferred until a dated
+  # primary source establishes when they were reported.
   - id: moonshot_kimi_k3_2_flash_quickstart
     organization: Moonshot AI
     model: Kimi K3.2 Flash
     document_type: release_post
-    # The source page has no explicit publication date; use the issue curation date.
-    published: 2026-12-27
     url: https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md
     retrieved_at: 2026-12-27
     benchmarks: [apex_agents, automationbench, gdp_pdf, swe_sweep, gpqa_diamond, mmmu_pro, osworld]
 
-  # Issue #1822: Google DeepMind Gemini Helium model card.
+  # Issue #1822: Google Gemini Helium model card.
   - id: google_gemini_helium_model_card
     organization: Google
     model: Gemini Helium
@@ -12212,12 +12220,15 @@ model_cards:
     retrieved_at: 2026-12-27
     benchmarks: [deepswe, swe_sweep, programbench, terminal_bench, automationbench, apex_agents, gdp_pdf, hle]
 
-  # Issue #1822: MiniMax-M4 technical report.
+  # Issue #1822: MiniMax-M4 technical report (arXiv:2612.11484v1).
+  # FrontierCode-AA 2.0 (33.0 in Table 2) is evaluated by Artificial Analysis
+  # using Stirrup (Appendix B), so it is linked here under its own benchmark id
+  # (`frontiercode_aa_2_0`) rather than logged as a MiniMax self-run.
   - id: minimax_m4_technical_report
     organization: MiniMax
-    model: MiniMax-M4
+    model: MiniMax M4
     document_type: technical_report
     published: 2026-12-07
     url: https://arxiv.org/abs/2612.11484
     retrieved_at: 2026-12-27
-    benchmarks: [frontiercode, terminal_bench, swe_marathon, swe_sweep, frontierswe, programbench, nl2repo, vibe_code_bench, code_arena, design_arena, pmpp_hard, terminal_bench_science, posttrainbench, osworld, finance_agent, tax_agent_bench]
+    benchmarks: [frontiercode_aa_2_0, terminal_bench, swe_marathon, swe_sweep, frontierswe, programbench, nl2repo, vibe_code_bench, code_arena, design_arena, pmpp_hard, terminal_bench_science, posttrainbench, osworld, finance_agent, tax_agent_bench]
