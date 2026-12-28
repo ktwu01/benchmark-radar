@@ -12398,10 +12398,13 @@ model_cards:
   - id: jw_google_gemini_3_8_flash
     organization: "Google"
     model: "Gemini 3.8 Flash"
-    document_type: release_post
+    # Re-pointed 2026-12-27 (#1698): the import's url was the Gemini API docs page, which
+    # names no benchmark and links to this model card; every benchmark below is in the
+    # card's Results table (read 2026-12-27), so the record is the model card.
+    document_type: model_card
     published: 2026-09-02
-    url: "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash"
-    retrieved_at: 2026-12-06
+    url: "https://deepmind.google/models/model-cards/gemini-3-8-flash/"
+    retrieved_at: 2026-12-27
     compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
     compiled_as_of: 2026-11-10
     basis: official+tracker
