@@ -562,6 +562,18 @@ source_documents:
     benchmarks: [openphysics_bench, openphysics_bench_lite]
     retrieved_at: 2026-12-22
 
+  # OpenRSI AI-Infra-Bench's own leaderboard (#1840), 6 models. Its README's
+  # Overall Summary table, read at the pinned commit; results/main.json gives
+  # the snapshot date, 2026-12-02. The headline numbers are unchanged since the
+  # first commit (0f95a08); later commits only re-linked the per-task runs.
+  - id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    name: OpenRSI AI-Infra-Bench leaderboard (2026-12-02)
+    publisher: OpenRSI Foundation
+    document_type: benchmark_leaderboard
+    url: https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/README.md#leaderboard
+    benchmarks: [openrsi_ai_infra_bench]
+    retrieved_at: 2026-12-28
+
   # Continual-ARC's paper (#1807). Table 1 is the authors' own runs, so the rows are
   # publisher runs. The numbers are read from Table 1 of arXiv 2611.14505v1; the
   # authors' repository keeps that version's LaTeX source (paper/sections/tables/
@@ -9952,8 +9964,9 @@ benchmarks:
       the task's starting baseline (1.0x), verified under quality and latency
       limits, and each accepted improvement becomes the next baseline. Its own
       leaderboard reports one 24-hour run per model and agent program, so a result
-      needs its harness, effort level and GPU. Apache-2.0 code. Its leaderboard
-      scores are not yet recorded here.
+      needs its harness, effort level and GPU. Apache-2.0 code. The recorded score
+      is the leaderboard's geometric mean speedup over all 8 tasks; its per-task
+      ratios and the TTS and ASR means stay in the source.
 
   # #1807. `released` is the first arXiv version, 10 November 2026.
   - id: continual_arc
