@@ -5467,7 +5467,7 @@ benchmarks:
     domain: math
     creator: "Surge AI"
     url: https://arxiv.org/abs/2604.06802
-    released: 2026-04-08
+    released: 2026-03-24
     caveat: >-
       The paper describes 25 private problems, so one problem is worth 4 points. Its
       results use 100 runs per problem with search and coding tools; a score from fewer

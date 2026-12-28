@@ -118,7 +118,18 @@ def apply_benchmark_dates(
             continue
         field = "released" if "released" in fact else "first_score_reported_at"
         existing = record.get(field)
-        if existing and (field == "released" or existing <= fact[field]):
+        # Model-report imports cite the benchmark's landing page by default.
+        # A reviewed fact for the very same date supplies the release evidence.
+        same_registry_release = (
+            field == "released"
+            and record.get("source") == "model_reports"
+            and existing == fact[field]
+        )
+        if (
+            existing
+            and not same_registry_release
+            and (field == "released" or existing <= fact[field])
+        ):
             enriched.append(record)
             continue
         reference = {
