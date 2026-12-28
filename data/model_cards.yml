@@ -12048,6 +12048,7 @@ model_cards:
   - id: jw_google_gemini_3_5_flash
     organization: "Google"
     model: "Gemini 3.5 Flash"
+    release_id: jw_google_gemini_3_5_flash
     document_type: release_post
     published: 2026-05-19
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/"
@@ -12056,8 +12057,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/", "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash", "https://deepmind.google/models/model-cards/gemini-3-5-flash/"]
-    benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval, swe_bench_pro, tool_decathlon, osworld, finance_agent, mmmu_pro, blueprint_bench_2, mrcr, hle, arc_agi_2]
+    # Split 2026-12-28 (#1698): the import read the post and the model card together. Kept here:
+    # what the post's text names (Terminal-Bench 2.1, GDPval-AA, MCP Atlas, CharXiv Reasoning). Its
+    # results-table image was not read (the saved page links it; not available here), so this
+    # list may be short of what the post shows. The card is google_gemini_3_5_flash_model_card.
+    benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval]
     tracker_benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval]
+
+  - id: google_gemini_3_5_flash_model_card
+    organization: "Google"
+    model: "Gemini 3.5 Flash"
+    release_id: jw_google_gemini_3_5_flash
+    document_type: model_card
+    published: 2026-05-19
+    url: "https://deepmind.google/models/model-cards/gemini-3-5-flash/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the card's evaluation table names every benchmark here.
+    benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval, swe_bench_pro, tool_decathlon, osworld, finance_agent, mmmu_pro, blueprint_bench_2, mrcr, hle, arc_agi_2]
 
   - id: jw_qwen_qwen3_7_max
     organization: "Qwen"
@@ -12372,6 +12388,7 @@ model_cards:
   - id: jw_google_gemini_3_7_flash
     organization: "Google"
     model: "Gemini 3.7 Flash"
+    release_id: jw_google_gemini_3_7_flash
     document_type: release_post
     published: 2026-08-13
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/"
@@ -12380,8 +12397,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: tracker
     source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/", "https://deepmind.google/models/model-cards/gemini-3-7-flash/"]
+    # Split 2026-12-28 (#1698): the import read the post and the model card together. Kept here:
+    # what the post's text names (FrontierCode 1.1, DeepSWE v1.1, Arena.ai's WebDev Arena as Code
+    # Arena, GDP.pdf). Its chart images were not read (the saved page links them; not available
+    # here), so this list may be short of what the post shows. The card is
+    # google_gemini_3_7_flash_model_card.
+    benchmarks: [frontiercode, deepswe, code_arena, gdp_pdf]
+    tracker_benchmarks: [frontiercode, deepswe, code_arena, gdp_pdf]
+
+  - id: google_gemini_3_7_flash_model_card
+    organization: "Google"
+    model: "Gemini 3.7 Flash"
+    release_id: jw_google_gemini_3_7_flash
+    document_type: model_card
+    published: 2026-08-13
+    url: "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the card's evaluation table names every benchmark here.
     benchmarks: [aa_intelligence_index, frontiercode, deepswe, code_arena, terminal_bench, gdpval, gdp_pdf, mrcr, osworld, hle]
-    tracker_benchmarks: [aa_intelligence_index, frontiercode, deepswe, code_arena, terminal_bench, gdpval, gdp_pdf, mrcr, osworld, hle]
 
   - id: jw_z_ai_glm_5_3
     organization: "Z.ai"
@@ -12713,6 +12746,7 @@ model_cards:
   - id: jw_reflection_ai_beam
     organization: "Reflection AI"
     model: "Beam (Beam 1.0, 501B-A23B)"
+    release_id: jw_reflection_ai_beam
     document_type: release_post
     published: 2026-10-05
     url: "https://reflection.ai/blog/introducing-beam"
@@ -12721,7 +12755,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://reflection.ai/blog/introducing-beam", "https://reflection.ai/beam-model-card", "https://huggingface.co/reflection/Beam-1.0-501B-A23B"]
-    benchmarks: [swe_bench_pro, terminal_bench, swe_bench_multilingual, swe_bench_verified, deepswe, aime, hle, scicode, critpt, gpqa_diamond, automationbench, mcp_atlas, tau3_bench, browsecomp, deepsearchqa, aa_lcr, longbench, ifbench, aa_omniscience, terminal_bench_science]
+    # Split 2026-12-28 (#1698): the import read the post and the model card together. The card
+    # names 19 of the 20; Terminal-Bench Science is not in it, so it stays here as the import
+    # recorded it. The post itself was not read (its charts did not load in a screenshot), so
+    # this record is not confirmed against it. The card is reflection_beam_model_card.
+    benchmarks: [terminal_bench_science]
+
+  - id: reflection_beam_model_card
+    organization: "Reflection AI"
+    model: "Beam (Beam 1.0, 501B-A23B)"
+    release_id: jw_reflection_ai_beam
+    document_type: model_card
+    published: 2026-10-05
+    url: "https://reflection.ai/beam-model-card"
+    retrieved_at: 2026-12-28
+    # Read 2026-12-28 (#1698) from a saved copy: its benchmark tables name each benchmark here
+    # (Tau3 Banking for tau3-bench, CriPT AA for CritPt). Undated; dated by the model's release.
+    benchmarks: [swe_bench_pro, terminal_bench, swe_bench_multilingual, swe_bench_verified, deepswe, aime, hle, scicode, critpt, gpqa_diamond, automationbench, mcp_atlas, tau3_bench, browsecomp, deepsearchqa, aa_lcr, longbench, ifbench, aa_omniscience]
 
   - id: jw_google_embeddinggemma_2
     organization: "Google"
@@ -12783,6 +12833,7 @@ model_cards:
   - id: jw_meta_muse_wonder_muse_wonder_full
     organization: "Meta"
     model: "Muse Wonder / Muse Wonder Full"
+    release_id: jw_meta_muse_wonder_muse_wonder_full
     document_type: release_post
     published: 2026-10-12
     url: "https://research.meta.ai/blog/muse-wonder"
@@ -12791,8 +12842,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://research.meta.ai/blog/muse-wonder", "https://research.meta.ai/static/muse-wonder-model-card", "https://dev.meta.ai/models/muse-wonder/"]
+    # Split 2026-12-28 (#1698): the import read the post and the model card together. Kept here:
+    # what the post's text and its captioned charts name (Harvey's Legal Agent Benchmark for
+    # Harvey LAB, Vals Finance Agent V2, AutomationBench-AA). Its benchmark-table image was not
+    # read (the saved page links it; not available here), so this list may be short of what the
+    # post shows. The card is meta_muse_wonder_model_card.
+    benchmarks: [deepswe, swe_marathon, finance_agent, personal_superintelligence_index, automationbench, memorybench, harvey_lab, aa_intelligence_index]
+    tracker_benchmarks: [swe_marathon, finance_agent, personal_superintelligence_index, automationbench, memorybench]
+
+  - id: meta_muse_wonder_model_card
+    organization: "Meta"
+    model: "Muse Wonder / Muse Wonder Full"
+    release_id: jw_meta_muse_wonder_muse_wonder_full
+    document_type: model_card
+    published: 2026-10-12
+    url: "https://research.meta.ai/static/muse-wonder-model-card"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the card names every benchmark here.
     benchmarks: [deepswe, swe_marathon, finance_agent, gdp_pdf, terminal_bench, healthbench_professional, personal_superintelligence_index, automationbench, osworld, memorybench, jobbench, programbench, harvey_lab, aa_intelligence_index]
-    tracker_benchmarks: [swe_marathon, finance_agent, gdp_pdf, terminal_bench, healthbench_professional, personal_superintelligence_index, automationbench, osworld, memorybench, jobbench, programbench]
 
   - id: jw_z_ai_glm_5_3_flashx_legal
     organization: "Z.ai"

@@ -1348,6 +1348,18 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
             "deepseek_ocr_2_paper",
             "jw_deepseek_deepseek_ocr_2",
         ],
+        "jw_google_gemini_3_5_flash": [
+            "google_gemini_3_5_flash_model_card",
+            "jw_google_gemini_3_5_flash",
+        ],
+        "jw_google_gemini_3_7_flash": [
+            "google_gemini_3_7_flash_model_card",
+            "jw_google_gemini_3_7_flash",
+        ],
+        "jw_meta_muse_wonder_muse_wonder_full": [
+            "jw_meta_muse_wonder_muse_wonder_full",
+            "meta_muse_wonder_model_card",
+        ],
         "jw_nvidia_nemotron_3_ultra": [
             "jw_nvidia_nemotron_3_ultra",
             "nvidia_nemotron_3_ultra_model_card",
@@ -1371,6 +1383,10 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
         "jw_openai_gpt_6_astra": [
             "jw_openai_gpt_6_astra",
             "openai_gpt_6_astra_system_card",
+        ],
+        "jw_reflection_ai_beam": [
+            "jw_reflection_ai_beam",
+            "reflection_beam_model_card",
         ],
         "jw_thinking_machines_lab_inkling": [
             "jw_thinking_machines_lab_inkling",
