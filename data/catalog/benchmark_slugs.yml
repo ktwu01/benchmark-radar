@@ -5058,6 +5058,7 @@ benchmarks:
   model-reports:ircopilot: ircopilot
   model-reports:irregular_atomic_challenges: irregular-atomic-challenges
   model-reports:iso_bench: iso-bench
+  model-reports:issen_learner_calls_500_pauses: issen-learner-calls-500-blind-pauses
   model-reports:itbench: itbench-2
   model-reports:jailbreakbench: jailbreakbench
   model-reports:jaxbench: jaxbench
