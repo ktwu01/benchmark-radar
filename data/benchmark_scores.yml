@@ -748,6 +748,12 @@ benchmarks:
     direction: higher_is_better
     unit: score
     max_score: 1
+  - benchmark_id: ai_intelligence_test
+    metric: boards_solved
+    direction: higher_is_better
+    unit: boards
+    min_score: 0
+    max_score: 67
   - benchmark_id: openphysics_bench
     metric: mean_points
     direction: higher_is_better
@@ -33365,3 +33371,63 @@ results:
     reported_at: 2026-11-18
     value: 68.0
     read_from: html_text
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled, model id deepseek-v4.1-flash-1214 through Ant Digital, effort high; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 54
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled, model id deepseek-v4.1-flash-1214 through Ant Digital, effort low; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 53
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled, model id deepseek-v4.1-flash-1214 through Ant Digital, effort off (thinking disabled); groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 28
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled, model id glm-5.3-flash through Ant Digital, effort high; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 52
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled, model id glm-5.3-flash through Ant Digital, effort low; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 53
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled, model id glm-5.3-flash through Ant Digital, effort off (thinking disabled); groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 33
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run

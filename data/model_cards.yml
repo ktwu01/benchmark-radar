@@ -562,6 +562,19 @@ source_documents:
     benchmarks: [openphysics_bench, openphysics_bench_lite]
     retrieved_at: 2026-12-22
 
+  # AI Intelligence Test's technical report (#1821) at 9544795, its "Flash
+  # results after individual rechecks" table: the author's own runs of two
+  # models at three settings on all 67 boards of the current set (2026-12-28).
+  # Its other tables are left out: the Claude and GPT totals combine these runs
+  # with ChessBench v2's, and the 44-board archive rescored ChessBench's runs.
+  - id: ai_intelligence_test_report_2026_12_28
+    name: AI Intelligence Test report, Flash results on 67 boards (2026-12-28)
+    publisher: AI Model Tester
+    document_type: benchmark_leaderboard
+    url: https://github.com/qikeng2/ai-model-tester/blob/9544795bfc34bbfc6ef327bf4c895554d3697d18/docs/ai-intelligence-test/README.md#flash-results-after-individual-rechecks
+    benchmarks: [ai_intelligence_test]
+    retrieved_at: 2026-12-28
+
   # Continual-ARC's paper (#1807). Table 1 is the authors' own runs, so the rows are
   # publisher runs. The numbers are read from Table 1 of arXiv 2611.14505v1; the
   # authors' repository keeps that version's LaTeX source (paper/sections/tables/
@@ -10248,9 +10261,9 @@ benchmarks:
       boards. Its reference results mix ChessBench's own one-puzzle-per-request
       runs with the author's batched and rechecked local runs, which the report
       says cannot isolate the model, so a result needs its board set and
-      procedure. MIT-licensed. No scores are recorded: the ChessBench-derived
-      rows were run by ChessBench, not by this test's publisher, and a
-      benchmark_publisher_run row cannot credit that.
+      procedure. MIT-licensed. Recorded scores are the author's own runs on all
+      67 boards of the 2026-12-28 set: boards solved out of 67, one board at a
+      time after retries in smaller groups or with higher output caps.
 
 model_cards:
   - id: openai_gpt_5_system_card
