@@ -574,6 +574,33 @@ source_documents:
     benchmarks: [continual_arc]
     published: 2026-11-10
     retrieved_at: 2026-12-26
+  # The authors' live leaderboard (#1772), "updated 23 Oct 2026". It ranks 31
+  # models and a human tester by Brier score; the same table is committed as
+  # results/leaderboard_2026-10-23.csv in github.com/mattffc/confidencebench.
+  - id: confidencebench_leaderboard_2026_10_23
+    name: ConfidenceBench leaderboard (updated 2026-10-23)
+    publisher: ConfidenceBench authors
+    document_type: benchmark_leaderboard
+    url: https://confidencebench.com/
+    benchmarks: [confidencebench]
+    published: 2026-10-23
+    retrieved_at: 2026-12-25
+
+  # EndlessPerf 1.0's official leaderboard data (#1752), pinned to the
+  # "Release EndlessPerf 1.0" commit (2026-12-17). The file's own snapshot
+  # field reads 2026-12-16; its scores match Table 13 of the technical report
+  # (https://tychoresearch.github.io/endlessperf/assets/endlessperf-tech-report.pdf),
+  # which prints them rounded to whole points. The team ran every system.
+  # Effort tiers in the score protocols come from leaderboard.html and
+  # assets/data/effort_pareto.json at the same commit.
+  - id: endlessperf_leaderboard_aeccb1f
+    name: EndlessPerf 1.0 leaderboard data (leaderboard.json at commit aeccb1f)
+    publisher: EndlessPerf Team
+    document_type: benchmark_leaderboard
+    url: https://github.com/tychoresearch/endlessperf/blob/aeccb1fe3ecff79feb73f49565575956f541f6fc/assets/data/leaderboard.json
+    benchmarks: [endlessperf]
+    published: 2026-12-17
+    retrieved_at: 2026-12-25
 
 benchmarks:
   - id: gobench
@@ -2671,6 +2698,35 @@ benchmarks:
       harness differs by row (Claude Code or Codex). The provider's safety
       system stopped three Claude Opus 5.5 runs, which count as zero; on its
       other 29 tasks it scores 65.6.
+
+  # Submitted by its authors in #1752. Released is the date of the
+  # "Release EndlessPerf 1.0" commit in tychoresearch/endlessperf; the
+  # technical report is dated December 17, 2026.
+  - id: endlessperf
+    name: EndlessPerf
+    aliases: ["EndlessPerf", "EndlessPerf 1.0", "EndlessPerf: Beyond-Human Repository-Level Code Optimization"]
+    domain: coding_agent
+    url: https://tychoresearch.github.io/endlessperf/
+    released: 2026-12-17
+    caveat: >-
+      Agents speed up 46 tasks from 43 real repositories in nine languages.
+      The score is
+      1000 times the geometric mean, over tasks, of the patch's speedup
+      divided by a repaired human PR's speedup, with no upper cap; a build,
+      test or fuzz failure counts as no speedup, so doing nothing scores
+      about 200, not 0. The recorded value is the Frozen Fuzz score; the
+      same checks without fuzzing can score far higher (Grok 4.6 1544
+      against 1112). Each system made one attempt per task, and the authors
+      report that all 18 adjacent-rank pairs overlap in 95% paired-bootstrap
+      intervals. The harness, turn limit and effort tier differ by row:
+      Claude Code with a hard 100-turn cap, Codex CLI and Kimi K3.1 Pro with
+      no hard cap, Gemini 4 Neon in Antigravity CLI, and MiniMax-M4 as a
+      100-turn cut of a 500-turn run. Effort ranges from medium (Claude
+      Opus, Sonnet and Haiku 5.5) to xhigh (Gemini 4 Neon and five GPT
+      models); the page states none for GPT-6.3 Astra, Kimi K3.1 Pro, Hy4
+      and MiniMax-M4. The authors found GLM-5.3, Grok 4.7 and Hy4 often
+      stopped by the cap, and on an earlier task set the GPT models scored
+      1.50x higher in Codex CLI than in OpenHands.
 
   # More LatchBio benchmarks for #1296. SpatialBench-Long and EpiBench carry
   # scores from pinned tables; VariantBench, TxBench-PP and OncologyBench
@@ -9890,6 +9946,37 @@ benchmarks:
       released frontier models. The paper's other tasks (link prediction,
       attribute prediction and ranking, and agentic verification at 72.6% of
       263 pairs) use other metrics and are not recorded here.
+
+  # Requested in #1772 by the lead author, Matthew ffrench-Constant. Facts from
+  # the paper, arXiv 2607.20526v1 (2026-07-10), the leaderboard at
+  # confidencebench.com, and the evaluation harness at
+  # github.com/mattffc/confidencebench (MIT, README at 67f6a93).
+  - id: confidencebench
+    name: ConfidenceBench
+    aliases: ["ConfidenceBench", "ConfidenceBench: Evaluating Confidence Calibration in Large Language Models", "ConfidenceBench: A Benchmark for Gauging Overconfidence in LLMs"]
+    domain: factuality
+    url: https://github.com/mattffc/confidencebench
+    released: 2026-07-10
+    caveat: >-
+      Measures whether a model's stated confidence matches how often it is
+      right: 200 private, hand-written four-option multiple-choice questions
+      (spatial reasoning, high-precision maths, word lookup, and questions no
+      model can know offline), each answered with a 0-100 probability that the
+      answer is correct. The score is the mean Brier score, 0 to 1, lower is
+      better; always answering 25% scores 0.1875. A low score needs calibration
+      as well as accuracy, so the order differs from an accuracy ranking. The
+      paper averages three runs at temperature 1.0 and scores refusals as 25%
+      confidence with a random answer; the leaderboard says a refusal counts as
+      a miss and does not state the run count for models added after the paper.
+      The questions are released only on request for research use.
+    openness:
+      status: restricted
+      basis: reviewed_data_gated
+      code_license: MIT
+      data_located: gated
+      evidence:
+        - https://github.com/mattffc/confidencebench/blob/67f6a932f8d33ff4670f1643dff42068f0af186f/README.md
+        - https://github.com/mattffc/confidencebench/blob/67f6a932f8d33ff4670f1643dff42068f0af186f/LICENSE
 
 
   # #1743. The release date and its source are in data/catalog/benchmark_dates.yml.

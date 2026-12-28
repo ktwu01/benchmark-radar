@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "model_count": 1208,
+  "model_count": 1211,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 451
+    "model_reports": 459
   },
-  "multiple_sources": 182,
+  "multiple_sources": 185,
   "organizations": [
     "AI21 Labs",
     "AI9Stars",
@@ -1082,7 +1082,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 23
+        "model_reports": 24
       }
     },
     {
@@ -1104,7 +1104,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 11
+        "model_reports": 12
       }
     },
     {
@@ -1183,7 +1183,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 26
+        "model_reports": 27
       }
     },
     {
@@ -1230,10 +1230,12 @@
       "model": "Claude Opus 4.1",
       "organization": "Anthropic",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 8
+        "llm_stats": 8,
+        "model_reports": 1
       }
     },
     {
@@ -1246,7 +1248,7 @@
       ],
       "source_counts": {
         "llm_stats": 11,
-        "model_reports": 7
+        "model_reports": 8
       }
     },
     {
@@ -1303,7 +1305,7 @@
       ],
       "source_counts": {
         "llm_stats": 27,
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -1338,7 +1340,7 @@
       ],
       "source_counts": {
         "llm_stats": 17,
-        "model_reports": 11
+        "model_reports": 12
       }
     },
     {
@@ -1373,7 +1375,7 @@
       ],
       "source_counts": {
         "llm_stats": 26,
-        "model_reports": 19
+        "model_reports": 20
       }
     },
     {
@@ -1408,7 +1410,7 @@
       ],
       "source_counts": {
         "llm_stats": 12,
-        "model_reports": 26
+        "model_reports": 27
       }
     },
     {
@@ -1419,7 +1421,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 146
+        "model_reports": 147
       }
     },
     {
@@ -1522,7 +1524,7 @@
       "source_counts": {
         "aider": 2,
         "llm_stats": 8,
-        "model_reports": 5
+        "model_reports": 6
       }
     },
     {
@@ -1535,7 +1537,7 @@
       ],
       "source_counts": {
         "llm_stats": 9,
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -1570,7 +1572,7 @@
       ],
       "source_counts": {
         "llm_stats": 17,
-        "model_reports": 17
+        "model_reports": 18
       }
     },
     {
@@ -1627,7 +1629,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 31
+        "model_reports": 32
       }
     },
     {
@@ -2797,7 +2799,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 51
+        "model_reports": 52
       }
     },
     {
@@ -3451,7 +3453,7 @@
       ],
       "source_counts": {
         "llm_stats": 14,
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {
@@ -3642,7 +3644,7 @@
       "source_counts": {
         "artificial_analysis": 17,
         "llm_stats": 16,
-        "model_reports": 13
+        "model_reports": 14
       }
     },
     {
@@ -3736,7 +3738,7 @@
       "source_counts": {
         "artificial_analysis": 22,
         "llm_stats": 11,
-        "model_reports": 12
+        "model_reports": 13
       }
     },
     {
@@ -3762,7 +3764,7 @@
       ],
       "source_counts": {
         "artificial_analysis": 23,
-        "model_reports": 9
+        "model_reports": 10
       }
     },
     {
@@ -3775,7 +3777,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 13
+        "model_reports": 14
       }
     },
     {
@@ -3926,7 +3928,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 92
+        "model_reports": 93
       }
     },
     {
@@ -4126,7 +4128,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 27
+        "model_reports": 28
       }
     },
     {
@@ -6356,7 +6358,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 11
+        "model_reports": 14
       }
     },
     {
@@ -7334,7 +7336,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 17
+        "model_reports": 18
       }
     },
     {
@@ -8227,7 +8229,7 @@
       ],
       "source_counts": {
         "llm_stats": 34,
-        "model_reports": 5
+        "model_reports": 6
       }
     },
     {
@@ -8314,10 +8316,12 @@
       "model": "GPT-5.1 (high)",
       "organization": "OpenAI",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 17
+        "artificial_analysis": 17,
+        "model_reports": 1
       }
     },
     {
@@ -8351,6 +8355,17 @@
       ],
       "source_counts": {
         "llm_stats": 1
+      }
+    },
+    {
+      "key": "openai-gpt-5-1-no-thinking",
+      "model": "GPT-5.1 (No Thinking)",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -8396,7 +8411,7 @@
       ],
       "source_counts": {
         "llm_stats": 24,
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -8430,6 +8445,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 11
+      }
+    },
+    {
+      "key": "openai-gpt-5-2-high",
+      "model": "GPT-5.2 (high)",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -8481,10 +8507,12 @@
       "model": "GPT-5.2 (xhigh)",
       "organization": "OpenAI",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 12
+        "artificial_analysis": 12,
+        "model_reports": 1
       }
     },
     {
@@ -8574,12 +8602,23 @@
       ],
       "source_counts": {
         "llm_stats": 23,
-        "model_reports": 23
+        "model_reports": 24
       }
     },
     {
       "key": "openai-gpt-5-4-gpt-5-4-pro",
       "model": "GPT-5.4 / GPT-5.4 Pro",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "openai-gpt-5-4-high",
+      "model": "GPT-5.4 (high)",
       "organization": "OpenAI",
       "provenance_sources": [
         "model_reports"
@@ -8767,7 +8806,7 @@
       ],
       "source_counts": {
         "llm_stats": 28,
-        "model_reports": 34
+        "model_reports": 35
       }
     },
     {
@@ -8914,7 +8953,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 15
+        "model_reports": 16
       }
     },
     {
@@ -9004,7 +9043,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 30
+        "model_reports": 32
       }
     },
     {
@@ -9239,11 +9278,13 @@
       "organization": "OpenAI",
       "provenance_sources": [
         "aider",
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
         "aider": 1,
-        "artificial_analysis": 17
+        "artificial_analysis": 17,
+        "model_reports": 1
       }
     },
     {
@@ -9252,11 +9293,13 @@
       "organization": "OpenAI",
       "provenance_sources": [
         "aider",
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
         "aider": 1,
-        "artificial_analysis": 13
+        "artificial_analysis": 13,
+        "model_reports": 1
       }
     },
     {
@@ -9293,7 +9336,7 @@
       ],
       "source_counts": {
         "llm_stats": 5,
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -9361,7 +9404,7 @@
       ],
       "source_counts": {
         "llm_stats": 5,
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -9416,7 +9459,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 46
+        "model_reports": 47
       }
     },
     {
@@ -9438,7 +9481,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -9504,7 +9547,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -9526,7 +9569,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 215
+        "model_reports": 217
       }
     },
     {
@@ -12216,7 +12259,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 7
+        "model_reports": 8
       }
     },
     {
@@ -12925,7 +12968,7 @@
       ],
       "source_counts": {
         "llm_stats": 10,
-        "model_reports": 91
+        "model_reports": 92
       }
     },
     {
@@ -12980,7 +13023,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 19
+        "model_reports": 20
       }
     },
     {
@@ -13654,7 +13697,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 15
+        "model_reports": 16
       }
     },
     {
@@ -13665,7 +13708,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 72
+        "model_reports": 73
       }
     },
     {
