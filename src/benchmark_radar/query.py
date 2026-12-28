@@ -70,6 +70,7 @@ REQUIRED_CATALOG_SOURCES = frozenset(
         "claire_radar",
         "harbor_hub",
         "evalscope",
+        "huggingface_bench",
         "llm_stats",
         "model_reports",
         "mteb",
