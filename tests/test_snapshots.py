@@ -570,7 +570,17 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
     sitemap_output = tmp_path / "site" / "sitemap.xml"
     assert sitemap_output.exists()
     assert not (data_output.parent / "sitemap.xml").exists()
-    for slug in ("leaderboard", "trends", "explore", "cli", "cite", "rubric", "about", "media"):
+    for slug in (
+        "leaderboard",
+        "trends",
+        "explore",
+        "cli",
+        "cite",
+        "rubric",
+        "about",
+        "media",
+        "faq",
+    ):
         assert (tmp_path / "site" / slug / "index.html").exists()
     # The alias paths ship beside /about/ but stay out of the sitemap: they
     # immediately become /cite/, and a crawler asked to index both gets two
@@ -595,6 +605,7 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
         f"{SITE_URL}/blog/2026-07-27/",
         f"{SITE_URL}/about/",
         f"{SITE_URL}/media/",
+        f"{SITE_URL}/faq/",
         f"{SITE_URL}/guides/swe/",
         f"{SITE_URL}/talks/",
         f"{SITE_URL}/bfe/",

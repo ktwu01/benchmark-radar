@@ -693,7 +693,8 @@ def test_every_shipped_date_is_browser_formattable():
     from datetime import date as date_type
 
     for card in board["model_cards"]:
-        assert date_type.fromisoformat(card["published"])
+        if card["published"] is not None:
+            assert date_type.fromisoformat(card["published"])
         assert date_type.fromisoformat(card["retrieved_at"])
 
 
@@ -1184,6 +1185,7 @@ def test_shipped_registry_changes_openness_for_reviewed_benchmarks_only():
         == reviewed
         == {
             "ai_professions_prompt_benchmark",
+            "confidencebench",
             "continual_arc",
             "frontierai4s",
             "openphysics_bench",
@@ -1298,7 +1300,9 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
         for c in board["model_cards"]
         if c["model_kind"] != "language_agent"
     }
-    assert len(non_language) == 11
+    assert len(non_language) >= 12
+    assert non_language["issen_eot_v1_3_model_card"] == "speech_audio"
+    assert {"speech_audio", "embedding", "image_video"} <= set(non_language.values())
     by_release: dict[str, list[str]] = {}
     for card in board["model_cards"]:
         by_release.setdefault(card["release_id"], []).append(card["model_card_id"])

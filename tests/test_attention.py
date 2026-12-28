@@ -165,3 +165,71 @@ def test_first_observed_time_survives_reingestion(monkeypatch):
     )
 
     assert observations[0].observed_at.isoformat() == first
+
+
+def test_integrated_x_collector_normalizes_and_carries_forward_on_failure(monkeypatch):
+    observed = datetime(2026, 12, 22, 12, tzinfo=UTC)
+    cfg = {
+        "x": {
+            "enabled": True,
+            "producer": "benchmark-x-signal",
+        }
+    }
+    monkeypatch.setattr(
+        "benchmark_radar.attention.collect_x_posts",
+        lambda config, now, **kwargs: (
+            [
+                {
+                    "id": "x:2134000000000000100",
+                    "source": "X",
+                    "source_id": "2134000000000000100",
+                    "title": "ARC-AGI-3 agent benchmark tasks",
+                    "url": "https://x.com/arcprize/status/2134000000000000100",
+                    "published_at": "2026-12-21T15:00:00+00:00",
+                    "discovered_at": now.isoformat(),
+                    "summary": "We release ARC-AGI-3 agent benchmark tasks and harness.",
+                    "event_kind": "discussed",
+                    "authors": ["ARC Prize (@arcprize)"],
+                    "primary_artifact_url": "https://github.com/arcprize/ARC-AGI-3-Agents",
+                    "categories": ["benchmark", "evaluation"],
+                    "metrics": {
+                        "likes": 1500.0,
+                        "reposts": 310.0,
+                        "replies": 64.0,
+                        "submissions": 1.0,
+                    },
+                    "rationale": ["Attention signal only; not scientific-quality evidence"],
+                }
+            ],
+            {"source": "X", "ok": True, "item_count": 1, "error": None},
+        ),
+    )
+
+    first, ingest, producer, state = fetch_attention_feeds(cfg, observed_at=observed)
+    assert len(first) == 1
+    assert first[0].observation_id == "benchmark-x-signal:x:2134000000000000100"
+    assert first[0].quality_scored is False
+    assert first[0].primary_artifact_url == "https://github.com/arcprize/ARC-AGI-3-Agents"
+    assert ingest[0].source == "X collector"
+    assert ingest[0].ok is True
+    assert producer[0].producer == "benchmark-x-signal"
+
+    previous = [first[0].to_dict()]
+    monkeypatch.setattr(
+        "benchmark_radar.attention.collect_x_posts",
+        lambda config, now, **kwargs: (
+            [],
+            {"source": "X", "ok": False, "item_count": 0, "error": "RuntimeError: fixture outage"},
+        ),
+    )
+    restored, ingest2, producer2, next_state = fetch_attention_feeds(
+        cfg,
+        observed_at=observed.replace(day=23),
+        previous_state=state,
+        previous_observations=previous,
+    )
+    assert [item.to_dict() for item in restored] == previous
+    assert ingest2[0].ok is False
+    assert "fixture outage" in (ingest2[0].error or "")
+    assert producer2[0].ok is False
+    assert next_state == state

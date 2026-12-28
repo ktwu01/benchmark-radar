@@ -574,6 +574,73 @@ source_documents:
     benchmarks: [continual_arc]
     published: 2026-11-10
     retrieved_at: 2026-12-26
+  # The authors' live leaderboard (#1772), "updated 23 Oct 2026". It ranks 31
+  # models and a human tester by Brier score; the same table is committed as
+  # results/leaderboard_2026-10-23.csv in github.com/mattffc/confidencebench.
+  - id: confidencebench_leaderboard_2026_10_23
+    name: ConfidenceBench leaderboard (updated 2026-10-23)
+    publisher: ConfidenceBench authors
+    document_type: benchmark_leaderboard
+    url: https://confidencebench.com/
+    benchmarks: [confidencebench]
+    published: 2026-10-23
+    retrieved_at: 2026-12-25
+
+  # EndlessPerf 1.0's official leaderboard data (#1752), pinned to the
+  # "Release EndlessPerf 1.0" commit (2026-12-17). The file's own snapshot
+  # field reads 2026-12-16; its scores match Table 13 of the technical report
+  # (https://tychoresearch.github.io/endlessperf/assets/endlessperf-tech-report.pdf),
+  # which prints them rounded to whole points. The team ran every system.
+  # Effort tiers in the score protocols come from leaderboard.html and
+  # assets/data/effort_pareto.json at the same commit.
+  - id: endlessperf_leaderboard_aeccb1f
+    name: EndlessPerf 1.0 leaderboard data (leaderboard.json at commit aeccb1f)
+    publisher: EndlessPerf Team
+    document_type: benchmark_leaderboard
+    url: https://github.com/tychoresearch/endlessperf/blob/aeccb1fe3ecff79feb73f49565575956f541f6fc/assets/data/leaderboard.json
+    benchmarks: [endlessperf]
+    published: 2026-12-17
+    retrieved_at: 2026-12-25
+
+  # RoboCasa365 leaderboard (#1779), as shown on 2026-12-25 under "Updated
+  # 12/24/2026": 28 entries (23 non-agentic, 5 agentic). The page is edited in
+  # place; its rows match the submission files of
+  # https://github.com/robocasa-benchmark/leaderboard at commit b060b7f, which
+  # the page links per entry. Published is the robocasa.ai update that first
+  # posted the leaderboard (2026-04-06).
+  - id: robocasa365_leaderboard_2026_12_24
+    name: RoboCasa365 Leaderboard (updated 2026-12-24)
+    publisher: RoboCasa Team
+    document_type: benchmark_leaderboard
+    url: https://robocasa.ai/leaderboard.html
+    benchmarks: [robocasa365]
+    published: 2026-04-06
+    retrieved_at: 2026-12-25
+
+  # LiveKit's eot-bench v1.1 pre-PR#43 snapshot (commit 3694f05, #1829):
+  # contains LiveKit's official runs for ISSEN-EOT v1.0, LiveKit v1.1 Cloud,
+  # LiveKit v1.1-mini, ultraVAD, and Pipecat SmartTurn v3.2.
+  - id: livekit_eot_bench_3694f05
+    name: LiveKit eot-bench v1.1 leaderboard (commit 3694f05)
+    publisher: LiveKit
+    document_type: benchmark_leaderboard
+    url: https://github.com/livekit/eot-bench/tree/3694f05eac7755c909a31f8fad3aa86233ba7504
+    benchmarks: [livekit_eot_bench]
+    published: 2026-12-27
+    retrieved_at: 2026-12-28
+
+  # LiveKit's eot-bench v1.1 PR #43 (merged 2026-12-28 at commit 0d70af46):
+  # LiveKit's independent reproduction of ISSEN-EOT v1.3 across all 14 languages
+  # (597.7 ms mean wait at 5% false cutoffs in maintainer chenghao-mou's PR #43
+  # comment; 875 ms English in the merged README at commit 0d70af46).
+  - id: livekit_eot_bench_pr43_2026_12_28
+    name: LiveKit eot-bench v1.1 PR #43 reproduction of ISSEN-EOT v1.3 (commit 0d70af46)
+    publisher: LiveKit
+    document_type: benchmark_leaderboard
+    url: https://github.com/livekit/eot-bench/pull/43
+    benchmarks: [livekit_eot_bench]
+    published: 2026-12-28
+    retrieved_at: 2026-12-28
 
 benchmarks:
   - id: gobench
@@ -1562,8 +1629,179 @@ benchmarks:
     caveat: >-
       Version 1.1 (150 public tasks on the Mercor card: Main = 100 hardest,
       Extended = 150, Diamond retired; blocker-gated weighted rubric score).
-      Keep separate from unversioned FrontierCode and any FrontierCode 2.0
-      (no separate 2.0 record was found in the directory search on 2026-12-17).
+      Keep separate from unversioned FrontierCode and FrontierCode-AA 2.0.
+
+  - id: frontiercode_aa_2_0
+    name: FrontierCode-AA 2.0
+    aliases: ["FrontierCode-AA 2.0", "FrontierCode 2.0"]
+    domain: coding_agent
+    creator: "Artificial Analysis"
+    url: https://artificialanalysis.ai/evaluations/frontiercode-2-0
+    caveat: >-
+      Artificial Analysis's FrontierCode 2.0 coding evaluation run with the
+      Stirrup harness. Keep separate from Cognition's original FrontierCode
+      (`frontiercode`) and Mercor/Cognition's FrontierCode 1.1
+      (`frontiercode_1_1`), which use different harnesses and task sets.
+
+  - id: kimi_coding_bench_3_3b
+    name: "Kimi Coding Bench 3.3b (internal)"
+    aliases: ["Kimi Coding Bench 3.3b", "Kimi Coding Bench 3.3b (internal)"]
+    domain: coding_agent
+    creator: "Moonshot AI"
+    caveat: >-
+      Moonshot AI internal coding benchmark cited in the Kimi K3.2 Flash
+      quickstart. Task set, grading protocol, and metric definition are not
+      publicly documented.
+
+  - id: kimi_finance_bench_research
+    name: "Kimi Finance Bench-Research (internal)"
+    aliases: ["Kimi Finance Bench-Research", "Kimi Finance Bench-Research (internal)"]
+    domain: professional
+    creator: "Moonshot AI"
+    caveat: >-
+      Moonshot AI internal finance research benchmark cited in the Kimi K3.2
+      Flash quickstart. Task set, grading protocol, and metric definition are
+      not publicly documented.
+
+  - id: pi_automationbench
+    name: PI-AutomationBench
+    aliases: ["PI-AutomationBench"]
+    domain: agentic
+    creator: "Prime Intellect"
+    caveat: >-
+      Prime Intellect benchmark variant reported in the INTELLECT-4 release
+      post. Keep separate from AutomationBench (`automationbench`); task set
+      and scoring protocol have not yet been audited for score comparability.
+
+  - id: pi_officeqa_v2
+    name: PI-OfficeQA v2
+    aliases: ["PI-OfficeQA v2"]
+    domain: professional
+    creator: "Prime Intellect"
+    caveat: >-
+      Prime Intellect office question-answering benchmark reported in the
+      INTELLECT-4 release post. Keep separate from OfficeQA Pro
+      (`office_qa_pro`); task set and scoring protocol have not yet been
+      audited for score comparability.
+
+  - id: runescapebench
+    name: RuneScapeBench
+    aliases: ["RuneScapeBench", "RuneScapeBench (30m log-skill)"]
+    domain: agentic
+    caveat: >-
+      Open-ended game-playing agent benchmark reported in the INTELLECT-4
+      release post (30-minute log-skill metric). Metric definition and score
+      comparability have not yet been curated in benchmark_scores.yml.
+
+  - id: futuresim
+    name: FutureSim
+    aliases: ["FutureSim", "FutureSim (Brier Skill)"]
+    domain: reasoning
+    caveat: >-
+      Forecasting benchmark reported in the INTELLECT-4 release post using
+      Brier Skill score. Metric definition and score comparability have not
+      yet been curated in benchmark_scores.yml.
+
+  - id: gamedevbench
+    name: GameDevBench
+    aliases: ["GameDevBench"]
+    domain: coding_agent
+    caveat: >-
+      Game development coding benchmark reported in the INTELLECT-4 release
+      post. Metric definition and score comparability have not yet been
+      curated in benchmark_scores.yml.
+
+  - id: code_plus_plus_minimax
+    name: "Code++ (internal)"
+    aliases: ["Code++ (Internal)", "Code++ (internal)"]
+    domain: coding_agent
+    creator: "MiniMax"
+    caveat: >-
+      MiniMax internal 50-task coding benchmark reported in Table 2 and
+      Appendix B of the MiniMax-M4 technical report (8 runs per task, mean
+      pass rate; harness differs across compared models).
+
+  - id: frontiercs_2
+    name: FrontierCS 2 (FCI)
+    aliases: ["FrontierCS 2 (FCI)", "FrontierCS 2"]
+    domain: coding_agent
+    url: https://frontier-cs.org/#leaderboard
+    caveat: >-
+      Computer science benchmark reported in Table 2 and Appendix B of the
+      MiniMax-M4 technical report. Metric definition and score comparability
+      have not yet been curated in benchmark_scores.yml.
+
+  - id: frontierrsi
+    name: FrontierRSI
+    aliases: ["FrontierRSI", "FrontierRSI v1.1"]
+    domain: science
+    url: https://frontier-rsi.org/#leaderboard
+    caveat: >-
+      Research and systems engineering benchmark reported in Table 2 and
+      Appendix B of the MiniMax-M4 technical report (v1.1). Metric definition
+      and score comparability have not yet been curated in
+      benchmark_scores.yml.
+
+  - id: rsi_infra_bench
+    name: RSI-Infra Bench
+    aliases: ["RSI-Infra Bench"]
+    domain: coding_agent
+    url: https://ai4ai-for-anything.github.io
+    caveat: >-
+      Research and systems infrastructure benchmark reported in Table 2 and
+      Appendix B of the MiniMax-M4 technical report. Metric definition and
+      score comparability have not yet been curated in benchmark_scores.yml.
+
+  - id: agent_arena
+    name: Agent Arena
+    aliases: ["Agent Arena"]
+    domain: agentic
+    url: https://arena.ai/leaderboard/agent
+    caveat: >-
+      Human-preference agent leaderboard reported in Table 2 and Appendix B
+      of the MiniMax-M4 technical report (overall Agent Arena Index as of
+      December 3, 2026). Elo-style leaderboard ratings shift with snapshot
+      and match pool.
+
+  - id: gdpx
+    name: GDPx
+    aliases: ["GDPx", "GDPx v1.0"]
+    domain: professional
+    creator: "SemiAnalysis"
+    url: https://gdpx.semianalysis.com/
+    caveat: >-
+      SemiAnalysis benchmark reported in Table 2 and Appendix B of the
+      MiniMax-M4 technical report (v1.0, evaluated and provided by
+      SemiAnalysis). Metric definition and score comparability have not yet
+      been curated in benchmark_scores.yml.
+
+  - id: analog_design_bench
+    name: Analog Design Bench
+    aliases: ["Analog Design Bench"]
+    domain: science
+    caveat: >-
+      Analog circuit engineering benchmark reported in Table 2 and Appendix B
+      of the MiniMax-M4 technical report. Evaluation runs per task and harness
+      differ between internal runs and official leaderboard entries.
+
+  - id: razavi_bench
+    name: Razavi-Bench
+    aliases: ["Razavi-Bench"]
+    domain: science
+    caveat: >-
+      Analog circuit engineering benchmark reported in Table 2 and Appendix B
+      of the MiniMax-M4 technical report. Metric definition and score
+      comparability have not yet been curated in benchmark_scores.yml.
+
+  - id: yc_bench
+    name: YC-Bench
+    aliases: ["YC-Bench", "YC-Bench (Net Worth, USD)"]
+    domain: professional
+    caveat: >-
+      Business simulation benchmark reported in Table 2 and Appendix B of the
+      MiniMax-M4 technical report (mean net worth in USD across seeds 1-3).
+      Metric definition and score comparability have not yet been curated in
+      benchmark_scores.yml.
 
   - id: blueprint_bench_2
     name: Blueprint-Bench 2
@@ -2661,6 +2899,35 @@ benchmarks:
       system stopped three Claude Opus 5.5 runs, which count as zero; on its
       other 29 tasks it scores 65.6.
 
+  # Submitted by its authors in #1752. Released is the date of the
+  # "Release EndlessPerf 1.0" commit in tychoresearch/endlessperf; the
+  # technical report is dated December 17, 2026.
+  - id: endlessperf
+    name: EndlessPerf
+    aliases: ["EndlessPerf", "EndlessPerf 1.0", "EndlessPerf: Beyond-Human Repository-Level Code Optimization"]
+    domain: coding_agent
+    url: https://tychoresearch.github.io/endlessperf/
+    released: 2026-12-17
+    caveat: >-
+      Agents speed up 46 tasks from 43 real repositories in nine languages.
+      The score is
+      1000 times the geometric mean, over tasks, of the patch's speedup
+      divided by a repaired human PR's speedup, with no upper cap; a build,
+      test or fuzz failure counts as no speedup, so doing nothing scores
+      about 200, not 0. The recorded value is the Frozen Fuzz score; the
+      same checks without fuzzing can score far higher (Grok 4.6 1544
+      against 1112). Each system made one attempt per task, and the authors
+      report that all 18 adjacent-rank pairs overlap in 95% paired-bootstrap
+      intervals. The harness, turn limit and effort tier differ by row:
+      Claude Code with a hard 100-turn cap, Codex CLI and Kimi K3.1 Pro with
+      no hard cap, Gemini 4 Neon in Antigravity CLI, and MiniMax-M4 as a
+      100-turn cut of a 500-turn run. Effort ranges from medium (Claude
+      Opus, Sonnet and Haiku 5.5) to xhigh (Gemini 4 Neon and five GPT
+      models); the page states none for GPT-6.3 Astra, Kimi K3.1 Pro, Hy4
+      and MiniMax-M4. The authors found GLM-5.3, Grok 4.7 and Hy4 often
+      stopped by the cap, and on an earlier task set the GPT models scored
+      1.50x higher in Codex CLI than in OpenHands.
+
   # More LatchBio benchmarks for #1296. SpatialBench-Long and EpiBench carry
   # scores from pinned tables; VariantBench, TxBench-PP and OncologyBench
   # publish results only on benchmarks.bio, which updates in place, so they
@@ -3056,6 +3323,37 @@ benchmarks:
       Score is 0 to 100, and a scene that fails to load or rebuild scores
       zero. Each agent runs in its own native harness, so a score mixes model
       and harness.
+
+  # Requested in #1779. Facts read on 2026-12-25 from arXiv 2603.04356v1
+  # (submitted 2026-03-04, ICLR 2026), Sections 3.4.2 and 4.1 and Appendix
+  # G.2 of the PDF, and from https://robocasa.ai/leaderboard.html and the
+  # robocasa.ai updates list (v1.0 code release 2026-02-18, v1.0.1 horizon
+  # change 2026-05-12). Kept apart from `robocasa`, the 2024 paper's 100-task
+  # set, because the task set differs.
+  - id: robocasa365
+    name: RoboCasa365
+    aliases:
+      - RoboCasa365
+      - RoboCasa 365
+      - "RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots"
+    domain: robotics
+    url: https://arxiv.org/abs/2603.04356
+    released: 2026-03-04
+    caveat: >-
+      365 simulated kitchen tasks in 2,500 kitchens. The leaderboard scores 50
+      target tasks in three splits: Atomic-Seen (18), Composite-Seen (16) and
+      Composite-Unseen (16, held out from pretraining and meant to be
+      zero-shot). Overall is the task-weighted mean of the splits, so it hides
+      the gap between seen and unseen tasks. Version 1.0.1 lengthened every
+      task horizon 1.5x, and the leaderboard's Diffusion Policy, π0 and π0.5
+      rows are still 1.0.0 runs. Agentic entries, where a language model
+      writes robot code or plans over a learned policy, share the ranking with
+      trained policies but use more at test time, and some carry fixed task
+      notes for seen tasks across episodes (while upstream submission JSON notes
+      can lag behind leaderboard updates, as in robocasa-benchmark/leaderboard#39).
+      The paper runs 30 trials per task; leaderboard entries state 20 to
+      50 episodes or nothing. Check release, split, episode count and harness
+      before comparing two numbers.
 
   # Requested in #1503, which had no source link. Facts from the paper,
   # arXiv 2611.32233, "RoboClock: A Unified Benchmark for Time-Aware Robotic
@@ -5488,7 +5786,7 @@ benchmarks:
     domain: math
     creator: "Surge AI"
     url: https://arxiv.org/abs/2604.06802
-    released: 2026-04-08
+    released: 2026-03-24
     caveat: >-
       The paper describes 25 private problems, so one problem is worth 4 points. Its
       results use 100 runs per problem with search and coding tools; a score from fewer
@@ -9901,6 +10199,37 @@ benchmarks:
       attribute prediction and ranking, and agentic verification at 72.6% of
       263 pairs) use other metrics and are not recorded here.
 
+  # Requested in #1772 by the lead author, Matthew ffrench-Constant. Facts from
+  # the paper, arXiv 2607.20526v1 (2026-07-10), the leaderboard at
+  # confidencebench.com, and the evaluation harness at
+  # github.com/mattffc/confidencebench (MIT, README at 67f6a93).
+  - id: confidencebench
+    name: ConfidenceBench
+    aliases: ["ConfidenceBench", "ConfidenceBench: Evaluating Confidence Calibration in Large Language Models", "ConfidenceBench: A Benchmark for Gauging Overconfidence in LLMs"]
+    domain: factuality
+    url: https://github.com/mattffc/confidencebench
+    released: 2026-07-10
+    caveat: >-
+      Measures whether a model's stated confidence matches how often it is
+      right: 200 private, hand-written four-option multiple-choice questions
+      (spatial reasoning, high-precision maths, word lookup, and questions no
+      model can know offline), each answered with a 0-100 probability that the
+      answer is correct. The score is the mean Brier score, 0 to 1, lower is
+      better; always answering 25% scores 0.1875. A low score needs calibration
+      as well as accuracy, so the order differs from an accuracy ranking. The
+      paper averages three runs at temperature 1.0 and scores refusals as 25%
+      confidence with a random answer; the leaderboard says a refusal counts as
+      a miss and does not state the run count for models added after the paper.
+      The questions are released only on request for research use.
+    openness:
+      status: restricted
+      basis: reviewed_data_gated
+      code_license: MIT
+      data_located: gated
+      evidence:
+        - https://github.com/mattffc/confidencebench/blob/67f6a932f8d33ff4670f1643dff42068f0af186f/README.md
+        - https://github.com/mattffc/confidencebench/blob/67f6a932f8d33ff4670f1643dff42068f0af186f/LICENSE
+
 
   # #1743. The release date and its source are in data/catalog/benchmark_dates.yml.
   # Lite has its own record because a record shows its highest score, and the
@@ -10250,6 +10579,79 @@ benchmarks:
       runtime verifiers and an LLM judge. The dataset is gated and no public
       source we could read states how the headline score is computed, so no
       scores are recorded yet.
+  - id: sesame_turnbench_v2
+    name: "Sesame TurnBench v2"
+    aliases: ["TurnBench v2", "Sesame TurnBench", "TurnBench"]
+    domain: uncategorized
+    url: https://github.com/SesameAILabs/turnbench
+    caveat: >-
+      Scores depend on the split. A dev-set score the vendor ran itself is not
+      comparable with the official hidden-test leaderboard, and the same system
+      can score a point or two apart on the two splits. End of turn and
+      interruption are separate tasks, and the threshold, the decision delay
+      (+0, +200 or +500 ms) and the amount of conversation context all move the
+      number. Not yet curated beyond that.
+
+  - id: livekit_eot_bench
+    name: "LiveKit eot-bench"
+    aliases: ["eot-bench", "eot-bench v1.1", "LiveKit eot-bench v1.1"]
+    domain: uncategorized
+    url: https://github.com/livekit/eot-bench
+    caveat: >-
+      The reported figure is average silence before the agent replies, at a
+      fixed 5% rate of false cutoffs, so lower is better and it is a latency,
+      not an accuracy. A submitter's own run of the harness is not the same
+      evidence as a figure LiveKit ran or reproduced. The average is taken over
+      14 languages and moves with the language mix, so a 14-language mean and
+      an English-only figure should not be read against each other.
+
+  - id: krisp_turn_taking_test_v1
+    name: "Krisp turn-taking-test-v1"
+    aliases: ["Krisp v1", "Krisp turn-taking test", "turn-taking-test-v1"]
+    domain: uncategorized
+    url: https://huggingface.co/datasets/Krisp-AI/turn-taking-test-v1
+    caveat: >-
+      A 2,730-clip audio-only set (917 turn shifts, 1,813 holds). ROC-AUC does
+      not depend on a threshold, but the balanced-accuracy and F1 figures
+      published next to it often use a threshold tuned on these same clips.
+      Not yet curated beyond that.
+
+  - id: pipecat_smart_turn_data_v3_2_test
+    name: "Pipecat smart-turn-data-v3.2-test"
+    aliases: ["SmartTurn v3.2 test", "smart-turn-data-v3.2-test"]
+    domain: uncategorized
+    url: https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test
+    caveat: >-
+      Reports use different clip subsets: the human-recorded clips (5,367) or
+      the balanced 10,887-clip sample Pipecat reports on. Figures from the two
+      subsets, or from the full set, are not comparable. Scores sit near the
+      ceiling (above 98%), so small gaps are within noise.
+
+  - id: easy_turn_testset
+    name: "Easy-Turn-Testset"
+    aliases: ["Easy-Turn", "ASLP-lab Easy-Turn-Testset"]
+    domain: uncategorized
+    url: https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset
+    caveat: >-
+      A 600-clip set, of which 300 are real speech, so one clip is about 0.2
+      points. Reports differ on whether they score the real-speech subset or
+      all clips. Not yet curated beyond that.
+
+  - id: issen_learner_calls_500_pauses
+    name: "ISSEN Learner Calls (500 blind pauses)"
+    aliases: ["ISSEN learner calls", "Turn-Taking Bench"]
+    domain: uncategorized
+    creator: ISSEN
+    url: https://multilingualsttbench.com/turn-taking
+    caveat: >-
+      First-party benchmark of 500 blind human-labeled pauses from nine speakers
+      in live language-learning calls across five languages (English, Turkish,
+      Spanish, Cantonese, German). Because the set has only nine speakers, the
+      authors note differences of roughly one point are within noise. Results
+      also differ between quiet audio, degraded sound conditions, and whether
+      the agent's previous line is supplied as context.
+
+
 
 model_cards:
   - id: openai_gpt_5_system_card
@@ -12359,3 +12761,60 @@ model_cards:
     retrieved_at: 2026-12-23
     source_urls: ["https://deepmind.google/models/model-cards/gemini-4-neon/", "https://deepmind.google/models/evals-methodology/gemini-4-neon/"]
     benchmarks: [aa_intelligence_index, vals_index, cursor_bench, terminal_bench, frontiercode, swe_sweep, automationbench, agents_last_exam, riemannbench, terminal_bench_science, hle, mka, chartography, lvbench, graphwalks, cwe_bench, sec_bench_pro, webexploitbench]
+
+  # Issue #1822: Moonshot Kimi K3.2 Flash quickstart (retrieved 2026-12-27).
+  # The page does not expose an explicit publication date, so `published` is left
+  # unset and the five numeric scores on the page are deferred until a dated
+  # primary source establishes when they were reported.
+  - id: moonshot_kimi_k3_2_flash_quickstart
+    organization: Moonshot AI
+    model: Kimi K3.2 Flash
+    document_type: release_post
+    url: https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md
+    retrieved_at: 2026-12-27
+    benchmarks: [apex_agents, automationbench, gdp_pdf, swe_sweep, kimi_coding_bench_3_3b, kimi_finance_bench_research, gpqa_diamond, mmmu_pro, osworld]
+
+  # Issue #1822: Google Gemini Helium model card and linked evaluation methodology PDF.
+  - id: google_gemini_helium_model_card
+    organization: Google
+    model: Gemini Helium
+    document_type: model_card
+    published: 2026-12-18
+    url: https://deepmind.google/models/model-cards/gemini-helium/
+    source_urls:
+      - https://deepmind.google/models/model-cards/gemini-helium/
+      - https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf
+    retrieved_at: 2026-12-27
+    benchmarks: [aa_intelligence_index, swe_sweep, terminal_bench, agents_last_exam, automationbench, mka, video_mme, graphwalks, terminal_bench_science, hle]
+
+  # Issue #1822: Prime Intellect INTELLECT-4 release post.
+  - id: prime_intellect_intellect_4_release
+    organization: Prime Intellect
+    model: INTELLECT-4
+    document_type: release_post
+    published: 2026-12-18
+    url: https://www.primeintellect.ai/blog/intellect-4
+    retrieved_at: 2026-12-27
+    benchmarks: [deepswe, swe_sweep, programbench, terminal_bench, automationbench, pi_automationbench, enterpriseops_gym, apex_agents, gdp_pdf, pi_officeqa_v2, hle, runescapebench, futuresim, gamedevbench]
+
+  # Issue #1822: MiniMax-M4 technical report (arXiv:2612.11484v1).
+  # FrontierCode-AA 2.0 (33.0 in Table 2) is evaluated by Artificial Analysis
+  # using Stirrup (Appendix B), so it is linked here under its own benchmark id
+  # (`frontiercode_aa_2_0`) rather than logged as a MiniMax self-run.
+  - id: minimax_m4_technical_report
+    organization: MiniMax
+    model: MiniMax M4
+    document_type: technical_report
+    published: 2026-12-07
+    url: https://arxiv.org/abs/2612.11484
+    retrieved_at: 2026-12-27
+    benchmarks: [frontiercode_aa_2_0, terminal_bench, swe_marathon, swe_sweep, frontierswe, programbench, nl2repo, vibe_code_bench, code_plus_plus_minimax, code_arena, design_arena, pmpp_hard, terminal_bench_science, frontiercs_2, frontierrsi, posttrainbench, rsi_infra_bench, agent_arena, vals_index, gdpx, osworld, analog_design_bench, razavi_bench, finance_agent, vals_finance_index, frontier_finance, bankertoolbench, excel_modeling_benchmark, tax_agent_bench, yc_bench]
+  - id: issen_eot_v1_3_model_card
+    organization: ISSEN
+    model: "ISSEN-EOT v1.3"
+    model_kind: speech_audio
+    document_type: model_card
+    published: 2026-12-27
+    url: https://huggingface.co/isseninc/issen-eot
+    retrieved_at: 2026-12-27
+    benchmarks: [sesame_turnbench_v2, livekit_eot_bench, krisp_turn_taking_test_v1, pipecat_smart_turn_data_v3_2_test, easy_turn_testset, issen_learner_calls_500_pauses]
