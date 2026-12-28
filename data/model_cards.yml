@@ -602,6 +602,21 @@ source_documents:
     published: 2026-12-17
     retrieved_at: 2026-12-25
 
+  # RoboCasa365 leaderboard (#1779), as shown on 2026-12-25 under "Updated
+  # 12/24/2026": 28 entries (23 non-agentic, 5 agentic). The page is edited in
+  # place; its rows match the submission files of
+  # https://github.com/robocasa-benchmark/leaderboard at commit b060b7f, which
+  # the page links per entry. Published is the robocasa.ai update that first
+  # posted the leaderboard (2026-04-06).
+  - id: robocasa365_leaderboard_2026_12_24
+    name: RoboCasa365 Leaderboard (updated 2026-12-24)
+    publisher: RoboCasa Team
+    document_type: benchmark_leaderboard
+    url: https://robocasa.ai/leaderboard.html
+    benchmarks: [robocasa365]
+    published: 2026-04-06
+    retrieved_at: 2026-12-25
+
   # LiveKit's eot-bench v1.1 pre-PR#43 snapshot (commit 3694f05, #1829):
   # contains LiveKit's official runs for ISSEN-EOT v1.0, LiveKit v1.1 Cloud,
   # LiveKit v1.1-mini, ultraVAD, and Pipecat SmartTurn v3.2.
@@ -1614,8 +1629,179 @@ benchmarks:
     caveat: >-
       Version 1.1 (150 public tasks on the Mercor card: Main = 100 hardest,
       Extended = 150, Diamond retired; blocker-gated weighted rubric score).
-      Keep separate from unversioned FrontierCode and any FrontierCode 2.0
-      (no separate 2.0 record was found in the directory search on 2026-12-17).
+      Keep separate from unversioned FrontierCode and FrontierCode-AA 2.0.
+
+  - id: frontiercode_aa_2_0
+    name: FrontierCode-AA 2.0
+    aliases: ["FrontierCode-AA 2.0", "FrontierCode 2.0"]
+    domain: coding_agent
+    creator: "Artificial Analysis"
+    url: https://artificialanalysis.ai/evaluations/frontiercode-2-0
+    caveat: >-
+      Artificial Analysis's FrontierCode 2.0 coding evaluation run with the
+      Stirrup harness. Keep separate from Cognition's original FrontierCode
+      (`frontiercode`) and Mercor/Cognition's FrontierCode 1.1
+      (`frontiercode_1_1`), which use different harnesses and task sets.
+
+  - id: kimi_coding_bench_3_3b
+    name: "Kimi Coding Bench 3.3b (internal)"
+    aliases: ["Kimi Coding Bench 3.3b", "Kimi Coding Bench 3.3b (internal)"]
+    domain: coding_agent
+    creator: "Moonshot AI"
+    caveat: >-
+      Moonshot AI internal coding benchmark cited in the Kimi K3.2 Flash
+      quickstart. Task set, grading protocol, and metric definition are not
+      publicly documented.
+
+  - id: kimi_finance_bench_research
+    name: "Kimi Finance Bench-Research (internal)"
+    aliases: ["Kimi Finance Bench-Research", "Kimi Finance Bench-Research (internal)"]
+    domain: professional
+    creator: "Moonshot AI"
+    caveat: >-
+      Moonshot AI internal finance research benchmark cited in the Kimi K3.2
+      Flash quickstart. Task set, grading protocol, and metric definition are
+      not publicly documented.
+
+  - id: pi_automationbench
+    name: PI-AutomationBench
+    aliases: ["PI-AutomationBench"]
+    domain: agentic
+    creator: "Prime Intellect"
+    caveat: >-
+      Prime Intellect benchmark variant reported in the INTELLECT-4 release
+      post. Keep separate from AutomationBench (`automationbench`); task set
+      and scoring protocol have not yet been audited for score comparability.
+
+  - id: pi_officeqa_v2
+    name: PI-OfficeQA v2
+    aliases: ["PI-OfficeQA v2"]
+    domain: professional
+    creator: "Prime Intellect"
+    caveat: >-
+      Prime Intellect office question-answering benchmark reported in the
+      INTELLECT-4 release post. Keep separate from OfficeQA Pro
+      (`office_qa_pro`); task set and scoring protocol have not yet been
+      audited for score comparability.
+
+  - id: runescapebench
+    name: RuneScapeBench
+    aliases: ["RuneScapeBench", "RuneScapeBench (30m log-skill)"]
+    domain: agentic
+    caveat: >-
+      Open-ended game-playing agent benchmark reported in the INTELLECT-4
+      release post (30-minute log-skill metric). Metric definition and score
+      comparability have not yet been curated in benchmark_scores.yml.
+
+  - id: futuresim
+    name: FutureSim
+    aliases: ["FutureSim", "FutureSim (Brier Skill)"]
+    domain: reasoning
+    caveat: >-
+      Forecasting benchmark reported in the INTELLECT-4 release post using
+      Brier Skill score. Metric definition and score comparability have not
+      yet been curated in benchmark_scores.yml.
+
+  - id: gamedevbench
+    name: GameDevBench
+    aliases: ["GameDevBench"]
+    domain: coding_agent
+    caveat: >-
+      Game development coding benchmark reported in the INTELLECT-4 release
+      post. Metric definition and score comparability have not yet been
+      curated in benchmark_scores.yml.
+
+  - id: code_plus_plus_minimax
+    name: "Code++ (internal)"
+    aliases: ["Code++ (Internal)", "Code++ (internal)"]
+    domain: coding_agent
+    creator: "MiniMax"
+    caveat: >-
+      MiniMax internal 50-task coding benchmark reported in Table 2 and
+      Appendix B of the MiniMax-M4 technical report (8 runs per task, mean
+      pass rate; harness differs across compared models).
+
+  - id: frontiercs_2
+    name: FrontierCS 2 (FCI)
+    aliases: ["FrontierCS 2 (FCI)", "FrontierCS 2"]
+    domain: coding_agent
+    url: https://frontier-cs.org/#leaderboard
+    caveat: >-
+      Computer science benchmark reported in Table 2 and Appendix B of the
+      MiniMax-M4 technical report. Metric definition and score comparability
+      have not yet been curated in benchmark_scores.yml.
+
+  - id: frontierrsi
+    name: FrontierRSI
+    aliases: ["FrontierRSI", "FrontierRSI v1.1"]
+    domain: science
+    url: https://frontier-rsi.org/#leaderboard
+    caveat: >-
+      Research and systems engineering benchmark reported in Table 2 and
+      Appendix B of the MiniMax-M4 technical report (v1.1). Metric definition
+      and score comparability have not yet been curated in
+      benchmark_scores.yml.
+
+  - id: rsi_infra_bench
+    name: RSI-Infra Bench
+    aliases: ["RSI-Infra Bench"]
+    domain: coding_agent
+    url: https://ai4ai-for-anything.github.io
+    caveat: >-
+      Research and systems infrastructure benchmark reported in Table 2 and
+      Appendix B of the MiniMax-M4 technical report. Metric definition and
+      score comparability have not yet been curated in benchmark_scores.yml.
+
+  - id: agent_arena
+    name: Agent Arena
+    aliases: ["Agent Arena"]
+    domain: agentic
+    url: https://arena.ai/leaderboard/agent
+    caveat: >-
+      Human-preference agent leaderboard reported in Table 2 and Appendix B
+      of the MiniMax-M4 technical report (overall Agent Arena Index as of
+      December 3, 2026). Elo-style leaderboard ratings shift with snapshot
+      and match pool.
+
+  - id: gdpx
+    name: GDPx
+    aliases: ["GDPx", "GDPx v1.0"]
+    domain: professional
+    creator: "SemiAnalysis"
+    url: https://gdpx.semianalysis.com/
+    caveat: >-
+      SemiAnalysis benchmark reported in Table 2 and Appendix B of the
+      MiniMax-M4 technical report (v1.0, evaluated and provided by
+      SemiAnalysis). Metric definition and score comparability have not yet
+      been curated in benchmark_scores.yml.
+
+  - id: analog_design_bench
+    name: Analog Design Bench
+    aliases: ["Analog Design Bench"]
+    domain: science
+    caveat: >-
+      Analog circuit engineering benchmark reported in Table 2 and Appendix B
+      of the MiniMax-M4 technical report. Evaluation runs per task and harness
+      differ between internal runs and official leaderboard entries.
+
+  - id: razavi_bench
+    name: Razavi-Bench
+    aliases: ["Razavi-Bench"]
+    domain: science
+    caveat: >-
+      Analog circuit engineering benchmark reported in Table 2 and Appendix B
+      of the MiniMax-M4 technical report. Metric definition and score
+      comparability have not yet been curated in benchmark_scores.yml.
+
+  - id: yc_bench
+    name: YC-Bench
+    aliases: ["YC-Bench", "YC-Bench (Net Worth, USD)"]
+    domain: professional
+    caveat: >-
+      Business simulation benchmark reported in Table 2 and Appendix B of the
+      MiniMax-M4 technical report (mean net worth in USD across seeds 1-3).
+      Metric definition and score comparability have not yet been curated in
+      benchmark_scores.yml.
 
   - id: blueprint_bench_2
     name: Blueprint-Bench 2
@@ -3137,6 +3323,37 @@ benchmarks:
       Score is 0 to 100, and a scene that fails to load or rebuild scores
       zero. Each agent runs in its own native harness, so a score mixes model
       and harness.
+
+  # Requested in #1779. Facts read on 2026-12-25 from arXiv 2603.04356v1
+  # (submitted 2026-03-04, ICLR 2026), Sections 3.4.2 and 4.1 and Appendix
+  # G.2 of the PDF, and from https://robocasa.ai/leaderboard.html and the
+  # robocasa.ai updates list (v1.0 code release 2026-02-18, v1.0.1 horizon
+  # change 2026-05-12). Kept apart from `robocasa`, the 2024 paper's 100-task
+  # set, because the task set differs.
+  - id: robocasa365
+    name: RoboCasa365
+    aliases:
+      - RoboCasa365
+      - RoboCasa 365
+      - "RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots"
+    domain: robotics
+    url: https://arxiv.org/abs/2603.04356
+    released: 2026-03-04
+    caveat: >-
+      365 simulated kitchen tasks in 2,500 kitchens. The leaderboard scores 50
+      target tasks in three splits: Atomic-Seen (18), Composite-Seen (16) and
+      Composite-Unseen (16, held out from pretraining and meant to be
+      zero-shot). Overall is the task-weighted mean of the splits, so it hides
+      the gap between seen and unseen tasks. Version 1.0.1 lengthened every
+      task horizon 1.5x, and the leaderboard's Diffusion Policy, π0 and π0.5
+      rows are still 1.0.0 runs. Agentic entries, where a language model
+      writes robot code or plans over a learned policy, share the ranking with
+      trained policies but use more at test time, and some carry fixed task
+      notes for seen tasks across episodes (while upstream submission JSON notes
+      can lag behind leaderboard updates, as in robocasa-benchmark/leaderboard#39).
+      The paper runs 30 trials per task; leaderboard entries state 20 to
+      50 episodes or nothing. Check release, split, episode count and harness
+      before comparing two numbers.
 
   # Requested in #1503, which had no source link. Facts from the paper,
   # arXiv 2611.32233, "RoboClock: A Unified Benchmark for Time-Aware Robotic
@@ -12464,6 +12681,54 @@ model_cards:
     retrieved_at: 2026-12-23
     source_urls: ["https://deepmind.google/models/model-cards/gemini-4-neon/", "https://deepmind.google/models/evals-methodology/gemini-4-neon/"]
     benchmarks: [aa_intelligence_index, vals_index, cursor_bench, terminal_bench, frontiercode, swe_sweep, automationbench, agents_last_exam, riemannbench, terminal_bench_science, hle, mka, chartography, lvbench, graphwalks, cwe_bench, sec_bench_pro, webexploitbench]
+
+  # Issue #1822: Moonshot Kimi K3.2 Flash quickstart (retrieved 2026-12-27).
+  # The page does not expose an explicit publication date, so `published` is left
+  # unset and the five numeric scores on the page are deferred until a dated
+  # primary source establishes when they were reported.
+  - id: moonshot_kimi_k3_2_flash_quickstart
+    organization: Moonshot AI
+    model: Kimi K3.2 Flash
+    document_type: release_post
+    url: https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md
+    retrieved_at: 2026-12-27
+    benchmarks: [apex_agents, automationbench, gdp_pdf, swe_sweep, kimi_coding_bench_3_3b, kimi_finance_bench_research, gpqa_diamond, mmmu_pro, osworld]
+
+  # Issue #1822: Google Gemini Helium model card and linked evaluation methodology PDF.
+  - id: google_gemini_helium_model_card
+    organization: Google
+    model: Gemini Helium
+    document_type: model_card
+    published: 2026-12-18
+    url: https://deepmind.google/models/model-cards/gemini-helium/
+    source_urls:
+      - https://deepmind.google/models/model-cards/gemini-helium/
+      - https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf
+    retrieved_at: 2026-12-27
+    benchmarks: [aa_intelligence_index, swe_sweep, terminal_bench, agents_last_exam, automationbench, mka, video_mme, graphwalks, terminal_bench_science, hle]
+
+  # Issue #1822: Prime Intellect INTELLECT-4 release post.
+  - id: prime_intellect_intellect_4_release
+    organization: Prime Intellect
+    model: INTELLECT-4
+    document_type: release_post
+    published: 2026-12-18
+    url: https://www.primeintellect.ai/blog/intellect-4
+    retrieved_at: 2026-12-27
+    benchmarks: [deepswe, swe_sweep, programbench, terminal_bench, automationbench, pi_automationbench, enterpriseops_gym, apex_agents, gdp_pdf, pi_officeqa_v2, hle, runescapebench, futuresim, gamedevbench]
+
+  # Issue #1822: MiniMax-M4 technical report (arXiv:2612.11484v1).
+  # FrontierCode-AA 2.0 (33.0 in Table 2) is evaluated by Artificial Analysis
+  # using Stirrup (Appendix B), so it is linked here under its own benchmark id
+  # (`frontiercode_aa_2_0`) rather than logged as a MiniMax self-run.
+  - id: minimax_m4_technical_report
+    organization: MiniMax
+    model: MiniMax M4
+    document_type: technical_report
+    published: 2026-12-07
+    url: https://arxiv.org/abs/2612.11484
+    retrieved_at: 2026-12-27
+    benchmarks: [frontiercode_aa_2_0, terminal_bench, swe_marathon, swe_sweep, frontierswe, programbench, nl2repo, vibe_code_bench, code_plus_plus_minimax, code_arena, design_arena, pmpp_hard, terminal_bench_science, frontiercs_2, frontierrsi, posttrainbench, rsi_infra_bench, agent_arena, vals_index, gdpx, osworld, analog_design_bench, razavi_bench, finance_agent, vals_finance_index, frontier_finance, bankertoolbench, excel_modeling_benchmark, tax_agent_bench, yc_bench]
   - id: issen_eot_v1_3_model_card
     organization: ISSEN
     model: "ISSEN-EOT v1.3"
