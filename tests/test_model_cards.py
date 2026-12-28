@@ -1311,7 +1311,15 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
         "deepseek_v4": ["deepseek_v4_model_card", "deepseek_v4_technical_report"],
         "openai_gpt_5_6": ["openai_gpt_5_6_release", "openai_gpt_5_6_system_card"],
         "zai_glm_5": ["zai_glm_5_model_card", "zai_glm_5_paper"],
-        # Imported launches split into their post and system card (#1698).
+        # Imported launches split into their post and second document (#1698).
+        "jw_anthropic_claude_fable_5_1_claude_mythos_5_1": [
+            "anthropic_claude_fable_5_1_mythos_5_1_system_card",
+            "jw_anthropic_claude_fable_5_1_claude_mythos_5_1",
+        ],
+        "jw_anthropic_claude_haiku_5_5": [
+            "anthropic_claude_haiku_5_5_system_card",
+            "jw_anthropic_claude_haiku_5_5",
+        ],
         "jw_anthropic_claude_opus_4_6": [
             "anthropic_claude_opus_4_6_system_card",
             "jw_anthropic_claude_opus_4_6",
@@ -1324,24 +1332,24 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
             "anthropic_claude_opus_4_8_system_card",
             "jw_anthropic_claude_opus_4_8",
         ],
-        "jw_anthropic_claude_sonnet_5": [
-            "anthropic_claude_sonnet_5_system_card",
-            "jw_anthropic_claude_sonnet_5",
-        ],
-        "jw_anthropic_claude_fable_5_1_claude_mythos_5_1": [
-            "anthropic_claude_fable_5_1_mythos_5_1_system_card",
-            "jw_anthropic_claude_fable_5_1_claude_mythos_5_1",
-        ],
         "jw_anthropic_claude_opus_5_5": [
             "anthropic_claude_opus_5_5_system_card",
             "jw_anthropic_claude_opus_5_5",
+        ],
+        "jw_anthropic_claude_sonnet_5": [
+            "anthropic_claude_sonnet_5_system_card",
+            "jw_anthropic_claude_sonnet_5",
         ],
         "jw_anthropic_claude_sonnet_5_5": [
             "anthropic_claude_sonnet_5_5_system_card",
             "jw_anthropic_claude_sonnet_5_5",
         ],
-        "jw_anthropic_claude_haiku_5_5": [
-            "anthropic_claude_haiku_5_5_system_card",
-            "jw_anthropic_claude_haiku_5_5",
+        "jw_thinking_machines_lab_inkling": [
+            "jw_thinking_machines_lab_inkling",
+            "thinking_machines_inkling_model_card",
+        ],
+        "jw_thinking_machines_lab_inkling_2_small": [
+            "jw_thinking_machines_lab_inkling_2_small",
+            "thinking_machines_inkling_2_small_model_card",
         ],
     }

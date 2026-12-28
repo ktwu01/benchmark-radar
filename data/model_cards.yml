@@ -12124,6 +12124,7 @@ model_cards:
   - id: jw_thinking_machines_lab_inkling
     organization: "Thinking Machines Lab"
     model: "Inkling"
+    release_id: jw_thinking_machines_lab_inkling
     document_type: release_post
     published: 2026-07-15
     url: "https://thinkingmachines.ai/news/introducing-inkling/"
@@ -12132,7 +12133,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://thinkingmachines.ai/news/introducing-inkling/", "https://thinkingmachines.ai/model-card/inkling/", "https://huggingface.co/thinkingmachines/Inkling"]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its model
+    # card together. The post's tables are text and name every benchmark here; the
+    # card is thinking_machines_inkling_model_card.
     benchmarks: [hle, aime, gpqa_diamond, swe_bench_verified, swe_bench_pro, terminal_bench, gdpval, mcp_atlas, tau3_bench, toolathlon_verified, browsecomp, simpleqa, aa_omniscience, ifbench, global_mmlu, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, fortress, strongreject, design_arena, forecastbench, prophet_arena]
+
+  - id: thinking_machines_inkling_model_card
+    organization: "Thinking Machines Lab"
+    model: "Inkling"
+    release_id: jw_thinking_machines_lab_inkling
+    document_type: model_card
+    published: 2026-07-15
+    url: "https://thinkingmachines.ai/model-card/inkling/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): section 5 (Evaluations) names each benchmark (HLE for
+    # Humanity's Last Exam, Audio MC for Audio MultiChallenge); dated by its release date.
+    benchmarks: [hle, aime, gpqa_diamond, swe_bench_verified, swe_bench_pro, terminal_bench, gdpval, mcp_atlas, tau3_bench, toolathlon_verified, browsecomp, simpleqa, aa_omniscience, ifbench, global_mmlu, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, fortress, strongreject]
 
   - id: jw_google_gemini_3_5_flash_lite
     organization: "Google"
@@ -12760,6 +12776,7 @@ model_cards:
   - id: jw_thinking_machines_lab_inkling_2_small
     organization: "Thinking Machines Lab"
     model: "Inkling 2 Small"
+    release_id: jw_thinking_machines_lab_inkling_2_small
     document_type: release_post
     published: 2026-11-05
     url: "https://thinkingmachines.ai/news/inkling-2-small/"
@@ -12768,7 +12785,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://thinkingmachines.ai/news/inkling-2-small/", "https://thinkingmachines.ai/model-card/inkling-2-small/"]
-    benchmarks: [aa_intelligence_index, vals_index, frontiercode, deepswe, terminal_bench_science, terminal_bench, vibe_code_bench, sudo_l7, swe_marathon, swe_bench_multilingual, swe_bench_multimodal, swe_bench_pro, swe_bench_verified, posttrainbench, pmpp_hard, biomysterybench, browsecomp, deepsearchqa, mcp_atlas, aa_briefcase, gdpval, jobbench, automationbench, enterpriseops_gym, enterprisebench_corecraft, tau3_bench, finance_agent, excel_modeling_benchmark, tax_agent_bench, dayjob, apex_accounting, diligence_bench, harvey_lab, legal_research_bench, vals_legal_index, vals_finance_index, design_arena, code_arena, aa_3d, code2video_aa, perceptionbench, screenspot_pro, humanity_s_sixth_sense, babyvision, gdp_pdf, mmmu_pro, charxiv_reasoning, chartography, mathvision, sage, critpt, hle, gpqa_diamond, matharena_apex_2025, hmmt, aa_lcr, longbench, aa_omniscience, complexconstraints, distressbench, fortress, strongreject, cyberbench, patcheval, honeybench_v0_2_alpha]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its model
+    # card together. Kept here: what the post's text tables and source list name. The
+    # card is thinking_machines_inkling_2_small_model_card. Neither document names
+    # SWE-bench Verified on 2026-12-27; it stays here as the import recorded it.
+    benchmarks: [aa_intelligence_index, vals_index, frontiercode, deepswe, terminal_bench_science, terminal_bench, vibe_code_bench, sudo_l7, swe_marathon, swe_bench_multimodal, swe_bench_pro, swe_bench_verified, posttrainbench, pmpp_hard, biomysterybench, browsecomp, deepsearchqa, mcp_atlas, aa_briefcase, gdpval, jobbench, automationbench, enterpriseops_gym, enterprisebench_corecraft, tau3_bench, finance_agent, excel_modeling_benchmark, tax_agent_bench, dayjob, apex_accounting, diligence_bench, harvey_lab, legal_research_bench, vals_legal_index, vals_finance_index, design_arena, code_arena, aa_3d, code2video_aa, perceptionbench, screenspot_pro, humanity_s_sixth_sense, babyvision, gdp_pdf, mmmu_pro, charxiv_reasoning, chartography, sage, critpt, hle, aa_lcr, longbench, aa_omniscience, complexconstraints, distressbench, fortress, strongreject, cyberbench, patcheval, honeybench_v0_2_alpha]
+
+  - id: thinking_machines_inkling_2_small_model_card
+    organization: "Thinking Machines Lab"
+    model: "Inkling 2 Small"
+    release_id: jw_thinking_machines_lab_inkling_2_small
+    document_type: model_card
+    published: 2026-11-05
+    url: "https://thinkingmachines.ai/model-card/inkling-2-small/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the evaluation tables name each benchmark (AA Index for the
+    # AA Intelligence Index, Apex 2025 for MathArena Apex); dated by its release date.
+    benchmarks: [aa_intelligence_index, vals_index, frontiercode, deepswe, terminal_bench_science, terminal_bench, vibe_code_bench, sudo_l7, swe_marathon, swe_bench_multilingual, swe_bench_multimodal, swe_bench_pro, posttrainbench, pmpp_hard, biomysterybench, browsecomp, deepsearchqa, mcp_atlas, aa_briefcase, gdpval, jobbench, automationbench, enterpriseops_gym, enterprisebench_corecraft, tau3_bench, finance_agent, excel_modeling_benchmark, tax_agent_bench, dayjob, apex_accounting, diligence_bench, harvey_lab, legal_research_bench, design_arena, code_arena, aa_3d, code2video_aa, perceptionbench, screenspot_pro, humanity_s_sixth_sense, babyvision, gdp_pdf, mmmu_pro, charxiv_reasoning, chartography, mathvision, sage, critpt, hle, gpqa_diamond, matharena_apex_2025, hmmt, aa_lcr, longbench, aa_omniscience, complexconstraints, distressbench, fortress, strongreject, cyberbench, patcheval, honeybench_v0_2_alpha]
 
   - id: jw_anthropic_claude_fable_5_2_claude_mythos_5_2
     organization: "Anthropic"
