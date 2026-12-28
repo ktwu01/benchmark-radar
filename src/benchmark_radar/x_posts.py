@@ -1657,8 +1657,8 @@ def _collect_free_or_brave_fxtwitter(
                 deferred_unhydrated_ids.append(sid)
         if deferred_unhydrated_ids:
             extra_health["deferred_status_ids"] = list(deferred_unhydrated_ids)
-        preview_ids = ", ".join(deferred_unhydrated_ids[:10])
-        suffix = f" (ids: {preview_ids})" if preview_ids else ""
+        all_ids = ", ".join(deferred_unhydrated_ids)
+        suffix = f" (ids: {all_ids})" if all_ids else ""
         warnings.append(
             f"Hydration budget ({len(to_hydrate)}) reached across {len(ordered_items)} candidate "
             f"X links: {deferred_fallback} retained via search metadata, "
@@ -1667,8 +1667,8 @@ def _collect_free_or_brave_fxtwitter(
     if hydration_errors:
         if unrecovered_error_ids:
             extra_health["unrecovered_status_ids"] = list(unrecovered_error_ids)
-        preview_err = ", ".join(unrecovered_error_ids[:10])
-        err_suffix = f" [unrecovered ids: {preview_err}]" if preview_err else ""
+        all_err_ids = ", ".join(unrecovered_error_ids)
+        err_suffix = f" [unrecovered ids: {all_err_ids}]" if all_err_ids else ""
         warnings.append(
             f"FxTwitter hydration failed on {hydration_errors} status(es)"
             + (f" ({fallback_kept} recovered from search metadata)" if fallback_kept else "")

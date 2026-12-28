@@ -851,4 +851,7 @@ def test_brave_full_lookback_pagination_and_complete_deferred_ids():
     assert "offset=2" in (health["error"] or "")
     assert len(obs) == 1
     assert len(health["deferred_status_ids"]) == 11
-    assert set(health["deferred_status_ids"]) == {f"800{i:02d}" for i in range(2, 13)}
+    expected_deferred = {f"800{i:02d}" for i in range(2, 13)}
+    assert set(health["deferred_status_ids"]) == expected_deferred
+    for sid in expected_deferred:
+        assert sid in (health["error"] or "")
