@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
+from .catalog_authors import ARXIV_ABS
 from .citation import ARXIV_ID, BIBTEX_KEY, bibtex_citation, required_citations
 from .related_work_render import (
     latex_escape,
@@ -160,6 +161,13 @@ def _catalog_entry(service: QueryService, result: dict[str, Any]) -> dict[str, A
     paper_url = next(
         (u for a, u in zip(artifacts, urls, strict=True) if a.get("kind") == "paper"), None
     )
+    reference = record.get("authors_reference") or {}
+    cited = ARXIV_ABS.fullmatch(paper_url or "")
+    credited = ARXIV_ABS.fullmatch(reference.get("source_url") or "")
+    authors = []
+    if cited and credited and cited[1] == credited[1] == arxiv_id:
+        if reference.get("source_key") == record["key"]:
+            authors = [tex_name_to_unicode(name) for name in record.get("authors") or []]
     openness = result.get("openness")
     if isinstance(openness, dict):
         openness = openness.get("status")
@@ -167,7 +175,7 @@ def _catalog_entry(service: QueryService, result: dict[str, Any]) -> dict[str, A
         "kind": "catalog",
         "key": result["key"],
         "name": result["name"],
-        "authors": [],
+        "authors": authors,
         "url": paper_url or (urls[0] if urls else result.get("source_url")),
         "arxiv_id": arxiv_id,
         "year": _year(result, arxiv_id),
