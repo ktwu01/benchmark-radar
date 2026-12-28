@@ -10188,6 +10188,28 @@ benchmarks:
       repository was created. Not yet curated: score comparability has not been checked;
       no scores are recorded.
 
+  # #1821. The date is the "Archive · December 26, 2026" study in the test's
+  # technical report at 9544795, the first published selection and scores.
+  - id: ai_intelligence_test
+    name: AI Intelligence Test
+    aliases: ["AI Intelligence Test", "AI Model Tester chess test"]
+    domain: reasoning
+    creator: AI Model Tester
+    url: https://github.com/qikeng2/ai-model-tester/tree/9544795bfc34bbfc6ef327bf4c895554d3697d18/docs/ai-intelligence-test
+    released: 2026-12-26
+    caveat: >-
+      An interactive chess-puzzle test adapted from ChessBench v2 (Lichess
+      positions, vorahardik7/chess-bench): eight boards go in one prompt, and a
+      two-move puzzle counts only when both moves match the solution. Its board
+      set changed on 2026-12-28 from 44 positions in four archive levels to 67
+      in four new levels, and the report says to compare scores only on the same
+      boards. Its reference results mix ChessBench's own one-puzzle-per-request
+      runs with the author's batched and rechecked local runs, which the report
+      says cannot isolate the model, so a result needs its board set and
+      procedure. MIT-licensed. No scores are recorded: the ChessBench-derived
+      rows were run by ChessBench, not by this test's publisher, and a
+      benchmark_publisher_run row cannot credit that.
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
