@@ -26,6 +26,8 @@ SOURCE_LABELS = {
     "aider": "Aider",
     "mteb": "MTEB",
     "harbor_hub": "Harbor Hub",
+    "evalscope": "EvalScope",
+    "huggingface_bench": "Hugging Face Hub",
 }
 
 _ARTIFACT_ORIGINS = {"arxiv": "arXiv", "github": "GitHub", "huggingface": "Hugging Face"}

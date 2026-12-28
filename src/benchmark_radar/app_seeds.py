@@ -613,14 +613,23 @@ def _benchmark_date(
 ) -> tuple[str | None, str | None]:
     """Mirror skyline.js: release, score publication, then a labelled score-date proxy."""
 
-    def valid(value: Any) -> bool:
-        try:
-            return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
-        except ValueError:
+    def valid(value: Any, *, allow_month: bool = False) -> bool:
+        if not isinstance(value, str):
             return False
+        try:
+            if date.fromisoformat(value).isoformat() == value:
+                return True
+        except ValueError:
+            pass
+        if allow_month and len(value) == 7 and value[4] == "-":
+            try:
+                return date.fromisoformat(f"{value}-01").isoformat()[:7] == value
+            except ValueError:
+                return False
+        return False
 
     for released in [(entry or {}).get("released"), record.get("released")]:
-        if valid(released):
+        if valid(released, allow_month=True):
             return released, "Released"
     reports = [record.get("first_reported_at"), record.get("first_score_reported_at")]
     reports += [
@@ -660,6 +669,7 @@ def _catalog_score_rows(catalog_index: list[dict[str, Any]]) -> list[dict[str, A
             "source_label": record_source_label(record),
             "summary": _browser_score_summary(record),
             "date": _benchmark_date(record),
+            "audit_count": int(record.get("audit_count") or 0),
         }
         for record in catalog_index
     ]
@@ -708,6 +718,10 @@ def _score_browser_seed(
         facts = f"{label} · {date_label}"
         if not _has_reported_score(row):
             facts += " · No score reported"
+        # Cited third-party findings, as the renderer shows them (#1547).
+        if row["audit_count"]:
+            noun = "independent audit" if row["audit_count"] == 1 else "independent audits"
+            facts += f" · {row['audit_count']:,} {noun}"
         pressed = "true" if index == 0 else "false"
         # The button opens the benchmark's saturation chart here; the link
         # beside it is the benchmark's own page, which a crawler or a reader
@@ -825,7 +839,13 @@ _MEDIUM_MONTHS = (
 def _medium_date(value: str) -> str:
     """Match formatDate(value, {dateStyle: "medium"}) for the en locale."""
     try:
-        year, month, day = (int(part) for part in value.split("-")[:3])
+        parts = value.split("-")
+        if len(parts) == 2 and len(parts[0]) == 4 and len(parts[1]) == 2:
+            year, month = int(parts[0]), int(parts[1])
+            if 1 <= month <= 12:
+                return f"{_MEDIUM_MONTHS[month - 1]} {year}"
+            return "Unknown"
+        year, month, day = (int(part) for part in parts[:3])
         return f"{_MEDIUM_MONTHS[month - 1]} {day}, {year}"
     except (AttributeError, IndexError, ValueError):
         return "Unknown"
@@ -1070,6 +1090,9 @@ def _library_seed(
         if record.get("institutions"):
             facts.append(" · ".join(str(name) for name in record["institutions"][:3]))
         facts.append(record_source_label(record))
+        # Cited third-party findings, linked to where the page lists them, in the
+        # place libraryRow() puts them (#1547).
+        audit_at = len(facts)
         # The same artifact and star facts the live row shows.
         facts.extend(
             label
@@ -1087,6 +1110,15 @@ def _library_seed(
                 f"★ {signals['github_stars']:,} GitHub"
                 + (f" · {_signed(gain)} in 30 days" if gain is not None else "")
             )
+        pieces = [esc(fact) for fact in facts]
+        audits = int(record.get("audit_count") or 0)
+        if audits:
+            noun = "independent audit" if audits == 1 else "independent audits"
+            pieces.insert(
+                audit_at,
+                f'<a class="library-audits" href="/benchmarks/{esc(record["slug"])}/#audits">'
+                f"{audits:,} {noun}</a>",
+            )
         description = (
             f'<p class="library-row-description">{esc(record["description"])}</p>'
             if record.get("description")
@@ -1096,7 +1128,7 @@ def _library_seed(
             '<article class="library-row"><div class="library-row-body">'
             f'<a class="library-row-name" href="/benchmarks/{esc(record["slug"])}/">'
             f"{esc(record['name'])}</a>{description}"
-            f'<p class="library-row-facts">{" · ".join(esc(fact) for fact in facts)}</p>'
+            f'<p class="library-row-facts">{" · ".join(pieces)}</p>'
             "</div></article>"
         )
     return {
@@ -1563,6 +1595,10 @@ def _direction_trends_seed(
             "add up to a total.",
             "Undated counts every record in the direction that has no release date, whatever "
             "the window.",
+            f"{model['month_only']:,} records dated only to a month overlap this period; each "
+            "counts only in a window that holds its whole month and in no weekly bar."
+            if model["month_only"]
+            else "",
             ""
             if model["comparable"]
             else "No comparison: the previous 30 days start before the discovery stream "

@@ -826,3 +826,33 @@ const ordinaryMarks = ordinary.children.filter(node => node.attrs['data-frontier
 assert.equal(ordinaryMarks.length,2);
 assert.deepEqual(ordinaryMarks.map(node=>node.children.find(child=>child.tag==='circle').attrs.cx),[68,500]);
 assert(!ordinary.children.some(node=>node.attrs.class==='score-tie-guide'));
+
+// Month-precision release dates (PR #1813): date filters compare month bounds
+// rather than collapsing YYYY-MM to day 1, and scoreRankingRows includes 2024-01.
+{
+  const makeRecord = (slug, released) => ({
+    key: `llm-stats:${slug}`, slug, name: slug, source: 'llm_stats', released,
+    categories: ['coding'], metric: 'accuracy', unit: 'percent', direction: 'higher_is_better',
+    score_summary: { display_max: 60, raw_max: 60, numeric_count: 1, model_count: 2, scale_verified: true },
+    evidence_summary: { document_count: 1, model_count: 2 },
+  });
+  const records = [
+    makeRecord('may-month', '2026-05'),
+    makeRecord('apr-month', '2026-04'),
+    makeRecord('jan-2024-month', '2024-01'),
+    makeRecord('dec-2023-month', '2023-12'),
+  ];
+  const mayOverlap = buildSkylineModel(records, 100, null, 'models', { from: '2026-05-15', to: '2026-05-31' });
+  assert.deepEqual(mayOverlap.visible.map((r) => r.id), ['may-month']);
+  const aprOverlap = buildSkylineModel(records, 100, null, 'models', { from: '2026-04-02', to: '2026-04-30' });
+  assert.deepEqual(aprOverlap.visible.map((r) => r.id), ['apr-month']);
+  const juneOnly = buildSkylineModel(records, 100, null, 'models', { from: '2026-06-01', to: '2026-06-30' });
+  assert.deepEqual(juneOnly.visible.map((r) => r.id), []);
+
+  const prevIndex = state.benchmarkIndex;
+  state.benchmarkIndex = records;
+  const rankedIds = scores.scoreRankingRows().map((r) => r.id);
+  state.benchmarkIndex = prevIndex;
+  assert(rankedIds.includes('jan-2024-month'), '2024-01 month-only release must pass 2024-01-01 cutoff');
+  assert(!rankedIds.includes('dec-2023-month'), '2023-12 month-only release must stay before 2024-01-01');
+}

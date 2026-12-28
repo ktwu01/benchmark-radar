@@ -1,15 +1,9 @@
 name: Post daily Chinese briefing to X
 
-# Post the day's briefing to X in Chinese at 11:00 AM Beijing time.
-#
-# 03:00 UTC is 11:00 in Beijing every day of the year (China has no daylight
-# saving), which is 22:00 EST / 23:00 EDT the previous US evening. The day's
-# 05:00 UTC radar run has not happened yet at 03:00 UTC, so the script posts
-# the latest committed snapshot and dates the post by that snapshot. A day
-# without a Chinese briefing is skipped, not posted in English (#1538).
+# Post the latest Chinese briefing to X manually via workflow_dispatch
+# (scheduled runs disabled). A day without a Chinese briefing is skipped, not
+# posted in English (#1538).
 on:
-  schedule:
-    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

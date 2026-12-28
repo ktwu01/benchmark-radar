@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1228,
+  "model_count": 1232,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 471
+    "model_reports": 475
   },
   "multiple_sources": 182,
   "organizations": [
@@ -1145,7 +1145,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 9
+        "model_reports": 11
       }
     },
     {
@@ -1224,7 +1224,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 24
+        "model_reports": 26
       }
     },
     {
@@ -1460,7 +1460,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 132
+        "model_reports": 150
       }
     },
     {
@@ -1472,6 +1472,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "anthropic-claude-opus-5-6",
+      "model": "Claude Opus 5.6",
+      "organization": "Anthropic",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -1657,7 +1668,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 29
+        "model_reports": 31
       }
     },
     {
@@ -2860,7 +2871,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 49
+        "model_reports": 51
       }
     },
     {
@@ -4178,7 +4189,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 7
+        "model_reports": 9
       }
     },
     {
@@ -4189,7 +4200,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 6
+        "model_reports": 8
       }
     },
     {
@@ -4200,7 +4211,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 7
+        "model_reports": 27
       }
     },
     {
@@ -4223,6 +4234,17 @@
       ],
       "source_counts": {
         "llm_stats": 10
+      }
+    },
+    {
+      "key": "google-gemini-helium",
+      "model": "Gemini Helium",
+      "organization": "Google",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -6428,7 +6450,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 13
+        "model_reports": 15
       }
     },
     {
@@ -6453,6 +6475,17 @@
       "source_counts": {
         "llm_stats": 35,
         "model_reports": 72
+      }
+    },
+    {
+      "key": "minimax-minimax-m4",
+      "model": "MiniMax M4",
+      "organization": "MiniMax",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -7430,7 +7463,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 15
+        "model_reports": 17
       }
     },
     {
@@ -7938,7 +7971,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 3
       }
     },
     {
@@ -9545,7 +9578,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 44
+        "model_reports": 46
       }
     },
     {
@@ -9567,7 +9600,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 8
+        "model_reports": 10
       }
     },
     {
@@ -9589,7 +9622,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 10
+        "model_reports": 12
       }
     },
     {
@@ -9611,7 +9644,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 6
+        "model_reports": 24
       }
     },
     {
@@ -9623,6 +9656,17 @@
       ],
       "source_counts": {
         "model_reports": 4
+      }
+    },
+    {
+      "key": "openai-gpt-6-3-astra",
+      "model": "GPT-6.3 Astra",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -9677,7 +9721,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 57
+        "model_reports": 59
       }
     },
     {
@@ -11117,7 +11161,7 @@
       ],
       "source_counts": {
         "llm_stats": 25,
-        "model_reports": 4
+        "model_reports": 12
       }
     },
     {
@@ -12389,7 +12433,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 5
+        "model_reports": 7
       }
     },
     {
@@ -13197,7 +13241,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 17
+        "model_reports": 19
       }
     },
     {
@@ -13893,7 +13937,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 13
+        "model_reports": 15
       }
     },
     {
@@ -13904,7 +13948,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 68
+        "model_reports": 72
       }
     },
     {
