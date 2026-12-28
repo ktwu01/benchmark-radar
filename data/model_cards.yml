@@ -11794,6 +11794,7 @@ model_cards:
   - id: jw_openai_gpt_5_4_gpt_5_4_pro
     organization: "OpenAI"
     model: "GPT-5.4 / GPT-5.4 Pro"
+    release_id: jw_openai_gpt_5_4_gpt_5_4_pro
     document_type: release_post
     published: 2026-03-05
     url: "https://openai.com/index/introducing-gpt-5-4/"
@@ -11802,7 +11803,26 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://openai.com/index/introducing-gpt-5-4/", "https://deploymentsafety.openai.com/gpt-5-4-thinking/gpt-5-4-thinking.pdf"]
-    benchmarks: [gdpval, swe_bench_pro, osworld, tool_decathlon, browsecomp, webarena, online_mind2web, mmmu_pro, omnidocbench, investment_banking_modeling_tasks, biglaw_bench, finance_agent, office_qa_pro, terminal_bench, mcp_atlas, tau2_bench, frontierscience, frontiermath, gpqa_diamond, hle, graphwalks, mrcr, arc_agi, arc_agi_2, healthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, capture_the_flag_challenges, cvebench, cyber_range, irregular_atomic_challenges, cyscenariobench, monorepo_bench, mle_bench, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control]
+    # Split 2026-12-27 (#1698): the import read the post and the GPT-5.4 Thinking system
+    # card together.
+    # Kept here: what the post shows as text, default charts, customer quotes and every tab
+    # of its own Evaluations table (the tab contents are in the page).
+    # BigLaw Bench is in the default Harvey quote. The card is openai_gpt_5_4_thinking_system_card.
+    benchmarks: [gdpval, swe_bench_pro, osworld, tool_decathlon, browsecomp, webarena, online_mind2web, mmmu_pro, omnidocbench, investment_banking_modeling_tasks, biglaw_bench, finance_agent, office_qa_pro, terminal_bench, mcp_atlas, tau2_bench, frontierscience, frontiermath, gpqa_diamond, hle, graphwalks, mrcr, arc_agi, arc_agi_2, cot_control]
+
+  - id: openai_gpt_5_4_thinking_system_card
+    organization: "OpenAI"
+    model: "GPT-5.4 / GPT-5.4 Pro"
+    release_id: jw_openai_gpt_5_4_gpt_5_4_pro
+    document_type: system_card
+    published: 2026-03-05
+    url: "https://deploymentsafety.openai.com/gpt-5-4-thinking/gpt-5-4-thinking.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): kept here only where the card reports a result. Multi-select
+    # Multimodal Troubleshooting Virology (SecureBio) is SecureBio VCT and ProtocolQA Open-Ended is
+    # LAB-Bench; GPQA and HLE appear only as CoT-Control source datasets, TerminalBench
+    # only by name.
+    benchmarks: [healthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, capture_the_flag_challenges, cvebench, cyber_range, irregular_atomic_challenges, cyscenariobench, monorepo_bench, mle_bench, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control]
 
   - id: jw_xai_grok_4_20
     organization: "xAI"
@@ -11984,6 +12004,7 @@ model_cards:
   - id: jw_openai_gpt_5_5_gpt_5_5_pro
     organization: "OpenAI"
     model: "GPT-5.5 / GPT-5.5 Pro"
+    release_id: jw_openai_gpt_5_5_gpt_5_5_pro
     document_type: release_post
     published: 2026-04-23
     url: "https://openai.com/index/introducing-gpt-5-5/"
@@ -11992,7 +12013,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://openai.com/index/introducing-gpt-5-5/", "https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf"]
-    benchmarks: [terminal_bench, expert_swe, gdpval, osworld, tool_decathlon, browsecomp, frontiermath, cybergym, swe_bench_pro, finance_agent, investment_banking_modeling_tasks, office_qa_pro, mmmu_pro, mcp_atlas, tau2_bench, genebench, bixbench, gpqa_diamond, hle, capture_the_flag_challenges, graphwalks, mrcr, arc_agi, arc_agi_2, healthbench, healthbench_professional, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, cvebench, cyber_range, vulnlmp, irregular_atomic_challenges, cyscenariobench, uk_aisi_cyber_evaluations, monorepo_bench, mle_bench, internal_research_debugging_evaluation, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control, basharena]
+    # Split 2026-12-27 (#1698): the import read the post and the GPT-5.5 system card together.
+    # Kept here: what the post shows as text, default charts, customer quotes and every tab
+    # of its own Evaluations table (the tab contents are in the page).
+    # GPQA Diamond and HLE are in that table. The card is openai_gpt_5_5_system_card.
+    benchmarks: [terminal_bench, expert_swe, gdpval, osworld, tool_decathlon, browsecomp, frontiermath, cybergym, swe_bench_pro, finance_agent, investment_banking_modeling_tasks, office_qa_pro, mmmu_pro, mcp_atlas, tau2_bench, genebench, bixbench, gpqa_diamond, hle, capture_the_flag_challenges, graphwalks, mrcr, arc_agi, arc_agi_2]
+
+  - id: openai_gpt_5_5_system_card
+    organization: "OpenAI"
+    model: "GPT-5.5 / GPT-5.5 Pro"
+    release_id: jw_openai_gpt_5_5_gpt_5_5_pro
+    document_type: system_card
+    published: 2026-04-23
+    url: "https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): kept here only where the card reports a result (SecureBio VCT as
+    # Multimodal Troubleshooting Virology, LAB-Bench as ProtocolQA Open-Ended, BashArena as monitor
+    # recall). GPQA and HLE appear only as CoT-Control source datasets, TerminalBench only by name.
+    benchmarks: [capture_the_flag_challenges, healthbench, healthbench_professional, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, cvebench, cyber_range, vulnlmp, irregular_atomic_challenges, cyscenariobench, uk_aisi_cyber_evaluations, monorepo_bench, mle_bench, internal_research_debugging_evaluation, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control, basharena]
 
   - id: jw_thinking_machines_lab_tml_interaction_small
     organization: "Thinking Machines Lab"
@@ -12502,6 +12540,7 @@ model_cards:
   - id: jw_openai_gpt_6_astra
     organization: "OpenAI"
     model: "GPT-6 Astra"
+    release_id: jw_openai_gpt_6_astra
     document_type: release_post
     published: 2026-09-03
     url: "https://openai.com/index/gpt-6-astra/"
@@ -12510,8 +12549,25 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://openai.com/index/gpt-6-astra/", "https://deploymentsafety.openai.com/gpt-6-astra"]
-    benchmarks: [arc_agi_3, mrcr, computer_use_safety, exploitgym, hallucination_rate, internal_database_migration, internal_data_science_tasks, internal_design_tasks, medchembench, terminal_bench, agents_last_exam, terminal_bench_science, automationbench, screenspot_pro, frontiermath, healthbench_professional, aa_intelligence_index, healthbench, gray_swan_red_teaming_arenas, securebio_capability_tests, exploitbench, sre_bench, sandbox_bench, irregular_atomic_challenges, kernelgen_1p, nanogpt, posttrainbench, mle_bench, cot_control, browsecomp, deepswe, osworld]
+    # Split 2026-12-27 (#1698): the import read the post and the GPT-6 Astra system card together.
+    # Kept here: what the post shows as text, default charts, customer quotes and every tab
+    # of its own Evaluations table (the tab contents are in the page).
+    # The card is openai_gpt_6_astra_system_card.
+    benchmarks: [arc_agi_3, mrcr, computer_use_safety, exploitgym, hallucination_rate, internal_database_migration, internal_data_science_tasks, internal_design_tasks, medchembench, terminal_bench, agents_last_exam, terminal_bench_science, automationbench, screenspot_pro, frontiermath, healthbench_professional, aa_intelligence_index, exploitbench, sre_bench, browsecomp, deepswe, osworld]
     tracker_benchmarks: [arc_agi_3, mrcr, computer_use_safety, exploitgym, hallucination_rate, internal_database_migration, internal_data_science_tasks, internal_design_tasks, medchembench]
+
+  - id: openai_gpt_6_astra_system_card
+    organization: "OpenAI"
+    model: "GPT-6 Astra"
+    release_id: jw_openai_gpt_6_astra
+    document_type: system_card
+    published: 2026-09-03
+    url: "https://deploymentsafety.openai.com/gpt-6-astra"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the card's PDF: kept here only where the card reports a result
+    # for GPT-6 Astra (Irregular's Atomic Challenges in 10.1.2.6; the SecureBio tests in the bio
+    # section). Dated 2026-09-03; later revisions add the Sol/Luna and dots appendices.
+    benchmarks: [exploitgym, hallucination_rate, healthbench_professional, healthbench, gray_swan_red_teaming_arenas, securebio_capability_tests, exploitbench, sre_bench, sandbox_bench, irregular_atomic_challenges, kernelgen_1p, nanogpt, posttrainbench, mle_bench, cot_control]
 
   - id: jw_xai_grok_4_7
     organization: "xAI"
@@ -12547,6 +12603,13 @@ model_cards:
   - id: jw_openai_gpt_6_sol_luna
     organization: "OpenAI"
     model: "GPT-6 Sol / Luna"
+    # Not split (#1698), read 2026-12-27: the post names automationbench, deepswe,
+    # agents_last_exam, osworld, frontiercode and factual_error_rate. HealthBench and
+    # HealthBench Professional come from Appendix A (GPT-6 Sol, GPT-6 Luna, added
+    # 2026-09-22) of the GPT-6 Astra system card, which is openai_gpt_6_astra_system_card;
+    # the registry allows one record per document URL, so they stay here. Neither document
+    # names MentalHealthBench; GPT-6 Sol and Luna scores for it appear only as comparison
+    # columns in the GPT-6.1 Sol and GPT-6.1 Terra system cards.
     document_type: release_post
     published: 2026-09-22
     url: "https://openai.com/index/introducing-gpt-6-sol-and-luna/"

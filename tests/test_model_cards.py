@@ -1352,6 +1352,18 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
             "jw_nvidia_nemotron_3_ultra",
             "nvidia_nemotron_3_ultra_model_card",
         ],
+        "jw_openai_gpt_5_4_gpt_5_4_pro": [
+            "jw_openai_gpt_5_4_gpt_5_4_pro",
+            "openai_gpt_5_4_thinking_system_card",
+        ],
+        "jw_openai_gpt_5_5_gpt_5_5_pro": [
+            "jw_openai_gpt_5_5_gpt_5_5_pro",
+            "openai_gpt_5_5_system_card",
+        ],
+        "jw_openai_gpt_6_astra": [
+            "jw_openai_gpt_6_astra",
+            "openai_gpt_6_astra_system_card",
+        ],
         "jw_thinking_machines_lab_inkling": [
             "jw_thinking_machines_lab_inkling",
             "thinking_machines_inkling_model_card",
