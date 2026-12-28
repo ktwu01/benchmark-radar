@@ -410,6 +410,14 @@ def normalize_opencompass(
                 "released": ((row.get("hub_metadata") or {}).get("release_date") or None),
                 "modality": _modality(card),
                 "categories": _categories(card),
+                # The hub's label columns apart, because each means something
+                # different; benchmark_axes.py weighs them (#1815).
+                "source_metadata": {
+                    OPENCOMPASS_SOURCE: {
+                        field: [v.strip() for v in card.get(field, "").split("|") if v.strip()]
+                        for field in ("dimensions", "basic_tags", "card_tags")
+                    }
+                },
                 "languages": [item.get("value") for item in readme.get("languages") or []],
                 "version_reported": (
                     identity.get("version_reported") or readme.get("version_reported")

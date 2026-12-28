@@ -58,3 +58,36 @@ def test_priority_organization_registry_rejects_duplicate_or_invalid_tier(tmp_pa
 
     with pytest.raises(PriorityOrganizationRegistryError, match="invalid tier"):
         load_priority_github_organizations(registry)
+
+
+def test_the_configured_caps_reach_every_registered_organization():
+    # The collector keeps only the first max_organizations entries and stops at
+    # max_requests, so a cap below the registry size silently drops the newest
+    # additions (#406).
+    config = yaml.safe_load(Path("config.yml").read_text(encoding="utf-8"))
+    settings = config["sources"]["github_organizations"]
+    tiers = set(settings["tiers"])
+    registry = load_priority_github_organizations(settings["registry_path"])
+    watched = [entry for entry in registry if entry["tier"] in tiers]
+    assert len(watched) == len(registry)
+    assert settings["max_organizations"] >= len(watched)
+    # Every organization needs at least its first page.
+    assert settings["max_requests"] >= len(watched)
+
+
+def test_every_later_addition_records_its_review():
+    # review_policy: add new organizations only through an evidence-backed
+    # review. Entries after the generated set name their issue and basis.
+    payload = yaml.safe_load(
+        Path("data/priority_github_organizations.yml").read_text(encoding="utf-8")
+    )
+    later = [row for row in payload["organizations"] if row["added_at"] != payload["generated_at"]]
+    assert later
+    for row in later:
+        evidence = row["selection_evidence"]
+        assert evidence["issue"].startswith("https://github.com/ktwu01/benchmark-radar/issues/")
+        assert evidence["review_basis"].strip()
+        assert evidence["sample_repositories"]
+        for repo in evidence["sample_repositories"]:
+            assert repo["full_name"].split("/")[0].casefold() == row["login"].casefold()
+            assert repo["url"] == f"https://github.com/{repo['full_name']}"

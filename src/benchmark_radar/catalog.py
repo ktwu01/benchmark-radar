@@ -30,7 +30,7 @@ from .catalog_snapshot_adapters import (
     adapt_catalog_row,
 )
 from .score_summary import score_summary
-from .search_impact import impact_scores, search_order_fields
+from .search_impact import impact_counts, impact_scores, search_order_fields
 
 CATALOG_SCHEMA_VERSION = 1
 
@@ -53,6 +53,8 @@ SOURCES = {
     "aider_2026-11-27": ("aider", "aider"),
     "mteb_2026-12-19": ("mteb", "mteb"),
     "harbor_hub_2026-12-21": ("harbor_hub", "harbor-hub"),
+    "evalscope_2026-12-21": ("evalscope", "evalscope"),
+    "huggingface_bench_2026-12-26": ("huggingface_bench", "huggingface-bench"),
 }
 # Sources a scheduled refresh re-exports (#1661). Each refresh renames the
 # snapshot after its crawl date, `claire_radar_2026-12-20`, so these are found
@@ -860,6 +862,10 @@ def build_benchmark_index(
                 # show that a benchmark's numbers have been questioned
                 # without fetching its shard.
                 "audits": list(record.get("audits") or []),
+                # How many there are, which result rows show as a marker and
+                # the compact search file carries in place of the findings
+                # (#1547). A count of cited findings, never a rating.
+                "audit_count": len(record.get("audits") or []),
                 # Search text stays source-derived. The normalizers carry
                 # descriptions by language; no generated prose or inferred
                 # category is introduced in this compact index.
@@ -919,6 +925,10 @@ def build_benchmark_index(
                 "repo_resolution_status": repository.get("resolution_status"),
                 "has_dataset": any(item["kind"] == "dataset" for item in artifacts),
                 "has_size": bool(record.get("sizes")),
+                # Subject, skill, modality, interaction and goal, one value each,
+                # with the evidence they came from (benchmark_axes.py, #1815).
+                "axes": record.get("axes"),
+                "axes_basis": record.get("axes_basis"),
                 # A reviewed classification from benchmark-radar.com's Library,
                 # kept apart from the source `categories` that search ranks on
                 # and labelled with its basis and join (library_directions.py).
@@ -951,8 +961,11 @@ BENCHMARK_SEARCH_FIELDS = (
     "has_repo",
     "has_dataset",
     "score_count",
-    # Search order (#1545): the same values QueryService orders by.
+    # Independent audits behind the result row's marker (#1547).
+    "audit_count",
+    # Search order and evidence badges (#1545): computed once in Python.
     "impact",
+    "impact_counts",
     "primary_direction",
 )
 
@@ -986,10 +999,12 @@ def with_search_order(index: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows = []
     for record in index:
         fields = search_order_fields(record, impact.get(str(record.get("key"))))
+        counts = impact_counts(record)
         rows.append(
             {
                 **record,
                 "impact": fields["impact"],
+                **({"impact_counts": counts} if counts else {}),
                 "primary_direction": fields["primary_direction"],
             }
         )

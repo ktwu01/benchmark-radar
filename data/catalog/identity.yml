@@ -963,3 +963,74 @@ variants:
     note: FrontierCode 1.1 is Cognition's revised version, kept separate from unversioned FrontierCode.
     reviewed_by: ktwu01
     reviewed_at: 2026-12-18
+
+  # #1743: the Lite subset has its own leaderboard column and easier tasks.
+  - of: model-reports:openphysics_bench
+    key: model-reports:openphysics_bench_lite
+    relation: split_sibling
+    anchors: [arxiv:2612.18501]
+    note: >-
+      OpenPhysics-Bench Lite is a 20-task subset of the 50 tasks, 10 easy and 10
+      medium, so its scores are not scores on the full set.
+
+  # #1778: these benchmarks reuse LIBERO but change the evaluation protocol.
+  # MAX draws its cases from two extensions, not directly from the base suites.
+  - of: model-reports:libero
+    key: arxiv:2609.39507
+    relation: framework_sibling
+    anchors: [arxiv:2609.39507]
+    note: >-
+      LIBERO-Agent uses LIBERO scenes and predicates alongside other task
+      sources and lets agents choose observations and issue robot commands.
+    reviewed_by: "1762636400"
+    reviewed_at: 2026-12-28
+
+  - of: model-reports:libero
+    key: arxiv:2609.15940
+    relation: framework_sibling
+    anchors: [arxiv:2609.15940]
+    note: >-
+      LIBERO-CTRL compares six perturbations applied separately and together
+      from matched initial states on 40 LIBERO tasks.
+    reviewed_by: "1762636400"
+    reviewed_at: 2026-12-28
+
+  - of: model-reports:libero
+    key: arxiv:2609.36518
+    relation: framework_sibling
+    anchors: [arxiv:2609.36518]
+    note: >-
+      LIBERO-MAX uses LIBERO task definitions via LIBERO-Plus and LIBERO-PRO,
+      pairing runs with and without a mid-task change.
+    reviewed_by: "1762636400"
+    reviewed_at: 2026-12-28
+
+  - of: model-reports:libero
+    key: arxiv:2609.05178
+    relation: framework_sibling
+    anchors: [arxiv:2609.05178]
+    note: >-
+      LIBERO-Recover collects failures across 130 LIBERO subtasks and tests
+      whether a policy can recover from the resulting states.
+    reviewed_by: "1762636400"
+    reviewed_at: 2026-12-28
+
+  - of: model-reports:libero
+    key: arxiv:2608.17600
+    relation: framework_sibling
+    anchors: [arxiv:2608.17600]
+    note: >-
+      LIBERO-VIFO parses 40 LIBERO tasks to add visual cues and tests whether
+      policies follow them with and without authorization.
+    reviewed_by: "1762636400"
+    reviewed_at: 2026-12-28
+
+  - of: model-reports:libero
+    key: arxiv:2609.24350
+    relation: framework_sibling
+    anchors: [arxiv:2609.24350]
+    note: >-
+      LIBERO-VPro perturbs visual observations during closed-loop execution
+      on 40 tasks from LIBERO-Long, Object, Spatial and Goal.
+    reviewed_by: "1762636400"
+    reviewed_at: 2026-12-28

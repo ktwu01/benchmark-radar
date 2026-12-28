@@ -52,6 +52,14 @@ def test_index_shards_offline_release_and_exports_have_identical_records(catalog
     assert {row["benchmark_id"] for row in ranking["entries"]} == expected
 
 
+def test_every_index_row_and_detail_shard_carries_the_same_axes(catalog):
+    for row in catalog["benchmarks"]:
+        assert set(row["axes"]) == {"subject", "skill", "modality", "interaction", "goal"}
+        assert all(row["axes"].values()) and row["axes_basis"]
+        shard = json.loads(Path(f"site/data/benchmarks/{row['slug']}.json").read_text())["record"]
+        assert (shard["axes"], shard["axes_basis"]) == (row["axes"], row["axes_basis"])
+
+
 def test_documents_and_scores_retain_common_citation_edges(catalog):
     source_counts = Counter()
     for record in catalog["benchmarks"]:
