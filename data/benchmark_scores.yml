@@ -32252,7 +32252,8 @@ results:
     read_from: html_text
   # RoboCasa365 leaderboard (#1779): all 28 entries shown at
   # https://robocasa.ai/leaderboard.html under "Updated 12/24/2026", read on
-  # 2026-12-25 from the page HTML (Wayback snapshot 20261225065504). Each entry
+  # 2026-12-25 from the page HTML and verified against commit b060b7f of
+  # robocasa-benchmark/leaderboard. Each entry
   # has four rows: Overall (the page prints it without a percent sign; it is
   # the task-weighted mean of the splits) and the Atomic-Seen, Composite-Seen
   # and Composite-Unseen columns. Protocol details and who ran each entry come
@@ -32316,7 +32317,7 @@ results:
     cohort: "Composite-Unseen, 16 tasks held out from pretraining"
   - benchmark_id: robocasa365
     instrument: robocasa365_target50
-    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; agent listed as GPT-6.2 Astra at reasoning effort xhigh while the submission notes name gpt-6-astra; per-task skill notes for all 50 tasks, so Composite-Unseen is not zero-shot; listed values were replaced by the RoboCasa team on 2026-12-15 and 2026-12-17 and differ from the author run the submission notes describe (pretrain50 split, 30 episodes per task); RoboCasa 1.0.1"
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; GPT-6.2 Astra at reasoning effort xhigh; per robocasa-benchmark/leaderboard#39, unseen-task skill notes were removed on 2026-12-14 before the RoboCasa team updated the listed values on 2026-12-15 and 2026-12-17, though the upstream submission JSON retains stale notes from the rejected 2026-10-31 gpt-6-astra run (a5e58a5/91a55f2); pretrain50 split, 30 episodes per task; RoboCasa 1.0.1"
     model: "HexaShell"
     organization: "HexaFuture"
     source_id: robocasa365_leaderboard_2026_12_24
@@ -32327,7 +32328,7 @@ results:
     measured_by: "HexaFuture"
   - benchmark_id: robocasa365
     instrument: robocasa365_target50_atomic_seen_18
-    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; agent listed as GPT-6.2 Astra at reasoning effort xhigh while the submission notes name gpt-6-astra; per-task skill notes for all 50 tasks, so Composite-Unseen is not zero-shot; listed values were replaced by the RoboCasa team on 2026-12-15 and 2026-12-17 and differ from the author run the submission notes describe (pretrain50 split, 30 episodes per task); RoboCasa 1.0.1"
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; GPT-6.2 Astra at reasoning effort xhigh; per robocasa-benchmark/leaderboard#39, unseen-task skill notes were removed on 2026-12-14 before the RoboCasa team updated the listed values on 2026-12-15 and 2026-12-17, though the upstream submission JSON retains stale notes from the rejected 2026-10-31 gpt-6-astra run (a5e58a5/91a55f2); pretrain50 split, 30 episodes per task; RoboCasa 1.0.1"
     model: "HexaShell"
     organization: "HexaFuture"
     source_id: robocasa365_leaderboard_2026_12_24
@@ -32339,7 +32340,7 @@ results:
     cohort: "Atomic-Seen, 18 tasks seen in pretraining"
   - benchmark_id: robocasa365
     instrument: robocasa365_target50_composite_seen_16
-    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; agent listed as GPT-6.2 Astra at reasoning effort xhigh while the submission notes name gpt-6-astra; per-task skill notes for all 50 tasks, so Composite-Unseen is not zero-shot; listed values were replaced by the RoboCasa team on 2026-12-15 and 2026-12-17 and differ from the author run the submission notes describe (pretrain50 split, 30 episodes per task); RoboCasa 1.0.1"
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; GPT-6.2 Astra at reasoning effort xhigh; per robocasa-benchmark/leaderboard#39, unseen-task skill notes were removed on 2026-12-14 before the RoboCasa team updated the listed values on 2026-12-15 and 2026-12-17, though the upstream submission JSON retains stale notes from the rejected 2026-10-31 gpt-6-astra run (a5e58a5/91a55f2); pretrain50 split, 30 episodes per task; RoboCasa 1.0.1"
     model: "HexaShell"
     organization: "HexaFuture"
     source_id: robocasa365_leaderboard_2026_12_24
@@ -32351,7 +32352,7 @@ results:
     cohort: "Composite-Seen, 16 tasks seen in pretraining"
   - benchmark_id: robocasa365
     instrument: robocasa365_target50_composite_unseen_16
-    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; agent listed as GPT-6.2 Astra at reasoning effort xhigh while the submission notes name gpt-6-astra; per-task skill notes for all 50 tasks, so Composite-Unseen is not zero-shot; listed values were replaced by the RoboCasa team on 2026-12-15 and 2026-12-17 and differ from the author run the submission notes describe (pretrain50 split, 30 episodes per task); RoboCasa 1.0.1"
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; GPT-6.2 Astra at reasoning effort xhigh; per robocasa-benchmark/leaderboard#39, unseen-task skill notes were removed on 2026-12-14 before the RoboCasa team updated the listed values on 2026-12-15 and 2026-12-17, though the upstream submission JSON retains stale notes from the rejected 2026-10-31 gpt-6-astra run (a5e58a5/91a55f2); pretrain50 split, 30 episodes per task; RoboCasa 1.0.1"
     model: "HexaShell"
     organization: "HexaFuture"
     source_id: robocasa365_leaderboard_2026_12_24

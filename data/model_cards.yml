@@ -552,9 +552,7 @@ source_documents:
 
   # RoboCasa365 leaderboard (#1779), as shown on 2026-12-25 under "Updated
   # 12/24/2026": 28 entries (23 non-agentic, 5 agentic). The page is edited in
-  # place; the pinned copy is the Wayback snapshot
-  # https://web.archive.org/web/20261225065504/https://robocasa.ai/leaderboard.html
-  # and its rows match the submission files of
+  # place; its rows match the submission files of
   # https://github.com/robocasa-benchmark/leaderboard at commit b060b7f, which
   # the page links per entry. Published is the robocasa.ai update that first
   # posted the leaderboard (2026-04-06).
@@ -3073,9 +3071,10 @@ benchmarks:
       task horizon 1.5x, and the leaderboard's Diffusion Policy, π0 and π0.5
       rows are still 1.0.0 runs. Agentic entries, where a language model
       writes robot code or plans over a learned policy, share the ranking with
-      trained policies but use more at test time, and some carry per-task
-      notes across episodes, so Composite-Unseen is not always zero-shot for
-      them. The paper runs 30 trials per task; leaderboard entries state 20 to
+      trained policies but use more at test time, and some carry fixed task
+      notes for seen tasks across episodes (while upstream submission JSON notes
+      can lag behind leaderboard updates, as in robocasa-benchmark/leaderboard#39).
+      The paper runs 30 trials per task; leaderboard entries state 20 to
       50 episodes or nothing. Check release, split, episode count and harness
       before comparing two numbers.
 
