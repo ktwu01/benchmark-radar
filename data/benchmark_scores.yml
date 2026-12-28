@@ -35145,20 +35145,20 @@ results:
     read_from: html_text
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (livekit/eot-bench#43)"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (livekit/eot-bench#43, commit 0d70af46)"
     model: ISSEN-EOT v1.3
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_pr43_2026_12_28
     reported_at: 2026-12-28
-    value: 598
+    value: 597.7
     read_from: html_text
     measurement_kind: benchmark_publisher_run
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_en
-    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (livekit/eot-bench#43)"
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (livekit/eot-bench#43, commit 0d70af46)"
     model: ISSEN-EOT v1.3
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_pr43_2026_12_28
     reported_at: 2026-12-28
     value: 875
     read_from: html_text
@@ -35166,20 +35166,20 @@ results:
     cohort: "English"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: LiveKit v1.1 Cloud
     organization: LiveKit
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 542
     read_from: html_text
     measurement_kind: benchmark_publisher_run
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_13_non_english
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: LiveKit v1.1 Cloud
     organization: LiveKit
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 521
     read_from: html_text
@@ -35187,10 +35187,10 @@ results:
     cohort: "13 non-English languages"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_en
-    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: LiveKit v1.1 Cloud
     organization: LiveKit
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 810
     read_from: html_text
@@ -35198,20 +35198,20 @@ results:
     cohort: "English"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 652
     read_from: html_text
     measurement_kind: benchmark_publisher_run
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_13_non_english
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 626
     read_from: html_text
@@ -35219,10 +35219,10 @@ results:
     cohort: "13 non-English languages"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_en
-    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 998
     read_from: html_text
@@ -35230,20 +35230,20 @@ results:
     cohort: "English"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: LiveKit v1.1-mini
     organization: LiveKit
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 744
     read_from: html_text
     measurement_kind: benchmark_publisher_run
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_13_non_english
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: LiveKit v1.1-mini
     organization: LiveKit
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 715
     read_from: html_text
@@ -35251,10 +35251,10 @@ results:
     cohort: "13 non-English languages"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_en
-    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: LiveKit v1.1-mini
     organization: LiveKit
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 1124
     read_from: html_text
@@ -35262,20 +35262,20 @@ results:
     cohort: "English"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ultraVAD
     organization: Fixie.ai
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 881
     read_from: html_text
     measurement_kind: benchmark_publisher_run
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_13_non_english
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ultraVAD
     organization: Fixie.ai
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 847
     read_from: html_text
@@ -35283,10 +35283,10 @@ results:
     cohort: "13 non-English languages"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_en
-    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ultraVAD
     organization: Fixie.ai
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 1321
     read_from: html_text
@@ -35294,20 +35294,20 @@ results:
     cohort: "English"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: Pipecat SmartTurn v3.2
     organization: Pipecat
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 917
     read_from: html_text
     measurement_kind: benchmark_publisher_run
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_13_non_english
-    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: Pipecat SmartTurn v3.2
     organization: Pipecat
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 881
     read_from: html_text
@@ -35315,10 +35315,10 @@ results:
     cohort: "13 non-English languages"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_en
-    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: Pipecat SmartTurn v3.2
     organization: Pipecat
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 1384
     read_from: html_text
@@ -35326,10 +35326,10 @@ results:
     cohort: "English"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_ja
-    protocol: "Mean silence before reply at 5% false cutoffs, Japanese; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Japanese; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 303
     read_from: html_text
@@ -35337,10 +35337,10 @@ results:
     cohort: "Japanese"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_fr
-    protocol: "Mean silence before reply at 5% false cutoffs, French; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, French; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 454
     read_from: html_text
@@ -35348,10 +35348,10 @@ results:
     cohort: "French"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_hi
-    protocol: "Mean silence before reply at 5% false cutoffs, Hindi; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Hindi; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 577
     read_from: html_text
@@ -35359,10 +35359,10 @@ results:
     cohort: "Hindi"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_ko
-    protocol: "Mean silence before reply at 5% false cutoffs, Korean; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Korean; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 441
     read_from: html_text
@@ -35370,10 +35370,10 @@ results:
     cohort: "Korean"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_es
-    protocol: "Mean silence before reply at 5% false cutoffs, Spanish; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Spanish; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 671
     read_from: html_text
@@ -35381,10 +35381,10 @@ results:
     cohort: "Spanish"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_ar
-    protocol: "Mean silence before reply at 5% false cutoffs, Arabic; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Arabic; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 600
     read_from: html_text
@@ -35392,10 +35392,10 @@ results:
     cohort: "Arabic"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_pt
-    protocol: "Mean silence before reply at 5% false cutoffs, Portuguese; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Portuguese; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 687
     read_from: html_text
@@ -35403,10 +35403,10 @@ results:
     cohort: "Portuguese"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_nl
-    protocol: "Mean silence before reply at 5% false cutoffs, Dutch; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Dutch; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 687
     read_from: html_text
@@ -35414,10 +35414,10 @@ results:
     cohort: "Dutch"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_it
-    protocol: "Mean silence before reply at 5% false cutoffs, Italian; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Italian; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 798
     read_from: html_text
@@ -35425,10 +35425,10 @@ results:
     cohort: "Italian"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_de
-    protocol: "Mean silence before reply at 5% false cutoffs, German; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, German; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 692
     read_from: html_text
@@ -35436,10 +35436,10 @@ results:
     cohort: "German"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_zh
-    protocol: "Mean silence before reply at 5% false cutoffs, Chinese; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Chinese; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 694
     read_from: html_text
@@ -35447,10 +35447,10 @@ results:
     cohort: "Chinese"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_tr
-    protocol: "Mean silence before reply at 5% false cutoffs, Turkish; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Turkish; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 788
     read_from: html_text
@@ -35458,10 +35458,10 @@ results:
     cohort: "Turkish"
   - benchmark_id: livekit_eot_bench
     instrument: livekit_eot_bench_v1_1_validation_id
-    protocol: "Mean silence before reply at 5% false cutoffs, Indonesian; eot-bench v1.1 validation split. LiveKit publisher run"
+    protocol: "Mean silence before reply at 5% false cutoffs, Indonesian; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
     model: ISSEN-EOT v1.0
     organization: ISSEN
-    source_id: livekit_eot_bench_leaderboard
+    source_id: livekit_eot_bench_3694f05
     reported_at: 2026-12-27
     value: 742
     read_from: html_text

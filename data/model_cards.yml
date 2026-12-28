@@ -602,14 +602,27 @@ source_documents:
     published: 2026-12-17
     retrieved_at: 2026-12-25
 
-  # LiveKit's eot-bench v1.1 leaderboard and official runs (#1829), including
-  # PR #43 (merged 2026-12-28) running ISSEN-EOT v1.3 and the prior LiveKit
-  # runs cited in the ISSEN-EOT v1.3 model card Table 5.
-  - id: livekit_eot_bench_leaderboard
-    name: LiveKit eot-bench v1.1 leaderboard (github.com/livekit/eot-bench)
+  # LiveKit's eot-bench v1.1 pre-PR#43 snapshot (commit 3694f05, #1829):
+  # contains LiveKit's official runs for ISSEN-EOT v1.0, LiveKit v1.1 Cloud,
+  # LiveKit v1.1-mini, ultraVAD, and Pipecat SmartTurn v3.2.
+  - id: livekit_eot_bench_3694f05
+    name: LiveKit eot-bench v1.1 leaderboard (commit 3694f05)
     publisher: LiveKit
     document_type: benchmark_leaderboard
-    url: https://github.com/livekit/eot-bench
+    url: https://github.com/livekit/eot-bench/tree/3694f05eac7755c909a31f8fad3aa86233ba7504
+    benchmarks: [livekit_eot_bench]
+    published: 2026-12-27
+    retrieved_at: 2026-12-28
+
+  # LiveKit's eot-bench v1.1 PR #43 (merged 2026-12-28 at commit 0d70af46):
+  # LiveKit's independent reproduction of ISSEN-EOT v1.3 across all 14 languages
+  # (597.7 ms mean wait at 5% false cutoffs in maintainer chenghao-mou's PR #43
+  # comment; 875 ms English in the merged README at commit 0d70af46).
+  - id: livekit_eot_bench_pr43_2026_12_28
+    name: LiveKit eot-bench v1.1 PR #43 reproduction of ISSEN-EOT v1.3 (commit 0d70af46)
+    publisher: LiveKit
+    document_type: benchmark_leaderboard
+    url: https://github.com/livekit/eot-bench/pull/43
     benchmarks: [livekit_eot_bench]
     published: 2026-12-28
     retrieved_at: 2026-12-28
