@@ -12314,7 +12314,7 @@ model_cards:
       - https://deepmind.google/models/model-cards/gemini-helium/
       - https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf
     retrieved_at: 2026-12-27
-    benchmarks: [swe_sweep, terminal_bench, agents_last_exam, automationbench, video_mme, graphwalks, terminal_bench_science, hle]
+    benchmarks: [aa_intelligence_index, swe_sweep, terminal_bench, agents_last_exam, automationbench, mka, video_mme, graphwalks, terminal_bench_science, hle]
 
   # Issue #1822: Prime Intellect INTELLECT-4 release post.
   - id: prime_intellect_intellect_4_release

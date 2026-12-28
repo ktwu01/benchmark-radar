@@ -33374,9 +33374,18 @@ results:
   # is evaluated by Artificial Analysis using Stirrup (Appendix B) rather than
   # self-run, so it stays linked on the card without a self-reported score row.
 
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.1
+    protocol: "Artificial Analysis Intelligence Index v5.1; sourced from Artificial Analysis"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 55
+    read_from: html_text
   - benchmark_id: swe_sweep
     instrument: swe_sweep_mini_swe
-    protocol: "subtask-weighted reward across 100 tasks; self-computed using mini-swe-agent harness (single attempt per task), Gemini API highest-scoring thinking level, safety filters enabled"
+    protocol: "subtask-weighted reward (bugs fixed over all bugs, SWE-sweep's primary resolved metric) across 100 tasks; self-computed using mini-swe-agent harness (single attempt per task), Gemini API highest-scoring thinking level, safety filters enabled"
     model: Gemini Helium
     organization: Google
     source_id: google_gemini_helium_model_card
@@ -33385,7 +33394,7 @@ results:
     read_from: html_text
   - benchmark_id: swe_sweep
     instrument: swe_sweep_antigravity_cli
-    protocol: "subtask-weighted reward; self-computed using public Google Antigravity CLI harness, Gemini API highest-scoring thinking level, safety filters enabled"
+    protocol: "subtask-weighted reward (bugs fixed over all bugs, SWE-sweep's primary resolved metric); self-computed using public Google Antigravity CLI harness, Gemini API highest-scoring thinking level, safety filters enabled"
     model: Gemini Helium
     organization: Google
     source_id: google_gemini_helium_model_card
@@ -33418,6 +33427,15 @@ results:
     source_id: google_gemini_helium_model_card
     reported_at: 2026-12-18
     value: 52.0
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka_climb_wsr
+    protocol: "Climb WSR (weighted satisfaction rate); sourced from the Artificial Analysis leaderboard"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 53.8
     read_from: html_text
   - benchmark_id: video_mme
     instrument: video_mme_v2
