@@ -1,16 +1,18 @@
 {
   "schema_version": 2,
-  "model_count": 1206,
+  "model_count": 1250,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 449
+    "model_reports": 498
   },
-  "multiple_sources": 182,
+  "multiple_sources": 185,
   "organizations": [
+    "4Axiom Robotics",
     "AI21 Labs",
     "AI9Stars",
+    "AMAP CV Lab",
     "Ai2",
     "Alibaba",
     "Allen Institute for AI",
@@ -22,6 +24,7 @@
     "Arcee AI",
     "Arizona State University",
     "ArtifactBench authors",
+    "BAAI",
     "BIT",
     "Baichuan AI",
     "Baidu",
@@ -29,7 +32,9 @@
     "ByteDance",
     "ByteDance Seed",
     "Celeris",
+    "Cheng Chi et al.",
     "China Mobile",
+    "Cog-WM Team",
     "Cohere",
     "Cursor",
     "Databricks",
@@ -37,32 +42,42 @@
     "DeepSeek",
     "EPFL-INL",
     "Fireworks AI",
+    "Fixie.ai",
+    "GigaAI",
     "Google",
+    "HexaFuture",
     "HuggingFaceTB",
     "HumanOmni",
     "IBM",
+    "ISSEN",
     "Inception",
     "InclusionAI",
     "Infera-Neuro",
     "Jina AI",
     "Jinliang Zheng et al.",
     "KT",
+    "KTH Royal Institute of Technology",
     "Kevin Black et al.",
     "Korea Telecom",
+    "Krisp",
     "KwaiKAT",
     "LG AI Research",
     "LLaVA",
     "Liquid AI",
+    "LiveKit",
     "LongCat",
+    "LoopWAM Team",
     "MBZUAI Institute of Foundation Models",
     "MIDI",
     "Meituan",
+    "Meituan Robotics",
     "Meta",
     "Microsoft",
     "MiniMax",
     "Mistral",
     "Moonshot AI",
     "Motif Technologies",
+    "Motubrain team",
     "Multiverse Computing",
     "NVIDIA",
     "Nanbeige",
@@ -78,13 +93,18 @@
     "OpenGVLab",
     "OpenThoughts",
     "Particle AI",
+    "PatchWAM Team",
     "Perplexity",
+    "Physical Intelligence",
+    "Pipecat",
     "Poolside",
     "Prime Intellect",
     "Qwen",
+    "RLWRLD",
     "Reflection AI",
     "Reka AI",
     "SAM 3D",
+    "SEIN-LYGWM",
     "SK Telecom",
     "Sakana AI",
     "Sapiens AI",
@@ -93,13 +113,17 @@
     "ServiceNow",
     "Shanghai Jiao Tong University",
     "Shlizerman Lab",
+    "Sprag",
     "Stanford NPTL",
     "StepFun",
     "Swiss AI Initiative",
     "TII UAE",
+    "TeleAI",
     "Tencent",
+    "TermiTech X-Lab",
     "Thinking Machines",
     "Thinking Machines Lab",
+    "Toyota Research Institute",
     "Trillion Labs",
     "Tyler Benster et al.",
     "UC Davis Neuroprosthetics Lab",
@@ -110,7 +134,9 @@
     "Upstage",
     "VITA",
     "Westlake University",
+    "World Agents",
     "Xiaomi",
+    "Xiaomi Robotics",
     "Xingyu Miao et al.",
     "Yanjiang Guo et al.",
     "Yicheng Liu et al.",
@@ -119,10 +145,22 @@
     "Zhipu AI",
     "dots-studio",
     "elorian",
+    "p99lab",
     "recursive",
     "xAI"
   ],
   "models": [
+    {
+      "key": "4axiom-robotics-axiom-0",
+      "model": "Axiom-0",
+      "organization": "4Axiom Robotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
     {
       "key": "ai2-olmo-3-7b-and-32b",
       "model": "Olmo 3 (7B and 32B)",
@@ -512,6 +550,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "amap-cv-lab-abot-m0-5",
+      "model": "ABot-M0.5",
+      "organization": "AMAP CV Lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -1082,7 +1131,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 23
+        "model_reports": 24
       }
     },
     {
@@ -1104,7 +1153,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 11
+        "model_reports": 12
       }
     },
     {
@@ -1183,7 +1232,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 26
+        "model_reports": 27
       }
     },
     {
@@ -1230,10 +1279,12 @@
       "model": "Claude Opus 4.1",
       "organization": "Anthropic",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 8
+        "llm_stats": 8,
+        "model_reports": 1
       }
     },
     {
@@ -1246,7 +1297,7 @@
       ],
       "source_counts": {
         "llm_stats": 11,
-        "model_reports": 7
+        "model_reports": 8
       }
     },
     {
@@ -1303,7 +1354,7 @@
       ],
       "source_counts": {
         "llm_stats": 27,
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -1338,7 +1389,7 @@
       ],
       "source_counts": {
         "llm_stats": 17,
-        "model_reports": 11
+        "model_reports": 12
       }
     },
     {
@@ -1373,7 +1424,7 @@
       ],
       "source_counts": {
         "llm_stats": 26,
-        "model_reports": 19
+        "model_reports": 20
       }
     },
     {
@@ -1408,7 +1459,7 @@
       ],
       "source_counts": {
         "llm_stats": 12,
-        "model_reports": 26
+        "model_reports": 27
       }
     },
     {
@@ -1419,7 +1470,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 146
+        "model_reports": 152
       }
     },
     {
@@ -1522,7 +1573,7 @@
       "source_counts": {
         "aider": 2,
         "llm_stats": 8,
-        "model_reports": 5
+        "model_reports": 6
       }
     },
     {
@@ -1535,7 +1586,7 @@
       ],
       "source_counts": {
         "llm_stats": 9,
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -1570,7 +1621,7 @@
       ],
       "source_counts": {
         "llm_stats": 17,
-        "model_reports": 17
+        "model_reports": 18
       }
     },
     {
@@ -1627,7 +1678,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 31
+        "model_reports": 32
       }
     },
     {
@@ -1906,6 +1957,17 @@
       }
     },
     {
+      "key": "baai-innata-0-wam",
+      "model": "Innata-0-WAM",
+      "organization": "BAAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "baichuan-ai-baichuan-omni-1-5",
       "model": "Baichuan-Omni-1.5",
       "organization": "Baichuan AI",
@@ -2150,6 +2212,17 @@
       }
     },
     {
+      "key": "cheng-chi-et-al-diffusion-policy-robocasa-team-trained-on-human300",
+      "model": "Diffusion Policy (RoboCasa Team, trained on Human300)",
+      "organization": "Cheng Chi et al.",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "china-mobile-jt-35b-flash",
       "model": "JT-35B-Flash",
       "organization": "China Mobile",
@@ -2180,6 +2253,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 10
+      }
+    },
+    {
+      "key": "cog-wm-team-cog-wm-lhmm",
+      "model": "Cog-WM LHMM",
+      "organization": "Cog-WM Team",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -2786,7 +2870,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 118
+        "model_reports": 119
       }
     },
     {
@@ -2797,7 +2881,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 51
+        "model_reports": 52
       }
     },
     {
@@ -3139,6 +3223,28 @@
       }
     },
     {
+      "key": "fixie-ai-ultravad",
+      "model": "ultraVAD",
+      "organization": "Fixie.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 11
+      }
+    },
+    {
+      "key": "gigaai-gigaworld-policy-0-1",
+      "model": "GigaWorld-Policy 0.1",
+      "organization": "GigaAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "google-colosseum-gemini-3-1-pro-gemini-3-7-flash",
       "model": "Colosseum (Gemini 3.1 Pro + Gemini 3.7 Flash)",
       "organization": "Google",
@@ -3451,7 +3557,7 @@
       ],
       "source_counts": {
         "llm_stats": 14,
-        "model_reports": 1
+        "model_reports": 2
       }
     },
     {
@@ -3642,7 +3748,7 @@
       "source_counts": {
         "artificial_analysis": 17,
         "llm_stats": 16,
-        "model_reports": 13
+        "model_reports": 14
       }
     },
     {
@@ -3736,7 +3842,7 @@
       "source_counts": {
         "artificial_analysis": 22,
         "llm_stats": 11,
-        "model_reports": 12
+        "model_reports": 13
       }
     },
     {
@@ -3762,7 +3868,7 @@
       ],
       "source_counts": {
         "artificial_analysis": 23,
-        "model_reports": 9
+        "model_reports": 10
       }
     },
     {
@@ -3775,7 +3881,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 13
+        "model_reports": 14
       }
     },
     {
@@ -3926,7 +4032,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 92
+        "model_reports": 93
       }
     },
     {
@@ -4104,7 +4210,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 9
+        "model_reports": 10
       }
     },
     {
@@ -4126,7 +4232,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 27
+        "model_reports": 28
       }
     },
     {
@@ -4159,7 +4265,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 14
       }
     },
     {
@@ -4620,6 +4726,17 @@
       }
     },
     {
+      "key": "hexafuture-hexashell",
+      "model": "HexaShell",
+      "organization": "HexaFuture",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "huggingfacetb-smollm-1-7b-instruct",
       "model": "SmolLM-1.7B-Instruct",
       "organization": "HuggingFaceTB",
@@ -4965,6 +5082,39 @@
       }
     },
     {
+      "key": "issen-issen-eot-v1-0",
+      "model": "ISSEN-EOT v1.0",
+      "organization": "ISSEN",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 30
+      }
+    },
+    {
+      "key": "issen-issen-eot-v1-2",
+      "model": "ISSEN-EOT v1.2",
+      "organization": "ISSEN",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 21
+      }
+    },
+    {
+      "key": "issen-issen-eot-v1-3",
+      "model": "ISSEN-EOT v1.3",
+      "organization": "ISSEN",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 40
+      }
+    },
+    {
       "key": "jina-ai-jina-v2-graph",
       "model": "Jina-v2+graph",
       "organization": "Jina AI",
@@ -5053,6 +5203,17 @@
       }
     },
     {
+      "key": "krisp-krisp-turn-prediction-v3",
+      "model": "Krisp Turn Prediction v3",
+      "organization": "Krisp",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "kt-midm-k-3-0-pro",
       "model": "Midm K 3.0 Pro",
       "organization": "KT",
@@ -5061,6 +5222,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "kth-royal-institute-of-technology-vap-2",
+      "model": "VAP-2",
+      "organization": "KTH Royal Institute of Technology",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 5
       }
     },
     {
@@ -5308,6 +5480,39 @@
       }
     },
     {
+      "key": "livekit-livekit-turn-detector",
+      "model": "LiveKit Turn Detector",
+      "organization": "LiveKit",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "livekit-livekit-v1-1-cloud",
+      "model": "LiveKit v1.1 Cloud",
+      "organization": "LiveKit",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
+      }
+    },
+    {
+      "key": "livekit-livekit-v1-1-mini",
+      "model": "LiveKit v1.1-mini",
+      "organization": "LiveKit",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 3
+      }
+    },
+    {
       "key": "llava-llava-v1-6-vicuna-13b",
       "model": "LLaVA-v1.6-Vicuna-13B",
       "organization": "LLaVA",
@@ -5351,6 +5556,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 10
+      }
+    },
+    {
+      "key": "loopwam-team-loopwam",
+      "model": "LoopWAM",
+      "organization": "LoopWAM Team",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -5439,6 +5655,17 @@
       ],
       "source_counts": {
         "llm_stats": 11
+      }
+    },
+    {
+      "key": "meituan-robotics-meituan-robotics-0",
+      "model": "Meituan-Robotics-0",
+      "organization": "Meituan Robotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -5952,6 +6179,17 @@
       }
     },
     {
+      "key": "meta-prowam",
+      "model": "ProWAM",
+      "organization": "Meta",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "microsoft-magma-8b",
       "model": "Magma-8B",
       "organization": "Microsoft",
@@ -6356,7 +6594,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 14
       }
     },
     {
@@ -7334,12 +7572,23 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 17
+        "model_reports": 19
       }
     },
     {
       "key": "moonshot-ai-kimi-k3-1-pro-max",
       "model": "Kimi K3.1 Pro (Max)",
+      "organization": "Moonshot AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "moonshot-ai-kimi-k3-2-flash",
+      "model": "Kimi K3.2 Flash",
       "organization": "Moonshot AI",
       "provenance_sources": [
         "model_reports"
@@ -7423,6 +7672,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 10
+      }
+    },
+    {
+      "key": "motubrain-team-motubrain-2-0",
+      "model": "Motubrain 2.0",
+      "organization": "Motubrain team",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -7577,6 +7837,39 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "nvidia-gr00t-n1-5-robocasa-team-human300-fine-tune",
+      "model": "GR00T N1.5 (RoboCasa Team Human300 fine-tune)",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "nvidia-gr00t-n1-6-robocasa-team-human300-fine-tune",
+      "model": "GR00T N1.6 (RoboCasa Team Human300 fine-tune)",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "nvidia-gr00t-n1-7-robocasa-team-human300-fine-tune",
+      "model": "GR00T N1.7 (RoboCasa Team Human300 fine-tune)",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -8216,7 +8509,7 @@
       ],
       "source_counts": {
         "llm_stats": 34,
-        "model_reports": 5
+        "model_reports": 6
       }
     },
     {
@@ -8303,10 +8596,12 @@
       "model": "GPT-5.1 (high)",
       "organization": "OpenAI",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 17
+        "artificial_analysis": 17,
+        "model_reports": 1
       }
     },
     {
@@ -8340,6 +8635,17 @@
       ],
       "source_counts": {
         "llm_stats": 1
+      }
+    },
+    {
+      "key": "openai-gpt-5-1-no-thinking",
+      "model": "GPT-5.1 (No Thinking)",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -8385,7 +8691,7 @@
       ],
       "source_counts": {
         "llm_stats": 24,
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -8419,6 +8725,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 11
+      }
+    },
+    {
+      "key": "openai-gpt-5-2-high",
+      "model": "GPT-5.2 (high)",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
       }
     },
     {
@@ -8470,10 +8787,12 @@
       "model": "GPT-5.2 (xhigh)",
       "organization": "OpenAI",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 12
+        "artificial_analysis": 12,
+        "model_reports": 1
       }
     },
     {
@@ -8563,12 +8882,23 @@
       ],
       "source_counts": {
         "llm_stats": 23,
-        "model_reports": 23
+        "model_reports": 24
       }
     },
     {
       "key": "openai-gpt-5-4-gpt-5-4-pro",
       "model": "GPT-5.4 / GPT-5.4 Pro",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
+      "key": "openai-gpt-5-4-high",
+      "model": "GPT-5.4 (high)",
       "organization": "OpenAI",
       "provenance_sources": [
         "model_reports"
@@ -8756,7 +9086,7 @@
       ],
       "source_counts": {
         "llm_stats": 28,
-        "model_reports": 34
+        "model_reports": 35
       }
     },
     {
@@ -8903,7 +9233,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 15
+        "model_reports": 16
       }
     },
     {
@@ -8993,7 +9323,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 30
+        "model_reports": 32
       }
     },
     {
@@ -9228,11 +9558,13 @@
       "organization": "OpenAI",
       "provenance_sources": [
         "aider",
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
         "aider": 1,
-        "artificial_analysis": 17
+        "artificial_analysis": 17,
+        "model_reports": 1
       }
     },
     {
@@ -9241,11 +9573,13 @@
       "organization": "OpenAI",
       "provenance_sources": [
         "aider",
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
         "aider": 1,
-        "artificial_analysis": 13
+        "artificial_analysis": 13,
+        "model_reports": 1
       }
     },
     {
@@ -9282,7 +9616,7 @@
       ],
       "source_counts": {
         "llm_stats": 5,
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -9350,7 +9684,7 @@
       ],
       "source_counts": {
         "llm_stats": 5,
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -9405,7 +9739,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 46
+        "model_reports": 47
       }
     },
     {
@@ -9427,7 +9761,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 10
+        "model_reports": 11
       }
     },
     {
@@ -9449,7 +9783,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 8
+        "model_reports": 12
       }
     },
     {
@@ -9493,7 +9827,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
@@ -9515,7 +9849,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 215
+        "model_reports": 218
       }
     },
     {
@@ -9953,9 +10287,31 @@
       }
     },
     {
+      "key": "p99lab-p99lab-turn-1",
+      "model": "p99lab/turn-1",
+      "organization": "p99lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
+      }
+    },
+    {
       "key": "particle-ai-particle-1",
       "model": "Particle-1",
       "organization": "Particle AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "patchwam-team-patchwam",
+      "model": "PatchWAM",
+      "organization": "PatchWAM Team",
       "provenance_sources": [
         "model_reports"
       ],
@@ -9997,6 +10353,39 @@
       }
     },
     {
+      "key": "physical-intelligence-0-5-robocasa-team-human300-fine-tune",
+      "model": "π0.5 (RoboCasa Team Human300 fine-tune)",
+      "organization": "Physical Intelligence",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "physical-intelligence-0-robocasa-team-human300-fine-tune",
+      "model": "π0 (RoboCasa Team Human300 fine-tune)",
+      "organization": "Physical Intelligence",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "pipecat-pipecat-smartturn-v3-2",
+      "model": "Pipecat SmartTurn v3.2",
+      "organization": "Pipecat",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 13
+      }
+    },
+    {
       "key": "poolside-laguna-s-2-1",
       "model": "Laguna S 2.1",
       "organization": "Poolside",
@@ -10029,6 +10418,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "prime-intellect-intellect-4",
+      "model": "INTELLECT-4",
+      "organization": "Prime Intellect",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 8
       }
     },
     {
@@ -11829,6 +12229,17 @@
       }
     },
     {
+      "key": "rlwrld-rldx-1",
+      "model": "RLDX-1",
+      "organization": "RLWRLD",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "sakana-ai-sakana-namazu",
       "model": "Sakana Namazu",
       "organization": "Sakana AI",
@@ -11928,6 +12339,17 @@
       }
     },
     {
+      "key": "sein-lygwm-ly-gwm-robocasa",
+      "model": "LY-GWM-RoboCasa",
+      "organization": "SEIN-LYGWM",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "servicenow-apriel-v1-5-15b-thinker",
       "model": "Apriel-v1.5-15B-Thinker",
       "organization": "ServiceNow",
@@ -12002,6 +12424,28 @@
       ],
       "source_counts": {
         "artificial_analysis": 11
+      }
+    },
+    {
+      "key": "sprag-sprag-spev",
+      "model": "Sprag SPEV",
+      "organization": "Sprag",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 6
+      }
+    },
+    {
+      "key": "sprag-sprag-turns",
+      "model": "Sprag Turns",
+      "organization": "Sprag",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 10
       }
     },
     {
@@ -12150,6 +12594,17 @@
       }
     },
     {
+      "key": "teleai-prts",
+      "model": "PRTS",
+      "organization": "TeleAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "tencent-hy3",
       "model": "Hy3",
       "organization": "Tencent",
@@ -12194,7 +12649,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 7
+        "model_reports": 8
       }
     },
     {
@@ -12228,6 +12683,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "termitech-x-lab-termiagent-rsi",
+      "model": "TermiAgent-RSI",
+      "organization": "TermiTech X-Lab",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -12318,6 +12784,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "toyota-research-institute-mira",
+      "model": "MIRA",
+      "organization": "Toyota Research Institute",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -12546,6 +13023,28 @@
       "key": "westlake-university-awomo-0-5-robodojo-checkpoint",
       "model": "Awomo-0.5 (RoboDojo checkpoint)",
       "organization": "Westlake University",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "world-agents-worlddreamer",
+      "model": "WorldDreamer",
+      "organization": "World Agents",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "world-agents-worlddreamer-v5",
+      "model": "WorldDreamer v5",
+      "organization": "World Agents",
       "provenance_sources": [
         "model_reports"
       ],
@@ -12903,7 +13402,7 @@
       ],
       "source_counts": {
         "llm_stats": 10,
-        "model_reports": 91
+        "model_reports": 92
       }
     },
     {
@@ -12958,7 +13457,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 19
+        "model_reports": 20
       }
     },
     {
@@ -13254,6 +13753,28 @@
       "source_counts": {
         "artificial_analysis": 10,
         "llm_stats": 7
+      }
+    },
+    {
+      "key": "xiaomi-robotics-xiaomi-robotics-1",
+      "model": "Xiaomi-Robotics-1",
+      "organization": "Xiaomi Robotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
+      "key": "xiaomi-robotics-xiaomi-robotics-2",
+      "model": "Xiaomi-Robotics-2",
+      "organization": "Xiaomi Robotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -13632,7 +14153,7 @@
       ],
       "source_counts": {
         "llm_stats": 16,
-        "model_reports": 15
+        "model_reports": 17
       }
     },
     {
@@ -13643,7 +14164,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 72
+        "model_reports": 73
       }
     },
     {
