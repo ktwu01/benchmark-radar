@@ -16,7 +16,7 @@ const constants = [
   source.match(/const LIBRARY_FOLLOWED_KEY = .*;/)[0],
   source.match(/let libraryFollowedMemory = null;/)[0],
 ].join("\n");
-const names = ["signedCount", "librarySavedSlugs", "setLibrarySaved", "libraryFollowedDirections", "setLibraryFollowed", "libraryInFollowed", "libraryInDirection", "codePointCompare", "libraryCompare", "libraryMatches", "libraryRows", "libraryDirectionCounts"];
+const names = ["signedCount", "librarySavedSlugs", "setLibrarySaved", "libraryFollowedDirections", "setLibraryFollowed", "libraryInFollowed", "libraryCategoryNames", "libraryDirectionFeed", "libraryInDirection", "codePointCompare", "libraryCompare", "libraryMatches", "libraryRows", "libraryDirectionCounts"];
 const record = (slug, name, released, categories, documents = 0) => ({
   slug, key: `k:${slug}`, name, released,
   library_direction: categories ? { primary: categories[0], categories } : null,
@@ -54,6 +54,11 @@ assert.deepEqual(lib.libraryRows().map((row) => row.slug), ["b"]);
 state.libraryDirection = "unclassified";
 assert.deepEqual(lib.libraryRows().map((row) => row.slug), ["c"]);
 state.libraryDirection = "";
+
+// Only a direction of the taxonomy has a feed to link.
+state.libraryTaxonomy = { categories: [{ id: "math", name: "Math" }] };
+assert.equal(lib.libraryDirectionFeed("math"), "/feeds/directions/math.xml");
+for (const direction of ["", "unclassified", "security"]) assert.equal(lib.libraryDirectionFeed(direction), "");
 const counts = lib.libraryDirectionCounts();
 assert.equal(counts.get(""), 3);
 assert.equal(counts.get("math"), 2);
@@ -126,6 +131,43 @@ assert.deepEqual([...lib.librarySavedSlugs()], ["k:x"]);
 lib.setLibrarySaved("k:x", false);
 assert.deepEqual([...lib.librarySavedSlugs()], []);
 console.log("Library filters, sorts, saved list and followed directions passed.");
+
+// A searched row shows its evidence badges, except the stars its facts already
+// give; the browse list shows none, like its static seed (#1545).
+{
+  const el = (tag, opts = {}, children = []) => ({
+    className: opts.className || "", text: opts.text || "", attrs: opts.attrs || {},
+    children: children.filter(Boolean), addEventListener() {},
+  });
+  const helpers = {
+    element: el, t: (text, values = {}) => text.replace("{date}", values.date), formatDate: (value) => value, recordSourceLabel: (row) => row.source,
+    libraryArtifactLinks: () => [], metricLabel: (count, one, many) => `${count} ${count === 1 ? one : many}`,
+  };
+  const rowNames = ["signedCount", "formatEvidenceCount", "benchmarkEvidenceBadges", "librarySignalFact", "libraryRow"];
+  const { libraryRow, librarySignalFact } = new Function("state", ...Object.keys(helpers), `${rowNames.map(fn).join("\n")}\nreturn { libraryRow, librarySignalFact };`)(
+    state, ...Object.values(helpers),
+  );
+  const counted = {
+    ...withStars(record("q", "Counted", "2026-01-02", ["math"]), 1402, 3),
+    impact_counts: { github_stars: 1402, scored_models: 26, collected_by: "2026-10-14" },
+  };
+  const badges = (row = counted) => libraryRow(row, new Map(), new Set()).children[1].children
+    .find((child) => child.className === "benchmark-result-badges")?.children.filter(Boolean);
+  state.libraryQuery = "counted";
+  // The row's facts give the stars, so the badges hold the other counts and the date.
+  assert.deepEqual(badges().map((child) => child.className), ["benchmark-evidence-badge", "benchmark-evidence-date"]);
+  assert.equal(badges()[0].text.match(/\d[\d.,]*[kM]?/)[0], "26");
+  const starsOnly = { ...counted, impact_counts: { github_stars: 1402, collected_by: "2026-10-14" } };
+  assert.deepEqual(badges(starsOnly).map((child) => child.className), ["benchmark-evidence-date"]);
+  state.libraryQuery = "";
+  assert.equal(badges(), undefined);
+  // The stars and their 30-day gain can end on different days; each keeps its own.
+  const datesOf = (gain) => librarySignalFact({ attention_signals: {
+    github_stars: 9, github_stars_30d: gain, as_of: "2026-10-11", collected_by: "2026-10-14",
+  } }).attrs.title.match(/\d{4}-\d{2}-\d{2}/g);
+  assert.deepEqual(datesOf(1), ["2026-10-14", "2026-10-11"]);
+  assert.deepEqual(datesOf(null), ["2026-10-14"]);
+}
 
 // "+" only for a gain: a loss reads "-5", never "+-5".
 assert.equal(lib.signedCount(5), "+5");

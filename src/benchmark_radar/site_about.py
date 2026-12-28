@@ -54,14 +54,24 @@ ABOUT_HEADING = ABOUT_TITLE
 # who already clicked, so it says what the page hands them rather than saying
 # the heading directly above it a second time.
 ABOUT_DESCRIPTION = (
-    "An open, daily-updated database and search engine for AI benchmarks: LLM, agent, "
-    "multimodal, coding, safety and AI-for-science evaluations, each with the paper, "
-    "code and scores it has."
+    "Official overview of Benchmark Radar (benchmark-radar.org / BenchmarkRadar.ai): "
+    "an open, daily-updated database and search engine for AI benchmarks, papers, code, "
+    "and source-cited model scores."
 )
 ABOUT_LEDE = (
-    "Every benchmark the catalog has found, with the paper, code, dataset and scores on "
-    "record for it. Collected from public sources and rebuilt every day, so a number here "
-    "is never older than the last run."
+    "The official open database and search engine for AI benchmarks and evaluation. "
+    "Every catalog record links to its primary paper, code repository, dataset, and "
+    "source-cited model scores, rebuilt daily from public evidence."
+)
+
+_OFFICIAL_DOMAINS = (
+    "The official web portals for Benchmark Radar are benchmark-radar.org (canonical) "
+    "and BenchmarkRadar.ai. Every page, score table, and daily brief is built "
+    "deterministically from the official open-source repository "
+    "(github.com/ktwu01/benchmark-radar), documented in the technical report "
+    "(arXiv:2609.11115), and archived on Hugging Face "
+    "(huggingface.co/datasets/ktwu01/benchmark-radar). Benchmark Radar is not "
+    "affiliated with unrelated .com websites."
 )
 
 # Every place this project publishes. External links are part of the point:
@@ -69,14 +79,19 @@ ABOUT_LEDE = (
 # reach it from here rather than from a search that may not find it.
 _ELSEWHERE: tuple[tuple[str, str, str], ...] = (
     (
-        "Source code on GitHub",
-        "https://github.com/ktwu01/benchmark-radar",
-        "The collector, the catalog contract, the site build, and the issue tracker.",
+        "Official domain: BenchmarkRadar.ai",
+        "https://benchmarkradar.ai/",
+        "Official Benchmark Radar domain alongside the canonical benchmark-radar.org portal.",
     ),
     (
-        "Technical report",
+        "Source code on GitHub",
+        "https://github.com/ktwu01/benchmark-radar",
+        "The collection pipeline, catalog schema contract, site generator, and issue tracker.",
+    ),
+    (
+        "Technical report (arXiv:2609.11115)",
         "https://arxiv.org/abs/2609.11115",
-        "How the catalog is collected, scored, and kept current, written up on arXiv.",
+        "Formal documentation of collection methodology, catalog auditing, and score analysis.",
     ),
     (
         "Benchmarks' First Exam (BFE 1.1)",
@@ -91,40 +106,40 @@ _ELSEWHERE: tuple[tuple[str, str, str], ...] = (
         "saturation, contamination, and verifiers.",
     ),
     (
-        "Download the full dataset",
+        "Public dataset on Hugging Face",
         "https://huggingface.co/datasets/ktwu01/benchmark-radar",
-        "The benchmark catalog, scores, and daily discovery records.",
+        "Downloadable benchmark catalog, reported scores, and daily discovery archives.",
     ),
     (
-        "Build log: every day of this project, written up",
+        "Project engineering log",
         "https://koutian.is-a.dev/year-archive/",
-        "Koutian Wu's blog, with a post for each day of work from day 1 onward.",
+        "Chronological engineering notes documenting the project from initial release onward.",
     ),
     (
-        "Day 47: Citation Surfaces Turn Reader-First",
+        "Engineering note: Citation surfaces",
         "https://koutian.is-a.dev/posts/2026/09/benchmark-radar-day47/",
-        "Koutian Wu's build log on the citation card, CITATION.md, and navigation.",
+        "Design record for citation metadata, CITATION.md, and publication navigation.",
     ),
     (
-        "Benchmark Radar: an evidence-first daily radar for AI benchmarks",
+        "Founding design note",
         "https://koutian.is-a.dev/posts/2026/07/benchmark-radar/",
-        "The post that started it, explaining the idea before any of it was built.",
+        "Initial architectural proposal for an evidence-first daily AI benchmark radar.",
     ),
     (
-        "Why hard benchmarks should not become coding tricks",
+        "Methodology note: Harness vs. capability",
         "https://koutian.is-a.dev/posts/2026/07/hard-benchmarks-should-not-be-coding-tricks/",
-        "What goes wrong when a benchmark rewards the harness instead of the ability.",
+        "Analysis of evaluation validity when benchmarks reward scaffold tuning over capability.",
     ),
     (
-        "The value of benchmarks and the ability to frame questions",
+        "Research note: Scientific question setting",
         "https://koutian.is-a.dev/posts/2026/07/"
         "benchmark-value-market-and-scientific-question-setting/",
-        "Whether building benchmarks counts as research, argued out in full.",
+        "Examination of benchmark construction as scientific research.",
     ),
     (
-        "Google Scholar",
+        "Maintainer publications (Google Scholar)",
         "https://scholar.google.com/citations?user=s9w1k-cAAAAJ&hl=en",
-        "Other work by the author.",
+        "Academic publication record of lead maintainer Koutian Wu.",
     ),
 )
 
@@ -164,43 +179,49 @@ _INSIDE: tuple[tuple[str, str, str], ...] = (
 
 _STORY = (
     (
-        "Why it exists",
-        "I kept running into new benchmarks while doing benchmark research. There was no "
-        "one place that listed them, said what each one tests, and showed which models "
-        "had been measured on it. So I built a collector that reads public sources every "
-        "day and writes down what it finds, with the evidence attached.",
+        "Mission and scope",
+        "AI evaluation benchmarks are published continuously across arXiv, GitHub, "
+        "dataset repositories, model cards, technical reports, and independent "
+        "leaderboards. Benchmark Radar maintains a unified, evidence-linked registry "
+        "so researchers and evaluation engineers can verify what each benchmark measures, "
+        "locate its primary artifacts, and inspect reported model performance over time.",
     ),
     (
-        "What it collects",
-        "Two things, kept apart. Every day the collector reads arXiv, GitHub, Hugging Face, "
-        "OpenReview, Semantic Scholar, Hacker News, and the labs' own release feeds, and "
-        "writes down the benchmark work that appeared that day. Separately, the scored "
-        "catalog is built from registered leaderboards and model reports: OpenCompass Hub, "
-        "LLM Stats, Artificial Analysis, the Benchmark Saturation study, and the evaluation "
-        "tables labs publish with a model. Each benchmark in that catalog keeps its own page "
-        "with the paper, code, and dataset links it has, plus every score on record.",
+        "Data architecture",
+        "The platform separates two complementary layers. Daily discovery continuously "
+        "monitors public research repositories, academic indices, and first-party lab "
+        "feeds to record newly released evaluation work. Separately, the benchmark "
+        "catalog consolidates structured records from registered leaderboards and "
+        "primary model reports—including OpenCompass Hub, LLM Stats, Artificial Analysis, "
+        "Benchmark Saturation, Aider, MTEB, Harbor Hub, EvalScope, and the Hugging Face "
+        "Hub—giving each "
+        "benchmark a canonical page with its paper, code, dataset, and score history.",
     ),
     (
-        "The rule the whole project follows",
-        "A number is only worth as much as the document it came from. Scores stay "
-        "partitioned by the source that reported them and are never merged into a single "
-        "ranking, because those sources measure under different conditions and say so. "
-        "Where a field is missing, the page leaves it out rather than filling it in.",
+        "Evidence and neutrality policy",
+        "Every metric on Benchmark Radar is bound to the primary document from which it "
+        "was read. Reported scores remain strictly partitioned by source and are never "
+        "collapsed into an unverified cross-source average, because evaluation providers "
+        "differ in prompts, tool scaffolds, and sampling conditions. Missing fields are "
+        "disclosed explicitly rather than imputed.",
     ),
     (
-        "Where it is going",
-        "Wider coverage, with more sources and faster pickup of new releases; a deeper "
-        "audit layer, linking more independent audits to the scores they examine; interop "
-        "with community efforts such as Every Eval Ever; and better views of score history.",
+        "Roadmap",
+        "Ongoing development focuses on expanding primary source coverage and pickup "
+        "speed, linking independent evaluation audits directly to score observations, "
+        "interoperating with open evaluation initiatives such as Every Eval Ever, and "
+        "deepening longitudinal score-history analysis.",
     ),
     (
-        "Who makes it",
-        "Benchmark Radar is built by Koutian Wu et al. and open to contributions. The web UI is "
-        "AGPL-3.0, the pipeline is MIT-licensed, and the data files are under Benchmark Radar "
-        "Data Terms (free for non-commercial use with citation; commercial use, resale, bulk "
-        "redistribution, and automated scraping require a written license). The data is "
-        "downloadable in full for non-commercial use, and every page is generated from the same "
-        "public corpus, so anyone can check a claim against its source.",
+        "Governance and licensing",
+        "Benchmark Radar is maintained by Koutian Wu et al. with open community "
+        "contributions. The web interface is licensed under AGPL-3.0, the collection "
+        "pipeline and CLI are MIT-licensed, and data files are governed by the Benchmark "
+        "Radar Data Terms (free for non-commercial use with citation to arXiv:2609.11115; "
+        "commercial use, resale, bulk redistribution, and automated scraping require a "
+        "written license from Koutian Wu (k@benchmark-radar.org)). Every published page "
+        "is generated deterministically from the same public corpus so claims remain "
+        "independently auditable.",
     ),
 )
 
@@ -311,10 +332,11 @@ def about_body() -> str:
   <p class="blog-lede">{esc(ABOUT_LEDE)}</p>
   {_badge()}
 </header>
-<div class="blog-prose">{_section("Who uses it", _USED_BY)}
+<div class="blog-prose">{_section("Official domains and verification", _OFFICIAL_DOMAINS)}
+{_section("Institutional readership", _USED_BY)}
 {_showcase()}
 {story}
-<section><h2>Where to start</h2>{_inside_list()}</section>
+<section><h2>Platform directory</h2>{_inside_list()}</section>
 <section><h2>Benchmark Radar elsewhere</h2>{_link_list(_ELSEWHERE)}</section>
 </div>"""
 

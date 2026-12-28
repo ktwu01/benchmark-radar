@@ -46,10 +46,10 @@ Examples of unacceptable behavior include:
 
 ## Contributing
 
-Before you start a PR, answer the four questions in
-[`CONTRIBUTING.md`](CONTRIBUTING.md#before-you-start-a-pr): what outcome you
-really want, what the highest-leverage variable is, whether the work moves
-that variable, and who the customer is. The questions stay in
+Before you start a PR, answer the two questions in
+[`CONTRIBUTING.md`](CONTRIBUTING.md#before-you-start-a-pr): who the reader or
+user is and what problem they actually need solved, and whether this change is
+the highest-leverage way to solve it. The questions stay in
 `CONTRIBUTING.md` so the review guides that link to them keep working; this
 code of conduct is where the community's behavioral expectations live.
 

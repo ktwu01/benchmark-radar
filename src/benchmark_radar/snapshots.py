@@ -70,6 +70,7 @@ from .site_showcase import write_showcase
 from .site_standalone import write_standalone_pages
 from .site_talks import write_talks
 from .sources import github_release_title
+from .topic_radar import write_direction_feeds
 from .zenodo_versions import annotate_deposits
 
 SCHEMA_VERSION = 2
@@ -2336,6 +2337,14 @@ def rebuild_dashboard(
         # each day hid; these consumers only need the filtered history.
         published, _ = hide_copies_of_present_originals(snapshots)
         write_feed(published, feed_output)
+        catalog_index_path = benchmark_shard_dir.parent / "benchmark-index.json"
+        if catalog_index_path.is_file():
+            write_direction_feeds(
+                json.loads(catalog_index_path.read_text(encoding="utf-8")),
+                published,
+                feed_output.parent / "feeds" / "directions",
+                shard_dir=benchmark_shard_dir,
+            )
         # One page per collection day, plus the blog's own feed. Built from the
         # same validated snapshots the dashboard is, in the same run, so a
         # brief can never describe a day the published corpus has moved past.
