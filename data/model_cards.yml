@@ -12219,6 +12219,7 @@ model_cards:
   - id: jw_thinking_machines_lab_inkling_small
     organization: "Thinking Machines Lab"
     model: "Inkling-Small"
+    release_id: jw_thinking_machines_lab_inkling_small
     document_type: release_post
     published: 2026-07-30
     url: "https://thinkingmachines.ai/news/inkling-small/"
@@ -12227,7 +12228,25 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://thinkingmachines.ai/news/inkling-small/", "https://thinkingmachines.ai/model-card/inkling-small/"]
-    benchmarks: [aa_intelligence_index, swe_bench_verified, swe_bench_pro, terminal_bench, scicode, gdpval, mcp_atlas, tau3_bench, browsecomp, toolathlon_verified, aa_briefcase, gpqa_diamond, hle, aime, hmmt, critpt, arc_agi, arc_agi_2, simpleqa, aa_omniscience, ifbench, global_mmlu, strongreject, fortress, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, forecastbench, prophet_arena]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its model
+    # card together. Kept here: what the post's text tables, notes and source list name
+    # (tau3-Banking for tau3-bench, Audio MC for Audio MultiChallenge). The post credits
+    # Artificial Analysis as a data source but does not report the AA Intelligence Index;
+    # the card does. The card is thinking_machines_inkling_small_model_card.
+    benchmarks: [swe_bench_verified, swe_bench_pro, terminal_bench, scicode, gdpval, mcp_atlas, tau3_bench, browsecomp, toolathlon_verified, aa_briefcase, gpqa_diamond, hle, aime, hmmt, critpt, arc_agi, arc_agi_2, simpleqa, aa_omniscience, ifbench, global_mmlu, strongreject, fortress, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, forecastbench, prophet_arena]
+
+  - id: thinking_machines_inkling_small_model_card
+    organization: "Thinking Machines Lab"
+    model: "Inkling-Small"
+    release_id: jw_thinking_machines_lab_inkling_small
+    document_type: model_card
+    published: 2026-07-30
+    url: "https://thinkingmachines.ai/model-card/inkling-small/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the evaluation tables name each benchmark here; they do
+    # not include ForecastBench or Prophet Arena, which only the post reports. Dated by
+    # its release date.
+    benchmarks: [aa_intelligence_index, swe_bench_verified, swe_bench_pro, terminal_bench, scicode, gdpval, mcp_atlas, tau3_bench, browsecomp, toolathlon_verified, aa_briefcase, gpqa_diamond, hle, aime, hmmt, critpt, arc_agi, arc_agi_2, simpleqa, aa_omniscience, ifbench, global_mmlu, strongreject, fortress, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench]
 
   - id: jw_qwen_qwen3_8_max
     organization: "Qwen"
