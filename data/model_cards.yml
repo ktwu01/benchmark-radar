@@ -12280,6 +12280,7 @@ model_cards:
   - id: jw_xai_grok_4_6
     organization: "xAI"
     model: "Grok 4.6"
+    release_id: jw_xai_grok_4_6
     document_type: release_post
     published: 2026-08-12
     url: "https://x.ai/news/grok-4-6"
@@ -12288,8 +12289,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://x.ai/news/grok-4-6", "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"]
-    benchmarks: [aa_intelligence_index, gdpval, cursor_bench, deepswe, frontiercode, apex_agents, apex_swe, aa_briefcase, terminal_bench, harvey_lab, swe_marathon, office_qa_pro, eebench, 3dcodebench, partbench, cadgenbench, cadbench, spacexai_mts_eval, inferenceeval, kernelbenchinternal, deepsearchqa, cybergym, cvebench, securecodereview, hackerbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
+    # Split 2026-12-27 (#1698): the import read the post and the model card together.
+    # Kept here: the post's Evals table and chart tabs (read from a full-page screenshot).
+    # The card is xai_grok_4_6_model_card.
+    benchmarks: [aa_intelligence_index, gdpval, cursor_bench, deepswe, frontiercode, apex_agents, apex_swe, aa_briefcase, terminal_bench, harvey_lab]
     tracker_benchmarks: [aa_intelligence_index]
+
+  - id: xai_grok_4_6_model_card
+    organization: "xAI"
+    model: "Grok 4.6"
+    release_id: jw_xai_grok_4_6
+    document_type: model_card
+    published: 2026-08-12
+    url: "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): each benchmark has its own section (2.1 to 12.1); the card
+    # is dated 2026-08-12, revised 2026-08-17. It does not name the AA Intelligence Index.
+    benchmarks: [gdpval, cursor_bench, deepswe, frontiercode, apex_agents, apex_swe, aa_briefcase, terminal_bench, harvey_lab, swe_marathon, office_qa_pro, eebench, 3dcodebench, partbench, cadgenbench, cadbench, spacexai_mts_eval, inferenceeval, kernelbenchinternal, deepsearchqa, cybergym, cvebench, securecodereview, hackerbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
 
   - id: jw_google_gemini_3_7_flash
     organization: "Google"

@@ -1360,4 +1360,8 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
             "jw_thinking_machines_lab_inkling_2_small",
             "thinking_machines_inkling_2_small_model_card",
         ],
+        "jw_xai_grok_4_6": [
+            "jw_xai_grok_4_6",
+            "xai_grok_4_6_model_card",
+        ],
     }
