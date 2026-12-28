@@ -9917,6 +9917,44 @@ benchmarks:
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
 
+  # #1840: the OpenRSI Foundation's other two benchmarks, beside OpenPhysics-Bench
+  # above. Both release dates are the launch entries in OpenRSI-Index's NEWS.md
+  # at d0e2311 (2026-09-23 and 2026-11-23); the AI-Infra-Bench repository's own
+  # history starts later, on 2026-12-02, so its first commit is not the release.
+  - id: openrsi_index
+    name: OpenRSI Index
+    aliases: ["OpenRSI Index", "OpenRSI-Index", "RSI Index"]
+    domain: agent
+    creator: OpenRSI Foundation
+    url: https://github.com/OpenRSI-Foundation/OpenRSI-Index
+    released: 2026-09-23
+    caveat: >-
+      Preview v0.1 of an open benchmark for research agents: each task is a real,
+      fully open model-development project, and the agent tries to improve on the
+      original authors' released recipe. The score is the final artifact's result
+      minus that recipe's result rerun unchanged, re-checked by an independent
+      verifier, with hard policy violations scored zero. Tasks keep arriving
+      through its RSI-Anything pipeline, so the task set changes between releases
+      and a result needs its task and date. Apache-2.0 code. No scores are
+      recorded. Not to be confused with Scale AI's RSI-Bench, and whether the
+      llm-stats "RSI Index" record is this benchmark has not been checked.
+  - id: openrsi_ai_infra_bench
+    name: OpenRSI AI-Infra-Bench
+    aliases: ["OpenRSI AI-Infra-Bench", "OpenRSI-AI-Infra-Bench", "AI-Infra-Bench"]
+    domain: coding_agent
+    creator: OpenRSI Foundation
+    url: https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench
+    released: 2026-11-23
+    caveat: >-
+      Part of OpenRSI Index, built with the SGLang-Omni team: 8 single-GPU tasks
+      in which a coding agent speeds up a real speech serving stack (5 TTS, 3 ASR)
+      with the model weights and GPU fixed. A score is a throughput ratio against
+      the task's starting baseline (1.0x), verified under quality and latency
+      limits, and each accepted improvement becomes the next baseline. Its own
+      leaderboard reports one 24-hour run per model and agent program, so a result
+      needs its harness, effort level and GPU. Apache-2.0 code. Its leaderboard
+      scores are not yet recorded here.
+
   # #1807. `released` is the first arXiv version, 10 November 2026.
   - id: continual_arc
     name: Continual-ARC
