@@ -510,3 +510,36 @@ snapshots:
     columns:
       benchmark_id: benchmark_id
       benchmark_name: name
+
+  - id: huggingface_bench_2026-12-26
+    source: Hugging Face Hub
+    source_url: https://huggingface.co/datasets
+    crawled_at: "2026-12-26T20:31:05Z"
+    description: >-
+      Every public Hugging Face dataset whose name contains "bench", ignoring
+      case, with 10 or more likes on 2026-12-26 (#1806): 607 datasets. The
+      daily Hub connector searches words of the repo id inside a lookback
+      window, so a one-word name (UnsafeBench, WebExploitBench-v1.2) or a
+      popular dataset nobody has edited recently never reached the catalog.
+      scripts/export_huggingface_bench_datasets.py walks the Hub's dataset
+      list by likes and keeps only short facts the Hub publishes (id, dates,
+      likes, downloads, gating, licence, arXiv tags, task and modality tags),
+      never card text; scripts/reshape_huggingface_bench.py writes one record
+      per dataset, keyed by its Hub id, named by its repo name, with its Hub
+      page as the source link. No release date is published: the Hub records
+      when a repository was created, and a repository can be made public
+      later, so the creation time stays in the record's metadata only. The Hub's arXiv tags name every paper a card cites, so none
+      becomes a paper link. Datasets other sources also record are not merged.
+      Some matches are run traces or result tables of a benchmark, which stay
+      as records. Rerun the export to refresh: it lists the datasets the rest
+      of the catalog does not link.
+    benchmark_file: leaderboard_snapshots/huggingface_bench_datasets_2026-12-26.csv
+    benchmark_sha256: f9545593ac6c8c0de97262e21b14c1b74842e114b399a448c052f080404c0441
+    benchmark_count: 607
+    score_series_policy: observed_only
+    benchmark_columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name
+    columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name

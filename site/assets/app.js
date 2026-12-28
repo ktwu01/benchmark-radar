@@ -1531,6 +1531,8 @@ const I18N = {
     "lab reports": "份实验室报告",
     "Independent audits": "独立审计",
     "Independent audit": "独立审计",
+    "independent audit": "项独立审计",
+    "independent audits": "项独立审计",
     "Receipt": "凭证",
     "Loading benchmark details…": "正在加载benchmark详情…",
     "Could not load details for this benchmark.": "无法加载该benchmark的详情。",
@@ -6272,6 +6274,12 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
     ? metricLabel(record.score_count, "reported score", "reported scores")
     : t("no scores collected");
   const badges = benchmarkEvidenceBadges(record.impact_counts);
+  // Published, cited criticism of the benchmark is shown where a reader
+  // chooses one, not only on its page (#1547). A count of findings, not a
+  // rating: principle.md never grades a benchmark's merit.
+  const audits = record.audit_count
+    ? ` · ${metricLabel(record.audit_count, "independent audit", "independent audits")}`
+    : "";
   const button = element("button", {
     className: "benchmark-result",
     attrs: {
@@ -6284,7 +6292,7 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
     // llm-stats collected 239 numbers, not that the benchmark is better.
     element("span", {
       className: "benchmark-result-facts",
-      text: `${catalogSourceName(record)} · ${facts}`,
+      text: `${catalogSourceName(record)} · ${facts}${audits}`,
     }),
     badges,
   ]);
@@ -6401,6 +6409,10 @@ function scoreBrowseResultRow(row) {
     element("span", { className: "benchmark-result-facts", text: [recordSourceLabel(row.record),
       row.date ? `${t(benchmarkDateLabel(row))} ${formatDate(row.date, { dateStyle: "medium" })}` : t("Date unknown"),
       matchesScoreCutoff(row.summary, 100) ? "" : t("No score reported"),
+      // Cited third-party findings, as on Home and Library rows (#1547).
+      row.record?.audit_count
+        ? metricLabel(row.record.audit_count, "independent audit", "independent audits")
+        : "",
       matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : matchedModel.date_precision === "measurement" ? "Measured" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
     ].filter(Boolean).join(" · ") }),
     state.benchmarkQuery ? benchmarkEvidenceBadges(record?.impact_counts) : null,
@@ -7305,6 +7317,15 @@ function libraryRow(record, names, saved) {
         })
       : null,
     element("span", { text: recordSourceLabel(record) }),
+    // Cited third-party findings about the benchmark, linked to where the
+    // page lists them (#1547).
+    record.audit_count
+      ? element("a", {
+          className: "library-audits",
+          text: metricLabel(record.audit_count, "independent audit", "independent audits"),
+          attrs: { href: `/benchmarks/${record.slug}/#audits` },
+        })
+      : null,
     ...libraryArtifactLinks(record),
     librarySignalFact(record),
   ];
@@ -8940,6 +8961,13 @@ const CATALOG_SOURCE_META = {
       // no scores, which come from running EvalScope against a model.
       "Benchmark description from EvalScope's own registry: its overview, tags, dataset and paper. EvalScope's registry records no scores.",
     emptyKey: "EvalScope's registry records no scores for this benchmark.",
+  },
+  huggingface_bench: {
+    name: "Hugging Face Hub",
+    noteKey:
+      // #1806: popular Hub datasets named "bench", with the Hub's own facts.
+      "Dataset on the Hugging Face Hub with \"bench\" in its name and 10 or more likes: its Hub page, likes, downloads, licence and tags. The Hub lists no scores.",
+    emptyKey: "The Hugging Face Hub lists no scores for this dataset.",
   },
 };
 

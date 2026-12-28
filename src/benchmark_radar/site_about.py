@@ -193,7 +193,8 @@ _STORY = (
         "feeds to record newly released evaluation work. Separately, the benchmark "
         "catalog consolidates structured records from registered leaderboards and "
         "primary model reports—including OpenCompass Hub, LLM Stats, Artificial Analysis, "
-        "Benchmark Saturation, Aider, MTEB, Harbor Hub, and EvalScope—giving each "
+        "Benchmark Saturation, Aider, MTEB, Harbor Hub, EvalScope, and the Hugging Face "
+        "Hub—giving each "
         "benchmark a canonical page with its paper, code, dataset, and score history.",
     ),
     (

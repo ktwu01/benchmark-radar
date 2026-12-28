@@ -281,6 +281,10 @@ sources:
     kinds: [datasets, spaces]
     searches:
       - benchmark
+      # #1806: the Hub matches words of the repo id, and many benchmark
+      # datasets are named -Bench (ChatRAG-Bench, CBT-Bench), not -benchmark.
+      # One-word names (UnsafeBench) still need the catalog snapshot.
+      - bench
       - evaluation
       - leaderboard
       - preference
