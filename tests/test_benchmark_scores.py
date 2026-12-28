@@ -807,3 +807,210 @@ def test_phi_4_unknown_comparison_setups_do_not_form_a_shared_series():
         assert all(group["point_count"] == 1 for group in series)
         assert all(group["organization_count"] == 1 for group in series)
         assert not any(group["connectable"] for group in series)
+
+
+def test_uncapped_ceiling_baseline_and_coding_agent_fields_propagate(tmp_path):
+    # Optional metadata for uncapped benchmarks and coding-agent runs travels
+    # through score_progression and normalize_reports while keeping
+    # (instrument, protocol) as the strict comparability key.
+    from benchmark_radar.catalog_reports import normalize_reports
+
+    document = minimal_scores(
+        results=[
+            result(
+                model="Agent A",
+                reported_at="2026-10-01",
+                value=1853.5,
+                protocol="codex-cli, xhigh, 100 turns",
+                harness=" codex-cli ",
+                effort=" xhigh ",
+                turn_budget=100,
+                cost_usd_per_task=12.7,
+            ),
+            result(
+                model="Agent B",
+                reported_at="2026-10-15",
+                value=1956.6,
+                protocol="claude-code, max, 100 turns",
+                harness="claude-code",
+                effort="max",
+                turn_budget=100,
+                # Explicit $0 local/open-weight run (not an omitted cost).
+                cost_usd_per_task=0,
+            ),
+        ]
+    )
+    document["benchmarks"][0].update(
+        metric="uncapped_speedup_score",
+        unit="score",
+        ceiling="uncapped",
+        baseline_value=1000,
+        baseline_label=" repaired human PR ",
+    )
+    scores = load_scores(write_scores(tmp_path, document))
+    track = score_progression(scores)["benchmarks"]["alpha"]
+    assert track["ceiling"] == "uncapped"
+    assert track["baseline_value"] == 1000.0
+    assert track["baseline_label"] == "repaired human PR"
+    # Distinct protocols remain separate series rather than falsely connecting
+    # different harnesses/effort tiers.
+    assert len(track["series"]) == 2
+    assert all(not group["connectable"] for group in track["series"])
+    first_obs = track["observations"][0]
+    assert first_obs["harness"] == "codex-cli"
+    assert first_obs["effort"] == "xhigh"
+    assert first_obs["turn_budget"] == 100
+    assert first_obs["cost_usd_per_task"] == 12.7
+    assert track["observations"][1]["cost_usd_per_task"] == 0.0
+
+    registry = {
+        "benchmarks": [{"id": "alpha", "name": "Alpha", "domain": "coding", "caveat": "Fixture"}],
+        "model_cards": [],
+        "source_documents": [external_source(id="card_one")],
+    }
+    normalized = normalize_reports(registry, scores)
+    series = normalized["score_series"][0]
+    assert series["ceiling"] == "uncapped"
+    assert series["baseline_value"] == 1000.0
+    assert series["baseline_label"] == "repaired human PR"
+    obs_by_model = {row["model_name"]: row for row in normalized["score_observations"]}
+    assert obs_by_model["Agent A"]["harness"] == "codex-cli"
+    assert obs_by_model["Agent A"]["effort"] == "xhigh"
+    assert obs_by_model["Agent A"]["turn_budget"] == 100
+    assert obs_by_model["Agent A"]["cost_usd_per_task"] == 12.7
+    assert obs_by_model["Agent B"]["cost_usd_per_task"] == 0.0
+
+
+def test_omitted_optional_metadata_leaves_output_shape_unchanged(tmp_path):
+    # Existing metadata-free benchmarks and rows must not gain null-valued keys.
+    document = minimal_scores(results=[result(value=75.0)])
+    scores = load_scores(write_scores(tmp_path, document))
+    track = score_progression(scores)["benchmarks"]["alpha"]
+    for key in ("ceiling", "baseline_value", "baseline_label"):
+        assert key not in track
+    obs = track["observations"][0]
+    for key in ("harness", "effort", "turn_budget", "cost_usd_per_task"):
+        assert key not in obs
+
+
+def test_capped_ceiling_accepts_explicit_bound_and_protocol_governs_dedup(tmp_path):
+    # `ceiling: capped` is valid when unit is percent or max_score is declared.
+    # Identical (benchmark_id, instrument, protocol, model, source_id) remains
+    # a duplicate error even if `harness` differs.
+    document = minimal_scores(
+        results=[
+            result(model="Agent A", protocol="shared-protocol", harness="codex-cli", value=50.0),
+            result(model="Agent A", protocol="shared-protocol", harness="claude-code", value=55.0),
+        ]
+    )
+    document["benchmarks"][0]["ceiling"] = "capped"
+    with pytest.raises(BenchmarkScoreError, match="repeats 'Agent A'"):
+        load_scores(write_scores(tmp_path, document))
+
+    valid_doc = minimal_scores(
+        results=[result(model="Agent A", protocol="p1", harness="codex-cli", value=0.8)]
+    )
+    valid_doc["benchmarks"][0].update(
+        unit="score",
+        min_score=0,
+        max_score=1,
+        ceiling="capped",
+        baseline_value=0,
+        baseline_label="empty baseline",
+    )
+    track = score_progression(load_scores(write_scores(tmp_path, valid_doc)))["benchmarks"]["alpha"]
+    assert track["ceiling"] == "capped"
+    assert track["baseline_value"] == 0.0
+    assert track["baseline_label"] == "empty baseline"
+
+
+@pytest.mark.parametrize(
+    "benchmark_patch,pattern",
+    [
+        ({"unit": "score", "ceiling": "open"}, "ceiling must be one of"),
+        ({"unit": "score", "ceiling": None}, "ceiling must be one of"),
+        (
+            {"unit": "score", "ceiling": "capped"},
+            "requires unit 'percent' or an explicit max_score",
+        ),
+        ({"unit": "score", "max_score": 100, "ceiling": "uncapped"}, "alongside max_score"),
+        ({"unit": "percent", "ceiling": "uncapped"}, "percent unit"),
+        (
+            {"unit": "score", "baseline_value": True, "baseline_label": "b"},
+            "must be a finite number",
+        ),
+        (
+            {"unit": "score", "baseline_value": None, "baseline_label": "b"},
+            "must be a finite number",
+        ),
+        (
+            {"unit": "score", "baseline_value": float("nan"), "baseline_label": "b"},
+            "must be a finite number",
+        ),
+        (
+            {"unit": "score", "baseline_value": 10**400, "baseline_label": "b"},
+            "must be a finite number",
+        ),
+        ({"unit": "percent", "baseline_value": 105, "baseline_label": "b"}, "outside 0-100"),
+        (
+            {
+                "unit": "score",
+                "min_score": 0,
+                "max_score": 10,
+                "baseline_value": 11,
+                "baseline_label": "b",
+            },
+            "exceeds",
+        ),
+        (
+            {
+                "unit": "score",
+                "min_score": 0,
+                "max_score": 10,
+                "baseline_value": -1,
+                "baseline_label": "b",
+            },
+            "below",
+        ),
+        ({"unit": "score", "baseline_value": 1000}, "requires a non-empty baseline_label"),
+        (
+            {"unit": "score", "baseline_value": 1000, "baseline_label": "   "},
+            "requires a non-empty baseline_label",
+        ),
+        ({"unit": "score", "baseline_label": "orphan"}, "baseline_label requires baseline_value"),
+    ],
+)
+def test_invalid_ceiling_or_baseline_value_is_rejected(tmp_path, benchmark_patch, pattern):
+    document = minimal_scores(results=[result(value=5.0)])
+    document["benchmarks"][0].update(benchmark_patch)
+    with pytest.raises(BenchmarkScoreError, match=pattern):
+        load_scores(write_scores(tmp_path, document))
+
+
+@pytest.mark.parametrize(
+    "row_patch,pattern",
+    [
+        ({"harness": "   "}, "harness must be a non-empty string"),
+        ({"harness": None}, "harness must be a non-empty string"),
+        ({"harness": 123}, "harness must be a non-empty string"),
+        ({"effort": ""}, "effort must be a non-empty string"),
+        ({"effort": None}, "effort must be a non-empty string"),
+        ({"turn_budget": 0}, "turn_budget must be a positive integer"),
+        ({"turn_budget": -5}, "turn_budget must be a positive integer"),
+        ({"turn_budget": None}, "turn_budget must be a positive integer"),
+        ({"turn_budget": True}, "turn_budget must be a positive integer"),
+        ({"turn_budget": 10.5}, "turn_budget must be a positive integer"),
+        ({"cost_usd_per_task": -0.1}, "cost_usd_per_task must be a non-negative finite number"),
+        ({"cost_usd_per_task": None}, "cost_usd_per_task must be a non-negative finite number"),
+        ({"cost_usd_per_task": True}, "cost_usd_per_task must be a non-negative finite number"),
+        (
+            {"cost_usd_per_task": float("inf")},
+            "cost_usd_per_task must be a non-negative finite number",
+        ),
+        ({"cost_usd_per_task": 10**400}, "cost_usd_per_task must be a non-negative finite number"),
+    ],
+)
+def test_invalid_coding_agent_row_fields_are_rejected(tmp_path, row_patch, pattern):
+    document = minimal_scores(results=[result(**row_patch)])
+    with pytest.raises(BenchmarkScoreError, match=pattern):
+        load_scores(write_scores(tmp_path, document))

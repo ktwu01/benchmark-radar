@@ -68,6 +68,29 @@
 # document, such as an evaluation partner whose runs the publisher's paper
 # reports. Without it, the document's publisher is credited as the measurer.
 #
+# OPTIONAL METADATA FOR UNCAPPED BENCHMARKS & CODING AGENTS (issue #1753)
+#
+# Per-benchmark entries under `benchmarks:` may optionally declare:
+# - `ceiling`: `capped` or `uncapped` (describes the scale's upper bound, not a
+#   saturation verdict; `capped` requires `unit: percent` or `max_score`, and
+#   `uncapped` cannot be combined with `max_score` or `unit: percent`).
+# - `baseline_value` + `baseline_label`: finite numeric reference baseline and
+#   short description (only for instrument-defined invariant baselines, e.g.,
+#   `baseline_value: 1000`, `baseline_label: repaired human PR`). Both must be
+#   declared together.
+#
+# Individual score rows under `results:` may optionally declare verbatim
+# descriptive coding-agent metadata alongside `protocol`:
+# - `harness`: agent scaffold / CLI name as reported (e.g., `claude-code`).
+# - `effort`: reported reasoning/effort tier (vendor-specific, e.g., `max`).
+# - `turn_budget`: positive integer turn cap when reported.
+# - `cost_usd_per_task`: non-negative finite mean USD cost per task/instance
+#   when reported (omit when unreported; never encode unknown cost as 0).
+# Explicit `null` is rejected on all optional fields; omit them when absent.
+# `protocol` remains the strict comparability and deduplication key: materially
+# different harnesses, effort tiers, or budgets must still carry distinct
+# `protocol` strings.
+#
 # A NOTE ON PRECISION
 #
 # GPQA Diamond has 198 items, so single-run accuracy can only land on multiples
