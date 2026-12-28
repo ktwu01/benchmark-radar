@@ -127941,5 +127941,126 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Adepeju Peace Orefejo"
+        ],
+        "blurb": "The newly captured AttestBench release tests whether an evaluator can judge tool-using agents from their evidence rather than from the agent’s final claim.",
+        "blurb_zh": "新收录的 AttestBench 版本测试评估器能否依据工具使用型智能体提供的证据进行判断，而不是依据智能体的最终声明。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-27T15:01:06+00:00",
+        "source": "Hugging Face",
+        "title": "pandorasBoxee/attest-benchmark",
+        "url": "https://huggingface.co/datasets/pandorasBoxee/attest-benchmark"
+      },
+      {
+        "affiliations": [
+          "Waseda Daigaku Ningen Kagaku Gakujutsuin"
+        ],
+        "authors": [
+          "Sora Kato",
+          "Shoji Nishimura"
+        ],
+        "blurb": "The new CellGemma diagnostic archive packages 2,560 raw inference outputs with split-control prompt manifests, disjoint ground-truth gene-expression tables, frozen evaluation files, and separate human organoid time-series data.",
+        "blurb_zh": "新的 CellGemma 诊断档案收录了 2,560 份原始推理输出，并配有控制数据划分的提示清单、互不重叠的基因表达真值表、冻结的评估文件，以及单独的人类类器官时间序列数据。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-28T07:02:03+00:00",
+        "source": "DataCite",
+        "title": "CellGemma Gut Microbial Metabolite Perturbation Diagnostic Benchmark Dataset (v1.0): 2,560 Inference Outputs, Split-Control Manifests, Ground-Truth DEGs, and Organoid Temporal Grounding",
+        "url": "https://doi.org/10.5281/zenodo.25081808"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "LinD"
+        ],
+        "blurb": "The new MERLION-Bench evaluates historical-photo descriptions claim by claim to determine whether a vision-language model—one that processes images and text—is relying on pictured content or merely reading captions printed on the image.",
+        "blurb_zh": "新的 MERLION-Bench 逐项核查历史照片描述中的声明，以判断视觉语言模型——即处理图像和文本的模型——究竟是在依据图中内容，还是只是在读取印在图像上的说明文字。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-27T07:01:21+00:00",
+        "source": "Hugging Face",
+        "title": "lin-du/MERLION-Bench",
+        "url": "https://huggingface.co/datasets/lin-du/MERLION-Bench"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Apurva Gandhi"
+        ],
+        "blurb": "The newly captured DARE-Bench Harbor release turns open-ended data-science work into agent tasks with input files, held-out targets, and automatic verification of submitted prediction files.",
+        "blurb_zh": "新收录的 DARE-Bench Harbor 版本将开放式数据科学工作转化为智能体任务，提供输入文件、留出目标，以及对所提交预测文件的自动验证。",
+        "categories": [
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-28T09:09:24+00:00",
+        "source": "Hugging Face",
+        "title": "apurvaga/dare-bench-harbor",
+        "url": "https://huggingface.co/datasets/apurvaga/dare-bench-harbor"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Han Li"
+        ],
+        "blurb": "The new urban cooperative multi-drone benchmark supplies seven city environments built from building geometry, roads, population, and wind, paired with synthetic planning instances ranging from 20–100 tasks and 4–20 drones.",
+        "blurb_zh": "新的城市多无人机协作基准提供了七个由建筑几何形态、道路、人口和风况构建的城市环境，并配有任务数量从 20–100、无人机数量从 4–20 不等的合成规划实例。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-28T11:52:09+00:00",
+        "source": "DataCite",
+        "title": "An urban benchmark dataset for cooperative multi-UAV task planning",
+        "url": "https://doi.org/10.6084/m9.figshare.35289340.v3"
+      },
+      {
+        "affiliations": [
+          "Department of Mathematics, Faculty of Applied Science, King Mongkut’s University of Technology North Bangkok, 1518 Pracharat 1 Road, Wongsawang, Bangsue, Bangkok 10800, Thailand"
+        ],
+        "authors": [
+          "Sakchai Tangprasert",
+          "Suwit Chanthasen"
+        ],
+        "blurb": "The new FakeNews V2 benchmark rebuilds a 20,491-record Thai misinformation corpus with leakage audits and source-aware evaluation.",
+        "blurb_zh": "新的 FakeNews V2 基准重建了一个包含 20,491 条记录的泰语虚假信息语料库，并加入泄漏审计和来源感知评估。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-26T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "FakeNews V2: A Leakage-Audited and Source-Aware Benchmark for Thai Misinformation Detection",
+        "url": "https://doi.org/10.3390/info0004739547"
+      }
+    ],
+    "date": "2026-12-28",
+    "schema_version": 1,
+    "top": [
+      "https://huggingface.co/datasets/pandorasBoxee/attest-benchmark",
+      "https://doi.org/10.5281/zenodo.25081808",
+      "https://huggingface.co/datasets/lin-du/MERLION-Bench"
+    ]
+  },
   "since": "2026-12-26T13:46:52.079825+00:00"
 }
