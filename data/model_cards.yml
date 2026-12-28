@@ -12324,7 +12324,7 @@ model_cards:
     published: 2026-12-18
     url: https://www.primeintellect.ai/blog/intellect-4
     retrieved_at: 2026-12-27
-    benchmarks: [deepswe, swe_sweep, programbench, terminal_bench, automationbench, apex_agents, gdp_pdf, hle]
+    benchmarks: [deepswe, swe_sweep, programbench, terminal_bench, automationbench, enterpriseops_gym, apex_agents, gdp_pdf, hle]
 
   # Issue #1822: MiniMax-M4 technical report (arXiv:2612.11484v1).
   # FrontierCode-AA 2.0 (33.0 in Table 2) is evaluated by Artificial Analysis
@@ -12337,4 +12337,4 @@ model_cards:
     published: 2026-12-07
     url: https://arxiv.org/abs/2612.11484
     retrieved_at: 2026-12-27
-    benchmarks: [frontiercode_aa_2_0, terminal_bench, swe_marathon, swe_sweep, frontierswe, programbench, nl2repo, vibe_code_bench, code_arena, design_arena, pmpp_hard, terminal_bench_science, posttrainbench, osworld, finance_agent, tax_agent_bench]
+    benchmarks: [frontiercode_aa_2_0, terminal_bench, swe_marathon, swe_sweep, frontierswe, programbench, nl2repo, vibe_code_bench, code_arena, design_arena, pmpp_hard, terminal_bench_science, posttrainbench, vals_index, osworld, finance_agent, vals_finance_index, frontier_finance, bankertoolbench, excel_modeling_benchmark, tax_agent_bench]
