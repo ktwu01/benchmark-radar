@@ -1360,6 +1360,14 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
             "jw_openai_gpt_5_5_gpt_5_5_pro",
             "openai_gpt_5_5_system_card",
         ],
+        "jw_openai_gpt_6_1_sol": [
+            "jw_openai_gpt_6_1_sol",
+            "openai_gpt_6_1_sol_release_post",
+        ],
+        "jw_openai_gpt_6_1_terra": [
+            "jw_openai_gpt_6_1_terra",
+            "openai_gpt_6_1_terra_system_card",
+        ],
         "jw_openai_gpt_6_astra": [
             "jw_openai_gpt_6_astra",
             "openai_gpt_6_astra_system_card",

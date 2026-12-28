@@ -12682,7 +12682,8 @@ model_cards:
   - id: jw_openai_gpt_6_1_sol
     organization: "OpenAI"
     model: "GPT-6.1 Sol"
-    document_type: release_post
+    release_id: jw_openai_gpt_6_1_sol
+    document_type: system_card
     published: 2026-09-29
     url: "https://deploymentsafety.openai.com/gpt-6-1-sol"
     retrieved_at: 2026-12-06
@@ -12690,8 +12691,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://deploymentsafety.openai.com/gpt-6-1-sol", "https://developers.openai.com/api/docs/models/gpt-6.1-sol", "https://openai.com/index/introducing-gpt-6-1-sol/", "https://cdn.openai.com/pdf/38e3efcf-545e-44cd-99ec-2b7eb395f4cc/oai_GPT_6_1_Sol.pdf", "https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf"]
-    benchmarks: [healthbench_professional, healthbench, sec_bench_pro, exploitgym, deepswe, automationbench, osworld, terminal_bench_science, mentalhealthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, aav_capsid_packaging_prediction, exploitbench, internal_research_debugging_evaluation, kernelgen_1p, cot_control]
-    tracker_benchmarks: [healthbench_professional, healthbench, sec_bench_pro, deepswe, automationbench, osworld]
+    # Retyped 2026-12-28 (#1698): this url is the GPT-6.1 Sol system card addendum (dated
+    # 2026-09-29), not a release post. Kept here only where it reports a result (SecureBio VCT as
+    # Multimodal Troubleshooting Virology, LAB-Bench as ProtocolQA Open-Ended). The post is
+    # openai_gpt_6_1_sol_release_post.
+    benchmarks: [healthbench_professional, healthbench, sec_bench_pro, exploitgym, mentalhealthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, aav_capsid_packaging_prediction, exploitbench, internal_research_debugging_evaluation, kernelgen_1p, cot_control]
+    tracker_benchmarks: [healthbench_professional, healthbench, sec_bench_pro]
+
+  - id: openai_gpt_6_1_sol_release_post
+    organization: "OpenAI"
+    model: "GPT-6.1 Sol"
+    release_id: jw_openai_gpt_6_1_sol
+    document_type: release_post
+    published: 2026-09-29
+    url: "https://openai.com/index/introducing-gpt-6-1-sol/"
+    retrieved_at: 2026-12-28
+    # Read 2026-12-28 (#1698): what the post's text and default charts name. Undated on the
+    # page; dated by the model's release.
+    benchmarks: [deepswe, automationbench, osworld, terminal_bench_science]
 
   - id: jw_reflection_ai_beam
     organization: "Reflection AI"
@@ -12889,6 +12906,7 @@ model_cards:
   - id: jw_openai_gpt_6_1_terra
     organization: "OpenAI"
     model: "GPT-6.1 Terra"
+    release_id: jw_openai_gpt_6_1_terra
     document_type: release_post
     published: 2026-10-26
     url: "https://openai.com/index/introducing-gpt-6-1-terra/"
@@ -12897,8 +12915,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://openai.com/index/introducing-gpt-6-1-terra/", "https://deploymentsafety.openai.com/gpt-6-1-terra", "https://deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf"]
-    benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science, healthbench_professional, healthbench, mentalhealthbench, securebio_vct, aav_capsid_packaging_prediction, exploitbench, sec_bench_pro, sandbox_bench, internal_research_debugging_evaluation, kernelgen_1p, cot_control, exploitgym]
-    tracker_benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science, healthbench_professional]
+    # Split 2026-12-28 (#1698): the import read the post and the GPT-6.1 Terra system card
+    # addendum together. Kept here: what the post's text and default charts name. The card is
+    # openai_gpt_6_1_terra_system_card.
+    benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science]
+    tracker_benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science]
+
+  - id: openai_gpt_6_1_terra_system_card
+    organization: "OpenAI"
+    model: "GPT-6.1 Terra"
+    release_id: jw_openai_gpt_6_1_terra
+    document_type: system_card
+    published: 2026-10-26
+    url: "https://deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the Addendum to the GPT-6 Astra System Card for GPT-6.1 Terra;
+    # kept here only where it reports a result (SecureBio VCT as Multimodal Troubleshooting
+    # Virology; CoT-Control as CoT Controllability). Undated; dated by the model's release.
+    benchmarks: [healthbench_professional, healthbench, mentalhealthbench, securebio_vct, aav_capsid_packaging_prediction, exploitbench, sec_bench_pro, sandbox_bench, internal_research_debugging_evaluation, kernelgen_1p, cot_control, exploitgym]
 
   - id: jw_google_gemini_4_carbon
     organization: "Google"
