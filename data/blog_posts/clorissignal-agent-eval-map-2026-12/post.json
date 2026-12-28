@@ -1,0 +1,10 @@
+{
+  "title": "Cloris's 2026.12 Agent Eval map: 12 jobs, 5 questions to ask before you trust a score",
+  "title_zh": "Cloris 的 2026.12 Agent Eval 全景图：12 类工作，5 个信分数前该问的问题",
+  "description": "Cloris (@ClorisSignal) redrew her Agent Eval map four months after the last one: 12 kinds of work an agent does, and 5 \"rulers\" that say how much a score is worth. We read it for Radar: what she claims, why it matters for people who build or train on benchmarks, and which of her benchmarks are already on Radar.",
+  "published": "2026-12-24",
+  "tags": ["agent evaluation", "harness", "judges", "essay", "map"],
+  "sources": [
+    {"title": "Cloris (@ClorisSignal), \"Eval | Agent Eval 全景图（2026.12）\" (X article), 2026-12-24", "url": "https://x.com/ClorisSignal/status/2135966853952569609"}
+  ]
+}

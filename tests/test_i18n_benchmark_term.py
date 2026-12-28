@@ -4,6 +4,9 @@ from pathlib import Path
 # Keep this broad but exlude generated / snapshot data and third-party fixtures.
 STRICT_EXCLUDE_DIRS = {
     "data/snapshots",
+    # Verbatim copies of other authors' X posts (x-post-repost archive); the
+    # original wording is the point, so it must not be rewritten to 'benchmark'.
+    "data/x_post_archive",
     "data/leaderboard_snapshots",
     "site/data",
     ".git",

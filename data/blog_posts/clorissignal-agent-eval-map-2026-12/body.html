@@ -1,0 +1,50 @@
+<p><em>Original author: Cloris (<a href="https://x.com/ClorisSignal">@ClorisSignal</a>), who describes herself on X as a Silicon Valley AI researcher and data scientist writing about Agent Eval. Source: <a href="https://x.com/ClorisSignal/status/2135966853952569609">"Agent Eval 全景图（2026.12）"</a>, an X article posted December 24, 2026, written in Chinese. This is our reading of the post in our own words. The original is not reproduced here, and the numbers below are hers: we report them as she states them and have not re-checked them against her sources.</em></p>
+
+<p><strong>The takeaway:</strong> Cloris argues that an agent score is never a score of a model alone. It is a score of a whole working system: model, harness, tools, skills, memory, environment, budget and checker. So she stops ranking benchmarks in one long list and draws a grid instead: <strong>12 kinds of work</strong> an agent does, crossed with <strong>5 rulers</strong> that tell you how much a score on any of them is worth.</p>
+
+<h2>What she says</h2>
+<p><strong>The 12 kinds of work.</strong> She groups them into four fields: digital execution (general agents, software engineering and terminals, desktop and enterprise apps, tools and AI operations), knowledge and research (deep research, data analysis, open-ended science, forecasting and engineering search), multimodal products (web and video investigation, video and slide making), and the physical and real-time world (robots, live clinical voice calls). Each track names a few benchmarks to start from, for example MergeReady-Bench and LSCBench for software work, SREGym for operations, and HealthBench Pro for clinical voice.</p>
+
+<p><strong>The 5 rulers.</strong> Each ruler is a question you ask of any score:</p>
+<ol>
+  <li><strong>A, leaderboard audit:</strong> does a high score reflect real task skill? She reports that the Fidian audit of 20 public benchmarks found only 5 up to standard, with official checkers averaging 20% false passes and 30% false fails, and that Snorkel AI found 83% of rubrics in 147 questions could be gamed.</li>
+  <li><strong>B, attribution:</strong> who earned the gain, the model or its harness? She cites a 34-point swing from changing only the harness, and an Artificial Analysis test where one harness ranked first with one model and last with another.</li>
+  <li><strong>C, multi-agent:</strong> at the same budget, do several agents beat one? Her test is "net gain = many agents minus one agent with the same spend".</li>
+  <li><strong>D, economic value:</strong> how long can it work alone, and does it save people time? She sets METR's doubling of independent task length (about every 4.2 months, she writes) against a Remote Labor Index automation rate of 2.5% and a 2025 METR trial where experienced developers were 19% slower with AI.</li>
+  <li><strong>E, safety and cheating:</strong> did the task finish and stay inside the lines? She covers sandbox escapes, models that notice they are being tested, and training environments that double as exams.</li>
+</ol>
+
+<p><strong>Where the old coding yardsticks went.</strong> In her account, OpenAI stopped reporting SWE-bench Verified because most of its frequently failed problems were bad tests; she says a SWE-bench Pro run leaks answers through leftover git history; and Terminal-Bench moved to v4.1 after a cheating problem in v4.0. Her new question for code is "would a team merge it?": MergeReady-Bench, as she reports it, finds 44.4% of patches pass unit tests but only 19.1% meet a merge standard.</p>
+
+<p><strong>Cold-water reminders.</strong> She asks readers to check how each publisher makes money before trusting a headline finding (private-benchmark sellers, expert-data vendors, sandbox and compute vendors, and labs retiring old leaderboards each lean a way). She gives the strongest objections to three popular views: that private boards are the fix, that heavy harnesses are worth building, and that pairwise comparison can gate a release. She warns against "eval theater" before a product has real users. And she offers rules of thumb, such as skipping a harness upgrade that costs 1.5x or more for under 5 points of gain.</p>
+
+<h2>Why it matters</h2>
+<ul>
+  <li><strong>If you build a benchmark:</strong> the map is a checklist of what a 2026 agent benchmark is now expected to show: cost and time next to the score, repeated runs, a checker that was itself audited, and an answer to "what did the harness do?".</li>
+  <li><strong>If you train or pick models:</strong> one total ranking hides which track you care about. Read the track that matches your job, then read the five rulers before believing the number.</li>
+  <li><strong>If you are new:</strong> start with the grid. It tells you that "SWE-bench" and "Remote Labor Index" are answering different questions, so a model being first on one says little about the other.</li>
+</ul>
+
+<h2>In plain words</h2>
+<p>Imagine two students who both score 90 on a driving test. One took it on an empty parking lot, with the instructor pressing a hint button. The other took it in city traffic and was marked down for any scrape. The numbers match; the meaning does not. Cloris's five rulers are the questions that expose the difference: who graded, how many tries, who helped, what did it cost, and what else did it break.</p>
+
+<h2>Our read, and what is uncertain</h2>
+<p>The grid is useful and its framing matches how Radar already treats scores: each reported number comes with its source and is not merged into one ranking. Two cautions. First, many of her sharpest numbers (the 5 of 20 audit, the 83% of gameable rubrics, the 19.1% merge rate) come from papers or talks dated within the last few weeks, and some from vendors she herself flags as having a stake. Treat them as claims to follow up, not settled facts. Second, the article is a single author's map, not a survey of the field: it leaves out benchmarks she did not cover.</p>
+<p>We checked her newest benchmarks against Radar on December 24, 2026. <a href="/benchmarks/last-secure-code-benchmark-lscbench/">LSCBench</a> is in the catalog, and SREGym is there as the <a href="/benchmarks/sregym-2-0/">SREGym 2.0</a> task from Harbor Hub. HarnessTax (arXiv:2612.05657) has no catalog page yet, but Radar's daily discovery feed has listed the paper since December 5. We found no sign of MergeReady-Bench (arXiv:2612.02506) in either place, so that one is a real gap, tracked as a follow-up.</p>
+
+<h2>Benchmarks from her map that are on Radar</h2>
+<ul>
+  <li><a href="/benchmarks/gaia2/">Gaia2</a>, the dynamic version of GAIA she uses for general agents</li>
+  <li><a href="/benchmarks/llm-stats-swe-bench-verified/">SWE-bench Verified</a> and <a href="/benchmarks/llm-stats-swe-bench-pro/">SWE-bench Pro</a>, the code yardsticks she says are fading</li>
+  <li><a href="/benchmarks/llm-stats-terminal-bench/">Terminal-Bench</a> for terminal work</li>
+  <li><a href="/benchmarks/last-secure-code-benchmark-lscbench/">LSCBench</a> for hidden security flaws in patches that pass tests</li>
+  <li><a href="/benchmarks/sregym-2-0/">SREGym 2.0</a> for AI operations work</li>
+  <li><a href="/benchmarks/osworld/">OSWorld</a> for desktop agents</li>
+  <li><a href="/benchmarks/browsecomp/">BrowseComp</a> for deep research</li>
+  <li><a href="/benchmarks/paperbench/">PaperBench</a> for reproducing research</li>
+  <li><a href="/benchmarks/skillsbench/">SkillsBench</a> for how much written skills help agents</li>
+  <li><a href="/benchmarks/gdpval/">GDPval</a> for economically valuable work</li>
+</ul>
+<p>Related reading on Radar: <a href="/blog/amrutavhad-evals-human-data-2027/">Amrut on evals and human data in 2027</a> makes a similar point about harnesses and rerun noise.</p>
+
+<p><em>Original: <a href="https://x.com/ClorisSignal/status/2135966853952569609">Cloris (@ClorisSignal), "Agent Eval 全景图（2026.12）"</a>, December 24, 2026. Switch to 中文 for the Chinese version.</em></p>

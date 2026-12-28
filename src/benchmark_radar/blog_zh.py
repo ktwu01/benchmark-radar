@@ -32,14 +32,17 @@ from .site_shell import breadcrumb_schema, esc, organization_reference, webpage_
 
 LATEST_ZH_POST_LIMIT = 30
 
-ZH_INDEX_TITLE = "AI benchmark 每日简报 | Benchmark Radar"
-ZH_INDEX_HEADING = "AI 评测有什么新变化，为什么值得关注"
+ZH_INDEX_TITLE = "Benchmark Radar 每日简报 | 官方 AI 评测研究日志"
+ZH_INDEX_HEADING = "Benchmark Radar 每日简报"
 ZH_INDEX_DESCRIPTION = (
-    "每个收录日一页：新出现了哪些 benchmark 和评测，证据有多强，以及现有记录还不能支持哪些结论。"
+    "Benchmark Radar（benchmark-radar.org / BenchmarkRadar.ai）官方每日评测简报："
+    "汇总新发布的 AI benchmark 与评测证据，明确标注记录边界与核验出处。"
 )
 ZH_ARCHIVE_TITLE = "每日简报归档 | Benchmark Radar"
-ZH_ARCHIVE_HEADING = "全部中文简报"
-ZH_ARCHIVE_DESCRIPTION = "Benchmark Radar 全部中文每日简报，每个有中文译文的收录日一页。"
+ZH_ARCHIVE_HEADING = "每日简报完整归档"
+ZH_ARCHIVE_DESCRIPTION = (
+    "Benchmark Radar 官方中文每日简报完整归档，每个含中文译文的收录日独立成页。"
+)
 _FEED_TITLE_ZH = "Benchmark Radar 每日简报"
 # A CJK character carries about a word, and search results show about 80.
 _DESCRIPTION_LIMIT_ZH = 80
@@ -83,7 +86,7 @@ def _zh_post_page(
         "datePublished": post.published,
         "dateModified": post.updated,
         "inLanguage": "zh-Hans",
-        "author": {"@type": "Organization", "name": "Benchmark Radar"},
+        "author": organization_reference(),
         "publisher": organization_reference(),
         "isPartOf": {
             "@type": "Blog",
