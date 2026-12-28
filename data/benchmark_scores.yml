@@ -10195,7 +10195,7 @@ results:
   - benchmark_id: endlessperf
     instrument: endlessperf_1_0_46_tasks
     protocol: "Claude Code harness, 100-turn truncated snapshot of a 500-turn run; effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
-    model: MiniMax-M4
+    model: MiniMax M4
     organization: MiniMax
     source_id: endlessperf_leaderboard_aeccb1f
     reported_at: 2026-12-17

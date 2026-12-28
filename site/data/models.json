@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1207,
+  "model_count": 1206,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 450
+    "model_reports": 449
   },
   "multiple_sources": 182,
   "organizations": [
@@ -6349,25 +6349,14 @@
       }
     },
     {
-      "key": "minimax-minimax-m4-58e1ec28bf9c7010137037d1611de65d25bd9e37703c1cad9dc8616381192a84",
-      "model": "MiniMax-M4",
-      "organization": "MiniMax",
-      "provenance_sources": [
-        "model_reports"
-      ],
-      "source_counts": {
-        "model_reports": 1
-      }
-    },
-    {
-      "key": "minimax-minimax-m4-d36a259aa75c4eb79e06b2b49694f9d7f8d9a8f398a33fcaa5f6d2d7e19c1625",
+      "key": "minimax-minimax-m4",
       "model": "MiniMax M4",
       "organization": "MiniMax",
       "provenance_sources": [
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 2
+        "model_reports": 3
       }
     },
     {
