@@ -185,6 +185,15 @@ def test_export_hf_dataset(tmp_path: Path):
     with (data_dir / "catalog.jsonl").open(encoding="utf-8") as f:
         catalog_lines = [json.loads(line) for line in f]
     assert len(catalog_lines) == result.catalog_count
+    index = json.loads(Path("site/data/benchmark-index.json").read_text(encoding="utf-8"))
+    axes = ("subject", "skill", "input_modality", "interaction", "goal", "axes_basis")
+    assert {row["benchmark_id"]: [row[name] for name in axes] for row in catalog_lines} == {
+        row["key"]: [
+            *(row["axes"][name.removeprefix("input_")] for name in axes[:-1]),
+            row["axes_basis"],
+        ]
+        for row in index["benchmarks"]
+    }
     first_catalog = catalog_lines[0]
     assert "benchmark_id" in first_catalog
     assert "name" in first_catalog

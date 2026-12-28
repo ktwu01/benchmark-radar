@@ -35,6 +35,7 @@ from typing import Any
 
 from .catalog import CATALOG_SCHEMA_VERSION
 from .catalog_identity import IdentityIndex
+from .catalog_related import build_related_map
 
 DEFAULT_SHARD_DIR = Path("site/data/benchmarks")
 
@@ -76,14 +77,18 @@ def build_shard(
     identity: IdentityIndex,
     series_by_key: dict[str, dict[str, Any]],
     observations_by_key: dict[str, list[dict[str, Any]]],
+    related: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """One shard: the record, its identity siblings, and its scores by source."""
-    return {
+    """One shard: the record, its identity siblings, unified related links, and scores."""
+    shard: dict[str, Any] = {
         "schema_version": CATALOG_SCHEMA_VERSION,
         "record": record,
         "siblings": identity.siblings_for(record["key"]),
         "scores_by_source": _scores_by_source(record, series_by_key, observations_by_key),
     }
+    if related is not None:
+        shard["related"] = list(related)
+    return shard
 
 
 def write_shards(
@@ -109,6 +114,8 @@ def write_shards(
         shutil.rmtree(staging)
     staging.mkdir(parents=True)
 
+    related_by_key = build_related_map(records, identity)
+
     total_bytes = 0
     for record in records:
         shard = build_shard(
@@ -116,6 +123,7 @@ def write_shards(
             identity=identity,
             series_by_key=series_by_key,
             observations_by_key=observations_by_key,
+            related=related_by_key.get(record["key"], []),
         )
         payload = json.dumps(shard, ensure_ascii=False, sort_keys=True) + "\n"
         path = staging / f"{record['slug']}.json"

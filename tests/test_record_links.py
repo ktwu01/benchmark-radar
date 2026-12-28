@@ -65,7 +65,13 @@ def test_the_rebuild_gives_the_record_its_author_links_without_touching_its_iden
     [record] = [item for item in items if item["source_id"] == "2608.29109"]
     assert [link["url"] for link in record["author_links"]] == [ACL, DATASET]
     assert record["artifact_urls"] == original["artifact_urls"]
-    assert all("author_links" not in item for item in items if item is not record)
+    # Only records the file names get links; every other record is untouched.
+    named = set(load_record_links(Path(__file__).parents[1] / "data/record_links.yml"))
+    assert all(
+        "author_links" not in item
+        for item in items
+        if (item["source"], item["source_id"]) not in named
+    )
     assert copy.read_bytes() == before
 
 
@@ -288,3 +294,36 @@ def test_the_committed_file_gives_event_stvg_its_revised_abstract(day):
     assert "4,036 annotated event occurrences across eight domains" in sighting["summary"]
     assert "5.14% m-vIoU at the 10-minute horizon" in sighting["summary"]
     assert "4,016" not in sighting["summary"]
+
+
+def test_the_committed_file_links_agent_vigilos_old_record_to_its_new_address():
+    # #1832: the repository moved from gregl83/agent-vigilo to
+    # agent-vigilo/vigilo, and the radar has a record under each name. Both are
+    # kept as records; the old one points to the new, and both carry the
+    # licences the repository states.
+    corrections = load_record_corrections(DEFAULT_RECORD_LINKS_PATH)
+    old = corrections[("GitHub", "gregl83/agent-vigilo")]
+    new = corrections[("GitHub", "agent-vigilo/vigilo")]
+    assert old["links"][0]["url"] == "https://github.com/agent-vigilo/vigilo"
+    assert [licence["license"] for licence in old["licenses"]] == [
+        "FSL-1.1-ALv2",
+        "Apache 2.0",
+        "Apache 2.0",
+    ]
+    assert new["licenses"] == old["licenses"]
+    assert "summary" not in old and "summary" not in new
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / "data/snapshots/2026-10-27.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if (item["source"], item["source_id"]) == ("GitHub", "gregl83/agent-vigilo")
+    ]
+    apply_author_corrections(sighting)
+    assert sighting["author_links"] == old["links"]
+    assert sighting["author_links"][0]["url"] == "https://github.com/agent-vigilo/vigilo"
+    assert sighting["author_licenses_source"].startswith(
+        "https://github.com/agent-vigilo/vigilo/blob/19f8a23"
+    )

@@ -9,6 +9,7 @@ introducing paper into an aggregator's score archive or a known highest score.
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from math import isfinite
 from pathlib import Path
@@ -20,12 +21,29 @@ import yaml
 from .catalog import CatalogError
 
 DEFAULT_DATES_PATH = Path("data/catalog/benchmark_dates.yml")
+_MONTH_DATE = re.compile(r"^\d{4}-\d{2}$")
 RELEASE_BASES = {
     "paper_first_version",
     "paper_publication",
     "release_announcement",
     "dataset_published",
 }
+
+
+def _date_precision(value: str, *, allow_month: bool) -> str | None:
+    """Return 'day', 'month' (when allowed), or None for an invalid date."""
+    try:
+        if date.fromisoformat(value).isoformat() == value:
+            return "day"
+    except ValueError:
+        pass
+    if allow_month and _MONTH_DATE.fullmatch(value):
+        try:
+            if date.fromisoformat(f"{value}-01").isoformat()[:7] == value:
+                return "month"
+        except ValueError:
+            return None
+    return None
 
 
 def load_benchmark_dates(
@@ -52,12 +70,14 @@ def load_benchmark_dates(
         if "released" in fact and "first_score_reported_at" in fact:
             raise CatalogError(f"{path}: {key}: each fact must date one event")
         dated = str(fact.get(field, ""))
-        try:
-            valid = date.fromisoformat(dated).isoformat() == dated
-        except ValueError:
-            valid = False
-        if not valid:
-            raise CatalogError(f"{path}: {key}: {field} must be an exact ISO date")
+        precision = _date_precision(dated, allow_month=field == "released")
+        if precision is None:
+            expected = (
+                "an exact ISO date (YYYY-MM-DD or YYYY-MM)"
+                if field == "released"
+                else "an exact ISO date"
+            )
+            raise CatalogError(f"{path}: {key}: {field} must be {expected}")
         bases = RELEASE_BASES if field == "released" else {"score_publication"}
         if fact.get("basis") not in bases:
             raise CatalogError(f"{path}: {key}: unsupported release-date basis")
@@ -98,7 +118,18 @@ def apply_benchmark_dates(
             continue
         field = "released" if "released" in fact else "first_score_reported_at"
         existing = record.get(field)
-        if existing and (field == "released" or existing <= fact[field]):
+        # Model-report imports cite the benchmark's landing page by default.
+        # A reviewed fact for the very same date supplies the release evidence.
+        same_registry_release = (
+            field == "released"
+            and record.get("source") == "model_reports"
+            and existing == fact[field]
+        )
+        if (
+            existing
+            and not same_registry_release
+            and (field == "released" or existing <= fact[field])
+        ):
             enriched.append(record)
             continue
         reference = {
@@ -108,6 +139,8 @@ def apply_benchmark_dates(
             "note": fact["note"],
         }
         if field == "released":
+            if len(fact[field]) == 7:
+                reference["date_precision"] = "month"
             enriched.append({**record, field: fact[field], "released_reference": reference})
         else:
             reference.update(

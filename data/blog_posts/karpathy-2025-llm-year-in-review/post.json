@@ -1,0 +1,27 @@
+{
+  "title": "Karpathy: a benchmark is a verifiable environment, so it is the easiest thing to train against",
+  "title_zh": "Karpathy：benchmark 天生可验证，所以最容易被针对性训练",
+  "description": "In his 2025 LLM Year in Review, Andrej Karpathy says he lost trust in benchmarks in 2025. His reason: benchmarks are verifiable by construction, which is exactly what reinforcement learning from verifiable rewards trains on. We read the article and the essay it links, for people who build benchmarks, train models, or are new to both.",
+  "published": "2026-12-25",
+  "tags": [
+    "benchmaxxing",
+    "contamination",
+    "RLVR",
+    "verifiability",
+    "essay"
+  ],
+  "sources": [
+    {
+      "title": "Andrej Karpathy (@karpathy), \"2025 LLM Year in Review\" (X Article), 2025-12-19",
+      "url": "https://x.com/karpathy/status/2002118205729562949"
+    },
+    {
+      "title": "Andrej Karpathy, \"Verifiability\", 2025-11-17",
+      "url": "https://karpathy.bearblog.dev/verifiability"
+    },
+    {
+      "title": "Andrej Karpathy, \"2025 LLM Year in Review\" (blog cross-post)",
+      "url": "https://karpathy.bearblog.dev/year-in-review-2025/"
+    }
+  ]
+}

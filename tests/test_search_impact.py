@@ -14,7 +14,12 @@ from test_query_surfaces import _catalog
 from benchmark_radar.query import QueryError, QueryService, search_order_key
 from benchmark_radar.query_cli import run_query_cli
 from benchmark_radar.query_http import create_query_server
-from benchmark_radar.search_impact import UNKNOWN_IMPACT, impact_scores, search_order_fields
+from benchmark_radar.search_impact import (
+    UNKNOWN_IMPACT,
+    impact_counts,
+    impact_scores,
+    search_order_fields,
+)
 
 
 def _record(key: str, source: str = "llm_stats", **signals) -> dict:
@@ -24,6 +29,7 @@ def _record(key: str, source: str = "llm_stats", **signals) -> dict:
         "attention_signals": {
             "github_stars": signals.get("stars"),
             "hf_paper_upvotes": signals.get("upvotes"),
+            "collected_by": signals.get("collected_by"),
         },
         "evidence_summary": {
             "model_count": signals.get("models"),
@@ -148,6 +154,48 @@ def test_a_benchmarks_own_leaderboard_is_not_a_lab_report():
     rows = attach_evidence([record, adopted], [], [])
     assert [row["evidence_summary"]["report_count"] for row in rows] == [0, 1]
     assert impact_scores(rows)["model-reports:gobench"]["signals"]["lab_reports"]["value"] == 0.0
+
+
+def test_impact_counts_keep_measured_zeros_and_leave_out_unknown_signals():
+    from benchmark_radar.catalog import BENCHMARK_SEARCH_FIELDS, benchmark_search_payload
+
+    assert "impact_counts" in BENCHMARK_SEARCH_FIELDS
+    records = [
+        _record("empty", collected_by="2026-10-11"),
+        _record("zeros", source="model_reports", stars=0, reports=0),
+        _record(
+            "finqa",
+            source="model_reports",
+            stars=402,
+            upvotes=12,
+            models=3,
+            reports=5,
+            collected_by="2026-10-11",
+        ),
+        _record("scored", models=3, collected_by="2026-10-11"),
+    ]
+    assert impact_counts(records[0]) == {}
+    # The date belongs to the GitHub and Hugging Face counts only.
+    assert impact_counts(records[3]) == {"scored_models": 3}
+    assert impact_counts(records[1]) == {"github_stars": 0, "lab_reports": 0}
+    assert impact_counts(records[2]) == {
+        "github_stars": 402,
+        "hf_paper_upvotes": 12,
+        "scored_models": 3,
+        "lab_reports": 5,
+        "collected_by": "2026-10-11",
+    }
+    payload = benchmark_search_payload(records)
+    idx = payload["fields"].index("impact_counts")
+    assert payload["records"][0][idx] is None
+    assert payload["records"][1][idx] == {"github_stars": 0, "lab_reports": 0}
+    assert payload["records"][2][idx] == {
+        "github_stars": 402,
+        "hf_paper_upvotes": 12,
+        "scored_models": 3,
+        "lab_reports": 5,
+        "collected_by": "2026-10-11",
+    }
 
 
 def test_internal_benchmarks_demote_behind_public_ones_without_hiding_exact_matches():

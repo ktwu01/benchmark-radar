@@ -9,6 +9,8 @@ import math
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Mapping, Sequence
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -16,7 +18,7 @@ from typing import TYPE_CHECKING, Any
 import yaml
 
 from .citation import citation_block, required_citations
-from .corpus import exact_artifact_key
+from .corpus import observation_identity
 from .record_links import (
     DEFAULT_RECORD_LINKS_PATH,
     RecordLinksError,
@@ -33,6 +35,14 @@ from .search_impact import (
     search_order_fields,
 )
 from .snapshots import REQUIRED_SOURCES, load_snapshots
+from .topic_radar import (
+    DEFAULT_LIMIT,
+    DEFAULT_WINDOW_DAYS,
+    build_topic_radar,
+    latest_version,
+    load_catalog_anchors,
+    taxonomy_directions,
+)
 from .url_hosts import url_on_host
 from .zenodo_versions import (
     DEFAULT_ZENODO_VERSIONS_PATH,
@@ -59,6 +69,8 @@ REQUIRED_CATALOG_SOURCES = frozenset(
         "benchmark_saturation",
         "claire_radar",
         "harbor_hub",
+        "evalscope",
+        "huggingface_bench",
         "llm_stats",
         "model_reports",
         "mteb",
@@ -390,8 +402,11 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
     from .catalog_institutions import apply_benchmark_institutions, load_benchmark_institutions
     from .catalog_overrides import (
         apply_llm_stats_identity_overrides,
+        apply_opencompass_overrides,
         load_llm_stats_identity_overrides,
+        load_opencompass_overrides,
     )
+    from .catalog_reports import AGENT_STUDIES_TAGS_PATH, apply_radar_identity
 
     directory = normalized_path.parent
     root = directory.parent.parent
@@ -409,6 +424,11 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
             # Apply all registered rows, as the production adapter requires.
             enriched = apply_llm_stats_identity_overrides(population, overrides)
             records = [row for row in enriched if row["key"] == record["key"]]
+        opencompass_path = directory / "opencompass_overrides.yml"
+        if record.get("source") == "opencompass_hub" and opencompass_path.exists():
+            overrides = load_opencompass_overrides(population, opencompass_path)
+            enriched = apply_opencompass_overrides(population, overrides)
+            records = [row for row in enriched if row["key"] == record["key"]]
         steps = [("benchmark_dates.yml", load_benchmark_dates, apply_benchmark_dates)]
         if record.get("source") != "opencompass_hub":
             steps += [
@@ -424,6 +444,10 @@ def _trace_reviewed_record(record: dict[str, Any], normalized_path: Path) -> dic
             path = directory / filename
             if path.exists():
                 records = apply(records, load(population, path))
+        if record.get("source") == "model_reports":
+            # Without its inputs a stored identity reads as changed.
+            with suppress(FileNotFoundError):
+                records = apply_radar_identity(records, root / AGENT_STUDIES_TAGS_PATH)
     except (CatalogError, OSError, yaml.YAMLError, KeyError, TypeError, ValueError) as error:
         raise QueryError(f"cannot replay reviewed inputs: {error}", code="invalid_data") from error
     # Production stores checkout-relative lineage paths. Relativize the
@@ -471,6 +495,9 @@ def _trace_record_changes(
         # A record's first audit or its last one adds or removes the whole
         # field, which the key intersection above cannot see (#1547).
         "audits",
+        # Likewise for what the Agent Studies review adds (#1591).
+        "radar_keys",
+        "radar_links",
     }
     if record.get("identity_override") or normalized.get("identity_override"):
         fields |= {
@@ -820,9 +847,16 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
     production inputs so trace compares whole artifacts, not shared keys.
     Returns None when the current source records no longer contain ``key``.
     """
+    from .benchmark_axes import (
+        assign_benchmark_axes,
+        attach_benchmark_axes,
+        load_axis_lexicon,
+        load_axis_reviews,
+    )
     from .catalog import build_benchmark_index
     from .catalog_evidence import attach_evidence
     from .catalog_identity import apply_inherited_identity, load_identity
+    from .catalog_related import build_related_index, related_for_record
     from .catalog_shards import build_shard
     from .library_directions import (
         assign_library_directions,
@@ -834,12 +868,9 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
     catalog_dir = root / "data" / "catalog"
     try:
         identity = load_identity(population, catalog_dir / "identity.yml")
+        resolved_population = apply_inherited_identity(population, identity)
         record = next(
-            (
-                row
-                for row in apply_inherited_identity(population, identity)
-                if row.get("key") == key
-            ),
+            (row for row in resolved_population if row.get("key") == key),
             None,
         )
         if record is None:
@@ -857,6 +888,14 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
             if row.get("key") == key
         ]
         [record] = attach_evidence([record], series, observations)
+        lexicon_path = catalog_dir / "axis_lexicon.yml"
+        if lexicon_path.exists():
+            axes, _ = assign_benchmark_axes(
+                population,
+                load_axis_lexicon(lexicon_path),
+                load_axis_reviews(population, catalog_dir / "axis_reviews.yml"),
+            )
+            [record] = attach_benchmark_axes([record], axes)
         series_by_key = {row["key"]: row for row in series}
         directions = assign_library_directions(
             population,
@@ -874,11 +913,13 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
             directions_by_key=directions,
             signals_by_key=signals,
         )
+        related_index = build_related_index(resolved_population, identity.siblings_by_key)
         shard = build_shard(
             record,
             identity=identity,
             series_by_key=series_by_key,
             observations_by_key={key: observations} if observations else {},
+            related=related_for_record(record, identity.siblings_for(key), related_index),
         )
     except QueryError:
         raise
@@ -1118,7 +1159,9 @@ def _trace_export_contains(root: Path, benchmark_id: str) -> dict[str, dict[str,
     return found
 
 
-def _validate_index_record(record: dict[str, Any], *, position: int) -> None:
+def _validate_index_record(
+    record: dict[str, Any], *, position: int, directions: Mapping[str, Any]
+) -> None:
     label = f"benchmark index record {position}"
     for field in ("key", "slug", "name", "source"):
         if not isinstance(record.get(field), str) or not record[field].strip():
@@ -1138,6 +1181,22 @@ def _validate_index_record(record: dict[str, Any], *, position: int) -> None:
     for field in ("has_paper", "has_repo", "has_dataset", "has_size"):
         if not isinstance(record.get(field), bool):
             raise QueryError(f"{label} {field} must be a boolean", code="invalid_data")
+    direction = record.get("library_direction")
+    if direction is not None:
+        # A record without a direction has none at all, so an empty one is an error.
+        value = direction.get("categories") if isinstance(direction, dict) else None
+        if not isinstance(value, list) or not value:
+            raise QueryError(
+                f"{label} library_direction categories must be a non-empty array",
+                code="invalid_data",
+            )
+        if not all(
+            isinstance(item, str) and (not directions or item in directions) for item in value
+        ):
+            raise QueryError(
+                f"{label} library_direction names a direction outside the Library taxonomy",
+                code="invalid_data",
+            )
 
 
 def _tokens(value: Any) -> tuple[str, ...]:
@@ -1181,6 +1240,16 @@ def _matches_filter(record: dict[str, Any], filters: dict[str, Any]) -> bool:
     sources = filters.get("sources")
     if sources is not None and _filter_value(record.get("source")) not in sources:
         return False
+    direction = filters.get("direction")
+    if direction is not None:
+        # Radar records have no direction, which is not the same as "unclassified".
+        if record.get("kind") == "radar":
+            return False
+        wanted = _filter_value(direction)
+        # The Library lists a record without a direction as "unclassified".
+        assigned = record.get("library_direction") or {"categories": ["unclassified"]}
+        if wanted not in {_filter_value(value) for value in assigned["categories"]}:
+            return False
     return True
 
 
@@ -1321,6 +1390,61 @@ def search_order_key(
         "impact_signals": record.get("impact_signals") or {},
     }
     return (missing, not exact, not on_topic, internal, -weighted, *rest), explanation
+
+
+_ARXIV_PAPER_YEAR = re.compile(
+    r"(?:arxiv\.org/abs/|huggingface\.co/papers/|doi\.org/10\.48550/arxiv\.)(\d{2})\d{2}\.\d{4,5}",
+    re.IGNORECASE,
+)
+
+
+def _leading_year(value: Any) -> str | None:
+    match = re.match(r"\d{4}", str(value or "").strip())
+    return match.group() if match else None
+
+
+def _is_update_only(item: dict[str, Any]) -> bool:
+    """Whether a row holds its last activity but no date of its own.
+
+    GitHub and Hugging Face snapshots before 2026-08-27 stored the update alone in
+    ``published_at``, and Agent Studies stores a study entry's last activity there
+    when the entry gives no publication date. A creation or publication date is
+    known only when a separate ``updated_at`` stands beside it.
+    """
+    if item.get("updated_at") not in {None, item.get("published_at")}:
+        return False
+    source = item.get("source")
+    return source == "Agent Studies" or (
+        source in {"GitHub", "Hugging Face"} and item.get("event_kind") == "updated"
+    )
+
+
+def _radar_publication_year(item: dict[str, Any], corpus_end: str) -> str | None:
+    """The year a Radar item was published, or None when its source does not say.
+
+    An address that names an arXiv paper carries the paper's own year, whichever
+    source found it. Otherwise ``published_at`` is used, except where it is
+    another date: the arXiv feed gives the day it announced a version, Kaggle the
+    last update, DataCite the DOI registration, OpenReview the submission's
+    creation, Brave the age of a web page, and Zenodo sometimes the deposit's
+    creation (#1166), beside the date its depositor set. A date counts once the
+    corpus, whose last day is ``corpus_end``, reaches it; "2026" and "2026-12" are
+    compared as a year and a month.
+    """
+    if match := _ARXIV_PAPER_YEAR.search(str(item.get("url") or "")):
+        value = f"20{match.group(1)}"
+    elif item.get("source") in {"arXiv", "Kaggle Dataset", "DataCite", "OpenReview", "Brave Web"}:
+        return None
+    elif _is_update_only(item):
+        return None
+    elif item.get("published_basis") == "created":
+        value = item.get("published_source_value")
+    else:
+        value = item.get("published_at")
+    stated = re.match(r"\d{4}(-\d{2}){0,2}", str(value or "").strip())
+    if not stated or stated.group() > corpus_end[: len(stated.group())]:
+        return None
+    return stated.group()[:4]
 
 
 def _unique_query_tokens(query: str) -> tuple[str, ...]:
@@ -1558,8 +1682,9 @@ class QueryService:
                     "benchmark index count does not match its records",
                     code="invalid_data",
                 )
+            directions = taxonomy_directions(index)
             for position, record in enumerate(records):
-                _validate_index_record(record, position=position)
+                _validate_index_record(record, position=position, directions=directions)
             keys = [record["key"] for record in records]
             slugs = [record["slug"] for record in records]
             if len(keys) != len(set(keys)) or len(slugs) != len(set(slugs)):
@@ -1645,7 +1770,15 @@ class QueryService:
         return self._zenodo_version_map
 
     def _radar_candidates(self) -> list[dict[str, Any]]:
-        latest_by_identity: dict[tuple[str, str], dict[str, Any]] = {}
+        return [record for record, _ in self._radar_candidates_with_items()]
+
+    def _radar_candidates_with_items(self) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+        """Each Radar record with the snapshot item that dates it.
+
+        That is the item the record was built from, or an earlier one when the
+        latest holds only a repository's last update.
+        """
+        latest_by_identity: dict[tuple[str, str], tuple[dict[str, Any], dict[str, Any]]] = {}
         # Same filter as the site build (#1232), so a declared copy the web
         # search leaves out is not returned by CLI or HTTP search either.
         snapshots, _ = hide_copies_of_present_originals(self._load_snapshots())
@@ -1665,16 +1798,9 @@ class QueryService:
             for item in snapshot["evidence_items"]:
                 source = str(item.get("source") or "")
                 source_id = str(item.get("source_id") or "")
-                identity = source_id
-                if source == "Hugging Face":
-                    # Hub kinds have independent owner/name namespaces. Use
-                    # the primary repository URL, excluding related artifacts,
-                    # to keep each kind's latest observation and public key.
-                    identity = exact_artifact_key(
-                        {"source": source, "source_id": source_id, "url": item.get("url")}
-                    )
+                identity = observation_identity(item)
                 urls = [str(item.get("url") or ""), *(item.get("artifact_urls") or [])]
-                latest_by_identity[(source, identity)] = {
+                record = {
                     "kind": "radar",
                     "key": f"radar:{source.casefold()}:{identity}",
                     "slug": None,
@@ -1696,6 +1822,8 @@ class QueryService:
                     "url": item.get("url"),
                     "artifact_urls": list(item.get("artifact_urls") or []),
                     "published_at": item.get("published_at"),
+                    # Says when that date is not the publication day.
+                    "published_basis": item.get("published_basis"),
                     "updated_at": item.get("updated_at"),
                     "score": item.get("total_score"),
                     "recommended": item.get("recommended", False),
@@ -1718,6 +1846,9 @@ class QueryService:
                         else {}
                     ),
                 }
+                previous = latest_by_identity.get((source, identity))
+                dated = previous[1] if previous and _is_update_only(item) else item
+                latest_by_identity[(source, identity)] = (record, dated)
         return list(latest_by_identity.values())
 
     def _provenance(self) -> dict[str, Any]:
@@ -1730,6 +1861,57 @@ class QueryService:
             **({"generated_at": self.paths.generated_at} if self.paths.generated_at else {}),
             **({"synced_at": self.paths.synced_at} if self.paths.synced_at else {}),
         }
+
+    @staticmethod
+    def _population_window(years: list[str | None]) -> dict[str, Any]:
+        counts = Counter(year for year in years if year)
+        return {
+            "record_count": len(years),
+            "publication_years": dict(sorted(counts.items())),
+            "undated_count": len(years) - counts.total(),
+        }
+
+    def _coverage_window(
+        self,
+        *,
+        scope: str,
+        catalog_years: list[str | None],
+        radar_years: list[str | None],
+    ) -> dict[str, Any]:
+        """Machine-readable corpus coverage window for search responses (#522 R3).
+
+        Catalog benchmark records and Radar discovery artifacts have different
+        units (principle.md) and are always reported separately rather than
+        summed into one count or histogram.
+        """
+        window: dict[str, Any] = {
+            "scope": scope,
+            "supports_novelty_claim": False,
+            "absence_caveat": (
+                "An empty or thin result reflects only records in this local corpus window, "
+                "not absence from the literature; do not cite it to support a novelty claim."
+            ),
+        }
+        if scope in {"catalog", "all"}:
+            window["catalog"] = self._population_window(catalog_years)
+        if scope in {"radar", "all"}:
+            snapshots = self._load_snapshots()
+            crawl_start = snapshots[0]["date"] if snapshots else None
+            snapshot_span = (
+                {
+                    "start": snapshots[0]["date"],
+                    "end": snapshots[-1]["date"],
+                    "snapshot_count": len(snapshots),
+                }
+                if snapshots
+                else None
+            )
+            window["radar"] = {
+                **self._population_window(radar_years),
+                "crawl_start": crawl_start,
+                "snapshot_span": snapshot_span,
+            }
+        return window
 
     def _data_summary(self, *, scope: str) -> dict[str, Any]:
         value = self._provenance()
@@ -1766,6 +1948,7 @@ class QueryService:
         openness: str | None = None,
         modality: str | None = None,
         source: str | None = None,
+        direction: str | None = None,
         sources: frozenset[str] | None = None,
         sort: str = "impact",
     ) -> dict[str, Any]:
@@ -1783,6 +1966,19 @@ class QueryService:
                 code="invalid_scope",
                 status=400,
             )
+        if direction is not None and scope == "radar":
+            raise QueryError(
+                "direction applies to catalog records only; use a topic radar for Radar records",
+                code="invalid_filter",
+                status=400,
+            )
+        if direction is not None and _filter_value(direction) not in {
+            "unclassified",
+            *self.available_directions(),
+        }:
+            raise QueryError(
+                f"unknown direction {direction!r}", code="invalid_direction", status=400
+            )
         if limit < 1 or limit > 200:
             raise QueryError(
                 "limit must be between 1 and 200",
@@ -1798,16 +1994,23 @@ class QueryService:
                 "openness": openness,
                 "modality": modality,
                 "source": source,
+                "direction": direction,
             }.items()
             if value is not None
         }
         if sources is not None:
             filters["sources"] = sorted(_filter_value(value) for value in sources)
-        candidates: list[dict[str, Any]] = []
-        if scope in {"catalog", "all"}:
-            candidates.extend(self._catalog_candidates())
+        catalog_candidates = self._catalog_candidates() if scope in {"catalog", "all"} else []
+        catalog_years = [_leading_year(record.get("released")) for record in catalog_candidates]
+        candidates: list[dict[str, Any]] = [*catalog_candidates]
+        radar_years: list[str | None] = []
         if scope in {"radar", "all"}:
-            candidates.extend(self._radar_candidates())
+            dated_items = self._radar_candidates_with_items()
+            snapshots = self._load_snapshots()
+            corpus_end = snapshots[-1]["date"] if snapshots else ""
+            for record, item in dated_items:
+                candidates.append(record)
+                radar_years.append(_radar_publication_year(item, corpus_end))
 
         corpus = _build_search_corpus(candidates)
         scored: list[tuple[tuple[Any, ...], dict[str, Any]]] = []
@@ -1945,6 +2148,11 @@ class QueryService:
             "full_match_count": full_match_count,
             "partial_match_count": partial_match_count,
             "count": len(results),
+            "coverage_window": self._coverage_window(
+                scope=scope,
+                catalog_years=catalog_years,
+                radar_years=radar_years,
+            ),
             "data": self._data_summary(scope=scope),
             "required_citations": required_citations(),
             "results": results,
@@ -2131,15 +2339,22 @@ class QueryService:
         # identifier. A record that exists only in the normalized source rows
         # must still trace in a checkout without data/snapshots, where loading
         # Radar would raise data_unavailable before any stage is reported.
-        radar_matches = (
-            []
-            if catalog is not None or normalized_row is not None
-            else [
-                row
-                for row in self._radar_candidates()
-                if identifier in {str(row.get("key")), str(row.get("source_id"))}
-            ]
+        radar_rows = (
+            [] if catalog is not None or normalized_row is not None else self._radar_candidates()
         )
+        # A topic radar names a Zenodo deposit, not one of its versions, and
+        # shows the latest one.
+        versions = [
+            row
+            for row in radar_rows
+            if row.get("record_identity") and identifier == f"radar:{row['record_identity']}"
+        ]
+        radar_matches = [latest_version(versions)] if versions else []
+        radar_matches += [
+            row
+            for row in radar_rows
+            if identifier in {str(row.get("key")), str(row.get("source_id"))}
+        ]
         if len(radar_matches) > 1:
             raise QueryError(
                 "ambiguous Radar source identifier; use a full Radar key: "
@@ -2340,6 +2555,7 @@ class QueryService:
             enrichment = {
                 "record": shard_record.copy(),
                 "scores_by_source": shard.get("scores_by_source", {}),
+                "related": shard.get("related", []),
             }
             if not shard_record_valid:
                 enrichment_changes.append(
@@ -2382,6 +2598,17 @@ class QueryService:
                     for change in _trace_field_changes(shard_record, rebuilt["shard"]["record"])
                     if change["field"] not in reported
                 )
+                rebuilt_related = rebuilt["shard"].get("related", [])
+                if "related" in shard or rebuilt_related:
+                    shard_related = shard.get("related")
+                    if _canon(shard_related) != _canon(rebuilt_related):
+                        enrichment_changes.append(
+                            {
+                                "field": "related",
+                                "before": shard_related,
+                                "after": rebuilt_related,
+                            }
+                        )
         add_stage(
             "enrichment",
             enrichment,
@@ -2494,6 +2721,61 @@ class QueryService:
             "data": self._data_summary(scope="radar"),
             "required_citations": required_citations(),
             "results": results,
+        }
+
+    def available_directions(self) -> dict[str, dict[str, Any]]:
+        """Return Library taxonomy directions from the local catalog index."""
+        directions = taxonomy_directions(self._load_index())
+        if not directions:
+            raise QueryError(
+                f"benchmark index at {self.paths.index} has no Library directions",
+                code="invalid_data",
+            )
+        return directions
+
+    def topic_radar(
+        self,
+        *,
+        directions: Sequence[str],
+        terms: Sequence[str] = (),
+        days: int = DEFAULT_WINDOW_DAYS,
+        limit: int = DEFAULT_LIMIT,
+    ) -> dict[str, Any]:
+        """Return existing catalog benchmarks and recent Radar updates for a topic (#1591)."""
+        self.available_directions()
+        index = self._load_index()
+        snapshots = self._load_snapshots()
+        try:
+            anchors = load_catalog_anchors(
+                index, self.paths.shards, directions=[str(value).strip() for value in directions]
+            )
+        except (OSError, KeyError, TypeError, AttributeError, ValueError) as error:
+            raise QueryError(
+                f"cannot read benchmark detail shards from {self.paths.shards}: "
+                f"{type(error).__name__}: {error}",
+                code="invalid_data",
+            ) from error
+        try:
+            body = build_topic_radar(
+                index,
+                snapshots,
+                catalog_anchors=anchors,
+                version_map=self._version_map(),
+                directions=directions,
+                terms=terms,
+                days=days,
+                limit=limit,
+            )
+        except ValueError as error:
+            message = str(error)
+            code = "invalid_direction" if "unknown direction" in message else "invalid_request"
+            raise QueryError(message, code=code, status=400) from error
+        return {
+            "schema_version": QUERY_SCHEMA_VERSION,
+            "retrieval_mode": "topic_radar",
+            "data": self._data_summary(scope="all"),
+            "required_citations": required_citations(),
+            **body,
         }
 
     def catalog_sources(self) -> dict[str, Any]:
