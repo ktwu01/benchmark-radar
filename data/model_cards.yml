@@ -11689,6 +11689,7 @@ model_cards:
   - id: jw_anthropic_claude_opus_4_6
     organization: "Anthropic"
     model: "Claude Opus 4.6"
+    release_id: jw_anthropic_claude_opus_4_6
     document_type: release_post
     published: 2026-02-05
     url: "https://www.anthropic.com/news/claude-opus-4-6"
@@ -11697,9 +11698,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://www.anthropic.com/news/claude-opus-4-6", "https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf"]
-    benchmarks: [swe_bench_verified, swe_bench_multilingual, terminal_bench, openrca, tau2_bench, osworld, arc_agi, arc_agi_2, gdpval, gpqa_diamond, aime, mmmlu, finance_agent, real_world_finance, vending_bench, mcp_atlas, cybergym, mrcr, graphwalks, lab_bench, mmmu_pro, charxiv_reasoning, webarena, browsecomp, hle, biglaw_bench, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, cybench, bbq, petri, gray_swan_red_teaming_arenas, simpleqa, 100q_hard, aa_omniscience, eclektic, shade_arena, subversion_strategy_eval, securebio_vct]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_opus_4_6_system_card.
+    benchmarks: [swe_bench_verified, terminal_bench, openrca, tau2_bench, osworld, arc_agi_2, gdpval, gpqa_diamond, mmmlu, finance_agent, vending_bench, mcp_atlas, cybergym, mrcr, mmmu_pro, browsecomp, hle, biglaw_bench]
     # Held back: the registry dates these benchmarks after this release.
     held_back_benchmarks: [deepsearchqa, biomysterybench]
+
+  - id: anthropic_claude_opus_4_6_system_card
+    organization: "Anthropic"
+    model: "Claude Opus 4.6"
+    release_id: jw_anthropic_claude_opus_4_6
+    document_type: system_card
+    published: 2026-02-05
+    url: "https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    # The card is dated "February 2026"; it shipped with the model on 2026-02-05.
+    benchmarks: [swe_bench_verified, swe_bench_multilingual, terminal_bench, openrca, tau2_bench, osworld, arc_agi, arc_agi_2, gdpval, gpqa_diamond, aime, mmmlu, finance_agent, real_world_finance, vending_bench, mcp_atlas, cybergym, mrcr, graphwalks, lab_bench, mmmu_pro, charxiv_reasoning, webarena, browsecomp, hle, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, cybench, bbq, petri, gray_swan_red_teaming_arenas, simpleqa, 100q_hard, aa_omniscience, eclektic, shade_arena, subversion_strategy_eval, securebio_vct]
 
   - id: jw_google_gemini_3_deep_think
     organization: "Google"
@@ -11861,6 +11877,7 @@ model_cards:
   - id: jw_anthropic_claude_opus_4_7
     organization: "Anthropic"
     model: "Claude Opus 4.7"
+    release_id: jw_anthropic_claude_opus_4_7
     document_type: release_post
     published: 2026-04-16
     url: "https://www.anthropic.com/news/claude-opus-4-7"
@@ -11869,9 +11886,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://www.anthropic.com/news/claude-opus-4-7", "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf"]
-    benchmarks: [cursor_bench, biglaw_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, cybergym, office_qa_pro, rakuten_swe_bench, xbow_visual_acuity_benchmark, gpqa_diamond, mmmlu, usamo_2026, graphwalks, mrcr, hle, browsecomp, deepsearchqa, draco, lab_bench, charxiv_reasoning, screenspot_pro, osworld, finance_agent, mcp_atlas, vending_bench, gdpval, arc_agi, arc_agi_2, global_mmlu, milu, include, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, protocols, cybench, firefox_147_exploit_development, securebio_vct, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_opus_4_7_system_card.
+    benchmarks: [cursor_bench, biglaw_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, cybergym, office_qa_pro, rakuten_swe_bench, xbow_visual_acuity_benchmark, gpqa_diamond, mmmlu, hle, browsecomp, charxiv_reasoning, osworld, finance_agent, mcp_atlas, gdpval]
     # Held back: the registry dates these benchmarks after this release.
     held_back_benchmarks: [biomysterybench]
+
+  - id: anthropic_claude_opus_4_7_system_card
+    organization: "Anthropic"
+    model: "Claude Opus 4.7"
+    release_id: jw_anthropic_claude_opus_4_7
+    document_type: system_card
+    published: 2026-04-16
+    url: "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, cybergym, office_qa_pro, gpqa_diamond, mmmlu, usamo_2026, graphwalks, mrcr, hle, browsecomp, deepsearchqa, draco, lab_bench, charxiv_reasoning, screenspot_pro, osworld, finance_agent, mcp_atlas, vending_bench, gdpval, arc_agi, arc_agi_2, global_mmlu, milu, include, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, protocols, cybench, firefox_147_exploit_development, securebio_vct, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
 
   - id: jw_qwen_qwen3_6_35b_a3b_qwen3_6_flash
     organization: "Qwen"
@@ -11981,6 +12012,7 @@ model_cards:
   - id: jw_anthropic_claude_opus_4_8
     organization: "Anthropic"
     model: "Claude Opus 4.8"
+    release_id: jw_anthropic_claude_opus_4_8
     document_type: release_post
     published: 2026-05-28
     url: "https://www.anthropic.com/news/claude-opus-4-8"
@@ -11989,8 +12021,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/news/claude-opus-4-8", "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude%20Opus%204.8%20System%20Card.pdf"]
-    benchmarks: [online_mind2web, harvey_lab, terminal_bench, frontierswe, osworld, finance_agent, cursor_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, programbench, gpqa_diamond, usamo_2026, arxivmath, graphwalks, hle, browsecomp, deepsearchqa, draco, chartqapro, chartmuseum, lab_bench, charxiv_reasoning, screenspot_pro, office_qa_pro, mcp_atlas, vending_bench, gdpval, tool_decathlon, automationbench, healthbench_professional, global_mmlu, milu, include, biopipelinebench, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, cybergym, firefox_147_exploit_development, oss_fuzz_binary_exploitation_benchmark, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_opus_4_8_system_card.
+    benchmarks: [online_mind2web, harvey_lab, terminal_bench, osworld, finance_agent, cursor_bench, swe_bench_pro, hle, gdpval]
     tracker_benchmarks: [online_mind2web]
+
+  - id: anthropic_claude_opus_4_8_system_card
+    organization: "Anthropic"
+    model: "Claude Opus 4.8"
+    release_id: jw_anthropic_claude_opus_4_8
+    document_type: system_card
+    published: 2026-05-28
+    url: "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude%20Opus%204.8%20System%20Card.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [harvey_lab, terminal_bench, frontierswe, osworld, finance_agent, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, programbench, gpqa_diamond, usamo_2026, arxivmath, graphwalks, hle, browsecomp, deepsearchqa, draco, chartqapro, chartmuseum, lab_bench, charxiv_reasoning, screenspot_pro, office_qa_pro, mcp_atlas, vending_bench, gdpval, tool_decathlon, automationbench, healthbench_professional, global_mmlu, milu, include, biopipelinebench, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, cybergym, firefox_147_exploit_development, oss_fuzz_binary_exploitation_benchmark, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
 
   - id: jw_qwen_qwen3_7_plus
     organization: "Qwen"
@@ -12034,6 +12080,7 @@ model_cards:
   - id: jw_anthropic_claude_sonnet_5
     organization: "Anthropic"
     model: "Claude Sonnet 5"
+    release_id: jw_anthropic_claude_sonnet_5
     document_type: release_post
     published: 2026-06-30
     url: "https://www.anthropic.com/news/claude-sonnet-5"
@@ -12042,8 +12089,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/news/claude-sonnet-5", "https://www.anthropic.com/claude-sonnet-5-system-card", "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf"]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_sonnet_5_system_card.
+    benchmarks: [swe_bench_pro, terminal_bench, osworld, browsecomp, hle, gdpval, firefox_147_exploit_development]
+    tracker_benchmarks: [swe_bench_pro, terminal_bench, osworld, browsecomp, hle, gdpval]
+
+  - id: anthropic_claude_sonnet_5_system_card
+    organization: "Anthropic"
+    model: "Claude Sonnet 5"
+    release_id: jw_anthropic_claude_sonnet_5
+    document_type: system_card
+    published: 2026-06-30
+    url: "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
     benchmarks: [swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, osworld, browsecomp, hle, frontiercode, automationbench, healthbench_professional, gdpval, cursor_bench, usamo_2026, arxivmath, programbench, gdp_pdf, benchcad, chartmuseum, charxiv_reasoning, office_qa_pro, real_world_finance, harvey_lab, tool_decathlon, aa_briefcase, healthbench, global_mmlu, milu, include, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, cybergym, firefox_147_exploit_development, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
-    tracker_benchmarks: [swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, osworld, browsecomp, hle, frontiercode, automationbench, healthbench_professional, gdpval]
 
   - id: jw_meta_muse_spark_1_1
     organization: "Meta"
@@ -12264,6 +12325,7 @@ model_cards:
   - id: jw_anthropic_claude_fable_5_1_claude_mythos_5_1
     organization: "Anthropic"
     model: "Claude Fable 5.1 / Claude Mythos 5.1"
+    release_id: jw_anthropic_claude_fable_5_1_claude_mythos_5_1
     document_type: release_post
     published: 2026-09-01
     url: "https://www.anthropic.com/claude-fable-and-mythos-5-1"
@@ -12272,8 +12334,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-fable-and-mythos-5-1", "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf"]
-    benchmarks: [terminal_bench_science, terminal_bench, frontierswe, gdpval, osworld, hle, automationbench, cursor_bench, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, frontiercode, critpt, arxivmath, programbench, draco, chartography, benchcad, gdp_pdf, office_qa_pro, harvey_lab, aa_briefcase, toolathlon_verified, arc_agi, arc_agi_2, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, proteingym_hard, protein_design, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, firefox_147_exploit_development, exploitgym, securebio_vct, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_fable_5_1_mythos_5_1_system_card.
+    benchmarks: [terminal_bench_science, terminal_bench, gdpval, osworld, hle, automationbench, cursor_bench]
     tracker_benchmarks: [terminal_bench, terminal_bench_science, gdpval, osworld, hle, automationbench, cursor_bench]
+
+  - id: anthropic_claude_fable_5_1_mythos_5_1_system_card
+    organization: "Anthropic"
+    model: "Claude Fable 5.1 / Claude Mythos 5.1"
+    release_id: jw_anthropic_claude_fable_5_1_claude_mythos_5_1
+    document_type: system_card
+    published: 2026-09-01
+    url: "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [terminal_bench_science, terminal_bench, frontierswe, gdpval, osworld, hle, automationbench, cursor_bench, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, frontiercode, critpt, arxivmath, programbench, draco, chartography, benchcad, gdp_pdf, office_qa_pro, harvey_lab, aa_briefcase, toolathlon_verified, arc_agi, arc_agi_2, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, proteingym_hard, protein_design, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, firefox_147_exploit_development, exploitgym, securebio_vct, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
 
   - id: jw_meta_muse_voice_transcribe
     organization: "Meta"
@@ -12373,6 +12449,7 @@ model_cards:
   - id: jw_anthropic_claude_opus_5_5
     organization: "Anthropic"
     model: "Claude Opus 5.5"
+    release_id: jw_anthropic_claude_opus_5_5
     document_type: release_post
     published: 2026-09-22
     url: "https://www.anthropic.com/claude-opus-5-5"
@@ -12381,12 +12458,27 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-opus-5-5", "https://www.anthropic.com/claude-opus-5-5-system-card", "https://www.anthropic.com/claude/opus", "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf"]
-    benchmarks: [terminal_bench, frontierswe, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, arxivmath, programbench, draco, benchcad, office_qa_pro, harvey_lab, toolathlon_verified, aa_briefcase, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_opus_5_5_system_card.
+    benchmarks: [terminal_bench, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas]
     tracker_benchmarks: [terminal_bench, cursor_bench]
+
+  - id: anthropic_claude_opus_5_5_system_card
+    organization: "Anthropic"
+    model: "Claude Opus 5.5"
+    release_id: jw_anthropic_claude_opus_5_5
+    document_type: system_card
+    published: 2026-09-22
+    url: "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [terminal_bench, frontierswe, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, arxivmath, programbench, draco, benchcad, office_qa_pro, harvey_lab, toolathlon_verified, aa_briefcase, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
 
   - id: jw_anthropic_claude_sonnet_5_5
     organization: "Anthropic"
     model: "Claude Sonnet 5.5"
+    release_id: jw_anthropic_claude_sonnet_5_5
     document_type: release_post
     published: 2026-09-28
     url: "https://www.anthropic.com/claude-sonnet-5-5"
@@ -12395,8 +12487,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-sonnet-5-5", "https://www.anthropic.com/claude-sonnet-5-5-system-card", "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"]
-    benchmarks: [terminal_bench, frontierswe, frontiercode, hle, chartography, cursor_bench, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, terminal_bench_science, arxivmath, programbench, draco, wandr, benchcad, office_qa_pro, harvey_lab, gdpval, aa_briefcase, toolathlon_verified, automationbench, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_sonnet_5_5_system_card.
+    benchmarks: [terminal_bench, frontiercode, hle, chartography, cursor_bench, osworld, gdpval, aa_briefcase]
     tracker_benchmarks: [terminal_bench, hle, chartography, cursor_bench, osworld]
+
+  - id: anthropic_claude_sonnet_5_5_system_card
+    organization: "Anthropic"
+    model: "Claude Sonnet 5.5"
+    release_id: jw_anthropic_claude_sonnet_5_5
+    document_type: system_card
+    published: 2026-09-28
+    url: "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [terminal_bench, frontierswe, frontiercode, hle, chartography, cursor_bench, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, terminal_bench_science, arxivmath, programbench, draco, wandr, benchcad, office_qa_pro, harvey_lab, gdpval, aa_briefcase, toolathlon_verified, automationbench, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
 
   - id: jw_openai_gpt_6_1_sol
     organization: "OpenAI"
@@ -12456,6 +12562,7 @@ model_cards:
   - id: jw_anthropic_claude_haiku_5_5
     organization: "Anthropic"
     model: "Claude Haiku 5.5"
+    release_id: jw_anthropic_claude_haiku_5_5
     document_type: release_post
     published: 2026-10-07
     url: "https://www.anthropic.com/claude-haiku-5-5"
@@ -12464,8 +12571,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-haiku-5-5", "https://www.anthropic.com/claude-haiku-5-5-system-card", "https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf"]
-    benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, frontierswe, chartography, frontiercode, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench_science, programbench, draco, wandr, benchcad, office_qa_pro, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena, gray_swan_red_teaming_arenas]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_haiku_5_5_system_card.
+    benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, chartography, frontiercode, osworld]
     tracker_benchmarks: [terminal_bench, hle, gdpval, aa_briefcase, chartography, osworld]
+
+  - id: anthropic_claude_haiku_5_5_system_card
+    organization: "Anthropic"
+    model: "Claude Haiku 5.5"
+    release_id: jw_anthropic_claude_haiku_5_5
+    document_type: system_card
+    published: 2026-10-07
+    url: "https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, frontierswe, chartography, frontiercode, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench_science, programbench, draco, wandr, benchcad, office_qa_pro, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena, gray_swan_red_teaming_arenas]
 
   - id: jw_meta_muse_wonder_muse_wonder_full
     organization: "Meta"
