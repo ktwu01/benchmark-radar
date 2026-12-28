@@ -1,0 +1,45 @@
+name: Submit an audit of a benchmark / 提交 Benchmark 独立审计
+description: Point to a published finding that a benchmark has a problem, such as wrong answers, leaked test data or a broken grader. / 提交已公开的 Benchmark 问题发现，例如答案错误、测试数据泄露或评分器失效。
+labels: ["audit"]
+body:
+  - type: markdown
+    attributes:
+      value: "English or Chinese is fine. We do not rate benchmarks; after review, a published finding is shown on the benchmark's page with its link. / 中英文均可。我们不给 Benchmark 打分；审核后，公开的问题发现会连同链接显示在其页面上。"
+  - type: input
+    id: benchmark
+    attributes:
+      label: Benchmark / 基准
+      description: Its benchmark-radar.org page, or its name. / 它在 benchmark-radar.org 的页面或名称。
+      placeholder: https://benchmark-radar.org/benchmarks/swe-bench-pro/
+    validations:
+      required: true
+  - type: input
+    id: audit_url
+    attributes:
+      label: Where the audit is published / 审计发表的位置
+      description: A paper, blog post or GitHub issue anyone can open. / 任何人都能打开的论文、博客或 GitHub issue。
+      placeholder: https://example.org/benchmark-audit
+    validations:
+      required: true
+  - type: input
+    id: auditor
+    attributes:
+      label: Who published it, and when / 发表者与发表日期
+      description: Name, affiliation and date. / 姓名、单位和日期。
+      placeholder: Jane Doe (University), 2026-12-01
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: What it found / 发现了什么
+      description: The problem and its size, e.g. "12 of 500 answers are wrong". / 问题及规模，如“500 题中 12 题答案错误”。
+    validations:
+      required: true
+  - type: textarea
+    id: receipts
+    attributes:
+      label: Reproduction links / 复现链接
+      description: Optional. Data, code or issues that reproduce it, one per line. / 可选：可复现的数据、代码或 issue，每行一个。
+    validations:
+      required: false

@@ -1,4 +1,4 @@
-"""Reviewed identity enrichment for llm-stats source records.
+"""Reviewed identity enrichment for llm-stats and OpenCompass source records.
 
 The llm-stats API does not publish benchmark provenance. Its raw normalized
 records therefore remain empty, while this module applies separately reviewed
@@ -523,3 +523,115 @@ def overridden_validation(
         else 1.0
     )
     return enriched
+
+
+# Reviewed facts for OpenCompass hub records (#599). The hub's publishOrg names
+# whoever published the hub card, often a subset of the creators' affiliations,
+# so a reviewed row may replace the publisher with who actually made the
+# benchmark. This follows the llm-stats path above and, like it, never rewrites
+# a scraped field by rule: each row is one reviewed record with its evidence.
+DEFAULT_OPENCOMPASS_OVERRIDES_PATH = Path("data/catalog/opencompass_overrides.yml")
+_OPENCOMPASS_ROW_FIELDS = {"publisher", "evidence_url", "note"}
+
+
+@dataclass(frozen=True)
+class OpenCompassOverrides:
+    """Validated reviewed rows for OpenCompass hub records."""
+
+    by_benchmark_id: dict[str, dict[str, Any]]
+    source_path: Path
+
+
+def load_opencompass_overrides(
+    records: list[dict[str, Any]],
+    path: Path = DEFAULT_OPENCOMPASS_OVERRIDES_PATH,
+) -> OpenCompassOverrides:
+    """Load and validate every reviewed row against current OpenCompass ids."""
+    if not path.exists():
+        raise IdentityOverrideError(f"{path}: reviewed OpenCompass overrides not found")
+    try:
+        data = yaml.load(path.read_text(encoding="utf-8"), Loader=_UniqueKeyLoader) or {}
+    except yaml.YAMLError as exc:
+        raise IdentityOverrideError(f"{path}: invalid YAML: {exc}") from exc
+    if not isinstance(data, dict) or set(data) != {"schema_version", "benchmarks"}:
+        raise IdentityOverrideError(
+            f"{path}: top-level fields must be schema_version and benchmarks"
+        )
+    if data["schema_version"] != CATALOG_SCHEMA_VERSION:
+        raise IdentityOverrideError(
+            f"{path}: schema_version {data['schema_version']!r} != {CATALOG_SCHEMA_VERSION}"
+        )
+    rows = data["benchmarks"] or {}
+    if not isinstance(rows, dict):
+        raise IdentityOverrideError(f"{path}: benchmarks must be an object")
+    known = {
+        str(record.get("source_benchmark_id"))
+        for record in records
+        if record.get("source") == "opencompass_hub"
+    }
+    by_benchmark_id: dict[str, dict[str, Any]] = {}
+    for raw_id, row in rows.items():
+        benchmark_id = str(raw_id)
+        if benchmark_id not in known:
+            raise _error(path, benchmark_id, "is not a current OpenCompass benchmark id")
+        if not isinstance(row, dict):
+            raise _error(path, benchmark_id, "row must be an object")
+        unknown = sorted(set(row) - _OPENCOMPASS_ROW_FIELDS)
+        if unknown:
+            raise _error(path, benchmark_id, f"unsupported fields: {', '.join(unknown)}")
+        if not _require_url(path, benchmark_id, "evidence_url", row.get("evidence_url")):
+            raise _error(path, benchmark_id, "needs an evidence_url")
+        if not str(row.get("note") or "").strip():
+            raise _error(path, benchmark_id, "needs a note saying what was reviewed")
+        publisher = row.get("publisher")
+        if not isinstance(publisher, dict) or not str(publisher.get("name") or "").strip():
+            raise _error(path, benchmark_id, "publisher needs a name")
+        if set(publisher) - {"name", "role"}:
+            raise _error(path, benchmark_id, "publisher holds only name and role")
+        if publisher.get("role") not in {"paper_org", "maintainer"}:
+            # hub_publisher is what the scraped value already says.
+            raise _error(path, benchmark_id, "publisher role must be paper_org or maintainer")
+        by_benchmark_id[benchmark_id] = row
+    return OpenCompassOverrides(by_benchmark_id=by_benchmark_id, source_path=path)
+
+
+def apply_opencompass_overrides(
+    records: list[dict[str, Any]],
+    overrides: OpenCompassOverrides,
+) -> list[dict[str, Any]]:
+    """Replace reviewed publishers without touching keys, scores, or other fields."""
+    resolved: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for record in records:
+        benchmark_id = str(record.get("source_benchmark_id"))
+        row = (
+            overrides.by_benchmark_id.get(benchmark_id)
+            if record.get("source") == "opencompass_hub"
+            else None
+        )
+        if row is None:
+            resolved.append(record)
+            continue
+        seen.add(benchmark_id)
+        merged = deepcopy(record)
+        merged["publisher"] = {
+            "name": row["publisher"]["name"],
+            "role": row["publisher"]["role"],
+            "locator": f"{overrides.source_path}#benchmarks.{benchmark_id}.publisher",
+        }
+        # The review travels with the record, as the llm-stats path's does, so
+        # the benchmark page links its evidence and the offline archive, which
+        # ships shards but not this YAML, keeps it.
+        merged["identity_override"] = {
+            "source": "reviewed_opencompass_override",
+            "source_path": str(overrides.source_path),
+            "evidence": [{"url": row["evidence_url"], "claim": row["note"].strip()}],
+            "note": row["note"].strip(),
+        }
+        resolved.append(merged)
+    missing = sorted(set(overrides.by_benchmark_id) - seen)
+    if missing:
+        raise IdentityOverrideError(
+            "reviewed OpenCompass overrides were not applied: " + ", ".join(missing)
+        )
+    return resolved

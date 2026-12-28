@@ -24,14 +24,18 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    at `https://cards.benchmark-radar.org/daily/YYYY-MM-DD/`. To change a card,
    fix the snapshot or the lookup, not the image.
 2. **Benchmark registry snapshots.** `data/leaderboard_snapshots.yml` registers
-   immutable crawl inputs under `data/leaderboard_snapshots/`. The Claire Radar
-   snapshot is the one refreshed on a schedule: each week
+   immutable crawl inputs under `data/leaderboard_snapshots/`. The
+   arXiv/GitHub/HF index (`claire_radar_*`, a snapshot of
+   `Claire1217/benchmark-radar`) is the one refreshed on a schedule: each week
    `.github/workflows/claire-radar-refresh.yml` runs
    `scripts/refresh_claire_radar_snapshot.py` on upstream's newest commit and
    opens a pull request. The refresh replaces the snapshot with a new dated one
    and keeps every record upstream no longer lists (#1661). The reviewed
    join rules are `data/catalog/identity.yml` and
-   `data/catalog/llm_stats_identity_overrides.yml`. Cited release and first-score
+   `data/catalog/llm_stats_identity_overrides.yml`, and reviewed publishers
+   for OpenCompass hub records, which replace the scraped hub publisher only
+   with a cited reason, live in `data/catalog/opencompass_overrides.yml`
+   (#599). Cited release and first-score
    dates missing from the crawls live in `data/catalog/benchmark_dates.yml`,
    keyed by exact source record. Numeric first-score evidence only verifies a
    date; it does not supply a highest score or merge records. Benchmark authors
@@ -42,6 +46,21 @@ sources below, run the generators in order, and measure the rebuilt outputs.
    `data/catalog/benchmark_institutions.yml`, keyed the same way. They are the
    institutions OpenAlex links to that paper's authorships, read by
    `scripts/fetch_openalex_institutions.py`, and never replace `publisher`.
+   Independent audits live in `data/catalog/benchmark_audits.yml`, keyed by
+   exact source record (`catalog_audits.py`, issue #1547). Each is a published,
+   cited finding a maintainer reviewed, suggested through the "Submit an audit"
+   issue form; it adds to the record's audits block and changes no score, date
+   or identity. Model-report benchmarks may also keep audits in
+   `data/model_cards.yml`.
+   Every record takes one value on each of five axes: subject, skill, modality,
+   interaction and goal (`benchmark_axes.py`, issue #1815). `normalize-catalog`
+   reads them from the source's labels through `data/catalog/axis_lexicon.yml`,
+   then from phrases in the description (`axis_patterns.py`), then from the
+   entries in `data/catalog/axis_reviews.yml`. The index, the detail shards and
+   the Hugging Face `catalog` rows carry the values. To correct a value, change
+   the lexicon when a whole label is wrong and the review file when one record
+   is wrong. The command prints the labels it could not map and the records that
+   wait for a review; neither stops a source refresh.
    Immutable benchmark URL slugs live in `data/catalog/benchmark_slugs.yml`,
    keyed by exact source record (`catalog_slugs.py`, issue #1537). Once
    assigned from a record's normalized name and frozen by
@@ -82,7 +101,8 @@ sources below, run the generators in order, and measure the rebuilt outputs.
      do. Placeholders and unknowns are rechecked daily, others weekly. A
      missing row or a null field means unknown, never a hold-back.
      `scripts/release_repo_findings.py` reproduces the cohort statistics from
-     these files without the network.
+     these files without the network; with `--disagreements` it also lists
+     where Hugging Face paper upvotes and GitHub stars disagree most (#1134).
 
    `snapshots.rebuild_dashboard` reads both through
    `release_signals.load_release_signals`, then `affiliation_rank` counts
@@ -144,6 +164,13 @@ Run these from the repository root, in this order:
    content-versioned archive under `site/data/cli/`. The manifest is published
    on Pages; the complete archive is uploaded to the rolling `cli-data` GitHub
    Release without replacing an earlier versioned asset.
+   The build also compresses `radar.json` with `scripts/build_radar_archive.py`,
+   and after the deploy `publish-radar-archive` uploads it to the rolling
+   `radar-archive` Release as `radar.json.gz` with its `.sha256` (#1610). The
+   asset keeps its name, so its download link is permanent. Neither step can
+   hold back the deploy. Once the compressed copy is uploaded for publishing,
+   the build removes `radar.json` from the Pages artifact, so Pages no longer
+   serves it; on a day compression or that upload fails, it stays on Pages.
 4. `benchmark-radar export` writes the full-catalog documentation ranking as JSON,
    CSV, Markdown, and badge files under `site/data/`. It does not write
    `radar.json`; after changing the release signals or the leaderboard code,
@@ -171,7 +198,8 @@ outputs under `data/catalog/`, is still not an independent source of truth.
 
 - `site/data/radar.json`: cumulative daily-discovery corpus, source health,
   findings, and report-specific historical analyses. It is not a second
-  population to append to the benchmark catalog.
+  population to append to the benchmark catalog. It is published as
+  `radar.json.gz` on the `radar-archive` Release, not on Pages.
 - `site/data/benchmark-index.json`: the complete benchmark catalog and common document
   registry, one row per source record across all sources; reviewed identities do not silently collapse the
   underlying evidence.

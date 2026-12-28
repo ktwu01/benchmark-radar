@@ -1,0 +1,365 @@
+/* The /fusion/ section page. Composes the dashboard's CSS tokens from styles.css
+   and blog.css into a visual, scannable layout scoped strictly to .fusion-view. */
+.blog-page .blog-view.fusion-view {
+  max-width: 1040px;
+  padding-inline: var(--space-4);
+}
+
+.fusion-view .fusion-hero {
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.fusion-view .fusion-kicker {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--utility);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fusion-view .fusion-hero h1,
+.fusion-view .fusion-hero h2.blog-title {
+  max-width: 920px;
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  line-height: 1.22;
+}
+
+.fusion-view .fusion-hero .blog-lede {
+  max-width: 78ch;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.6;
+}
+
+.fusion-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1.5rem 0 2.25rem;
+}
+
+.fusion-stat {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.fusion-stat strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.fusion-stat-label {
+  display: block;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.fusion-stat-sub {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.fusion-section {
+  margin: 2.5rem 0;
+}
+
+.fusion-section > h2 {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--edge);
+  font-size: clamp(1.18rem, 2vw, 1.4rem);
+}
+
+.fusion-section > p {
+  max-width: 76ch;
+  line-height: 1.65;
+}
+
+.fusion-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fusion-step {
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.fusion-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-bottom: 0.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--panel);
+  font-family: var(--utility);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.fusion-step h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.96rem;
+}
+
+.fusion-step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.fusion-formula {
+  margin: 1rem 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--edge);
+  border-left: 3px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.fusion-formula code {
+  font-weight: 600;
+}
+
+.fusion-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.fusion-figure {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.fusion-figure h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+}
+
+.fusion-figure-sub {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.fusion-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fusion-svg text {
+  font-family: var(--body);
+  fill: var(--ink);
+}
+
+.fusion-svg .svg-muted {
+  fill: var(--muted);
+}
+
+.fusion-table-wrap {
+  margin: 1rem 0 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.fusion-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.fusion-table th,
+.fusion-table td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+  vertical-align: top;
+}
+
+.fusion-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.fusion-table th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--canvas);
+}
+
+.fusion-table td.num,
+.fusion-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fusion-table tr.fusion-row-highlight {
+  background: color-mix(in srgb, var(--ink) 5%, var(--panel));
+  font-weight: 600;
+}
+
+.fusion-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.fusion-card {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.fusion-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+}
+
+.fusion-card p {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.fusion-card p:last-child {
+  margin-bottom: 0;
+}
+
+.fusion-limits {
+  margin: 2.5rem 0;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--edge);
+  border-left: 4px solid #b45309;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, #f59e0b 6%, var(--panel));
+}
+
+.fusion-limits h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+.fusion-limits-lede {
+  margin: 0 0 1rem;
+  max-width: 76ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.fusion-limits-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.fusion-limits-list li {
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+.fusion-provenance {
+  margin: 1rem 0 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--canvas);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.fusion-provenance ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.fusion-provenance li {
+  margin-bottom: 0.3rem;
+}
+
+.fusion-next-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.fusion-next-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 0.9rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.fusion-next-links a:hover {
+  border-color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .fusion-stats,
+  .fusion-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fusion-charts,
+  .fusion-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .fusion-stats,
+  .fusion-steps {
+    grid-template-columns: 1fr;
+  }
+}

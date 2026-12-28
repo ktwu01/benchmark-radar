@@ -46,7 +46,7 @@ from benchmark_radar.daily_top import (
     zh_top_ready,
 )
 from benchmark_radar.site_pages import _SAFE_SLUG
-from benchmark_radar.site_shell import SOURCE_LABELS
+from benchmark_radar.site_shell import record_source_label
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -389,8 +389,7 @@ def render_benchmark(record: dict[str, Any], output: Path) -> Path:
     draw.text(
         (left + 54 * s, 60 * s), "Benchmark Radar", font=mono(20 * s), fill=SITE_INK, anchor="lm"
     )
-    source = str(record.get("source") or "")
-    label = SOURCE_LABELS.get(source, source)
+    label = record_source_label(record)
     if label:
         draw.text(((width - MARGIN) * s, 60 * s), label, font=mono(16 * s), fill=MUTED, anchor="rm")
 

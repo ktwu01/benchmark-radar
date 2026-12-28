@@ -30,6 +30,7 @@ const MIN_PREFIX_LENGTH = 2;
 // src/benchmark_radar/search_impact.py.
 const UNKNOWN_IMPACT = 0.5;
 const IMPACT_WEIGHT = 0.5;
+const INTERNAL_MARKER = /\(\s*internal\s*\)/i;
 // Han ideographs plus hiragana and katakana, which share unspaced text with Han.
 const CJK_CHARS =
   "々ぁ-ゟァ-ヺー-ヿㇰ-ㇿ㐀-䶿一-鿿豈-﫿";
@@ -261,6 +262,7 @@ function sortKey(document, queryTokens, corpus) {
   // Exactness per name: the name tier reads name and aliases as one token run.
   const exact = [record.name, ...(Array.isArray(record.aliases) ? record.aliases : [])]
     .some((value) => nameMatchTier(searchTokens(fieldText(value)), queryTokens) === 0);
+  const internal = INTERNAL_MARKER.test(name);
   const impact = typeof record.impact === "number" ? record.impact : UNKNOWN_IMPACT;
   return {
     // Issue #1457: full matches rank above partial ones, as in QueryService.
@@ -268,6 +270,7 @@ function sortKey(document, queryTokens, corpus) {
       missing.length,
       exact ? 0 : 1,
       onTopic ? 0 : 1,
+      internal ? 1 : 0,
       -(retrievalScore * (1 + IMPACT_WEIGHT * (impact - UNKNOWN_IMPACT))),
       -retrievalScore,
       -idfCoverage,

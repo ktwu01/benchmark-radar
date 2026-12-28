@@ -1,0 +1,25 @@
+{
+  "title": "Evals and human data in 2027: Amrut on why the score is only the tip of the iceberg, fact-checked",
+  "title_zh": "2027 年的评测与人类数据：Amrut 谈「分数只是冰山一角」（附核对）",
+  "description": "In \"Evals & Human Data in 2027\", Amrut (@amrutavhad), who works on human data and evals at sovranoAI, predicts that judging answers, not producing them, becomes the bottleneck. His evidence: the same model scores 12.6% or 48.3% depending on the coding-agent harness, one eval ranges from 58% to 77% across 23 identical runs, nine LLM judges share the same blind spots on a vague rubric, and the model with the better average can be the one you trust less. We summarize his twelve notes and check each number against the paper, leaderboard or talk he links.",
+  "published": "2026-12-21",
+  "tags": ["evaluation", "human data", "harness", "variance", "LLM judges", "rubrics", "robotics", "essay"],
+  "sources": [
+    {"title": "Amrut (@amrutavhad), \"Evals & Human Data in 2027\" (X article), 2026-12-21", "url": "https://x.com/amrutavhad/status/2134954178707665359"},
+    {"title": "Eugene Yan, NeurIPS 2026 keynote on evals", "url": "https://eugeneyan.com/speaking/neurips-2026"},
+    {"title": "Joel Niklaus (@joelniklaus), X post on the Harness Leaderboard models view, 2026-12-13", "url": "https://x.com/joelniklaus/status/2132143276354666674"},
+    {"title": "Joel Niklaus (@joelniklaus), X post on 150,000+ harness trajectories, 2026-12-17", "url": "https://x.com/joelniklaus/status/2133681706318299572"},
+    {"title": "Hugging Face harness-hub, Introducing Oppi, 2026-12-17", "url": "https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har"},
+    {"title": "Hugging Face Harness Leaderboard", "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard"},
+    {"title": "Hamel Husain and Antaripa Saha, \"Lies, Damned Lies, and AI Benchmarks\", 2026-12-17", "url": "https://hamel.dev/blog/posts/benchmarks/"},
+    {"title": "Rubric-as-a-Variable (arXiv:2612.22475)", "url": "https://arxiv.org/abs/2612.22475"},
+    {"title": "Ethan Mollick (@emollick), X post on \"data is the new oil\", 2026-12-17", "url": "https://x.com/emollick/status/2133381635244687798"},
+    {"title": "Human or Synthetic? What a Fixed Budget Buys for Post-Training (arXiv:2611.16895)", "url": "https://arxiv.org/abs/2611.16895"},
+    {"title": "Shumailov et al., AI models collapse when trained on recursively generated data, Nature, 2024", "url": "https://www.nature.com/articles/s41586-024-07566-y"},
+    {"title": "Isaac 0.5: Percepts Scale Control (arXiv:2612.07098)", "url": "https://arxiv.org/abs/2612.07098"},
+    {"title": "Adam White, Martha White, Andrew Patterson, NeurIPS 2026 tutorial: Empirical Design in RL for Physical AI", "url": "https://adamwhite.ca/neurips2026-tutorial/"},
+    {"title": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators (arXiv:2612.26425)", "url": "https://arxiv.org/abs/2612.26425"},
+    {"title": "OpenAI, On the Navier–Stokes Millennium Prize Problem, 2026-09-08", "url": "https://openai.com/index/navier-stokes-solution/"},
+    {"title": "Epoch AI, An FAQ on reinforcement learning environments, 2026-01-12", "url": "https://epoch.ai/gradient-updates/state-of-rl-envs"}
+  ]
+}

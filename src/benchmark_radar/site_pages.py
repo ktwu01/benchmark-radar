@@ -21,12 +21,11 @@ by the source that reported them, the same rule the shards enforce in JSON.
 
 from __future__ import annotations
 
-import hashlib
 import html
 import json
 import re
 import shutil
-from collections import Counter, defaultdict
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
@@ -44,12 +43,28 @@ from .bfe import (
     labels_by_record,
 )
 from .cards import benchmark_card_url
-from .catalog import ARTIFACT_KEYED_SOURCES, slugify
+from .catalog import slugify
+from .catalog_related import NON_TOPICAL_CATEGORIES as _NON_TOPICAL_CATEGORIES
+from .catalog_related import RELATED_LIMIT as _RELATED_LIMIT
+from .catalog_related import (
+    RelatedIndex,
+    build_related_index,
+    related_for_record,
+    relation_label,
+    topical_categories,
+)
+from .catalog_related import http_url as _http_url
 from .catalog_slugs import legacy_benchmark_slugs
 from .citation import RECORD_CITE_LEAD, citation_json_script, cite_box, record_sentence
 from .feed import SITE_URL
 from .site_links import resource_link
-from .site_shell import SHARE_CARD_META, SOURCE_LABELS, share_card_meta, website_reference
+from .site_shell import (
+    SHARE_CARD_META,
+    SOURCE_LABELS,
+    artifact_origin,
+    share_card_meta,
+    website_reference,
+)
 
 DEFAULT_SHARD_DIR = Path("site/data/benchmarks")
 DEFAULT_PAGES_DIR = Path("site/benchmarks")
@@ -88,33 +103,6 @@ _ARTIFACT_LABELS = {
 # A website link is a real artifact but not a search intent of its own, so it is
 # listed on the page and left out of the title.
 _TITLE_FACETS = ("paper", "repo", "dataset")
-_RELATED_LIMIT = 8
-# Tags that describe a record's status rather than what it tests. Two pages that
-# are both "Unsupported" in OpenCompass share nothing a reader came looking for.
-# "uncategorized" is the placeholder domain of not-yet-curated model-card imports
-# (#1506): it is never printed as a label, and sharing it makes no two pages related.
-_NON_TOPICAL_CATEGORIES = frozenset(
-    {
-        "uncategorized",
-        "Unsupported",
-        "不支持",
-        "Open-Source",
-        "开源收录",
-        "Official",
-        "官方自建",
-        "Co-Built",
-        "合作共建",
-        "Supported",
-        "支持",
-    }
-)
-# Repository URLs that host multiple distinct benchmark projects. Sharing a
-# container monorepo does not indicate that two benchmarks are related.
-_CONTAINER_MONOREPOS = frozenset(
-    {
-        "https://github.com/google-research/google-research",
-    }
-)
 _DOCUMENT_LIMIT = 12
 # 95% of the records that carry authors list 16 or fewer; the longest lists 379.
 # Past the limit the fact names how many more the paper lists (#1108).
@@ -233,8 +221,8 @@ class CatalogContext:
     pages of one reviewed benchmark at one canonical page, #1105.)
     """
 
-    by_category: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
-    by_artifact: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
+    related_index: RelatedIndex = field(default_factory=RelatedIndex)
+    categories_by_slug: dict[str, list[str]] = field(default_factory=dict)
     # BFE 1.0 labels keyed by exact record key (bfe.labels_by_record).
     bfe_labels: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Every page of a consolidated `equivalent` group -> its group's primary page.
@@ -246,21 +234,6 @@ def _source_label(record: dict[str, Any]) -> str | None:
     if not source:
         return None
     return SOURCE_LABELS.get(source, source.replace("_", " "))
-
-
-_ARTIFACT_ORIGINS = {"arxiv": "arXiv", "github": "GitHub", "huggingface": "Hugging Face"}
-
-
-def _artifact_origin(record: dict[str, Any]) -> str | None:
-    """Where a record named after its own link comes from (#1589).
-
-    A record keyed by its arXiv paper, GitHub repository or Hugging Face
-    dataset names that origin rather than the feed that found it.
-    """
-    if _text(record, "source") not in ARTIFACT_KEYED_SOURCES:
-        return None
-    kind = (_text(record, "key") or "").partition(":")[0]
-    return _ARTIFACT_ORIGINS.get(kind)
 
 
 def _category_words(record: dict[str, Any]) -> str:
@@ -578,7 +551,7 @@ def _facts(record: dict[str, Any]) -> list[tuple[str, str]]:
     status = openness.get("status")
     if isinstance(status, str) and status:
         facts.append(("Openness", status))
-    origin = _artifact_origin(record)
+    origin = artifact_origin(record)
     label = _source_label(record)
     if origin:
         facts.append(("Source", origin))
@@ -730,17 +703,6 @@ def _scores_sections(scores_by_source: dict[str, Any]) -> str:
     return "".join(sections)
 
 
-def _http_url(value: Any) -> str | None:
-    if not isinstance(value, str) or not value.strip():
-        return None
-    clean = value.strip()
-    try:
-        parsed = urlsplit(clean)
-    except ValueError:
-        return None
-    return clean if parsed.scheme in {"http", "https"} and parsed.netloc else None
-
-
 def _provenance_section(record: dict[str, Any]) -> str:
     provenance = record.get("provenance") or {}
     clean = _http_url(provenance.get("source_url"))
@@ -847,20 +809,9 @@ def _audits_section(name: str, record: dict[str, Any]) -> str:
             receipts_html = f'<p class="caveat">{links}</p>'
         items.append(f"<li>{label}{suffix}{finding_html}{receipts_html}</li>")
     return (
-        f"<section><h2>Independent audits of {_esc(name)}</h2>"
+        f'<section id="audits"><h2>Independent audits of {_esc(name)}</h2>'
         f'<ul class="links">{"".join(items)}</ul></section>'
     )
-
-
-def _tie_break(slug: str, other: str) -> str:
-    """A stable per-page order among equally related neighbours.
-
-    Sorting ties by name made every page in a category link to the same
-    alphabetical head, so a few hundred pages took every link and over 90% of
-    pages had none (issue #673). A digest of the pair is reproducible across
-    builds yet spreads equal candidates evenly.
-    """
-    return hashlib.sha256(f"{slug}\x00{other}".encode()).hexdigest()
 
 
 def _bfe_section(record: dict[str, Any], context: CatalogContext) -> str:
@@ -1055,54 +1006,64 @@ def _questions_section(name: str, record: dict[str, Any], scores_by_source: dict
     )
 
 
-def _related_section(slug: str, record: dict[str, Any], context: CatalogContext) -> str:
-    """Neighbouring benchmarks, ranked by the evidence they share, as real links.
+def _related_section(slug: str, shard: dict[str, Any], context: CatalogContext) -> str:
+    """Unified related benchmarks: reviewed variants first, then automatic suggestions (#1507).
 
-    Without this every benchmark page is a leaf: reachable from the directory
-    and from nowhere else. A page that cites the same paper, repository or
-    dataset ranks first; then pages sharing categories, where a rare category
-    says more than a catch-all one. Status tags relate nothing.
+    Reads the shard's precomputed ``related`` list (written by ``write_shards``
+    via ``catalog_related``) when present, and falls back to the same resolver
+    over ``context.related_index`` for hand-constructed shards without one.
     """
-    shared_artifacts: dict[str, int] = defaultdict(int)
-    names: dict[str, str] = {}
-    for _, _, url in _artifacts(record):
-        for name, other in context.by_artifact.get(url, ()):
-            shared_artifacts[other] += 1
-            names[other] = name
-    overlap: dict[str, float] = defaultdict(float)
-    has_category_overlap: dict[str, bool] = {}
-    categories = sorted({str(item) for item in record.get("categories") or []})
-    for category in categories:
-        if category in _NON_TOPICAL_CATEGORIES:
-            continue
-        members = context.by_category.get(category, ())
-        for name, other in members:
-            overlap[other] += 1.0 / len(members)
-            names[other] = name
-            has_category_overlap[other] = True
-    names.pop(slug, None)
-    if not names:
-        return ""
-    ranked = sorted(
-        names,
-        key=lambda other: (
-            -shared_artifacts.get(other, 0),
-            -overlap.get(other, 0.0),
-            _tie_break(slug, other),
-        ),
-    )
-    items = "".join(
-        f'<li><a href="{_canonical(other)}">{_esc(names[other])}</a></li>'
-        for other in ranked[:_RELATED_LIMIT]
-    )
-    # Use a neutral heading when matches are artifact-only or mixed
-    top_has_category = has_category_overlap.get(ranked[0], False) if ranked else False
-    if top_has_category:
-        words = _category_words(record)
-        heading = f"Related {words} benchmarks" if words else "Related benchmarks"
+    record = shard.get("record") or {}
+    precomputed = shard.get("related")
+    if isinstance(precomputed, list):
+        entries = [
+            entry
+            for entry in precomputed
+            if isinstance(entry, dict)
+            and isinstance(entry.get("slug"), str)
+            and _SAFE_SLUG.fullmatch(entry["slug"])
+            and entry["slug"] != slug
+        ]
     else:
-        heading = "Related benchmarks"
-    return f'<section><h2>{_esc(heading)}</h2><ul class="links">{items}</ul></section>'
+        entries = related_for_record(
+            {**record, "slug": slug},
+            shard.get("siblings") or [],
+            context.related_index,
+            limit=_RELATED_LIMIT,
+        )
+    if not entries:
+        return ""
+
+    items: list[str] = []
+    for entry in entries:
+        other = entry["slug"]
+        label_name = _esc(str(entry.get("name") or other))
+        link = f'<a href="{_canonical(other)}">{label_name}</a>'
+        if entry.get("basis") == "reviewed":
+            rel = relation_label(str(entry.get("relation") or "variant:related"))
+            meta_parts = [rel, "reviewed"]
+            reviewed_by = _text(entry, "reviewed_by")
+            reviewed_at = _text(entry, "reviewed_at")
+            if reviewed_by and reviewed_at:
+                meta_parts[-1] = f"reviewed by {reviewed_by}, {reviewed_at}"
+            elif reviewed_at:
+                meta_parts[-1] = f"reviewed {reviewed_at}"
+            meta = f' <span class="caveat">· {_esc(" · ".join(meta_parts))}</span>'
+            note = _text(entry, "note")
+            note_html = f'<p class="caveat">{_esc(note)}</p>' if note else ""
+            items.append(f'<li class="related-reviewed">{link}{meta}{note_html}</li>')
+        else:
+            items.append(f"<li>{link}</li>")
+
+    # Name the categories only when the first benchmark listed shares one.
+    first = context.categories_by_slug.get(entries[0]["slug"], [])
+    shares_category = not set(first).isdisjoint(topical_categories(record))
+    words = _category_words(record) if shares_category else ""
+    heading = f"Related {words} benchmarks" if words else "Related benchmarks"
+    return (
+        f'<section class="record-related"><h2>{_esc(heading)}</h2>'
+        f'<ul class="links">{"".join(items)}</ul></section>'
+    )
 
 
 def _reported_by_section(slug: str, shard: dict[str, Any], context: CatalogContext) -> str:
@@ -1125,7 +1086,7 @@ def _reported_by_section(slug: str, shard: dict[str, Any], context: CatalogConte
     members.sort(key=lambda member: (member["slug"] != primary, member["slug"]))
     items = []
     for member in members:
-        label = _artifact_origin(member) or _source_label(member)
+        label = artifact_origin(member) or _source_label(member)
         suffix = f" · {_esc(label)}" if label else ""
         name = _esc(str(member.get("name") or member["slug"]))
         if member["slug"] == slug:
@@ -1197,7 +1158,7 @@ def _page_html(
         f"{_documents_section(name, record)}"
         f"{_audits_section(name, record)}"
         f"{_questions_section(name, record, scores_by_source)}"
-        f"{_related_section(slug, record, context)}"
+        f"{_related_section(slug, shard, context)}"
     )
     body = re.sub(
         r"(<table\b.*?</table>)",
@@ -1305,6 +1266,7 @@ def _directory_html(entries: list[tuple[str, str]], header: str = "", footer: st
     what it tests, who published it, and which scores are on record. The
     interactive dashboard is <a href="{SITE_URL}/saturation/">here</a>.</p>
   <p><a href="{SWE_GUIDE_PATH}">Software engineering benchmark guide</a></p>
+  <p><a href="/card/">Get your benchmark's share card from its link</a></p>
   <p class="count">{count}</p>
   <ul>{links}</ul>
 </main>
@@ -1346,7 +1308,7 @@ def benchmark_slugs(shard_dir: Path) -> list[str]:
 
 
 def _is_calendar_date(value: str) -> bool:
-    """True only for a real `YYYY-MM-DD` day.
+    """True only for a real `YYYY-MM-DD` day or `YYYY-MM` month.
 
     Shape alone is not enough: `2023-02-29` matches the pattern and would reach
     structured data as an invalid `datePublished`. The round trip also rejects the forms
@@ -1354,9 +1316,16 @@ def _is_calendar_date(value: str) -> bool:
     `20230101`.
     """
     try:
-        return date.fromisoformat(value).isoformat() == value
+        if date.fromisoformat(value).isoformat() == value:
+            return True
     except ValueError:
-        return False
+        pass
+    if len(value) == 7 and value[4] == "-":
+        try:
+            return date.fromisoformat(f"{value}-01").isoformat()[:7] == value
+        except ValueError:
+            return False
+    return False
 
 
 def benchmark_sitemap_entries(shard_dir: Path) -> list[tuple[str, str | None]]:
@@ -1374,25 +1343,20 @@ def benchmark_page_urls(shard_dir: Path) -> list[str]:
 
 
 def _catalog_context(loaded: list[tuple[str, dict[str, Any]]]) -> CatalogContext:
-    """Collect the two cross-page facts, in one pass over the already-read shards."""
-    by_category: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    by_artifact: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    for slug, shard in loaded:
-        record = shard.get("record") or {}
-        name = _text(record, "name")
-        if not name:
-            continue
-        for category in dict.fromkeys(str(item) for item in record.get("categories") or []):
-            by_category[category].append((name, slug))
-        for _, _, url in _artifacts(record):
-            if url in _CONTAINER_MONOREPOS:
-                continue
-            by_artifact[url].append((name, slug))
+    """Build cross-page suggestion context in one pass over the already-read shards.
+
+    ``write_shards`` stores each shard's related list, so only shards made without
+    one need the index.
+    """
+    records = [{**(shard.get("record") or {}), "slug": slug} for slug, shard in loaded]
+    stored = all(isinstance(shard.get("related"), list) for _, shard in loaded)
+    siblings = {
+        str((shard.get("record") or {}).get("key") or ""): shard.get("siblings") or []
+        for _, shard in loaded
+    }
     return CatalogContext(
-        by_category={category: tuple(members) for category, members in by_category.items()},
-        by_artifact={
-            url: tuple(members) for url, members in by_artifact.items() if len(members) > 1
-        },
+        related_index=RelatedIndex() if stored else build_related_index(records, siblings),
+        categories_by_slug={record["slug"]: topical_categories(record) for record in records},
     )
 
 
@@ -1400,8 +1364,12 @@ def write_benchmark_pages(
     shard_dir: Path = DEFAULT_SHARD_DIR,
     output_dir: Path = DEFAULT_PAGES_DIR,
     bfe_labels_path: Path = LABELS_PATH,
+    card_site_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Render one static page per shard plus the directory page, atomically.
+
+    With card_site_dir, also write /card/ and its link lookup there (#1018),
+    from the shards and site chrome already loaded here.
 
     Fails loudly when the shard directory is missing or empty: an empty build
     must never silently wipe the published benchmark pages.
@@ -1422,29 +1390,31 @@ def write_benchmark_pages(
     loaded = [_load_shard(path) for path in shard_paths]
     context = _catalog_context(loaded)
     context = CatalogContext(
-        by_category=context.by_category,
-        by_artifact=context.by_artifact,
+        related_index=context.related_index,
+        categories_by_slug=context.categories_by_slug,
         bfe_labels=labels_by_record(bfe_labels_path),
         primary_by_slug=primary_slugs(loaded),
     )
 
     from .blog_shell import chrome_i18n_table, extract_site_chrome
 
-    dashboard_path = SITE_SOURCE_DIR / "index.html"
-    chrome = extract_site_chrome(
-        dashboard_path.read_text(encoding="utf-8"), active_path="/saturation/"
-    )
-    translations = chrome_i18n_table(
-        chrome, (SITE_SOURCE_DIR / "assets/app.js").read_text(encoding="utf-8")
-    )
-    header = (
-        chrome.header
-        + '<script id="chrome-i18n" type="application/json">'
-        + json.dumps(translations, ensure_ascii=False).replace("<", "\\u003c")
-        + '</script><script src="/assets/clarity.js" defer></script>'
-        + '<script src="/assets/blog.js" defer></script>'
-        + citation_json_script()
-    )
+    dashboard_html = (SITE_SOURCE_DIR / "index.html").read_text(encoding="utf-8")
+    app_js = (SITE_SOURCE_DIR / "assets/app.js").read_text(encoding="utf-8")
+
+    def page_chrome(active_path: str | None) -> tuple[str, str]:
+        chrome = extract_site_chrome(dashboard_html, active_path=active_path)
+        translations = chrome_i18n_table(chrome, app_js)
+        header = (
+            chrome.header
+            + '<script id="chrome-i18n" type="application/json">'
+            + json.dumps(translations, ensure_ascii=False).replace("<", "\\u003c")
+            + '</script><script src="/assets/clarity.js" defer></script>'
+            + '<script src="/assets/blog.js" defer></script>'
+            + citation_json_script()
+        )
+        return header, chrome.footer
+
+    header, footer = page_chrome("/saturation/")
     # The pages are rebuilt from fresh shards on every deploy, so the build
     # day is the snapshot their cite box names.
     snapshot = datetime.now(UTC).date().isoformat()
@@ -1453,7 +1423,7 @@ def write_benchmark_pages(
         page_dir = staging / slug
         page_dir.mkdir(parents=True)
         (page_dir / "index.html").write_text(
-            _page_html(slug, shard, context, header, chrome.footer, snapshot), encoding="utf-8"
+            _page_html(slug, shard, context, header, footer, snapshot), encoding="utf-8"
         )
         name = _text(shard.get("record") or {}, "name") or slug
         entries.append((name, _canonical(slug)))
@@ -1489,11 +1459,16 @@ def write_benchmark_pages(
         )
 
     entries.sort(key=lambda item: (item[0].lower(), item[1]))
-    (staging / "index.html").write_text(
-        _directory_html(entries, header, chrome.footer), encoding="utf-8"
-    )
+    (staging / "index.html").write_text(_directory_html(entries, header, footer), encoding="utf-8")
 
     if output_dir.exists():
         shutil.rmtree(output_dir)
     staging.rename(output_dir)
-    return {"page_count": len(shard_paths), "output_dir": output_dir}
+    report: dict[str, Any] = {"page_count": len(shard_paths), "output_dir": output_dir}
+    if card_site_dir is not None:
+        from .card_page import write_card_page
+
+        # /card/ belongs to no nav section, so none is marked current.
+        card_header, card_footer = page_chrome(None)
+        report["card"] = write_card_page(loaded, card_site_dir, card_header, card_footer, SITE_URL)
+    return report

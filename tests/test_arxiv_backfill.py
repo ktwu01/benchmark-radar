@@ -82,6 +82,20 @@ def test_every_committed_row_loads():
     assert len(items) == len(raw_rows)
 
 
+def test_every_committed_row_survives_selection():
+    # A row that loads can still be dropped: the pipeline keeps a paper only
+    # when its title or excerpt matches a taxonomy category, and marks it seen
+    # either way, so a row whose excerpt matches nothing is lost for good
+    # (Codex on #1724). Score each row exactly as the daily run does.
+    path = ROOT / "data" / "arxiv_backfill.yml"
+    items, _ = load_reviewed_arxiv_backfill(path, now=datetime.now(UTC))
+    taxonomy = load_config(ROOT / "config.yml")["taxonomy"]
+    for item in items:
+        scored = pipeline.score_item(item, taxonomy)
+        assert scored.categories, f"{item.source_id} matches no taxonomy category"
+        assert not scored.suppression_reasons, (item.source_id, scored.suppression_reasons)
+
+
 def test_the_two_papers_from_the_issue_are_listed():
     items, _ = load_reviewed_arxiv_backfill(ROOT / "data" / "arxiv_backfill.yml", now=NOW)
 

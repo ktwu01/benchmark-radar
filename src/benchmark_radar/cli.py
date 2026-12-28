@@ -381,6 +381,7 @@ def main() -> None:
             write_benchmark_index,
             write_catalog,
         )
+        from .catalog_audits import apply_benchmark_audits, load_benchmark_audits
         from .catalog_authors import apply_benchmark_authors, load_benchmark_authors
         from .catalog_dates import apply_benchmark_dates, load_benchmark_dates
         from .catalog_evidence import attach_evidence, document_registry
@@ -389,7 +390,7 @@ def main() -> None:
             load_benchmark_institutions,
         )
         from .catalog_opencompass import normalize_opencompass
-        from .catalog_reports import normalize_reports
+        from .catalog_reports import apply_radar_identity, normalize_reports
         from .leaderboard_snapshots import DEFAULT_SNAPSHOTS_PATH
         from .leaderboard_snapshots import load_snapshots as load_crawl_snapshots
         from .model_cards import load_registry
@@ -430,9 +431,12 @@ def main() -> None:
         date_facts = load_benchmark_dates(raw_records)
         author_facts = load_benchmark_authors(raw_records)
         institution_facts = load_benchmark_institutions(raw_records)
+        audit_facts = load_benchmark_audits(raw_records)
         from .catalog_overrides import (
             apply_llm_stats_identity_overrides,
+            apply_opencompass_overrides,
             load_llm_stats_identity_overrides,
+            load_opencompass_overrides,
             overridden_validation,
         )
         from .catalog_slugs import (
@@ -447,8 +451,13 @@ def main() -> None:
         # facts are applied before source records, the index, and shards are
         # written so the product actually receives them.
         overrides = load_llm_stats_identity_overrides(raw_records)
-        opencompass["source_records"] = apply_benchmark_dates(
-            opencompass["source_records"], date_facts
+        # The hub card's publishOrg is who published the card; a reviewed row
+        # can credit who made the benchmark instead (#599).
+        opencompass["source_records"] = apply_opencompass_overrides(
+            opencompass["source_records"], load_opencompass_overrides(raw_records)
+        )
+        opencompass["source_records"] = apply_benchmark_audits(
+            apply_benchmark_dates(opencompass["source_records"], date_facts), audit_facts
         )
         enriched_normalized = []
         for result in normalized:
@@ -469,6 +478,11 @@ def main() -> None:
             enriched["source_records"] = apply_benchmark_institutions(
                 enriched["source_records"], institution_facts
             )
+            enriched["source_records"] = apply_benchmark_audits(
+                enriched["source_records"], audit_facts
+            )
+            if result["validation"]["source"] == "model_reports":
+                enriched["source_records"] = apply_radar_identity(enriched["source_records"])
             enriched_normalized.append(enriched)
 
         # Assign immutable SEO slugs across the combined enriched population
@@ -528,6 +542,19 @@ def main() -> None:
         identity = load_identity(all_records)
         resolved_records = apply_inherited_identity(all_records, identity)
         resolved_records = attach_evidence(resolved_records, all_series, all_observations)
+        from .benchmark_axes import (
+            assign_benchmark_axes,
+            attach_benchmark_axes,
+            load_axis_lexicon,
+            load_axis_reviews,
+        )
+
+        # Read from each source's own record, so borrowed identity never moves
+        # a benchmark on the axes (#1815).
+        axes, axes_report = assign_benchmark_axes(
+            all_records, load_axis_lexicon(), load_axis_reviews(all_records)
+        )
+        resolved_records = attach_benchmark_axes(resolved_records, axes)
         inherited_count = sum(1 for row in resolved_records if "identity_inheritance" in row)
 
         # One index over every source, one row per source record. Two sources
@@ -572,7 +599,7 @@ def main() -> None:
 
         from .site_pages import DEFAULT_SHARD_DIR, write_benchmark_pages
 
-        pages_report = write_benchmark_pages(DEFAULT_SHARD_DIR)
+        pages_report = write_benchmark_pages(DEFAULT_SHARD_DIR, card_site_dir=Path("site"))
 
         oc_report = opencompass["validation"]
         for result in normalized:
@@ -588,10 +615,18 @@ def main() -> None:
             f"shards: {shard_report['shard_count']} files, "
             f"{shard_report['total_bytes'] / 1024:.0f} KiB -> {shard_report['output_dir']}\n"
             f"benchmark pages: {pages_report['page_count']} files -> {pages_report['output_dir']}\n"
+            f"card lookup: {pages_report['card']['key_count']} links, "
+            f"{pages_report['card']['benchmark_count']} benchmarks -> "
+            f"{pages_report['card']['lookup_path']}\n"
             f"identity candidates: {candidates['equivalent_candidate_count']} anchor-backed, "
             f"{candidates['name_only_count']} name-only, "
             f"{candidates['same_source_name_only_count']} same-source name-only "
             f"-> {DEFAULT_CANDIDATES_PATH}\n"
+            f"benchmark axes: {axes_report['basis']}\n"
+            f"axes waiting for a review: {len(axes_report['unlabelled'])} records without labels, "
+            f"{len(axes_report['agent_candidates'])} that mention agents or name only a topic, "
+            f"{len(axes_report['input_candidates'])} that name generated media, "
+            f"unmapped labels {axes_report['unmapped_labels']}\n"
             f"identity inherited: {inherited_count} records show a reviewed donor's identity\n"
             f"llm-stats identity overrides: {overrides.validation['override_count']} reviewed "
             f"records, {overrides.validation['resolution_status_counts']['resolved']} resolved\n"

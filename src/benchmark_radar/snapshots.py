@@ -22,6 +22,7 @@ from .attention import fetch_attention_feeds
 from .benchmark_attention import merge_benchmark_attention
 from .benchmark_scores import DEFAULT_SCORES_PATH, load_scores, score_progression
 from .blog import write_blog
+from .card_page import CARD_PAGE_PATH
 from .corpus import (
     ArtifactAliases,
     artifact_alias_map,
@@ -61,6 +62,8 @@ from .science_domains import science_domains_for_record
 from .search_index import source_record_key, write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
+from .site_faq import write_faq
+from .site_fusion import write_fusion
 from .site_not_found import write_not_found
 from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
@@ -68,6 +71,7 @@ from .site_showcase import write_showcase
 from .site_standalone import write_standalone_pages
 from .site_talks import write_talks
 from .sources import github_release_title
+from .topic_radar import write_direction_feeds
 from .zenodo_versions import annotate_deposits
 
 SCHEMA_VERSION = 2
@@ -2300,11 +2304,21 @@ def rebuild_dashboard(
         site_updated = site_lastmod(snapshots)
         about = write_about(sitemap_output.parent)
         page_entries = [(path, site_updated) for path in about["paths"]]
+        # /faq/ states the README badge's record count, so it is dated like it.
+        faq = write_faq(
+            sitemap_output.parent,
+            records=value["corpus"]["observation_count"],
+            days=value.get("snapshot_count") or None,
+        )
+        page_entries.extend((path, site_updated) for path in faq["paths"])
         # /guides/swe/ and /logos.html are hand-written, but wear the shared
         # chrome like every other page (#1540), so they are written here too.
         write_standalone_pages(sitemap_output.parent)
         if (sitemap_output.parent / SWE_GUIDE_PATH.strip("/") / "index.html").is_file():
             page_entries.append((SWE_GUIDE_PATH, None))
+        # /card/ is written by normalize-catalog with the benchmark pages (#1018).
+        if (sitemap_output.parent / CARD_PAGE_PATH.strip("/") / "index.html").is_file():
+            page_entries.append((CARD_PAGE_PATH, None))
         # /talks/ is written before the sitemap looks for it on disk.
         write_talks(sitemap_output.parent)
         page_entries.extend(talk_page_entries(sitemap_output.parent))
@@ -2318,6 +2332,10 @@ def rebuild_dashboard(
             page_exists=lambda bid: (benchmark_shard_dir / f"{bid}.json").is_file(),
         )
         page_entries.extend((path, None) for path in bfe["paths"])
+        # /fusion/ summarizes audited empirical results on frozen public snapshots,
+        # so like /bfe/ and /talks/ it is listed without a daily snapshot lastmod.
+        fusion = write_fusion(sitemap_output.parent)
+        page_entries.extend((path, None) for path in fusion["paths"])
         # 404.html wears the same chrome; it is never listed in the sitemap.
         write_not_found(sitemap_output.parent)
         # The feed, blog and sitemap read the same published history as the
@@ -2327,6 +2345,14 @@ def rebuild_dashboard(
         # each day hid; these consumers only need the filtered history.
         published, _ = hide_copies_of_present_originals(snapshots)
         write_feed(published, feed_output)
+        catalog_index_path = benchmark_shard_dir.parent / "benchmark-index.json"
+        if catalog_index_path.is_file():
+            write_direction_feeds(
+                json.loads(catalog_index_path.read_text(encoding="utf-8")),
+                published,
+                feed_output.parent / "feeds" / "directions",
+                shard_dir=benchmark_shard_dir,
+            )
         # One page per collection day, plus the blog's own feed. Built from the
         # same validated snapshots the dashboard is, in the same run, so a
         # brief can never describe a day the published corpus has moved past.

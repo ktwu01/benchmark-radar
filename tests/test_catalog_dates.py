@@ -68,12 +68,75 @@ def test_release_enrichment_keeps_records_scores_and_existing_dates(tmp_path):
     assert index["source:a"]["first_score_record"] is None
 
 
+@pytest.mark.parametrize("record_date", ["2024-02-29", "2024-02-28"])
+def test_model_report_uses_reviewed_evidence_only_for_the_same_date(record_date):
+    key = "model-reports:example"
+    website = "https://example.org/benchmark"
+    record = {
+        "key": key,
+        "source": "model_reports",
+        "released": record_date,
+        "released_reference": {
+            "source_key": key,
+            "source_url": website,
+            "basis": "benchmark_release",
+        },
+        "artifacts": [{"kind": "website", "url": website}],
+    }
+    fact = release_fact()
+    (result,) = apply_benchmark_dates([record], {key: fact})
+    assert result["released"] == record_date
+    assert result["artifacts"] == record["artifacts"]
+    if record_date == fact["released"]:
+        assert result["released_reference"]["source_url"] == fact["source_url"]
+        assert result["released_reference"]["basis"] == fact["basis"]
+    else:
+        assert result == record
+
+
+def test_month_precision_release_date_is_preserved_without_fabricating_a_day(tmp_path):
+    from datetime import date
+
+    from benchmark_radar.app_seeds import _medium_date
+    from benchmark_radar.topic_radar import classify_catalog_freshness
+
+    records = [{"key": "source:a", "slug": "a", "name": "A", "source": "source", "released": None}]
+    path = tmp_path / "dates.yml"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "benchmarks": {"source:a": release_fact(released="2015-06")},
+            }
+        )
+    )
+    enriched = apply_benchmark_dates(records, load_benchmark_dates(records, path))
+    assert enriched[0]["released"] == "2015-06"
+    assert enriched[0]["released_reference"]["date_precision"] == "month"
+    index = {r["key"]: r for r in build_benchmark_index(enriched)}
+    assert index["source:a"]["released"] == "2015-06"
+    assert _medium_date("2015-06") == "Jun 2015"
+    assert (
+        classify_catalog_freshness({"released": "2015-06"}, as_of_date=date(2026, 12, 26))
+        == "established"
+    )
+    assert (
+        classify_catalog_freshness({"released": "2026-12"}, as_of_date=date(2026, 12, 26))
+        == "newly_published"
+    )
+    assert (
+        classify_catalog_freshness({"released": "2026-11"}, as_of_date=date(2026, 12, 26))
+        == "release_date_unknown"
+    )
+
+
 @pytest.mark.parametrize(
     "key, changes, error",
     [
         ("absent", {}, "unknown benchmark key"),
         ("source:a", {"released": "2024-02-30"}, "exact ISO date"),
-        ("source:a", {"released": "2024-02"}, "exact ISO date"),
+        ("source:a", {"released": "2024-13"}, "exact ISO date"),
+        ("source:a", {"released": "2024"}, "exact ISO date"),
         ("source:a", {"basis": "crawl"}, "unsupported release-date basis"),
         ("source:a", {"source_url": ""}, "primary-source HTTPS URL"),
         ("source:a", {"note": ""}, "explain which event"),

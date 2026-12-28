@@ -294,7 +294,7 @@ function applyStaticI18n() {
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     if (node.dataset.i18nEn === undefined) {
       node.dataset.i18nEn = node.textContent;
-      if (node.querySelector("a,strong,em,code")) {
+      if (node.childElementCount > 0 && node.querySelector("a,strong,em,code")) {
         staticI18nMarkup.set(node, node.cloneNode(true));
       }
     }
@@ -430,7 +430,8 @@ const I18N = {
     "Most GitHub stars": "GitHub 星标最多",
     "Most stars gained (30 days)": "30 天新增星标最多",
     "in 30 days": "（30 天）",
-    "Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on {date}": "所链接 GitHub 仓库的星标数（多个 benchmark 可能共用一个仓库）；benchmark-radar.com 于 {date} 观测",
+    "Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on or before {date}": "所链接 GitHub 仓库的星标数（多个 benchmark 可能共用一个仓库）；由 benchmark-radar.com 观测，截至 {date}",
+    "the 30-day change ends on {date}": "30 天变化统计至 {date}",
     "My directions": "我关注的方向",
     "Following": "已关注",
     "Follow this direction": "关注这个方向",
@@ -467,6 +468,7 @@ const I18N = {
     "Open in the Library": "在 Library 中打开",
     "The linked view could not be shown.": "无法显示链接里的视图。",
     "Undated counts every record in the direction that has no release date, whatever the window.": "“无日期”统计该方向下所有没有发布日期的记录，与所选时间段无关。",
+    "{n} records dated only to a month overlap this period; each counts only in a window that holds its whole month and in no weekly bar.": "{n} 条记录只有发布月份，且与本时段重叠；每条只计入完整包含该月份的时间段，不计入任何周柱。",
     "Newest {shown} of {n} releases": "{n} 个发布中最新的 {shown} 个",
     "Group": "分组",
     "Last 30 days": "最近 30 天",
@@ -638,11 +640,13 @@ const I18N = {
     Leaderboard: "排行榜",
     Trends: "趋势",
     Trend: "趋势",
+    Fusion: "融合",
     Explore: "探索",
     Blog: "博客",
     "Bench Book": "评测书",
     Talks: "演讲",
     Media: "媒体报道",
+    FAQ: "常见问题",
     "Get benchmark updates by email": "通过邮件获取 benchmark 更新",
     "Email address": "邮箱地址",
     Subscribe: "订阅",
@@ -810,6 +814,7 @@ const I18N = {
     "Search benchmarks, tasks, domains…": "搜索benchmark、任务、领域…",
     "{n} benchmarks": "{n} 个benchmark",
     "Model reports": "模型报告",
+    "arXiv/GitHub/HF index (snapshot)": "arXiv/GitHub/HF 索引（快照）",
     "No benchmark in this registry has a score read from a document yet.": "此登记册中还没有任何benchmark有从文档中读到的分数。",
     "What would it take to chart best score against lowest cost?":
       "要把最高分数和最低成本画在一张图上,还差什么?",
@@ -1506,10 +1511,29 @@ const I18N = {
     "related split": "相关子集",
     "same framework": "同一框架",
     "introduced in the same paper": "出自同一篇论文",
-    "has a related variant": "存在相关变体",
+    "revised version": "修订版本",
+    "benchmark and its harness": "benchmark 与其评测框架",
+    "release window": "分期版本",
+    "related benchmark": "相关benchmark",
+    "related variant": "相关变体",
+    "shared resource": "共享资源",
+    "same category": "同类目",
+    "reviewed": "已审阅",
     "Related records": "相关记录",
+    "GitHub and HF counts collected by {date}": "GitHub 和 HF 数据截至 {date}",
+    "HF downloads (30 days)": "次 HF 下载（30 天）",
+    "HF upvotes": "HF 点赞",
+    "model with scores": "个有分数的模型",
+    "models with scores": "个有分数的模型",
+    "How these results are ordered": "这些结果如何排序",
+    "Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the 30 days before they were read. Each count is compared with the other benchmarks that have it, and all counts weigh the same. With fewer counts, the change is pulled closer to zero. A missing count is unknown, not zero.":
+      "包含全部查询词的结果排在最前，其次是名称完全一致的，再次是名称或主要研究方向匹配的。厂商内部 benchmark 排在同组末尾。每组内，文本匹配分按以下数据上下调整，最多 25%：实验室报告数和有分数的模型数（按 Benchmark Radar 目录统计）、GitHub 星标数、Hugging Face（HF）论文点赞数，以及 HF 数据集在读取前 30 天内的下载量。每项数据都与其他有该数据的 benchmark 比较，各项权重相同；数据项越少，调整越向零靠拢。缺少的数据视为未知，不算作零。",
+    "lab report": "份实验室报告",
+    "lab reports": "份实验室报告",
     "Independent audits": "独立审计",
     "Independent audit": "独立审计",
+    "independent audit": "项独立审计",
+    "independent audits": "项独立审计",
     "Receipt": "凭证",
     "Loading benchmark details…": "正在加载benchmark详情…",
     "Could not load details for this benchmark.": "无法加载该benchmark的详情。",
@@ -1792,7 +1816,13 @@ function applyDashboardData(data, requestSequence) {
       ? state.trendsDataLoaded || isTrendsPayload
       : isTrendsPayload;
   if (payloadHasObservations(data)) {
-    state.observations = null;
+    const keepSearchObservations =
+      previousRevision === nextRevision
+      && state.searchData
+      && state.observationsSource === state.searchData;
+    if (!keepSearchObservations) {
+      state.observations = null;
+    }
   }
   return true;
 }
@@ -2092,10 +2122,27 @@ function replaceChildren(target, children) {
 
 function formatDate(value, options = { dateStyle: "long" }) {
   if (!value) return t("Unknown");
-  const withTime = value.length === 10 ? `${value}T00:00:00Z` : value;
-  return new Intl.DateTimeFormat(getLang() === "zh" ? "zh" : "en", { timeZone: "UTC", ...options }).format(
-    new Date(withTime),
-  );
+  const isMonthOnly = typeof value === "string" && /^\d{4}-\d{2}$/.test(value);
+  const effectiveOptions = isMonthOnly
+    ? { year: "numeric", month: options.dateStyle === "long" ? "long" : "short" }
+    : options;
+  const withTime = isMonthOnly
+    ? `${value}-01T00:00:00Z`
+    : value.length === 10
+      ? `${value}T00:00:00Z`
+      : value;
+  const locale = getLang() === "zh" ? "zh" : "en";
+  const cache = formatDate._formatters || (formatDate._formatters = new Map());
+  const optionKeys = Object.keys(effectiveOptions);
+  const key = optionKeys.length === 1 && optionKeys[0] === "dateStyle"
+    ? `${locale}\u0000${effectiveOptions.dateStyle}`
+    : `${locale}\u0000${JSON.stringify(effectiveOptions)}`;
+  let formatter = cache.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...effectiveOptions });
+    cache.set(key, formatter);
+  }
+  return formatter.format(new Date(withTime));
 }
 
 function shorten(value, max = 190) {
@@ -2184,7 +2231,10 @@ function readUrl() {
   state.lq = params.get("lq") || "";
   state.lrq = params.get("lrq") || "";
   state.ldomain = params.get("ldomain") || "";
+  // The filter's value is the printed name, so a link shared before this source
+  // was renamed (#1661) still selects it.
   state.lorg = params.get("lorg") || "";
+  if (state.lorg === "Claire Radar") state.lorg = CATALOG_SOURCE_META.claire_radar.name;
   state.lera = params.get("lera") || "";
   state.lwindow = LATEST_WINDOWS.includes(params.get("lwindow")) ? params.get("lwindow") : "";
   state.lscore = scoreCutoff(params.get("lscore"));
@@ -2379,6 +2429,7 @@ function writeUrl(mode = "replace") {
     window.history.pushState(historyState, "", url);
     return;
   }
+  if (url === current && !historyState && !previousUtility) return;
   window.history.replaceState(historyState, "", url);
 }
 
@@ -3677,18 +3728,39 @@ function validTodayDate() {
 
 function renderTodayDateOptions() {
   if (!state.data) return;
+  const select = byId("today-date");
+  const dates = state.data.facets.dates;
+  const currentLang = getLang();
+  const prev = renderTodayDateOptions._last;
+  if (
+    prev &&
+    prev.select === select &&
+    prev.dates === dates &&
+    prev.datesLength === dates.length &&
+    prev.lang === currentLang &&
+    (select.options?.length ?? select.children?.length ?? 0) > 0
+  ) {
+    select.value = state.todayDate;
+    return;
+  }
   replaceChildren(
-    byId("today-date"),
+    select,
     [
       option("all", t("All dates"), state.todayDate === "all"),
       option("30d", t("Past 30 days"), state.todayDate === "30d"),
       option("60d", t("Past 60 days"), state.todayDate === "60d"),
       option("90d", t("Past 90 days"), state.todayDate === "90d"),
-      ...[...state.data.facets.dates].reverse().map((date) =>
+      ...[...dates].reverse().map((date) =>
         option(date, formatDate(date, { dateStyle: "medium" }), date === state.todayDate),
       ),
     ],
   );
+  renderTodayDateOptions._last = {
+    select,
+    dates,
+    datesLength: dates.length,
+    lang: currentLang,
+  };
 }
 
 // The search box reads the daily feed: titles, summaries and source names of
@@ -3783,6 +3855,7 @@ function renderTodayBenchmarks() {
   byId("today-benchmarks-note").textContent = [
     note, partialMatchNote(matches, query, (record) => record.slug, records || []), warning,
   ].filter(Boolean).join(" ");
+  renderSearchOrderNote("today-benchmarks-order", rows.length > 0);
   replaceChildren(byId("today-benchmarks-results"), rows);
   return !total && indexPending ? "pending" : total;
 }
@@ -3959,9 +4032,10 @@ function renderToday({ resultsOnly = false } = {}) {
   // and the order. The raw total repeated what the breakdown already adds up
   // to, and the attention noun lost its verb now that it stands beside
   // "normal" instead of a sentence.
-  const evidenceCount = observations.filter(
-    (item) => item.observation_kind === "evidence",
-  ).length;
+  let evidenceCount = 0;
+  for (let i = 0; i < observations.length; i += 1) {
+    if (observations[i].observation_kind === "evidence") evidenceCount += 1;
+  }
   const attentionCount = observations.length - evidenceCount;
   byId("today-breakdown").textContent =
     `${evidenceCount} ${t("normal")} · ${attentionCount} ${t("attention")}`;
@@ -4706,8 +4780,15 @@ function releaseAgeHours(item) {
   const released = item.published_at || item.updated_at;
   const reference = item.snapshot_generated_at;
   if (!released || !reference) return Number.POSITIVE_INFINITY;
-  const hours = (new Date(reference).getTime() - new Date(released).getTime()) / 3_600_000;
-  return Number.isFinite(hours) ? Math.max(0, hours) : Number.POSITIVE_INFINITY;
+  const cache = releaseAgeHours._cache || (releaseAgeHours._cache = new WeakMap());
+  const cached = cache.get(item);
+  if (cached && cached.released === released && cached.reference === reference) {
+    return cached.hours;
+  }
+  const hours = (Date.parse(reference) - Date.parse(released)) / 3_600_000;
+  const result = Number.isFinite(hours) ? Math.max(0, hours) : Number.POSITIVE_INFINITY;
+  cache.set(item, { released, reference, hours: result });
+  return result;
 }
 
 const RELEASE_FRESH_HOURS = 24;
@@ -4804,7 +4885,7 @@ function allObservations() {
 
 function sortObservations(observations) {
   return observations.sort((a, b) => {
-    const dateOrder = String(b.snapshot_date).localeCompare(String(a.snapshot_date));
+    const dateOrder = compareCodeUnits(String(b.snapshot_date), String(a.snapshot_date));
     if (dateOrder) return dateOrder;
     // A release outranks every non-release from the same day, whatever the
     // priority score says, and a fresher release outranks an older one.
@@ -4825,7 +4906,7 @@ function sortObservations(observations) {
     // Attention rows carry no priority, so within a day they order by the
     // event timestamp the row displays, keeping the visible order consistent
     // with the "Sort: Date ↓" caption.
-    const timeOrder = String(eventTimestamp(b)).localeCompare(String(eventTimestamp(a)));
+    const timeOrder = compareCodeUnits(String(eventTimestamp(b)), String(eventTimestamp(a)));
     if (timeOrder) return timeOrder;
     // Rows that tie on everything above would otherwise keep their input
     // order, which differs between radar.json and radar-search.json, so the
@@ -4885,42 +4966,96 @@ function populateSelect(target, values, label, selected) {
 }
 
 function syncFilters() {
-  const observations = allObservations();
-  populateSelect(
-    byId("kind-filter"),
-    state.data.facets.kinds,
-    "kinds",
-    state.kind,
-  );
-  populateSelect(
-    byId("category-filter"),
-    [...new Set(observations.flatMap((item) => shownCategories(item.categories)))].sort(),
-    "categories",
-    state.category,
-  );
-  populateSelect(
-    byId("source-filter"),
-    [...new Set(observations.map((item) => item.source))].sort(),
-    "sources",
-    state.source,
-  );
-  populateSelect(
-    byId("organization-filter"),
-    [
-      ...new Set(
-        observations.flatMap((item) => item.organizations || []),
-      ),
-    ].sort(),
-    "organizations",
-    state.organization,
-  );
-  populateSelect(
-    byId("event-filter"),
-    [...new Set(observations.map((item) => item.event_kind))].sort(),
-    "events",
-    state.event,
-  );
+  const drawer = byId("filters-drawer");
+  const drawerOpen = drawer ? !drawer.hidden : true;
+  const kindEl = byId("kind-filter");
+  const categoryEl = byId("category-filter");
+  const sourceEl = byId("source-filter");
+  const orgEl = byId("organization-filter");
+  const eventEl = byId("event-filter");
   byId("search-filter").value = state.q;
+  // The secondary filter drawer starts collapsed; populating 17k+ <option>
+  // nodes into #organization-filter while hidden bloats the DOM and slows
+  // every style recalculation and tab/language switch (#953). Keep only the
+  // active value in each closed <select> so .value reads back identically,
+  // and populate the full option lists when the drawer opens.
+  if (!drawerOpen) {
+    const ensureClosedSelect = (select, label, selected) => {
+      if (!select) return;
+      const expected = selected ? 2 : 1;
+      const optionCount = select.options?.length ?? select.children?.length ?? 0;
+      if (optionCount === expected && select.value === selected) return;
+      populateSelect(select, selected ? [selected] : [], label, selected);
+    };
+    ensureClosedSelect(kindEl, "kinds", state.kind);
+    ensureClosedSelect(categoryEl, "categories", state.category);
+    ensureClosedSelect(sourceEl, "sources", state.source);
+    ensureClosedSelect(orgEl, "organizations", state.organization);
+    ensureClosedSelect(eventEl, "events", state.event);
+    syncFilters._last = null;
+    return;
+  }
+  const observations = allObservations();
+  const kinds = state.data.facets.kinds;
+  const prev = syncFilters._last;
+  if (
+    prev &&
+    prev.observations === observations &&
+    prev.observationsLength === observations.length &&
+    prev.kinds === kinds &&
+    prev.kindEl === kindEl &&
+    (kindEl.options?.length ?? kindEl.children?.length ?? 0) > 0
+  ) {
+    kindEl.value = state.kind;
+    categoryEl.value = state.category;
+    sourceEl.value = state.source;
+    orgEl.value = state.organization;
+    eventEl.value = state.event;
+    return;
+  }
+  const facetCache = syncFilters._facets || (syncFilters._facets = new WeakMap());
+  let facets = facetCache.get(observations);
+  if (!facets || facets.length !== observations.length) {
+    const categories = new Set();
+    const sources = new Set();
+    const organizations = new Set();
+    const events = new Set();
+    for (let i = 0; i < observations.length; i += 1) {
+      const item = observations[i];
+      const cats = item.categories;
+      if (cats && cats.length) {
+        for (let j = 0; j < cats.length; j += 1) {
+          const cat = cats[j];
+          if (cat && !PLACEHOLDER_CATEGORIES.has(String(cat))) categories.add(cat);
+        }
+      }
+      sources.add(item.source);
+      const orgs = item.organizations;
+      if (orgs && orgs.length) {
+        for (let j = 0; j < orgs.length; j += 1) organizations.add(orgs[j]);
+      }
+      events.add(item.event_kind);
+    }
+    facets = {
+      length: observations.length,
+      categories: [...categories].sort(),
+      sources: [...sources].sort(),
+      organizations: [...organizations].sort(),
+      events: [...events].sort(),
+    };
+    facetCache.set(observations, facets);
+  }
+  populateSelect(kindEl, kinds, "kinds", state.kind);
+  populateSelect(categoryEl, facets.categories, "categories", state.category);
+  populateSelect(sourceEl, facets.sources, "sources", state.source);
+  populateSelect(orgEl, facets.organizations, "organizations", state.organization);
+  populateSelect(eventEl, facets.events, "events", state.event);
+  syncFilters._last = {
+    observations,
+    observationsLength: observations.length,
+    kinds,
+    kindEl,
+  };
 }
 
 // The trigger badge counts the secondary filters currently narrowing the
@@ -4943,6 +5078,9 @@ function closeFiltersDrawer() {
   if (!drawer.hidden) {
     drawer.hidden = true;
     byId("filters-toggle").setAttribute("aria-expanded", "false");
+    // Drop the 17k+ organization <option> nodes when the drawer closes so
+    // they do not slow subsequent page style recalculations (#953).
+    if (state.data) syncFilters();
   }
 }
 
@@ -4956,16 +5094,39 @@ function closeFiltersDrawer() {
 // The release still ranks by its own downloads, and the card still shows the
 // repository's stars.
 function observationAttention(item) {
+  const metrics = item.metrics;
+  if (!metrics) return -1;
   const repositoryStars =
     item.source === "GitHub Release" || String(item.parser_version || "").startsWith("github-releases/");
-  const keys = repositoryStars ? ["likes", "downloads", "points"] : ["stars", "likes", "downloads", "points"];
-  const values = keys
-    .map((key) => item.metrics?.[key])
-    .filter((value) => typeof value === "number" && Number.isFinite(value) && value >= 0);
-  return values.length ? values.reduce((sum, value) => sum + value, 0) : -1;
+  let sum = 0;
+  let count = 0;
+  if (!repositoryStars) {
+    const stars = metrics.stars;
+    if (typeof stars === "number" && Number.isFinite(stars) && stars >= 0) {
+      sum += stars;
+      count += 1;
+    }
+  }
+  const likes = metrics.likes;
+  if (typeof likes === "number" && Number.isFinite(likes) && likes >= 0) {
+    sum += likes;
+    count += 1;
+  }
+  const downloads = metrics.downloads;
+  if (typeof downloads === "number" && Number.isFinite(downloads) && downloads >= 0) {
+    sum += downloads;
+    count += 1;
+  }
+  const points = metrics.points;
+  if (typeof points === "number" && Number.isFinite(points) && points >= 0) {
+    sum += points;
+    count += 1;
+  }
+  return count ? sum : -1;
 }
 
 function filteredObservations() {
+  const observations = allObservations();
   const query = state.q.trim().toLowerCase();
   const sourceLower = state.source.trim().toLowerCase();
   const range = todayDateRange();
@@ -4973,10 +5134,36 @@ function filteredObservations() {
   // with the same substring test over the same text (#1183).
   const indexed = searchIndexActive();
   const indexMatches = indexed && query ? state.searchData.matches.get(query) : null;
+  const cacheKey = [
+    state.todayDate,
+    state.todaySort,
+    query,
+    state.kind,
+    state.category,
+    sourceLower,
+    state.organization,
+    state.event,
+    range ? range.start : "",
+    range ? range.end : "",
+    indexed ? "1" : "0",
+  ].join("\u0000");
+  const prev = filteredObservations._cache;
+  if (
+    prev &&
+    prev.key === cacheKey &&
+    prev.observations === observations &&
+    prev.length === observations.length &&
+    prev.first === observations[0] &&
+    prev.last === observations[observations.length - 1] &&
+    prev.indexMatches === indexMatches &&
+    prev.indexSize === (indexMatches ? indexMatches.size : -1)
+  ) {
+    return prev.result.slice();
+  }
   const matchesQuery = (item) => (indexed
     ? Boolean(indexMatches?.has(item.search_row))
     : `${item.title} ${item.summary} ${item.source}`.toLowerCase().includes(query));
-  const matches = allObservations().filter((item) => {
+  const matches = observations.filter((item) => {
     return (
       (state.todayDate === "all" || (range
         ? item.snapshot_date >= range.start && item.snapshot_date <= range.end
@@ -4990,20 +5177,66 @@ function filteredObservations() {
     );
   });
   const records = todayIsMultiDate() ? latestObservationsByRecord(matches) : matches;
-  return records.sort((a, b) => {
-    if (state.todaySort !== "newest") {
+  // Precompute parsed timestamps and attention totals once per record (O(N))
+  // rather than on every comparator call (O(N log N)) to avoid blocking INP
+  // across 40k+ archive rows (#953).
+  const sortKeyCache = filteredObservations._sortKeys || (filteredObservations._sortKeys = new WeakMap());
+  const attentionSort = state.todaySort !== "newest";
+  const keyed = new Array(records.length);
+  for (let i = 0; i < records.length; i += 1) {
+    const item = records[i];
+    const rawTs = eventTimestamp(item);
+    let entry = sortKeyCache.get(item);
+    if (
+      !entry ||
+      entry.rawTs !== rawTs ||
+      entry.snapshotDate !== item.snapshot_date ||
+      entry.metrics !== item.metrics ||
+      entry.eventKind !== item.event_kind ||
+      entry.source !== item.source ||
+      entry.parserVersion !== item.parser_version
+    ) {
+      entry = {
+        rawTs,
+        snapshotDate: item.snapshot_date,
+        metrics: item.metrics,
+        eventKind: item.event_kind,
+        source: item.source,
+        parserVersion: item.parser_version,
+        release: isRelease(item) ? 1 : 0,
+        attention: observationAttention(item),
+        timestamp: Date.parse(rawTs) || Date.parse(item.snapshot_date) || 0,
+      };
+      sortKeyCache.set(item, entry);
+    }
+    keyed[i] = { item, entry };
+  }
+  keyed.sort((a, b) => {
+    if (attentionSort) {
       // Activity totals cover a repository's whole life, and any commit makes
       // it an "updated" row for the day. Without this tier, old datasets with
       // 250k downloads led Today on 138 of 140 top-10 slots over 14 days
       // (issue #1056), burying every benchmark released that day (#332).
-      const releaseOrder = Number(isRelease(b)) - Number(isRelease(a));
+      const releaseOrder = b.entry.release - a.entry.release;
       if (releaseOrder) return releaseOrder;
-      const attentionOrder = observationAttention(b) - observationAttention(a);
+      const attentionOrder = b.entry.attention - a.entry.attention;
       if (attentionOrder) return attentionOrder;
     }
-    const timestamp = (item) => Date.parse(eventTimestamp(item)) || Date.parse(item.snapshot_date) || 0;
-    return timestamp(b) - timestamp(a);
+    return b.entry.timestamp - a.entry.timestamp;
   });
+  const result = new Array(keyed.length);
+  for (let i = 0; i < keyed.length; i += 1) result[i] = keyed[i].item;
+  filteredObservations._cache = {
+    key: cacheKey,
+    observations,
+    length: observations.length,
+    first: observations[0],
+    last: observations[observations.length - 1],
+    indexMatches,
+    indexSize: indexMatches ? indexMatches.size : -1,
+    result,
+  };
+  return result.slice();
 }
 
 // Generated utility pages ship their sheet already open so it is useful before
@@ -5614,7 +5847,10 @@ function catalogDocumentBoard() {
   if (documentBoards.has(registry)) return documentBoards.get(registry);
   const documents = registry.documents.map((doc) => ({
     ...doc, model_card_id: doc.id, model: doc.title,
+    // `organization` groups and filters documents; `source_name` is printed on
+    // one document (#1661).
     organization: doc.organization || catalogSourceMeta(doc.source).name,
+    source_name: doc.organization || documentSourceName(doc),
     url: doc.source_url, reported_benchmarks: doc.benchmarks,
     benchmark_count: doc.benchmarks.length,
   }));
@@ -5718,7 +5954,8 @@ function isNewBenchmark(entry, board) {
   if (!latestPublished) return false;
   const cutoff = new Date(`${latestPublished}T00:00:00Z`);
   cutoff.setUTCDate(cutoff.getUTCDate() - 548);
-  return new Date(`${entry.released}T00:00:00Z`) >= cutoff;
+  const iso = entry.released.length === 7 ? `${entry.released}-01` : entry.released;
+  return new Date(`${iso}T00:00:00Z`) >= cutoff;
 }
 
 function frontierAdvances(entry) {
@@ -5966,6 +6203,63 @@ function opennessChip(status) {
   });
 }
 
+function formatEvidenceCount(value) {
+  if (value >= 1000000) return `${(value / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (value >= 1000) return `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  return value.toLocaleString();
+}
+
+// Disclosed evidence badges for a catalog search row (#1545): concrete counts
+// the record actually carries, never a bare impact score and never filler for
+// missing signals. A measured zero is shown, because it lowers the rank. "Lab
+// reports" covers every counted document kind: model and system cards, technical
+// reports and release posts. Rows show badges only for a query, where impact
+// weights the order; the browse lists match their static seed.
+function benchmarkEvidenceBadges(counts, { starsInRow = false } = {}) {
+  if (!counts || typeof counts !== "object") return null;
+  const labels = [];
+  const known = (name) => Number.isFinite(counts[name]);
+  if (known("lab_reports")) {
+    labels.push(metricLabel(counts.lab_reports, "lab report", "lab reports"));
+  }
+  if (known("scored_models")) {
+    labels.push(metricLabel(counts.scored_models, "model with scores", "models with scores"));
+  }
+  if (known("github_stars") && !starsInRow) {
+    labels.push(`GitHub ★${formatEvidenceCount(counts.github_stars)}`);
+  }
+  if (known("hf_paper_upvotes")) {
+    labels.push(`▲${formatEvidenceCount(counts.hf_paper_upvotes)} ${t("HF upvotes")}`);
+  }
+  if (known("hf_dataset_downloads")) {
+    labels.push(`${formatEvidenceCount(counts.hf_dataset_downloads)} ${t("HF downloads (30 days)")}`);
+  }
+  const dated = counts.collected_by
+    && (known("github_stars") || known("hf_paper_upvotes") || known("hf_dataset_downloads"));
+  if (!labels.length && !dated) return null;
+  return element("span", { className: "benchmark-result-badges" }, [
+    ...labels.map((label) => element("span", { className: "benchmark-evidence-badge", text: label })),
+    dated ? element("span", {
+      className: "benchmark-evidence-date",
+      text: t("GitHub and HF counts collected by {date}", { date: formatDate(counts.collected_by, { dateStyle: "medium" }) }),
+    }) : null,
+  ]);
+}
+
+// How a searched list is ordered, beside the counts that order uses. A note the
+// reader opened stays open while the list re-renders.
+function renderSearchOrderNote(id, shown) {
+  const host = byId(id);
+  host.hidden = !shown;
+  if (!shown) return;
+  const note = element("details", {}, [
+    element("summary", { text: t("How these results are ordered") }),
+    element("p", { text: t("Results that contain every query word come first, then exact name matches, then matches on the name or main research direction. Vendors' internal benchmarks come last within their group. Inside each group, the text-match score goes up or down by at most 25% based on these counts: lab reports and models with scores (counted in the Benchmark Radar catalog), GitHub stars, Hugging Face (HF) paper upvotes, and HF dataset downloads over the 30 days before they were read. Each count is compared with the other benchmarks that have it, and all counts weigh the same. With fewer counts, the change is pulled closer to zero. A missing count is unknown, not zero.") }),
+  ]);
+  note.open = Boolean(host.querySelector("details")?.open);
+  replaceChildren(host, [note]);
+}
+
 function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
   // The name is the scanning target, and the count is the measure. Publisher,
   // size, openness and the source chip printed on every row -- three of them
@@ -5980,6 +6274,13 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
   const facts = record.score_count
     ? metricLabel(record.score_count, "reported score", "reported scores")
     : t("no scores collected");
+  const badges = benchmarkEvidenceBadges(record.impact_counts);
+  // Published, cited criticism of the benchmark is shown where a reader
+  // chooses one, not only on its page (#1547). A count of findings, not a
+  // rating: principle.md never grades a benchmark's merit.
+  const audits = record.audit_count
+    ? ` · ${metricLabel(record.audit_count, "independent audit", "independent audits")}`
+    : "";
   const button = element("button", {
     className: "benchmark-result",
     attrs: {
@@ -5992,8 +6293,9 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
     // llm-stats collected 239 numbers, not that the benchmark is better.
     element("span", {
       className: "benchmark-result-facts",
-      text: `${catalogSourceName(record)} · ${facts}`,
+      text: `${catalogSourceName(record)} · ${facts}${audits}`,
     }),
+    badges,
   ]);
   if (inert) {
     button.disabled = true;
@@ -6020,6 +6322,11 @@ function benchmarkResultRow(record, { navigate = false, inert = false } = {}) {
 // recorded numeric observations determine order, without a source preference.
 function scoreSourceLabel(source) {
   return t(catalogSourceMeta(source).name);
+}
+
+// One record's row names the record's own origin where it has one (#1661).
+function recordSourceLabel(record) {
+  return t(catalogSourceName(record));
 }
 
 function scoreCutoff(value) {
@@ -6080,7 +6387,7 @@ function latestMatchingModel(record, needle) {
 
 function scoreRankingRows() {
   return scoreBrowseRows(100)
-    .filter((row) => (row.date === null || row.date >= SKYLINE_START_DATE) && matchesScoreCutoff(row.summary, 100))
+    .filter((row) => (row.date === null || (row.date.length === 7 ? `${row.date}-01` : row.date) >= SKYLINE_START_DATE) && matchesScoreCutoff(row.summary, 100))
     .map((row, index) => ({ ...row, rank: index + 1 }));
 }
 
@@ -6100,11 +6407,16 @@ function scoreBrowseResultRow(row) {
     attrs: { type: "button", "aria-pressed": row.id === state.lfrontier ? "true" : "false" },
   }, [
     element("span", { className: "benchmark-result-name", text: row.name }),
-    element("span", { className: "benchmark-result-facts", text: [scoreSourceLabel(row.source),
+    element("span", { className: "benchmark-result-facts", text: [recordSourceLabel(row.record),
       row.date ? `${t(benchmarkDateLabel(row))} ${formatDate(row.date, { dateStyle: "medium" })}` : t("Date unknown"),
       matchesScoreCutoff(row.summary, 100) ? "" : t("No score reported"),
+      // Cited third-party findings, as on Home and Library rows (#1547).
+      row.record?.audit_count
+        ? metricLabel(row.record.audit_count, "independent audit", "independent audits")
+        : "",
       matchedModel ? `${matchedModel.name}${matchedModel.date ? ` · ${t(matchedModel.date_precision === "model_announcement" ? "Model release" : matchedModel.date_precision === "measurement" ? "Measured" : "Document published")} ${formatDate(matchedModel.date, { dateStyle: "medium" })}` : ""}` : "",
     ].filter(Boolean).join(" · ") }),
+    state.benchmarkQuery ? benchmarkEvidenceBadges(record?.impact_counts) : null,
   ]);
   button.addEventListener("click", () => {
     openSaturation(row.id);
@@ -6158,7 +6470,7 @@ function renderScoreRanking(rows) {
       attrs: { type: "button", "aria-pressed": row.id === state.lfrontier ? "true" : "false" },
     }, [
       element("span", { text: row.name }),
-      element("small", { text: `${scoreSourceLabel(row.source)} · ${scoreSummaryLabel(row.summary)}` }),
+      element("small", { text: `${recordSourceLabel(row.record)} · ${scoreSummaryLabel(row.summary)}` }),
     ]);
     button.addEventListener("click", () => {
       openSaturation(row.id);
@@ -6198,6 +6510,8 @@ function renderBenchmarkSearch() {
   const rows = saturationRows();
   const shown = rows.slice(0, state.benchmarkVisibleLimit);
   replaceChildren(container, shown.map(scoreBrowseResultRow));
+  // A model filter lists the newest reported scores first instead.
+  renderSearchOrderNote("benchmark-search-order", Boolean(state.benchmarkQuery && !state.benchmarkModel && shown.length));
   const loading = !state.benchmarkIndexLoaded;
   const failed = state.benchmarkIndexLoaded && !state.benchmarkIndex;
   const coverage = loading ? t("Still checking the benchmark registry…")
@@ -6766,6 +7080,11 @@ function libraryCategoryNames() {
   return new Map((state.libraryTaxonomy?.categories || []).map((category) => [category.id, category.name]));
 }
 
+// Only the taxonomy's directions have a feed; `dir` in the URL can be anything.
+function libraryDirectionFeed(direction) {
+  return libraryCategoryNames().has(direction) ? `/feeds/directions/${encodeURIComponent(direction)}.xml` : "";
+}
+
 function libraryInDirection(record, direction) {
   if (!direction) return true;
   if (direction === LIBRARY_UNCLASSIFIED) return !record.library_direction;
@@ -6809,18 +7128,62 @@ function libraryCompare(sort) {
 // saved filters apply to both.
 function libraryMatches() {
   const records = state.benchmarkIndex || [];
-  return state.libraryQuery ? searchBenchmarkIndex(records, state.libraryQuery) : records;
+  const query = state.libraryQuery;
+  if (!query) return records;
+  const prev = libraryMatches._cache;
+  if (
+    prev &&
+    prev.records === records &&
+    prev.length === records.length &&
+    prev.query === query
+  ) {
+    return prev.result;
+  }
+  const result = searchBenchmarkIndex(records, state.libraryQuery);
+  libraryMatches._cache = { records, length: records.length, query, result };
+  return result;
 }
 
 function libraryRows() {
+  const matches = libraryMatches();
   const saved = state.librarySaved ? librarySavedSlugs() : null;
   const followed = state.libraryFollowing ? libraryFollowedDirections() : null;
-  const rows = libraryMatches().filter(
+  const savedKey = saved ? [...saved].sort().join("\u0000") : "";
+  const followedKey = followed ? [...followed].sort().join("\u0000") : "";
+  const prev = libraryRows._cache;
+  if (
+    prev &&
+    prev.matches === matches &&
+    prev.length === matches.length &&
+    prev.direction === state.libraryDirection &&
+    prev.sort === state.librarySort &&
+    prev.query === state.libraryQuery &&
+    prev.saved === Boolean(saved) &&
+    prev.savedKey === savedKey &&
+    prev.following === Boolean(followed) &&
+    prev.followedKey === followedKey
+  ) {
+    return prev.result.slice();
+  }
+  const rows = matches.filter(
     (record) => libraryInDirection(record, state.libraryDirection)
       && (!saved || saved.has(record.key))
       && (!followed || libraryInFollowed(record, followed)),
   );
-  return state.libraryQuery ? rows : rows.sort(libraryCompare(state.librarySort));
+  const result = state.libraryQuery ? rows : rows.sort(libraryCompare(state.librarySort));
+  libraryRows._cache = {
+    matches,
+    length: matches.length,
+    direction: state.libraryDirection,
+    sort: state.librarySort,
+    query: state.libraryQuery,
+    saved: Boolean(saved),
+    savedKey,
+    following: Boolean(followed),
+    followedKey,
+    result,
+  };
+  return result.slice();
 }
 
 function libraryDirectionCounts() {
@@ -6898,11 +7261,14 @@ function librarySignalFact(record) {
   const signals = record.attention_signals;
   if (!signals || signals.github_stars === null || signals.github_stars === undefined) return null;
   const gain = signals.github_stars_30d;
+  const hasGain = gain !== null && gain !== undefined;
   return element("span", {
     className: "library-signal",
     text: `★ ${signals.github_stars.toLocaleString()} GitHub`
-      + (gain !== null && gain !== undefined ? ` · ${signedCount(gain)} ${t("in 30 days")}` : ""),
-    attrs: { title: t("Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on {date}", { date: signals.as_of || "—" }) },
+      + (hasGain ? ` · ${signedCount(gain)} ${t("in 30 days")}` : ""),
+    // The stars are often read again after the day on which the gain ends.
+    attrs: { title: t("Stars of the linked GitHub repository, which several benchmarks can share; observed by benchmark-radar.com on or before {date}", { date: signals.collected_by || "—" })
+      + (hasGain ? ` · ${t("the 30-day change ends on {date}", { date: signals.as_of || "—" })}` : "") },
   });
 }
 
@@ -6951,7 +7317,16 @@ function libraryRow(record, names, saved) {
           attrs: { title: t("Institutions linked by OpenAlex") },
         })
       : null,
-    element("span", { text: scoreSourceLabel(record.source) }),
+    element("span", { text: recordSourceLabel(record) }),
+    // Cited third-party findings about the benchmark, linked to where the
+    // page lists them (#1547).
+    record.audit_count
+      ? element("a", {
+          className: "library-audits",
+          text: metricLabel(record.audit_count, "independent audit", "independent audits"),
+          attrs: { href: `/benchmarks/${record.slug}/#audits` },
+        })
+      : null,
     ...libraryArtifactLinks(record),
     librarySignalFact(record),
   ];
@@ -6961,6 +7336,8 @@ function libraryRow(record, names, saved) {
       element("a", { className: "library-row-name", text: record.name, attrs: { href: `/benchmarks/${record.slug}/` } }),
       record.description ? element("p", { className: "library-row-description", text: record.description }) : null,
       element("p", { className: "library-row-facts" }, facts),
+      // The stars are already in the facts above; their date is printed here.
+      state.libraryQuery ? benchmarkEvidenceBadges(record.impact_counts, { starsInRow: true }) : null,
     ]),
   ]);
 }
@@ -7007,6 +7384,17 @@ function renderLibrary() {
     followButton.setAttribute("aria-pressed", String(following));
     followButton.textContent = following ? `★ ${t("Following")}` : `☆ ${t("Follow this direction")}`;
   }
+  const directionFeed = byId("library-direction-feed");
+  if (directionFeed) {
+    const feed = libraryDirectionFeed(state.libraryDirection);
+    directionFeed.hidden = !feed;
+    if (feed) {
+      directionFeed.setAttribute("href", feed);
+      directionFeed.setAttribute("aria-label", `${t("RSS feed")}: ${state.libraryDirection}`);
+    } else {
+      directionFeed.removeAttribute("href");
+    }
+  }
   renderLibraryDirections();
   const rows = libraryRows();
   const shown = rows.slice(0, state.libraryVisibleLimit);
@@ -7018,6 +7406,7 @@ function renderLibrary() {
     }),
     partialMatchNote(rows, state.libraryQuery, (record) => record.slug),
   ].filter(Boolean).join(" · ");
+  renderSearchOrderNote("library-order", Boolean(state.libraryQuery && shown.length));
   replaceChildren(list, shown.length
     ? shown.flatMap((record) => [
       libraryRow(record, names, saved),
@@ -7964,6 +8353,18 @@ function dayNumber(value) {
   return Math.round(Date.UTC(year, month - 1, day) / 86400000);
 }
 
+// The first and last day a release date can mean. A month-precision date
+// ("2026-08") spans its whole month; placing it on one day would invent a
+// release day the source never gave. Mirrors library_directions._day_span.
+function daySpan(value) {
+  if (value.length !== 7) {
+    const day = dayNumber(value);
+    return [day, day];
+  }
+  const [year, month] = value.split("-").map(Number);
+  return [Math.round(Date.UTC(year, month - 1, 1) / 86400000), Math.round(Date.UTC(year, month, 0) / 86400000)];
+}
+
 // The day the catalog's discovery stream was last collected. Windows end here,
 // not at the daily radar's latest day: the radar advances every day while the
 // catalog stays pinned to its crawl, so windows would slide over unchanged
@@ -8008,6 +8409,8 @@ function directionTrendRows(records, taxonomy, anchor, windowDays) {
   });
   const rows = new Map(taxonomy.categories.map((category) => [category.id, empty(category.id, category.name, category.group)]));
   rows.set("unclassified", empty("unclassified", "Not yet classified", null));
+  const shownFrom = end - Math.max(2 * windowDays, 7 * DIRECTION_TREND_WEEKS) + 1;
+  let monthOnly = 0;
   const observed = new Map([...rows.keys()].map((id) => [id, new Set()]));
   for (const record of records) {
     const categories = record.library_direction?.categories?.length ? record.library_direction.categories : ["unclassified"];
@@ -8028,21 +8431,27 @@ function directionTrendRows(records, taxonomy, anchor, windowDays) {
       for (const id of categories) if (rows.has(id)) rows.get(id).undated += 1;
       continue;
     }
-    const age = end - dayNumber(record.released);
-    if (age < 0) continue;
+    // A month-only date counts in a window only when the window holds its
+    // whole month, and in no weekly bar: a month is longer than a week.
+    const [firstDay, lastDay] = daySpan(record.released);
+    if (firstDay > end) continue;
+    const exact = firstDay === lastDay;
+    if (!exact && lastDay >= shownFrom) monthOnly += 1;
+    const young = end - lastDay;
+    const old = end - firstDay;
     for (const id of categories) {
       const row = rows.get(id);
       if (!row) continue;
-      if (age < windowDays) row.current += 1;
-      else if (age < 2 * windowDays && comparable) row.previous += 1;
-      const week = DIRECTION_TREND_WEEKS - 1 - Math.floor(age / 7);
-      if (week >= 0 && row.weekly[week] !== null) row.weekly[week] += 1;
+      if (young >= 0 && old < windowDays) row.current += 1;
+      else if (young >= windowDays && old < 2 * windowDays && comparable) row.previous += 1;
+      const week = DIRECTION_TREND_WEEKS - 1 - Math.floor(old / 7);
+      if (exact && week >= 0 && row.weekly[week] !== null) row.weekly[week] += 1;
     }
   }
   const ordered = [...rows.values()]
     .filter((row) => row.id !== "unclassified")
     .sort((a, b) => b.current - a.current || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  return { anchor, windowDays, discoverySince: since, comparable, rows: [...ordered, rows.get("unclassified")] };
+  return { anchor, windowDays, discoverySince: since, comparable, monthOnly, rows: [...ordered, rows.get("unclassified")] };
 }
 
 function directionSparkline(weekly) {
@@ -8104,10 +8513,10 @@ function directionFocusRecords(records, direction, anchor, windowDays) {
     .filter((record) => {
       const categories = record.library_direction?.categories?.length ? record.library_direction.categories : ["unclassified"];
       if (!categories.includes(direction) || !record.released) return false;
-      const age = end - dayNumber(record.released);
-      return age >= 0 && age < windowDays;
+      const [firstDay, lastDay] = daySpan(record.released);
+      return end - lastDay >= 0 && end - firstDay < windowDays;
     })
-    .sort((a, b) => dayNumber(b.released) - dayNumber(a.released) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    .sort((a, b) => daySpan(b.released)[0] - daySpan(a.released)[0] || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
     .slice(0, DIRECTION_FOCUS_RECORDS);
 }
 
@@ -8202,7 +8611,7 @@ function directionFocusPanel(row, model, taxonomy, records) {
 // latest days are incomplete, that rows overlap, and when no comparison is
 // possible. The seed carries the same facts as data attributes, so a failed
 // catalog can rebuild them in the reader's language.
-function directionTrendNote({ anchor, windowDays, comparable, discoverySince }) {
+function directionTrendNote({ anchor, windowDays, comparable, discoverySince, monthOnly }) {
   return [
     t("New benchmark records by release date, {days} days to {date}.", {
       days: windowDays, date: formatDate(anchor, { dateStyle: "medium" }),
@@ -8210,6 +8619,9 @@ function directionTrendNote({ anchor, windowDays, comparable, discoverySince }) 
     t("The latest days are still filling in as new papers are collected."),
     t("A record counts in every direction it is filed under, so rows overlap and do not add up to a total."),
     t("Undated counts every record in the direction that has no release date, whatever the window."),
+    monthOnly ? t("{n} records dated only to a month overlap this period; each counts only in a window that holds its whole month and in no weekly bar.", {
+      n: monthOnly.toLocaleString(),
+    }) : "",
     comparable ? "" : t("No comparison: the previous {days} days start before the discovery stream ({since}).", {
       days: windowDays, since: discoverySince ? formatDate(discoverySince, { dateStyle: "medium" }) : "—",
     }),
@@ -8496,9 +8908,11 @@ const CATALOG_SOURCE_META = {
     emptyKey: "The OpenCompass hub card records no scores for this benchmark.",
   },
   claire_radar: {
-    name: "Claire Radar",
-    noteKey: "Metadata imported from Claire Radar. Review status and original evidence remain attached to the source record.",
-    emptyKey: "Claire Radar recorded no scores for this benchmark.",
+    // Named for what it indexes (#1661); one record names its own origin, see
+    // catalogSourceName below.
+    name: "arXiv/GitHub/HF index (snapshot)",
+    noteKey: "Metadata imported from a snapshot of github.com/Claire1217/benchmark-radar. Review status and original evidence remain attached to the source record.",
+    emptyKey: "This index recorded no scores for this benchmark.",
   },
   artificial_analysis: {
     name: "Artificial Analysis",
@@ -8534,11 +8948,33 @@ const CATALOG_SOURCE_META = {
       "Benchmark definition from MTEB's own registry: its description, tasks and reference. MTEB's registry records no scores; results are on the MTEB leaderboard.",
     emptyKey: "MTEB's registry records no scores for this benchmark.",
   },
+  harbor_hub: {
+    name: "Harbor Hub",
+    noteKey:
+      // Harbor Hub lists published agent-evaluation datasets, not results.
+      "Dataset listed on Harbor Hub, the registry the Harbor agent evaluation framework runs datasets from: its description, versions and task counts. Harbor Hub lists no scores.",
+    emptyKey: "Harbor Hub lists no scores for this dataset.",
+  },
+  evalscope: {
+    name: "EvalScope",
+    noteKey:
+      // EvalScope's registry describes the benchmarks it can run; it carries
+      // no scores, which come from running EvalScope against a model.
+      "Benchmark description from EvalScope's own registry: its overview, tags, dataset and paper. EvalScope's registry records no scores.",
+    emptyKey: "EvalScope's registry records no scores for this benchmark.",
+  },
+  huggingface_bench: {
+    name: "Hugging Face Hub",
+    noteKey:
+      // #1806: popular Hub datasets named "bench", with the Hub's own facts.
+      "Dataset on the Hugging Face Hub with \"bench\" in its name and 10 or more likes: its Hub page, likes, downloads, licence and tags. The Hub lists no scores.",
+    emptyKey: "The Hugging Face Hub lists no scores for this dataset.",
+  },
 };
 
 // A record named after its own arXiv paper, GitHub repository or Hugging Face
 // dataset (#1589) names that origin, not the feed that found it. Mirrors
-// site_pages._artifact_origin.
+// site_shell.artifact_origin.
 const ARTIFACT_KEYED_SOURCES = new Set(["claire_radar"]);
 const ARTIFACT_ORIGINS = { arxiv: "arXiv", github: "GitHub", huggingface: "Hugging Face" };
 
@@ -8549,6 +8985,13 @@ function catalogOrigin(record) {
 
 function catalogSourceName(record) {
   return catalogOrigin(record) || catalogSourceMeta(record?.source).name;
+}
+
+// One source document is named by where its own link leads, which can differ
+// from the link its record is keyed by.
+function documentSourceName(document) {
+  return (ARTIFACT_KEYED_SOURCES.has(document.source) && linkProvider(document.source_url)) ||
+    catalogSourceMeta(document.source).name;
 }
 
 function catalogSourceMeta(source) {
@@ -8645,15 +9088,19 @@ function catalogResourceLinks(detail) {
   });
 }
 
-function benchmarkResourceChip(resource) {
-  const host = linkHost(resource.href);
-  const provider = {
+function linkProvider(href) {
+  const host = linkHost(href);
+  return {
     "github.com": "GitHub",
     "huggingface.co": "Hugging Face",
     "arxiv.org": "arXiv",
     "news.ycombinator.com": "Hacker News",
     "semanticscholar.org": "Semantic Scholar",
   }[host] || host;
+}
+
+function benchmarkResourceChip(resource) {
+  const provider = linkProvider(resource.href);
   const chip = sourceChip({ source: provider }, resource.href);
   chip.classList.add("benchmark-resource-link");
   chip.prepend(element("span", { text: resource.label }));
@@ -9342,17 +9789,33 @@ function catalogScoreResults(source, rows) {
 // related record the reader may have been looking for, and each link selects
 // that record's own shard rather than folding it into this one.
 function catalogSiblingsBlock(shard) {
-  const siblings = shard.siblings || [];
-  if (!siblings.length) return null;
+  const equivalent = (shard.siblings || []).filter((sibling) => sibling.relation === "equivalent");
+  const related = Array.isArray(shard.related)
+    ? shard.related
+    : (shard.siblings || []).filter((sibling) => sibling.relation !== "equivalent");
+  const seenSlugs = new Set();
+  const entries = [];
+  for (const sibling of [...equivalent, ...related]) {
+    if (!sibling || !sibling.slug || seenSlugs.has(sibling.slug)) continue;
+    seenSlugs.add(sibling.slug);
+    entries.push(sibling);
+  }
+  if (!entries.length) return null;
   const relationLabel = (relation) =>
     ({
       equivalent: t("same benchmark, other source"),
       "variant:split_sibling": t("related split"),
       "variant:framework_sibling": t("same framework"),
       "variant:introduced_in": t("introduced in the same paper"),
-      "variant:of": t("has a related variant"),
-    })[relation] || String(relation).replaceAll("_", " ");
-  const items = siblings.map((sibling) => {
+      "variant:version_refinement": t("revised version"),
+      "variant:auto_judge_harness": t("benchmark and its harness"),
+      "variant:version_split": t("release window"),
+      "variant:related": t("related benchmark"),
+      "variant:of": t("related variant"),
+      shared_artifact: t("shared resource"),
+      shared_category: t("same category"),
+    })[relation] || String(relation).replace(/^variant:/, "").replaceAll("_", " ");
+  const items = entries.map((sibling) => {
     const link = element("button", {
       className: "catalog-sibling-link",
       text: sibling.name,
@@ -9363,12 +9826,23 @@ function catalogSiblingsBlock(shard) {
       renderAdoptionFrontier(catalogDocumentBoard());
       writeUrl("push");
     });
+    const metaParts = [
+      catalogSourceName(sibling),
+      relationLabel(sibling.relation),
+      sibling.basis === "reviewed" ? t("reviewed") : "",
+    ].filter(Boolean);
     return element("li", {}, [
       link,
       element("span", {
         className: "catalog-sibling-meta",
-        text: `${catalogSourceMeta(sibling.source).name} · ${relationLabel(sibling.relation)}`,
+        text: metaParts.join(" · "),
       }),
+      sibling.note
+        ? element("p", {
+            className: "catalog-sibling-meta",
+            text: sibling.note,
+          })
+        : null,
     ]);
   });
   return element("section", { className: "catalog-block" }, [
@@ -9384,10 +9858,10 @@ function catalogDocumentsBlock(record) {
     element("h3", { text: t("Source documents") }),
     element("ul", { className: "catalog-artifacts" }, documents.map((document) =>
       element("li", {}, [element("a", {
-        text: document.title || catalogSourceMeta(document.source).name,
+        text: document.title || documentSourceName(document),
         attrs: { href: safeHttpUrl(document.source_url), target: "_blank", rel: "noopener noreferrer" },
       }), element("span", { className: "catalog-sibling-meta", text: [
-        catalogSourceMeta(document.source).name,
+        documentSourceName(document),
         document.published ? formatDate(document.published, { dateStyle: "medium" }) : "",
       ].filter(Boolean).join(" · ") })]),
     )),
@@ -10806,14 +11280,14 @@ function renderBenchmarkFindings(board) {
 function modelCardLabelCounts(board) {
   const labelCounts = new Map();
   for (const card of board.model_cards || []) {
-    const key = `${card.organization} · ${card.model}`;
+    const key = `${card.source_name} · ${card.model}`;
     labelCounts.set(key, (labelCounts.get(key) || 0) + 1);
   }
   return labelCounts;
 }
 
 function cardLabel(card, labelCounts) {
-  const base = `${card.organization} · ${card.model}`;
+  const base = `${card.source_name} · ${card.model}`;
   return labelCounts.get(base) > 1
     ? `${base} (${String(card.document_type).replaceAll("_", " ")})`
     : base;
@@ -11926,7 +12400,7 @@ function modelCardRow(card) {
   const summary = element("summary", { className: "record-summary record-summary-unranked" }, [
     element("div", { className: "record-heading" }, [
       element("div", { className: "signal-meta" }, [
-        element("span", { text: card.organization }),
+        element("span", { text: card.source_name }),
         element("span", { text: String(card.document_type).replaceAll("_", " ") }),
         element("span", {
           text: card.published
@@ -12406,12 +12880,20 @@ function railDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
   const sameYear = date.getUTCFullYear() === new Date().getUTCFullYear();
-  return date.toLocaleDateString(getLang() === "zh" ? "zh-CN" : "en-GB", {
-    day: "numeric",
-    month: "short",
-    ...(sameYear ? {} : { year: "numeric" }),
-    timeZone: "UTC",
-  });
+  const locale = getLang() === "zh" ? "zh-CN" : "en-GB";
+  const key = `${locale}\u0000${sameYear ? "1" : "0"}`;
+  const cache = railDate._formatters || (railDate._formatters = new Map());
+  let formatter = cache.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, {
+      day: "numeric",
+      month: "short",
+      ...(sameYear ? {} : { year: "numeric" }),
+      timeZone: "UTC",
+    });
+    cache.set(key, formatter);
+  }
+  return formatter.format(date);
 }
 
 // The source is the first thing a reader checks on a card, so it is a chip
@@ -13447,6 +13929,7 @@ function bindEvents() {
     const drawer = byId("filters-drawer");
     drawer.hidden = !drawer.hidden;
     byId("filters-toggle").setAttribute("aria-expanded", String(!drawer.hidden));
+    if (state.data) syncFilters();
   });
   document.addEventListener("click", (event) => {
     if (byId("filters-drawer").hidden) return;

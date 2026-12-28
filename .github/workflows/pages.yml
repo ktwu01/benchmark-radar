@@ -40,12 +40,21 @@ on:
       - "data/catalog/benchmark_dates.yml"
       - "data/catalog/benchmark_authors.yml"
       - "data/catalog/benchmark_institutions.yml"
+      # Independent audits shown on benchmark pages (#1547).
+      - "data/catalog/benchmark_audits.yml"
+      # Labels and reviews behind the five axes of every record (#1815).
+      - "data/catalog/axis_lexicon.yml"
+      - "data/catalog/axis_reviews.yml"
       - "data/catalog/benchmark_slugs.yml"
       - "data/catalog/legacy_benchmark_slugs.yml"
       - "data/catalog/llm_stats_identity_overrides.yml"
+      - "data/catalog/opencompass_overrides.yml"
       - "data/catalog/claire_library_categories.json"
       - "data/catalog/claire_library_signals.json"
       - "data/catalog/library_direction_reviews.yml"
+      # Ties Radar records to the benchmarks of Agent Studies in the direction feeds (#1591).
+      - "data/external/agent_studies_cybersecurity_benchmarks.json"
+      - "data/external/agent_studies_cybersecurity_tags.json"
       # BFE labels and the frozen card census behind /bfe/ and the level block on
       # benchmark pages (site_bfe.py, site_pages.py).
       - "data/bfe/**"
@@ -73,6 +82,9 @@ on:
       - "scripts/generate_saturation_og_image.py"
       # Draws every benchmark's share card into site/cards/.
       - "scripts/render_share_images.py"
+      # Compresses site/data/radar.json into the Release asset. A fix to the
+      # generator alone must redeploy, or the published archive keeps the bug.
+      - "scripts/build_radar_archive.py"
       - "src/benchmark_radar/export.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -178,6 +190,25 @@ jobs:
             echo "${empty}" >&2
             exit 1
           fi
+      # The full corpus as a compressed Release asset (#1610), which
+      # publish-radar-archive uploads after the deploy. Both steps may fail
+      # without holding back the site; the Pages copy of site/data/radar.json is
+      # removed below only once the compressed copy is on its way.
+      - name: Compress the full corpus for its Release
+        continue-on-error: true
+        run: python scripts/build_radar_archive.py site/data/radar.json radar-archive/
+      - name: Upload the compressed corpus for publishing
+        id: upload-radar-archive
+        if: ${{ hashFiles('radar-archive/radar.json.gz') != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: radar-archive
+          path: radar-archive/
+          if-no-files-found: warn
+          # Already gzip: compressing it again only costs time.
+          compression-level: 0
+          retention-days: 1
       - name: Upload CLI data release for publishing
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -206,6 +237,13 @@ jobs:
       # duplicate JSONL (issue #682).
       - name: Remove Hugging Face export from Pages artifact
         run: rm -r site/data/hf_dataset
+      # The full corpus downloads from the radar-archive Release (#1610), and no
+      # page fetches it (tests/no_monolith_routes_harness.mjs), so the Pages copy
+      # only spent the bandwidth cap. On a day the compressed copy was not built
+      # or not uploaded it stays, so today's corpus always has somewhere to be.
+      - name: Remove the full corpus from Pages artifact
+        if: ${{ steps.upload-radar-archive.outcome == 'success' }}
+        run: rm site/data/radar.json
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload Pages artifact
@@ -361,6 +399,114 @@ jobs:
           )
           print(f"Successfully synced dataset to https://huggingface.co/datasets/{repo_id}")
           '
+
+  # Issue #1610: the full corpus as one compressed download, radar.json.gz, on
+  # the rolling radar-archive release. The asset keeps its name, so
+  # releases/download/radar-archive/radar.json.gz is a permanent link
+  # (site/index.html, site/llms.txt). It runs after the deploy and nothing
+  # waits on it: a failed upload leaves the previous asset in place, which
+  # matters because Pages no longer carries a copy of radar.json.
+  publish-radar-archive:
+    needs: deploy-complete
+    if: >-
+      ${{ !cancelled() && needs.deploy-complete.result == 'success' &&
+        github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the compressed corpus
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: radar-archive
+          path: radar-archive
+      - name: Check the archive before publishing it
+        working-directory: radar-archive
+        run: |
+          sha256sum --check radar.json.gz.sha256
+          gzip --test radar.json.gz
+      - name: Publish to the rolling radar-archive release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=radar-archive
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # --latest=false for the same reason as cli-data: a data upload
+            # must not take the "Latest" slot from a versioned release.
+            gh release create "$tag" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --latest=false \
+              --title "Benchmark Radar full corpus" \
+              --notes "The complete daily corpus (radar.json), gzip-compressed and replaced on every deploy. Check it with: sha256sum --check radar.json.gz.sha256"
+          fi
+          # The value of field $2 for the uploaded asset named $1 in the listing
+          # $published, or nothing. The listing is read by a plain assignment,
+          # so a failed `gh release view` stops the step under set -e rather
+          # than reaching jq as empty input.
+          field() {
+            jq -r --arg name "$1" --arg field "$2" \
+              '.assets[] | select(.name == $name and .state == "uploaded") | .[$field]' \
+              <<< "$published"
+          }
+          # Whether an asset named $1 exists in any state. A live name a failed
+          # upload left half-written ("starter") still blocks the rename, so it
+          # is deleted like a complete one; staged files must still be uploaded.
+          occupied() {
+            jq -e --arg name "$1" 'any(.assets[]; .name == $name)' <<< "$published" >/dev/null
+          }
+          staging="$(mktemp -d)"
+          # The archive and its checksum are one pair: readers check one against
+          # the other, so neither live name changes until every changed file's
+          # successor is uploaded. Phase 1 compares each file with its own
+          # published digest and uploads each changed one as <name>.next
+          # (--clobber only replaces a .next a failed run left), then requires
+          # every staged file to be listed with a real asset id. Any failure
+          # there stops the step with both live assets untouched, and a rerun
+          # tries again. Phase 2 swaps names, archive first: the old asset is
+          # deleted and the .next renamed into its place, small API calls with
+          # the rename retried.
+          published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
+          changed=()
+          for name in radar.json.gz radar.json.gz.sha256; do
+            digest="sha256:$(sha256sum "radar-archive/$name" | cut -d ' ' -f1)"
+            if [[ "$(field "$name" digest)" == "$digest" ]]; then
+              echo "$name is already current"
+            else
+              changed+=("$name")
+            fi
+          done
+          for name in "${changed[@]}"; do
+            cp "radar-archive/$name" "$staging/$name.next"
+            gh release upload "$tag" "$staging/$name.next" \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          done
+          published="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)"
+          declare -A next
+          for name in "${changed[@]}"; do
+            next[$name]="$(field "$name.next" apiUrl)"
+            if [[ ! "${next[$name]}" =~ /releases/assets/[0-9]+$ ]]; then
+              echo "::error::$name.next is not listed after its upload; no live asset was replaced" >&2
+              exit 1
+            fi
+          done
+          for name in "${changed[@]}"; do
+            if occupied "$name"; then
+              gh release delete-asset "$tag" "$name" --repo "$GITHUB_REPOSITORY" --yes
+            fi
+            for attempt in 1 2 3; do
+              gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/assets/${next[$name]##*/}" \
+                -f name="$name" >/dev/null && break
+              if (( attempt == 3 )); then
+                echo "::error::$name.next was uploaded but not renamed to $name" >&2
+                exit 1
+              fi
+              sleep 5
+            done
+            echo "Published $name"
+          done
 
   # Issue #671: archive the cards the build drew to the `cards` branch of
   # ktwu01/benchmark-radar-cards, which GitHub Pages also serves at

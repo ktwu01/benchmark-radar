@@ -27,14 +27,15 @@ file, so the CLI, HTTP and site searches share one order (docs/query-surfaces.md
 
 from __future__ import annotations
 
+import re
 from bisect import bisect_left, bisect_right
 from collections.abc import Iterable
 from typing import Any
 
+# Read from GitHub and Hugging Face, each on or before the record's ``collected_by``.
+ATTENTION_SIGNALS = ("github_stars", "hf_paper_upvotes", "hf_dataset_downloads")
 IMPACT_SIGNALS = (
-    "github_stars",
-    "hf_paper_upvotes",
-    "hf_dataset_downloads",
+    *ATTENTION_SIGNALS,
     "scored_models",
     "lab_reports",
 )
@@ -47,6 +48,16 @@ UNKNOWN_IMPACT = 0.5
 # out of the top 20 behind famous general benchmarks; 0.5 is the largest weight
 # that keeps every case in tests/fixtures/search_relevance.yml.
 IMPACT_WEIGHT = 0.5
+
+
+# Records whose own name marks them as vendor-internal evaluations that outside
+# readers cannot run (#1545).
+_INTERNAL_MARKER = re.compile(r"\(\s*internal\s*\)", re.IGNORECASE)
+
+
+def is_internal_benchmark(record: dict[str, Any]) -> bool:
+    """Whether a benchmark's own name marks it as vendor-internal (#1545)."""
+    return bool(_INTERNAL_MARKER.search(str(record.get("name") or "")))
 
 
 def impact_weighted(retrieval_score: float, impact: float) -> float:
@@ -76,6 +87,22 @@ def impact_signals(record: dict[str, Any]) -> dict[str, float]:
     return {
         name: number for name, value in values.items() if (number := _number(value)) is not None
     }
+
+
+def impact_counts(record: dict[str, Any]) -> dict[str, int | str]:
+    """The counts behind a record's impact score, for search evidence badges (#1545).
+
+    A measured zero lowers the score, so it is kept; a missing signal is unknown
+    and is left out. Every GitHub and Hugging Face count was read on or before
+    ``collected_by``; HF downloads cover the 30 days before they were read.
+    """
+    counts: dict[str, int | str] = {
+        name: int(round(value)) for name, value in impact_signals(record).items()
+    }
+    collected_by = (record.get("attention_signals") or {}).get("collected_by")
+    if collected_by and not counts.keys().isdisjoint(ATTENTION_SIGNALS):
+        counts["collected_by"] = str(collected_by)
+    return counts
 
 
 def primary_direction(record: dict[str, Any]) -> str | None:

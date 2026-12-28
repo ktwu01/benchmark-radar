@@ -1179,7 +1179,17 @@ def test_shipped_registry_changes_openness_for_reviewed_benchmarks_only():
         for record in records
         if record["openness"]["status"] != "unknown"
     }
-    assert changed == reviewed == {"ai_professions_prompt_benchmark", "frontierai4s"}
+    assert (
+        changed
+        == reviewed
+        == {
+            "ai_professions_prompt_benchmark",
+            "continual_arc",
+            "frontierai4s",
+            "openphysics_bench",
+            "openphysics_bench_lite",
+        }
+    )
 
 
 @pytest.mark.parametrize("placeholder", ["unknown", "none", "none_found", "other", "NOASSERTION"])
@@ -1205,3 +1215,96 @@ def test_reviewed_licenses_take_spdx_casing(tmp_path):
         "MIT",
         "CC-BY-4.0",
     )
+
+
+def test_an_evaluation_paper_is_citable_but_never_an_adopter(tmp_path):
+    # A third party's paper scoring other labs' models (benchmark-radar-paper#125)
+    # must not add a lab or an adoption, but its score rows need a document to cite.
+    paper = {
+        "id": "third_party_eval",
+        "name": "A third-party evaluation",
+        "publisher": "Some Lab",
+        "document_type": "evaluation_paper",
+        "url": "https://example.com/eval-paper",
+        "benchmarks": ["beta"],
+    }
+    path = write_registry(tmp_path, minimal_registry(source_documents=[paper]))
+    entries = {e["benchmark_id"]: e for e in adoption_rank(load_registry(path))["entries"]}
+
+    assert entries["beta"]["organization_count"] == 1
+
+    paper["document_type"] = "technical_report"
+    path = write_registry(tmp_path, minimal_registry(source_documents=[paper]))
+    with pytest.raises(ModelCardRegistryError, match="non-adoption document_type"):
+        load_registry(path)
+
+
+def test_model_kind_and_release_id_validate_and_propagate(tmp_path):
+    document = minimal_registry()
+    document["model_cards"][0]["release_id"] = "org_one_v1"
+    document["model_cards"].append(
+        {
+            "id": "org_one_paper",
+            "organization": "Org One",
+            "model": "One",
+            "release_id": "org_one_v1",
+            "document_type": "technical_report",
+            "published": "2025-01-15",
+            "url": "https://example.com/one-paper",
+            "benchmarks": ["alpha"],
+        }
+    )
+    document["model_cards"][1]["model_kind"] = "speech_audio"
+    board = adoption_rank(load_registry(write_registry(tmp_path, document)))
+
+    cards = {c["model_card_id"]: c for c in board["model_cards"]}
+    assert cards["org_one_card"]["model_kind"] == "language_agent"
+    assert cards["org_one_card"]["release_id"] == "org_one_v1"
+    assert cards["org_one_paper"]["release_id"] == "org_one_v1"
+    assert cards["org_two_card"]["model_kind"] == "speech_audio"
+    assert cards["org_two_card"]["release_id"] == "org_two_card"
+
+    alpha = next(e for e in board["entries"] if e["benchmark_id"] == "alpha")
+    adopters = {a["model_card_id"]: a for a in alpha["adopters"]}
+    assert adopters["org_one_paper"]["release_id"] == "org_one_v1"
+    assert adopters["org_two_card"]["model_kind"] == "speech_audio"
+
+
+def test_model_kind_and_release_id_reject_invalid_values(tmp_path):
+    bad_kind = minimal_registry()
+    bad_kind["model_cards"][0]["model_kind"] = "video_only"
+    with pytest.raises(ModelCardRegistryError, match="model_kind"):
+        load_registry(write_registry(tmp_path, bad_kind))
+
+    cross_org = minimal_registry()
+    cross_org["model_cards"][0]["release_id"] = "shared_release"
+    cross_org["model_cards"][1]["release_id"] = "shared_release"
+    with pytest.raises(ModelCardRegistryError, match="spans organizations"):
+        load_registry(write_registry(tmp_path, cross_org))
+
+    cross_kind = minimal_registry()
+    cross_kind["model_cards"][0]["release_id"] = "shared_release"
+    cross_kind["model_cards"][1]["organization"] = "Org One"
+    cross_kind["model_cards"][1]["release_id"] = "shared_release"
+    cross_kind["model_cards"][1]["model_kind"] = "embedding"
+    with pytest.raises(ModelCardRegistryError, match="spans model_kinds"):
+        load_registry(write_registry(tmp_path, cross_kind))
+
+
+def test_shipped_registry_records_non_language_kinds_and_multi_document_releases():
+    board = build_adoption_rank(DEFAULT_REGISTRY_PATH)
+    non_language = {
+        c["model_card_id"]: c["model_kind"]
+        for c in board["model_cards"]
+        if c["model_kind"] != "language_agent"
+    }
+    assert len(non_language) == 11
+    by_release: dict[str, list[str]] = {}
+    for card in board["model_cards"]:
+        by_release.setdefault(card["release_id"], []).append(card["model_card_id"])
+    multi = {rid: sorted(ids) for rid, ids in by_release.items() if len(ids) > 1}
+    assert multi == {
+        "deepseek_v4": ["deepseek_v4_model_card", "deepseek_v4_technical_report"],
+        "openai_gpt_5_6": ["openai_gpt_5_6_release", "openai_gpt_5_6_system_card"],
+        "zai_glm_5": ["zai_glm_5_model_card", "zai_glm_5_paper"],
+    }

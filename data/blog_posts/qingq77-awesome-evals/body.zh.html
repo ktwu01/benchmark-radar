@@ -1,0 +1,32 @@
+<p><em>原作者：Geek Lite（<a href="https://x.com/QingQ77">@QingQ77</a>）。来源：2026 年 6 月 25 日的一条<a href="https://x.com/QingQ77/status/2070170402219765943">中文 X 帖子</a>。这是 Radar 用自己的话写的解读，不转载原文。</em></p>
+
+<p><strong>一句话：</strong>BenchFlow 整理的 <a href="https://github.com/benchflow-ai/awesome-evals">awesome-evals</a> 适合用来摸清 AI Agent 怎么做、怎么测，每条资料都写了收录理由。建议先看讲基准可信度的那一节，里面收的研究专门讲分数会怎样出错。书单本身的各种数量，记的时候带上日期。</p>
+
+<h2>帖子讲了什么</h2>
+<p>Geek Lite 推荐了这份由 BenchFlow 团队维护的清单，收论文、博客、演讲、工具和基准。帖子说，团队做过覆盖 1.16 万篇论文的引用爬取，整理了 47 场演讲和播客，最后得到 447+ 条带注释的链接、146 篇深度笔记，分 10 个主题章节。清单还附了一份带代码示例的手册 PATTERNS.md，死链和废弃工具会定期清理。</p>
+
+<h2>12 月 25 日我们在仓库里看到的</h2>
+<ul>
+  <li><strong>清单变大了。</strong>README 现在写的是 540+ 条链接、143 篇笔记，还多了第 11 节：面向科学研究的强化学习。</li>
+  <li><strong>447+ 这个数只出现过很短时间。</strong>提交记录里，它在 6 月 24 日出现，几分钟后去重就改小了。帖子发出时，README 写的是 443+。当时写着 146 篇笔记，笔记目录里实际是 143 个文件。</li>
+  <li><strong>47 篇演讲笔记都在。</strong>1.16 万篇论文的爬取写在 README 里，但仓库里我们没找到可以核对的爬取数据。</li>
+  <li><strong>链接大多能打开。</strong>我们请求了 README 里 548 个不重复的网址，2 个返回 404。另有一些拒绝脚本访问，不能据此认定失效。README 自己也把 3 条标成了“网址未核实”。</li>
+  <li><strong>自动更新停了。</strong>仓库有个每天找新资料的任务，最后一次成功运行是 11 月 7 日。人工更新还在继续，比如 12 月 7 日就加了一大批内容。</li>
+</ul>
+
+<h2>跟你有什么关系</h2>
+<p><strong>做基准的人：</strong>发布前看一遍第 6 节。里面收了对几类问题的审查：标准答案有错、测试用例写坏、测试数据混进训练集、榜单被刷分。每一类都可以拿来对照检查自己的题目。</p>
+<p><strong>训模型的人：</strong>一个基准被你选用之后，外界对它的评价还会变。2026 年 7 月，OpenAI <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations/">估计 SWE-Bench Pro 约 30% 的任务有问题</a>，撤回了此前建议大家采用它的说法。这篇审查现在也收在清单里。引用某个基准的分数前，先查查最新的审查结论。</p>
+<p><strong>刚入门的人：</strong>几百个链接不用全读。清单开头有一组“必读”，先看这些，再按手头的问题去找对应章节。</p>
+
+<h2>举个例子</h2>
+<p>基准就是给模型出的考卷，考卷也会出错。FutureHouse 报告称，Humanity's Last Exam 里纯文字的化学和生物题，有 <a href="https://www.futurehouse.org/research-announcements/hle-exam">29 ± 3.7% 的答案与已发表的研究直接冲突</a>。同一页还写到，出题团队后来自己复查了一部分生物和化学题，认为有问题的约占 18%；另外有 25% 的情况是三位复查者里至少一人有异议，FutureHouse 认为这和自己的数字更接近。几个数不一样，但都说明：模型在某道题上被判错，有时错的是标准答案。</p>
+<p>书单也会过时。6 月抄下的数字，到 12 月可能已经变了，记下你是哪天看到的。</p>
+
+<h2>Radar 上的相关页面</h2>
+<ul>
+  <li><a href="/benchmarks/llm-stats-swe-bench-pro/">SWE-Bench Pro</a>：上面 OpenAI 审查的那个编程基准。</li>
+  <li><a href="/benchmarks/llm-stats-humanity-s-last-exam/">Humanity's Last Exam</a>：FutureHouse 核查的那套题。</li>
+  <li><a href="/benchmarks/llm-stats-terminal-bench/">Terminal-Bench</a>：让 Agent 在命令行里干活，清单把它当作靠运行测试来验收结果的例子。</li>
+  <li><a href="/benchmarks/llm-stats-tau2-airline/">Tau2 Airline</a>：属于 tau 系列，主要按数据库发生了什么变化给 Agent 打分。</li>
+</ul>

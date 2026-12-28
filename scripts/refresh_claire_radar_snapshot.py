@@ -63,7 +63,7 @@ def _csv_bytes(rows: list[dict[str, str]]) -> bytes:
 
 def _description(commit: str, upstream_count: int, carried_count: int) -> str:
     return (
-        f"Immutable export of the complete Claire Radar benchmark corpus at upstream "
+        f"Immutable export of the complete {UPSTREAM} corpus at upstream "
         f"commit {commit} (data/benchmarks.json, {upstream_count:,} records), plus the "
         f"{carried_count:,} records of earlier exports that the upstream rolling window "
         "no longer lists, carried forward byte for byte by "
@@ -358,8 +358,9 @@ def pr_body_markdown(result: dict[str, Any], run_url: str) -> str:
             "`data/leaderboard_snapshots.yml`; URL slugs for new records frozen in "
             "`data/catalog/benchmark_slugs.yml` (#1537); CI runs the checks on this pull "
             "request. |",
-            "| 4. Name records after their primary source instead of Claire Radar | Not "
-            "done here; this pull request only refreshes the data. |",
+            "| 4. Name records after their primary source | Unchanged: each new record is "
+            f"labelled arXiv, GitHub or Hugging Face, and {UPSTREAM} stays in the snapshot "
+            "entry as provenance. |",
             "",
             "## Before and after / 改前改后",
             "",

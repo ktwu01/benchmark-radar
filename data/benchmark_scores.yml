@@ -157,6 +157,21 @@ benchmarks:
     metric: accuracy
     direction: higher_is_better
     unit: percent
+  # FrontierSWE's Dominance score is relative to the models on the board at the
+  # snapshot date, so the protocol carries that date and rows from different
+  # snapshots are not comparable. No bound is recorded: neither card states one.
+  - benchmark_id: frontierswe
+    metric: dominance_score
+    direction: higher_is_better
+    unit: score
+  - benchmark_id: mmlu_prox
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: math
+    metric: exact_match
+    direction: higher_is_better
+    unit: percent
   - benchmark_id: livecodebench
     metric: pass@1
     direction: higher_is_better
@@ -443,6 +458,17 @@ benchmarks:
     metric: resolved
     direction: higher_is_better
     unit: percent
+  # SWE-sweep's final score is bugs fixed over all bugs, which is the
+  # subtask-weighted mean of the task scores (facebookresearch/swe-sweep).
+  - benchmark_id: swe_sweep
+    metric: resolved
+    direction: higher_is_better
+    unit: percent
+  # terminal-bench-science.ai ranks by accuracy, as Terminal-Bench does.
+  - benchmark_id: terminal_bench_science
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
   - benchmark_id: cybergym
     metric: accuracy
     direction: higher_is_better
@@ -717,6 +743,23 @@ benchmarks:
     unit: score
     min_score: 0
     max_score: 1
+  - benchmark_id: continual_arc
+    metric: held_out_share_saved
+    direction: higher_is_better
+    unit: score
+    max_score: 1
+  - benchmark_id: openphysics_bench
+    metric: mean_points
+    direction: higher_is_better
+    unit: points
+    min_score: 0
+    max_score: 100
+  - benchmark_id: openphysics_bench_lite
+    metric: mean_points
+    direction: higher_is_better
+    unit: points
+    min_score: 0
+    max_score: 100
   - benchmark_id: persona_cua_bench
     metric: task_completion
     direction: higher_is_better
@@ -757,6 +800,44 @@ benchmarks:
     unit: percent
   - benchmark_id: logiglue
     metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: aa_intelligence_index
+    metric: index_score
+    direction: higher_is_better
+    unit: score
+    min_score: 0
+    max_score: 100
+  - benchmark_id: vals_index
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: cursor_bench
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: frontiercode
+    metric: main_score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: riemannbench
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: mka
+    metric: climb_wsr
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: lvbench
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: graphwalks
+    metric: f1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: cwe_bench
+    metric: pass@1
     direction: higher_is_better
     unit: percent
 
@@ -4262,7 +4343,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 93.5
     read_from: html_text
 
@@ -4272,7 +4353,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 23.4
     read_from: html_text
 
@@ -4282,7 +4363,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 74.7
     read_from: html_text
 
@@ -4292,7 +4373,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 43.5
     read_from: html_text
 
@@ -4302,7 +4383,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 56.0
     read_from: html_text
 
@@ -4312,7 +4393,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 88.3
     read_from: html_text
 
@@ -4322,7 +4403,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 36.6
     read_from: html_text
 
@@ -4332,7 +4413,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 58.7
     read_from: html_text
 
@@ -4342,7 +4423,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 91.2
     read_from: html_text
 
@@ -4352,7 +4433,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 95.0
     read_from: html_text
 
@@ -4362,7 +4443,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 1686
     read_from: html_text
 
@@ -4372,7 +4453,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 94.5
     read_from: html_text
 
@@ -4382,7 +4463,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 84.2
     read_from: html_text
 
@@ -4392,7 +4473,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 30.8
     read_from: html_text
 
@@ -4402,7 +4483,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 41.0
     read_from: html_text
 
@@ -4412,7 +4493,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 84.8
     read_from: html_text
 
@@ -4422,7 +4503,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 58.3
     read_from: html_text
 
@@ -4432,7 +4513,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 91.1
     read_from: html_text
 
@@ -4442,7 +4523,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 90.0
     read_from: html_text
 
@@ -4452,7 +4533,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 81.6
     read_from: html_text
 
@@ -4462,7 +4543,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 83.4
     read_from: html_text
 
@@ -4472,7 +4553,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 94.3
     read_from: html_text
 
@@ -4482,7 +4563,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 97.8
     read_from: html_text
 
@@ -4492,7 +4573,7 @@ results:
     model: Kimi K3
     organization: Moonshot AI
     source_id: moonshot_kimi_k3_model_card
-    reported_at: 2026-06-13
+    reported_at: 2026-07-27
     value: 76.5
     read_from: html_text
 
@@ -4690,7 +4771,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 85.2
     read_from: html_text
 
@@ -4700,7 +4781,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 89.2
     read_from: html_text
 
@@ -4710,7 +4791,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 80.0
     read_from: html_text
 
@@ -4720,7 +4801,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 2150
     read_from: html_text
 
@@ -4730,7 +4811,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 84.3
     read_from: html_text
 
@@ -4740,7 +4821,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 76.9
     read_from: html_text
 
@@ -4750,7 +4831,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 19.5
     read_from: html_text
 
@@ -4760,7 +4841,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 26.5
     read_from: html_text
 
@@ -4770,7 +4851,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 74.4
     read_from: html_text
 
@@ -4780,7 +4861,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 88.4
     read_from: html_text
 
@@ -4790,7 +4871,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 76.9
     read_from: html_text
 
@@ -4800,7 +4881,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 85.6
     read_from: html_text
 
@@ -4810,7 +4891,7 @@ results:
     model: Gemma 4 (31B)
     organization: Google
     source_id: google_gemma_4_model_card
-    reported_at: 2026-03-11
+    reported_at: 2026-04-02
     value: 66.4
     read_from: html_text
 
@@ -32195,3 +32276,1092 @@ results:
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
     cohort: "Table 2 setting: Inductive (held-out models)"
+  - benchmark_id: frontierswe
+    instrument: frontierswe
+    protocol: "Dominance score as of 2026-07-16, recomputed from raw scores with the official script; Kimi Code harness, max"
+    model: Kimi K3
+    organization: Moonshot AI
+    source_id: moonshot_kimi_k3_model_card
+    reported_at: 2026-07-27
+    value: 81.2
+    read_from: html_text
+  - benchmark_id: mmlu_prox
+    instrument: mmlu_prox
+    protocol: "thinking (temp 0.6, top_p 0.95, top_k 20); averaged accuracy over 29 languages"
+    model: Qwen3.5-397B-A17B
+    organization: Qwen
+    source_id: qwen3_5_model_card
+    reported_at: 2026-02-16
+    value: 84.7
+    read_from: html_text
+  - benchmark_id: math
+    instrument: math
+    protocol: "base model, 4-shot, exact match"
+    model: DeepSeek-V4-Pro-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 64.5
+    read_from: html_text
+  - benchmark_id: math
+    instrument: math
+    protocol: "base model, 4-shot, exact match"
+    model: DeepSeek-V4-Flash-Base
+    organization: DeepSeek
+    source_id: deepseek_v4_model_card
+    reported_at: 2026-04-22
+    value: 57.4
+    read_from: html_text
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI 0.177.3, persistent reasoning"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 54.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 50.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code 2.1.354, max reasoning; 14 of the 50 problems fell back to Claude Opus 5.5"
+    model: "Claude Opus 5.6"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 50.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.2 Sol"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 46.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Fable 5.2"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 45.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 42.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 3 runs per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 41.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI 1.6.1, xhigh reasoning"
+    model: "Gemini Helium"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 41.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, xhigh reasoning"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 41.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.1 Terra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 38.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Sonnet 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 37.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, high reasoning"
+    model: "Gemini 4 Carbon"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 35.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, xhigh reasoning"
+    model: "Gemini 4 Hydrogen"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 31.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 27.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "MiniMax M4"
+    organization: MiniMax
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 26.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Grok Build, xhigh reasoning"
+    model: "Grok 4.7"
+    organization: xAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 24.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Haiku 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 22.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 3 runs per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, high reasoning"
+    model: "Hy4"
+    organization: Tencent
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 21.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6 Luna"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 20.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 20.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "GLM-5.3"
+    organization: Z.ai
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 19.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 17.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench
+    instrument: openphysics_bench_full_50
+    protocol: "Full set, 50 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, full thinking"
+    model: "Nemotron 3 Ultra"
+    organization: NVIDIA
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 6.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI 0.177.3, persistent reasoning"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 64.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 63.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code 2.1.354, max reasoning; 4 of the 20 problems fell back to Claude Opus 5.5"
+    model: "Claude Opus 5.6"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 61.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.2 Sol"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 59.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, xhigh reasoning"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 58.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Fable 5.2"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 57.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 53.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 3 runs per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.1 Sol"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 52.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI 1.6.1, xhigh reasoning"
+    model: "Gemini Helium"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 51.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, high reasoning"
+    model: "Gemini 4 Carbon"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 49.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6.1 Terra"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 49.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Sonnet 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 45.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Antigravity CLI, xhigh reasoning"
+    model: "Gemini 4 Hydrogen"
+    organization: Google
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 41.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 33.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "MiniMax M4"
+    organization: MiniMax
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 33.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Grok Build, xhigh reasoning"
+    model: "Grok 4.7"
+    organization: xAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 31.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "Claude Haiku 5.5"
+    organization: Anthropic
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 29.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 3 runs per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, high reasoning"
+    model: "Hy4"
+    organization: Tencent
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 26.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "GPT-6 Luna"
+    organization: OpenAI
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 24.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "MiniMax M3.1-Flash"
+    organization: MiniMax
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 24.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Codex CLI, max reasoning"
+    model: "DeepSeek-V4.1-Flash-1017"
+    organization: DeepSeek
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 23.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, max reasoning"
+    model: "GLM-5.3"
+    organization: Z.ai
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 21.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openphysics_bench_lite
+    instrument: openphysics_bench_lite_20
+    protocol: "Lite subset, 20 tasks; mean points per task (0-100); 1 run per task, 6 hours on 8 CPU cores with web access; final submission scored by the task's checker or Lean 4; harness: Claude Code, full thinking"
+    model: "Nemotron 3 Ultra"
+    organization: NVIDIA
+    source_id: openphysics_bench_leaderboard_2026_12_22
+    reported_at: 2026-12-22
+    value: 7.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "Q: in prime-agent, as released; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: -0.01
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "QE: in prime-agent, given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: -0.01
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "QT: in prime-agent, with notes GLM-5.3 Flash writes; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: 0.03
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "QTE: in prime-agent, with notes GLM-5.3 Flash writes given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: -0.02
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "QETE: in prime-agent, with notes GLM-5.3 Flash writes, both given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: -0.05
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "QDE: in prime-agent, LoRA-trained during the stream by DAgger to imitate GLM-5.3 Flash given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: 0.29
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "QP: with a program library; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: 0.03
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "QC: with a demo-cache; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: Qwen3.5-9B
+    organization: Qwen
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: -0.01
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "G: in prime-agent, as released; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: GLM-5.3-Flash
+    organization: Z.ai
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: 0.00
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "GE: in prime-agent, given expert guidance; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: GLM-5.3-Flash
+    organization: Z.ai
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: 0.07
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "GP: with a program library; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: GLM-5.3-Flash
+    organization: Z.ai
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: 0.05
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: continual_arc
+    instrument: continual_arc_arc_agi_1_held_out
+    protocol: "GC: with a demo-cache; ARC-AGI-1 track at seed 0, one user; held-out test after the 200-instance stream over 25 training tasks: 100 instances of ARC-AGI-1 evaluation tasks, learner frozen; share of the reset's spend saved (reset: the same learner with its state wiped before every instance); budget 16 per instance, 8 wrong answers and 8 demonstrations"
+    model: GLM-5.3-Flash
+    organization: Z.ai
+    source_id: continual_arc_paper_2611_14505v1
+    reported_at: 2026-11-10
+    value: -0.02
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.1
+    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 61
+    read_from: html_text
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.1
+    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 59
+    read_from: html_text
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.0.1
+    protocol: "AA Intelligence Index v5.0.1, sourced from Artificial Analysis; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 57
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.2
+    protocol: "Vals Index v2.2, sourced from Vals AI; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 70.9
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.2
+    protocol: "Vals Index v2.2, sourced from Vals AI; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 70.1
+    read_from: html_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.2
+    protocol: "Vals Index v2.2, sourced from Vals AI; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 66.1
+    read_from: html_text
+  - benchmark_id: cursor_bench
+    instrument: cursor_bench_4.1
+    protocol: "CursorBench 4.1 score, sourced from Cursor; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 65.4
+    read_from: html_text
+  - benchmark_id: cursor_bench
+    instrument: cursor_bench_4.1
+    protocol: "CursorBench 4.1 score, sourced from Cursor; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 58.1
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; run by Artificial Analysis with the public Antigravity CLI 1.5.9 harness; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 65.2
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 65.8
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 61.5
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_2.0
+    protocol: "main score; official public leaderboard; Gemini API, high thinking"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 46.2
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_2.0
+    protocol: "main score; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 47.3
+    read_from: html_text
+  - benchmark_id: frontiercode
+    instrument: frontiercode_2.0
+    protocol: "main score; official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 43.8
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench
+    protocol: "official public leaderboard, version not stated; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 56.3
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench
+    protocol: "official public leaderboard, version not stated; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 42.5
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench
+    protocol: "official public leaderboard, version not stated; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 41.3
+    read_from: html_text
+  - benchmark_id: riemannbench
+    instrument: riemannbench
+    protocol: "official public leaderboard; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 84.0
+    read_from: html_text
+  - benchmark_id: riemannbench
+    instrument: riemannbench
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 80.0
+    read_from: html_text
+  - benchmark_id: riemannbench
+    instrument: riemannbench
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 80.0
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 71.3
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 67.9
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 64.0
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 56.5
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 53.0
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka
+    protocol: "Climb WSR, Artificial Analysis leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 52.7
+    read_from: html_text
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "run by Google without tools, following the Surge public leaderboard setup; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 73.5
+    read_from: html_text
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "from Anthropic's system card, as cited by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 66.3
+    read_from: html_text
+  - benchmark_id: chartography
+    instrument: chartography
+    protocol: "run by Google without tools, following the Surge public leaderboard setup; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 75.1
+    read_from: html_text
+  - benchmark_id: lvbench
+    instrument: lvbench
+    protocol: "run by Google, vision only without tools, 1 FPS, low resolution; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 89.0
+    read_from: html_text
+  - benchmark_id: lvbench
+    instrument: lvbench
+    protocol: "run by Google, vision only without tools, 600 frames; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 83.7
+    read_from: html_text
+  - benchmark_id: lvbench
+    instrument: lvbench
+    protocol: "run by Google, vision only without tools, 500 frames; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 87.6
+    read_from: html_text
+  - benchmark_id: graphwalks
+    instrument: graphwalks_bfs_256k_1m
+    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 95.2
+    read_from: html_text
+  - benchmark_id: graphwalks
+    instrument: graphwalks_bfs_256k_1m
+    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 66.8
+    read_from: html_text
+  - benchmark_id: graphwalks
+    instrument: graphwalks_bfs_256k_1m
+    protocol: "BFS F1 on the 200 problems with 256k to 1M token contexts, run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 80.1
+    read_from: html_text
+  - benchmark_id: cwe_bench
+    instrument: cwe_bench_v2
+    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 70.7
+    read_from: html_text
+  - benchmark_id: cwe_bench
+    instrument: cwe_bench_v2
+    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 67.1
+    read_from: html_text
+  - benchmark_id: cwe_bench
+    instrument: cwe_bench_v2
+    protocol: "programmatic pass@1, official public leaderboard (Collinear AI); Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 66.0
+    read_from: html_text
+  - benchmark_id: sec_bench_pro
+    instrument: sec_bench_pro
+    protocol: "Pass@1 averaged over 3 attempts on the 183-task May 2026 JavaScript engine split, Antigravity harness, run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 90.5
+    read_from: html_text
+  - benchmark_id: sec_bench_pro
+    instrument: sec_bench_pro
+    protocol: "from OpenAI's published system card or technical report, as cited by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 88.3
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; provider harness: Antigravity CLI 1.5.9 harness; run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 39.0
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; provider harness: Claude Code harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 10.1
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; provider harness: Codex harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 8.3
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 12.8
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 3.6
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "subtask-weighted reward; mini-swe-agent vision harness; run by Google; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 11.6
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "averaged over 5 attempts per task, mini-swe-agent vision harness, run by Google; Gemini API, highest thinking setting"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 70.5
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for Claude Opus 5.5"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 63.3
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "official public leaderboard; Google defaults to the maximum reasoning setting but does not mark the exceptions; row-specific unknown setup for GPT-6.2 Sol"
+    model: GPT-6.2 Sol
+    organization: OpenAI
+    reported_by: Google
+    source_id: google_gemini_4_neon_model_card
+    reported_at: 2026-11-18
+    value: 68.0
+    read_from: html_text
