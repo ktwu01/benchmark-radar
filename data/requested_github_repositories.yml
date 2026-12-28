@@ -94,9 +94,3 @@ repositories:
   - full_name: OpenRSI-Foundation/OpenRSI-Index
     issue: https://github.com/ktwu01/benchmark-radar/issues/1840
     requested_at: 2026-12-27
-  - full_name: OpenRSI-Foundation/OpenRSI-AI-Infra-Bench
-    issue: https://github.com/ktwu01/benchmark-radar/issues/1840
-    requested_at: 2026-12-27
-  - full_name: OpenRSI-Foundation/openphysics-bench
-    issue: https://github.com/ktwu01/benchmark-radar/issues/1840
-    requested_at: 2026-12-27
