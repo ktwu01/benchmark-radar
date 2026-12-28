@@ -12303,13 +12303,16 @@ model_cards:
     retrieved_at: 2026-12-27
     benchmarks: [apex_agents, automationbench, gdp_pdf, swe_sweep, gpqa_diamond, mmmu_pro, osworld]
 
-  # Issue #1822: Google Gemini Helium model card.
+  # Issue #1822: Google Gemini Helium model card and linked evaluation methodology PDF.
   - id: google_gemini_helium_model_card
     organization: Google
     model: Gemini Helium
     document_type: model_card
     published: 2026-12-18
     url: https://deepmind.google/models/model-cards/gemini-helium/
+    source_urls:
+      - https://deepmind.google/models/model-cards/gemini-helium/
+      - https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf
     retrieved_at: 2026-12-27
     benchmarks: [swe_sweep, terminal_bench, agents_last_exam, automationbench, video_mme, graphwalks, terminal_bench_science, hle]
 

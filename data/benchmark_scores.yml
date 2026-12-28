@@ -33374,9 +33374,27 @@ results:
   # is evaluated by Artificial Analysis using Stirrup (Appendix B) rather than
   # self-run, so it stays linked on the card without a self-reported score row.
 
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep_mini_swe
+    protocol: "subtask-weighted reward across 100 tasks; self-computed using mini-swe-agent harness (single attempt per task), Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 9.1
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep_antigravity_cli
+    protocol: "subtask-weighted reward; self-computed using public Google Antigravity CLI harness, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 18.9
+    read_from: html_text
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
-    protocol: "cheating-adjusted accuracy; harness/settings not stated"
+    protocol: "cheating-adjusted accuracy; self-computed using Google Antigravity CLI harness averaged over 5 attempts per task, Gemini API highest-scoring thinking level, safety filters enabled"
     model: Gemini Helium
     organization: Google
     source_id: google_gemini_helium_model_card
@@ -33385,7 +33403,7 @@ results:
     read_from: html_text
   - benchmark_id: agents_last_exam
     instrument: agents_last_exam_1.1
-    protocol: "ALE Claw; harness/settings not stated"
+    protocol: "averaged rubric score across 122-task v1.1 benchmark; self-computed using default ALE-Claw harness and 5-hour window, Gemini API highest-scoring thinking level, safety filters enabled"
     model: Gemini Helium
     organization: Google
     source_id: google_gemini_helium_model_card
@@ -33394,7 +33412,7 @@ results:
     read_from: html_text
   - benchmark_id: automationbench
     instrument: automationbench_1.5
-    protocol: "Pass^5; harness/settings not stated"
+    protocol: "Pass^5 headline rate across 100 tasks; sourced from Zapier's official AutomationBench v1.5.3 public leaderboard"
     model: Gemini Helium
     organization: Google
     source_id: google_gemini_helium_model_card
@@ -33403,16 +33421,34 @@ results:
     read_from: html_text
   - benchmark_id: video_mme
     instrument: video_mme_v2
-    protocol: "Group score; harness/settings not stated"
+    protocol: "Group score; self-computed without tools using video and audio inputs, Gemini API highest-scoring thinking level, safety filters enabled"
     model: Gemini Helium
     organization: Google
     source_id: google_gemini_helium_model_card
     reported_at: 2026-12-18
     value: 64.6
     read_from: html_text
+  - benchmark_id: graphwalks
+    instrument: graphwalks_bfs_256k_1m
+    protocol: "BFS F1 on 200 problems with 256k to 1M token contexts; self-computed via Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 86.8
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "average reward; self-computed using Google Antigravity CLI harness averaged over 3 attempts per task, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 61.0
+    read_from: html_text
   - benchmark_id: hle
     instrument: hle_diamond
-    protocol: "HLE-Diamond; harness/settings not stated"
+    protocol: "HLE-Diamond; sourced from the Artificial Analysis leaderboard"
     model: Gemini Helium
     organization: Google
     source_id: google_gemini_helium_model_card
@@ -33422,16 +33458,25 @@ results:
 
   - benchmark_id: deepswe
     instrument: deepswe_1.1
-    protocol: "model card table; harness/settings not stated"
+    protocol: "RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
     model: INTELLECT-4
     organization: Prime Intellect
     source_id: prime_intellect_intellect_4_release
     reported_at: 2026-12-18
     value: 58.0
     read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 2.35
+    read_from: html_text
   - benchmark_id: programbench
     instrument: programbench
-    protocol: "alm. res.; harness/settings not stated"
+    protocol: "alm. res.; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
     model: INTELLECT-4
     organization: Prime Intellect
     source_id: prime_intellect_intellect_4_release
@@ -33440,7 +33485,7 @@ results:
     read_from: html_text
   - benchmark_id: terminal_bench
     instrument: terminal_bench_2.1
-    protocol: "accuracy; harness/settings not stated"
+    protocol: "accuracy; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
     model: INTELLECT-4
     organization: Prime Intellect
     source_id: prime_intellect_intellect_4_release
@@ -33449,7 +33494,7 @@ results:
     read_from: html_text
   - benchmark_id: automationbench
     instrument: automationbench_1.0.6
-    protocol: "accuracy; harness/settings not stated"
+    protocol: "accuracy; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
     model: INTELLECT-4
     organization: Prime Intellect
     source_id: prime_intellect_intellect_4_release
@@ -33458,7 +33503,7 @@ results:
     read_from: html_text
   - benchmark_id: apex_agents
     instrument: apex_agents_1.1
-    protocol: "pass@1; harness/settings not stated"
+    protocol: "pass@1; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
     model: INTELLECT-4
     organization: Prime Intellect
     source_id: prime_intellect_intellect_4_release
@@ -33467,7 +33512,7 @@ results:
     read_from: html_text
   - benchmark_id: hle
     instrument: hle_diamond
-    protocol: "text only; harness/settings not stated"
+    protocol: "text only; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
     model: INTELLECT-4
     organization: Prime Intellect
     source_id: prime_intellect_intellect_4_release
