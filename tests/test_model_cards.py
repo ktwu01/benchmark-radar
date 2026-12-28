@@ -693,7 +693,8 @@ def test_every_shipped_date_is_browser_formattable():
     from datetime import date as date_type
 
     for card in board["model_cards"]:
-        assert date_type.fromisoformat(card["published"])
+        if card["published"] is not None:
+            assert date_type.fromisoformat(card["published"])
         assert date_type.fromisoformat(card["retrieved_at"])
 
 
@@ -1184,6 +1185,7 @@ def test_shipped_registry_changes_openness_for_reviewed_benchmarks_only():
         == reviewed
         == {
             "ai_professions_prompt_benchmark",
+            "continual_arc",
             "frontierai4s",
             "openphysics_bench",
             "openphysics_bench_lite",

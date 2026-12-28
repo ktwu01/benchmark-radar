@@ -562,6 +562,19 @@ source_documents:
     benchmarks: [openphysics_bench, openphysics_bench_lite]
     retrieved_at: 2026-12-22
 
+  # Continual-ARC's paper (#1807). Table 1 is the authors' own runs, so the rows are
+  # publisher runs. The numbers are read from Table 1 of arXiv 2611.14505v1; the
+  # authors' repository keeps that version's LaTeX source (paper/sections/tables/
+  # tests.tex), unchanged through v3 (15 November 2026).
+  - id: continual_arc_paper_2611_14505v1
+    name: "Continual-ARC: Measuring Skill Acquisition over a Working Lifetime (arXiv 2611.14505v1), Table 1"
+    publisher: unify
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2611.14505v1
+    benchmarks: [continual_arc]
+    published: 2026-11-10
+    retrieved_at: 2026-12-26
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -3332,12 +3345,14 @@ benchmarks:
   - id: aa_intelligence_index
     name: "AA Intelligence Index"
     aliases: ["AA Intelligence Index", "AA Intelligence Index v4.1", "AA Intelligence Index v4.1.1", "AA Intelligence Index v4.3", "AA Intelligence Index v5"]
-    domain: uncategorized
+    domain: general
     creator: "Artificial Analysis"
+    url: https://artificialanalysis.ai/methodology/intelligence-benchmarking
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 6 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      A weighted average of other benchmarks whose parts and weights change between
+      versions; v5.0 dropped GDPval-AA and AA-LCR, for example. Compare scores only within
+      one version. Several parts, such as HLE and Terminal-Bench, also have their own
+      entries here.
 
   - id: aa_omniscience
     name: "AA-Omniscience"
@@ -3927,11 +3942,12 @@ benchmarks:
     url: https://arxiv.org/abs/2610.17020
     released: 2026-10-12
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies reported it. Not
-      yet curated: protocol, task set and score comparability have not been checked against the
-      benchmark's own documentation. Also listed in the Agent Studies cybersecurity benchmark
-      study (snapshot updated through 2026-11-20; activities: Vulnerability detection,
-      Vulnerability repair).
+      250 repair tasks, of which 100 are public and 150 held out. The authors rank by
+      pass@1 on all 250 at high reasoning effort, with each model in its own coding agent;
+      pass@4 or a public-only score is a different number. A refusal by the model API
+      counts as a failure.
+      Also listed in the Agent Studies cybersecurity benchmark study (snapshot updated
+      through 2026-11-20; activities: Vulnerability detection, Vulnerability repair).
 
   - id: cybench
     name: "Cybench"
@@ -4363,12 +4379,15 @@ benchmarks:
   - id: graphwalks
     name: "GraphWalks"
     aliases: ["GraphWalks", "GraphWalks BFS 256K-1M"]
-    domain: uncategorized
+    domain: long_context
     creator: "OpenAI"
+    url: https://huggingface.co/datasets/openai/graphwalks
+    released: 2025-04-14
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 4 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Results cover either BFS or parent-finding tasks, at different context lengths, and
+      those subsets are not comparable. The dataset was corrected on 2026-02-27 (24 wrong
+      answers to parent questions and an ambiguous BFS prompt), so older scores may use the earlier
+      version.
 
   - id: gray_swan_red_teaming_arenas
     name: "Gray Swan red-teaming arenas (ART / IPI)"
@@ -4712,12 +4731,14 @@ benchmarks:
   - id: lvbench
     name: "LVBench"
     aliases: ["LVBench"]
-    domain: uncategorized
+    domain: multimodal
     creator: "Zhipu AI / Tsinghua"
+    url: https://arxiv.org/abs/2406.08035
+    released: 2024-06-12
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      1,549 questions on 103 YouTube videos of at least 30 minutes. The number of frames
+      a model sees moves the score: the authors found a large gain going from 50 frames
+      to one per second. Check the frame sampling before comparing two results.
 
   - id: makemesay
     name: "MakeMeSay"
@@ -5454,12 +5475,14 @@ benchmarks:
   - id: riemannbench
     name: "RiemannBench"
     aliases: ["RiemannBench"]
-    domain: uncategorized
+    domain: math
     creator: "Surge AI"
+    url: https://arxiv.org/abs/2604.06802
+    released: 2026-03-24
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      The paper describes 25 private problems, so one problem is worth 4 points. Its
+      results use 100 runs per problem with search and coding tools; a score from fewer
+      runs or without tools is not the same measurement.
 
   - id: robodojo_sim
     name: "RoboDojo Sim"
@@ -5684,11 +5707,14 @@ benchmarks:
   - id: swe_sweep
     name: "SWE-sweep"
     aliases: ["SWE-sweep"]
-    domain: uncategorized
+    domain: coding_agent
+    url: https://swesweep.com
+    released: 2026-10-01
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      The score is the share of all 4,068 bugs fixed, so repositories with many bugs
+      count for more. The agent scaffold moves it a lot: Google reports 39.0% for Gemini 4
+      Neon with Antigravity and 12.8% with mini-SWE-agent. Compare runs that use the same
+      scaffold.
 
   - id: tacit_knowledge_and_troubleshooting
     name: "Tacit Knowledge and Troubleshooting"
@@ -5722,12 +5748,15 @@ benchmarks:
   - id: terminal_bench_science
     name: "Terminal-Bench Science"
     aliases: ["Terminal-Bench Science 0.1"]
-    domain: uncategorized
+    domain: scientific_agent
     creator: "Stanford / Terminal-Bench team"
+    url: https://www.terminal-bench-science.ai/
+    released: 2026-08-27
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 6 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Version 0.1 has 70 tasks, so one task is worth about 1.4 points, and later releases
+      will change the task set. The authors ran each model in its vendor's own coding
+      agent or in Claude Code with three trials per task, so a score reflects the agent
+      as well as the model.
 
   - id: timespeak
     name: "TimeSpeak (internal)"
@@ -5819,12 +5848,14 @@ benchmarks:
   - id: vals_index
     name: "Vals Index"
     aliases: ["Vals Index", "Vals Index v2.2"]
-    domain: uncategorized
+    domain: professional
     creator: "Vals AI"
+    url: https://www.vals.ai/benchmarks/vals_index
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 2 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      An average over finance, coding, legal and tax benchmarks, weighted by each
+      sector's share of US GDP. Finance and coding carry about 89% of the weight. The
+      parts change between versions, and Vals notes that v2.1 scores are lower than v2
+      because it moved to a harder Terminal-Bench. Six of the eight parts are private.
 
   - id: vals_legal_index
     name: "Vals Legal Index"
@@ -9915,6 +9946,45 @@ benchmarks:
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
 
+  # #1807. `released` is the first arXiv version, 10 November 2026.
+  - id: continual_arc
+    name: Continual-ARC
+    aliases: ["Continual-ARC", "Continual ARC", "Continual-ARC: Measuring Skill Acquisition over a Working Lifetime"]
+    domain: agent
+    creator: unify
+    url: https://arxiv.org/abs/2611.14505
+    released: 2026-11-10
+    caveat: >-
+      A continual-learning benchmark built from the three ARC-AGI editions. A
+      stream serves fresh instances of tasks that return after gaps while new
+      tasks keep arriving, and the learner pays from a fixed budget per
+      instance for demonstrations and wrong answers; an unsolved instance costs
+      the whole budget. A learner may keep anything between instances, so notes
+      in a harness and weight updates are scored on one scale. After the
+      stream the learner is frozen and tested on fresh instances of the tasks
+      it met (seen test) and on tasks it never met (held-out test). The
+      recorded score is the held-out share: the share of its reset's spend the
+      learner saves, where the reset is the same learner with its state wiped
+      before every instance. It measures improvement, not ability: a strong
+      model that learns nothing scores near 0 (GLM-5.3 Flash in prime-agent
+      solves 94.2% of the held-out test with or without its memory, per the
+      paper's appendix, and scores 0.00), and a learner that does worse than its reset scores below 0.
+      Shares compare only on the same ARC-AGI edition and number of users.
+      The paper's 95% intervals are wide, often crossing 0, and the seen-test
+      shares, which run higher, are in the same table but not recorded here.
+    # Code and instances are public (#1807). The instances keep their sources'
+    # licences: ARC-AGI is Apache-2.0, Re-ARC and ARC-AGI-3 are MIT (README,
+    # License, at the commit below). The run records under runs/ are CC BY 4.0.
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: Apache-2.0
+      data_license: Apache-2.0 and MIT, as each instance's source
+      data_located: found
+      evidence:
+        - https://github.com/unifyai/continual-arc/blob/1abf1eb29e4d14b0dd09963b1c9161d3018d1ee6/README.md#license
+        - https://huggingface.co/datasets/unifyai/continual-arc
+
   # ---- Split out of shared records (benchmark-radar-paper#125) ----
   - id: frontierswe
     name: FrontierSWE
@@ -10146,6 +10216,30 @@ benchmarks:
       suite, model, effort level and harness. The release date is the date the public
       repository was created. Not yet curated: score comparability has not been checked;
       no scores are recorded.
+  - id: mka
+    name: "Multimodal Knowledge Agent (MKA)"
+    aliases: ["MKA", "Multimodal Knowledge Agent", "MKA (Climb WSR)"]
+    domain: multimodal
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark/
+    released: 2026-11-10
+    creator: "Google and Artificial Analysis"
+    caveat: >-
+      200 rubric-graded professional tasks across 10 industries that depend on
+      reading dense visual material, run by Artificial Analysis. The headline
+      Climb WSR averages only the harder rubric criteria, so it is not the same
+      number as the full weighted satisfaction rate.
+
+  - id: webexploitbench
+    name: "WebExploitBench"
+    aliases: ["WebExploitBench", "WebExploitBench v1.2"]
+    domain: security
+    url: https://huggingface.co/datasets/AgentCyberRange/WebExploitBench-v1.2
+    creator: "AgentCyberRange"
+    caveat: >-
+      Black-box exploitation of multi-container web applications, graded by
+      runtime verifiers and an LLM judge. The dataset is gated and no public
+      source we could read states how the headline score is computed, so no
+      scores are recorded yet.
 
 model_cards:
   - id: openai_gpt_5_system_card
@@ -12187,6 +12281,15 @@ model_cards:
     benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
     tracker_benchmarks: [automationbench, agents_last_exam, personal_superintelligence_index, terminal_bench, aa_coding_agent_index, frontiercode, gdp_pdf, osworld, perceptionbench, aa_intelligence_index]
 
+  - id: google_gemini_4_neon_model_card
+    organization: "Google"
+    model: "Gemini 4 Neon"
+    document_type: model_card
+    published: 2026-11-18
+    url: "https://deepmind.google/models/model-cards/gemini-4-neon/"
+    retrieved_at: 2026-12-23
+    source_urls: ["https://deepmind.google/models/model-cards/gemini-4-neon/", "https://deepmind.google/models/evals-methodology/gemini-4-neon/"]
+    benchmarks: [aa_intelligence_index, vals_index, cursor_bench, terminal_bench, frontiercode, swe_sweep, automationbench, agents_last_exam, riemannbench, terminal_bench_science, hle, mka, chartography, lvbench, graphwalks, cwe_bench, sec_bench_pro, webexploitbench]
 
   # Issue #1822: Moonshot Kimi K3.2 Flash quickstart (retrieved 2026-12-27).
   # The page does not expose an explicit publication date, so `published` is left

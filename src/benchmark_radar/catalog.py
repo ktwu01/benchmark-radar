@@ -54,6 +54,7 @@ SOURCES = {
     "mteb_2026-12-19": ("mteb", "mteb"),
     "harbor_hub_2026-12-21": ("harbor_hub", "harbor-hub"),
     "evalscope_2026-12-21": ("evalscope", "evalscope"),
+    "huggingface_bench_2026-12-26": ("huggingface_bench", "huggingface-bench"),
 }
 # Sources a scheduled refresh re-exports (#1661). Each refresh renames the
 # snapshot after its crawl date, `claire_radar_2026-12-20`, so these are found
@@ -861,6 +862,10 @@ def build_benchmark_index(
                 # show that a benchmark's numbers have been questioned
                 # without fetching its shard.
                 "audits": list(record.get("audits") or []),
+                # How many there are, which result rows show as a marker and
+                # the compact search file carries in place of the findings
+                # (#1547). A count of cited findings, never a rating.
+                "audit_count": len(record.get("audits") or []),
                 # Search text stays source-derived. The normalizers carry
                 # descriptions by language; no generated prose or inferred
                 # category is introduced in this compact index.
@@ -956,6 +961,8 @@ BENCHMARK_SEARCH_FIELDS = (
     "has_repo",
     "has_dataset",
     "score_count",
+    # Independent audits behind the result row's marker (#1547).
+    "audit_count",
     # Search order and evidence badges (#1545): computed once in Python.
     "impact",
     "impact_counts",

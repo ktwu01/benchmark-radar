@@ -164,6 +164,7 @@ _INSIDE: tuple[tuple[str, str, str], ...] = (
     ("/trends/", "Trends", "See which research directions are producing new benchmarks"),
     ("/blog/", "Blog", "Read the daily brief: what appeared today and what it means"),
     ("/cli/", "CLI", "Query the whole catalog offline from the command line"),
+    ("/faq/", "FAQ", "Short answers on following, citing, submitting, and using the data"),
     (CITE_PATH, "Cite", "Cite the technical report, or read the publications behind it"),
     (
         MEDIA_PATH,
@@ -193,7 +194,8 @@ _STORY = (
         "feeds to record newly released evaluation work. Separately, the benchmark "
         "catalog consolidates structured records from registered leaderboards and "
         "primary model reports—including OpenCompass Hub, LLM Stats, Artificial Analysis, "
-        "Benchmark Saturation, Aider, MTEB, Harbor Hub, and EvalScope—giving each "
+        "Benchmark Saturation, Aider, MTEB, Harbor Hub, EvalScope, and the Hugging Face "
+        "Hub—giving each "
         "benchmark a canonical page with its paper, code, dataset, and score history.",
     ),
     (

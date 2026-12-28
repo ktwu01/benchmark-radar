@@ -281,6 +281,10 @@ sources:
     kinds: [datasets, spaces]
     searches:
       - benchmark
+      # #1806: the Hub matches words of the repo id, and many benchmark
+      # datasets are named -Bench (ChatRAG-Bench, CBT-Bench), not -benchmark.
+      # One-word names (UnsafeBench) still need the catalog snapshot.
+      - bench
       - evaluation
       - leaderboard
       - preference
@@ -316,10 +320,10 @@ sources:
     required: false
     registry_path: data/priority_github_organizations.yml
     tiers: [priority, standard, probation]
-    max_organizations: 375
+    max_organizations: 374
     page_size: 30
     max_pages_per_organization: 1
-    max_requests: 375
+    max_requests: 374
     attempts: 2
     timeout_seconds: 30
 
