@@ -1344,6 +1344,10 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
             "anthropic_claude_sonnet_5_5_system_card",
             "jw_anthropic_claude_sonnet_5_5",
         ],
+        "jw_deepseek_deepseek_ocr_2": [
+            "deepseek_ocr_2_paper",
+            "jw_deepseek_deepseek_ocr_2",
+        ],
         "jw_nvidia_nemotron_3_ultra": [
             "jw_nvidia_nemotron_3_ultra",
             "nvidia_nemotron_3_ultra_model_card",

@@ -11646,8 +11646,10 @@ model_cards:
   - id: jw_deepseek_deepseek_ocr_2
     organization: "DeepSeek"
     model: "DeepSeek-OCR 2"
+    release_id: jw_deepseek_deepseek_ocr_2
     model_kind: specialized
-    document_type: release_post
+    # Retyped 2026-12-27 (#1698): the url is the model's GitHub README, its model card.
+    document_type: model_card
     published: 2026-01-28
     url: "https://github.com/deepseek-ai/DeepSeek-OCR-2"
     retrieved_at: 2026-12-06
@@ -11655,8 +11657,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: tracker
     source_urls: ["https://github.com/deepseek-ai/DeepSeek-OCR-2", "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2", "https://arxiv.org/abs/2601.20552"]
+    # Split 2026-12-27 (#1698): the import read the README and the arXiv paper together;
+    # both name OmniDocBench (v1.5). The paper is deepseek_ocr_2_paper.
     benchmarks: [omnidocbench]
     tracker_benchmarks: [omnidocbench]
+
+  - id: deepseek_ocr_2_paper
+    organization: "DeepSeek"
+    model: "DeepSeek-OCR 2"
+    release_id: jw_deepseek_deepseek_ocr_2
+    model_kind: specialized
+    document_type: technical_report
+    published: 2026-01-28
+    url: "https://arxiv.org/abs/2601.20552"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): "DeepSeek-OCR 2: Visual Causal Flow" (arXiv 2601.20552v1,
+    # 2026-01-28) reports OmniDocBench v1.5.
+    benchmarks: [omnidocbench]
 
   - id: jw_z_ai_glm_ocr
     organization: "Z.ai"
