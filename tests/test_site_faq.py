@@ -79,13 +79,24 @@ def test_the_chinese_faq_asks_the_same_questions_behind_the_toggle(faq: str):
     assert '<h2 class="blog-title">' in _block(faq, "zh")
 
 
+def _following_answers(page: str) -> list[str]:
+    """The structured answer and both visible answers to the first question,
+    which is where the build's record count appears."""
+    first = re.compile(r"<section><h2>[^<]+</h2><p>(.*?)</p></section>", re.S)
+    return [
+        _schema(page, "FAQPage")["mainEntity"][0]["acceptedAnswer"]["text"],
+        first.search(_block(page, "en")).group(1),
+        first.search(_block(page, "zh")).group(1),
+    ]
+
+
 def test_the_record_count_comes_from_the_build(tmp_path: Path, faq: str):
-    assert "12,345 benchmark records over 150 days" in faq
-    assert "12,345 条 benchmark 记录" in faq
-    # With no corpus the sentence is left out, not filled with a guess.
-    empty = _faq(tmp_path / "empty")
-    assert "benchmark records over" not in empty
-    assert "条 benchmark 记录" not in empty
+    for answer in _following_answers(faq):
+        numbers = re.findall(r"\d[\d,]*", answer)
+        assert "12,345" in numbers and "150" in numbers, answer
+    # With no corpus the count is left out, not filled with a guess.
+    for answer in _following_answers(_faq(tmp_path / "empty")):
+        assert not re.search(r"\d", answer), answer
 
 
 def test_the_answers_link_to_the_pages_that_do_the_thing(faq: str):
