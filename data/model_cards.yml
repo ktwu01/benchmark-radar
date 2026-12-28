@@ -11734,7 +11734,9 @@ model_cards:
   - id: jw_anthropic_claude_sonnet_4_6
     organization: "Anthropic"
     model: "Claude Sonnet 4.6"
-    document_type: release_post
+    # Retyped 2026-12-27 (#1698): the url, and the only source the import read, is the
+    # Claude Sonnet 4.6 system card PDF, not the release post.
+    document_type: system_card
     published: 2026-02-17
     url: "https://www-cdn.anthropic.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf"
     retrieved_at: 2026-12-06
@@ -12742,7 +12744,9 @@ model_cards:
   - id: jw_openai_gpt_6_cyber
     organization: "OpenAI"
     model: "GPT-6 Cyber"
-    document_type: release_post
+    # Retyped 2026-12-27 (#1698): the url and its PDF are the GPT-6 Cyber system card
+    # (deploymentsafety.openai.com); the import read no release post for this launch.
+    document_type: system_card
     published: 2026-11-05
     url: "https://deploymentsafety.openai.com/gpt-6-cyber"
     retrieved_at: 2026-12-06
