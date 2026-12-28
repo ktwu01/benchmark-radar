@@ -646,6 +646,7 @@ const I18N = {
     "Bench Book": "评测书",
     Talks: "演讲",
     Media: "媒体报道",
+    FAQ: "常见问题",
     "Get benchmark updates by email": "通过邮件获取 benchmark 更新",
     "Email address": "邮箱地址",
     Subscribe: "订阅",
