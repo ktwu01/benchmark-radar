@@ -33930,4 +33930,4 @@ results:
     source_id: deepseek_v4_1_flash_technical_report
     reported_at: 2026-09-10
     value: 86.1
-    read_from: html_text
+    read_from: pdf_text
