@@ -10631,6 +10631,20 @@ benchmarks:
       the agent's previous line is supplied as context.
 
 
+  - id: sen1floods11
+    name: Sen1Floods11
+    aliases: ["Sen1Floods11", "Sen1Floods 11"]
+    domain: vision
+    creator: Cloud to Street
+    url: https://openaccess.thecvf.com/content_CVPRW_2020/html/w11/Bonafilia_Sen1Floods11_A_Georeferenced_Dataset_to_Train_and_Test_Deep_Learning_CVPRW_2020_paper.html
+    caveat: >-
+      Flood-water segmentation of Sentinel-1 and Sentinel-2 chips. The
+      hand-labeled set is small (446 chips from 11 flood events), so the test
+      split and the held-out Bolivia event give different numbers for the same
+      model, and they are separate instruments here. Results also depend on
+      which sensor and bands go in, how many timesteps, and whether a score is
+      mIoU over both classes or IoU of the water class alone.
+
 
 model_cards:
   - id: openai_gpt_5_system_card
@@ -12738,3 +12752,12 @@ model_cards:
     url: https://huggingface.co/isseninc/issen-eot
     retrieved_at: 2026-12-27
     benchmarks: [sesame_turnbench_v2, livekit_eot_bench, krisp_turn_taking_test_v1, pipecat_smart_turn_data_v3_2_test, easy_turn_testset, issen_learner_calls_500_pauses]
+  - id: ibm_nasa_prithvi_eo_1_0_100m_sen1floods11_model_card
+    organization: IBM and NASA
+    model: Prithvi-EO-1.0-100M-sen1floods11
+    model_kind: specialized
+    document_type: model_card
+    published: 2023-08-01
+    url: https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11
+    retrieved_at: 2026-12-28
+    benchmarks: [sen1floods11]
