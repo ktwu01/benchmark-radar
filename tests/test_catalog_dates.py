@@ -68,6 +68,41 @@ def test_release_enrichment_keeps_records_scores_and_existing_dates(tmp_path):
     assert index["source:a"]["first_score_record"] is None
 
 
+def test_agreeing_release_date_cites_the_reviewed_source(tmp_path):
+    own = {"source_key": "source:a", "source_url": "https://example.org/home", "basis": "x"}
+    records = [
+        {
+            "key": "source:a",
+            "slug": "a",
+            "name": "A",
+            "source": "source",
+            "released": "2024-02-29",
+            "released_reference": own,
+        },
+        {
+            "key": "source:b",
+            "slug": "b",
+            "name": "B",
+            "source": "source",
+            "released": "2024-01-01",
+            "released_reference": own,
+        },
+    ]
+    path = tmp_path / "dates.yml"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "benchmarks": {"source:a": release_fact(), "source:b": release_fact()},
+            }
+        )
+    )
+    enriched = apply_benchmark_dates(records, load_benchmark_dates(records, path))
+    assert enriched[0]["released"] == "2024-02-29"
+    assert enriched[0]["released_reference"]["source_url"] == release_fact()["source_url"]
+    assert enriched[1] == records[1], "a different source date still wins with its own citation"
+
+
 def test_month_precision_release_date_is_preserved_without_fabricating_a_day(tmp_path):
     from datetime import date
 

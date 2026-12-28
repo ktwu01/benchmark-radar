@@ -118,15 +118,21 @@ def apply_benchmark_dates(
             continue
         field = "released" if "released" in fact else "first_score_reported_at"
         existing = record.get(field)
-        if existing and (field == "released" or existing <= fact[field]):
-            enriched.append(record)
-            continue
         reference = {
             "source_key": record["key"],
             "basis": fact["basis"],
             "source_url": fact["source_url"],
             "note": fact["note"],
         }
+        if existing and (field == "released" or existing <= fact[field]):
+            if field == "released" and existing == fact[field]:
+                # The record's own date agrees with the reviewed evidence, so the
+                # date cites the reviewed source rather than the record's own page.
+                if len(fact[field]) == 7:
+                    reference["date_precision"] = "month"
+                record = {**record, "released_reference": reference}
+            enriched.append(record)
+            continue
         if field == "released":
             if len(fact[field]) == 7:
                 reference["date_precision"] = "month"
