@@ -780,3 +780,75 @@ def test_metered_search_adapters_paginate_and_report_remaining_cursors():
     assert {r["source_id"] for r in obs} == {"7001", "7002"}
     assert len(x_calls) == 2 and x_calls[1].get("next_token") == "x_tok_2"
     assert "next_token=x_tok_3" in (health["error"] or "")
+
+
+def test_brave_full_lookback_pagination_and_complete_deferred_ids():
+    now = datetime(2026, 12, 28, 18, 0, tzinfo=UTC)
+    ts = int(datetime(2026, 12, 27, 12, 0, tzinfo=UTC).timestamp())
+    brave_calls: list[dict] = []
+
+    def brave_paged_fetcher(url: str, params=None, headers=None):
+        if url == BRAVE_WEB_SEARCH_URL:
+            brave_calls.append(dict(params or {}))
+            offset = int((params or {}).get("offset") or 0)
+            if offset == 0:
+                return {
+                    "query": {"more_results_available": True},
+                    "web": {
+                        "results": [
+                            {
+                                "url": f"https://x.com/lab/status/800{i:02d}",
+                                "title": f"Benchmark {i}",
+                                "description": "",
+                            }
+                            for i in range(1, 8)
+                        ]
+                    },
+                }
+            return {
+                "query": {"more_results_available": True},
+                "web": {
+                    "results": [
+                        {
+                            "url": f"https://x.com/lab/status/800{i:02d}",
+                            "title": f"Benchmark {i}",
+                            "description": "",
+                        }
+                        for i in range(8, 13)
+                    ]
+                },
+            }
+        status_id = url.rsplit("/", 1)[-1]
+        return {
+            "code": 200,
+            "tweet": {
+                "id": status_id,
+                "text": f"Releasing LLM evaluation benchmark {status_id}",
+                "created_timestamp": ts,
+                "author": {"screen_name": "lab", "name": "Eval Lab"},
+                "raw_text": {"facets": []},
+            },
+        }
+
+    obs, health = collect_x_posts(
+        base_config(
+            provider="brave_fxtwitter",
+            lookback_hours=720,
+            brave_queries=['site:x.com "benchmark"'],
+            brave_pages=2,
+            max_hydrations=1,
+            hydration_workers=1,
+        ),
+        now,
+        json_fetcher=brave_paged_fetcher,
+        env={"BRAVE_API_KEY": "b"},
+        cluster=False,
+    )
+    assert health["ok"] is True
+    assert len(brave_calls) == 2
+    assert brave_calls[0]["freshness"] == "2026-11-28to2026-12-28"
+    assert brave_calls[1].get("offset") == 1
+    assert "offset=2" in (health["error"] or "")
+    assert len(obs) == 1
+    assert len(health["deferred_status_ids"]) == 11
+    assert set(health["deferred_status_ids"]) == {f"800{i:02d}" for i in range(2, 13)}

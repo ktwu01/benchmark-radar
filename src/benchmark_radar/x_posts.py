@@ -1422,58 +1422,77 @@ def _discover_free_candidates(
         ]
         freshness = None
         if since is not None:
-            freshness_end = min(since + timedelta(days=8), now).date()
-            freshness = f"{since.date().isoformat()}to{freshness_end.isoformat()}"
+            freshness = f"{since.date().isoformat()}to{now.date().isoformat()}"
+        max_brave_pages = max(1, int(config.get("brave_pages", config.get("max_pages", 5))))
         channels_attempted += 1
         brave_ok = False
         for raw_q in brave_queries:
             q = str(raw_q).strip()
             if not q:
                 continue
-            params = {
-                "q": q,
-                "count": min(max(limit, 1), 20),
-                "extra_snippets": "true",
-            }
-            if freshness:
-                params["freshness"] = freshness
-            try:
-                payload = json_fetcher(
-                    BRAVE_WEB_SEARCH_URL,
-                    params=params,
-                    headers={"X-Subscription-Token": brave_key},
-                )
-                web = payload.get("web") if isinstance(payload, dict) else None
-                rows = web.get("results") if isinstance(web, dict) else None
-                if not isinstance(rows, list):
-                    raise ValueError("Brave Web response is missing web.results")
-                brave_ok = True
-                for row in rows:
-                    if not isinstance(row, dict):
-                        continue
-                    url = str(row.get("url") or "")
-                    snippet = " ".join(
-                        [str(row.get("description") or ""), *(row.get("extra_snippets") or [])]
-                    ).strip()
-                    fallback = {
-                        "title": str(row.get("title") or "").strip(),
-                        "summary": snippet,
-                        "page_age": row.get("page_age"),
-                    }
-                    if parse_status_url(url):
-                        register_blob(
-                            url,
-                            f"Public X post matched Brave search: {q}",
-                            fallback=fallback,
+            for offset in range(max_brave_pages):
+                params: dict[str, Any] = {
+                    "q": q,
+                    "count": min(max(limit, 1), 20),
+                    "extra_snippets": "true",
+                }
+                if freshness:
+                    params["freshness"] = freshness
+                if offset > 0:
+                    params["offset"] = offset
+                try:
+                    payload = json_fetcher(
+                        BRAVE_WEB_SEARCH_URL,
+                        params=params,
+                        headers={"X-Subscription-Token": brave_key},
+                    )
+                    web = payload.get("web") if isinstance(payload, dict) else None
+                    rows = web.get("results") if isinstance(web, dict) else None
+                    if not isinstance(rows, list):
+                        raise ValueError("Brave Web response is missing web.results")
+                    brave_ok = True
+                    for row in rows:
+                        if not isinstance(row, dict):
+                            continue
+                        url = str(row.get("url") or "")
+                        snippet = " ".join(
+                            [
+                                str(row.get("description") or ""),
+                                *(row.get("extra_snippets") or []),
+                            ]
+                        ).strip()
+                        fallback = {
+                            "title": str(row.get("title") or "").strip(),
+                            "summary": snippet,
+                            "page_age": row.get("page_age"),
+                        }
+                        if parse_status_url(url):
+                            register_blob(
+                                url,
+                                f"Public X post matched Brave search: {q}",
+                                fallback=fallback,
+                            )
+                        if snippet:
+                            register_blob(
+                                snippet,
+                                f"Public X post referenced in Brave search snippet: {q}",
+                                fallback=None,
+                            )
+                    query_meta = payload.get("query") if isinstance(payload, dict) else None
+                    more_available = bool(
+                        isinstance(query_meta, dict) and query_meta.get("more_results_available")
+                    )
+                    if not rows or not more_available:
+                        break
+                    if offset + 1 == max_brave_pages:
+                        channel_errors.append(
+                            f"Brave Search ({q}): inspected {max_brave_pages} page(s); "
+                            f"remaining results at offset={offset + 1}"
                         )
-                    if snippet:
-                        register_blob(
-                            snippet,
-                            f"Public X post referenced in Brave search snippet: {q}",
-                            fallback=None,
-                        )
-            except Exception as error:
-                channel_errors.append(f"Brave Search ({q}): {type(error).__name__}: {error}")
+                        break
+                except Exception as error:
+                    channel_errors.append(f"Brave Search ({q}): {type(error).__name__}: {error}")
+                    break
         if brave_ok:
             channels_succeeded += 1
 
@@ -1495,7 +1514,7 @@ def _collect_free_or_brave_fxtwitter(
     exclude_retweets: bool,
     env: Mapping[str, str],
     json_fetcher: JsonFetcher,
-) -> tuple[dict[str, dict[str, Any]], list[str]]:
+) -> tuple[dict[str, dict[str, Any]], list[str], dict[str, Any]]:
     fx_base = str(config.get("fxtwitter_base_url") or DEFAULT_FXTWITTER_BASE_URL).strip()
     brave_only = provider == "brave_fxtwitter"
     candidates, warnings = _discover_free_candidates(
@@ -1510,7 +1529,7 @@ def _collect_free_or_brave_fxtwitter(
         json_fetcher=json_fetcher,
     )
     if not candidates:
-        return {}, warnings
+        return {}, warnings, {}
 
     max_workers = max(1, min(int(config.get("hydration_workers", 8)), 16))
     max_hydrations_raw = config.get("max_hydrations")
@@ -1627,6 +1646,7 @@ def _collect_free_or_brave_fxtwitter(
             "without search-metadata fallback"
         )
 
+    extra_health: dict[str, Any] = {}
     if deferred:
         deferred_fallback = 0
         deferred_unhydrated_ids: list[str] = []
@@ -1635,6 +1655,8 @@ def _collect_free_or_brave_fxtwitter(
                 deferred_fallback += 1
             else:
                 deferred_unhydrated_ids.append(sid)
+        if deferred_unhydrated_ids:
+            extra_health["deferred_status_ids"] = list(deferred_unhydrated_ids)
         preview_ids = ", ".join(deferred_unhydrated_ids[:10])
         suffix = f" (ids: {preview_ids})" if preview_ids else ""
         warnings.append(
@@ -1643,6 +1665,8 @@ def _collect_free_or_brave_fxtwitter(
             f"{len(deferred_unhydrated_ids)} deferred without dated search metadata{suffix}"
         )
     if hydration_errors:
+        if unrecovered_error_ids:
+            extra_health["unrecovered_status_ids"] = list(unrecovered_error_ids)
         preview_err = ", ".join(unrecovered_error_ids[:10])
         err_suffix = f" [unrecovered ids: {preview_err}]" if preview_err else ""
         warnings.append(
@@ -1650,7 +1674,7 @@ def _collect_free_or_brave_fxtwitter(
             + (f" ({fallback_kept} recovered from search metadata)" if fallback_kept else "")
             + err_suffix
         )
-    return found, warnings
+    return found, warnings, extra_health
 
 
 def collect_x_posts(
@@ -1681,6 +1705,7 @@ def collect_x_posts(
         )
         provider = resolve_provider(config, env_map)
 
+        extra_health: dict[str, Any] = {}
         if provider == "twitterapi_io":
             found, warnings = _collect_twitterapi_io(
                 config,
@@ -1730,7 +1755,7 @@ def collect_x_posts(
                 text_fetcher=text_fetcher,
             )
         else:
-            found, warnings = _collect_free_or_brave_fxtwitter(
+            found, warnings, extra_health = _collect_free_or_brave_fxtwitter(
                 config,
                 provider=provider,
                 now=now,
@@ -1758,10 +1783,12 @@ def collect_x_posts(
             raw_rows, key=lambda row: (row["published_at"], str(row["source_id"])), reverse=True
         )
     )
-    return observations, {
+    health: dict[str, Any] = {
         "source": "X",
         "ok": True,
         "item_count": len(observations),
         "provider": provider,
         "error": "; ".join(warnings) if warnings else None,
     }
+    health.update(extra_health)
+    return observations, health
