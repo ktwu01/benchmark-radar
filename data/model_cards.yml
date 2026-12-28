@@ -602,6 +602,18 @@ source_documents:
     published: 2026-12-17
     retrieved_at: 2026-12-25
 
+  # LiveKit's eot-bench v1.1 leaderboard and official runs (#1829), including
+  # PR #43 (merged 2026-12-28) running ISSEN-EOT v1.3 and the prior LiveKit
+  # runs cited in the ISSEN-EOT v1.3 model card Table 5.
+  - id: livekit_eot_bench_leaderboard
+    name: LiveKit eot-bench v1.1 leaderboard (github.com/livekit/eot-bench)
+    publisher: LiveKit
+    document_type: benchmark_leaderboard
+    url: https://github.com/livekit/eot-bench
+    benchmarks: [livekit_eot_bench]
+    published: 2026-12-28
+    retrieved_at: 2026-12-28
+
 benchmarks:
   - id: gobench
     name: GoBench
