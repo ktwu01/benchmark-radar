@@ -10282,7 +10282,7 @@ benchmarks:
   # history starts later, on 2026-12-02, so its first commit is not the release.
   - id: openrsi_index
     name: OpenRSI Index
-    aliases: ["OpenRSI Index", "OpenRSI-Index", "RSI Index"]
+    aliases: ["OpenRSI Index", "OpenRSI-Index"]
     domain: agent
     creator: OpenRSI Foundation
     url: https://github.com/OpenRSI-Foundation/OpenRSI-Index
@@ -10295,8 +10295,9 @@ benchmarks:
       verifier, with hard policy violations scored zero. Tasks keep arriving
       through its RSI-Anything pipeline, so the task set changes between releases
       and a result needs its task and date. Apache-2.0 code. No scores are
-      recorded. Not to be confused with Scale AI's RSI-Bench, and whether the
-      llm-stats "RSI Index" record is this benchmark has not been checked.
+      recorded. Not to be confused with Scale AI's RSI-Bench, or with the
+      llm-stats "RSI Index" record, which is OpenAI's aggregate of internal
+      AI-research evaluations.
   - id: openrsi_ai_infra_bench
     name: OpenRSI AI-Infra-Bench
     aliases: ["OpenRSI AI-Infra-Bench", "OpenRSI-AI-Infra-Bench", "AI-Infra-Bench"]
