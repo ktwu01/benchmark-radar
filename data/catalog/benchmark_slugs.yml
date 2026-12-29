@@ -10669,7 +10669,7 @@ benchmarks:
   huggingface-hub-stats:caiotheodoro/titer-edgar-officers: titer-edgar-officers
   huggingface-hub-stats:caiotheodoro/titer-expertise-claims: titer-expertise-claims
   huggingface-hub-stats:caiovicentino1/agentlife-benchmark: agentlife-benchmark
-  huggingface-hub-stats:cais/hle: hle
+  huggingface-hub-stats:cais/hle: hle-2
   huggingface-hub-stats:cais/rli-example-deliverables: rli-example-deliverables
   huggingface-hub-stats:cais/rli-public-set: rli-public-set
   huggingface-hub-stats:calamity-CN/STM-bench: stm-bench

@@ -26,6 +26,7 @@ from benchmark_radar.catalog_reports import normalize_reports
 from benchmark_radar.catalog_slugs import (
     DEFAULT_SLUGS_PATH,
     load_benchmark_slugs,
+    load_legacy_benchmark_slugs,
     resolve_benchmark_slugs,
     write_benchmark_slugs,
 )
@@ -70,7 +71,9 @@ def main() -> None:
     enriched_records.extend(apply_benchmark_dates(opencompass["source_records"], date_facts))
 
     persisted = load_benchmark_slugs(DEFAULT_SLUGS_PATH, allow_missing=True)
-    resolved = resolve_benchmark_slugs(enriched_records, persisted)
+    # Old addresses that forward to a record stay theirs (#1871).
+    reserved = load_legacy_benchmark_slugs().values()
+    resolved = resolve_benchmark_slugs(enriched_records, persisted, reserved)
     # Keep every prior key (including retired ones) so its slug remains reserved.
     merged = {**persisted, **resolved}
     added = len(merged) - len(persisted)
