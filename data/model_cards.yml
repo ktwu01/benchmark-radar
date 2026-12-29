@@ -642,6 +642,16 @@ source_documents:
     published: 2026-12-28
     retrieved_at: 2026-12-28
 
+  # All 24 resolved rates appeared in v1 (15 May). Table 2 in v2 (19 May) retains them.
+  - id: roadmapbench_publisher_results
+    name: "RoadmapBench (Table 2, p. 7)"
+    publisher: "Xu et al. (UniPat AI and collaborators)"
+    document_type: benchmark_leaderboard
+    published: 2026-05-15
+    url: https://arxiv.org/pdf/2605.15846v2
+    retrieved_at: 2026-12-28
+    benchmarks: [roadmapbench]
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -10631,6 +10641,28 @@ benchmarks:
       the agent's previous line is supplied as context.
 
 
+
+  - id: roadmapbench
+    name: RoadmapBench
+    domain: coding_agent
+    url: https://arxiv.org/abs/2605.15846v2
+    caveat: >-
+      A release upgrade counts as resolved only when every subtask passes. The separate
+      completion score gives partial credit. Each model and agent combination ran once per task.
+      Results depend on the agent framework and reasoning effort.
+    released: 2026-05-15
+    creator: "Xu et al. (UniPat AI and collaborators)"
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: MIT
+      data_license: MIT
+      data_located: found
+      evidence:
+        - https://github.com/UniPat-AI/RoadmapBench/blob/9bbc3432d9cd36061c0286ac16a786c4e3bafe52/LICENSE
+        - https://github.com/UniPat-AI/RoadmapBench/blob/9bbc3432d9cd36061c0286ac16a786c4e3bafe52/README.md
+        - https://huggingface.co/datasets/UnipatAI/RoadmapBench/blob/59184e779909300a5a0150b06b945d39da81a099/README.md
+        - https://huggingface.co/datasets/UnipatAI/RoadmapBench/tree/59184e779909300a5a0150b06b945d39da81a099
 
 model_cards:
   - id: openai_gpt_5_system_card

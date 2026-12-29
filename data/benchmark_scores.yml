@@ -883,6 +883,11 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: roadmapbench
+    metric: resolved
+    direction: higher_is_better
+    unit: percent
+
 results:
   - benchmark_id: harvey_lab
     instrument: harvey_lab_mercor_1749
@@ -37034,3 +37039,292 @@ results:
     value: 730
     read_from: html_text
     cohort: "English"
+
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with xhigh effort, all subtasks must pass
+    model: "Claude Opus 4.7"
+    organization: "Anthropic"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 39.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Claude Opus 4.6"
+    organization: "Anthropic"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 32.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 29.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 20.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "DeepSeek-V4-Pro"
+    organization: "DeepSeek"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 18.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "GLM-5.1"
+    organization: "Z.ai"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 18.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 14.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "MiMo-V2.5-Pro"
+    organization: "Xiaomi"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 13.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Qwen3.6 Plus"
+    organization: "Qwen"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 12.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Kimi K2.5"
+    organization: "Moonshot AI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 11.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "MiniMax-M2.7"
+    organization: "MiniMax"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 10.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Qwen3.5-397B"
+    organization: "Qwen"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 9.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 5.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with xhigh effort, all subtasks must pass
+    model: "Claude Opus 4.7"
+    organization: "Anthropic"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 38.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Claude Opus 4.6"
+    organization: "Anthropic"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 31.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "DeepSeek-V4-Pro"
+    organization: "DeepSeek"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 10.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "GLM-5.1"
+    organization: "Z.ai"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 20.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 15.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "MiMo-V2.5-Pro"
+    organization: "Xiaomi"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 10.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Qwen3.6 Plus"
+    organization: "Qwen"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 16.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Kimi K2.5"
+    organization: "Moonshot AI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 7.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "MiniMax-M2.7"
+    organization: "MiniMax"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 4.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Qwen3.5-397B"
+    organization: "Qwen"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 10.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 2.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run

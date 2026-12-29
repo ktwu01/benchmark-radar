@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "model_count": 1250,
+  "model_count": 1251,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 498
+    "model_reports": 502
   },
-  "multiple_sources": 185,
+  "multiple_sources": 187,
   "organizations": [
     "4Axiom Robotics",
     "AI21 Labs",
@@ -1354,7 +1354,7 @@
       ],
       "source_counts": {
         "llm_stats": 27,
-        "model_reports": 11
+        "model_reports": 13
       }
     },
     {
@@ -1389,7 +1389,7 @@
       ],
       "source_counts": {
         "llm_stats": 17,
-        "model_reports": 12
+        "model_reports": 14
       }
     },
     {
@@ -2104,10 +2104,12 @@
       "model": "Seed 2.0 Pro",
       "organization": "ByteDance",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 6
+        "llm_stats": 6,
+        "model_reports": 2
       }
     },
     {
@@ -3039,7 +3041,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 49
+        "model_reports": 51
       }
     },
     {
@@ -3855,7 +3857,7 @@
       ],
       "source_counts": {
         "llm_stats": 20,
-        "model_reports": 32
+        "model_reports": 33
       }
     },
     {
@@ -6521,10 +6523,12 @@
       "model": "MiniMax-M2.7",
       "organization": "MiniMax",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 18
+        "artificial_analysis": 18,
+        "model_reports": 2
       }
     },
     {
@@ -7419,7 +7423,7 @@
       ],
       "source_counts": {
         "llm_stats": 40,
-        "model_reports": 5
+        "model_reports": 7
       }
     },
     {
@@ -7456,7 +7460,7 @@
       "source_counts": {
         "artificial_analysis": 21,
         "llm_stats": 28,
-        "model_reports": 4
+        "model_reports": 6
       }
     },
     {
@@ -8882,7 +8886,7 @@
       ],
       "source_counts": {
         "llm_stats": 23,
-        "model_reports": 24
+        "model_reports": 25
       }
     },
     {
@@ -11276,6 +11280,17 @@
       }
     },
     {
+      "key": "qwen-qwen3-5-397b",
+      "model": "Qwen3.5-397B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "qwen-qwen3-5-397b-a17b",
       "model": "Qwen3.5-397B-A17B",
       "organization": "Qwen",
@@ -11531,11 +11546,13 @@
       "organization": "Qwen",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 16,
-        "llm_stats": 65
+        "llm_stats": 65,
+        "model_reports": 2
       }
     },
     {
@@ -13638,7 +13655,7 @@
       "source_counts": {
         "artificial_analysis": 21,
         "llm_stats": 31,
-        "model_reports": 4
+        "model_reports": 6
       }
     },
     {
@@ -14072,7 +14089,7 @@
       ],
       "source_counts": {
         "llm_stats": 18,
-        "model_reports": 12
+        "model_reports": 14
       }
     },
     {

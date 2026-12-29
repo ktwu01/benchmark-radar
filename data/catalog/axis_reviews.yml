@@ -1151,6 +1151,9 @@ axes:
   "model-reports:sorry_bench":  # SORRY-Bench
     {subject: general,
      basis: "The description covers harmful requests from many fields."}
+  "model-reports:roadmapbench":
+    {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
+     basis: "RoadmapBench Section 4 and Table 2. Coding agents inspect and change 17 repositories to complete 115 version upgrades in sandboxed environments."}
 
 subject:
   # Harbor Hub publishes no labels. These subjects come from the entry's
