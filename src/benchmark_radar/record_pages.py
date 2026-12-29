@@ -254,6 +254,8 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
                 f'<a href="{_esc(terms)}" rel="nofollow">Licence terms from the author</a>'
             )
         facts.append(("Data licences", "<br>".join(lines)))
+    if item.get("title_corrected"):
+        facts.append(("Title", "Corrected at the author's request"))
     if item.get("summary_corrected"):
         facts.append(("Description", "Corrected at the author's request"))
     return facts

@@ -2059,8 +2059,9 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         "published_basis_inferred",
         # Links the record's author asked to add (#1465), shown under their labels.
         "author_links",
-        # Whether the author corrected the description, and the per-file
-        # licences the author gave (#1464).
+        # Whether the author corrected the title (#1843) or the description,
+        # and the per-file licences the author gave (#1464).
+        "title_corrected",
         "summary_corrected",
         "author_licenses",
         "author_licenses_source",
