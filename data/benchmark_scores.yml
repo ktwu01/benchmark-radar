@@ -883,6 +883,11 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: weavebench
+    metric: pass_rate
+    direction: higher_is_better
+    unit: percent
+
 results:
   - benchmark_id: harvey_lab
     instrument: harvey_lab_mercor_1749
@@ -37034,3 +37039,16 @@ results:
     value: 730
     read_from: html_text
     cohort: "English"
+
+  - benchmark_id: weavebench
+    instrument: weavebench_114
+    protocol: >-
+      All 114 hybrid GUI and shell tasks, NOCA with Opus 4.7, 48 tasks scored at least 0.80, run
+      on 2026-12-07
+    model: "NOCA with Opus 4.7"
+    organization: "NVIDIA"
+    source_id: weavebench_noca_evaluation
+    reported_at: 2026-12-17
+    value: 42.1
+    read_from: pdf_text
+    measurement_kind: reported_self_score

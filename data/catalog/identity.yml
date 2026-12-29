@@ -89,6 +89,16 @@ equivalent:
     reviewed_at: 2026-09-27
     note: Both records identify ELBench through the ZeroLoss-Lab/ELBench dataset.
 
+  - group_id: weavebench
+    basis: reviewer_asserted
+    members: [arxiv:2606.09426, model-reports:weavebench]
+    anchors: [arxiv:2606.09426]
+    reviewed_by: Codex
+    reviewed_at: 2026-12-28
+    note: >-
+      Both records cite Li et al. (arXiv:2606.09426), the 114-task hybrid-interface
+      benchmark. NOCA Table 16 reports a full-set pass rate on the same tasks.
+
   # The registry's MirrorCode entry and the Claire import are the same
   # benchmark: both cite the introducing paper, arXiv:2606.30182, and the
   # Claire record also carries the epoch-research/MirrorCode repo. Left

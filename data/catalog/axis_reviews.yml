@@ -1151,6 +1151,9 @@ axes:
   "model-reports:sorry_bench":  # SORRY-Bench
     {subject: general,
      basis: "The description covers harmful requests from many fields."}
+  "model-reports:weavebench":
+    {subject: professional, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "WeaveBench (arXiv:2606.09426) tests long-horizon work across GUI, code and CLI interfaces."}
 
 subject:
   # Harbor Hub publishes no labels. These subjects come from the entry's
