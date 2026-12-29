@@ -149,7 +149,7 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
     if url:
         facts.append(("Link", f'<a href="{_esc(url)}" rel="nofollow">{_esc(url)}</a>'))
     if item.get("source"):
-        facts.append(("Found by", _esc(item["source"])))
+        facts.append(("Found on", _esc(item["source"])))
     # Names decoded as the card's compactNames decodes them (#1626).
     authors = [decode_entities(name).strip() for name in item.get("authors") or [] if name]
     authors = [name for name in authors if name]
@@ -256,6 +256,8 @@ def _facts(item: dict[str, Any]) -> list[tuple[str, str]]:
         facts.append(("Data licences", "<br>".join(lines)))
     if item.get("title_corrected"):
         facts.append(("Title", "Corrected at the author's request"))
+    if item.get("authors_corrected"):
+        facts.append(("Author list", "Given by the authors"))
     if item.get("summary_corrected"):
         facts.append(("Description", "Corrected at the author's request"))
     return facts
@@ -320,7 +322,7 @@ def page_html(slug: str, item: dict[str, Any]) -> str:
 If you made this work and something here is wrong or missing,
 <a href="{_esc(_correction_url(slug, title))}">tell us what to fix</a>.
 </section>
-<p><a href="{RECORDS_PATH}{source_slug}/">More records found by {_esc(source)}</a></p>"""
+<p><a href="{RECORDS_PATH}{source_slug}/">More records found on {_esc(source)}</a></p>"""
     return _shell(title, description, canonical, body, payload)
 
 
