@@ -1,0 +1,35 @@
+<p><em>Original author: Andrej Karpathy (<a href="https://x.com/karpathy">@karpathy</a>). Source: the X Article <a href="https://x.com/karpathy/status/2002118205729562949">"2025 LLM Year in Review"</a> of December 19, 2025, and his essay <a href="https://karpathy.bearblog.dev/verifiability">"Verifiability"</a> of November 17, 2025, which the article builds on. This is our reading of the article in our own words. The original is not reproduced here.</em></p>
+
+<p><strong>The takeaway:</strong> Karpathy argues that a benchmark is, almost by construction, a task with an automatic checker. A task with an automatic checker is the kind of task labs now train models on directly. So a benchmark score can rise because the lab built practice material next to the test, with no matching rise in general ability. He calls his own trust in benchmarks lost for 2025. This is his opinion. He gives no measurement in the article to back it.</p>
+
+<h2>What the article says</h2>
+<p>The article lists the paradigm changes Karpathy found "notable and mildly surprising" in 2025. The benchmark point sits inside the second one, about the "shape" of LLM intelligence, and rests on the first one.</p>
+<p><strong>Step one, as Karpathy tells it.</strong> Labs added a new training stage in 2025: reinforcement learning from verifiable rewards (RLVR). The model practices on tasks where code can score an attempt automatically, such as math and coding puzzles. Karpathy says this stage is long and gave high capability per dollar, and that it absorbed compute first meant for pretraining. In his account, most of the year's capability progress came from longer RL runs on models of similar size.</p>
+<p><strong>Step two.</strong> In his "Verifiability" essay, Karpathy says a task is easy to train on when the environment is resettable (you can start a new attempt), efficient (many attempts are cheap) and rewardable (an automated process scores each attempt). He ties this to the "jagged" profile of LLMs: models improve fast where answers can be checked, and lag where they cannot.</p>
+<p><strong>Step three, the benchmark claim.</strong> The article says benchmarks "are almost by construction verifiable environments and are therefore immediately susceptible to RLVR and weaker forms of it via synthetic data generation." Karpathy describes the usual benchmaxxing process: teams build environments next to "little pockets of the embedding space occupied by benchmarks" and "grow jaggies to cover them." His line for it is "Training on the test set is a new art form." He closes the section with a question and no answer: "What does it look like to crush all the benchmarks but still not get AGI?"</p>
+<p>The rest of the article covers other changes he lists: Cursor as a new application layer, Claude Code as an agent that runs on your own computer, vibe coding, and Google's Nano Banana as a hint of a graphical interface for LLMs. We leave these out because they do not concern benchmarks.</p>
+
+<h2>What is his claim and what is not</h2>
+<ul>
+  <li><strong>Karpathy's claim:</strong> benchmarks are open to RLVR-style training, and labs do this in practice. The article states this as his view and as something labs "inevitably" do. It names no lab, benchmark or score.</li>
+  <li><strong>Not shown in the article:</strong> any measured gap between a score and real ability. Treat the mechanism as a well-argued hypothesis from a person who trains models, and not as a finding.</li>
+  <li><strong>Our check:</strong> we read the full article and the "Verifiability" essay it links. The quotes above come from them. We did not test the claim about any specific benchmark.</li>
+</ul>
+
+<h2>Why it matters</h2>
+<p><strong>If you build benchmarks:</strong> an automatic checker is what makes a benchmark cheap to run, and by Karpathy's argument it is also what makes it cheap to train against. Questions worth answering in a benchmark's documentation: is there a hidden or refreshed test set, can a lab rebuild its tasks, and what does the checker not see? <a href="/benchmarks/llm-stats-livebench/">LiveBench</a> is one design response, since it releases new questions on a schedule. Radar's own earlier post, <a href="/blog/why-ai-benchmarks-are-broken/">Why AI benchmarks are broken</a>, covers a related line of work.</p>
+<p><strong>If you train or pick models:</strong> a high score on a public, verifiable benchmark tells you the model does that task. It tells you less about neighboring tasks that nobody built an environment for. Check a model on a few tasks of your own that no leaderboard includes.</p>
+<p><strong>If you are new to this:</strong> a benchmark is an exam with an automatic answer key. Karpathy's worry is that when an exam is known and the answer key is a program, students can practice against that program until they ace it.</p>
+
+<h2>In plain words</h2>
+<p>Picture a spelling test whose 100 words are public and are graded by a script. A school can write a thousand similar words, drill students on them, and watch the test score climb. The students may still spell unseen words as badly as before. Karpathy's point is that math puzzles and coding tasks are the spelling tests of AI: easy to grade by script, so easy to drill. That is why he finds a big score on them less informative than it used to be, and why he calls the models "jagged": strong where drilling is possible, weaker where it is not.</p>
+<p>His other image is that we are "summoning ghosts" and not growing animals. In the article, he says the models are optimized for imitating text, collecting rewards on math puzzles, and winning votes on LMArena, which is a different pressure from the one that shaped human minds.</p>
+
+<h2>On Benchmark Radar</h2>
+<ul>
+  <li><a href="/benchmarks/llm-stats-livebench/">LiveBench</a>: per Radar's catalog entry, releases new questions monthly to limit test set contamination.</li>
+  <li><a href="/benchmarks/llm-stats-lmarena-text/">LMArena Text Leaderboard</a>: the human-vote arena Karpathy names as one of the pressures on models.</li>
+  <li><a href="/benchmarks/llm-stats-aime-2025/">AIME 2025</a>: a math contest set. The article names math puzzles as a verifiable domain; this is an example of one.</li>
+  <li><a href="/benchmarks/llm-stats-arc-agi/">ARC-AGI</a>: visual grid puzzles where the test-taker infers the rule from a few examples, per Radar's catalog entry. The article does not mention it.</li>
+  <li><a href="/blog/why-ai-benchmarks-are-broken/">Why AI benchmarks are broken and what Stanford AIMS is doing about it</a>: an earlier Radar post on benchmark reliability.</li>
+</ul>

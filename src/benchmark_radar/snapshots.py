@@ -62,6 +62,7 @@ from .science_domains import science_domains_for_record
 from .search_index import source_record_key, write_search_index
 from .site_about import write_about
 from .site_bfe import write_bfe
+from .site_faq import write_faq
 from .site_fusion import write_fusion
 from .site_not_found import write_not_found
 from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
@@ -70,6 +71,7 @@ from .site_showcase import write_showcase
 from .site_standalone import write_standalone_pages
 from .site_talks import write_talks
 from .sources import github_release_title
+from .topic_radar import write_direction_feeds
 from .zenodo_versions import annotate_deposits
 
 SCHEMA_VERSION = 2
@@ -2057,8 +2059,9 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         "published_basis_inferred",
         # Links the record's author asked to add (#1465), shown under their labels.
         "author_links",
-        # Whether the author corrected the description, and the per-file
-        # licences the author gave (#1464).
+        # Whether the author corrected the title (#1843) or the description,
+        # and the per-file licences the author gave (#1464).
+        "title_corrected",
         "summary_corrected",
         "author_licenses",
         "author_licenses_source",
@@ -2302,6 +2305,13 @@ def rebuild_dashboard(
         site_updated = site_lastmod(snapshots)
         about = write_about(sitemap_output.parent)
         page_entries = [(path, site_updated) for path in about["paths"]]
+        # /faq/ states the README badge's record count, so it is dated like it.
+        faq = write_faq(
+            sitemap_output.parent,
+            records=value["corpus"]["observation_count"],
+            days=value.get("snapshot_count") or None,
+        )
+        page_entries.extend((path, site_updated) for path in faq["paths"])
         # /guides/swe/ and /logos.html are hand-written, but wear the shared
         # chrome like every other page (#1540), so they are written here too.
         write_standalone_pages(sitemap_output.parent)
@@ -2336,6 +2346,14 @@ def rebuild_dashboard(
         # each day hid; these consumers only need the filtered history.
         published, _ = hide_copies_of_present_originals(snapshots)
         write_feed(published, feed_output)
+        catalog_index_path = benchmark_shard_dir.parent / "benchmark-index.json"
+        if catalog_index_path.is_file():
+            write_direction_feeds(
+                json.loads(catalog_index_path.read_text(encoding="utf-8")),
+                published,
+                feed_output.parent / "feeds" / "directions",
+                shard_dir=benchmark_shard_dir,
+            )
         # One page per collection day, plus the blog's own feed. Built from the
         # same validated snapshots the dashboard is, in the same run, so a
         # brief can never describe a day the published corpus has moved past.

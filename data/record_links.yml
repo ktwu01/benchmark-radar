@@ -5,6 +5,8 @@
 #
 # - links: shown under their labels. A record's own artifact_urls also decide
 #   which records are the same work, so these are never added to them.
+# - title and title_was: the corrected title, and the exact title it replaces,
+#   applied the same way as summary and summary_was below.
 # - summary and summary_was: the corrected description, and the exact text it
 #   replaces. It applies only while a sighting still carries summary_was, so a
 #   new description from the source is never hidden.
@@ -159,3 +161,117 @@ records:
       understanding in MLLMs, calling for future models that can jointly
       reason about complex events across space and time. Code and annotations
       are available at https://github.com/THU-KEG/EventSTVG
+  # The Space's crawled summary is the single word "Decker". The author's
+  # description in the issue names the project and its creator; the summary
+  # keeps only what it states in English. Its Amharic text is not translated
+  # here, and the citation and verification notes have no field in this file.
+  - source: Hugging Face
+    source_id: abdulkerim-nlp/Amharic-NLP-Evaluation
+    requested_by: "The author, Abdulkerim Mussa (GitHub user abdulkerim27), in the issue"
+    issue: 1742
+    summary_was: Decker
+    summary: >-
+      Amharic NLP search engine built with FastAPI, created by Abdulkerim Mussa
+      (Hugging Face: abdulkerim-nlp, GitHub: abdulkerim27).
+  # The MTEB team asked in #599 for the leaderboard to be tied to MTEB. The
+  # Space shows the leaderboard website, and the framework that produces its
+  # results lives in the MTEB repository. These are displayed links only, so the
+  # Space and MTEB's other records stay separate records (option 2A on #599).
+  - source: Hugging Face
+    source_id: mteb/leaderboard
+    requested_by: "Kenneth Enevoldsen of the MTEB team, in the issue"
+    issue: 599
+    links:
+      - label: "Leaderboard website"
+        url: https://leaderboard.mteb.org/
+      - label: "MTEB evaluation framework (GitHub)"
+        url: https://github.com/embeddings-benchmark/mteb
+  # The repository moved from the author's account to the agent-vigilo
+  # organization; github.com/gregl83/agent-vigilo now resolves to
+  # agent-vigilo/vigilo (same HEAD, 19f8a23). The radar has a record under each
+  # name, so the old one links to the new. The licences are read from the
+  # repository's README "License" section and its three LICENSE files at that
+  # commit. The longer description the author suggested in the issue is not
+  # used: the repository's own description already states what the project is.
+  - source: GitHub
+    source_id: gregl83/agent-vigilo
+    requested_by: "The author, Gregory Langlais (GitHub user gregl83), in the issue"
+    issue: 1832
+    links:
+      - label: "Moved to agent-vigilo/vigilo (GitHub)"
+        url: https://github.com/agent-vigilo/vigilo
+      - label: "Website"
+        url: https://agentvigilo.com/
+      - label: "Documentation"
+        url: https://agentvigilo.com/docs/guides/getting-started
+    licenses: &agent_vigilo_licenses
+      - applies_to: Agent Vigilo (repository root)
+        license: FSL-1.1-ALv2
+        note: each version becomes available under Apache 2.0 two years after release
+      - applies_to: Public evaluators and templates (evaluators/)
+        license: Apache 2.0
+      - applies_to: Interface definitions (vigilo/wit/)
+        license: Apache 2.0
+    licenses_source: https://github.com/agent-vigilo/vigilo/blob/19f8a2389ed32680761623351d0f6bf7a61c5716/README.md#license
+  - source: GitHub
+    source_id: agent-vigilo/vigilo
+    requested_by: "The author, Gregory Langlais (GitHub user gregl83), in the issue"
+    issue: 1832
+    links:
+      - label: "Website"
+        url: https://agentvigilo.com/
+      - label: "Documentation"
+        url: https://agentvigilo.com/docs/guides/getting-started
+    licenses: *agent_vigilo_licenses
+    licenses_source: https://github.com/agent-vigilo/vigilo/blob/19f8a2389ed32680761623351d0f6bf7a61c5716/README.md#license
+  # The Hugging Face daily paper page still carries the first arXiv version's
+  # title and abstract. The author gave the current title and abstract in the
+  # issue; the abstract is copied as given there.
+  - source: Hugging Face Papers
+    source_id: "2610.33005"
+    requested_by: "The author, Guanchu Wang (GitHub user guanchuwang), in the issue"
+    issue: 1843
+    title_was: "OpenESM: Energy-Steered Models Are Scalable Foundation Learners"
+    title: "OpenEBFM: Energy-based Foundation Models Are Scalable Architectures"
+    summary_was: >-
+      Energy-based models have shown promising properties for domain-specific
+      tasks but remain challenging in modeling general-purpose scenarios. To
+      bridge this gap, we design energy-steered models (ESMs) for foundational
+      language modeling. ESMs integrate energy steering and token generation
+      within a single architecture to leverage the energy-guided search to
+      refine token generation. Specifically, ESMs first optimize a latent state
+      over the energy landscape, then leverages the refined latent state for
+      token generation. By performing such energy-guided pre-training on
+      large-scale corpora, ESMs learn generally effective energy landscape where
+      favorable tokens correspond to lower energy values. To explore the scaling
+      behavior of ESMs, we pre-train ESMs on three large-scale corpora, then
+      evaluate across 26 downstream tasks spanning a broad range of domains. Our
+      results demonstrate that ESMs have promising scaling behaviors with
+      increasing model size and training data, and outperform GPTs on most
+      downstream tasks. These findings highlight ESMs as a promising
+      architecture for large-scale pre-training and general purpose problem
+      solving. We fully release the model weights and training infrastructure
+      to enable the community to completely reproduce and extend our results.
+      GitHub: https://github.com/datamllab/openesm HuggingFace:
+      https://huggingface.co/collections/guan-wang/openesm
+    summary: >-
+      Energy-based models have shown promising properties for domain-specific
+      tasks but remain challenging in modeling general-purpose scenarios. To
+      bridge this gap, we design energy-steered models (ESMs) for foundational
+      language modeling. ESMs integrate energy steering and token generation
+      within a single architecture to leverage the energy-guided search to
+      refine token generation. Specifically, ESMs first optimize a latent state
+      over the energy landscape, then leverage the refined latent state for
+      token generation. By performing such energy-guided pre-training on
+      large-scale corpora, ESMs learn generally effective energy landscapes
+      where favorable tokens correspond to lower energy values. To explore the
+      scaling behavior of ESMs, we pre-train ESMs on three large-scale corpora,
+      then evaluate across 26 downstream tasks spanning a broad range of
+      domains. Our results demonstrate that ESMs have promising scaling
+      behaviors with increasing model size and training data, and outperform
+      GPTs on most downstream tasks. These findings highlight ESMs as a
+      promising architecture for large-scale pre-training and general-purpose
+      problem solving. We fully release the model weights and training
+      infrastructure to enable the community to completely reproduce and extend
+      our results. GitHub: https://github.com/datamllab/openebfm HuggingFace:
+      https://huggingface.co/collections/guan-wang/openebfm

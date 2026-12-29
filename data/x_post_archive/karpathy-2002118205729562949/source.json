@@ -1,0 +1,29 @@
+{
+  "url": "https://x.com/karpathy/status/2002118205729562949",
+  "author": "Andrej Karpathy",
+  "handle": "karpathy",
+  "bio": "",
+  "posted_at": "2025-12-19T20:45:52Z",
+  "captured_at": "2026-12-25 (CT), fxtwitter API (api.fxtwitter.com) and curl",
+  "kind": "article",
+  "article_title": "2025 LLM Year in Review",
+  "links": [
+    "https://karpathy.bearblog.dev/year-in-review-2025/",
+    "https://karpathy.bearblog.dev/verifiability/",
+    "https://karpathy.bearblog.dev/animals-vs-ghosts/",
+    "https://karpathy.bearblog.dev/the-space-of-minds"
+  ],
+  "quoted_posts": [],
+  "images": [
+    {
+      "original_url": "https://pbs.twimg.com/media/G8jxfzSWQAAqhII.jpg",
+      "file": "jagged-meme.jpg",
+      "sha256": "cfbdcc494e40b765885c3818efb363b3b771907d6c38134239e45a771265e824"
+    },
+    {
+      "original_url": "https://pbs.twimg.com/media/G8jw86Fa8AAixGt.jpg",
+      "file": "cover.jpg",
+      "sha256": "58a42a258cde36fde0ea5f1f0f0c78473edddc72a3cdcf61ae6aefac39fae01b"
+    }
+  ]
+}

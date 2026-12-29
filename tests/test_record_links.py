@@ -1,4 +1,4 @@
-"""Author-requested record links (#1465), descriptions and licences (#1464)."""
+"""Author-requested record links (#1465), titles (#1843), descriptions and licences (#1464)."""
 
 from __future__ import annotations
 
@@ -65,7 +65,13 @@ def test_the_rebuild_gives_the_record_its_author_links_without_touching_its_iden
     [record] = [item for item in items if item["source_id"] == "2608.29109"]
     assert [link["url"] for link in record["author_links"]] == [ACL, DATASET]
     assert record["artifact_urls"] == original["artifact_urls"]
-    assert all("author_links" not in item for item in items if item is not record)
+    # Only records the file names get links; every other record is untouched.
+    named = set(load_record_links(Path(__file__).parents[1] / "data/record_links.yml"))
+    assert all(
+        "author_links" not in item
+        for item in items
+        if (item["source"], item["source_id"]) not in named
+    )
     assert copy.read_bytes() == before
 
 
@@ -229,6 +235,8 @@ def test_the_record_page_shows_the_corrected_description_and_each_licence():
 @pytest.mark.parametrize(
     "extra",
     [
+        {"title": "New."},
+        {"title_was": "Old."},
         {"summary": "New."},
         {"summary_was": "Old."},
         {"licenses": [{"applies_to": "a.jsonl", "license": "CC BY 4.0"}]},
@@ -288,3 +296,73 @@ def test_the_committed_file_gives_event_stvg_its_revised_abstract(day):
     assert "4,036 annotated event occurrences across eight domains" in sighting["summary"]
     assert "5.14% m-vIoU at the 10-minute horizon" in sighting["summary"]
     assert "4,016" not in sighting["summary"]
+
+
+def test_the_committed_file_links_agent_vigilos_old_record_to_its_new_address():
+    # #1832: the repository moved from gregl83/agent-vigilo to
+    # agent-vigilo/vigilo, and the radar has a record under each name. Both are
+    # kept as records; the old one points to the new, and both carry the
+    # licences the repository states.
+    corrections = load_record_corrections(DEFAULT_RECORD_LINKS_PATH)
+    old = corrections[("GitHub", "gregl83/agent-vigilo")]
+    new = corrections[("GitHub", "agent-vigilo/vigilo")]
+    assert old["links"][0]["url"] == "https://github.com/agent-vigilo/vigilo"
+    assert [licence["license"] for licence in old["licenses"]] == [
+        "FSL-1.1-ALv2",
+        "Apache 2.0",
+        "Apache 2.0",
+    ]
+    assert new["licenses"] == old["licenses"]
+    assert "summary" not in old and "summary" not in new
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / "data/snapshots/2026-10-27.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if (item["source"], item["source_id"]) == ("GitHub", "gregl83/agent-vigilo")
+    ]
+    apply_author_corrections(sighting)
+    assert sighting["author_links"] == old["links"]
+    assert sighting["author_links"][0]["url"] == "https://github.com/agent-vigilo/vigilo"
+    assert sighting["author_licenses_source"].startswith(
+        "https://github.com/agent-vigilo/vigilo/blob/19f8a23"
+    )
+
+
+OPENEBFM = ("Hugging Face Papers", "2610.33005")
+
+
+def test_the_committed_file_retitles_openebfm_against_its_committed_sighting():
+    # title_was and summary_was must equal the committed sighting's text, or the
+    # correction would never apply.
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / "data/snapshots/2026-10-28.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if (item["source"], item["source_id"]) == OPENEBFM
+    ]
+    assert sighting["title"].startswith("OpenESM:")
+    apply_author_corrections(sighting)
+    assert sighting["title_corrected"] is True
+    assert sighting["summary_corrected"] is True
+    assert sighting["title"].startswith("OpenEBFM:")
+    assert "github.com/datamllab/openebfm" in sighting["summary"]
+    page = page_html("hugging-face-papers/2610.33005", sighting)
+    assert "OpenEBFM" in page
+    assert "OpenESM" not in page
+
+
+def test_a_title_correction_stops_applying_once_the_source_changes_its_title():
+    corrections = {("GitHub", "a/b"): {"links": [], "title": "Corrected", "title_was": "Old"}}
+    item = {"source": "GitHub", "source_id": "a/b", "title": "The author's new title"}
+    apply_author_corrections(item, corrections)
+    assert item == {"source": "GitHub", "source_id": "a/b", "title": "The author's new title"}
+    item = {"source": "GitHub", "source_id": "a/b", "title": " Old "}
+    apply_author_corrections(item, corrections)
+    assert item["title"] == "Corrected"
+    assert item["title_corrected"] is True

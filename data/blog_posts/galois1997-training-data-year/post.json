@@ -1,0 +1,14 @@
+{
+  "title": "A year of meeting data vendors: easy money is thinning, white space remains",
+  "title_zh": "见了一年数据供应商：好挣的钱在变少，空白还有不少",
+  "description": "Ryan Douglas, a technical staff member at Reflection, says they met dozens of training data vendors in a year. They see company data getting saturated, average code repos heading for a price drop, and room left in realistic enterprise tasks, cyber, and commercial healthcare and bio. We summarize the article, say what we could and could not check, and turn it into five questions for judging a benchmark, an eval, or a data sample.",
+  "published": "2026-12-25",
+  "tags": ["training data", "data quality", "evaluation", "RL environments", "enterprise", "essay"],
+  "sources": [
+    {"title": "Ryan Douglas (@Galois1997), \"Reflections on a Year of Training Data\" (X article), 2026-12-24", "url": "https://x.com/Galois1997/status/2136145474050462196"},
+    {"title": "Brandon Amos (Reflection), Beam presentation listing contributors", "url": "https://bamos.github.io/presentations/2026.beam.pdf"},
+    {"title": "Anthropic, Introducing Claude Opus 5.6 and Claude Sonnet 5.6", "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"},
+    {"title": "OpenAI, Introducing GPT-6.3 Astra", "url": "https://openai.com/index/introducing-gpt-6-3-astra/"},
+    {"title": "Epoch AI, An FAQ on reinforcement learning environments, 2026-01-12", "url": "https://epoch.ai/gradient-updates/state-of-rl-envs"}
+  ]
+}

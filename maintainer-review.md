@@ -11,9 +11,9 @@ issue table in the description before running CI. If you cannot say in one
 sentence what a reader sees differently, request changes without running the
 six CI steps.
 
-## 1. Did the human contributor answer the four questions?
+## 1. Did the human contributor answer the two questions?
 
-- The contributor answers the four questions in
+- The contributor answers the two questions in
   [`CONTRIBUTING.md`](CONTRIBUTING.md#before-you-start-a-pr) themselves.
   Answers written by their agent do not count, even on the contributor's
   instruction.
