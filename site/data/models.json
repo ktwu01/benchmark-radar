@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1250,
+  "model_count": 1254,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 498
+    "model_reports": 502
   },
   "multiple_sources": 185,
   "organizations": [
@@ -2198,6 +2198,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "bytedance-ui-tars-1-5-7b",
+      "model": "UI-TARS-1.5-7B",
+      "organization": "ByteDance",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -6190,6 +6201,17 @@
       }
     },
     {
+      "key": "microsoft-fara-7b",
+      "model": "Fara-7B",
+      "organization": "Microsoft",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 5
+      }
+    },
+    {
       "key": "microsoft-magma-8b",
       "model": "Magma-8B",
       "organization": "Microsoft",
@@ -8251,6 +8273,17 @@
       }
     },
     {
+      "key": "openai-computer-use-preview",
+      "model": "computer-use-preview",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "openai-gpt-3-5-turbo-01980bfe1c59b0a30a5b43179af678564dd5803680a39da2d2f548e38fe18e15",
       "model": "gpt-3.5-turbo",
       "organization": "OpenAI",
@@ -8413,7 +8446,7 @@
       "source_counts": {
         "aider": 5,
         "llm_stats": 46,
-        "model_reports": 2
+        "model_reports": 6
       }
     },
     {
@@ -8509,7 +8542,7 @@
       ],
       "source_counts": {
         "llm_stats": 34,
-        "model_reports": 6
+        "model_reports": 10
       }
     },
     {
@@ -10093,7 +10126,7 @@
         "aider": 2,
         "artificial_analysis": 13,
         "llm_stats": 22,
-        "model_reports": 5
+        "model_reports": 9
       }
     },
     {
@@ -13841,6 +13874,17 @@
       ],
       "source_counts": {
         "model_reports": 6
+      }
+    },
+    {
+      "key": "z-ai-glm-4-1v-9b-thinking",
+      "model": "GLM-4.1V-9B-Thinking",
+      "organization": "Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {

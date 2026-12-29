@@ -883,6 +883,23 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: webvoyager
+    metric: "task success rate"
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: online_mind2web
+    metric: "task success rate"
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: deepshop
+    metric: "task success rate"
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: webtailbench
+    metric: "task success rate"
+    direction: higher_is_better
+    unit: percent
+
 results:
   - benchmark_id: harvey_lab
     instrument: harvey_lab_mercor_1749
@@ -37034,3 +37051,352 @@ results:
     value: 730
     read_from: html_text
     cohort: "English"
+
+  # Fara-7B. Model card §4. The technical report, Table 9 (p. 16), confirms all 28 values.
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge, about 48
+      tasks removed and 50 dates updated
+    model: GPT-5
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 90.6
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, o4-mini judge
+    model: GPT-5
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 57.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge
+    model: GPT-5
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 49.1
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, Microsoft Task
+      Verification with o4-mini
+    model: GPT-5
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 60.4
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge, about 48
+      tasks removed and 50 dates updated
+    model: o3
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 79.3
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, o4-mini judge
+    model: o3
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 55.4
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge
+    model: o3
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 49.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, Microsoft Task
+      Verification with o4-mini
+    model: o3
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 52.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge, about 48
+      tasks removed and 50 dates updated
+    model: GPT-4o
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 65.1
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, o4-mini judge
+    model: GPT-4o
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 34.6
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge
+    model: GPT-4o
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 16.0
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, Microsoft Task
+      Verification with o4-mini
+    model: GPT-4o
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 30.8
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, Set-of-Marks, mean of 3 runs, 100 steps,
+      up to 5 retries for environment failures only, GPT-4o judge, about 48 tasks removed and 50
+      dates updated
+    model: "GLM-4.1V-9B-Thinking"
+    organization: "Z.ai"
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 66.8
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, Set-of-Marks, mean of 3 runs, 100 steps,
+      up to 5 retries for environment failures only, o4-mini judge
+    model: "GLM-4.1V-9B-Thinking"
+    organization: "Z.ai"
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 33.9
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, Set-of-Marks, mean of 3 runs, 100 steps,
+      up to 5 retries for environment failures only, GPT-4o judge
+    model: "GLM-4.1V-9B-Thinking"
+    organization: "Z.ai"
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 32.0
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, Set-of-Marks, mean of 3 runs, 100 steps,
+      up to 5 retries for environment failures only, Microsoft Task Verification with o4-mini
+    model: "GLM-4.1V-9B-Thinking"
+    organization: "Z.ai"
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 22.4
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, about 48 tasks removed
+      and 50 dates updated, November 2025 Responses API
+    model: computer-use-preview
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 70.9
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, o4-mini judge, November 2025
+      Responses API
+    model: computer-use-preview
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 42.9
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, November 2025
+      Responses API
+    model: computer-use-preview
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 24.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, Microsoft Task Verification with
+      o4-mini, November 2025 Responses API
+    model: computer-use-preview
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 25.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, about 48 tasks removed
+      and 50 dates updated, OSWorld agent loop
+    model: "UI-TARS-1.5-7B"
+    organization: ByteDance
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 66.4
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, o4-mini judge, OSWorld agent loop
+    model: "UI-TARS-1.5-7B"
+    organization: ByteDance
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 31.3
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, OSWorld agent loop
+    model: "UI-TARS-1.5-7B"
+    organization: ByteDance
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 11.6
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, Microsoft Task Verification with
+      o4-mini, OSWorld agent loop
+    model: "UI-TARS-1.5-7B"
+    organization: ByteDance
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 19.5
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, about 48 tasks removed
+      and 50 dates updated
+    model: Fara-7B
+    organization: Microsoft
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 73.5
+    read_from: html_text
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, o4-mini judge
+    model: Fara-7B
+    organization: Microsoft
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 34.1
+    read_from: html_text
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge
+    model: Fara-7B
+    organization: Microsoft
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 26.2
+    read_from: html_text
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, Microsoft Task Verification with
+      o4-mini
+    model: Fara-7B
+    organization: Microsoft
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 38.4
+    read_from: html_text

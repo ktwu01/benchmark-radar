@@ -1151,6 +1151,12 @@ axes:
   "model-reports:sorry_bench":  # SORRY-Bench
     {subject: general,
      basis: "The description covers harmful requests from many fields."}
+  "model-reports:deepshop":
+    {subject: general, skill: retrieval, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "DeepShop (arXiv 2506.02839) requires searching shopping sites and checking product constraints. Fara-7B §4 uses a browser with screenshots."}
+  "model-reports:webtailbench":
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "Microsoft WebTailBench dataset card, main split. Browser agents use screenshots and interact with live sites across 11 categories."}
 
 subject:
   # Harbor Hub publishes no labels. These subjects come from the entry's
