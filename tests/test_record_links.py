@@ -1,4 +1,4 @@
-"""Author-requested record links (#1465), descriptions and licences (#1464)."""
+"""Author-requested record links (#1465), titles (#1843), descriptions and licences (#1464)."""
 
 from __future__ import annotations
 
@@ -235,6 +235,8 @@ def test_the_record_page_shows_the_corrected_description_and_each_licence():
 @pytest.mark.parametrize(
     "extra",
     [
+        {"title": "New."},
+        {"title_was": "Old."},
         {"summary": "New."},
         {"summary_was": "Old."},
         {"licenses": [{"applies_to": "a.jsonl", "license": "CC BY 4.0"}]},
@@ -327,3 +329,40 @@ def test_the_committed_file_links_agent_vigilos_old_record_to_its_new_address():
     assert sighting["author_licenses_source"].startswith(
         "https://github.com/agent-vigilo/vigilo/blob/19f8a23"
     )
+
+
+OPENEBFM = ("Hugging Face Papers", "2610.33005")
+
+
+def test_the_committed_file_retitles_openebfm_against_its_committed_sighting():
+    # title_was and summary_was must equal the committed sighting's text, or the
+    # correction would never apply.
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / "data/snapshots/2026-10-28.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if (item["source"], item["source_id"]) == OPENEBFM
+    ]
+    assert sighting["title"].startswith("OpenESM:")
+    apply_author_corrections(sighting)
+    assert sighting["title_corrected"] is True
+    assert sighting["summary_corrected"] is True
+    assert sighting["title"].startswith("OpenEBFM:")
+    assert "github.com/datamllab/openebfm" in sighting["summary"]
+    page = page_html("hugging-face-papers/2610.33005", sighting)
+    assert "OpenEBFM" in page
+    assert "OpenESM" not in page
+
+
+def test_a_title_correction_stops_applying_once_the_source_changes_its_title():
+    corrections = {("GitHub", "a/b"): {"links": [], "title": "Corrected", "title_was": "Old"}}
+    item = {"source": "GitHub", "source_id": "a/b", "title": "The author's new title"}
+    apply_author_corrections(item, corrections)
+    assert item == {"source": "GitHub", "source_id": "a/b", "title": "The author's new title"}
+    item = {"source": "GitHub", "source_id": "a/b", "title": " Old "}
+    apply_author_corrections(item, corrections)
+    assert item["title"] == "Corrected"
+    assert item["title_corrected"] is True
