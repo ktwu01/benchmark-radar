@@ -12872,11 +12872,13 @@ model_cards:
     model: "Beam (Beam 1.0, 501B-A23B)"
     release_id: jw_reflection_ai_beam
     document_type: model_card
-    published: 2026-10-05
+    published: 2026-10-16
     url: "https://reflection.ai/beam-model-card"
     retrieved_at: 2026-12-28
     # Read 2026-12-28 (#1698) from a saved copy: its benchmark tables name each benchmark here
-    # (Tau3 Banking for tau3-bench, CriPT AA for CritPt). Undated; dated by the model's release.
+    # (Tau3 Banking for tau3-bench, CriPT AA for CritPt). The card carries no date; the release
+    # matrix records that Beam was announced Oct 5 and its weights, model card and Hugging Face
+    # release followed on Oct 16, so the card is dated 2026-10-16.
     benchmarks: [swe_bench_pro, terminal_bench, swe_bench_multilingual, swe_bench_verified, deepswe, aime, hle, scicode, critpt, gpqa_diamond, automationbench, mcp_atlas, tau3_bench, browsecomp, deepsearchqa, aa_lcr, longbench, ifbench, aa_omniscience]
 
   - id: jw_google_embeddinggemma_2
