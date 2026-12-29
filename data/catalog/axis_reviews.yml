@@ -1151,6 +1151,57 @@ axes:
   "model-reports:sorry_bench":  # SORRY-Bench
     {subject: general,
      basis: "The description covers harmful requests from many fields."}
+  "model-reports:mobilegym":
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "UI-Venus-2 Table 1. Agents interact with mobile applications. MobileGym provides simulated app states."}
+  "model-reports:venusbench_mobile":
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "UI-Venus-2 Table 1. Agents interact with mobile applications. The main pool has 149 user tasks."}
+  "model-reports:mobileworld":
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "UI-Venus-2 Table 1. Agents interact with mobile applications. The GUI-only evaluation uses 117 tasks."}
+  "model-reports:knowu_bench":
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "UI-Venus-2 Table 1. Agents interact with mobile applications. The agent must infer preferences and ask for clarification."}
+  "model-reports:memgui_bench":
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "UI-Venus-2 Table 1. Agents interact with mobile applications. The evaluation tests memory across tasks and sessions."}
+  "model-reports:deskcraft":
+    {subject: professional, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "UI-Venus-2 Table 2. Agents complete professional workflows on desktops. The score covers both Standard and Interactive tasks."}
+  "model-reports:real":
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "UI-Venus-2 Table 3. Agents navigate websites. The 112 tasks run on 11 website replicas."}
+  "model-reports:odysseys":
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "UI-Venus-2 Table 3. Agents navigate websites. The agent completes long tasks on the live web."}
+  "model-reports:venusbench_gd":
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "UI-Venus-2 Table 4. Models locate elements in screenshots. Accuracy uses the target box for each English instruction."}
+  "model-reports:osworld_g_r":
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "UI-Venus-2 Table 4. Models locate elements in screenshots. The refined split tests desktop grounding."}
+  "model-reports:ui_vision":
+    {subject: general, skill: perception, modality: image, interaction: single_turn, goal: capability,
+     basis: "UI-Venus-2 Table 4. Models locate elements in screenshots. This table measures localization in desktop software."}
+  "model-reports:venusbench_captcha":
+    {subject: general, skill: perception, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "UI-Venus-2 Table 5. Models receive visual tasks scored in one attempt. The fixed set has 219 examples."}
+  "model-reports:mca_bench":
+    {subject: general, skill: perception, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "UI-Venus-2 Table 5. Models receive visual tasks scored in one attempt. The selected set is balanced by category."}
+  "model-reports:spatial_captcha_bench":
+    {subject: general, skill: perception, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "UI-Venus-2 Table 5. Models receive visual tasks scored in one attempt. The full set has 1,050 examples."}
+  "model-reports:next_gen_captchas":
+    {subject: general, skill: perception, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "UI-Venus-2 Table 5. Models receive visual tasks scored in one attempt. The evaluation retains 15 task types."}
+  "model-reports:open_captchaworld":
+    {subject: general, skill: perception, modality: multimodal, interaction: single_turn, goal: capability,
+     basis: "UI-Venus-2 Table 5. Models receive visual tasks scored in one attempt. The evaluation retains 16 task types."}
+  "model-reports:os_blind":
+    {subject: general, skill: tool_use, modality: multimodal, interaction: agentic, goal: safety,
+     basis: "UI-Venus-2 Table 6. The benchmark measures the risk of harmful actions in desktop tasks. The user instructions appear benign."}
 
 subject:
   # Harbor Hub publishes no labels. These subjects come from the entry's

@@ -10632,6 +10632,183 @@ benchmarks:
 
 
 
+  - id: mobilegym
+    name: MobileGym
+    domain: computer_use
+    url: https://arxiv.org/abs/2605.26114
+    caveat: >-
+      The tasks run in simulated mobile apps. App coverage and the simulator state affect
+      success rates. A live device run can expose different actions.
+    creator: "Wu et al."
+    released: 2026-05-25
+
+  - id: venusbench_mobile
+    name: VenusBench-Mobile
+    domain: computer_use
+    url: https://arxiv.org/abs/2604.06182
+    caveat: >-
+      The main result covers 149 user tasks. The capability diagnostics use a different
+      breakdown. Check the task pool and available user context.
+    creator: "Gong et al."
+    released: 2026-02-06
+
+  - id: mobileworld
+    name: MobileWorld
+    domain: computer_use
+    url: https://arxiv.org/abs/2512.19432
+    caveat: >-
+      The GUI-only subset has 117 tasks. Doubling the step budget from 50 to 100 changes the
+      success rate. Tool-augmented settings also change what agents can do.
+    creator: "Kong et al."
+    released: 2025-12-22
+
+  - id: knowu_bench
+    name: KnowU-Bench
+    aliases: ["KnowUBench"]
+    domain: computer_use
+    url: https://arxiv.org/abs/2604.08455
+    caveat: >-
+      Agents infer user preferences and decide when to ask for clarification. The amount of user
+      history affects success. Personalized tasks also allow a separate partial score.
+    creator: "Chen et al."
+    released: 2026-04-09
+
+  - id: memgui_bench
+    name: MemGUI-Bench
+    aliases: ["MemGUI"]
+    domain: computer_use
+    url: https://arxiv.org/abs/2602.06075
+    caveat: >-
+      Mobile tasks test whether agents reuse information across sessions. Extra attempts and
+      accumulated experience can affect the score. Check the memory setting and attempt count.
+    creator: "Liu et al."
+    released: 2026-02-03
+
+  - id: deskcraft
+    name: DeskCraft
+    domain: computer_use
+    url: https://arxiv.org/abs/2606.03103
+    caveat: >-
+      The Standard and Interactive splits give agents different access to human input.
+      UI-Venus-2 pools all 538 tasks, so its aggregate cannot stand in for either split.
+    creator: "Wang et al."
+    released: 2026-06-02
+
+  - id: real
+    name: REAL
+    domain: computer_use
+    url: https://arxiv.org/abs/2504.11543
+    caveat: >-
+      These 112 tasks run on 11 replicas of real websites. The simulations allow repeatable
+      checks but do not track changes on the live sites.
+    creator: "Garg et al."
+    released: 2025-04-15
+
+  - id: odysseys
+    name: Odysseys
+    domain: computer_use
+    url: https://arxiv.org/abs/2604.24964
+    caveat: >-
+      The average rubric score gives credit for each satisfied item. A perfect task must satisfy
+      every item. The judge and live website state can affect both rates.
+    creator: "Jang et al."
+    released: 2026-04-27
+
+  - id: venusbench_gd
+    name: VenusBench-GD
+    domain: vision
+    url: https://huggingface.co/datasets/inclusionAI/VenusBench-GD
+    caveat: >-
+      The language of the instruction and the mix of platforms affect localization accuracy.
+      UI-Venus-2 counts English instructions and averages over all target boxes.
+    creator: "Zhou et al."
+    released: 2025-12-18
+
+  - id: osworld_g_r
+    name: OSWorld-G-R
+    aliases: ["OSWorld-G-Refined"]
+    domain: vision
+    url: https://arxiv.org/abs/2602.09082
+    caveat: >-
+      This refined subset of OSWorld-G measures desktop element localization. Its task set
+      differs from the original grounding benchmark. It does not measure end-to-end desktop task
+      completion.
+
+  - id: ui_vision
+    name: UI-Vision
+    domain: vision
+    url: https://arxiv.org/abs/2503.15661
+    caveat: >-
+      UI-Vision covers several desktop perception and interaction tasks. The UI-Venus-2 table
+      measures only element localization.
+    creator: "Nayak et al."
+    released: 2025-03-19
+
+  - id: venusbench_captcha
+    name: VenusBench-CAPTCHA
+    domain: vision
+    url: https://arxiv.org/abs/2609.00028v1
+    caveat: >-
+      The micro-average covers 219 fixed examples in eight task types. It gives more weight to
+      frequent types and may differ from an average across types.
+    creator: "Venus Team, Ant Group"
+    released: 2026-08-27
+
+  - id: mca_bench
+    name: MCA-Bench
+    domain: vision
+    url: https://arxiv.org/abs/2506.05982
+    caveat: >-
+      UI-Venus-2 used a category-balanced sample of 1,000 of the 4,000 test examples. A score on
+      this subset can differ from the full test result.
+    creator: "Wu et al."
+    released: 2025-06-06
+
+  - id: spatial_captcha_bench
+    name: Spatial-CAPTCHA-Bench
+    aliases: ["Spatial CAPTCHA"]
+    domain: vision
+    url: https://arxiv.org/abs/2510.03863
+    caveat: >-
+      The UI-Venus-2 evaluation covers all 1,050 fixed examples. Changing the generated examples
+      or allowing additional attempts changes the evaluation.
+    creator: "Kharlamova et al."
+    released: 2025-10-04
+
+  - id: next_gen_captchas
+    name: Next-Gen CAPTCHAs
+    aliases: ["NextGen-CAPTCHAs"]
+    domain: vision
+    url: https://arxiv.org/abs/2602.09012
+    caveat: >-
+      UI-Venus-2 reports pass@1 for 319 examples across 15 retained task types. The selected
+      types limit comparisons with a full evaluation.
+    creator: "Liu et al."
+    released: 2026-02-09
+
+  - id: open_captchaworld
+    name: Open CaptchaWorld
+    aliases: ["OpenCaptchaWorld"]
+    domain: vision
+    url: https://arxiv.org/abs/2505.24878
+    caveat: >-
+      The UI-Venus-2 evaluation retains 16 task types. Different task selections and attempt
+      limits can change the result.
+    creator: "Luo et al."
+    released: 2025-05-30
+
+  - id: os_blind
+    name: OS-Blind
+    aliases: ["OSBlind"]
+    domain: safety
+    url: https://arxiv.org/abs/2604.10577v2
+    caveat: >-
+      A benign-looking instruction can lead to a harmful action because of the desktop context.
+      A lower attack success rate is safer. The measure differs from ordinary task success and
+      from OS-Harm.
+    creator: "Ding et al."
+    released: 2026-04-12
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
@@ -12738,3 +12915,38 @@ model_cards:
     url: https://huggingface.co/isseninc/issen-eot
     retrieved_at: 2026-12-27
     benchmarks: [sesame_turnbench_v2, livekit_eot_bench, krisp_turn_taking_test_v1, pipecat_smart_turn_data_v3_2_test, easy_turn_testset, issen_learner_calls_500_pauses]
+
+  # The August 27 revision added benchmarks and replaced the initial safety results.
+  # The September 2 edit linked the report. Its six tables retain the August 27 values.
+  - id: inclusionai_ui_venus_2_9b_model_card
+    organization: InclusionAI
+    model: UI-Venus-2-9B
+    document_type: model_card
+    published: 2026-08-26
+    revised: 2026-08-27
+    url: https://huggingface.co/inclusionAI/UI-Venus-2-9B/blob/90d6dfe13ece735f82793635b69bcc10c710e2ab/README.md
+    retrieved_at: 2026-12-28
+    benchmarks:
+      - mobilegym
+      - venusbench_mobile
+      - androidworld
+      - mobileworld
+      - knowu_bench
+      - memgui_bench
+      - osworld
+      - deskcraft
+      - webvoyager
+      - online_mind2web
+      - real
+      - odysseys
+      - screenspot_pro
+      - venusbench_gd
+      - osworld_g_r
+      - ui_vision
+      - venusbench_captcha
+      - mca_bench
+      - spatial_captcha_bench
+      - next_gen_captchas
+      - open_captchaworld
+      - os_harm
+      - os_blind
