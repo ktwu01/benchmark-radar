@@ -38153,6 +38153,6 @@ results:
     model: Prithvi-EO-1.0-100M-sen1floods11
     organization: IBM and NASA
     source_id: ibm_nasa_prithvi_eo_1_0_100m_sen1floods11_model_card
-    reported_at: 2025-09-05
+    reported_at: 2023-08-01
     value: 86.66
     read_from: html_text
