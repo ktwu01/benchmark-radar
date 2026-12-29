@@ -141464,5 +141464,153 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Charles Xiao"
+        ],
+        "blurb": "The new study “What Agent Benchmark Scores Miss When Tools Are Repaired” reports that shared simulator failures can let an agent pass because both its calls and reference calls fail identically.",
+        "blurb_zh": "新研究“What Agent Benchmark Scores Miss When Tools Are Repaired”指出，共享模拟器故障可能让智能体通过测试，因为其调用和参考调用会以相同方式失败。",
+        "categories": [
+          "benchmark",
+          "agentic"
+        ],
+        "published_at": "2026-12-29T11:37:01+00:00",
+        "source": "DataCite",
+        "title": "What Agent Benchmark Scores Miss When Tools Are Repaired",
+        "url": "https://doi.org/10.48550/arxiv.2612.44186"
+      },
+      {
+        "affiliations": [
+          "Beijing Jiaotong University"
+        ],
+        "authors": [
+          "Wenjing Tan",
+          "Xiaowen Huang",
+          "Jitao Sang"
+        ],
+        "blurb": "MEMFORGET is a new benchmark for whether personalized agents selectively forget information rather than merely stop retrieving it.",
+        "blurb_zh": "MEMFORGET 是一个新基准，用于评估个性化智能体是否会选择性遗忘信息，而不只是停止检索信息。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "data_quality",
+          "agentic"
+        ],
+        "published_at": "2026-12-29T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
+        "url": "https://arxiv.org/abs/2612.44150"
+      },
+      {
+        "affiliations": [
+          "Seoul Christian University",
+          "Kyungdong University"
+        ],
+        "authors": [
+          "Ajay Kumar Thakur",
+          "Amlesh Thakur",
+          "Khadak Singh Bhandari"
+        ],
+        "blurb": "MedLeak-Bench is the clearest example of a recurring leakage-control pressure in today’s captured releases: evaluation units must follow the underlying person, lesion, or duplicated evidence rather than individual files.",
+        "blurb_zh": "MedLeak-Bench 是当前所收录发布中反复出现的数据泄漏控制压力的最清晰示例：评估单元必须依据底层的人员、病灶或重复证据进行划分，而不是依据单个文件。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "data_quality"
+        ],
+        "published_at": "2026-12-29T04:49:21+00:00",
+        "source": "DataCite",
+        "title": "MedLeak-Bench: A Multi-Evidence Benchmark for Data Leakage Detection and Controlled Evaluation in Medical Image Classification",
+        "url": "https://doi.org/10.5281/zenodo.25738726"
+      },
+      {
+        "affiliations": [
+          "Jinan University"
+        ],
+        "authors": [
+          "Haoen Feng",
+          "Siyuan Yin",
+          "Renzhang Chen"
+        ],
+        "blurb": "FakeWorldEval400 is a new benchmark for language agents coordinating across multiple users, sessions, and changing permissions.",
+        "blurb_zh": "FakeWorldEval400 是一个新基准，用于评估语言智能体在多个用户、多个会话和不断变化的权限条件下进行协调的能力。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-29T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "FakeWorldEval400: A Contract-Grounded Benchmark for Evaluating Multi-User Coordination in Language Agents",
+        "url": "https://arxiv.org/abs/2612.43175"
+      },
+      {
+        "affiliations": [
+          "Practice Architect, AI & ML Practice, TEKsystems Global Services"
+        ],
+        "authors": [
+          "Karmendra Pandey"
+        ],
+        "blurb": "Argus-Bench is a new frozen guardrail benchmark that measures the trade-off between detecting attacks and blocking benign actions.",
+        "blurb_zh": "Argus-Bench 是一个新的冻结版护栏基准，用于衡量检测攻击与阻止良性操作之间的权衡。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-29T00:47:33+00:00",
+        "source": "DataCite",
+        "title": "Detection Is Solved; Calibration Is Not: Argus-Bench, a Frozen Benchmark for AI-Agent Guardrails",
+        "url": "https://doi.org/10.5281/zenodo.25734499"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Dongjiang Li",
+          "Chenshuo Wang",
+          "Yang Zhang",
+          "Zimu Han",
+          "Wenshuo Zhou",
+          "Ning Qiao",
+          "Lei Kang",
+          "Fei Hu",
+          "Wenxuan Feng",
+          "Shuguang Chu",
+          "Xiang Liu",
+          "Jiawei Li",
+          "Junwu Xiong",
+          "Chenguang Gui",
+          "Xiaotian Wang",
+          "Hao Dong",
+          "Yicheng Gong",
+          "Peng Cao"
+        ],
+        "blurb": "JoyBench 1.0 is a new robotics benchmark pairing simulation with first-person human demonstrations for 20 multistage household tasks.",
+        "blurb_zh": "JoyBench 1.0 是一个新的机器人基准，将模拟与第一人称人类演示相结合，涵盖 20 项多阶段家务任务。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-29T10:44:32+00:00",
+        "source": "DataCite",
+        "title": "JoyBench 1.0: A Benchmark and Paired Egocentric Dataset for Long-Horizon Robotic Manipulation",
+        "url": "https://doi.org/10.48550/arxiv.2612.41875"
+      }
+    ],
+    "date": "2026-12-29",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.48550/arxiv.2612.44186",
+      "https://arxiv.org/abs/2612.44150",
+      "https://doi.org/10.5281/zenodo.25738726"
+    ]
+  },
   "since": "2026-12-27T13:12:12.804282+00:00"
 }
