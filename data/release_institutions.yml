@@ -84,41 +84,6 @@ papers:
     institutions:
     - Korea Advanced Institute of Science and Technology
     - Microsoft (United States)
-  '2609.38879':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7215028205
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Shanghai Jiao Tong University
-    - Fudan University
-    - Shanghai Innovation Institute
-    - Northeastern University
-  '2609.39420':
-    basis: null
-    source_url: null
-    retrieved_at: '2026-12-28'
-    institutions: []
-  '2609.39903':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7215094851
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of California, Los Angeles
-    - RIKEN
-    - RIKEN Center for Advanced Intelligence Project
-    - Yale University
-    - University of Waterloo
-    - Carnegie Mellon University
-    - Tsinghua University
-    - Northwestern University
-    - Zhejiang University
-    - University of California, Berkeley
-    - University of Illinois Chicago
-    - Boston University
-    - University of Hong Kong
-    - Stanford University
-    - The University of Tokyo
-    - New York University
   '2609.40325':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7215037298
@@ -136,13 +101,6 @@ papers:
     - University of Zagreb
     - University of Technology Nuremberg
     - Faculty of Electrical Engineering and Computing in Zagreb
-  '2609.40358':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7215079798
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Massachusetts Institute of Technology
-    - University of Oxford
   '2610.00314':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7215929916
@@ -1104,7 +1062,7 @@ papers:
   '2610.38544':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-26'
+    retrieved_at: '2026-12-29'
     institutions: []
   '2610.38568':
     basis: null
@@ -1191,6 +1149,14 @@ papers:
     - Johns Hopkins University
     - Microsoft (United States)
     - Hugging Face
+  '2611.03806':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7225265522
+    retrieved_at: '2026-12-29'
+    institutions:
+    - University of Copenhagen
+    - Novo Nordisk (Denmark)
+    - Technical University of Denmark
   '2611.03998':
     basis: null
     source_url: null
@@ -2222,7 +2188,7 @@ papers:
   '2612.33656':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.33656
-    retrieved_at: '2026-12-26'
+    retrieved_at: '2026-12-29'
     institutions:
     - YSDA, Applied AI Institute
     - GigaCode Research Center
@@ -2238,7 +2204,7 @@ papers:
   '2612.34255':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.34255
-    retrieved_at: '2026-12-26'
+    retrieved_at: '2026-12-29'
     institutions:
     - Shanghai Jiao Tong University
     - Zhongguancun Academy
@@ -2258,7 +2224,7 @@ papers:
   '2612.37516':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.37516
-    retrieved_at: '2026-12-26'
+    retrieved_at: '2026-12-29'
     institutions:
     - The Hong Kong Polytechnic University
     - Nanyang Technological University
@@ -2334,3 +2300,8 @@ papers:
     retrieved_at: '2026-12-28'
     institutions:
     - University of Illinois Urbana-Champaign Technical University of Munich
+  '2612.42483':
+    basis: null
+    source_url: null
+    retrieved_at: '2026-12-29'
+    institutions: []
