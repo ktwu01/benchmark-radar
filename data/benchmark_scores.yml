@@ -885,8 +885,8 @@ benchmarks:
 
   # Benchmarks linked to their reporting cards in #1698. A card that names the
   # metric (DeepSeek's EM, Pass@1, ACC) sets it. Where the card names none
-  # (Qwen3.5, Kimi K3), the identity stays a generic score on the printed 0-100
-  # scale rather than a metric inferred from the kind of task.
+  # (Qwen3.5, Kimi K3), the identity stays a generic score, with no bounds,
+  # rather than a metric inferred from the kind of task.
   - benchmark_id: deepplanning
     metric: score
     direction: higher_is_better
@@ -37149,15 +37149,19 @@ results:
     read_from: html_text
     cohort: "English"
   # #1698: scores the cards report for the benchmarks linked to them. Rows are
-  # for the models each card is about, as elsewhere in this file: Qwen3.5-397B-A17B,
-  # DeepSeek-V4-Pro (and its base models' table), Kimi K3, and Gemma 4's E4B and
-  # E2B, the variants its card scores on CoVoST. Left out, with nothing
-  # guessed: Qwen's Hypersim, SUNRGBD and Nuscene (no metric stated), Gemma 4's
-  # CoVoST for 12B Unified (released 2026-06-03, after the card's 2026-04-02
-  # release these rows are dated by), Gemini 3.1 Pro's RE-Bench and Claude Opus
-  # 5's protein task (no number), and Kimi K3's CorpFin v2 (71.6): the card cites it from
-  # Vals AI, and a row from a model card can only record a self-report, which
-  # would credit Moonshot with Vals AI's measurement.
+  # for the models each card is about, as elsewhere in this file: Qwen3.5-397B-A17B;
+  # DeepSeek-V4-Pro and the V4 card's base-model table (V4-Pro-Base,
+  # V4-Flash-Base), DeepSeek-V4-Flash from the V4 technical report, and
+  # V4.1-Flash-Base from the V4.1-Flash report;
+  # Kimi K3; Gemma 4's E4B and E2B, the variants its card scores on CoVoST; and
+  # the Gemini 3.1 Pro card's RE-Bench, for Gemini 3.1 Pro (Deep Think) and
+  # Gemini 3 Pro. Left out, with nothing guessed: Qwen's Hypersim, SUNRGBD and
+  # Nuscene (no metric stated), Gemma 4's CoVoST for 12B Unified (released
+  # 2026-06-03, after the card's 2026-04-02 release these rows are dated by),
+  # Claude Opus 5's protein task (no number), GPT-5.6's ReproBAIT (SecureBio ran
+  # it; see the card's comment in model_cards.yml), and Kimi K3's CorpFin v2
+  # (71.6): the card cites it from Vals AI, and a row from a model card can only
+  # record a self-report, which would credit Moonshot with Vals AI's measurement.
   - benchmark_id: deepplanning
     instrument: deepplanning
     protocol: "thinking (temp 0.6, top_p 0.95, top_k 20)"
