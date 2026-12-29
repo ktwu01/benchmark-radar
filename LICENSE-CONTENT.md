@@ -92,6 +92,16 @@ dataset's id, dates, likes, downloads, gating and tags were published by the
 Hub, and each record links its Hub page. The catalog keeps only these short
 facts and the link, never a dataset card's text, and no account identifiers.
 
+The Hugging Face Hub screen (#1849) reads the `datasets.parquet` table of
+<https://huggingface.co/datasets/cfahlgren1/hub-stats> (Apache-2.0) at a pinned
+commit, plus the Hub's public dataset API for later changes and for the
+benchmark tags, with `scripts/export_huggingface_hub_stats.py` into
+`data/leaderboard_snapshots/huggingface_hub_stats/datasets.json`;
+`scripts/reshape_huggingface_hub_stats.py` turns the tagged datasets into
+catalog rows. Card descriptions are read only to screen and are not kept. The
+catalog keeps the Hub's short facts, the evidence that selected each dataset,
+and its Hub page.
+
 The Aider leaderboard scores are read from <https://github.com/Aider-AI/aider>
 (`aider/website/_data/polyglot_leaderboard.yml`, `edit_leaderboard.yml` and
 `refactor_leaderboard.yml`, commit 5dc9490bb35f9729ef2c95d00a19ccd30c26339c).

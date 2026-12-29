@@ -8995,6 +8995,13 @@ const CATALOG_SOURCE_META = {
       "Dataset on the Hugging Face Hub with \"bench\" in its name and 10 or more likes: its Hub page, likes, downloads, licence and tags. The Hub lists no scores.",
     emptyKey: "The Hugging Face Hub lists no scores for this dataset.",
   },
+  huggingface_hub_stats: {
+    name: "Hugging Face Hub (benchmark tags)",
+    noteKey:
+      // #1849: Hub datasets their authors tagged as a benchmark or evaluation set.
+      "Dataset on the Hugging Face Hub that its authors tagged as a benchmark or evaluation set: its Hub page, likes, downloads, licence and tags. The Hub lists no scores.",
+    emptyKey: "The Hugging Face Hub lists no scores for this dataset.",
+  },
 };
 
 // A record named after its own arXiv paper, GitHub repository or Hugging Face

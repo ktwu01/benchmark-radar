@@ -28,6 +28,7 @@ SOURCE_LABELS = {
     "harbor_hub": "Harbor Hub",
     "evalscope": "EvalScope",
     "huggingface_bench": "Hugging Face Hub",
+    "huggingface_hub_stats": "Hugging Face Hub (benchmark tags)",
 }
 
 _ARTIFACT_ORIGINS = {"arxiv": "arXiv", "github": "GitHub", "huggingface": "Hugging Face"}

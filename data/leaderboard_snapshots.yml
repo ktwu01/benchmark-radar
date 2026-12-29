@@ -543,3 +543,37 @@ snapshots:
     columns:
       benchmark_id: benchmark_id
       benchmark_name: name
+  - id: huggingface_hub_stats_2026-12-28
+    source: Hugging Face Hub
+    source_url: https://huggingface.co/datasets/cfahlgren1/hub-stats/tree/6fb8ff20e2ebf3a96fc291f88c7e9b00de1d3c38
+    crawled_at: "2026-12-28T23:43:43Z"
+    description: >-
+      Hugging Face datasets their authors tagged as a benchmark or evaluation
+      set, from a screen of every public dataset on the Hub (#1849), following
+      BenchAtlas's method (https://otterllm.github.io/BenchAtlas/). The base
+      table is datasets.parquet of cfahlgren1/hub-stats at commit 6fb8ff20
+      (2026-12-27, Apache-2.0, 1,205,008 rows); the Hub API's datasets created
+      or changed since 2026-12-25, and every dataset with the benchmark:official,
+      benchmark:eval-yaml or benchmark tag, replace its rows by repository id.
+      After private, disabled and repeated ids, 1,209,133 datasets were
+      screened and 44,395 kept as candidates, each with the evidence that
+      selected it (scripts/export_huggingface_hub_stats.py; card text is read
+      to screen and never kept). Names with a model, a parameter count, a date
+      stamp or a hash suffix are one model's run on a benchmark and are not
+      candidates unless tagged. scripts/reshape_huggingface_hub_stats.py makes
+      a record of each tagged candidate (official, eval.yaml, benchmark or
+      evaluation-set tag): 13,554, less 176 the huggingface_bench snapshot
+      already holds. The other candidates stay in the screen file with their
+      evidence. Records are keyed by Hub id, named by repo name, with no
+      release date (the Hub records repository creation only) and no paper
+      link (arXiv tags name every paper a card cites).
+    benchmark_file: leaderboard_snapshots/huggingface_hub_stats_datasets_2026-12-28.csv
+    benchmark_sha256: 60ae98612174b7899ed8eb3947fa1f153a0c20818d418e30cda202914d52039e
+    benchmark_count: 13378
+    score_series_policy: observed_only
+    benchmark_columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name
+    columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name

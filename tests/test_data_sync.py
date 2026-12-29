@@ -787,7 +787,8 @@ def test_every_published_catalog_source_is_required() -> None:
     # benchmark_saturation must warn too; claire_radar alone is most rows.
     # Aider joined in #1366, so a rebuild that loses it warns as well, and
     # MTEB's benchmark registry joined in #810, Harbor Hub in #478, and
-    # EvalScope's registry in #360, and popular Hub "bench" datasets in #1806.
+    # EvalScope's registry in #360, popular Hub "bench" datasets in #1806, and
+    # the Hub datasets tagged as benchmarks in #1849.
     assert PUBLISHED_REQUIRED_SOURCES == {
         "aider",
         "artificial_analysis",
@@ -796,6 +797,7 @@ def test_every_published_catalog_source_is_required() -> None:
         "harbor_hub",
         "evalscope",
         "huggingface_bench",
+        "huggingface_hub_stats",
         "llm_stats",
         "model_reports",
         "mteb",
