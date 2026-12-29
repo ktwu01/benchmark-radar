@@ -68,6 +68,32 @@ def test_release_enrichment_keeps_records_scores_and_existing_dates(tmp_path):
     assert index["source:a"]["first_score_record"] is None
 
 
+@pytest.mark.parametrize("record_date", ["2024-02-29", "2024-02-28"])
+def test_model_report_uses_reviewed_evidence_only_for_the_same_date(record_date):
+    key = "model-reports:example"
+    website = "https://example.org/benchmark"
+    record = {
+        "key": key,
+        "source": "model_reports",
+        "released": record_date,
+        "released_reference": {
+            "source_key": key,
+            "source_url": website,
+            "basis": "benchmark_release",
+        },
+        "artifacts": [{"kind": "website", "url": website}],
+    }
+    fact = release_fact()
+    (result,) = apply_benchmark_dates([record], {key: fact})
+    assert result["released"] == record_date
+    assert result["artifacts"] == record["artifacts"]
+    if record_date == fact["released"]:
+        assert result["released_reference"]["source_url"] == fact["source_url"]
+        assert result["released_reference"]["basis"] == fact["basis"]
+    else:
+        assert result == record
+
+
 def test_month_precision_release_date_is_preserved_without_fabricating_a_day(tmp_path):
     from datetime import date
 

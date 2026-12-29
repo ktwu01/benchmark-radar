@@ -667,6 +667,14 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  # EndlessPerf has no upper bound by design, so no max_score. Its floor is not
+  # 0 either: a failed task counts as no speedup, which leaves doing nothing at
+  # about 200, so no min_score is recorded.
+  - benchmark_id: endlessperf
+    metric: frozen_fuzz_speedup_score
+    direction: higher_is_better
+    unit: score
+
   - benchmark_id: bfsi_bench
     metric: accuracy
     direction: higher_is_better
@@ -838,6 +846,40 @@ benchmarks:
     unit: percent
   - benchmark_id: cwe_bench
     metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: confidencebench
+    metric: brier_score
+    direction: lower_is_better
+    unit: score
+    min_score: 0
+    max_score: 1
+  - benchmark_id: robocasa365
+    metric: average_task_success_rate
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: sesame_turnbench_v2
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: livekit_eot_bench
+    metric: mean_silence_at_5pct_false_cutoffs
+    direction: lower_is_better
+    unit: ms
+  - benchmark_id: krisp_turn_taking_test_v1
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: easy_turn_testset
+    metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: issen_learner_calls_500_pauses
+    metric: roc_auc
     direction: higher_is_better
     unit: percent
 
@@ -10004,6 +10046,214 @@ results:
     source_id: accelerate_bench_readme_d53a88a
     reported_at: 2026-11-23
     value: 25.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+
+  # endlessperf: the official leaderboard data at aeccb1f (#1752), the
+  # "score" field, which is the Frozen Fuzz score. Every system is a model in
+  # one coding-agent harness, and protocol names the harness and its turn
+  # limit (technical report, Appendix D and Table 17): the Claude Code runs
+  # use --max-turns 100 (Claude Code 2.1.296; 2.1.280 for Claude Opus 5.5),
+  # except Kimi K3.1 Pro, which ran with no hard cap; the GPT models run in
+  # Codex CLI 0.167.2 with no hard cap; Gemini 4 Neon runs in Antigravity CLI;
+  # MiniMax-M4 (marked with a double dagger on the leaderboard) is the
+  # 100-turn cut of a 500-turn run. Protocol also names the effort tier the
+  # leaderboard page states for the main-board run (leaderboard.html and
+  # assets/data/effort_pareto.json at the same commit); it states none for
+  # GPT-6.3 Astra, Kimi K3.1 Pro, Hy4 or MiniMax-M4. Names map to registry
+  # labels: "Gemini 4 Neon*" -> Gemini 4 Neon, "DeepSeek V4.1 Flash (1017)" ->
+  # DeepSeek-V4.1-Flash-1017; GLM models use Z.ai. Not recorded: the
+  # reference rows (Human-Fixed 1000, merged human PRs 895, Best of 19 2604,
+  # do nothing 200), which are not models, and the unranked EndlessPerf 1.1
+  # preview of MiniMax-M4 at 500 turns, which uses the 1.1 settings.
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Claude Fable 5.2
+    organization: Anthropic
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1956.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-6.3 Astra
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1853.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Antigravity CLI harness; xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Gemini 4 Neon
+    organization: Google
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1629.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; medium effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Claude Opus 5.5
+    organization: Anthropic
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1622.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-6.1 Sol
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1550.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1409.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-5.6 Sol
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1386.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, no hard turn cap (100-step budget in the prompt only); effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Kimi K3.1 Pro
+    organization: Moonshot AI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1306.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-6.1 Terra
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1285.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; medium effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Claude Haiku 5.5
+    organization: Anthropic
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1250.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Grok 4.7
+    organization: xAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1144.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; medium effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Claude Sonnet 5.5
+    organization: Anthropic
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1135.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Grok 4.6
+    organization: xAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1112.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: Hy4
+    organization: Tencent
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1045.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: DeepSeek-V4.1-Flash-1017
+    organization: DeepSeek
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1033.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GLM-5.3
+    organization: Z.ai
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 1019.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, 100-turn truncated snapshot of a 500-turn run; effort not stated; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 893.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Codex CLI harness, no hard turn cap (100-step budget in the prompt only); xhigh effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GPT-5.6 Luna
+    organization: OpenAI
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 875.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: endlessperf
+    instrument: endlessperf_1_0_46_tasks
+    protocol: "Claude Code harness, hard 100-turn cap; high effort; one attempt per task; 46 tasks timed on one AMD EPYC 7B13 bare-metal machine; Frozen Fuzz gate; Human-Fixed = 1000"
+    model: GLM-5.3-Flash
+    organization: Z.ai
+    source_id: endlessperf_leaderboard_aeccb1f
+    reported_at: 2026-12-17
+    value: 753.9
     read_from: html_text
     measurement_kind: benchmark_publisher_run
 
@@ -33365,3 +33615,3422 @@ results:
     reported_at: 2026-11-18
     value: 68.0
     read_from: html_text
+
+  # ConfidenceBench leaderboard (#1772), "updated 23 Oct 2026": every model
+  # row's Brier score as printed. The Human Tester baseline (0.105) is not a
+  # model and the Accuracy column is a second metric; neither is filed. Labels
+  # follow the registry's spelling of the same identity, so "GPT-5 (High)" is
+  # filed as GPT-5 (high) and "GPT-5 Mini" as GPT-5 mini.
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Fable 5.1
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.080
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-6 Astra
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.082
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.5
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.084
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.6 Sol
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.088
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.4 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.089
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 5
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.094
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.8 Flash
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.101
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.6
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.103
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.1 Pro Preview
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.103
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.117
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.121
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.5 Flash
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.123
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.2 (xhigh)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.125
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.4
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.126
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.1 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.130
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 mini
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.131
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 nano
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.133
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5 (low)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.141
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Sonnet 4.6
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.145
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.5
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.149
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.2
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.163
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.8
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.165
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.2 (high)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.167
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Sonnet 4.5
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.183
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.7
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.186
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Opus 4.1
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.191
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 2.5 Pro
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.213
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 2.5 Flash
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.227
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Claude Sonnet 4
+    organization: Anthropic
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.251
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: GPT-5.1 (No Thinking)
+    organization: OpenAI
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.363
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: confidencebench
+    instrument: confidencebench_200_private
+    protocol: "confidencebench.com leaderboard updated 2026-10-23; 200 private four-option questions; stated confidence 0-100; mean Brier score, refusal counts as a miss"
+    model: Gemini 3.1 Flash-Lite
+    organization: Google
+    source_id: confidencebench_leaderboard_2026_10_23
+    reported_at: 2026-10-23
+    value: 0.367
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  # RoboCasa365 leaderboard (#1779): all 28 entries shown at
+  # https://robocasa.ai/leaderboard.html under "Updated 12/24/2026", read on
+  # 2026-12-25 from the page HTML and verified against commit b060b7f of
+  # robocasa-benchmark/leaderboard. Each entry
+  # has four rows: Overall (the page prints it without a percent sign; it is
+  # the task-weighted mean of the splits) and the Atomic-Seen, Composite-Seen
+  # and Composite-Unseen columns. Protocol details and who ran each entry come
+  # from the submission file the page links, at robocasa-benchmark/leaderboard
+  # commit b060b7f. The leaderboard's own policy decides `measured_by`: the
+  # RoboCasa team evaluates non-agentic submissions, and agentic submitters run
+  # the full evaluation themselves while the team reruns a subset; an entry's
+  # notes override that when they say who ran it. Every row is dated with the
+  # page's update date, because the page shows no per-entry date. The
+  # repository holds seven more non-agentic submissions (ABot-M0.6,
+  # Awomo-0.5I, Awomo-0.5V, Azero-Robotics-1, minionx, Paimon-0, Phasor-m7)
+  # that the page does not list; they are not recorded. Policies trained by the
+  # RoboCasa team from a public checkpoint name the checkpoint's maker as the
+  # organization and say in the model name that they are Human300 fine-tunes.
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: TermiAgent-RSI harness on the HexaShell execution layer, GPT-6.3 Astra at reasoning effort xhigh writes Python against a robot API with SAM 3 detections, no trained policy; fixed task notes for the 34 seen tasks only, Composite-Unseen run without notes; author-run and pending official verification: pretrain50 split, test seeds 20-49, 30 episodes per task; RoboCasa 1.0.1"
+    model: "TermiAgent-RSI"
+    organization: "TermiTech X-Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 93.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TermiTech X-Lab"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: TermiAgent-RSI harness on the HexaShell execution layer, GPT-6.3 Astra at reasoning effort xhigh writes Python against a robot API with SAM 3 detections, no trained policy; fixed task notes for the 34 seen tasks only, Composite-Unseen run without notes; author-run and pending official verification: pretrain50 split, test seeds 20-49, 30 episodes per task; RoboCasa 1.0.1"
+    model: "TermiAgent-RSI"
+    organization: "TermiTech X-Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 94.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TermiTech X-Lab"
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: TermiAgent-RSI harness on the HexaShell execution layer, GPT-6.3 Astra at reasoning effort xhigh writes Python against a robot API with SAM 3 detections, no trained policy; fixed task notes for the 34 seen tasks only, Composite-Unseen run without notes; author-run and pending official verification: pretrain50 split, test seeds 20-49, 30 episodes per task; RoboCasa 1.0.1"
+    model: "TermiAgent-RSI"
+    organization: "TermiTech X-Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 91.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TermiTech X-Lab"
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: TermiAgent-RSI harness on the HexaShell execution layer, GPT-6.3 Astra at reasoning effort xhigh writes Python against a robot API with SAM 3 detections, no trained policy; fixed task notes for the 34 seen tasks only, Composite-Unseen run without notes; author-run and pending official verification: pretrain50 split, test seeds 20-49, 30 episodes per task; RoboCasa 1.0.1"
+    model: "TermiAgent-RSI"
+    organization: "TermiTech X-Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 93.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TermiTech X-Lab"
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; GPT-6.2 Astra at reasoning effort xhigh; per robocasa-benchmark/leaderboard#39, unseen-task skill notes were removed on 2026-12-14 before the RoboCasa team updated the listed values on 2026-12-15 and 2026-12-17, though the upstream submission JSON retains stale notes from the rejected 2026-10-31 gpt-6-astra run (a5e58a5/91a55f2); pretrain50 split, 30 episodes per task; RoboCasa 1.0.1"
+    model: "HexaShell"
+    organization: "HexaFuture"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 77.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "HexaFuture"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; GPT-6.2 Astra at reasoning effort xhigh; per robocasa-benchmark/leaderboard#39, unseen-task skill notes were removed on 2026-12-14 before the RoboCasa team updated the listed values on 2026-12-15 and 2026-12-17, though the upstream submission JSON retains stale notes from the rejected 2026-10-31 gpt-6-astra run (a5e58a5/91a55f2); pretrain50 split, 30 episodes per task; RoboCasa 1.0.1"
+    model: "HexaShell"
+    organization: "HexaFuture"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 84.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "HexaFuture"
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; GPT-6.2 Astra at reasoning effort xhigh; per robocasa-benchmark/leaderboard#39, unseen-task skill notes were removed on 2026-12-14 before the RoboCasa team updated the listed values on 2026-12-15 and 2026-12-17, though the upstream submission JSON retains stale notes from the rejected 2026-10-31 gpt-6-astra run (a5e58a5/91a55f2); pretrain50 split, 30 episodes per task; RoboCasa 1.0.1"
+    model: "HexaShell"
+    organization: "HexaFuture"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 70.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "HexaFuture"
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: HexaShell harness, a language model writes Python against a robot API with SAM 3 segmentation, no trained policy; GPT-6.2 Astra at reasoning effort xhigh; per robocasa-benchmark/leaderboard#39, unseen-task skill notes were removed on 2026-12-14 before the RoboCasa team updated the listed values on 2026-12-15 and 2026-12-17, though the upstream submission JSON retains stale notes from the rejected 2026-10-31 gpt-6-astra run (a5e58a5/91a55f2); pretrain50 split, 30 episodes per task; RoboCasa 1.0.1"
+    model: "HexaShell"
+    organization: "HexaFuture"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 76.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "HexaFuture"
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-2"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 69.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-2"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 88.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-2"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 72.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-2"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 44.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic hybrid: Cog-Harness planner and memory with GPT-6 Astra at medium reasoning (Codex CLI 0.153.4) over a frozen Cog-WM LHMM policy (Xiaomi-Robotics-1-derived, one-epoch Human300 SFT); frozen task-scoped experience reused across episodes; submitter-run, 1629 successes in 2500 episodes; RoboCasa 1.0.1"
+    model: "Cog-WM LHMM"
+    organization: "Cog-WM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 65.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "Cog-WM Team"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic hybrid: Cog-Harness planner and memory with GPT-6 Astra at medium reasoning (Codex CLI 0.153.4) over a frozen Cog-WM LHMM policy (Xiaomi-Robotics-1-derived, one-epoch Human300 SFT); frozen task-scoped experience reused across episodes; submitter-run, 1629 successes in 2500 episodes; RoboCasa 1.0.1"
+    model: "Cog-WM LHMM"
+    organization: "Cog-WM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 87.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "Cog-WM Team"
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic hybrid: Cog-Harness planner and memory with GPT-6 Astra at medium reasoning (Codex CLI 0.153.4) over a frozen Cog-WM LHMM policy (Xiaomi-Robotics-1-derived, one-epoch Human300 SFT); frozen task-scoped experience reused across episodes; submitter-run, 1629 successes in 2500 episodes; RoboCasa 1.0.1"
+    model: "Cog-WM LHMM"
+    organization: "Cog-WM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 65.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "Cog-WM Team"
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic hybrid: Cog-Harness planner and memory with GPT-6 Astra at medium reasoning (Codex CLI 0.153.4) over a frozen Cog-WM LHMM policy (Xiaomi-Robotics-1-derived, one-epoch Human300 SFT); frozen task-scoped experience reused across episodes; submitter-run, 1629 successes in 2500 episodes; RoboCasa 1.0.1"
+    model: "Cog-WM LHMM"
+    organization: "Cog-WM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 40.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "Cog-WM Team"
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Motubrain 2.0"
+    organization: "Motubrain team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 62.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Motubrain 2.0"
+    organization: "Motubrain team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 83.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Motubrain 2.0"
+    organization: "Motubrain team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 64.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Motubrain 2.0"
+    organization: "Motubrain team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 35.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Axiom-0"
+    organization: "4Axiom Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 61.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Axiom-0"
+    organization: "4Axiom Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 86.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Axiom-0"
+    organization: "4Axiom Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 59.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Axiom-0"
+    organization: "4Axiom Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 35.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Innata-0-WAM"
+    organization: "BAAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 61.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Innata-0-WAM"
+    organization: "BAAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 87.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Innata-0-WAM"
+    organization: "BAAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 62.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "Innata-0-WAM"
+    organization: "BAAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 29.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: GPT-6.2 Astra at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 59.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: GPT-6.2 Astra at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 60.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: GPT-6.2 Astra at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 55.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: GPT-6.2 Astra at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 61.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer v5"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 57.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer v5"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 82.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer v5"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 56.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer v5"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 31.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-1"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 57.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-1"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 80.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-1"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 57.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "Xiaomi-Robotics-1"
+    organization: "Xiaomi Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 32.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; 50 episodes per task; checkpoint reproduced by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Meituan-Robotics-0"
+    organization: "Meituan Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 54.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; 50 episodes per task; checkpoint reproduced by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Meituan-Robotics-0"
+    organization: "Meituan Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 77.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; 50 episodes per task; checkpoint reproduced by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Meituan-Robotics-0"
+    organization: "Meituan Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 56.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; 50 episodes per task; checkpoint reproduced by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Meituan-Robotics-0"
+    organization: "Meituan Robotics"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 26.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: hierarchical Qwen3-VL-4B planner over a π0.5-derived policy, with hardcoded language-steering rules; seed 7, 50 sequential trials per task; RoboCasa 1.0.1"
+    model: "MIRA"
+    organization: "Toyota Research Institute"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 54.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: hierarchical Qwen3-VL-4B planner over a π0.5-derived policy, with hardcoded language-steering rules; seed 7, 50 sequential trials per task; RoboCasa 1.0.1"
+    model: "MIRA"
+    organization: "Toyota Research Institute"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 80.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: hierarchical Qwen3-VL-4B planner over a π0.5-derived policy, with hardcoded language-steering rules; seed 7, 50 sequential trials per task; RoboCasa 1.0.1"
+    model: "MIRA"
+    organization: "Toyota Research Institute"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 51.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: hierarchical Qwen3-VL-4B planner over a π0.5-derived policy, with hardcoded language-steering rules; seed 7, 50 sequential trials per task; RoboCasa 1.0.1"
+    model: "MIRA"
+    organization: "Toyota Research Institute"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 28.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "LoopWAM"
+    organization: "LoopWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 48.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "LoopWAM"
+    organization: "LoopWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 78.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "LoopWAM"
+    organization: "LoopWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 48.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "LoopWAM"
+    organization: "LoopWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 15.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "ProWAM"
+    organization: "Meta"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 48.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "ProWAM"
+    organization: "Meta"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 76.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "ProWAM"
+    organization: "Meta"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 46.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "ProWAM"
+    organization: "Meta"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 18.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; seed 7, 50 trials per task; RoboCasa 1.0.1"
+    model: "PatchWAM"
+    organization: "PatchWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 47.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; seed 7, 50 trials per task; RoboCasa 1.0.1"
+    model: "PatchWAM"
+    organization: "PatchWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 78.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; seed 7, 50 trials per task; RoboCasa 1.0.1"
+    model: "PatchWAM"
+    organization: "PatchWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 46.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; seed 7, 50 trials per task; RoboCasa 1.0.1"
+    model: "PatchWAM"
+    organization: "PatchWAM Team"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 13.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "ABot-M0.5"
+    organization: "AMAP CV Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 40.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "ABot-M0.5"
+    organization: "AMAP CV Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 75.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "ABot-M0.5"
+    organization: "AMAP CV Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 37.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the RoboCasa team with private access to weights and code; RoboCasa 1.0.1"
+    model: "ABot-M0.5"
+    organization: "AMAP CV Lab"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 3.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the TeleAI Rhodes team; RoboCasa 1.0.1"
+    model: "PRTS"
+    organization: "TeleAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 39.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TeleAI"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the TeleAI Rhodes team; RoboCasa 1.0.1"
+    model: "PRTS"
+    organization: "TeleAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 66.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TeleAI"
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the TeleAI Rhodes team; RoboCasa 1.0.1"
+    model: "PRTS"
+    organization: "TeleAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 30.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TeleAI"
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; evaluated by the TeleAI Rhodes team; RoboCasa 1.0.1"
+    model: "PRTS"
+    organization: "TeleAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 18.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    measured_by: "TeleAI"
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "RLDX-1"
+    organization: "RLWRLD"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 36.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "RLDX-1"
+    organization: "RLWRLD"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 67.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "RLDX-1"
+    organization: "RLWRLD"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 27.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "RLDX-1"
+    organization: "RLWRLD"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 8.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 35.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 66.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 26.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "WorldDreamer"
+    organization: "World Agents"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 9.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.7 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 29.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.7 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 65.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.7 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 13.5
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.7 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 6.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: Claude Opus 5.5 at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 28.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: Claude Opus 5.5 at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 33.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: Claude Opus 5.5 at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 25.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; agentic, agent-only: Claude Opus 5.5 at reasoning effort high controls the robot directly through the RoboCasa team's agent_eval harness (robocasa commit 2273d8c), no trained policy; 20 episodes per task; run by the RoboCasa team; RoboCasa 1.0.1"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 24.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; re-evaluated by the RoboCasa team with the 1.5x longer horizon; RoboCasa 1.0.1"
+    model: "GR00T N1.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 23.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; re-evaluated by the RoboCasa team with the 1.5x longer horizon; RoboCasa 1.0.1"
+    model: "GR00T N1.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 50.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; re-evaluated by the RoboCasa team with the 1.5x longer horizon; RoboCasa 1.0.1"
+    model: "GR00T N1.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 14.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; re-evaluated by the RoboCasa team with the 1.5x longer horizon; RoboCasa 1.0.1"
+    model: "GR00T N1.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 2.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: a GR00T-N1.5 fine-tune proposes four action candidates and a frozen world model with a reward head selects one; 50 episodes per task; RoboCasa 1.0.1"
+    model: "LY-GWM-RoboCasa"
+    organization: "SEIN-LYGWM"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 23.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: a GR00T-N1.5 fine-tune proposes four action candidates and a frozen world model with a reward head selects one; 50 episodes per task; RoboCasa 1.0.1"
+    model: "LY-GWM-RoboCasa"
+    organization: "SEIN-LYGWM"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 48.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: a GR00T-N1.5 fine-tune proposes four action candidates and a frozen world model with a reward head selects one; 50 episodes per task; RoboCasa 1.0.1"
+    model: "LY-GWM-RoboCasa"
+    organization: "SEIN-LYGWM"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 16.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy: a GR00T-N1.5 fine-tune proposes four action candidates and a frozen world model with a reward head selects one; 50 episodes per task; RoboCasa 1.0.1"
+    model: "LY-GWM-RoboCasa"
+    organization: "SEIN-LYGWM"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 3.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.6 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 21.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.6 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 51.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.6 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 9.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GR00T N1.6 (RoboCasa Team Human300 fine-tune)"
+    organization: "NVIDIA"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 1.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GigaWorld-Policy 0.1"
+    organization: "GigaAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 20.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GigaWorld-Policy 0.1"
+    organization: "GigaAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 44.4
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GigaWorld-Policy 0.1"
+    organization: "GigaAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 11.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.1"
+    model: "GigaWorld-Policy 0.1"
+    organization: "GigaAI"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 2.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 16.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 39.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 7.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0.5 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 1.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 14.8
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 34.6
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 6.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "π0 (RoboCasa Team Human300 fine-tune)"
+    organization: "Physical Intelligence"
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 1.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "Diffusion Policy (RoboCasa Team, trained on Human300)"
+    organization: "Cheng Chi et al."
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 6.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_atomic_seen_18
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "Diffusion Policy (RoboCasa Team, trained on Human300)"
+    organization: "Cheng Chi et al."
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 15.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Atomic-Seen, 18 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_seen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "Diffusion Policy (RoboCasa Team, trained on Human300)"
+    organization: "Cheng Chi et al."
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 0.2
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Seen, 16 tasks seen in pretraining"
+  - benchmark_id: robocasa365
+    instrument: robocasa365_target50_composite_unseen_16
+    protocol: "RoboCasa365 leaderboard multi-task setting: 50 target tasks in pretraining kitchens; a learned policy may train only on unaltered pretrain_human300; average task success rate; non-agentic policy; RoboCasa 1.0.0, before the 1.0.1 release lengthened every task horizon 1.5x"
+    model: "Diffusion Policy (RoboCasa Team, trained on Human300)"
+    organization: "Cheng Chi et al."
+    source_id: robocasa365_leaderboard_2026_12_24
+    reported_at: 2026-12-24
+    value: 1.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Composite-Unseen, 16 tasks held out from pretraining"
+
+  # Scores read from the dated primary documents added for issue #1822.
+  # Kimi K3.2 Flash's five quickstart scores (apex_agents, automationbench,
+  # gpqa_diamond, mmmu_pro, osworld) are deferred until a dated primary source
+  # establishes when they were reported. MiniMax-M4's FrontierCode-AA 2.0 (33.0)
+  # is evaluated by Artificial Analysis using Stirrup (Appendix B) rather than
+  # self-run, so it stays linked on the card without a self-reported score row.
+
+  - benchmark_id: aa_intelligence_index
+    instrument: aa_intelligence_index_v5.1
+    protocol: "Artificial Analysis Intelligence Index v5.1; sourced from Artificial Analysis"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 55
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep_mini_swe
+    protocol: "subtask-weighted reward (bugs fixed over all bugs, SWE-sweep's primary resolved metric) across 100 tasks; self-computed using mini-swe-agent harness (single attempt per task), Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 9.1
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep_antigravity_cli
+    protocol: "subtask-weighted reward (bugs fixed over all bugs, SWE-sweep's primary resolved metric); self-computed using public Google Antigravity CLI harness, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 18.9
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "cheating-adjusted accuracy; self-computed using Google Antigravity CLI harness averaged over 5 attempts per task, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 60.0
+    read_from: html_text
+  - benchmark_id: agents_last_exam
+    instrument: agents_last_exam_1.1
+    protocol: "averaged rubric score across 122-task v1.1 benchmark; self-computed using default ALE-Claw harness and 5-hour window, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 74.3
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench_1.5
+    protocol: "Pass^5 headline rate across 100 tasks; sourced from Zapier's official AutomationBench v1.5.3 public leaderboard"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 52.0
+    read_from: html_text
+  - benchmark_id: mka
+    instrument: mka_climb_wsr
+    protocol: "Climb WSR (weighted satisfaction rate); sourced from the Artificial Analysis leaderboard"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 53.8
+    read_from: html_text
+  - benchmark_id: video_mme
+    instrument: video_mme_v2
+    protocol: "Group score; self-computed without tools using video and audio inputs, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 64.6
+    read_from: html_text
+  - benchmark_id: graphwalks
+    instrument: graphwalks_bfs_256k_1m
+    protocol: "BFS F1 on 200 problems with 256k to 1M token contexts; self-computed via Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 86.8
+    read_from: html_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science_0.1
+    protocol: "average reward; self-computed using Google Antigravity CLI harness averaged over 3 attempts per task, Gemini API highest-scoring thinking level, safety filters enabled"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 61.0
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "HLE-Diamond; sourced from the Artificial Analysis leaderboard"
+    model: Gemini Helium
+    organization: Google
+    source_id: google_gemini_helium_model_card
+    reported_at: 2026-12-18
+    value: 64.7
+    read_from: html_text
+
+  - benchmark_id: deepswe
+    instrument: deepswe_1.1
+    protocol: "RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 58.0
+    read_from: html_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 2.35
+    read_from: html_text
+  - benchmark_id: programbench
+    instrument: programbench
+    protocol: "alm. res.; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 16.5
+    read_from: html_text
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_2.1
+    protocol: "accuracy; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 81.0
+    read_from: html_text
+  - benchmark_id: automationbench
+    instrument: automationbench_1.0.6
+    protocol: "accuracy; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 74.5
+    read_from: html_text
+  - benchmark_id: apex_agents
+    instrument: apex_agents_1.1
+    protocol: "pass@1; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 64.3
+    read_from: html_text
+  - benchmark_id: hle
+    instrument: hle_diamond
+    protocol: "text only; RLM harness (Prime Intellect); blog reports higher of self-evaluation and benchmark-author score; other settings not stated"
+    model: INTELLECT-4
+    organization: Prime Intellect
+    source_id: prime_intellect_intellect_4_release
+    reported_at: 2026-12-18
+    value: 68.3
+    read_from: html_text
+
+  - benchmark_id: terminal_bench
+    instrument: terminal_bench_4.1
+    protocol: "accuracy; Table 2 / Appendix B (source: artificialanalysis.ai/evaluations/terminalbench-4-1; M4 harness not stated); Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 56.6
+    read_from: pdf_text
+  - benchmark_id: swe_marathon
+    instrument: swe_marathon_v1.2
+    protocol: "accuracy; source cited in Appendix B as abundant.ai; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 44.0
+    read_from: pdf_text
+  - benchmark_id: swe_sweep
+    instrument: swe_sweep
+    protocol: "resolved (bugs resolved); evaluated internally using mini-swe-agent 2.4.5, 4 runs per task; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 3.9
+    read_from: pdf_text
+  - benchmark_id: programbench
+    instrument: programbench
+    protocol: "accuracy; evaluated internally using OpenCode v2.2.7; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 40.0
+    read_from: pdf_text
+  - benchmark_id: nl2repo
+    instrument: nl2repo_pro
+    protocol: "pass@1; source cited in Appendix B as tokenwave.ai; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 44.3
+    read_from: pdf_text
+  - benchmark_id: terminal_bench_science
+    instrument: terminal_bench_science
+    protocol: "accuracy; Table 2 / Appendix B (evaluation configuration varies by model); Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 42.9
+    read_from: pdf_text
+  - benchmark_id: posttrainbench
+    instrument: posttrainbench_v1.2
+    protocol: "accuracy; evaluated internally under the official Posttrain Bench v1.2 configuration; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 38.2
+    read_from: pdf_text
+  - benchmark_id: vals_index
+    instrument: vals_index_v2.2
+    protocol: "Vals Index v2.2, evaluated and provided by Vals.ai (Appendix B); Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 61.7
+    read_from: pdf_text
+  - benchmark_id: osworld
+    instrument: osworld_2.1
+    protocol: "accuracy; Full Set, evaluated internally using Claude Code and MiniMax Computer-Use MCP; Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 80.0
+    read_from: pdf_text
+  - benchmark_id: bankertoolbench
+    instrument: bankertoolbench
+    protocol: "weighted rubric score; evaluated internally using OpenCode 1.17.18 with M3.1-Flash as judge model (Appendix B); Max reasoning effort (Section 6.5.1)"
+    model: MiniMax M4
+    organization: MiniMax
+    source_id: minimax_m4_technical_report
+    reported_at: 2026-12-07
+    value: 75.5
+    read_from: pdf_text
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard, where the only ISSEN entry is the older v1.0 (85.0%)"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.52
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption
+    protocol: "Interruption, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.93
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_40s_window
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), default 40-second window (predict_stereo()), two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.9
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_40s_window
+    protocol: "Interruption, ROC-AUC at +200 ms; public dev set (38 conversations), default 40-second window (predict_stereo()), two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.6
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness (card notes LiveKit also ran v1.3 in livekit/eot-bench#43 with 598 ms overall / 875 ms English)"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 598
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 576
+    read_from: html_text
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 888
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ja
+    protocol: "Mean silence before reply at 5% false cutoffs, Japanese; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 265
+    read_from: html_text
+    cohort: "Japanese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_fr
+    protocol: "Mean silence before reply at 5% false cutoffs, French; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 408
+    read_from: html_text
+    cohort: "French"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_hi
+    protocol: "Mean silence before reply at 5% false cutoffs, Hindi; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 426
+    read_from: html_text
+    cohort: "Hindi"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ko
+    protocol: "Mean silence before reply at 5% false cutoffs, Korean; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 429
+    read_from: html_text
+    cohort: "Korean"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_es
+    protocol: "Mean silence before reply at 5% false cutoffs, Spanish; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 540
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ar
+    protocol: "Mean silence before reply at 5% false cutoffs, Arabic; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 581
+    read_from: html_text
+    cohort: "Arabic"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_pt
+    protocol: "Mean silence before reply at 5% false cutoffs, Portuguese; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 595
+    read_from: html_text
+    cohort: "Portuguese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_nl
+    protocol: "Mean silence before reply at 5% false cutoffs, Dutch; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 596
+    read_from: html_text
+    cohort: "Dutch"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_it
+    protocol: "Mean silence before reply at 5% false cutoffs, Italian; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 612
+    read_from: html_text
+    cohort: "Italian"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_de
+    protocol: "Mean silence before reply at 5% false cutoffs, German; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 612
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_zh
+    protocol: "Mean silence before reply at 5% false cutoffs, Chinese; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 673
+    read_from: html_text
+    cohort: "Chinese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_tr
+    protocol: "Mean silence before reply at 5% false cutoffs, Turkish; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 875
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_id
+    protocol: "Mean silence before reply at 5% false cutoffs, Indonesian; eot-bench v1.1 validation split. ISSEN's own run of LiveKit's harness"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 877
+    read_from: html_text
+    cohort: "Indonesian"
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips. Measured by ISSEN, not by the benchmark's publisher. No Krisp audio used in training"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.9
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.86
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.22
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.8
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset_real_speech
+    protocol: "ROC-AUC on the 300 real-speech clips of ASLP-lab/Easy-Turn-Testset. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.1
+    read_from: html_text
+    cohort: "300 real-speech clips"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages), with agent previous line as context. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.6
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_no_prev_line
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses without the agent's previous line as context. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.3
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_loud_noise
+    protocol: "ROC-AUC on 500 blind human-labeled learner-call pauses under loud noise. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.3
+    read_from: html_text
+    cohort: "Loud noise"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 96.6
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.2
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 94.4
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.2
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.8
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_0ms
+    protocol: "End of turn, ROC-AUC at +0 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.73
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_500ms
+    protocol: "End of turn, ROC-AUC at +500 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.32
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_0ms
+    protocol: "Interruption, ROC-AUC at +0 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 72.89
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_500ms
+    protocol: "Interruption, ROC-AUC at +500 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.86
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard, where the only ISSEN entry is the older v1.0 (85.0%)"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.52
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption
+    protocol: "Interruption, ROC-AUC at +200 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.93
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_0ms
+    protocol: "End of turn, ROC-AUC at +0 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.73
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_500ms
+    protocol: "End of turn, ROC-AUC at +500 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.32
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_0ms
+    protocol: "Interruption, ROC-AUC at +0 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 72.89
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_500ms
+    protocol: "Interruption, ROC-AUC at +500 ms; public dev set (38 conversations), full conversation as context, two channels. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.86
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_0ms
+    protocol: "End of turn, ROC-AUC at +0 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.7
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.5
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_500ms
+    protocol: "End of turn, ROC-AUC at +500 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.3
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption
+    protocol: "Interruption, ROC-AUC at +200 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 87.1
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_interruption_500ms
+    protocol: "Interruption, ROC-AUC at +500 ms; public dev set (38 conversations), two channels; published dev card figure cited by ISSEN. Not comparable with the official hidden-test leaderboard"
+    model: VAP-2
+    organization: KTH Royal Institute of Technology
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.7
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_0ms
+    protocol: "End of turn, ROC-AUC at +0 ms; public dev set (38 conversations), one channel with Silero gate. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 56.57
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn
+    protocol: "End of turn, ROC-AUC at +200 ms; public dev set (38 conversations), one channel with Silero gate. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 84.48
+    read_from: html_text
+  - benchmark_id: sesame_turnbench_v2
+    instrument: sesame_turnbench_v2_dev_end_of_turn_500ms
+    protocol: "End of turn, ROC-AUC at +500 ms; public dev set (38 conversations), one channel with Silero gate. Measured by ISSEN, not by the benchmark's publisher. Not comparable with the official hidden-test leaderboard"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 83.59
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips. Measured by ISSEN, not by the benchmark's publisher. No Krisp audio used in training"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.0
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips. Measured by ISSEN, not by the benchmark's publisher. No Krisp audio used in training"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.0
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips; Sprag reported figure (threshold tuned per Sprag) cited by ISSEN"
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.7
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips; Krisp published figure cited by ISSEN"
+    model: Krisp Turn Prediction v3
+    organization: Krisp
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 94.6
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips; Krisp published figure cited by ISSEN"
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.8
+    read_from: html_text
+  - benchmark_id: krisp_turn_taking_test_v1
+    instrument: krisp_turn_taking_test_v1
+    protocol: "ROC-AUC, audio only, all 2,730 clips; Krisp published figure cited by ISSEN"
+    model: LiveKit Turn Detector
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.7
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_loud_noise
+    protocol: "ROC-AUC on 500 blind human-labeled learner-call pauses under loud noise. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.5
+    read_from: html_text
+    cohort: "Loud noise"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_loud_noise
+    protocol: "ROC-AUC on 500 blind human-labeled learner-call pauses under loud noise. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.8
+    read_from: html_text
+    cohort: "Loud noise"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages), with agent previous line as context. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.3
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 96.6
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.4
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 94.0
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.2
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.0
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages), with agent previous line as context. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.3
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.0
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.9
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.3
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.2
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. First-party evaluation by ISSEN."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.1
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.3
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.2
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.5
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 85.0
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 85.9
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag SPEV
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.1
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 87.2
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.2
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.7
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.1
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 87.5
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 82.1
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.2
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 91.5
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 95.5
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 84.4
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 79.7
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 82.7
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 83.8
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.1
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 90.9
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.8
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 70.3
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 74.2
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 81.5
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.5
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 82.8
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 72.3
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 75.0
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 83.4
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_overall
+    protocol: "Overall ROC-AUC on 500 blind human-labeled learner-call pauses (9 speakers, 5 languages). Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 76.9
+    read_from: html_text
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_en
+    protocol: "English ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 79.3
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_tr
+    protocol: "Turkish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 86.6
+    read_from: html_text
+    cohort: "Turkish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_es
+    protocol: "Spanish ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 75.4
+    read_from: html_text
+    cohort: "Spanish"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_yue
+    protocol: "Cantonese ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 76.6
+    read_from: html_text
+    cohort: "Cantonese"
+  - benchmark_id: issen_learner_calls_500_pauses
+    instrument: issen_learner_calls_500_pauses_de
+    protocol: "German ROC-AUC on ISSEN 500 blind human-labeled learner-call pauses. Evaluated by ISSEN on ISSEN's benchmark."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 76.3
+    read_from: html_text
+    cohort: "German"
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.73
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.93
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.84
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 99.33
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.5
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on; comparison figure reported in ISSEN-EOT v1.3 card."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.0
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 92.32
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_human_clips
+    protocol: "ROC-AUC on the human-recorded clips (5,367); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 89.76
+    read_from: html_text
+  - benchmark_id: pipecat_smart_turn_data_v3_2_test
+    instrument: pipecat_smart_turn_data_v3_2_test_balanced_10887
+    protocol: "ROC-AUC on the 10,887-clip balanced sample that Pipecat reports on; comparison figure reported in ISSEN-EOT v1.3 card."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 88.67
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 97.0
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset_real_speech
+    protocol: "ROC-AUC on the 300 real-speech clips of ASLP-lab/Easy-Turn-Testset. Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.9
+    read_from: html_text
+    cohort: "300 real-speech clips"
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech). Measured by ISSEN, not by the benchmark's publisher."
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.3
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 78.9
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: ultraVAD
+    organization: Fixie.ai
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 98.5
+    read_from: html_text
+  - benchmark_id: easy_turn_testset
+    instrument: easy_turn_testset
+    protocol: "ROC-AUC on all 600 clips (300 real speech); comparison figure reported in ISSEN-EOT v1.3 card."
+    model: p99lab/turn-1
+    organization: p99lab
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 93.2
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (livekit/eot-bench#43, commit 0d70af46)"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: livekit_eot_bench_pr43_2026_12_28
+    reported_at: 2026-12-28
+    value: 597.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (livekit/eot-bench#43, commit 0d70af46)"
+    model: ISSEN-EOT v1.3
+    organization: ISSEN
+    source_id: livekit_eot_bench_pr43_2026_12_28
+    reported_at: 2026-12-28
+    value: 875
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 542
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 521
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1 Cloud
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 810
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 652
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 626
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 998
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1-mini
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 744
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1-mini
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 715
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: LiveKit v1.1-mini
+    organization: LiveKit
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 1124
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ultraVAD
+    organization: Fixie.ai
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 881
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ultraVAD
+    organization: Fixie.ai
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 847
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ultraVAD
+    organization: Fixie.ai
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 1321
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 917
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 881
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: Pipecat SmartTurn v3.2
+    organization: Pipecat
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 1384
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ja
+    protocol: "Mean silence before reply at 5% false cutoffs, Japanese; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 303
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Japanese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_fr
+    protocol: "Mean silence before reply at 5% false cutoffs, French; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 454
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "French"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_hi
+    protocol: "Mean silence before reply at 5% false cutoffs, Hindi; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 577
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Hindi"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ko
+    protocol: "Mean silence before reply at 5% false cutoffs, Korean; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 441
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Korean"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_es
+    protocol: "Mean silence before reply at 5% false cutoffs, Spanish; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 671
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Spanish"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_ar
+    protocol: "Mean silence before reply at 5% false cutoffs, Arabic; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 600
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Arabic"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_pt
+    protocol: "Mean silence before reply at 5% false cutoffs, Portuguese; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 687
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Portuguese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_nl
+    protocol: "Mean silence before reply at 5% false cutoffs, Dutch; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 687
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Dutch"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_it
+    protocol: "Mean silence before reply at 5% false cutoffs, Italian; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 798
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Italian"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_de
+    protocol: "Mean silence before reply at 5% false cutoffs, German; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 692
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "German"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_zh
+    protocol: "Mean silence before reply at 5% false cutoffs, Chinese; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 694
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Chinese"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_tr
+    protocol: "Mean silence before reply at 5% false cutoffs, Turkish; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 788
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Turkish"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_id
+    protocol: "Mean silence before reply at 5% false cutoffs, Indonesian; eot-bench v1.1 validation split. LiveKit publisher run (commit 3694f05)"
+    model: ISSEN-EOT v1.0
+    organization: ISSEN
+    source_id: livekit_eot_bench_3694f05
+    reported_at: 2026-12-27
+    value: 742
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+    cohort: "Indonesian"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. ISSEN's own script"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 651
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. ISSEN's own script"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 632
+    read_from: html_text
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. ISSEN's own script"
+    model: ISSEN-EOT v1.2
+    organization: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 901
+    read_from: html_text
+    cohort: "English"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 14 languages (7,342 turns); eot-bench v1.1 validation split. Sprag's submission (cited by ISSEN)"
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 602
+    read_from: html_text
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_13_non_english
+    protocol: "Mean silence before reply at 5% false cutoffs, average over 13 non-English languages; eot-bench v1.1 validation split. Sprag's submission (cited by ISSEN)"
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 593
+    read_from: html_text
+    cohort: "13 non-English languages"
+  - benchmark_id: livekit_eot_bench
+    instrument: livekit_eot_bench_v1_1_validation_en
+    protocol: "Mean silence before reply at 5% false cutoffs, English; eot-bench v1.1 validation split. Sprag's submission (cited by ISSEN)"
+    model: Sprag Turns
+    organization: Sprag
+    reported_by: ISSEN
+    source_id: issen_eot_v1_3_model_card
+    reported_at: 2026-12-27
+    value: 730
+    read_from: html_text
+    cohort: "English"

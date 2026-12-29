@@ -164,6 +164,7 @@ _INSIDE: tuple[tuple[str, str, str], ...] = (
     ("/trends/", "Trends", "See which research directions are producing new benchmarks"),
     ("/blog/", "Blog", "Read the daily brief: what appeared today and what it means"),
     ("/cli/", "CLI", "Query the whole catalog offline from the command line"),
+    ("/faq/", "FAQ", "Short answers on following, citing, submitting, and using the data"),
     (CITE_PATH, "Cite", "Cite the technical report, or read the publications behind it"),
     (
         MEDIA_PATH,
