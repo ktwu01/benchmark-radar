@@ -865,3 +865,57 @@ def test_gemini_4_neon_card_preserves_its_comparison_table():
     # Agents' Last Exam uses a different metric from the declared one, and the card
     # does not say how its WebExploitBench percentage is computed.
     assert not {row["benchmark_id"] for row in rows} & {"agents_last_exam", "webexploitbench"}
+
+
+def test_gpt_6_3_astra_post_preserves_its_table_and_charts():
+    # Read from the HTML table in OpenAI's GPT-6.3 Astra release post. Costs per
+    # task are a different metric and are not recorded; a dash has no row.
+    expected = {
+        "vals_index": (71.7, 68.6, 70.4, 69.8),
+        "aa_intelligence_index": (64.0, 59.1, 64.8, 61.5),
+        "terminal_bench": (67.3, 65.8, 65.8, 61.2),
+        "frontiercode_aa_2_0": (48.4, 46.9, 48.8, 44.4),
+        "vals_code_migration": (89.6, 80.5, 85.8, 75.8),
+        "harvey_lab": (17.5, 4.2, 7.2, 5.8),
+        "julius_deepfinance": (64.7, 54.8, 62.0, None),
+        "terminal_bench_science": (78.9, 63.3, 74.6, 70.5),
+    }
+    models = ("GPT-6.3 Astra", "Claude Opus 5.5", "Claude Fable 5.2", "Gemini 4 Neon")
+    rows = [
+        row
+        for row in load_scores()["results"]
+        if row["source_id"] == "openai_gpt_6_3_astra_release_post"
+    ]
+    table = {
+        (benchmark_id, model, value)
+        for benchmark_id, values in expected.items()
+        for model, value in zip(models, values, strict=True)
+        if value is not None
+    }
+    # Read from the data of the charts in the same post: the Terminal-Bench 4.1
+    # scores by effort, the medium-effort runs, LVBench and KernelGen 1P.
+    charts = {
+        ("terminal_bench", "GPT-6.3 Astra"): (49.7, 62.4, 65.5, 64.8, 60.6),
+        ("terminal_bench", "GPT-6.2 Astra"): (51.8, 59.1, 61.2, 60.9, 62.4),
+        ("terminal_bench", "Claude Opus 5.5"): (53.0,),
+        ("terminal_bench", "Gemini 4 Neon"): (55.1,),
+        ("aa_intelligence_index", "GPT-6.3 Astra"): (57.2,),
+        ("aa_intelligence_index", "Claude Opus 5.5"): (48.3,),
+        ("aa_intelligence_index", "Gemini 4 Neon"): (54.9,),
+        ("frontiercode_aa_2_0", "GPT-6.3 Astra"): (44.8,),
+        ("frontiercode_aa_2_0", "Claude Opus 5.5"): (33.1,),
+        ("frontiercode_aa_2_0", "Gemini 4 Neon"): (36.9,),
+        ("lvbench", "GPT-6.3 Astra"): (90.6,),
+        ("lvbench", "GPT-6.2 Astra"): (89.5,),
+        ("kernelgen_1p", "GPT-6.3 Astra"): (60.8, 76.5),
+        ("kernelgen_1p", "GPT-6.2 Astra"): (39.0,),
+    }
+    chart = {(*key, value) for key, values in charts.items() for value in values}
+    assert sorted((row["benchmark_id"], row["model"], row["value"]) for row in rows) == sorted(
+        table | chart
+    )
+    for row in rows:
+        assert row["reported_by"] == (None if row["model"].startswith("GPT-") else "OpenAI")
+        assert row["reported_at"] == "2026-12-11"
+    # The internal Data Science eval has no public definition, so it has no rows.
+    assert "internal_data_science_tasks" not in {row["benchmark_id"] for row in rows}

@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "model_count": 1251,
+  "model_count": 1252,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 499
+    "model_reports": 503
   },
-  "multiple_sources": 185,
+  "multiple_sources": 188,
   "organizations": [
     "4Axiom Robotics",
     "AI21 Labs",
@@ -1153,7 +1153,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 12
+        "model_reports": 20
       }
     },
     {
@@ -1470,7 +1470,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 151
+        "model_reports": 162
       }
     },
     {
@@ -2896,6 +2896,17 @@
       }
     },
     {
+      "key": "deepseek-deepseek-v4-1-flash-base",
+      "model": "DeepSeek-V4.1-Flash-Base",
+      "organization": "DeepSeek",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "deepseek-deepseek-v4-flash-0423",
       "model": "DeepSeek-V4-Flash-0423",
       "organization": "DeepSeek",
@@ -2960,7 +2971,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 10
       }
     },
     {
@@ -2971,7 +2982,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 21
+        "model_reports": 27
       }
     },
     {
@@ -3050,7 +3061,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 49
+        "model_reports": 55
       }
     },
     {
@@ -3096,7 +3107,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 1
+        "model_reports": 10
       }
     },
     {
@@ -3866,7 +3877,7 @@
       ],
       "source_counts": {
         "llm_stats": 20,
-        "model_reports": 32
+        "model_reports": 33
       }
     },
     {
@@ -4130,10 +4141,12 @@
       "model": "Gemini 3 Pro",
       "organization": "Google",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 21
+        "llm_stats": 21,
+        "model_reports": 1
       }
     },
     {
@@ -4243,7 +4256,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 28
+        "model_reports": 38
       }
     },
     {
@@ -4631,10 +4644,12 @@
       "model": "Gemma 4 E2B",
       "organization": "Google",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 11
+        "llm_stats": 11,
+        "model_reports": 1
       }
     },
     {
@@ -4664,10 +4679,12 @@
       "model": "Gemma 4 E4B",
       "organization": "Google",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 11
+        "llm_stats": 11,
+        "model_reports": 1
       }
     },
     {
@@ -7572,7 +7589,7 @@
       ],
       "source_counts": {
         "llm_stats": 31,
-        "model_reports": 115
+        "model_reports": 118
       }
     },
     {
@@ -9794,7 +9811,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 12
+        "model_reports": 19
       }
     },
     {
@@ -9838,7 +9855,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 3
+        "model_reports": 22
       }
     },
     {
@@ -11296,7 +11313,7 @@
       ],
       "source_counts": {
         "llm_stats": 38,
-        "model_reports": 50
+        "model_reports": 61
       }
     },
     {
