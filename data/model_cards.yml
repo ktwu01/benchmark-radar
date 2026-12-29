@@ -3839,7 +3839,11 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. It
+      duplicates the existing bfcl benchmark: the one release that reported it,
+      Qwen3.5-397B-A17B, is recorded on qwen3_5_model_card as bfcl with instrument
+      bfcl_v4, so it is not linked a second time; whether it should become an
+      alias of bfcl waits on the version rule (#1698).
 
   - id: big_bench_audio
     name: "Big Bench Audio"
@@ -4306,7 +4310,10 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. The matrix
+      took Kimi K3's mention from the DataLearner tracker, and the registered Kimi
+      K3 card (moonshot_kimi_k3_model_card) does not list it, so no document links
+      it yet (#1698).
 
   - id: deepplanning
     name: "DeepPlanning"
@@ -4476,7 +4483,11 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. Grok 4.5
+      reports it in its model card PDF
+      (https://media.x.ai/v1/website/4p5-5184fdf9.pdf, section 2.11), which the
+      registry does not hold; the registered xai_grok_4_5 entry is the release
+      post, so no document links it yet (#1698).
 
   - id: fd_bench
     name: "FD-bench"
@@ -4897,7 +4908,10 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. The release
+      that reported it is GLM-5.1, but the registered GLM-5.1 card
+      (zai_glm_5_1_model_card, the Hugging Face model card) does not list it, so
+      no document links it yet (#1698).
 
   - id: kernelbenchinternal
     name: "KernelBenchInternal"
@@ -5692,7 +5706,10 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. The release
+      that reported it is GLM-5.2, but the registered GLM-5.2 card
+      (zai_glm_5_2_model_card, the Hugging Face model card) does not list it, so
+      no document links it yet (#1698).
 
   - id: refcoco
     name: "RefCOCO"
@@ -5720,7 +5737,11 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. Grok 4.5
+      reports it in its model card PDF
+      (https://media.x.ai/v1/website/4p5-5184fdf9.pdf, section 5.2), which the
+      registry does not hold; the registered xai_grok_4_5 entry is the release
+      post, so no document links it yet (#1698).
 
   - id: remote_labor_index
     name: "Remote Labor Index"
@@ -10990,6 +11011,10 @@ model_cards:
       - swe_bench_verified
       - swe_bench_pro
       - terminal_bench
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # the post describes the task (predicting how a protein's sequence variations
+      # affect its function) without naming it.
+      - protein_sequence_function
 
   # The headline comparison table in this release is published as an image, so
   # a text-only reading of the page sees only the benchmarks named in prose.
@@ -11041,6 +11066,14 @@ model_cards:
       - exploitbench
       - browsecomp
       - terminal_bench
+      # Re-read 2026-12-27 (#1698): Section 9.1.1.8, SecureBio's external evaluation.
+      # The card prints ReproBAIT 85% for the railfree GPT-5.6 against 82% for
+      # GPT-5.5, but SecureBio ran it and a model-card row cannot name an outside
+      # evaluator (measured_by needs a benchmark leaderboard), so no score is
+      # recorded yet. ABC-Bench is named (a new high on Advanced Screening Evasion)
+      # with no value.
+      - reprobait
+      - abc_bench
 
   - id: openai_gpt_5_6_release
     organization: OpenAI
@@ -11080,6 +11113,9 @@ model_cards:
       - mmmu_pro
       - mmmlu
       - mrcr
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # named in the Frontier Safety table (Machine Learning R&D).
+      - re_bench
 
   - id: google_gemma_4_model_card
     organization: Google
@@ -11104,6 +11140,10 @@ model_cards:
       - omnidocbench
       - mathvision
       - mrcr
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # the Audio section's CoVoST row, scored for the E4B and E2B models (and 12B
+      # Unified, released 2026-06-03 and added to the card later).
+      - covost
 
   - id: qwen3_5_model_card
     organization: Qwen
@@ -11148,6 +11188,22 @@ model_cards:
       - omnidocbench
       - video_mme
       - osworld
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # the card labels three rows AI2D_TEST, SUNRGBD and Nuscene.
+      - deepplanning
+      - nova_63
+      - global_piqa
+      - polymath
+      - we_math
+      - hallusionbench
+      - mmlongbench_doc
+      - ai2d
+      - lingoqa
+      - hypersim
+      - sun_rgb_d
+      - nuscenes
+      - slake
+      - pmc_vqa
 
   - id: deepseek_v4_model_card
     organization: DeepSeek
@@ -11186,6 +11242,19 @@ model_cards:
       - gdpval
       - mcp_atlas
       - tool_decathlon
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # most are rows of the base-model table.
+      - chinese_simpleqa
+      - corpusqa_1m
+      - cmmlu
+      - multiloko
+      - facts_parametric
+      - triviaqa
+      - bbh
+      - cluewsc
+      - bigcodebench
+      - mgsm
+      - cmath
 
   - id: deepseek_v4_technical_report
     organization: DeepSeek
@@ -11219,6 +11288,9 @@ model_cards:
       - mcp_atlas
       - tool_decathlon
       - longbench
+      # Re-read 2026-12-27 (#1698): Table 7 compares the sizes and reasoning modes.
+      - chinese_simpleqa
+      - corpusqa_1m
 
   - id: moonshot_kimi_k3_model_card
     organization: Moonshot AI
@@ -11252,6 +11324,12 @@ model_cards:
       - mmmu_pro
       - mathvision
       - swe_bench_verified
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # DECK-Bench, which the matrix took from a tracker, is not on the card.
+      - researchrubrics
+      - spreadsheetbench_2
+      - saas_bench
+      - corpfin
 
   - id: zai_glm_5_model_card
     organization: Z.ai
@@ -11454,6 +11532,8 @@ model_cards:
       - chartography
       - babyvision
       - zerobench
+      # Re-read 2026-12-27 (#1698): the base model table's BBH row.
+      - bbh
 
   - id: zai_glm_5_3_flash_model_card
     organization: Z.ai
