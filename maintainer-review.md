@@ -124,3 +124,30 @@ download records no human decision.
 - Ask for the counts before and after on the full corpus, such as how many cards
   change tint or rank. A count that moves several times more than the issue
   suggests needs a reason in the description.
+
+## 11. Can the contributor stand behind every line?
+
+Reviewing costs far more than writing now that an agent writes 500 lines in a
+minute. A contributor who cannot explain their change hands that cost to the
+reviewer. These checks follow Datawhale's
+[coding-ethics lesson](https://datawhalechina.github.io/zero-to-sglang/ch/part0/Part0-%E7%BC%96%E7%A0%81%E4%BC%A6%E7%90%86%E4%B8%8E%E5%BC%80%E6%BA%90%E7%B2%BE%E7%A5%9E.html)
+for zero-to-sglang (#871).
+
+- **Ask about one changed function.** Pick any function or rule the diff adds or
+  changes and ask what breaks if it is removed. Request changes when the answer
+  does not match the diff, or when only the agent can answer.
+- **A speed claim needs numbers.** A PR that says it makes a build, a query or a
+  page faster gives the time before and after, the command that measures it, and
+  where the time went (a profile, or the step that dominates). "Faster" without
+  these is not reviewed. Measure the part you change first: speeding up a step
+  that takes 3% of the time saves at most 3%.
+- **A reply answers with evidence, not length.** In review threads, ask for the
+  number, the command, or the commit that settles the point. A long reply that
+  restates the comment and thanks the reviewer, without them, gets the same
+  question again. A good reply reads like "Tried it: with the cache on, the
+  build drops from X s to Y s (`time benchmark-radar normalize-catalog`, before
+  and after)."
+- **A design change is agreed first.** A new dependency, a new abstraction, a
+  changed default, or a new data source needs a maintainer's agreement on the
+  issue before the PR. Without it, request changes and move the question to the
+  issue.
