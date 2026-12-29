@@ -23,8 +23,8 @@ from benchmark_radar.leaderboard_snapshots import load_snapshots
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPORT = ROOT / "data/leaderboard_snapshots/huggingface_hub_stats/datasets.json"
-CSV = ROOT / "data/leaderboard_snapshots/huggingface_hub_stats_datasets_2026-12-28.csv"
-SNAPSHOT_ID = "huggingface_hub_stats_2026-12-28"
+CSV = ROOT / "data/leaderboard_snapshots/huggingface_hub_stats_datasets_2026-12-29.csv"
+SNAPSHOT_ID = "huggingface_hub_stats_2026-12-29"
 REVISION = "6fb8ff20e2ebf3a96fc291f88c7e9b00de1d3c38"
 
 
@@ -80,7 +80,7 @@ def test_the_screen_keeps_every_candidate_with_its_evidence():
     kinds = {item["evidence"] for item in export["datasets"]}
     assert kinds <= set(exporter.EVIDENCE)
     # Candidates the catalog does not import yet stay inspectable here.
-    assert {"name", "card_statement", "suite"} <= kinds
+    assert {"name", "card_statement", "suite", "run_output"} <= kinds
     assert set(export["evidence"]) == set(exporter.EVIDENCE)
 
 
@@ -122,17 +122,33 @@ def test_no_record_carries_card_text_or_a_paper_link():
         ("a/flood-set", [], "This dataset is a benchmark for flood mapping.", "card_statement"),
         ("a/my-workbench", [], "", None),
         ("a/cats", [], "Pictures of cats.", None),
-        # One model's run on a benchmark, not the benchmark.
+        # One model's run on a benchmark is kept, flagged, not dropped.
         (
             "DCAgent2/swebench_verified_random_100_folders_Qwen3_32B_20260501_175857",
             [],
             "",
-            None,
+            "run_output",
         ),
-        ("Ayush-Singh/RM-Bench-chat-Meta-Llama-3-8B-Instruct-yesno", [], "", None),
-        ("DCAgent2/DCAgent2_swebench-verified-random-100-folders_nl2bash_Q0bd72d6c", [], "", None),
+        ("Ayush-Singh/RM-Bench-chat-Meta-Llama-3-8B-Instruct-yesno", [], "", "run_output"),
+        (
+            "DCAgent2/DCAgent2_swebench-verified-random-100-folders_nl2bash_Q0bd72d6c",
+            [],
+            "",
+            "run_output",
+        ),
+        ("a/SomeBench-results", [], "", "run_output"),
+        # Without a sign of a benchmark, a run is not a candidate at all.
         ("a/MMLU-results", [], "", None),
         ("a/x", ["eval-run"], "", None),
+        # Generation benchmarks are benchmarks (Codex on #1871).
+        ("Rapidata/Face_Generation_Benchmark", [], "", "name"),
+        ("Rapidata/Face_Generation_Benchmark", ["evaluation-dataset"], "", "evaluation_tag"),
+        (
+            "a/judged",
+            [],
+            "Human responses for evaluating 12 image-generation models. A benchmark for faces.",
+            "card_statement",
+        ),
         # A benchmark tag is the authors' own word and outranks a run-like name.
         ("a/livecodebench-qwen2-7b", ["benchmark"], "", "benchmark_tag"),
     ],

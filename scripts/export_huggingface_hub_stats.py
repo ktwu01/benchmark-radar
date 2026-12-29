@@ -74,6 +74,10 @@ EVIDENCE = {
     "suite": "a repository of an evaluation suite's own organization (MTEB, BEIR)",
     "name": "the repository name says bench, benchmark or 评测",
     "card_statement": "the opening of the card says it is a benchmark or evaluation set",
+    "run_output": (
+        "a name or card sign above, but the name, tags or card mark one model's run, "
+        "its outputs or training data; kept here to inspect, not imported"
+    ),
 }
 EVALUATION_TAGS = {
     "evaluation-dataset",
@@ -102,12 +106,12 @@ OUTPUT_OWNERS = {
     "open-llm-leaderboard-details",
 }
 OUTPUT_WORDS = re.compile(
-    r"(?:^| )(?:results?|predictions?|outputs?|responses?|generations?|completions?|"
+    r"(?:^| )(?:results?|predictions?|outputs?|"
     r"traces?|trajectories|rollouts?|submissions?|logs?|runs?|scores|checkpoints?|"
     r"ckpt\d*|epoch\d*|step\d+|sft|dpo|train|training|pretrain|distill(?:ed|ation)?)(?: |$)"
 )
 OUTPUT_OPENING = re.compile(
-    r"^.{0,100}?(?:(?:results|predictions|outputs|responses|traces|trajectories|"
+    r"^.{0,100}?(?:(?:results|predictions|outputs|traces|trajectories|"
     r"submissions|scores) (?:of|for|from|on)|(?:training|fine tuning|pretraining) "
     r"(?:data|dataset|corpus)|(?:dataset|data|corpus) (?:used )?for (?:training|fine tuning))"
 )
@@ -157,7 +161,13 @@ def opening(description: str, length: int = 350) -> str:
 
 
 def evidence(dataset_id: str, tags: list[str], description: str) -> str | None:
-    """The strongest visible sign that a dataset is an evaluation set, or None."""
+    """The strongest visible sign that a dataset is an evaluation set, or None.
+
+    A tag is the authors' own word, so it decides before anything else. A sign
+    read from the name or the card is overruled by a sign that the repository
+    is one model's run, its outputs or training data; such a dataset is kept
+    as ``run_output`` rather than dropped, so the call can be checked.
+    """
     owner, _, repo = dataset_id.partition("/")
     owner, name = owner.lower(), words(repo)
     tagset = {str(tag).lower() for tag in tags}
@@ -167,7 +177,17 @@ def evidence(dataset_id: str, tags: list[str], description: str) -> str | None:
         return "eval_yaml"
     if tagset & {"benchmark", "benchmarks"}:
         return "benchmark_tag"
+    if tagset & EVALUATION_TAGS:
+        return "evaluation_tag"
     start = opening(description)
+    if owner in SUITE_OWNERS:
+        found = "suite"
+    elif BENCH_NAME.search(name) and not NOT_BENCHMARK_NAME.search(name):
+        found = "name"
+    elif CARD_STATEMENT.search(start):
+        found = "card_statement"
+    else:
+        return None
     if (
         tagset & OUTPUT_TAGS
         or owner in OUTPUT_OWNERS
@@ -175,16 +195,8 @@ def evidence(dataset_id: str, tags: list[str], description: str) -> str | None:
         or run_name(name)
         or OUTPUT_OPENING.search(start)
     ):
-        return None
-    if tagset & EVALUATION_TAGS:
-        return "evaluation_tag"
-    if owner in SUITE_OWNERS:
-        return "suite"
-    if BENCH_NAME.search(name) and not NOT_BENCHMARK_NAME.search(name):
-        return "name"
-    if CARD_STATEMENT.search(start):
-        return "card_statement"
-    return None
+        return "run_output"
+    return found
 
 
 def tag_values(tags: list[str], prefix: str) -> list[str]:

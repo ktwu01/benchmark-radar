@@ -6469,6 +6469,7 @@ benchmarks:
   huggingface-hub-stats:LukeLing/CAIT: cait
   huggingface-hub-stats:LumenSyntax/instrument-trap-benchmark: instrument-trap-benchmark
   huggingface-hub-stats:Lumina-ERP/erpbench-distribution: erpbench-distribution
+  huggingface-hub-stats:Lumonopolis/topocontour-bench: topocontour-bench
   huggingface-hub-stats:Lumos-Jiateng/LMBuild: lmbuild
   huggingface-hub-stats:Lunahera/genimagepp: genimagepp
   huggingface-hub-stats:Luni/laya-jev-benchmark: laya-jev-benchmark
@@ -6606,6 +6607,7 @@ benchmarks:
   huggingface-hub-stats:Mana29/SakuraQA_dataset: sakuraqa-dataset
   huggingface-hub-stats:ManavMunjal/MortarBench: mortarbench-2
   huggingface-hub-stats:MangaTranslate/manga-ocr-bench: manga-ocr-bench
+  huggingface-hub-stats:ManhHoDinh/chunking-benchmark-v1: chunking-benchmark-v1
   huggingface-hub-stats:ManhHoDinh/titlegen-benchmark-luna: titlegen-benchmark-luna
   huggingface-hub-stats:Maniekang/dgx-spark-qwen4-35b-basalt-bench: dgx-spark-qwen4-35b-basalt-bench
   huggingface-hub-stats:Maniekang/dgx-spark-qwen4-35b-vllm-vs-basalt: dgx-spark-qwen4-35b-vllm-vs-basalt
@@ -7946,6 +7948,10 @@ benchmarks:
   huggingface-hub-stats:RegalFire/Windway-False-Completion-Cases-v0.1: windway-false-completion-cases-v0-1
   huggingface-hub-stats:Regimes/GACC-Bench: gacc-bench
   huggingface-hub-stats:Rehan2424/hinglish-toolbench: hinglish-toolbench
+  huggingface-hub-stats:Remmap/ai-agent-mcp-ecosystem-benchmark: ai-agent-mcp-ecosystem-benchmark
+  huggingface-hub-stats:Remmap/ai-security-crosswalk-drift: ai-security-crosswalk-drift
+  huggingface-hub-stats:Remmap/mcp-registry-metadata-benchmark: mcp-registry-metadata-benchmark
+  huggingface-hub-stats:Remmap/regulatory-citation-drift: regulatory-citation-drift
   huggingface-hub-stats:Renad10/Absher-Benchmark: absher-benchmark
   huggingface-hub-stats:Rendra8631/deepsearchqa: deepsearchqa-5
   huggingface-hub-stats:Rendy45/VIBE: vibe-5
@@ -8951,6 +8957,8 @@ benchmarks:
   huggingface-hub-stats:TrustUIQA/TrustUIQA: trustuiqa
   huggingface-hub-stats:Trustablelabs/ai-visibility-index: ai-visibility-index
   huggingface-hub-stats:Trustworthy-Information-Access/SpecUBench: specubench
+  huggingface-hub-stats:TryDotAtwo/gpu-lm-results: gpu-lm-results
+  huggingface-hub-stats:TryDotAtwo/snn-gpu-results: snn-gpu-results
   huggingface-hub-stats:Tsengel-mn/mongolian-grammar-bench: mongolian-grammar-bench
   huggingface-hub-stats:Tsuki0512/AVC-Benchmark: avc-benchmark
   huggingface-hub-stats:TuStaysHome/securecoder-benchmark-results: securecoder-benchmark-results
@@ -10131,6 +10139,7 @@ benchmarks:
   huggingface-hub-stats:ansarbuilds/SiriusBench: siriusbench
   huggingface-hub-stats:ant-intl/MPB_Missing-Premise-Benchmark: mpb-missing-premise-benchmark
   huggingface-hub-stats:antares-scorpiii/elite-classical-move-predictions: elite-classical-move-predictions
+  huggingface-hub-stats:antdigital-ai/ZeroToN: zeroton
   huggingface-hub-stats:antgroup/HumanSense_Benchmark: humansense-benchmark-2
   huggingface-hub-stats:anthonyboisbouvier-paris/agent-clash-multi-judge-eval: agent-clash-multi-judge-eval
   huggingface-hub-stats:antins-labs/VisSearch-Bench-v1: vissearch-bench-v1
@@ -11500,6 +11509,7 @@ benchmarks:
   huggingface-hub-stats:ecloudtech/TurkMorfBench: turkmorfbench
   huggingface-hub-stats:ecnu-icalk/SkillGym: skillgym
   huggingface-hub-stats:ecodrive-faultbench-anon/ecodrive-faultbench: ecodrive-faultbench
+  huggingface-hub-stats:ecomsupa/ecomsupa-global-ecommerce-benchmark-2026-2027: ecomsupa-global-ecommerce-benchmark-2026-2027
   huggingface-hub-stats:eda-bench-neurips-2026/eda-bench-provenance: eda-bench-provenance
   huggingface-hub-stats:eda-bench-neurips-2026/eda-bench-tasks: eda-bench-tasks
   huggingface-hub-stats:edeneldith/xor-activation-zoo: xor-activation-zoo
@@ -14366,6 +14376,7 @@ benchmarks:
   huggingface-hub-stats:nutrientdocs/chart-parsing-benchmark: chart-parsing-benchmark
   huggingface-hub-stats:nutrientdocs/doc-split-benchmark: doc-split-benchmark
   huggingface-hub-stats:nutrientdocs/openpss-mirror: openpss-mirror
+  huggingface-hub-stats:nutrientdocs/vernierbench: vernierbench
   huggingface-hub-stats:nutrientdocs/wholedoc-bench-sample: wholedoc-bench-sample
   huggingface-hub-stats:nvidia/GeneAnnotationBench: geneannotationbench
   huggingface-hub-stats:nvidia/MMOU: mmou-2
@@ -14564,7 +14575,12 @@ benchmarks:
   huggingface-hub-stats:openbmb/DensingLaw-ScalingBench: densinglaw-scalingbench
   huggingface-hub-stats:openbmb/JevOCRBench: jevocrbench
   huggingface-hub-stats:openbmb/Trident-Eval: trident-eval
+  huggingface-hub-stats:opencerebral/ARC-C-Braille: arc-c-braille
+  huggingface-hub-stats:opencerebral/ARC-E-Braille: arc-e-braille
+  huggingface-hub-stats:opencerebral/BrailleBench: braillebench-2
+  huggingface-hub-stats:opencerebral/BrailleSwag: brailleswag
   huggingface-hub-stats:opencerebral/MESA: mesa
+  huggingface-hub-stats:opencerebral/PIQA-Braille: piqa-braille
   huggingface-hub-stats:opencompass/CodeCompass: codecompass
   huggingface-hub-stats:opencompass/TextEdit: textedit
   huggingface-hub-stats:openenvforge/3ambench: 3ambench
@@ -14950,6 +14966,7 @@ benchmarks:
   huggingface-hub-stats:privateaipricing/private-ai-cost-benchmarks-2026: private-ai-cost-benchmarks-2026
   huggingface-hub-stats:priyaganesh2050/rotten-tomatoes-sentiment: rotten-tomatoes-sentiment
   huggingface-hub-stats:priyamthakar55/admet-temporal-conformal-fm: admet-temporal-conformal-fm
+  huggingface-hub-stats:priyanshuchawda/reasoning_ai_train: reasoning-ai-train
   huggingface-hub-stats:prlq/hri-results: hri-results
   huggingface-hub-stats:prnshv/ORANBench: oranbench
   huggingface-hub-stats:prnshv/srsRANBench: srsranbench
@@ -15657,6 +15674,7 @@ benchmarks:
   huggingface-hub-stats:shardiolabs/bench-results: bench-results
   huggingface-hub-stats:shariabench-review/shariah-bench: shariah-bench
   huggingface-hub-stats:sharkiefff/RBAC-Text2SQL-Benchmark: rbac-text2sql-benchmark
+  huggingface-hub-stats:sharpish-research/DEFER: defer-2
   huggingface-hub-stats:sharryXR/asil-benchmark: asil-benchmark
   huggingface-hub-stats:shash42/decision-assistants: decision-assistants
   huggingface-hub-stats:shashwatai/win11-gui-grounding-qwen35-bench: win11-gui-grounding-qwen35-bench
