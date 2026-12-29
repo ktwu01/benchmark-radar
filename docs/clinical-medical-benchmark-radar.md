@@ -5,8 +5,9 @@ established clinical and medical AI benchmarks in Benchmark Radar, says which on
 were already here, and which ones this backfill added.
 
 The surprising part: before this backfill, the hand-curated registry held only five
-`health` records, and well-known sets such as MedMCQA and PubMedQA were not in the
-catalog under any source.
+`health` records. Of the 44 added here, 14 were already in the catalog under another
+source, MedMCQA and PubMedQA among them, but had no registry id for a model card to
+cite. The other 30 had no record with a matching name in any source.
 
 ## Use the radar
 
@@ -27,8 +28,8 @@ were added.
 ## Coverage
 
 The `added` and `curated` entries were checked against their primary source, 35 on
-2026-12-19 and 15 on 2026-12-26. Matching to existing records used exact normalized
-names only; no fuzzy merge was used. Status is one of:
+2026-12-19 and 15 on 2026-12-26. Names and aliases were matched
+against every catalog source after removing case and punctuation; no fuzzy merge was used. Status is one of:
 
 - `added`: new `health` record in `data/model_cards.yml`. Where the benchmark was
   already in the catalog under another source, that key is shown too. Both records
@@ -40,11 +41,11 @@ names only; no fuzzy merge was used. Status is one of:
 
 | Benchmark | Registry id or catalog key | Status | Source |
 | --- | --- | --- | --- |
-| MedMCQA | `medmcqa` | added | [Paper](https://arxiv.org/abs/2203.14371) |
-| PubMedQA | `pubmedqa` | added | [Paper](https://arxiv.org/abs/1909.06146) |
+| MedMCQA | `medmcqa` (also `evalscope:med_mcqa`) | added | [Paper](https://arxiv.org/abs/2203.14371) |
+| PubMedQA | `pubmedqa` (also `evalscope:pubmedqa`) | added | [Paper](https://arxiv.org/abs/1909.06146) |
 | MultiMedQA | `multimedqa` | added | [Paper](https://arxiv.org/abs/2212.13138) |
 | AgentClinic | `agentclinic` | added | [Paper](https://arxiv.org/abs/2405.07960) |
-| MedAgentBench | `medagentbench` | added | [Paper](https://arxiv.org/abs/2501.14654) |
+| MedAgentBench | `medagentbench` (also `harbor-hub:stanford/medagentbench`) | added | [Paper](https://arxiv.org/abs/2501.14654) |
 | MedHELM | `medhelm` | added | [Paper](https://arxiv.org/abs/2505.23802) |
 | EHRSHOT | `ehrshot` | added | [Paper](https://arxiv.org/abs/2307.02028) |
 | emrQA | `emrqa` | added | [Paper](https://arxiv.org/abs/1809.00732) |
@@ -62,8 +63,8 @@ names only; no fuzzy merge was used. Status is one of:
 | Med-HALT | `med_halt` | added | [Paper](https://arxiv.org/abs/2307.15343) |
 | Medbullets | `medbullets` | added | [Dataset](https://github.com/HanjieChen/ChallengeClinicalQA/tree/main/medbullets)<br>[Paper](https://arxiv.org/abs/2402.18060) |
 | JAMA Clinical Challenge | `jama_clinical_challenge` | added | [Website](https://jamanetwork.com/collections/44038/clinical-challenge)<br>[Paper](https://arxiv.org/abs/2402.18060) |
-| MedS-Bench | `meds_bench` | added | [Paper](https://arxiv.org/abs/2408.12547) |
-| MMedBench | `mmedbench` | added | [Paper](https://arxiv.org/abs/2402.13963) |
+| MedS-Bench | `meds_bench` (also `huggingface-bench:Henrychur/MedS-Bench`) | added | [Paper](https://arxiv.org/abs/2408.12547) |
+| MMedBench | `mmedbench` (also `huggingface-bench:Henrychur/MMedBench`) | added | [Paper](https://arxiv.org/abs/2402.13963) |
 | CMExam | `cmexam` | added | [Paper](https://arxiv.org/abs/2306.03030) |
 | MedR-Bench | `medr_bench` | added | [Paper](https://arxiv.org/abs/2503.04691) |
 | DiagnosisArena | `diagnosisarena` | added | [Paper](https://arxiv.org/abs/2505.14107) |
@@ -93,7 +94,7 @@ names only; no fuzzy merge was used. Status is one of:
 | MedSafetyBench | `medsafetybench` (also `opencompass:1331`) | added | [Paper](https://arxiv.org/abs/2403.03744) |
 | MedHallu | `medhallu` (also `opencompass:1548`) | added | [Paper](https://arxiv.org/abs/2502.14302) |
 | CMB | `cmb` (also `opencompass:1137`) | added | [Paper](https://arxiv.org/abs/2308.08833) |
-| GMAI-MMBench | `gmai_mmbench` (also `opencompass:1927`) | added | [Paper](https://arxiv.org/abs/2408.03361) |
+| GMAI-MMBench | `gmai_mmbench` (also `huggingface-bench:OpenGVLab/GMAI-MMBench`, `opencompass:1927`) | added | [Paper](https://arxiv.org/abs/2408.03361) |
 
 ## Maintenance
 
