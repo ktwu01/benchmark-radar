@@ -159,6 +159,21 @@ def test_a_record_the_export_misses_keeps_its_own_hub_downloads():
     assert assign_library_signals([hub_record("k", True)], None) == {}
 
 
+def test_a_hub_screen_record_keeps_its_own_hub_downloads():
+    # #1849: the tagged datasets of the Hub screen carry the same Hub facts.
+    record = {
+        "key": "huggingface-hub-stats:openai/gsm8k",
+        "source": "huggingface_hub_stats",
+        "source_metadata": {
+            "huggingface_hub_stats": {"downloads": 1987096, "crawled_at": "2026-12-28T23:43:43Z"}
+        },
+    }
+    signals = assign_library_signals([record], None)["huggingface-hub-stats:openai/gsm8k"]
+    assert signals["hf_dataset_downloads"] == 1987096
+    assert signals["as_of"] == "2026-12-28"
+    assert signals["join"] == "source_metadata"
+
+
 def test_an_export_signal_wins_over_the_records_own_observation():
     record = hub_record(
         "claire-radar:1",

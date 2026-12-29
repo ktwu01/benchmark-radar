@@ -89,9 +89,18 @@ def _signals(entry: dict[str, Any], record_id: str, join: str, observed_on: str)
     }
 
 
+HUB_SOURCES = ("huggingface_bench", "huggingface_hub_stats")
+
+
 def source_signals(record: dict[str, Any]) -> dict[str, Any] | None:
-    """The record's own Hub downloads observation, shaped like an export signal."""
-    hub = (record.get("source_metadata") or {}).get("huggingface_bench") or {}
+    """The record's own Hub downloads observation, shaped like an export signal.
+
+    Both Hub sources keep the Hub's downloads and the crawl time in their
+    metadata: the popular "bench" datasets (#1806) and the tagged datasets of
+    the Hub screen (#1849).
+    """
+    metadata = record.get("source_metadata") or {}
+    hub = next((metadata[name] for name in HUB_SOURCES if isinstance(metadata.get(name), dict)), {})
     downloads, crawled_at = hub.get("downloads"), str(hub.get("crawled_at") or "")[:10]
     # bool is an int in Python, so a stray true is no count.
     if isinstance(downloads, bool) or not isinstance(downloads, int) or not crawled_at:
