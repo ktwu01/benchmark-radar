@@ -10711,8 +10711,9 @@ benchmarks:
       runs with the author's batched and rechecked local runs, which the report
       says cannot isolate the model, so a result needs its board set and
       procedure. MIT-licensed. Recorded scores are the author's own runs on all
-      67 boards of the 2026-12-28 set: boards solved out of 67, one board at a
-      time after retries in smaller groups or with higher output caps.
+      67 boards of the 2026-12-28 set: boards solved out of 67, run in groups of
+      one to eight boards, with incomplete answers retried one board at a time
+      or with a higher output cap.
 
 model_cards:
   - id: openai_gpt_5_system_card
