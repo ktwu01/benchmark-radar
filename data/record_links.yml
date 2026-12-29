@@ -5,6 +5,8 @@
 #
 # - links: shown under their labels. A record's own artifact_urls also decide
 #   which records are the same work, so these are never added to them.
+# - title and title_was: the corrected title, and the exact title it replaces,
+#   applied the same way as summary and summary_was below.
 # - summary and summary_was: the corrected description, and the exact text it
 #   replaces. It applies only while a sighting still carries summary_was, so a
 #   new description from the source is never hidden.
@@ -222,3 +224,54 @@ records:
         url: https://agentvigilo.com/docs/guides/getting-started
     licenses: *agent_vigilo_licenses
     licenses_source: https://github.com/agent-vigilo/vigilo/blob/19f8a2389ed32680761623351d0f6bf7a61c5716/README.md#license
+  # The Hugging Face daily paper page still carries the first arXiv version's
+  # title and abstract. The author gave the current title and abstract in the
+  # issue; the abstract is copied as given there.
+  - source: Hugging Face Papers
+    source_id: "2610.33005"
+    requested_by: "The author, Guanchu Wang (GitHub user guanchuwang), in the issue"
+    issue: 1843
+    title_was: "OpenESM: Energy-Steered Models Are Scalable Foundation Learners"
+    title: "OpenEBFM: Energy-based Foundation Models Are Scalable Architectures"
+    summary_was: >-
+      Energy-based models have shown promising properties for domain-specific
+      tasks but remain challenging in modeling general-purpose scenarios. To
+      bridge this gap, we design energy-steered models (ESMs) for foundational
+      language modeling. ESMs integrate energy steering and token generation
+      within a single architecture to leverage the energy-guided search to
+      refine token generation. Specifically, ESMs first optimize a latent state
+      over the energy landscape, then leverages the refined latent state for
+      token generation. By performing such energy-guided pre-training on
+      large-scale corpora, ESMs learn generally effective energy landscape where
+      favorable tokens correspond to lower energy values. To explore the scaling
+      behavior of ESMs, we pre-train ESMs on three large-scale corpora, then
+      evaluate across 26 downstream tasks spanning a broad range of domains. Our
+      results demonstrate that ESMs have promising scaling behaviors with
+      increasing model size and training data, and outperform GPTs on most
+      downstream tasks. These findings highlight ESMs as a promising
+      architecture for large-scale pre-training and general purpose problem
+      solving. We fully release the model weights and training infrastructure
+      to enable the community to completely reproduce and extend our results.
+      GitHub: https://github.com/datamllab/openesm HuggingFace:
+      https://huggingface.co/collections/guan-wang/openesm
+    summary: >-
+      Energy-based models have shown promising properties for domain-specific
+      tasks but remain challenging in modeling general-purpose scenarios. To
+      bridge this gap, we design energy-steered models (ESMs) for foundational
+      language modeling. ESMs integrate energy steering and token generation
+      within a single architecture to leverage the energy-guided search to
+      refine token generation. Specifically, ESMs first optimize a latent state
+      over the energy landscape, then leverage the refined latent state for
+      token generation. By performing such energy-guided pre-training on
+      large-scale corpora, ESMs learn generally effective energy landscapes
+      where favorable tokens correspond to lower energy values. To explore the
+      scaling behavior of ESMs, we pre-train ESMs on three large-scale corpora,
+      then evaluate across 26 downstream tasks spanning a broad range of
+      domains. Our results demonstrate that ESMs have promising scaling
+      behaviors with increasing model size and training data, and outperform
+      GPTs on most downstream tasks. These findings highlight ESMs as a
+      promising architecture for large-scale pre-training and general-purpose
+      problem solving. We fully release the model weights and training
+      infrastructure to enable the community to completely reproduce and extend
+      our results. GitHub: https://github.com/datamllab/openebfm HuggingFace:
+      https://huggingface.co/collections/guan-wang/openebfm
