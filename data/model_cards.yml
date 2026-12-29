@@ -642,6 +642,15 @@ source_documents:
     published: 2026-12-28
     retrieved_at: 2026-12-28
 
+  - id: limbo_e1_publisher_results
+    name: "LIMBO (E1, Table 3, p. 9)"
+    publisher: "Jiapeng Li (Microsoft)"
+    document_type: benchmark_leaderboard
+    published: 2026-09-24
+    url: https://arxiv.org/pdf/2609.29095v1
+    retrieved_at: 2026-12-28
+    benchmarks: [limbo]
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -10631,6 +10640,28 @@ benchmarks:
       the agent's previous line is supplied as context.
 
 
+
+  - id: limbo
+    name: LIMBO
+    domain: agent
+    url: https://arxiv.org/abs/2609.29095v1
+    caveat: >-
+      A timed-out write may already have taken effect. E1 counts exactly-once success across all
+      faulted episodes. The duplicate rates use a smaller denominator. GPT-4.1 covered 87% of
+      its planned E1 design.
+    released: 2026-09-24
+    creator: "Jiapeng Li (Microsoft)"
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: MIT
+      data_license: CC-BY-4.0
+      data_located: found
+      evidence:
+        - https://github.com/jaxblack/limbo-bench/blob/2db09fba22a0572a70639162a808906409f612a8/LICENSE
+        - https://github.com/jaxblack/limbo-bench/blob/2db09fba22a0572a70639162a808906409f612a8/README.md
+        - https://github.com/jaxblack/limbo-bench/blob/2db09fba22a0572a70639162a808906409f612a8/DATA_LICENSE
+        - https://github.com/jaxblack/limbo-bench/releases/tag/v1.0
 
 model_cards:
   - id: openai_gpt_5_system_card

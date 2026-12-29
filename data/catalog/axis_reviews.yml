@@ -1151,6 +1151,9 @@ axes:
   "model-reports:sorry_bench":  # SORRY-Bench
     {subject: general,
      basis: "The description covers harmful requests from many fields."}
+  "model-reports:limbo":
+    {subject: general, skill: tool_use, modality: text, interaction: agentic, goal: reliability,
+     basis: "LIMBO E1, Sections 3–6 and Table 3. Agents recover from ambiguous tool failures. A ledger checks the final effects of their writes."}
 
 subject:
   # Harbor Hub publishes no labels. These subjects come from the entry's
