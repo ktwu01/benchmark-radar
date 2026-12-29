@@ -12842,11 +12842,10 @@ model_cards:
     model: "GPT-6.1 Sol"
     release_id: jw_openai_gpt_6_1_sol
     document_type: release_post
-    published: 2026-09-29
     url: "https://openai.com/index/introducing-gpt-6-1-sol/"
     retrieved_at: 2026-12-28
-    # Read 2026-12-28 (#1698): what the post's text and default charts name. Undated on the
-    # page; dated by the model's release.
+    # Read 2026-12-28 (#1698): what the post's text and default charts name. The page carries
+    # no date, so no published date is recorded; the model's release date is not the post's.
     benchmarks: [deepswe, automationbench, osworld, terminal_bench_science]
 
   - id: jw_reflection_ai_beam
@@ -13101,12 +13100,12 @@ model_cards:
     model: "GPT-6.1 Terra"
     release_id: jw_openai_gpt_6_1_terra
     document_type: system_card
-    published: 2026-10-26
     url: "https://deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf"
     retrieved_at: 2026-12-27
     # Read 2026-12-27 (#1698): the Addendum to the GPT-6 Astra System Card for GPT-6.1 Terra;
     # kept here only where it reports a result (SecureBio VCT as Multimodal Troubleshooting
-    # Virology; CoT-Control as CoT Controllability). Undated; dated by the model's release.
+    # Virology; CoT-Control as CoT Controllability). The PDF carries no date, so no published
+    # date is recorded; the model's release date is not the document's.
     benchmarks: [healthbench_professional, healthbench, mentalhealthbench, securebio_vct, aav_capsid_packaging_prediction, exploitbench, sec_bench_pro, sandbox_bench, internal_research_debugging_evaluation, kernelgen_1p, cot_control, exploitgym]
 
   - id: jw_google_gemini_4_carbon
