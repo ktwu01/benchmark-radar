@@ -5481,15 +5481,6 @@ benchmarks:
       Agents. The arXiv v1 date was read from the arXiv API.'
     released: '2023-07-25'
     source_url: https://arxiv.org/abs/2307.13854
-  model-reports:websitebench:
-    basis: paper_first_version
-    name: WebsiteBench
-    note: 'First version of the introducing paper: WebsiteBench: Can AI Agents Rebuild Websites Through
-      Browser Exploration?, linked from website-bench.com. The arXiv v1 date was read from the arXiv API.
-      The site and repository state no release date. The record holds a leaderboard entry dated 2026-10-17,
-      so the benchmark was public before the paper.'
-    released: '2026-12-23'
-    source_url: https://arxiv.org/abs/2612.39766
   model-reports:webvoyager:
     basis: paper_first_version
     name: WebVoyager
