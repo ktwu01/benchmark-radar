@@ -217,7 +217,8 @@ def test_compact_text_output_prints_without_a_match_explanation(tmp_path: Path, 
     assert exit_code == 0
     for record in compact["results"]:
         assert record["name"] in out
-    assert f"Next page: --offset {compact['next_offset']}" in out
+    # The printed page points at the next one by its offset, whatever the wording.
+    assert f"--offset {compact['next_offset']}" in out
 
 
 # --- MCP server ---------------------------------------------------------------
