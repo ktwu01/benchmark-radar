@@ -69,6 +69,7 @@ from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_ent
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_showcase import write_showcase
 from .site_standalone import write_standalone_pages
+from .site_start import write_start
 from .site_talks import write_talks
 from .sources import github_release_title
 from .topic_radar import write_direction_feeds
@@ -2313,6 +2314,9 @@ def rebuild_dashboard(
             days=value.get("snapshot_count") or None,
         )
         page_entries.extend((path, site_updated) for path in faq["paths"])
+        # /start/ walks a first visit through the views (#498).
+        start = write_start(sitemap_output.parent)
+        page_entries.extend((path, site_updated) for path in start["paths"])
         # /guides/swe/ and /logos.html are hand-written, but wear the shared
         # chrome like every other page (#1540), so they are written here too.
         write_standalone_pages(sitemap_output.parent)
