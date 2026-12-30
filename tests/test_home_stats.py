@@ -6,9 +6,12 @@ import json
 import re
 from pathlib import Path
 
-from benchmark_radar.snapshots import catalog_record_count, dashboard_bootstrap, home_stats
+from benchmark_radar.snapshots import catalog_counts, dashboard_bootstrap, home_stats
 
 DASHBOARD = Path("site/index.html")
+
+
+CATALOG = {"records": 6050, "scores": 16531, "scored_records": 978}
 
 
 def _dashboard() -> dict:
@@ -24,7 +27,7 @@ def _dashboard() -> dict:
 def test_the_bootstrap_carries_the_whole_corpus_counts():
     # The bootstrap drops every observation but the latest day's, so the
     # record count has to be taken before that, from the full corpus.
-    boot = dashboard_bootstrap(_dashboard(), catalog_count=6050)
+    boot = dashboard_bootstrap(_dashboard(), catalog=CATALOG)
     assert "observations" not in boot["corpus"]
     assert boot["home_stats"] == {
         "catalog_benchmarks": 6050,
@@ -32,31 +35,39 @@ def test_the_bootstrap_carries_the_whole_corpus_counts():
         "days": 145,
         "model_cards": 121,
         "labs": 18,
-        "scores": 2893,
-        "scored_benchmarks": 152,
+        "scores": 16531,
+        "scored_benchmarks": 978,
     }
 
 
+def test_the_score_totals_are_the_catalogs_not_the_model_card_progression():
+    # The progression holds only model-card scores; the catalog also holds
+    # every registry and leaderboard score, each with its cited document.
+    stats = home_stats(_dashboard(), CATALOG)
+    assert (stats["scores"], stats["scored_benchmarks"]) == (16531, 978)
+
+
 def test_a_count_the_build_lacks_is_left_out_not_guessed():
-    dashboard = _dashboard()
-    del dashboard["benchmark_score_progression"]
-    stats = home_stats(dashboard)
+    # Without the catalog the score tile has no number: the progression's
+    # smaller total is not shown in its place.
+    stats = home_stats(_dashboard())
     assert "catalog_benchmarks" not in stats
     assert "scores" not in stats and "scored_benchmarks" not in stats
     assert stats["records"] == 74784
 
 
-def test_the_catalog_count_is_the_index_count(tmp_path: Path):
+def test_the_catalog_counts_come_from_the_index(tmp_path: Path):
     index = tmp_path / "benchmark-index.json"
-    assert catalog_record_count(index) is None
-    index.write_text(json.dumps({"count": 2, "benchmarks": [{}, {}]}), encoding="utf-8")
-    assert catalog_record_count(index) == 2
+    assert catalog_counts(index) is None
+    records = [{"score_count": 5}, {"score_count": 0}, {}, {"score_count": 2}]
+    index.write_text(json.dumps({"count": 4, "benchmarks": records}), encoding="utf-8")
+    assert catalog_counts(index) == {"records": 4, "scores": 7, "scored_records": 2}
 
 
 def test_every_stat_the_build_ships_has_a_tile_that_links_to_its_view():
     page = DASHBOARD.read_text(encoding="utf-8")
     tiles = dict(re.findall(r'<a class="home-stat" href="([^"]+)" data-home-stat="([^"]+)"', page))
-    shipped = set(home_stats(_dashboard(), 6050))
+    shipped = set(home_stats(_dashboard(), CATALOG))
     details = set(re.findall(r'data-home-detail="([^"]+)"', page))
     assert set(tiles.values()) | details == shipped
     assert all(href.startswith("/") and href.endswith("/") for href in tiles)

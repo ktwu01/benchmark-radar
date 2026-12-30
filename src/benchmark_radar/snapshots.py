@@ -1671,44 +1671,57 @@ def _share_images(share: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
-def home_stats(dashboard: dict[str, Any], catalog_count: int | None = None) -> dict[str, int]:
+def home_stats(dashboard: dict[str, Any], catalog: dict[str, int] | None = None) -> dict[str, int]:
     """The homepage tiles' numbers, each taken from what this build published (#438).
 
-    Every value is a count another surface already states: the catalog's record
-    count (/benchmarks/), the records badge's records and days, the model-card
-    leaderboard's cards and labs, and the score progression's scores and
-    benchmarks. A count this build does not have is left out, and the page
-    hides that tile rather than show a guess.
+    Every value is a count another surface already states: the unified
+    catalog's records, scores and scored records (/benchmarks/, /saturation/),
+    the records badge's records and days, and the model-card leaderboard's
+    cards and labs. The score totals come from the catalog, not from the
+    model-card score progression, because the catalog also holds every
+    registry and leaderboard score with its cited document; the progression
+    alone undercounts them. A count this build does not have is left out, and
+    the page hides that tile rather than show a guess.
     """
+    catalog = catalog or {}
     corpus = dashboard.get("corpus") or {}
     cards = dashboard.get("model_card_leaderboard") or {}
-    scores = dashboard.get("benchmark_score_progression") or {}
     values = {
-        "catalog_benchmarks": catalog_count,
+        "catalog_benchmarks": catalog.get("records"),
         "records": corpus.get("observation_count"),
         "days": dashboard.get("snapshot_count"),
         "model_cards": cards.get("model_card_count"),
         "labs": cards.get("organization_count"),
-        "scores": scores.get("observation_count"),
-        "scored_benchmarks": scores.get("benchmark_count"),
+        "scores": catalog.get("scores"),
+        "scored_benchmarks": catalog.get("scored_records"),
     }
     return {key: value for key, value in values.items() if isinstance(value, int) and value > 0}
 
 
-def catalog_record_count(index_path: Path) -> int | None:
-    """How many records the catalog index holds, or None without one."""
+def catalog_counts(index_path: Path) -> dict[str, int] | None:
+    """The unified catalog's record count and score totals, or None without one.
+
+    ``score_count`` is each record's number of score observations across every
+    registered source, the same field the catalog pages report.
+    """
     if not index_path.exists():
         return None
     index = json.loads(index_path.read_text(encoding="utf-8"))
+    records = index.get("benchmarks") or []
+    counts = [int(record.get("score_count") or 0) for record in records]
     count = index.get("count")
-    return count if isinstance(count, int) else len(index.get("benchmarks") or [])
+    return {
+        "records": count if isinstance(count, int) else len(records),
+        "scores": sum(counts),
+        "scored_records": sum(1 for value in counts if value > 0),
+    }
 
 
 def dashboard_bootstrap(
     dashboard: dict[str, Any],
     *,
     payload_revision: str | None = None,
-    catalog_count: int | None = None,
+    catalog: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Return the small payload needed for the first useful dashboard paint.
 
@@ -1737,7 +1750,7 @@ def dashboard_bootstrap(
         bootstrap["institution_ranking"] = dashboard["institution_ranking"]
     # Computed from the full corpus before it is trimmed above, so the
     # homepage's record count is the whole collection's, not the latest day's.
-    bootstrap["home_stats"] = home_stats(dashboard, catalog_count)
+    bootstrap["home_stats"] = home_stats(dashboard, catalog)
     return bootstrap
 
 
@@ -2290,7 +2303,7 @@ def rebuild_dashboard(
         dashboard_bootstrap(
             value,
             payload_revision=payload_revision,
-            catalog_count=catalog_record_count(benchmark_shard_dir.parent / "benchmark-index.json"),
+            catalog=catalog_counts(benchmark_shard_dir.parent / "benchmark-index.json"),
         ),
         indent=None,
     )
