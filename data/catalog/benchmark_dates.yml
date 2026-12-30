@@ -182,6 +182,13 @@ benchmarks:
     source_url: https://github.com/sierra-research/tau2-bench/blob/main/RELEASE_NOTES.md
     note: Version 0.1.0 is labelled the initial public release and explicitly includes the Telecom domain.
       This is not the older tau-bench airline or retail release.
+  artificial-analysis:tau3-banking:
+    basis: release_announcement
+    name: τ³-Banking
+    note: The dated record llm-stats:tau3-banking is the same benchmark domain and carries this date and
+      source.
+    released: '2026-03-18'
+    source_url: https://sierra.ai/uk/blog/bench-advancing-agent-benchmarking-to-knowledge-and-voice
   artificial-analysis:terminal-bench-hard:
     name: Terminal-Bench Hard
     released: '2025-09-02'
@@ -305,6 +312,13 @@ benchmarks:
     note: Original official announcement of 225-task polyglot benchmark.
     released: '2024-12-21'
     source_url: https://aider.chat/2024/12/21/polyglot.html
+  llm-stats:aime:
+    basis: dataset_published
+    name: AIME
+    note: The record's description identifies the AIME 2024 problems. The dated record model-reports:aime
+      is the same benchmark and carries this date and source.
+    released: '2024-02-01'
+    source_url: https://maa.org/maa-invitational-competitions/
   llm-stats:aime-2025:
     name: AIME 2025
     released: '2025-02-12'
@@ -320,6 +334,14 @@ benchmarks:
       partition; no dates or scores are joined by name at runtime.'
     released: '2024-07-11'
     source_url: https://arxiv.org/abs/2407.17436
+  llm-stats:aitz-em:
+    basis: paper_first_version
+    name: AITZ_EM
+    note: 'First version of the introducing paper, which defines this partition or setting: introduces AITZ;
+      metric is action-matching score (the words exact match do not appear). The arXiv v1 date was read
+      on the arXiv page.'
+    released: '2024-03-05'
+    source_url: https://arxiv.org/abs/2403.02713
   llm-stats:alignbench:
     basis: paper_first_version
     name: AlignBench
@@ -342,6 +364,22 @@ benchmarks:
       paper or official introduction/release.
     released: '2025-10-30'
     source_url: https://arxiv.org/abs/2510.26768
+  llm-stats:android-control-low-em:
+    basis: paper_first_version
+    name: Android Control Low_EM
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 4.2 and
+      Table 4: high-level and low-level settings over the same episodes. The arXiv v1 date was read on the
+      arXiv page.'
+    released: '2024-06-06'
+    source_url: https://arxiv.org/abs/2406.03679
+  llm-stats:android-control-high-em:
+    basis: paper_first_version
+    name: Android Control High_EM
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 4.2 and
+      Table 4: high-level and low-level settings over the same episodes. The arXiv v1 date was read on the
+      arXiv page.'
+    released: '2024-06-06'
+    source_url: https://arxiv.org/abs/2406.03679
   llm-stats:androidbench:
     basis: release_announcement
     name: AndroidBench
@@ -607,6 +645,13 @@ benchmarks:
       paper or official introduction/release.
     released: '2022-10-17'
     source_url: https://arxiv.org/abs/2210.09261
+  llm-stats:big-finance-bench:
+    basis: paper_first_version
+    name: Big Finance Bench
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record arxiv:2606.03829 is the same benchmark and carries this date.
+    released: '2026-06-02'
+    source_url: https://arxiv.org/abs/2606.03829
   llm-stats:bigcodebench:
     basis: paper_first_version
     name: BigCodeBench
@@ -745,6 +790,22 @@ benchmarks:
       paper or official introduction/release.
     released: '2025-04-07'
     source_url: https://arxiv.org/abs/2504.05506
+  llm-stats:charxiv-r:
+    basis: paper_first_version
+    name: CharXiv-R
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 3.2 defines
+      descriptive and reasoning questions; Table 3 scores them separately. The arXiv v1 date was read on
+      the arXiv page.'
+    released: '2024-06-26'
+    source_url: https://arxiv.org/abs/2406.18521
+  llm-stats:charxiv-d:
+    basis: paper_first_version
+    name: CharXiv-D
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 3.2 defines
+      descriptive and reasoning questions; Table 3 scores them separately. The arXiv v1 date was read on
+      the arXiv page.'
+    released: '2024-06-26'
+    source_url: https://arxiv.org/abs/2406.18521
   llm-stats:chexpert-cxr:
     basis: paper_first_version
     name: CheXpert CXR
@@ -1000,12 +1061,26 @@ benchmarks:
       no dates or scores are joined by name at runtime.'
     released: '2024-01-05'
     source_url: https://arxiv.org/abs/2401.03065
+  llm-stats:cruxeval-input-cot:
+    basis: paper_first_version
+    name: CRUXEval-Input-CoT
+    note: 'First version of the introducing paper, which defines this partition or setting: defines CRUXEval-I
+      and -O; Sec 5.1 and Table 3 report CoT for both. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-01-05'
+    source_url: https://arxiv.org/abs/2401.03065
   llm-stats:cruxeval-o:
     basis: paper_first_version
     name: CruxEval-O
     note: 'First version of the introducing paper: CRUXEval: A Benchmark for Code Reasoning, Understanding
       and Execution. The source-record description identifies this benchmark or its original partition;
       no dates or scores are joined by name at runtime.'
+    released: '2024-01-05'
+    source_url: https://arxiv.org/abs/2401.03065
+  llm-stats:cruxeval-output-cot:
+    basis: paper_first_version
+    name: CRUXEval-Output-CoT
+    note: 'First version of the introducing paper, which defines this partition or setting: defines CRUXEval-I
+      and -O; Sec 5.1 and Table 3 report CoT for both. The arXiv v1 date was read on the arXiv page.'
     released: '2024-01-05'
     source_url: https://arxiv.org/abs/2401.03065
   llm-stats:csimpleqa:
@@ -1538,6 +1613,34 @@ benchmarks:
       underlying dataset release only. Generic MRCR and MRCR-v2 not inferred from this announcement.
     released: '2025-04-14'
     source_url: https://openai.com/index/gpt-4-1/
+  llm-stats:graphwalks-parents->128k:
+    basis: release_announcement
+    name: Graphwalks parents >128k
+    note: 'Release announcement by the benchmark''s owner: the GPT-4.1 post introduces Graphwalks and reports
+      this row in its long-context table. The dated record llm-stats:graphwalks carries this date and source.'
+    released: '2025-04-14'
+    source_url: https://openai.com/index/gpt-4-1/
+  llm-stats:graphwalks-parents-<128k:
+    basis: release_announcement
+    name: Graphwalks parents <128k
+    note: 'Release announcement by the benchmark''s owner: the GPT-4.1 post introduces Graphwalks and reports
+      this row in its long-context table. The dated record llm-stats:graphwalks carries this date and source.'
+    released: '2025-04-14'
+    source_url: https://openai.com/index/gpt-4-1/
+  llm-stats:graphwalks-bfs->128k:
+    basis: release_announcement
+    name: Graphwalks BFS >128k
+    note: 'Release announcement by the benchmark''s owner: the GPT-4.1 post introduces Graphwalks and reports
+      this row in its long-context table. The dated record llm-stats:graphwalks carries this date and source.'
+    released: '2025-04-14'
+    source_url: https://openai.com/index/gpt-4-1/
+  llm-stats:graphwalks-bfs-<128k:
+    basis: release_announcement
+    name: Graphwalks BFS <128k
+    note: 'Release announcement by the benchmark''s owner: the GPT-4.1 post introduces Graphwalks and reports
+      this row in its long-context table. The dated record llm-stats:graphwalks carries this date and source.'
+    released: '2025-04-14'
+    source_url: https://openai.com/index/gpt-4-1/
   llm-stats:groundui-1k:
     basis: paper_first_version
     name: GroundUI-1K
@@ -1714,6 +1817,20 @@ benchmarks:
       Understanding with Regional Knowledge'
     released: '2024-11-29'
     source_url: https://arxiv.org/abs/2411.19799
+  llm-stats:infinitebench-en.qa:
+    basis: paper_first_version
+    name: InfiniteBench/En.QA
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 3.1.1 and
+      Tables 2-3 list En.QA and En.MC. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-02-21'
+    source_url: https://arxiv.org/abs/2402.13718
+  llm-stats:infinitebench-en.mc:
+    basis: paper_first_version
+    name: InfiniteBench/En.MC
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 3.1.1 and
+      Tables 2-3 list En.QA and En.MC. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-02-21'
+    source_url: https://arxiv.org/abs/2402.13718
   llm-stats:infographicsqa:
     basis: paper_first_version
     name: InfographicsQA
@@ -1907,6 +2024,22 @@ benchmarks:
       paper or official introduction/release.
     released: '2024-03-27'
     source_url: https://arxiv.org/abs/2403.18802
+  llm-stats:longfact-objects:
+    basis: paper_first_version
+    name: LongFact Objects
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 2 defines
+      LongFact-Concepts and LongFact-Objects (v1 scores models on Objects only). The arXiv v1 date was read
+      on the arXiv page.'
+    released: '2024-03-27'
+    source_url: https://arxiv.org/abs/2403.18802
+  llm-stats:longfact-concepts:
+    basis: paper_first_version
+    name: LongFact Concepts
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 2 defines
+      LongFact-Concepts and LongFact-Objects (v1 scores models on Objects only). The arXiv v1 date was read
+      on the arXiv page.'
+    released: '2024-03-27'
+    source_url: https://arxiv.org/abs/2403.18802
   llm-stats:longtext-bench:
     name: LongText-Bench
     released: '2025-07-29'
@@ -2062,6 +2195,13 @@ benchmarks:
     name: MedXpertQA
     note: Unique exact catalog/sourceId match; supplied reviewed evidence identifies the named benchmark's
       paper or official introduction/release.
+    released: '2025-01-30'
+    source_url: https://arxiv.org/abs/2501.18362
+  llm-stats:medxpertqa-mm:
+    basis: paper_first_version
+    name: MedXpertQA-MM
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 3.1 defines
+      Text and MM subsets. The arXiv v1 date was read on the arXiv page.'
     released: '2025-01-30'
     source_url: https://arxiv.org/abs/2501.18362
   llm-stats:mega-mlqa:
@@ -2222,6 +2362,27 @@ benchmarks:
     name: MMAU
     note: Unique exact catalog/sourceId match; supplied reviewed evidence identifies the named benchmark's
       paper or official introduction/release.
+    released: '2024-10-24'
+    source_url: https://arxiv.org/abs/2410.19168
+  llm-stats:mmau-speech:
+    basis: paper_first_version
+    name: MMAU Speech
+    note: 'First version of the introducing paper, which defines this partition or setting: Fig 1 and Table
+      3: sound, music, speech scored separately. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-10-24'
+    source_url: https://arxiv.org/abs/2410.19168
+  llm-stats:mmau-sound:
+    basis: paper_first_version
+    name: MMAU Sound
+    note: 'First version of the introducing paper, which defines this partition or setting: Fig 1 and Table
+      3: sound, music, speech scored separately. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-10-24'
+    source_url: https://arxiv.org/abs/2410.19168
+  llm-stats:mmau-music:
+    basis: paper_first_version
+    name: MMAU Music
+    note: 'First version of the introducing paper, which defines this partition or setting: Fig 1 and Table
+      3: sound, music, speech scored separately. The arXiv v1 date was read on the arXiv page.'
     released: '2024-10-24'
     source_url: https://arxiv.org/abs/2410.19168
   llm-stats:mmbench:
@@ -2426,6 +2587,13 @@ benchmarks:
       setting or Google MRCR version.
     released: '2025-12-05'
     source_url: https://huggingface.co/datasets/openai/mrcr
+  llm-stats:msqa:
+    basis: paper_first_version
+    name: MSQA
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record arxiv:2607.00724 is the same benchmark and carries this date.
+    released: '2026-07-01'
+    source_url: https://arxiv.org/abs/2607.00724
   llm-stats:mt-bench:
     basis: paper_first_version
     name: MT-Bench
@@ -2572,6 +2740,13 @@ benchmarks:
     note: Original paper title and task matched to catalog description.
     released: '2025-12-14'
     source_url: https://arxiv.org/abs/2512.12730
+  llm-stats:nolima-32k:
+    basis: paper_first_version
+    name: NoLiMa 32K
+    note: 'First version of the introducing paper, which defines this partition or setting: evaluates up
+      to 32K (64K/128K only from v3). The arXiv v1 date was read on the arXiv page.'
+    released: '2025-02-07'
+    source_url: https://arxiv.org/abs/2502.05167
   llm-stats:nova-63:
     basis: paper_first_version
     name: NOVA-63
@@ -2614,6 +2789,20 @@ benchmarks:
       this benchmark or its original partition; no dates or scores are joined by name at runtime.'
     released: '2024-12-31'
     source_url: https://arxiv.org/abs/2501.00321
+  llm-stats:ocrbench-v2-(zh):
+    basis: paper_first_version
+    name: OCRBench-V2 (zh)
+    note: 'First version of the introducing paper, which defines this partition or setting: Tables 2-3:
+      English and Chinese subsets scored separately. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-12-31'
+    source_url: https://arxiv.org/abs/2501.00321
+  llm-stats:ocrbench-v2-(en):
+    basis: paper_first_version
+    name: OCRBench-V2 (en)
+    note: 'First version of the introducing paper, which defines this partition or setting: Tables 2-3:
+      English and Chinese subsets scored separately. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-12-31'
+    source_url: https://arxiv.org/abs/2501.00321
   llm-stats:octocodingbench:
     basis: release_announcement
     name: OctoCodingBench
@@ -2643,6 +2832,13 @@ benchmarks:
     name: OJBench
     note: Unique exact catalog/sourceId match; supplied reviewed evidence identifies the named benchmark's
       paper or official introduction/release.
+    released: '2025-06-19'
+    source_url: https://arxiv.org/abs/2506.16395
+  llm-stats:ojbench-cpp:
+    basis: paper_first_version
+    name: OJBench (C++)
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 2.4 and
+      Table 2: Python and CPP. The arXiv v1 date was read on the arXiv page.'
     released: '2025-06-19'
     source_url: https://arxiv.org/abs/2506.16395
   llm-stats:olympiadbench:
@@ -2689,6 +2885,20 @@ benchmarks:
       paper or official introduction/release.
     released: '2024-10-10'
     source_url: https://arxiv.org/abs/2410.07985
+  llm-stats:omniscience-non-hallucination-rate:
+    basis: release_announcement
+    name: OmniScience (non-hallucination rate)
+    note: Release announcement of AA-Omniscience by its publisher. The dated record llm-stats:aa-omniscience-index
+      is the same benchmark and carries this date and source.
+    released: '2025-11-16'
+    source_url: https://artificialanalysis.ai/articles/aa-omniscience-knowledge-hallucination-benchmark
+  llm-stats:omniscience:
+    basis: release_announcement
+    name: OmniScience
+    note: Release announcement of AA-Omniscience by its publisher. The dated record llm-stats:aa-omniscience-index
+      is the same benchmark and carries this date and source.
+    released: '2025-11-16'
+    source_url: https://artificialanalysis.ai/articles/aa-omniscience-knowledge-hallucination-benchmark
   llm-stats:onemillion-bench:
     basis: paper_first_version
     name: OneMillion Bench
@@ -2729,12 +2939,26 @@ benchmarks:
       its original partition; no dates or scores are joined by name at runtime.'
     released: '2024-04-11'
     source_url: https://arxiv.org/abs/2404.07972
+  llm-stats:osworld-2.0:
+    basis: paper_first_version
+    name: OSWorld 2.0
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record arxiv:2606.29537 is the same benchmark and carries this date.
+    released: '2026-06-28'
+    source_url: https://arxiv.org/abs/2606.29537
   llm-stats:osworld-g:
     basis: paper_first_version
     name: OSWorld-G
     note: Original dataset identity reviewed against task description and source links.
     released: '2025-05-19'
     source_url: https://arxiv.org/abs/2505.13227
+  llm-stats:osworld-screenshot-only:
+    basis: paper_first_version
+    name: OSWorld Screenshot-only
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 4.1 and
+      Table 5: Screenshot input setting. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-04-11'
+    source_url: https://arxiv.org/abs/2404.07972
   llm-stats:osworld-verified:
     basis: release_announcement
     name: OSWorld-Verified
@@ -2770,6 +2994,13 @@ benchmarks:
     note: Original dataset identity reviewed against task description and source links.
     released: '2024-01-29'
     source_url: https://arxiv.org/abs/2401.16355
+  llm-stats:perceptionbench:
+    basis: paper_first_version
+    name: PerceptionBench
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record arxiv:2607.24957 is the same benchmark and carries this date.
+    released: '2026-07-27'
+    source_url: https://arxiv.org/abs/2607.24957
   llm-stats:perceptiontest:
     basis: paper_first_version
     name: PerceptionTest
@@ -2907,6 +3138,13 @@ benchmarks:
       paper or official introduction/release.
     released: '2025-10-21'
     source_url: https://arxiv.org/abs/2510.18941
+  llm-stats:program-bench:
+    basis: paper_first_version
+    name: Program Bench
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record model-reports:programbench is the same benchmark and carries this date.
+    released: '2026-05-05'
+    source_url: https://arxiv.org/abs/2605.03546
   llm-stats:protocolqa:
     basis: paper_first_version
     name: ProtocolQA
@@ -2950,6 +3188,13 @@ benchmarks:
       but is not the open dataset release.
     released: 2026-04
     source_url: https://raw.githubusercontent.com/SKYLENAGE-AI/QwenClawBench/9741e9bf22615a520684a2db603796bf86487a3b/README.md
+  llm-stats:realkie-fcc:
+    basis: paper_first_version
+    name: RealKIE-FCC
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 2.4 FCC
+      Invoices. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-03-29'
+    source_url: https://arxiv.org/abs/2403.20101
   llm-stats:recreationbench:
     basis: release_announcement
     name: RecreationBench
@@ -2990,6 +3235,13 @@ benchmarks:
       are joined by name at runtime.'
     released: '2024-06-10'
     source_url: https://arxiv.org/abs/2406.06025
+  llm-stats:researchclawbench:
+    basis: paper_first_version
+    name: ResearchClawBench
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record arxiv:2606.07591 is the same benchmark and carries this date.
+    released: '2026-05-28'
+    source_url: https://arxiv.org/abs/2606.07591
   llm-stats:robospatialhome:
     basis: release_announcement
     name: RoboSpatialHome
@@ -3003,6 +3255,20 @@ benchmarks:
     note: 'First version of the introducing paper: RULER: What''s the Real Context Size of Your Long-Context
       Language Models?. The source-record description identifies this benchmark or its original partition;
       no dates or scores are joined by name at runtime.'
+    released: '2024-04-09'
+    source_url: https://arxiv.org/abs/2404.06654
+  llm-stats:ruler-64k:
+    basis: paper_first_version
+    name: RULER 64k
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 4 evaluates
+      4k-128k. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-04-09'
+    source_url: https://arxiv.org/abs/2404.06654
+  llm-stats:ruler-128k:
+    basis: paper_first_version
+    name: RULER 128k
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 4 evaluates
+      4k-128k. The arXiv v1 date was read on the arXiv page.'
     released: '2024-04-09'
     source_url: https://arxiv.org/abs/2404.06654
   llm-stats:sat-math:
@@ -3246,6 +3512,20 @@ benchmarks:
       or its original partition; no dates or scores are joined by name at runtime.'
     released: '2025-02-17'
     source_url: https://arxiv.org/abs/2502.12115
+  llm-stats:swe-marathon:
+    basis: paper_first_version
+    name: SWE-Marathon
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record arxiv:2606.07682 is the same benchmark and carries this date.
+    released: '2026-06-05'
+    source_url: https://arxiv.org/abs/2606.07682
+  llm-stats:swe-lancer-(ic-diamond-subset):
+    basis: paper_first_version
+    name: SWE-Lancer (IC-Diamond subset)
+    note: 'First version of the introducing paper, which defines this partition or setting: Table 1 row
+      IC SWE (Diamond). The arXiv v1 date was read on the arXiv page.'
+    released: '2025-02-17'
+    source_url: https://arxiv.org/abs/2502.12115
   llm-stats:swe-perf:
     basis: paper_first_version
     name: SWE-Perf
@@ -3358,6 +3638,13 @@ benchmarks:
       namesFrontier-Bench; exact74taskfilesinspected. Parentbenchmarkdate mustmatchaliasunderlyingdates.
     released: '2026-07-23'
     source_url: https://api.github.com/repos/harbor-framework/frontier-bench/releases?per_page=100
+  llm-stats:terminal-bench-hard:
+    basis: release_announcement
+    name: Terminal-Bench Hard
+    note: The dated record artificial-analysis:terminal-bench-hard is the same benchmark and carries this
+      date.
+    released: '2025-09-02'
+    source_url: https://artificialanalysis.ai/methodology/intelligence-benchmarking
   llm-stats:textvqa:
     basis: paper_first_version
     name: TextVQA
@@ -3468,6 +3755,14 @@ benchmarks:
       with the Gemini Robotics release; Vending-Bench original page explicitly announces v2 and date.
     released: '2025-11-18'
     source_url: https://andonlabs.com/evals/vending-bench
+  llm-stats:vibe:
+    basis: release_announcement
+    name: VIBE
+    note: 'Release announcement by the benchmark''s owner: the MiniMax M2.1 post introduces VIBE (Visual
+      & Interactive Benchmark for Execution), and the owner''s dataset card states the first phase was released
+      the same day. The same-name records arxiv:2608.03810 and opencompass:1875 are different benchmarks.'
+    released: '2025-12-23'
+    source_url: https://www.minimax.io/news/minimax-m21
   llm-stats:vibe-android:
     basis: release_announcement
     name: VIBE Android
@@ -3532,6 +3827,13 @@ benchmarks:
       or its original partition; no dates or scores are joined by name at runtime.'
     released: '2024-05-31'
     source_url: https://arxiv.org/abs/2405.21075
+  llm-stats:video-mme-(long,-no-subtitles):
+    basis: paper_first_version
+    name: Video-MME (long, no subtitles)
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 2.1 short/medium/long;
+      Table 4 w/o subs and w/ subs. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-05-31'
+    source_url: https://arxiv.org/abs/2405.21075
   llm-stats:videoholmes:
     basis: paper_first_version
     name: VideoHolmes
@@ -3539,6 +3841,20 @@ benchmarks:
       Reasoning?.'
     released: '2025-05-27'
     source_url: https://arxiv.org/abs/2505.21374
+  llm-stats:videomme-w-sub.:
+    basis: paper_first_version
+    name: VideoMME w sub.
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 2.1 short/medium/long;
+      Table 4 w/o subs and w/ subs. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-05-31'
+    source_url: https://arxiv.org/abs/2405.21075
+  llm-stats:videomme-w-o-sub.:
+    basis: paper_first_version
+    name: VideoMME w/o sub.
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 2.1 short/medium/long;
+      Table 4 w/o subs and w/ subs. The arXiv v1 date was read on the arXiv page.'
+    released: '2024-05-31'
+    source_url: https://arxiv.org/abs/2405.21075
   llm-stats:videommmu:
     basis: paper_first_version
     name: VideoMMMU
@@ -3581,6 +3897,13 @@ benchmarks:
       paper or official introduction/release.
     released: '2025-04-21'
     source_url: https://arxiv.org/abs/2504.15279
+  llm-stats:vita-bench:
+    basis: paper_first_version
+    name: VITA-Bench
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record model-reports:vita_bench is the same benchmark and carries this date.
+    released: '2025-09-30'
+    source_url: https://arxiv.org/abs/2509.26490
   llm-stats:vladbench:
     basis: paper_first_version
     name: VLADBench
@@ -3733,6 +4056,13 @@ benchmarks:
       paper or official introduction/release.
     released: '2026-05-05'
     source_url: https://arxiv.org/abs/2605.03596
+  llm-stats:worldbench:
+    basis: paper_first_version
+    name: WorldBench
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record arxiv:2606.06538 is the same benchmark and carries this date.
+    released: '2026-06-04'
+    source_url: https://arxiv.org/abs/2606.06538
   llm-stats:worldvqa:
     basis: paper_first_version
     name: WorldVQA
@@ -3748,6 +4078,13 @@ benchmarks:
       or scores are joined by name at runtime.'
     released: '2025-03-07'
     source_url: https://arxiv.org/abs/2503.05244
+  llm-stats:xdailybench:
+    basis: paper_first_version
+    name: xDailyBench
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record arxiv:2609.07784 is the same benchmark and carries this date.
+    released: '2026-09-07'
+    source_url: https://arxiv.org/abs/2609.07784
   llm-stats:xlsum-english:
     basis: paper_first_version
     name: XLSum English
@@ -3792,6 +4129,13 @@ benchmarks:
     note: 'First version of the introducing paper: ZeroBench: An Impossible Visual Benchmark for Contemporary
       Large Multimodal Models. The source-record description identifies this benchmark or its original
       partition; no dates or scores are joined by name at runtime.'
+    released: '2025-02-13'
+    source_url: https://arxiv.org/abs/2502.09696
+  llm-stats:zerobench-sub:
+    basis: paper_first_version
+    name: ZEROBench-Sub
+    note: 'First version of the introducing paper, which defines this partition or setting: Sec 3 and Table
+      2: 334 subquestions scored separately. The arXiv v1 date was read on the arXiv page.'
     released: '2025-02-13'
     source_url: https://arxiv.org/abs/2502.09696
   model-reports:3dcodebench:
@@ -4010,6 +4354,13 @@ benchmarks:
       cites the same source and date.'
     released: '2025-02-28'
     source_url: https://arxiv.org/abs/2503.00096
+  model-reports:brokenarxiv:
+    basis: release_announcement
+    name: BrokenArXiv
+    note: Release announcement by the benchmark's publisher, MathArena. The date and the benchmark name
+      were read on the cited page. The first edition is labelled February 2026.
+    released: '2026-03-13'
+    source_url: https://matharena.ai/brokenarxiv/
   model-reports:c_eval:
     basis: paper_first_version
     name: C-Eval
@@ -5155,6 +5506,13 @@ benchmarks:
       or its original partition; no dates or scores are joined by name at runtime.'
     released: '2025-02-17'
     source_url: https://arxiv.org/abs/2502.12115
+  model-reports:swe_marathon:
+    basis: paper_first_version
+    name: SWE-Marathon
+    note: First version of the introducing paper. The arXiv v1 date was read from the arXiv API. The dated
+      record arxiv:2606.07682 is the same benchmark and carries this date.
+    released: '2026-06-05'
+    source_url: https://arxiv.org/abs/2606.07682
   model-reports:tau3_bench:
     basis: release_announcement
     name: τ³-bench
