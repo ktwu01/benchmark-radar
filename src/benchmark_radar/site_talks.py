@@ -50,10 +50,9 @@ TALKS: tuple[Talk, ...] = (
         venue="EZ · 中文技术分享 · 2027",
         title="谁来给AI出考题 4525",
         summary=(
-            "吴口天（Koutian Wu）, UT Austin. 从 Benchmark Radar 活地图、Benchmarks’ First "
-            "Exam（BFE 1.1）4,525 评测普查与 121 份前沿模型卡审计，到《从零到一理解 AI "
-            "Benchmark》14 章定量工程（统计检验力、pass@k vs pass^k、规约归属、裁判校准与 "
-            "14 项发布门禁）。"
+            "Koutian Wu, UT Austin. 4,525 个 AI 评测里，只有 1 个在问开考前没人知道答案的"
+            "问题。从 Benchmark Radar、Benchmarks’ First Exam 到开源《从零到一理解 AI "
+            "Benchmark》：怎么读分数，怎么出好题。"
         ),
         when="Saturday, January 2, 2027, 9:00 PM Central Time (2027 年 1 月 3 日 北京时间 11:00)",
         image_alt="标题页：谁来给AI出考题 4525 — EZ 中文技术分享",
