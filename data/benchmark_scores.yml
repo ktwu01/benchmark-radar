@@ -768,6 +768,10 @@ benchmarks:
     unit: points
     min_score: 0
     max_score: 100
+  - benchmark_id: openrsi_ai_infra_bench
+    metric: geometric_mean_speedup
+    direction: higher_is_better
+    unit: ratio
   - benchmark_id: persona_cua_bench
     metric: task_completion
     direction: higher_is_better
@@ -38134,3 +38138,63 @@ results:
     reported_at: 2026-09-10
     value: 86.1
     read_from: pdf_text
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: Antigravity 1.5.10, high effort, model id gemini-4-carbon, H100 NVL"
+    model: "Gemini 4 Carbon"
+    organization: Google
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 2.268
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: Kimi Code, max effort, model id kimi-k3.1-pro-m17, H100 HBM3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.769
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: Claude Code, max effort, model id claude-opus-5-5, H100 HBM3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.768
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: DeepSeek Harness dsh 0.2.2-rc.5, max effort, model id deepseek-v4.1-flash-m17, H100 NVL"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.53
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: ZCode 3.15.1, max effort, model id glm-5.3, H100 NVL"
+    model: "GLM-5.3"
+    organization: Z.ai
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.354
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: Codex, xhigh effort, model id gpt-6-astra, H100 HBM3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.219
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
