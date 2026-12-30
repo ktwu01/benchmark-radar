@@ -208,3 +208,39 @@ def test_search_rows_for_every_release_link_to_the_repository_page():
     assert {row["record_path"] for row in rows} == {
         "/records/github-release/embeddings-benchmark/mteb/"
     }
+
+
+def test_releases_carried_only_as_links_stay_listed(tmp_path):
+    # Ingest folds a batch of releases into one row, and the others survive
+    # only as release links (MTEB 2.18.17 to 2.18.19 in the 2026-08-14 snapshot).
+    row = _release("embeddings-benchmark/mteb", "2.18.16", "2026-08-14")
+    row["artifact_urls"] = [
+        "https://github.com/embeddings-benchmark/mteb",
+        "https://github.com/embeddings-benchmark/mteb/releases/tag/2.18.19",
+        "https://github.com/embeddings-benchmark/mteb/releases/tag/2.18.18",
+    ]
+    rows = [row, _release("embeddings-benchmark/mteb", "2.20.11", "2026-10-02")]
+    write_record_pages(rows, tmp_path)
+    page = _page(tmp_path, "github-release/embeddings-benchmark/mteb")
+    for tag in ("2.20.11", "2.18.16", "2.18.19", "2.18.18"):
+        assert f'href="https://github.com/embeddings-benchmark/mteb/releases/tag/{tag}"' in page
+    # The row's other links stay on the page.
+    assert 'href="https://github.com/embeddings-benchmark/mteb"' in page
+
+
+def test_a_release_address_that_carried_a_hash_still_redirects(tmp_path):
+    # v1.0+cpu and v1.0-cpu share a readable slug, so before folding the one
+    # seen second had a hashed address; that exact address must still lead to
+    # the repository page instead of a 404.
+    from benchmark_radar.record_pages import _assign_slugs
+
+    rows = [
+        _release("lab/tool", "v1.0-cpu", "2026-11-01"),
+        _release("lab/tool", "v1.0+cpu", "2026-11-02"),
+    ]
+    before = {item["source_id"]: slug for slug, item in _assign_slugs(rows)}
+    assert before["lab/tool@v1.0+cpu"] != before["lab/tool@v1.0-cpu"]
+
+    write_record_pages(rows, tmp_path)
+    for old in before.values():
+        assert 'url=/records/github-release/lab/tool/"' in _page(tmp_path, old)
