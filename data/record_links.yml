@@ -7,6 +7,8 @@
 #   which records are the same work, so these are never added to them.
 # - title and title_was: the corrected title, and the exact title it replaces,
 #   applied the same way as summary and summary_was below.
+# - authors and authors_was: the corrected author list, and the exact list it
+#   replaces ([] when the source named no authors), applied the same way.
 # - summary and summary_was: the corrected description, and the exact text it
 #   replaces. It applies only while a sighting still carries summary_was, so a
 #   new description from the source is never hidden.
@@ -275,3 +277,12 @@ records:
       infrastructure to enable the community to completely reproduce and extend
       our results. GitHub: https://github.com/datamllab/openebfm HuggingFace:
       https://huggingface.co/collections/guan-wang/openebfm
+  # The radar found the repository through GitHub search, which gives no
+  # authors, so the page named only the source. The repository's README
+  # ("Authors and Attribution", and its citation) and LICENSE name the four.
+  - source: GitHub
+    source_id: AbdulCantCode/RAG-Bench-India
+    requested_by: "The repository's owner, AbdulCantCode, in the issue"
+    issue: 1880
+    authors_was: []
+    authors: ["Shaik Abdul Latif", "Sharaj G S", "Vishal Priya Ranjan S", "Karthik M"]
