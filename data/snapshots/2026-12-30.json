@@ -159455,5 +159455,160 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 2
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Dots Studio, Xiaohongshu Inc"
+        ],
+        "authors": [
+          "Mengjie Ren",
+          "Guozhao Mo",
+          "Xingyu Li",
+          "Jie Lou",
+          "Mengjie Ren, Guozhao Mo, Xingyu Li, Jie Lou"
+        ],
+        "blurb": "RealCodeBench is a new benchmark release built from 100 recorded contributor-agent coding sessions.",
+        "blurb_zh": "RealCodeBench 是一个新的基准发布版本，基于 100 场有记录的贡献者—智能体编码会话构建。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-30T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "RealCodeBench: Bridging the Gap Between Coding Agent Benchmarks and Real-World Experience",
+        "url": "https://arxiv.org/abs/2612.46964"
+      },
+      {
+        "affiliations": [
+          "Laboratory of Intelligent Collaborative ComputingUniversity of Electronic Science and Technology of China, Chengdu, China",
+          "Ubiquitous Intelligence and Trusted Services Key Laboratory of Sichuan Province",
+          "The Conversational Artificial Intelligence (CoAI) Group, Tsinghua University"
+        ],
+        "authors": [
+          "Pei Ke",
+          "Jingye Wang",
+          "Maolin Sun",
+          "Lan Wang",
+          "Haitao Peng",
+          "Bosi Wen",
+          "Enping Hu",
+          "Ruyi Luo",
+          "Minlie Huang",
+          "Ke Qin"
+        ],
+        "blurb": "DyBenchEval is a new evaluation suite for models that generate dynamic benchmarks—fresh test material intended to reduce exposure through training-data contamination.",
+        "blurb_zh": "DyBenchEval 是一个新的评估套件，用于评估生成动态基准的模型；动态基准是旨在减少训练数据污染所致暴露风险的新测试材料。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "data_quality"
+        ],
+        "published_at": "2026-12-30T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker",
+        "url": "https://arxiv.org/abs/2612.47046"
+      },
+      {
+        "affiliations": [
+          "Ant Group School of Computer Science and Engineering, Sun Yat-sen University",
+          "School of Computer Science, Peking University"
+        ],
+        "authors": [
+          "Zhiyu Shen, Wujun Shi, Jiyuan Liu, Bowen Song, Yanghui Rao"
+        ],
+        "blurb": "The feed newly discovered ExecSafe, which evaluates code-interpreter agents from execution traces rather than harmless final outcomes.",
+        "blurb_zh": "该信息流新发现了 ExecSafe，它依据执行轨迹而非无害的最终结果来评估代码解释器智能体。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-30T05:00:00+00:00",
+        "source": "XBsleepy",
+        "title": "ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes",
+        "url": "https://arxiv.org/abs/2612.46545"
+      },
+      {
+        "affiliations": [
+          "Erciyes University"
+        ],
+        "authors": [
+          "Samed Saka"
+        ],
+        "blurb": "TrustContrast v2.0.0 is a new minimal-contrast benchmark for multi-agent trust decisions.",
+        "blurb_zh": "TrustContrast v2.0.0 是一个新的多智能体信任决策最小对照基准。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-29T18:56:01+00:00",
+        "source": "DataCite",
+        "title": "TrustContrast: A Minimal-Contrast Benchmark for Over-Refusal and Trust Boundaries in Multi-Agent LLM Systems",
+        "url": "https://doi.org/10.5281/zenodo.25766176"
+      },
+      {
+        "affiliations": [
+          "School of Software Technology, Zhejiang University",
+          "College of Artificial Intelligence, Zhejiang University"
+        ],
+        "authors": [
+          "Ziyan Jiang",
+          "Zhixiu Zhang",
+          "Ruiling Yu",
+          "Yunjun Gao",
+          "Yuren Mao",
+          "Ziyan Jiang, Zhixiu Zhang, Ruiling Yu, Yunjun Gao, Yuren Mao"
+        ],
+        "blurb": "TeamworkBench is a new collaboration benchmark with 50 Minecraft construction tasks across five building families and ten difficulty levels.",
+        "blurb_zh": "TeamworkBench 是一个新的协作基准，包含 50 项 Minecraft 建造任务，覆盖五类建筑和十个难度级别。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2026-12-30T05:30:51+00:00",
+        "source": "DataCite",
+        "title": "TeamworkBench: A Paradigm-Agnostic Benchmark for Multi-Agent Collaboration in Minecraft",
+        "url": "https://doi.org/10.48550/arxiv.2612.45869"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Xi-Kai Yang",
+          "Xuan Liu",
+          "Dong Sun",
+          "Wen-Yang Wu",
+          "Hong-Bo Bi",
+          "Ling-Tao Kong",
+          "Jia-Wei He"
+        ],
+        "blurb": "BenchAudit is a new protocol that evaluates the scoring machinery of application-generation benchmarks rather than accepting their reported dimensions at face value.",
+        "blurb_zh": "BenchAudit 是一种新协议，它评估应用生成基准的评分机制，而不是直接接受其声称的评估维度。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-29T00:00:00+00:00",
+        "source": "Semantic Scholar",
+        "title": "BenchAudit: Auditing Construct Validity and Oracle Reliability in App-Generation Benchmarks",
+        "url": "https://www.semanticscholar.org/paper/e6d66a986720477f5afb54b0ed463b73a67442be"
+      }
+    ],
+    "date": "2026-12-30",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.46964",
+      "https://arxiv.org/abs/2612.47046",
+      "https://arxiv.org/abs/2612.46545"
+    ]
+  },
   "since": "2026-12-28T12:25:07.179788+00:00"
 }
