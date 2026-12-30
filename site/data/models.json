@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1251,
+  "model_count": 1252,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 502
+    "model_reports": 503
   },
   "multiple_sources": 188,
   "organizations": [
@@ -49,6 +49,7 @@
     "HuggingFaceTB",
     "HumanOmni",
     "IBM",
+    "IBM and NASA",
     "ISSEN",
     "Inception",
     "InclusionAI",
@@ -4773,6 +4774,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "ibm-and-nasa-prithvi-eo-1-0-100m-sen1floods11",
+      "model": "Prithvi-EO-1.0-100M-sen1floods11",
+      "organization": "IBM and NASA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 3
       }
     },
     {
