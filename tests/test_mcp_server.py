@@ -7,15 +7,18 @@ import json
 import threading
 import urllib.parse
 import urllib.request
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 from test_query_surfaces import _catalog
 
 from benchmark_radar.mcp_server import MCP_DEFAULT_LIMIT, TOOLS, handle_message, serve_stdio
+from benchmark_radar.models import RadarItem, RadarRun, SourceHealth
 from benchmark_radar.query import QueryError, QueryPaths, QueryService, compact_result
 from benchmark_radar.query_cli import run_query_cli
 from benchmark_radar.query_http import create_query_server
+from benchmark_radar.snapshots import write_snapshot
 
 AXES = {
     "opencompass:agent-workbench": {"subject": "coding", "interaction": "agentic"},
@@ -74,7 +77,11 @@ def test_compact_view_is_a_projection_of_the_full_view(tmp_path: Path) -> None:
     compact = service.search("agent", scope="all", limit=20, view="compact")
 
     assert compact["view"] == "compact"
-    assert compact["results"] == [compact_result(record) for record in full["results"]]
+    # A Radar hit's year comes from the publication-date policy, not the record
+    # (see the next test); every other field is a projection of the full record.
+    assert [{**r, "year": None} for r in compact["results"]] == [
+        {**compact_result(record), "year": None} for record in full["results"]
+    ]
     for record in compact["results"]:
         assert set(record) >= {"key", "name", "description", "year", "url", "score_count"}
         assert record["description"] is None or "\n" not in record["description"]
@@ -86,6 +93,48 @@ def test_compact_view_is_a_projection_of_the_full_view(tmp_path: Path) -> None:
     full_row = next(r for r in full["results"] if r["key"] == catalog_row["key"])
     assert catalog_row["url"].endswith(f"/benchmarks/{full_row['slug']}/")
     assert catalog_row["score_count"] == full_row["score_count"]
+
+
+def test_compact_radar_year_follows_the_publication_date_policy(tmp_path: Path) -> None:
+    paths = _catalog_with_axes(tmp_path)
+    announced = datetime(2026, 8, 30, 8, 0, tzinfo=UTC)
+    write_snapshot(
+        RadarRun(
+            generated_at=announced,
+            since=announced - timedelta(hours=48),
+            items=[
+                # The arXiv feed's date is the day it announced a version; the
+                # address names a 2025 paper.
+                RadarItem(
+                    source="arXiv",
+                    source_id="2507.20419",
+                    title="Reannounced Agent Benchmark",
+                    url="https://arxiv.org/abs/2507.20419",
+                    published_at=announced - timedelta(hours=1),
+                    summary="An older agent benchmark paper announced again.",
+                    categories=["benchmark"],
+                ),
+                # Kaggle's date is the last update, which is not a publication.
+                RadarItem(
+                    source="Kaggle Dataset",
+                    source_id="example/agent-logs",
+                    title="Agent Logs Benchmark Dataset",
+                    url="https://www.kaggle.com/datasets/example/agent-logs",
+                    published_at=announced - timedelta(hours=1),
+                    summary="Agent benchmark logs.",
+                    categories=["benchmark"],
+                ),
+            ],
+            health=[SourceHealth(source="arxiv", ok=True, item_count=2, method="API")],
+        ),
+        paths.snapshots,
+    )
+    compact = QueryService(paths).search("agent", scope="radar", limit=20, view="compact")
+    years = {record["name"]: record["year"] for record in compact["results"]}
+
+    assert years["Reannounced Agent Benchmark"] == "2025"
+    assert years["Agent Logs Benchmark Dataset"] is None
+    assert years["New Agent Memory Benchmark"] == "2026"
 
 
 def test_axis_filters_narrow_catalog_results(tmp_path: Path) -> None:
@@ -156,6 +205,21 @@ def test_cli_and_http_return_the_same_compact_page(tmp_path: Path, capsys) -> No
     assert cli_payload["results"][0]["rank"] == 2
 
 
+def test_compact_text_output_prints_without_a_match_explanation(tmp_path: Path, capsys) -> None:
+    paths = _catalog_with_axes(tmp_path)
+    exit_code = run_query_cli(
+        ["search", "agent", "--scope", "all", "--limit", "2", "--view", "compact"]
+        + _data_args(paths)
+    )
+    out = capsys.readouterr().out
+    compact = QueryService(paths).search("agent", scope="all", limit=2, view="compact")
+
+    assert exit_code == 0
+    for record in compact["results"]:
+        assert record["name"] in out
+    assert f"Next page: --offset {compact['next_offset']}" in out
+
+
 # --- MCP server ---------------------------------------------------------------
 
 
@@ -221,6 +285,21 @@ def test_get_record_and_related_work_match_the_service(tmp_path: Path) -> None:
     )
 
 
+def test_discovery_keys_are_not_promised_to_get_record(tmp_path: Path) -> None:
+    service = QueryService(_catalog_with_axes(tmp_path))
+    radar_key = next(
+        record["key"]
+        for record in service.search("agent", scope="radar", view="compact")["results"]
+    )
+    refused = _call(service, "get_record", {"key": radar_key})
+    assert refused["result"]["isError"] is True
+    assert refused["result"]["structuredContent"]["error"]["code"] == "wrong_layer"
+    # The tool descriptions send discovery results to a full-view search instead.
+    descriptions = {tool["name"]: tool["description"] for tool in TOOLS}
+    assert "view='full'" in descriptions["search"]
+    assert "view='full'" in descriptions["get_record"]
+
+
 def test_refused_queries_are_tool_errors_and_bad_arguments_are_protocol_errors(
     tmp_path: Path,
 ) -> None:
@@ -263,3 +342,27 @@ def test_stdio_writes_one_json_reply_per_request_and_nothing_else(tmp_path: Path
     replies = [json.loads(line) for line in stdout.getvalue().splitlines()]
     assert [reply.get("id") for reply in replies] == [1, 2, None]
     assert replies[-1]["error"]["code"] == -32700
+
+
+def test_stdio_uses_utf8_whatever_the_locale(tmp_path: Path, monkeypatch) -> None:
+    service = QueryService(_catalog_with_axes(tmp_path))
+    request = {"jsonrpc": "2.0", "id": 1, "method": "ping", "params": {"query": "café"}}
+    # A Windows pipe: both streams start in the locale's code page.
+    raw_out = io.BytesIO()
+    stdin = io.TextIOWrapper(
+        io.BytesIO((json.dumps(request, ensure_ascii=False) + "\n").encode("utf-8")),
+        encoding="cp1252",
+    )
+    stdout = io.TextIOWrapper(raw_out, encoding="cp1252", write_through=True)
+    monkeypatch.setattr("sys.stdin", stdin)
+    monkeypatch.setattr("sys.stdout", stdout)
+    received = []
+
+    def handler(_service: QueryService, message: dict) -> dict:
+        received.append(message["params"]["query"])
+        return {"jsonrpc": "2.0", "id": message["id"], "result": {"text": "café …"}}
+
+    serve_stdio(service, handler=handler)
+
+    assert received == ["café"]
+    assert json.loads(raw_out.getvalue().decode("utf-8"))["result"]["text"] == "café …"

@@ -105,7 +105,9 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   an agent pages through a broad query instead of raising `limit`. `view` is
   `full` (default) or `compact`; compact results keep `rank`, `key`, `kind`,
   `name`, a one-line `description`, `year`, `url`, `source_url`, `score_count`
-  and `missing_tokens`, projected from the same ranked records, and the rest of
+  and `missing_tokens`, projected from the same ranked records (a Radar hit's
+  `year` is its publication year under the coverage window's policy, null when
+  the source does not establish it, not the year of `published_at`), and the rest of
   the payload (match counts, coverage window, provenance, required citations)
   is unchanged. `subject`, `skill`, `interaction` and `goal` filter catalog
   records by their #1815 axes; an unknown value fails with `invalid_axis` and
@@ -115,11 +117,12 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
 - `benchmark-radar mcp` serves the same contract as Model Context Protocol tools
   over stdio (`mcp_server.py`, standard library only): `search` (compact view
   and limit 10 by default, otherwise the service's arguments), `get_record`
-  (`show`) and `related_work`. Each tool returns the service payload unchanged as
+  (`show`, catalog records only: a `radar:` key is refused with `wrong_layer`)
+  and `related_work`. Each tool returns the service payload unchanged as
   `structuredContent` and as JSON text. A query the service refuses is a tool
   result with `isError: true` carrying the error payload; arguments outside a
   tool's schema are a JSON-RPC `-32602` error. Only protocol messages go to
-  stdout. A client launches it with the same data flags as other commands, for
+  stdout, and both streams are UTF-8 whatever the locale. A client launches it with the same data flags as other commands, for
   example `{"command": "benchmark-radar", "args": ["mcp"]}` in its MCP server
   settings, after `benchmark-radar init`.
 - `QueryService` also exposes `topic_radar` (`benchmark-radar watch` and

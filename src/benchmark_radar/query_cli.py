@@ -327,7 +327,27 @@ def _print_search(payload: dict[str, Any]) -> None:
     for item in payload["results"]:
         locator = item.get("slug") or item["key"]
         print(f"{item['rank']:>3}. {item['name']}  [{item['kind']}]  {locator}")
-        print(f"     {item['match']['reason']}; fields={','.join(item['match']['matched_fields'])}")
+        if "match" in item:
+            fields = ",".join(item["match"]["matched_fields"])
+            print(f"     {item['match']['reason']}; fields={fields}")
+            continue
+        # The compact view (#1862) has no match explanation; it carries a
+        # one-line description, year, link and score count instead.
+        details = [
+            value
+            for value in (
+                item.get("year"),
+                f"{item['score_count']} scores" if item.get("score_count") is not None else None,
+                item.get("url"),
+            )
+            if value
+        ]
+        if item.get("description"):
+            print(f"     {item['description']}")
+        if details:
+            print(f"     {' · '.join(details)}")
+    if payload.get("next_offset") is not None:
+        print(f"Next page: --offset {payload['next_offset']}")
 
 
 def _print_recent(payload: dict[str, Any]) -> None:

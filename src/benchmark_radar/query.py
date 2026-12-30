@@ -1283,14 +1283,18 @@ def _one_line(text: Any, limit: int = COMPACT_DESCRIPTION_CHARS) -> str | None:
     return f"{cut}…"
 
 
-def compact_result(record: dict[str, Any]) -> dict[str, Any]:
+def compact_result(record: dict[str, Any], *, radar_year: str | None = None) -> dict[str, Any]:
     """The compact view of one search result (#1862).
 
-    Every field is read from the same record the full view returns, so the two
-    views never disagree; `key` is what `show` takes to get the full record.
+    Every field but a Radar hit's year is read from the same record the full
+    view returns, so the two views never disagree; a catalog result's `key` is
+    what `show` takes to get the full record. A Radar hit's `published_at` can be
+    an announcement, update or registration date rather than its publication,
+    and the compact view drops the fields that say which, so its year is the one
+    the search's own publication-date policy found (`_radar_publication_year`),
+    passed in as `radar_year`, and None when the source does not establish it.
     """
     catalog = record.get("kind") == "catalog"
-    released = record.get("released") if catalog else record.get("published_at")
     slug = record.get("slug")
     return {
         "rank": record.get("rank"),
@@ -1298,7 +1302,7 @@ def compact_result(record: dict[str, Any]) -> dict[str, Any]:
         "kind": record.get("kind"),
         "name": record.get("name"),
         "description": _one_line(record.get("description")),
-        "year": _leading_year(released),
+        "year": _leading_year(record.get("released")) if catalog else radar_year,
         "url": (
             f"https://benchmark-radar.org/benchmarks/{slug}/"
             if catalog and slug
@@ -2100,13 +2104,16 @@ class QueryService:
         catalog_years = [_leading_year(record.get("released")) for record in catalog_candidates]
         candidates: list[dict[str, Any]] = [*catalog_candidates]
         radar_years: list[str | None] = []
+        radar_year_by_key: dict[Any, str | None] = {}
         if scope in {"radar", "all"}:
             dated_items = self._radar_candidates_with_items()
             snapshots = self._load_snapshots()
             corpus_end = snapshots[-1]["date"] if snapshots else ""
             for record, item in dated_items:
                 candidates.append(record)
-                radar_years.append(_radar_publication_year(item, corpus_end))
+                year = _radar_publication_year(item, corpus_end)
+                radar_years.append(year)
+                radar_year_by_key[record.get("key")] = year
 
         corpus = _build_search_corpus(candidates)
         scored: list[tuple[tuple[Any, ...], dict[str, Any]]] = []
@@ -2173,7 +2180,10 @@ class QueryService:
             {**record, "rank": rank} for rank, (_, record) in enumerate(page, start=offset + 1)
         ]
         if view == "compact":
-            results = [compact_result(record) for record in results]
+            results = [
+                compact_result(record, radar_year=radar_year_by_key.get(record.get("key")))
+                for record in results
+            ]
         next_offset = offset + limit if offset + limit < len(scored) else None
         if full_match_count:
             status = "full_matches_found"

@@ -80,9 +80,11 @@ TOOLS: tuple[dict[str, Any], ...] = (
             "Search the local Benchmark Radar catalog (and optionally daily discovery "
             "records). Returns one ranked page; compact results carry name, one-line "
             "description, year, link and score count. Pass next_offset back as offset "
-            "for the next page, and call get_record with a result's key for the full "
-            "record. A result is a candidate, not a suitability claim, and an empty "
-            "result is not evidence of novelty."
+            "for the next page, and call get_record with a catalog result's key for the "
+            "full record. Discovery (radar:) results are leads, not catalog records: "
+            "open their url, or search again with view='full' for their details. A "
+            "result is a candidate, not a suitability claim, and an empty result is not "
+            "evidence of novelty."
         ),
         "inputSchema": {
             "type": "object",
@@ -108,12 +110,15 @@ TOOLS: tuple[dict[str, Any], ...] = (
         "name": "get_record",
         "title": "Get a benchmark record",
         "description": (
-            "Return the full record for a catalog key, slug or name, or a discovery "
-            "record key, as `benchmark-radar show` does."
+            "Return the full record for a catalog key, slug or name, as "
+            "`benchmark-radar show` does. Discovery (radar:) keys are refused with "
+            "wrong_layer; search with view='full' for those."
         ),
         "inputSchema": {
             "type": "object",
-            "properties": {"key": {"type": "string", "description": "A result key, slug or name."}},
+            "properties": {
+                "key": {"type": "string", "description": "A catalog key, slug or name."}
+            },
             "required": ["key"],
             "additionalProperties": False,
         },
@@ -257,6 +262,13 @@ def _error(request_id: Any, code: int, message: str) -> dict[str, Any]:
     return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
 
 
+def _utf8(stream: IO[str]) -> IO[str]:
+    reconfigure = getattr(stream, "reconfigure", None)
+    if reconfigure is not None:
+        reconfigure(encoding="utf-8", errors="strict", newline="\n")
+    return stream
+
+
 def serve_stdio(
     service: QueryService,
     *,
@@ -264,9 +276,15 @@ def serve_stdio(
     stdout: IO[str] | None = None,
     handler: Callable[[QueryService, Any], dict[str, Any] | None] = handle_message,
 ) -> None:
-    """Read JSON-RPC messages from stdin until it closes, answering each on stdout."""
-    reader = stdin or sys.stdin
-    writer = stdout or sys.stdout
+    """Read JSON-RPC messages from stdin until it closes, answering each on stdout.
+
+    MCP messages are UTF-8 whatever the locale, so the process's own streams are
+    switched to UTF-8 first: on Windows a piped stream otherwise uses cp1252 or
+    cp936, which misreads a query such as "café" and writes bytes a client
+    cannot decode.
+    """
+    reader = stdin or _utf8(sys.stdin)
+    writer = stdout or _utf8(sys.stdout)
     for line in reader:
         if not line.strip():
             continue
