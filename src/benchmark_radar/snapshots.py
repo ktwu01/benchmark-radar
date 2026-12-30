@@ -2194,7 +2194,12 @@ def link_record_pages(dashboard: dict[str, Any], rows: list[dict[str, Any]]) -> 
     An address can carry a hash that only the whole archive decides, so the
     browser reads it instead of working it out.
     """
-    paths = {source_record_key(row): f"{RECORDS_PATH}{slug}/" for slug, row in assign_slugs(rows)}
+    paths: dict[str, str] = {}
+    for slug, row in assign_slugs(rows):
+        paths[source_record_key(row)] = f"{RECORDS_PATH}{slug}/"
+        # Each release of a repository shares its repository's page (#599).
+        for key in row.get("folded_record_keys") or []:
+            paths[key] = f"{RECORDS_PATH}{slug}/"
     for row in rows:
         row["record_path"] = paths[source_record_key(row)]
     for day in dashboard.get("days") or []:

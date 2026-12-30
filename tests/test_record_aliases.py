@@ -149,3 +149,62 @@ def test_a_folded_version_seen_on_its_own_keeps_its_own_page(tmp_path):
     page = _page(tmp_path, "datacite/10.5281/zenodo.20965124")
     assert "SigNest, first version" in page
     assert "noindex" not in page
+
+
+def _release(repo, tag, date):
+    return {
+        "observation_kind": "evidence",
+        "source": "GitHub Release",
+        "source_id": f"{repo}@{tag}",
+        "title": f"{repo} {tag}",
+        "url": f"https://github.com/{repo}/releases/tag/{tag}",
+        "published_at": f"{date}T08:00:00+00:00",
+        "snapshot_date": date,
+        "discovered_at": f"{date}T13:00:00+00:00",
+    }
+
+
+def test_a_repositorys_releases_share_one_page_that_lists_every_version(tmp_path):
+    # #599: MTEB tags a release every few days, and each release had its own
+    # page. One page per repository lists every version; each version's old
+    # address leads there and stays out of the sitemap.
+    rows = [
+        _release("embeddings-benchmark/mteb", "2.20.11", "2026-10-02"),
+        _release("embeddings-benchmark/mteb", "2.28.20", "2026-12-20"),
+        _release("embeddings-benchmark/mteb", "2.26.30", "2026-11-28"),
+        _release("other/tool", "1.0.0", "2026-11-01"),
+    ]
+    report = write_record_pages(rows, tmp_path)
+    assert report["page_count"] == 2
+    page = _page(tmp_path, "github-release/embeddings-benchmark/mteb")
+    tags = [
+        tag
+        for tag in ("2.28.20", "2.26.30", "2.20.11")
+        if f'href="https://github.com/embeddings-benchmark/mteb/releases/tag/{tag}"' in page
+    ]
+    assert tags == ["2.28.20", "2.26.30", "2.20.11"]
+    assert page.index("2.28.20") < page.index("2.26.30") < page.index("2.20.11")
+    # One release's notes are not shown as the project's description.
+    assert "embeddings-benchmark/mteb 2.28.20" not in page
+    for tag in ("2.20.11", "2.26.30", "2.28.20"):
+        old = _page(tmp_path, f"github-release/embeddings-benchmark/mteb-{tag}")
+        assert 'url=/records/github-release/embeddings-benchmark/mteb/"' in old
+        assert "noindex" in old
+    locs = _sitemap_locs(tmp_path)
+    assert f"{SITE_URL}/records/github-release/embeddings-benchmark/mteb/" in locs
+    assert not [loc for loc in locs if "/mteb-2." in loc]
+    # Repositories never merge: the other one keeps a page of its own.
+    assert "other/tool releases" in _page(tmp_path, "github-release/other/tool")
+
+
+def test_search_rows_for_every_release_link_to_the_repository_page():
+    from benchmark_radar.snapshots import link_record_pages
+
+    rows = [
+        _release("embeddings-benchmark/mteb", "2.20.11", "2026-10-02"),
+        _release("embeddings-benchmark/mteb", "2.28.20", "2026-12-20"),
+    ]
+    link_record_pages({"days": []}, rows)
+    assert {row["record_path"] for row in rows} == {
+        "/records/github-release/embeddings-benchmark/mteb/"
+    }
