@@ -12853,10 +12853,11 @@ model_cards:
     retrieved_at: 2026-12-27
     benchmarks: [sesame_turnbench_v2, livekit_eot_bench, krisp_turn_taking_test_v1, pipecat_smart_turn_data_v3_2_test, easy_turn_testset, issen_learner_calls_500_pauses]
 
-  # Qwen2.5-VL Technical Report (arXiv:2502.13923v1, Tables 4, 6, and 9).
-  # Covers Qwen2.5-VL-72B, Qwen2.5-VL-7B, and Qwen2.5-VL-3B. OmniDocBench is
-  # reported as edit distance rather than percent accuracy, so its score rows
-  # are intentionally omitted from data/benchmark_scores.yml.
+  # Qwen2.5-VL Technical Report (arXiv:2502.13923v1, Tables 3-9).
+  # Covers Qwen2.5-VL-72B, Qwen2.5-VL-7B, and Qwen2.5-VL-3B. OmniDocBench
+  # (edit distance vs percent accuracy) and IFEval (prompt-strict vs loose not
+  # stated in Table 4) are listed on the card with no score rows; GPQA is kept
+  # off the card because Table 4 does not name a split.
   - id: qwen2_5_vl_technical_report
     organization: Qwen
     model: "Qwen2.5-VL (72B / 7B / 3B)"
@@ -12864,4 +12865,4 @@ model_cards:
     published: 2025-02-19
     url: https://arxiv.org/abs/2502.13923
     retrieved_at: 2026-12-29
-    benchmarks: [mmmu, mmmu_pro, mathvista, mathvision, mmbench, mmstar, realworldqa, cc_ocr, omnidocbench, docvqa, infovqa, chartqa, ocrbench, video_mme, videommmu, longvideobench, lvbench, mlvu]
+    benchmarks: [mmmu, mmmu_pro, mathvista, mathvision, mmbench, mmstar, hallusionbench, realworldqa, mmlu_pro, mmlu_redux, livebench, math, gsm8k, humaneval, ifeval, cc_ocr, omnidocbench, ai2d, docvqa, infovqa, chartqa, ocrbench, refcoco, countbench, video_mme, videommmu, longvideobench, lvbench, mlvu, screenspot_pro, androidworld, osworld]
