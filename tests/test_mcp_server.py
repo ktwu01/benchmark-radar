@@ -285,7 +285,7 @@ def test_get_record_and_related_work_match_the_service(tmp_path: Path) -> None:
     )
 
 
-def test_discovery_keys_are_not_promised_to_get_record(tmp_path: Path) -> None:
+def test_discovery_results_open_through_a_full_view_search(tmp_path: Path) -> None:
     service = QueryService(_catalog_with_axes(tmp_path))
     radar_key = next(
         record["key"]
@@ -294,10 +294,13 @@ def test_discovery_keys_are_not_promised_to_get_record(tmp_path: Path) -> None:
     refused = _call(service, "get_record", {"key": radar_key})
     assert refused["result"]["isError"] is True
     assert refused["result"]["structuredContent"]["error"]["code"] == "wrong_layer"
-    # The tool descriptions send discovery results to a full-view search instead.
-    descriptions = {tool["name"]: tool["description"] for tool in TOOLS}
-    assert "view='full'" in descriptions["search"]
-    assert "view='full'" in descriptions["get_record"]
+    # A full-view search is the way to a discovery result's details.
+    full = _call(service, "search", {"query": "agent", "scope": "radar", "view": "full"})
+    record = next(
+        r for r in full["result"]["structuredContent"]["results"] if r["key"] == radar_key
+    )
+    assert record["match"]["matched_fields"]
+    assert record["url"]
 
 
 def test_refused_queries_are_tool_errors_and_bad_arguments_are_protocol_errors(
