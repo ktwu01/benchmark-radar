@@ -1671,10 +1671,44 @@ def _share_images(share: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def home_stats(dashboard: dict[str, Any], catalog_count: int | None = None) -> dict[str, int]:
+    """The homepage tiles' numbers, each taken from what this build published (#438).
+
+    Every value is a count another surface already states: the catalog's record
+    count (/benchmarks/), the records badge's records and days, the model-card
+    leaderboard's cards and labs, and the score progression's scores and
+    benchmarks. A count this build does not have is left out, and the page
+    hides that tile rather than show a guess.
+    """
+    corpus = dashboard.get("corpus") or {}
+    cards = dashboard.get("model_card_leaderboard") or {}
+    scores = dashboard.get("benchmark_score_progression") or {}
+    values = {
+        "catalog_benchmarks": catalog_count,
+        "records": corpus.get("observation_count"),
+        "days": dashboard.get("snapshot_count"),
+        "model_cards": cards.get("model_card_count"),
+        "labs": cards.get("organization_count"),
+        "scores": scores.get("observation_count"),
+        "scored_benchmarks": scores.get("benchmark_count"),
+    }
+    return {key: value for key, value in values.items() if isinstance(value, int) and value > 0}
+
+
+def catalog_record_count(index_path: Path) -> int | None:
+    """How many records the catalog index holds, or None without one."""
+    if not index_path.exists():
+        return None
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    count = index.get("count")
+    return count if isinstance(count, int) else len(index.get("benchmarks") or [])
+
+
 def dashboard_bootstrap(
     dashboard: dict[str, Any],
     *,
     payload_revision: str | None = None,
+    catalog_count: int | None = None,
 ) -> dict[str, Any]:
     """Return the small payload needed for the first useful dashboard paint.
 
@@ -1701,6 +1735,9 @@ def dashboard_bootstrap(
         bootstrap["payload_revision"] = payload_revision
     if dashboard.get("institution_ranking"):
         bootstrap["institution_ranking"] = dashboard["institution_ranking"]
+    # Computed from the full corpus before it is trimmed above, so the
+    # homepage's record count is the whole collection's, not the latest day's.
+    bootstrap["home_stats"] = home_stats(dashboard, catalog_count)
     return bootstrap
 
 
@@ -2250,7 +2287,11 @@ def rebuild_dashboard(
     bootstrap_path = output.with_name(f"{output.stem}-bootstrap{output.suffix}")
     _write_json(
         bootstrap_path,
-        dashboard_bootstrap(value, payload_revision=payload_revision),
+        dashboard_bootstrap(
+            value,
+            payload_revision=payload_revision,
+            catalog_count=catalog_record_count(benchmark_shard_dir.parent / "benchmark-index.json"),
+        ),
         indent=None,
     )
     trends_path = output.with_name(f"{output.stem}-trends{output.suffix}")
