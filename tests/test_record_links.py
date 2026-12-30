@@ -237,6 +237,9 @@ def test_the_record_page_shows_the_corrected_description_and_each_licence():
     [
         {"title": "New."},
         {"title_was": "Old."},
+        {"authors": ["A"]},
+        {"authors_was": []},
+        {"authors": [], "authors_was": []},
         {"summary": "New."},
         {"summary_was": "Old."},
         {"licenses": [{"applies_to": "a.jsonl", "license": "CC BY 4.0"}]},
@@ -366,3 +369,72 @@ def test_a_title_correction_stops_applying_once_the_source_changes_its_title():
     apply_author_corrections(item, corrections)
     assert item["title"] == "Corrected"
     assert item["title_corrected"] is True
+
+
+def test_the_committed_file_credits_rag_bench_india_to_its_four_authors():
+    # #1880: GitHub search gives no authors, so the page named only the source.
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / "data/snapshots/2026-09-16.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if item.get("source_id") == "AbdulCantCode/RAG-Bench-India"
+    ]
+    assert sighting["authors"] == []
+    apply_author_corrections(sighting)
+    assert sighting["authors"] == [
+        "Shaik Abdul Latif",
+        "Sharaj G S",
+        "Vishal Priya Ranjan S",
+        "Karthik M",
+    ]
+    assert sighting["authors_corrected"] is True
+    page = page_html("github/abdulcantcode/rag-bench-india", sighting)
+    assert "Shaik Abdul Latif, Sharaj G S, Vishal Priya Ranjan S, Karthik M" in page
+    assert "Given by the authors" in page
+
+
+def test_an_author_correction_stops_applying_once_the_source_names_authors():
+    corrections = {("GitHub", "a/b"): {"links": [], "authors": ["X Y"], "authors_was": []}}
+    item = {"source": "GitHub", "source_id": "a/b", "authors": ["Someone"]}
+    apply_author_corrections(item, corrections)
+    assert item == {"source": "GitHub", "source_id": "a/b", "authors": ["Someone"]}
+    item = {"source": "GitHub", "source_id": "a/b"}
+    apply_author_corrections(item, corrections)
+    assert item["authors"] == ["X Y"]
+    assert item["authors_corrected"] is True
+
+
+def _committed_sighting(snapshot: str, source_id: str) -> dict:
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / f"data/snapshots/{snapshot}.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if item.get("source_id") == source_id
+    ]
+    return sighting
+
+
+def test_the_committed_file_corrects_trustmed_vlm_at_its_authors_request():
+    # #1875: title, description and author from the repository's author.
+    sighting = _committed_sighting("2026-10-01", "aakibinesar/medical-vision-language-ai")
+    apply_author_corrections(sighting)
+    assert sighting["title"] == "TrustMed-VLM: Trustworthy Medical Vision-Language AI"
+    assert sighting["authors"] == ["Aakib Bin Nesar"]
+    assert sighting["summary"].startswith("An independent evaluation project")
+    assert sighting["title_corrected"] and sighting["summary_corrected"]
+    assert sighting["authors_corrected"]
+
+
+def test_the_committed_file_credits_the_amharic_space_to_its_creator():
+    # #1872, #1874 and #1878: one creator, one record, on every committed sighting.
+    for snapshot in ("2026-11-28", "2026-11-29"):
+        sighting = _committed_sighting(snapshot, "abdulkerim-nlp/Amharic-NLP-Evaluation")
+        apply_author_corrections(sighting)
+        assert sighting["authors"] == ["Abdulkerim Mussa Ahmed"]
+        assert sighting["authors_corrected"] is True

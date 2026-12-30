@@ -1,8 +1,8 @@
 {
   "note": "Frozen IDs for the logo audit page (site/logos.html). An ID is assigned once and never reused, so review feedback citing it stays valid across rebuilds. Which models and organizations exist is decided by models.json, not here.",
   "high_water": {
-    "O": 146,
-    "M": 1466
+    "O": 147,
+    "M": 1467
   },
   "organizations": {
     "AI21 Labs": "O-01",
@@ -66,6 +66,7 @@
     "Pipecat": "O-144",
     "Sprag": "O-145",
     "p99lab": "O-146",
+    "IBM and NASA": "O-147",
     "Meta": "O-15",
     "Microsoft": "O-16",
     "MiniMax": "O-17",
@@ -644,6 +645,7 @@
     "Sprag SPEV␟Sprag": "M-1464",
     "Sprag Turns␟Sprag": "M-1465",
     "DeepSeek-V4.1-Flash-Base␟DeepSeek": "M-1466",
+    "Prithvi-EO-1.0-100M-sen1floods11␟IBM and NASA": "M-1467",
     "Llama 3.2 3B Instruct␟Meta": "M-147",
     "Llama 3.2 90B Instruct␟Meta": "M-148",
     "Llama 3.3 70B Instruct␟Meta": "M-149",
