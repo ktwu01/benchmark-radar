@@ -6,7 +6,12 @@ import json
 import re
 from pathlib import Path
 
-from benchmark_radar.snapshots import catalog_counts, dashboard_bootstrap, home_stats
+from benchmark_radar.snapshots import (
+    catalog_counts,
+    dashboard_bootstrap,
+    dashboard_trends,
+    home_stats,
+)
 
 DASHBOARD = Path("site/index.html")
 
@@ -45,6 +50,14 @@ def test_the_score_totals_are_the_catalogs_not_the_model_card_progression():
     # every registry and leaderboard score, each with its cited document.
     stats = home_stats(_dashboard(), CATALOG)
     assert (stats["scores"], stats["scored_benchmarks"]) == (16531, 978)
+
+
+def test_the_trends_payload_carries_the_same_numbers():
+    # Trends' Refresh replaces the page's data with radar-trends.json, so a
+    # bootstrap-only copy would leave Today on the previous build's totals.
+    boot = dashboard_bootstrap(_dashboard(), catalog=CATALOG)
+    trends = dashboard_trends(_dashboard(), catalog=CATALOG)
+    assert trends["home_stats"] == boot["home_stats"]
 
 
 def test_a_count_the_build_lacks_is_left_out_not_guessed():

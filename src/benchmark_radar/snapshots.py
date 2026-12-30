@@ -1784,6 +1784,7 @@ def dashboard_trends(
     dashboard: dict[str, Any],
     *,
     payload_revision: str | None = None,
+    catalog: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Return the chart payload for Trends, without daily evidence items.
 
@@ -1804,6 +1805,10 @@ def dashboard_trends(
     }
     if payload_revision is not None:
         result["payload_revision"] = payload_revision
+    # Trends and its Refresh button replace the page's data with this payload,
+    # so it carries the homepage tiles' numbers too: a reader who refreshes
+    # here and then returns to Today sees this build's totals, not the last.
+    result["home_stats"] = home_stats(dashboard, catalog)
     return result
 
 
@@ -2297,20 +2302,17 @@ def rebuild_dashboard(
     # the sharded search index) so no browser path loads radar.json (#1608).
     graph = dashboard_graph(value)
     payload_revision = dashboard_payload_revision(value, graph)
+    catalog = catalog_counts(benchmark_shard_dir.parent / "benchmark-index.json")
     bootstrap_path = output.with_name(f"{output.stem}-bootstrap{output.suffix}")
     _write_json(
         bootstrap_path,
-        dashboard_bootstrap(
-            value,
-            payload_revision=payload_revision,
-            catalog=catalog_counts(benchmark_shard_dir.parent / "benchmark-index.json"),
-        ),
+        dashboard_bootstrap(value, payload_revision=payload_revision, catalog=catalog),
         indent=None,
     )
     trends_path = output.with_name(f"{output.stem}-trends{output.suffix}")
     _write_json(
         trends_path,
-        dashboard_trends(value, payload_revision=payload_revision),
+        dashboard_trends(value, payload_revision=payload_revision, catalog=catalog),
         indent=None,
     )
     for window_days in TODAY_WINDOW_DAYS:
