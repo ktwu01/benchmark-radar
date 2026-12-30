@@ -110,15 +110,14 @@ TOOLS: tuple[dict[str, Any], ...] = (
         "name": "get_record",
         "title": "Get a benchmark record",
         "description": (
-            "Return the full record for a catalog key, slug or name, as "
-            "`benchmark-radar show` does. Discovery (radar:) keys are refused with "
-            "wrong_layer; search with view='full' for those."
+            "Return the full record for a catalog key or slug (a search result's key), "
+            "as `benchmark-radar show` does. To find a record by name, search first. "
+            "Discovery (radar:) keys are refused with wrong_layer; search with "
+            "view='full' for those."
         ),
         "inputSchema": {
             "type": "object",
-            "properties": {
-                "key": {"type": "string", "description": "A catalog key, slug or name."}
-            },
+            "properties": {"key": {"type": "string", "description": "A catalog key or slug."}},
             "required": ["key"],
             "additionalProperties": False,
         },
