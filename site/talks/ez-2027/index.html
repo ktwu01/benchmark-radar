@@ -430,14 +430,14 @@ body.export .info, body.export .src-pop { display: none !important; }
     <div class="kicker">Benchmarks’ First Exam (BFE 1.1) · 给考题本身做第一场考试</div>
     <h2>BFE 1.1 的 13 个层级（上）：L0–L7</h2>
     <ol class="ladder eight">
-      <li class="hd" aria-hidden="true"><span>等级</span><span>核心能力</span><span>及格需要做到什么</span><span class="num">代表基准与现状</span></li>
+      <li class="hd" aria-hidden="true"><span>等级</span><span>核心能力</span><span>及格需要做到什么</span><span class="num">代表 benchmark 与现状</span></li>
       <li><span class="lv">L0</span><span class="nm">检索</span><span>从给定材料中定位并原样返回已有事实</span><span class="num">SimpleQA, DocVQA, MRCR<small>答案已在上下文里，复制而非推导</small></span></li>
       <li><span class="lv">L1</span><span class="nm">小测</span><span>几分钟内推导出简短固定答案</span><span class="num">MMLU, GSM8K, HumanEval<span class="cite"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Meta Llama 3.1 405B Instruct 模型卡（2024）：</b> MMLU 87.3、HumanEval 89.0、GSM8K 96.8。新前沿模型卡多已不再汇报这三项。</span></span><small>榜首 87%–97%：基本答满</small></span></li>
       <li><span class="lv">L2</span><span class="nm">专家题</span><span>固定标准答案，但专用来难倒博士与专家</span><span class="num">HLE, FrontierMath<span class="cite"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>发布初：</b> HLE 最高 9.4%（arXiv:2501.14249），FrontierMath &lt;2%（arXiv:2411.04872）。<b>后来：</b> HLE 升至 54.8%（Scale/CAIS 榜），FrontierMath T1–3 达 52.4%（Epoch AI）。</span></span><small>发布时 &lt;10% → 现已突破 50%</small></span></li>
       <li><span class="lv">L3</span><span class="nm">真实编程</span><span>修改真实代码仓，靠可执行测试套件判分</span><span class="num">SWE-bench<span class="cite"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Rahman, Khatoonabadi &amp; Shihab (2025, arXiv:2510.26130)：</b> 同一批 LLM 在合成玩具代码上达 84%–89%，在真实工程类上跌至 25%–34%。</span></span><small>同模型：玩具题 84–89% → 真实代码 25–34%</small></span></li>
       <li><span class="lv">L4</span><span class="nm">长程智能体</span><span>连续数小时调用工具与环境完成目标</span><span class="num">Terminal-Bench, OSWorld<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>METR Q4 2026 能力更新（2026-11-20）：</b> 50% 时间地平线 GPT-6 Astra 约 40 小时（95% CI 13–2,645 h），Opus 5.5 约 39 小时。<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR</a></span></span><small>前沿模型在 ~40 小时专家任务上达成半数</small></span></li>
       <li><span class="lv">L5</span><span class="nm">完整工作</span><span>端到端交付可付费的专业工作成果</span><span class="num">GDPval, Mercor Map<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Mercor Benchmark Map：</b> “美国 90% 的工作小时目前几乎没有被现有 benchmark 覆盖。”<a href="https://www.mercor.com/research/labor-index/benchmark-map" target="_blank" rel="noopener">Mercor</a></span></span><small>约 90% 的真实工作小时尚几乎空白</small></span></li>
-      <li><span class="lv">L6</span><span class="nm">检验测试</span><span>审计考题、判分器或榜单结论本身是否有效</span><span class="num">HELM, LMArena, 效度审计<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Desai et al. (2026, arXiv:2609.08812)：</b> 56 个基准的分析显示，同题型/同格式基准的相关性有时高于同能力维度基准。<b>FAITH-Manip (Bao et al., IEEE CISR 2026)：</b> 离线最高分设置不等于闭环实操成功率最高。</span></span><small>同格式考题有时比同能力考题更相关</small></span></li>
+      <li><span class="lv">L6</span><span class="nm">检验测试</span><span>审计考题、判分器或榜单结论本身是否有效</span><span class="num">HELM, LMArena, 效度审计<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Desai et al. (2026, arXiv:2609.08812)：</b> 56 个 benchmark 的分析显示，同题型/同格式 benchmark 的相关性有时高于同能力维度 benchmark。<b>FAITH-Manip (Bao et al., IEEE CISR 2026)：</b> 离线最高分设置不等于闭环实操成功率最高。</span></span><small>同格式考题有时比同能力考题更相关</small></span></li>
       <li><span class="lv">L7</span><span class="nm">复现研究</span><span>复现（具名）或重新发现（隐名）已知科学结论</span><span class="num">PaperBench, ResearchClawBench<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>PaperBench</b> (arXiv:2504.01848) 测复现；<b>ResearchClawBench</b> (arXiv:2606.07591) 测隐藏已知答案的重新发现。阶段划分受 AItonomy Foundation 启发。</span></span><small>虽然很难，但开考前人类已经知道答案</small></span></li>
     </ol>
   </div>
@@ -457,7 +457,7 @@ body.export .info, body.export .src-pop { display: none !important; }
       <li><span class="lv">L11</span><span class="nm">品味与判断</span><span>无确定性 oracle 时甄选假设、设计与规范，靠前瞻收益核验</span><span class="num none">普查与模型卡均为 0<small>前瞻实验收益核验（参见 rTaste）</small></span></li>
       <li><span class="lv">L12</span><span class="nm">提出问题</span><span>独立提出截止前不存在的新研究问题、猜想或框架</span><span class="num none">普查与模型卡均为 0<small>原创科学问题提出（参见 IdeaTaste）</small></span></li>
     </ol>
-    <p style="margin-top:34px;font-size:27px;color:var(--ink)"><b>在 361 个 AI-for-Science 评测中，只有 32 个问的是“建库时无人知晓答案”的问题。</b><span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>The AI4S Benchmark Index Tree</b>（Hejia Geng, AItonomy Foundation）：361 条科学基准中仅 32 条处于 L5“Frontier advancement”阶段。<a href="https://aitonomy.org/projects/benchmark" target="_blank" rel="noopener">aitonomy.org/projects/benchmark</a></span></span></p>
+    <p style="margin-top:34px;font-size:27px;color:var(--ink)"><b>在 361 个 AI-for-Science 评测中，只有 32 个问的是“建库时无人知晓答案”的问题。</b><span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>The AI4S Benchmark Index Tree</b>（Hejia Geng, AItonomy Foundation）：361 条科学 benchmark 中仅 32 条处于 L5“Frontier advancement”阶段。<a href="https://aitonomy.org/projects/benchmark" target="_blank" rel="noopener">aitonomy.org/projects/benchmark</a></span></span></p>
     <div class="source">框架致谢：Hejia Geng @ AItonomy Foundation、Jakub Pachocki @ OpenAI、Brian Keating 的 Artificial Einstein Test · BFE 1.1: arXiv:2612.02337</div>
   </div>
   <div class="footer"><span>benchmarkfirstexam.com · benchmark-radar.org/bfe/</span><span class="pg"></span></div>
@@ -471,7 +471,7 @@ body.export .info, body.export .src-pop { display: none !important; }
     <ul class="points" style="margin-top:46px;gap:34px">
       <li><b>连同一层都不能互推：</b> Claude Opus 4.5 在 SWE-bench Verified 上 <b>80.9%</b>，到同属 L3 的 SWE-bench Pro 跌至 <b>45.9%</b>；OpenAI o3 在 ARC-AGI-1 上 <b>53%</b>，到同属 L1 的 ARC-AGI-2 跌至 <b>2.9%</b>。<span class="cite"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>SWE-bench：</b> Claude Opus 4.5 System Card Table 2.4.A (Verified 80.9%)；Scale SWE-Bench Pro 公开榜标准化外壳 (45.89%；Anthropic 自测 Pro 为 52.0%)。<b>ARC-AGI：</b> ARC Prize, o3 (medium), semi-private set (2025-04-22)。</span></span></li>
       <li><b>抽象推理同样如此：</b> IJCAI 2024 研究（Gendron, Bao 等）发现，通用语言任务极强的 LLM 在抽象推理上表现很弱（其数据集 PARARULE-Plus 已进入 OpenAI Evals）。</li>
-      <li><b>每一层都在真实进步：</b> L5 真实专业工作基准 GDPval 的专家胜平率在 3 个月内从 <b>47.6%</b>（2025-09）跃升至 <b>70.9%</b>（2025-12）。<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>GDPval：</b> 发布时 Claude Opus 4.1 达 47.6% 胜/平率（arXiv:2510.04374）；2025 年 12 月 GPT-5.2 Thinking 达 70.9%（OpenAI）。</span></span></li>
+      <li><b>每一层都在真实进步：</b> L5 真实专业工作 benchmark GDPval 的专家胜平率在 3 个月内从 <b>47.6%</b>（2025-09）跃升至 <b>70.9%</b>（2025-12）。<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>GDPval：</b> 发布时 Claude Opus 4.1 达 47.6% 胜/平率（arXiv:2510.04374）；2025 年 12 月 GPT-5.2 Thinking 达 70.9%（OpenAI）。</span></span></li>
       <li><b>读分铁律：</b> 同层都换不了，跨层更不行——永远带着 BFE 等级读分数：L1 小测满分，证明不了 L4 智能体可靠，更证明不了 L9 科学发现。</li>
     </ul>
   </div>
@@ -485,15 +485,15 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2>4,525 个评测里，只有 1 个在问未知答案</h2>
     <div class="split" style="grid-template-columns:540px 1fr;gap:44px;margin-top:26px">
       <div class="bar-block" style="gap:20px">
-        <div class="stat" style="padding:22px 26px"><div class="n" style="font-size:66px">81.1%</div><div class="l" style="font-size:21px;margin-top:8px">去重定级基准（<b>3,672 / 4,525</b>）在考单一已知答案 L0–L2（新发现 74.0%，目录 90.4%）。</div></div>
-        <div class="stat hot" style="padding:22px 26px"><div class="n" style="font-size:66px">1 / 4,525</div><div class="l" style="font-size:21px;margin-top:8px">仅 <b>1</b> 个基准（<b>LiveMacroEval</b>，L10 实时宏观预测）测试开考前无人知晓的答案。</div></div>
-        <div class="note" style="font-size:22px"><b>“难”不等于“未知”。</b> HLE 和 FrontierMath 极难，但出题人早已握有标准答案；新基准在往 L3–L8 挪，却几乎没碰 L9–L12。</div>
+        <div class="stat" style="padding:22px 26px"><div class="n" style="font-size:66px">81.1%</div><div class="l" style="font-size:21px;margin-top:8px">去重定级 benchmark（<b>3,672 / 4,525</b>）在考单一已知答案 L0–L2（新发现 74.0%，目录 90.4%）。</div></div>
+        <div class="stat hot" style="padding:22px 26px"><div class="n" style="font-size:66px">1 / 4,525</div><div class="l" style="font-size:21px;margin-top:8px">仅 <b>1</b> 个 benchmark（<b>LiveMacroEval</b>，L10 实时宏观预测）测试开考前无人知晓的答案。</div></div>
+        <div class="note" style="font-size:22px"><b>“难”不等于“未知”。</b> HLE 和 FrontierMath 极难，但出题人早已握有标准答案；新 benchmark 在往 L3–L8 挪，却几乎没碰 L9–L12。</div>
       </div>
       <div style="display:flex;justify-content:center">
-        <div class="shot" style="padding:12px 14px;background:#fff;width:fit-content"><img src="assets/levels.png" style="height:640px;width:auto;display:block" alt="BFE 1.1 Figure 1：2,555 条新发现基准与 2,076 条目录基准在 L0–L12 各等级的分布柱状图（去重后 n=4,525），L0–L2 占 74.0%/90.4%，L9–L12 仅 L10 有 1 个点"></div>
+        <div class="shot" style="padding:12px 14px;background:#fff;width:fit-content"><img src="assets/levels.png" style="height:640px;width:auto;display:block" alt="BFE 1.1 Figure 1：2,555 条新发现 benchmark 与 2,076 条目录 benchmark 在 L0–L12 各等级的分布柱状图（去重后 n=4,525），L0–L2 占 74.0%/90.4%，L9–L12 仅 L10 有 1 个点"></div>
       </div>
     </div>
-    <div class="source">BFE 1.1 Figure 1（arXiv:2612.02337）· 筛查 v0.16.0 共 33,735 条记录 → 14,109 条 AI 基准 → 4,631 定级 / 4,525 精确 ID 去重 · 新发现基准仅 25% 信息足以定级（69% 因来源披露不足未定级）</div>
+    <div class="source">BFE 1.1 Figure 1（arXiv:2612.02337）· 筛查 v0.16.0 共 33,735 条记录 → 14,109 条 AI benchmark → 4,631 定级 / 4,525 精确 ID 去重 · 新发现 benchmark 仅 25% 信息足以定级（69% 因来源披露不足未定级）</div>
   </div>
   <div class="footer"><span>benchmarkfirstexam.com · arXiv:2612.02337</span><span class="pg"></span></div>
 </section>
@@ -505,15 +505,15 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2>18 家前沿实验室，只有 1 家在测未知答案</h2>
     <div class="split" style="grid-template-columns:460px 1fr;gap:36px;margin-top:22px">
       <div class="bar-block" style="gap:18px">
-        <div class="stat" style="padding:20px 24px"><div class="n" style="font-size:56px">59.8%</div><div class="l" style="font-size:20px;margin-top:8px">169 个高频模型卡基准中 <b>101</b> 个（占 <b>55.2%</b> 引用）仍是 L0–L2 考试题。</div></div>
+        <div class="stat" style="padding:20px 24px"><div class="n" style="font-size:56px">59.8%</div><div class="l" style="font-size:20px;margin-top:8px">169 个高频模型卡 benchmark 中 <b>101</b> 个（占 <b>55.2%</b> 引用）仍是 L0–L2 考试题。</div></div>
         <div class="stat" style="padding:20px 24px"><div class="n" style="font-size:56px">79 / 121</div><div class="l" style="font-size:20px;margin-top:8px">模型卡报告最多的是 <b>Terminal-Bench</b>（L4）；L3–L5 环境任务占 <b>43.1%</b> 引用（全网普查仅 13.8%）。</div></div>
         <div class="stat hot" style="padding:20px 24px"><div class="n" style="font-size:54px">1 / 18 实验室</div><div class="l" style="font-size:20px;margin-top:8px">仅 <b>Thinking Machines Lab</b> 报告了 L10（ForecastBench &amp; Prophet Arena，占 <b>0.2%</b> 引用）；L9/L11/L12 为 <b>0</b>。</div></div>
       </div>
       <div style="display:flex;justify-content:center">
-        <div class="shot" style="padding:10px;background:#fff;width:100%"><img src="assets/quadrant.png" style="width:100%;height:auto;max-height:660px;object-fit:contain;display:block" alt="BFE 1.1 Figure 2：18 家实验室 121 份前沿模型卡中 169 个已定级高频基准在 L0–L12 象限中的分布，仅 L10 有 ForecastBench 与 Prophet Arena 两个点"></div>
+        <div class="shot" style="padding:10px;background:#fff;width:100%"><img src="assets/quadrant.png" style="width:100%;height:auto;max-height:660px;object-fit:contain;display:block" alt="BFE 1.1 Figure 2：18 家实验室 121 份前沿模型卡中 169 个已定级高频 benchmark 在 L0–L12 象限中的分布，仅 L10 有 ForecastBench 与 Prophet Arena 两个点"></div>
       </div>
     </div>
-    <div class="source">在线交互探索：<a style="color:inherit" href="https://benchmark-radar.org/bfe/" target="_blank" rel="noopener">benchmark-radar.org/bfe/</a> · 冻结模型卡注册表 v0.18.0（121 卡 · 18 机构 · 169 已定级 / 210 高频基准 · 1,613 定级引用）</div>
+    <div class="source">在线交互探索：<a style="color:inherit" href="https://benchmark-radar.org/bfe/" target="_blank" rel="noopener">benchmark-radar.org/bfe/</a> · 冻结模型卡注册表 v0.18.0（121 卡 · 18 机构 · 169 已定级 / 210 高频 benchmark · 1,613 定级引用）</div>
   </div>
   <div class="footer"><span>benchmark-radar.org/bfe/ · arXiv:2612.02337</span><span class="pg"></span></div>
 </section>
@@ -522,14 +522,14 @@ body.export .info, body.export .src-pop { display: none !important; }
 <section class="slide" data-title="注意力幂律与论文效应">
   <div class="frame">
     <div class="kicker">生态真相 · 2026-12-30 近 90 天实测（1,320 个去重代码仓）</div>
-    <h2>注意力极度集中：69% 的新基准仓库一颗星都没有</h2>
+    <h2>注意力极度集中：69% 的新 benchmark 仓库一颗星都没有</h2>
     <div class="finding-grid" style="margin-top:34px;gap:48px">
       <div class="bar-block" style="gap:24px">
-        <div class="bar-row"><div class="lbl"><span>GitHub 0 星的新基准仓库</span><b>69%</b></div><div class="bar"><span class="amber" style="--w:69%"></span></div></div>
+        <div class="bar-row"><div class="lbl"><span>GitHub 0 星的新 benchmark 仓库</span><b>69%</b></div><div class="bar"><span class="amber" style="--w:69%"></span></div></div>
         <div class="bar-row"><div class="lbl"><span>Top 1% 仓库拿走的全部星标</span><b>64%</b></div><div class="bar"><span style="--w:64%"></span></div></div>
         <div class="bar-row"><div class="lbl"><span>Top 10% 仓库拿走的全部星标</span><b>96%</b></div><div class="bar"><span style="--w:96%"></span></div></div>
         <div class="bar-row"><div class="lbl"><span>建仓当天后再未提交（432/1,248）</span><b>35%</b></div><div class="bar"><span class="amber" style="--w:35%"></span></div></div>
-        <div class="note" style="font-size:22px"><b>另一口径（模型卡）：</b> 前沿模型卡引用的 370 个基准中，<b>61%</b>（227 个）只出现在一家实验室的报告里。</div>
+        <div class="note" style="font-size:22px"><b>另一口径（模型卡）：</b> 前沿模型卡引用的 370 个 benchmark 中，<b>61%</b>（227 个）只出现在一家实验室的报告里。</div>
       </div>
       <div class="bar-block" style="gap:20px">
         <div class="card" style="padding:24px 28px">
@@ -552,7 +552,7 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2>静态考题失效得比专家出题还快</h2>
     <div class="split" style="grid-template-columns:620px 1fr;gap:48px">
       <div class="bar-block" style="gap:20px">
-        <div class="stat hot" style="padding:24px 28px"><div class="n" style="font-size:62px">15.0 → 3.8 月</div><div class="l" style="font-size:21px;margin-top:8px">静态基准中位半衰期暴跌 <b>75%</b>（86 个榜单追踪；专家出题通常要 6–12 个月；<code>AIME 2025</code> 仅 2.1 个月）。<span class="cite left"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Benchmarks’ Last Exam</b> (Zhu &amp; Cat, 2026, arXiv:2611.27622)：86 个百分制榜单（2020-09 至 2026-11）。另见 ICML 2026 <i>When AI Benchmarks Plateau</i> (arXiv:2602.16763)：60 个常用榜中 29 个（48.3%）已高度/极度饱和。</span></span></div></div>
+        <div class="stat hot" style="padding:24px 28px"><div class="n" style="font-size:62px">15.0 → 3.8 月</div><div class="l" style="font-size:21px;margin-top:8px">静态 benchmark 中位半衰期暴跌 <b>75%</b>（86 个榜单追踪；专家出题通常要 6–12 个月；<code>AIME 2025</code> 仅 2.1 个月）。<span class="cite left"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Benchmarks’ Last Exam</b> (Zhu &amp; Cat, 2026, arXiv:2611.27622)：86 个百分制榜单（2020-09 至 2026-11）。另见 ICML 2026 <i>When AI Benchmarks Plateau</i> (arXiv:2602.16763)：60 个常用榜中 29 个（48.3%）已高度/极度饱和。</span></span></div></div>
         <div class="stat" style="padding:24px 28px"><div class="n" style="font-size:56px">16.8 → 95.0</div><div class="l" style="font-size:21px;margin-top:8px">SWE-bench Verified（LLM Stats 111 次记录，65 条 ≥70）。但模型卡里可见<b>协议漂移制造假饱和</b>：同协议重复观测最高仅 <b>80.6</b>，单次特调协议才到 96.0。</div></div>
         <div class="note" style="font-size:22px"><b>饱和 ≠ 解决：</b> 挤在顶部只说明尺子不再能区分模型，未必意味着任务已经被攻克。</div>
       </div>
@@ -631,8 +631,8 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2>逐题复核 749 题：336 题失败，有效天花板远低于 100%</h2>
     <div class="cards" style="margin-top:30px">
       <div class="card"><h3>Terminal-Bench 4.0</h3><div class="big">50 / 66</div><p>任务未通过人工审计：题干或判分器缺陷（<b>75.8%</b>）。</p></div>
-      <div class="card"><h3>Harvey Legal &amp; AutomationBench</h3><div class="big">71 / 100</div><p>两个基准均出现 71% 任务审计失败（含错答案、判分器绕过与答案泄漏）。</p></div>
-      <div class="card"><h3>HLE-Diamond &amp; AA-Omniscience</h3><div class="big teal">5 &amp; 1 / 100</div><p>缺陷率极低——不同基准质量天差地别，绝不能看名字猜可信度。</p></div>
+      <div class="card"><h3>Harvey Legal &amp; AutomationBench</h3><div class="big">71 / 100</div><p>两个 benchmark 均出现 71% 任务审计失败（含错答案、判分器绕过与答案泄漏）。</p></div>
+      <div class="card"><h3>HLE-Diamond &amp; AA-Omniscience</h3><div class="big teal">5 &amp; 1 / 100</div><p>缺陷率极低——不同 benchmark 质量天差地别，绝不能看名字猜可信度。</p></div>
     </div>
     <div class="finding-grid" style="margin-top:28px;gap:36px;flex:0 1 auto">
       <div class="note" style="font-size:23px"><b>总计（James Zhu 8 榜 749 题）：</b> <b>336 题</b>未通过、<b>67 题</b>存疑。一手审计来自 <b>James Zhu</b> 等人（Radar 仅索引链接）。</div>
@@ -647,7 +647,7 @@ body.export .info, body.export .src-pop { display: none !important; }
 <section class="slide" data-title="《从零到一理解 AI Benchmark》总览">
   <div class="frame">
     <div class="kicker">核心新增 · 开源 14 章定量专著（v0.2.0 · Apache-2.0）</div>
-    <h2>为什么写一本《评测书》？所有基准都是错的，但有些有用</h2>
+    <h2>为什么写一本《评测书》？所有 benchmark 都是错的，但有些有用</h2>
     <div class="split" style="grid-template-columns:760px 1fr;gap:44px;margin-top:26px">
       <div>
         <p style="font-size:25px;line-height:1.5;color:var(--ink-soft)">工程师通常靠零散博客学评测。<b>《从零到一理解 AI Benchmark》</b>把概率论、心理测量学、对抗性系统工程与 Radar / BFE 实证写进一本开源手册，配套零依赖 <code>calculations/calc.py</code>。</p>
@@ -674,7 +674,7 @@ body.export .info, body.export .src-pop { display: none !important; }
     <h2>300 题上领先 2 个百分点，在统计上等于抛硬币</h2>
     <div class="finding-grid" style="margin-top:26px;gap:42px">
       <div>
-        <div style="font-family:var(--font-mono);font-size:19px;color:var(--teal);margin-bottom:8px">基准准确率 70% 时的 95% Wilson 置信区间（calc.py se）</div>
+        <div style="font-family:var(--font-mono);font-size:19px;color:var(--teal);margin-bottom:8px">benchmark 准确率 70% 时的 95% Wilson 置信区间（calc.py se）</div>
         <table class="tbl" style="margin-top:0">
           <thead><tr><th class="num">题目数 n</th><th class="num">95% CI</th><th class="num">半宽</th><th>能分辨什么</th></tr></thead>
           <tbody>
@@ -890,7 +890,7 @@ body.export .info, body.export .src-pop { display: none !important; }
         <li><b>看活地图与 BFE 象限：</b> <code>benchmark-radar.org</code> 与 <code>/bfe/</code>，订阅每日/每周邮件简报。</li>
         <li><b>读免费中文《评测书》：</b> <code>ai-benchmark-book.com/zh-CN/</code>（含整书 PDF 与源码，欢迎提 Issue/PR）。</li>
         <li><b>下载开源数据集：</b> <code>huggingface.co/datasets/ktwu01/benchmark-radar</code>，或 2 分钟提名漏录的 benchmark。</li>
-        <li><b>提交纠错与独立审计：</b> 发现错分、漏源或发表独立审计，我们会直接挂在对应基准页旁。</li>
+        <li><b>提交纠错与独立审计：</b> 发现错分、漏源或发表独立审计，我们会直接挂在对应 benchmark 页旁。</li>
         <li><b>找资助 / 招合作者：</b> <code>fundbenchmarks.com</code> 与 <code>benchmarkcoauthors.com</code>（全量公开出处）。</li>
       </ul>
       <div class="qr-row">
