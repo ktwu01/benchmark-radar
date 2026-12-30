@@ -12852,3 +12852,13 @@ model_cards:
     url: https://huggingface.co/isseninc/issen-eot
     retrieved_at: 2026-12-27
     benchmarks: [sesame_turnbench_v2, livekit_eot_bench, krisp_turn_taking_test_v1, pipecat_smart_turn_data_v3_2_test, easy_turn_testset, issen_learner_calls_500_pauses]
+
+  - id: google_gemini_4_hydrogen_model_card
+    organization: "Google"
+    model: "Gemini 4 Hydrogen"
+    document_type: model_card
+    published: 2026-11-12
+    url: "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+    retrieved_at: 2026-12-23
+    source_urls: ["https://deepmind.google/models/model-cards/gemini-4-hydrogen/", "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/"]
+    benchmarks: [swe_sweep, terminal_bench, agents_last_exam, automationbench, vending_bench, osworld, mka, chartography, terminal_bench_science, hle]
