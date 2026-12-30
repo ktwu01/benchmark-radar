@@ -167,10 +167,17 @@ records:
   # description in the issue names the project and its creator; the summary
   # keeps only what it states in English. Its Amharic text is not translated
   # here, and the citation and verification notes have no field in this file.
+  # In #1872, #1874 and #1878 he asked again to be credited as the creator; the Space
+  # names no authors, so it now lists him as he signs, Abdulkerim Mussa Ahmed
+  # (his citation reads "Mussa, Abdulkerim"). The rest of those requests
+  # (copyright terms, commit hashes, repositories the radar has no record of)
+  # is not something a record carries.
   - source: Hugging Face
     source_id: abdulkerim-nlp/Amharic-NLP-Evaluation
-    requested_by: "The author, Abdulkerim Mussa (GitHub user abdulkerim27), in the issue"
+    requested_by: "The author, Abdulkerim Mussa (GitHub user abdulkerim27), in the issue, #1872, #1874 and #1878"
     issue: 1742
+    authors_was: []
+    authors: ["Abdulkerim Mussa Ahmed"]
     summary_was: Decker
     summary: >-
       Amharic NLP search engine built with FastAPI, created by Abdulkerim Mussa
@@ -286,3 +293,26 @@ records:
     issue: 1880
     authors_was: []
     authors: ["Shaik Abdul Latif", "Sharaj G S", "Vishal Priya Ranjan S", "Karthik M"]
+  # GitHub search gives the repository name as the title and no authors. Its
+  # author asked for this title, description and credit in the issue; the
+  # repository's LICENSE names him. His extra tags have no field here, and he
+  # keeps the existing evaluation category.
+  - source: GitHub
+    source_id: aakibinesar/medical-vision-language-ai
+    requested_by: "The repository's author, Aakib Bin Nesar (GitHub user aakibinesar), in the issue"
+    issue: 1875
+    title_was: "aakibinesar/medical-vision-language-ai"
+    title: "TrustMed-VLM: Trustworthy Medical Vision-Language AI"
+    authors_was: []
+    authors: ["Aakib Bin Nesar"]
+    summary_was: >-
+      Medical vision-language AI evaluated for calibration, distribution shift,
+      shortcut learning, and uncertainty-aware abstention on chest X-rays.
+    summary: >-
+      An independent evaluation project investigating the reliability of
+      medical vision-language and image-only models for chest radiography. The
+      project examines classification, bidirectional image–report retrieval,
+      multimodal label leakage, calibration, cross-dataset distribution shift,
+      shortcut learning, and uncertainty-aware abstention using BiomedCLIP and
+      DenseNet-121, supported by repeated-seed experiments and reproducible
+      evaluation pipelines.

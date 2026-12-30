@@ -405,3 +405,36 @@ def test_an_author_correction_stops_applying_once_the_source_names_authors():
     apply_author_corrections(item, corrections)
     assert item["authors"] == ["X Y"]
     assert item["authors_corrected"] is True
+
+
+def _committed_sighting(snapshot: str, source_id: str) -> dict:
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / f"data/snapshots/{snapshot}.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if item.get("source_id") == source_id
+    ]
+    return sighting
+
+
+def test_the_committed_file_corrects_trustmed_vlm_at_its_authors_request():
+    # #1875: title, description and author from the repository's author.
+    sighting = _committed_sighting("2026-10-01", "aakibinesar/medical-vision-language-ai")
+    apply_author_corrections(sighting)
+    assert sighting["title"] == "TrustMed-VLM: Trustworthy Medical Vision-Language AI"
+    assert sighting["authors"] == ["Aakib Bin Nesar"]
+    assert sighting["summary"].startswith("An independent evaluation project")
+    assert sighting["title_corrected"] and sighting["summary_corrected"]
+    assert sighting["authors_corrected"]
+
+
+def test_the_committed_file_credits_the_amharic_space_to_its_creator():
+    # #1872, #1874 and #1878: one creator, one record, on every committed sighting.
+    for snapshot in ("2026-11-28", "2026-11-29"):
+        sighting = _committed_sighting(snapshot, "abdulkerim-nlp/Amharic-NLP-Evaluation")
+        apply_author_corrections(sighting)
+        assert sighting["authors"] == ["Abdulkerim Mussa Ahmed"]
+        assert sighting["authors_corrected"] is True
