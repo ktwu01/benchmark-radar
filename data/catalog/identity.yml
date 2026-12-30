@@ -1034,3 +1034,15 @@ variants:
       on 40 tasks from LIBERO-Long, Object, Spatial and Goal.
     reviewed_by: "1762636400"
     reviewed_at: 2026-12-28
+
+  # #1758: the registry's RoboDojo Sim is the 42-task simulation track of
+  # RoboDojo (arXiv:2607.04434), whose catalog record covers both the
+  # simulation and the 18-task real-world tracks.
+  - of: arxiv:2607.04434
+    key: model-reports:robodojo_sim
+    relation: split_sibling
+    anchors: [arxiv:2607.04434]
+    note: >-
+      RoboDojo Sim is the 42-task simulation track of RoboDojo; the paper also
+      has an 18-task real-world track, so its scores are not scores on the
+      whole benchmark.
