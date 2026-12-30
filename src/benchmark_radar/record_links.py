@@ -16,7 +16,9 @@ carries the text the author corrected (``summary_was``). If the source later
 publishes a new description, the correction stops applying instead of hiding
 it. A corrected sighting is marked ``summary_corrected``; the source's wording
 stays in the committed snapshot. A corrected title works the same way, with
-``title_was`` and ``title_corrected``.
+``title_was`` and ``title_corrected``, and so do corrected authors, with
+``authors_was`` (empty when the source named none) and ``authors_corrected``
+(#1880).
 
 Licences become ``author_licenses``, one entry per file or subset, with the
 pinned document they come from as ``author_licenses_source``.
@@ -51,7 +53,8 @@ def load_record_corrections(path: Path) -> dict[tuple[str, str], dict[str, Any]]
     """(source, source_id) -> the corrections the record's author asked for.
 
     Each value holds ``links`` (possibly empty) and, when the entry gives
-    them, ``title``/``title_was``, ``summary``/``summary_was`` and
+    them, ``title``/``title_was``, ``authors``/``authors_was``,
+    ``summary``/``summary_was`` and
     ``licenses``/``licenses_source``.
     """
     if not path.exists():
@@ -78,6 +81,12 @@ def load_record_corrections(path: Path) -> dict[tuple[str, str], dict[str, Any]]
             raise RecordLinksError(f"{label} needs both title and title_was")
         if title:
             record["title"], record["title_was"] = title, title_was
+        if "authors" in entry or "authors_was" in entry:
+            authors = [_words(name) for name in entry.get("authors") or []]
+            if not authors or not all(authors) or "authors_was" not in entry:
+                raise RecordLinksError(f"{label} needs authors and authors_was")
+            record["authors"] = authors
+            record["authors_was"] = [_words(name) for name in entry.get("authors_was") or []]
         summary, summary_was = _words(entry.get("summary")), _words(entry.get("summary_was"))
         if bool(summary) != bool(summary_was):
             raise RecordLinksError(f"{label} needs both summary and summary_was")
@@ -97,8 +106,8 @@ def load_record_corrections(path: Path) -> dict[tuple[str, str], dict[str, Any]]
             raise RecordLinksError(f"{label} needs an https licenses_source for its licences")
         if licenses:
             record["licenses"], record["licenses_source"] = licenses, source_url
-        if not record["links"] and not {"title", "summary", "licenses"} & set(record):
-            raise RecordLinksError(f"{label} lists no links, title, summary or licences")
+        if not record["links"] and not {"title", "authors", "summary", "licenses"} & set(record):
+            raise RecordLinksError(f"{label} lists no links, title, authors, summary or licences")
         corrections[(source, source_id)] = record
     return corrections
 
@@ -138,7 +147,7 @@ def apply_author_corrections(
     item: dict[str, Any],
     corrections: dict[tuple[str, str], dict[str, Any]] | None = None,
 ) -> None:
-    """Join a sighting's author links, corrected title and description, and licences."""
+    """Join a sighting's author links, corrected title, authors and description, and licences."""
     record = (corrections if corrections is not None else _default_corrections()).get(_key(item))
     if not record:
         return
@@ -147,6 +156,12 @@ def apply_author_corrections(
     if "title" in record and _words(item.get("title")) == record["title_was"]:
         item["title"] = record["title"]
         item["title_corrected"] = True
+    if (
+        "authors" in record
+        and [_words(name) for name in item.get("authors") or []] == record["authors_was"]
+    ):
+        item["authors"] = list(record["authors"])
+        item["authors_corrected"] = True
     if "summary" in record and _words(item.get("summary")) == record["summary_was"]:
         item["summary"] = record["summary"]
         item["summary_corrected"] = True
