@@ -19,8 +19,10 @@ from typing import Any
 from .citation import cite_reminder
 from .data_store import DEFAULT_MANIFEST_URL, DataStore, default_data_home
 from .query import (
+    SEARCH_AXES,
     SEARCH_SCOPES,
     SEARCH_SORTS,
+    SEARCH_VIEWS,
     QueryError,
     QueryPaths,
     QueryService,
@@ -52,6 +54,7 @@ QUERY_COMMANDS = frozenset(
         "watch",
         "status",
         "serve",
+        "mcp",
         "related-work",
     }
 )
@@ -107,6 +110,17 @@ def _parser() -> argparse.ArgumentParser:
     search.add_argument("--modality")
     search.add_argument("--source")
     search.add_argument("--direction")
+    search.add_argument(
+        "--offset", type=int, default=0, help="Skip this many ranked results (paging)."
+    )
+    search.add_argument(
+        "--view",
+        choices=SEARCH_VIEWS,
+        default="full",
+        help="compact returns name, one-line description, year, link and score count.",
+    )
+    for axis in SEARCH_AXES:
+        search.add_argument(f"--{axis}", help=f"Keep catalog records whose {axis} axis matches.")
     search.add_argument("--json", action="store_true")
 
     show = subparsers.add_parser(
@@ -219,6 +233,11 @@ def _parser() -> argparse.ArgumentParser:
     )
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8765)
+    subparsers.add_parser(
+        "mcp",
+        parents=[data_parent],
+        help="Serve search, get_record and related_work as MCP tools over stdio.",
+    )
     return parser
 
 
@@ -738,6 +757,9 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
                     source=args.source,
                     direction=args.direction,
                     sort=args.sort,
+                    offset=args.offset,
+                    view=args.view,
+                    **{axis: getattr(args, axis) for axis in SEARCH_AXES},
                 )
                 printer = _print_json if args.json else _print_search
             elif args.command == "watch" and args.watch_command == "save":
@@ -856,6 +878,23 @@ def run_query_cli(argv: Sequence[str] | None = None) -> int:
                 print(f"Serving Benchmark Radar at http://{args.host}:{args.port}", file=sys.stderr)
                 print(cite_reminder(), file=sys.stderr)
                 serve_query_api(service, host=args.host, port=args.port)
+                return 0
+            elif args.command == "mcp":
+                # stdout carries only protocol messages, so every notice goes to stderr.
+                logging.basicConfig(
+                    level=logging.WARNING, format="%(levelname)s %(message)s", stream=sys.stderr
+                )
+                status = service.status()
+                if not status["catalog"]["complete"]:
+                    raise QueryError(
+                        "catalog detail shards are incomplete; run `benchmark-radar sync`",
+                        code="data_unavailable",
+                        status=503,
+                    )
+                _warn_missing_sources(coverage_warning())
+                from .mcp_server import serve_stdio
+
+                serve_stdio(service)
                 return 0
         assert printer is not None  # every non-serve command above sets it
         # Only once the answer exists, so a failed command's stderr stays the
