@@ -63,44 +63,6 @@ papers:
     institutions:
     - King Abdullah University of Science and Technology
     - Miami University
-  '2609.36218':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214950309
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of Alberta
-  '2609.36931':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214940977
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Johannes Gutenberg University Mainz
-    - Universidad Iberoamericana
-    - University of Colorado Boulder
-  '2609.37226':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7214917342
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Korea Advanced Institute of Science and Technology
-    - Microsoft (United States)
-  '2609.40325':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7215037298
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of California, Santa Barbara
-    - MIT Computer Science and Artificial Intelligence Laboratory
-    - Massachusetts Institute of Technology
-    - MIT-IBM Computing Research Lab
-  '2609.40333':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7215117739
-    retrieved_at: '2026-11-05'
-    institutions:
-    - University of Zagreb
-    - University of Technology Nuremberg
-    - Faculty of Electrical Engineering and Computing in Zagreb
   '2610.00314':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7215929916
@@ -117,13 +79,6 @@ papers:
     - Adobe Systems (United States)
     - University of Maryland, College Park
     - University of Georgia
-  '2610.00898':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7216311853
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Harvard University
-    - Massachusetts Institute of Technology
   '2610.01499':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7216483814
@@ -134,17 +89,6 @@ papers:
     - Westlake University
     - University of Electronic Science and Technology of China
     - Hong Kong University of Science and Technology
-  '2610.02191':
-    basis: openalex_linked_institutions
-    source_url: https://openalex.org/W7215886013
-    retrieved_at: '2026-11-05'
-    institutions:
-    - Texas A&M University
-    - Harvard University
-    - Vanderbilt University
-    - Stanford University
-    - Defense Advanced Research Projects Agency
-    - University of North Carolina at Chapel Hill
   '2610.02202':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7216217917
@@ -2267,6 +2211,14 @@ papers:
     retrieved_at: '2026-12-28'
     institutions:
     - University of Illinois Urbana-Champaign
+  '2612.39754':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7254280378
+    retrieved_at: '2026-12-30'
+    institutions:
+    - Yonsei University
+    - NAVER Cloud (South Korea)
+    - Korea University
   '2612.39846':
     basis: null
     source_url: null

@@ -774,6 +774,10 @@ benchmarks:
     unit: points
     min_score: 0
     max_score: 100
+  - benchmark_id: openrsi_ai_infra_bench
+    metric: geometric_mean_speedup
+    direction: higher_is_better
+    unit: ratio
   - benchmark_id: persona_cua_bench
     metric: task_completion
     direction: higher_is_better
@@ -902,6 +906,10 @@ benchmarks:
     unit: percent
   - benchmark_id: issen_learner_calls_500_pauses
     metric: roc_auc
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: sen1floods11
+    metric: miou
     direction: higher_is_better
     unit: percent
 
@@ -38140,6 +38148,84 @@ results:
     reported_at: 2026-09-10
     value: 86.1
     read_from: pdf_text
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: Antigravity 1.5.10, high effort, model id gemini-4-carbon, H100 NVL"
+    model: "Gemini 4 Carbon"
+    organization: Google
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 2.268
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: Kimi Code, max effort, model id kimi-k3.1-pro-m17, H100 HBM3"
+    model: "Kimi K3.1 Pro"
+    organization: Moonshot AI
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.769
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: Claude Code, max effort, model id claude-opus-5-5, H100 HBM3"
+    model: "Claude Opus 5.5"
+    organization: Anthropic
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.768
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: DeepSeek Harness dsh 0.2.2-rc.5, max effort, model id deepseek-v4.1-flash-m17, H100 NVL"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.53
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: ZCode 3.15.1, max effort, model id glm-5.3, H100 NVL"
+    model: "GLM-5.3"
+    organization: Z.ai
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.354
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: openrsi_ai_infra_bench
+    instrument: openrsi_ai_infra_bench_8_tasks
+    protocol: "Geometric mean over 8 SGLang-Omni serving tasks (5 TTS, 3 ASR) of the best verified throughput speedup against the task's starting baseline (1.0x), within the first 24 hours of one unguided single-agent run per task, on one H100 GPU; harness: Codex, xhigh effort, model id gpt-6-astra, H100 HBM3"
+    model: "GPT-6 Astra"
+    organization: OpenAI
+    source_id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    reported_at: 2026-12-02
+    value: 1.219
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: sen1floods11
+    instrument: sen1floods11_hand_labeled_test
+    protocol: "Mean IoU over two classes (no water, water/flood); Sentinel-2, six bands (Blue, Green, Red, Narrow NIR, SWIR 1, SWIR 2), single timestep; Prithvi-EO-1.0-100M fine-tuned for 100 epochs. Measured by the model's makers"
+    model: Prithvi-EO-1.0-100M-sen1floods11
+    organization: IBM and NASA
+    source_id: ibm_nasa_prithvi_eo_1_0_100m_sen1floods11_model_card
+    reported_at: 2023-08-01
+    value: 88.68
+    read_from: html_text
+  - benchmark_id: sen1floods11
+    instrument: sen1floods11_bolivia_holdout
+    protocol: "Mean IoU over two classes (no water, water/flood); Sentinel-2, six bands (Blue, Green, Red, Narrow NIR, SWIR 1, SWIR 2), single timestep; Prithvi-EO-1.0-100M fine-tuned for 100 epochs. Measured by the model's makers; unseen Bolivia flood event held out from training"
+    model: Prithvi-EO-1.0-100M-sen1floods11
+    organization: IBM and NASA
+    source_id: ibm_nasa_prithvi_eo_1_0_100m_sen1floods11_model_card
+    reported_at: 2023-08-01
+    value: 86.66
+    read_from: html_text
   - benchmark_id: ai_intelligence_test
     instrument: ai_intelligence_test_67_boards_2026_12_28
     protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort high; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"

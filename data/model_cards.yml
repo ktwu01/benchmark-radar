@@ -562,6 +562,18 @@ source_documents:
     benchmarks: [openphysics_bench, openphysics_bench_lite]
     retrieved_at: 2026-12-22
 
+  # OpenRSI AI-Infra-Bench's own leaderboard (#1840), 6 models. Its README's
+  # Overall Summary table, read at the pinned commit; results/main.json gives
+  # the snapshot date, 2026-12-02. The headline numbers are unchanged since the
+  # first commit (0f95a08); later commits only re-linked the per-task runs.
+  - id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    name: OpenRSI AI-Infra-Bench leaderboard (2026-12-02)
+    publisher: OpenRSI Foundation
+    document_type: benchmark_leaderboard
+    url: https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/README.md#leaderboard
+    benchmarks: [openrsi_ai_infra_bench]
+    retrieved_at: 2026-12-28
+
   # AI Intelligence Test's technical report (#1821) at 9544795, its "Flash
   # results after individual rechecks" table: the author's own runs of two
   # models at three settings on all 67 boards of the current set (2026-12-28).
@@ -10299,6 +10311,46 @@ benchmarks:
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
 
+  # #1840: the OpenRSI Foundation's other two benchmarks, beside OpenPhysics-Bench
+  # above. Both release dates are the launch entries in OpenRSI-Index's NEWS.md
+  # at d0e2311 (2026-09-23 and 2026-11-23); the AI-Infra-Bench repository's own
+  # history starts later, on 2026-12-02, so its first commit is not the release.
+  - id: openrsi_index
+    name: OpenRSI Index
+    aliases: ["OpenRSI Index", "OpenRSI-Index"]
+    domain: agent
+    creator: OpenRSI Foundation
+    url: https://github.com/OpenRSI-Foundation/OpenRSI-Index
+    released: 2026-09-23
+    caveat: >-
+      Preview v0.1 of an open benchmark for research agents: each task is a real,
+      fully open model-development project, and the agent tries to improve on the
+      original authors' released recipe. The score is the final artifact's result
+      minus that recipe's result rerun unchanged, re-checked by an independent
+      verifier, with hard policy violations scored zero. Tasks keep arriving
+      through its RSI-Anything pipeline, so the task set changes between releases
+      and a result needs its task and date. Apache-2.0 code. No scores are
+      recorded. Not to be confused with Scale AI's RSI-Bench, or with the
+      llm-stats "RSI Index" record, which is OpenAI's aggregate of internal
+      AI-research evaluations.
+  - id: openrsi_ai_infra_bench
+    name: OpenRSI AI-Infra-Bench
+    aliases: ["OpenRSI AI-Infra-Bench", "OpenRSI-AI-Infra-Bench", "AI-Infra-Bench"]
+    domain: coding_agent
+    creator: OpenRSI Foundation
+    url: https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench
+    released: 2026-11-23
+    caveat: >-
+      Part of OpenRSI Index, built with the SGLang-Omni team: 8 single-GPU tasks
+      in which a coding agent speeds up a real speech serving stack (5 TTS, 3 ASR)
+      with the model weights and GPU fixed. A score is a throughput ratio against
+      the task's starting baseline (1.0x), verified under quality and latency
+      limits, and each accepted improvement becomes the next baseline. Its own
+      leaderboard reports one 24-hour run per model and agent program, so a result
+      needs its harness, effort level and GPU. Apache-2.0 code. The recorded score
+      is the leaderboard's geometric mean speedup over all 8 tasks; its per-task
+      ratios and the TTS and ASR means stay in the source.
+
   # #1807. `released` is the first arXiv version, 10 November 2026.
   - id: continual_arc
     name: Continual-ARC
@@ -10665,6 +10717,20 @@ benchmarks:
       also differ between quiet audio, degraded sound conditions, and whether
       the agent's previous line is supplied as context.
 
+
+  - id: sen1floods11
+    name: Sen1Floods11
+    aliases: ["Sen1Floods11", "Sen1Floods 11"]
+    domain: vision
+    creator: Cloud to Street
+    url: https://openaccess.thecvf.com/content_CVPRW_2020/html/w11/Bonafilia_Sen1Floods11_A_Georeferenced_Dataset_to_Train_and_Test_Deep_Learning_CVPRW_2020_paper.html
+    caveat: >-
+      Flood-water segmentation of Sentinel-1 and Sentinel-2 chips. The
+      hand-labeled set is small (446 chips from 11 flood events), so the test
+      split and the held-out Bolivia event give different numbers for the same
+      model, and they are separate instruments here. Results also depend on
+      which sensor and bands go in, how many timesteps, and whether a score is
+      mIoU over both classes or IoU of the water class alone.
 
 
   - id: vals_code_migration
@@ -12888,3 +12954,12 @@ model_cards:
     url: https://huggingface.co/isseninc/issen-eot
     retrieved_at: 2026-12-27
     benchmarks: [sesame_turnbench_v2, livekit_eot_bench, krisp_turn_taking_test_v1, pipecat_smart_turn_data_v3_2_test, easy_turn_testset, issen_learner_calls_500_pauses]
+  - id: ibm_nasa_prithvi_eo_1_0_100m_sen1floods11_model_card
+    organization: IBM and NASA
+    model: Prithvi-EO-1.0-100M-sen1floods11
+    model_kind: specialized
+    document_type: model_card
+    published: 2023-08-01
+    url: https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11
+    retrieved_at: 2026-12-28
+    benchmarks: [sen1floods11]
