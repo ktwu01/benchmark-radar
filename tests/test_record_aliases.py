@@ -244,3 +244,14 @@ def test_a_release_address_that_carried_a_hash_still_redirects(tmp_path):
     write_record_pages(rows, tmp_path)
     for old in before.values():
         assert 'url=/records/github-release/lab/tool/"' in _page(tmp_path, old)
+
+
+def test_release_tags_that_differ_only_in_case_are_two_versions(tmp_path):
+    # GitHub tag names are case-sensitive: a row for v1.0 carrying a link to
+    # V1.0 stands for two releases.
+    row = _release("lab/tool", "v1.0", "2026-11-01")
+    row["artifact_urls"] = ["https://github.com/Lab/Tool/releases/tag/V1.0"]
+    write_record_pages([row, _release("lab/tool", "v2.0", "2026-12-01")], tmp_path)
+    page = _page(tmp_path, "github-release/lab/tool")
+    assert 'href="https://github.com/lab/tool/releases/tag/v1.0"' in page
+    assert 'href="https://github.com/lab/tool/releases/tag/V1.0"' in page

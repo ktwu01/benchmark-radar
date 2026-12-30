@@ -125,6 +125,20 @@ def _carried_release_tags(item: dict[str, Any], repo: str) -> list[str]:
     return tags
 
 
+_RELEASE_TAG_LINK = re.compile(
+    r"https://github\.com/(?P<repo>[^/]+/[^/]+)/releases/tag/(?P<tag>[^/]+)/?", re.IGNORECASE
+)
+
+
+def _link_identity(link: str) -> str:
+    """A link for comparison: a release link's repository is case-blind, as
+    GitHub's is, but its tag is not (``v1.0`` and ``V1.0`` are two tags)."""
+    match = _RELEASE_TAG_LINK.fullmatch(link)
+    if match is None:
+        return link
+    return f"release:{match['repo'].casefold()}@{match['tag']}"
+
+
 def fold_release_versions(
     rows: list[dict[str, Any]], legacy_slugs: dict[str, str] | None = None
 ) -> list[dict[str, Any]]:
@@ -169,7 +183,8 @@ def fold_release_versions(
         for item in releases:
             absorbed |= {str(value) for value in item.get("absorbed_source_ids") or []}
         versions: list[dict[str, Any]] = []
-        seen_tags = {str(item["source_id"]).partition("@")[2].casefold() for item in releases}
+        # Tags compare exactly: GitHub tag names are case-sensitive.
+        seen_tags = {str(item["source_id"]).partition("@")[2] for item in releases}
         for item in releases:
             versions.append(
                 {
@@ -179,9 +194,9 @@ def fold_release_versions(
                 }
             )
             for tag in _carried_release_tags(item, repo):
-                if tag.casefold() in seen_tags:
+                if tag in seen_tags:
                     continue
-                seen_tags.add(tag.casefold())
+                seen_tags.add(tag)
                 # Ingest kept no date for a release it folded into a link.
                 versions.append(
                     {
@@ -190,12 +205,12 @@ def fold_release_versions(
                         "url": f"https://github.com/{repo}/releases/tag/{tag}",
                     }
                 )
-        release_links = {str(version["url"]).casefold() for version in versions}
+        release_links = {_link_identity(str(version["url"])) for version in versions}
         related: list[str] = []
         for item in releases:
             for value in item.get("artifact_urls") or []:
                 link = str(value or "")
-                if link and link.casefold() not in release_links and link not in related:
+                if link and _link_identity(link) not in release_links and link not in related:
                     related.append(link)
         old_slugs = sorted(
             {
