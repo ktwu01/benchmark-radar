@@ -55,7 +55,7 @@ QUERY_COMMANDS = frozenset(
         "related-work",
     }
 )
-RELATED_WORK_FORMATS = ("latex", "bibtex", "markdown")
+RELATED_WORK_FORMATS = ("latex", "bibtex", "markdown", "review")
 
 
 def _data_parent() -> argparse.ArgumentParser:
@@ -497,7 +497,7 @@ def _related_work_printer(
                 "complete them before citing.",
                 file=sys.stderr,
             )
-        stream = sys.stderr if args.json or args.format in {"latex", "bibtex"} else sys.stdout
+        stream = sys.stderr if args.json or args.format != "markdown" else sys.stdout
         for placement in payload["citation_placements"]:
             location = (
                 f"{placement['file']}:{placement['line']}"
