@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1257,
+  "model_count": 1258,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 508
+    "model_reports": 509
   },
   "multiple_sources": 188,
   "organizations": [
@@ -2883,6 +2883,17 @@
       ],
       "source_counts": {
         "model_reports": 52
+      }
+    },
+    {
+      "key": "deepseek-deepseek-v4-1-flash-1214",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "organization": "DeepSeek",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 3
       }
     },
     {
@@ -14248,7 +14259,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 73
+        "model_reports": 76
       }
     },
     {

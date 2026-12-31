@@ -574,6 +574,19 @@ source_documents:
     benchmarks: [openrsi_ai_infra_bench]
     retrieved_at: 2026-12-28
 
+  # AI Intelligence Test's technical report (#1821) at 9544795, its "Flash
+  # results after individual rechecks" table: the author's own runs of two
+  # models at three settings on all 67 boards of the current set (2026-12-28).
+  # Its other tables are left out: the Claude and GPT totals combine these runs
+  # with ChessBench v2's, and the 44-board archive rescored ChessBench's runs.
+  - id: ai_intelligence_test_report_2026_12_28
+    name: AI Intelligence Test report, Flash results on 67 boards (2026-12-28)
+    publisher: AI Model Tester
+    document_type: benchmark_leaderboard
+    url: https://github.com/qikeng2/ai-model-tester/blob/9544795bfc34bbfc6ef327bf4c895554d3697d18/docs/ai-intelligence-test/README.md#flash-results-after-individual-rechecks
+    benchmarks: [ai_intelligence_test]
+    retrieved_at: 2026-12-28
+
   # Continual-ARC's paper (#1807). Table 1 is the authors' own runs, so the rows are
   # publisher runs. The numbers are read from Table 1 of arXiv 2611.14505v1; the
   # authors' repository keeps that version's LaTeX source (paper/sections/tables/
@@ -11455,6 +11468,29 @@ benchmarks:
       images come from existing datasets, some may appear in training data.
       Its lexical tree lets users build custom subsets, so an overall accuracy
       and a subset accuracy are not comparable.
+
+  # #1821. The date is the "Archive · December 26, 2026" study in the test's
+  # technical report at 9544795, the first published selection and scores.
+  - id: ai_intelligence_test
+    name: AI Intelligence Test
+    aliases: ["AI Intelligence Test", "AI Model Tester chess test"]
+    domain: reasoning
+    creator: AI Model Tester
+    url: https://github.com/qikeng2/ai-model-tester/tree/9544795bfc34bbfc6ef327bf4c895554d3697d18/docs/ai-intelligence-test
+    released: 2026-12-26
+    caveat: >-
+      An interactive chess-puzzle test adapted from ChessBench v2 (Lichess
+      positions, vorahardik7/chess-bench): eight boards go in one prompt, and a
+      two-move puzzle counts only when both moves match the solution. Its board
+      set changed on 2026-12-28 from 44 positions in four archive levels to 67
+      in four new levels, and the report says to compare scores only on the same
+      boards. Its reference results mix ChessBench's own one-puzzle-per-request
+      runs with the author's batched and rechecked local runs, which the report
+      says cannot isolate the model, so a result needs its board set and
+      procedure. MIT-licensed. Recorded scores are the author's own runs on all
+      67 boards of the 2026-12-28 set: boards solved out of 67, run in groups of
+      one to eight boards, with incomplete answers retried one board at a time
+      or with a higher output cap.
 
 model_cards:
   - id: openai_gpt_5_system_card
