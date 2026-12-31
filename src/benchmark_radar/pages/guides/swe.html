@@ -49,7 +49,8 @@
       <li><a href="#assurance">Testing, review and secure development (55)</a></li>
       <li><a href="#understand">Code understanding, navigation and collaboration (73)</a></li>
       <li><a href="#ops">Terminal, infrastructure and operations (36)</a></li>
-      <li><a href="#program">Executable programming and optimization (156)</a></li>
+      <li><a href="#performance">Performance optimization and accelerator kernels (22)</a></li>
+      <li><a href="#program">Executable programming and algorithmic tasks (134)</a></li>
       <li><a href="#data">Database programming and query generation (30)</a></li>
     </ul>
   </nav>
@@ -459,11 +460,37 @@
       <li><a href="/benchmarks/underspecbench/">UnderSpecBench</a> · Performs DevOps tasks while respecting constraints in underspecified instructions.</li>
     </ul>
   </section>
+  <section aria-labelledby="performance">
+    <h2 id="performance">Performance optimization and accelerator kernels (22)</h2>
+    <ul class="links entries">
+      <li><a href="/benchmarks/accelerate-bench/">Accelerate Bench</a> · Speeds up scientific computing programs while preserving correctness.</li>
+      <li><a href="/benchmarks/atrex-bench/">Atrex-Bench</a> · Writes GPU kernels matching reference operators on shapes drawn from production inference.</li>
+      <li><a href="/benchmarks/autolab/">AutoLab</a> · Runs extended optimization workloads spanning systems, GPU kernels and related technical tasks.</li>
+      <li><a href="/benchmarks/cann-bench/">CANN Bench</a> · Generates operators for Huawei Ascend NPUs and checks their correctness and performance.</li>
+      <li><a href="/benchmarks/dseffi-bench/">DSEffi-Bench</a> · Measures both correctness and runtime of generated data-science programs.</li>
+      <li><a href="/benchmarks/fastkernels/">FastKernels</a> · Writes efficient kernels for production inference operators.</li>
+      <li><a href="/benchmarks/gpuphysbench/">GPUPhysBench</a> · Implements GPU physics simulations and measures correctness and speed.</li>
+      <li><a href="/benchmarks/jeto-bench/">JETO-Bench</a> · Improves Java execution time on tasks drawn from real optimization patches.</li>
+      <li><a href="/benchmarks/kernelbench-hard/">KernelBench Hard</a> · Optimizes GPU kernels on the hardest reported problem set.</li>
+      <li><a href="/benchmarks/kernel-bench-l3/">KernelBench Level 3</a> · Optimizes GPU kernel workloads and measures both correctness and speed.</li>
+      <li><a href="/benchmarks/kernelbenchinternal/">KernelBenchInternal</a> · Measures GPU kernel programming in an internal evaluation with limited public task details in Radar.</li>
+      <li><a href="/benchmarks/kernelgen-1p/">KernelGen 1P</a> · Implements and optimizes compute kernels.</li>
+      <li><a href="/benchmarks/kernelgenbench/">KernelGenBench</a> · Generates and verifies Triton kernels corresponding to 210 operators.</li>
+      <li><a href="/benchmarks/perfopt-bench/">PERFOPT-Bench</a> · Profiles and improves slow software while preserving correctness.</li>
+      <li><a href="/benchmarks/phi-bench/">Phi-Bench</a> · Implements kernels and optimizes end-to-end components of LLM infrastructure.</li>
+      <li><a href="/benchmarks/ptxbench/">PTXBench</a> · Writes PTX implementations checked for correctness and GPU performance.</li>
+      <li><a href="/benchmarks/realistictritonbench/">RealisticTritonBench</a> · Writes Triton kernels based on real development changes.</li>
+      <li><a href="/benchmarks/segabench/">SeGaBench</a> · Implements semantic optimizations that preserve program behavior.</li>
+      <li><a href="/benchmarks/swe-fficiency/">SWE-fficiency</a> · Optimizes real software and measures the resulting runtime.</li>
+      <li><a href="/records/github-organization/ibm/swe-kernel-bench/">SWE-kernel-bench</a> · Produces GPU kernels for a live evaluation with runnable tasks.</li>
+      <li><a href="/records/arxiv/2606.25530/">SWE-Opt</a> · Optimizes performance in existing software repositories.</li>
+      <li><a href="/benchmarks/swe-perf/">SWE-Perf</a> · Improves the performance of existing software.</li>
+    </ul>
+  </section>
   <section aria-labelledby="program">
-    <h2 id="program">Executable programming and optimization (156)</h2>
+    <h2 id="program">Executable programming and algorithmic tasks (134)</h2>
     <ul class="links entries">
       <li><a href="/records/kaggle-dataset/mohitnehete2005/verified-python-problems/">136K Python Problems</a> · Solves synthetic Python exercises with pass/fail judgments.</li>
-      <li><a href="/benchmarks/accelerate-bench/">Accelerate Bench</a> · Speeds up scientific computing programs while preserving correctness.</li>
       <li><a href="/benchmarks/aethercode/">AetherCode</a> · Solves olympiad-level algorithmic programming problems.</li>
       <li><a href="/records/xbsleepy/xbsleepy-2611.13183/">AgentScript-Eval</a> · Generates code in an enterprise domain-specific language.</li>
       <li><a href="/benchmarks/ai4ai-bench/">AI4AI-Bench</a> · Changes algorithms in frozen research repositories and evaluates them against their baselines.</li>
@@ -472,8 +499,6 @@
       <li><a href="/benchmarks/ale-bench/">ALE-Bench</a> · Solves algorithmic programming contests scored by solution quality.</li>
       <li><a href="/benchmarks/apps/">APPS</a> · Writes programs for natural-language programming problems and runs them against tests.</li>
       <li><a href="/benchmarks/atmoscoder-bench/">AtmosCoder-Bench</a> · Implements atmospheric-science computations checked by execution.</li>
-      <li><a href="/benchmarks/atrex-bench/">Atrex-Bench</a> · Writes GPU kernels matching reference operators on shapes drawn from production inference.</li>
-      <li><a href="/benchmarks/autolab/">AutoLab</a> · Runs extended optimization workloads spanning systems, GPU kernels and related technical tasks.</li>
       <li><a href="/benchmarks/autoworldmodel-bench/">AutoWorldModel-Bench</a> · Improves a baseline world model with code changes under a fixed compute budget.</li>
       <li><a href="/benchmarks/benchcad/">BenchCAD</a> · Generates and reasons about executable CadQuery programs for mechanical parts.</li>
       <li><a href="/records/arxiv/2611.09933/">BIBIMBAP</a> · Writes code for building-information modeling tasks.</li>
@@ -481,7 +506,6 @@
       <li><a href="/benchmarks/bigcodebench-hard/">BigCodeBench-Hard</a> · Solves the harder subset of practical library-using tasks from BigCodeBench.</li>
       <li><a href="/benchmarks/bigobench/">BigO(Bench)</a> · Writes programs that meet complexity requirements and reasons about time and space.</li>
       <li><a href="/records/arxiv/2603.14501/">CangjieBench</a> · Solves programming tasks in Cangjie, a lower-resource language.</li>
-      <li><a href="/benchmarks/cann-bench/">CANN Bench</a> · Generates operators for Huawei Ascend NPUs and checks their correctness and performance.</li>
       <li><a href="/benchmarks/cfeval/">CFEval</a> · Generates code to solve programming problems.</li>
       <li><a href="/benchmarks/chase-code/">CHASE-Code</a> · Solves synthetic programming challenges constructed to stress code reasoning.</li>
       <li><a href="/benchmarks/clever/">CLEVER</a> · Writes Lean programs and supplies machine-checked correctness proofs.</li>
@@ -503,17 +527,14 @@
       <li><a href="/benchmarks/ds-1000/">DS-1000</a> · Writes code using common Python data-science libraries and checks it against tests.</li>
       <li><a href="/benchmarks/ds-arena-code/">DS-Arena-Code</a> · Generates code for practical data-science tasks.</li>
       <li><a href="/benchmarks/ds-fim-eval/">DS-FIM-Eval</a> · Completes missing code spans in DeepSeek&#x27;s internal evaluation.</li>
-      <li><a href="/benchmarks/dseffi-bench/">DSEffi-Bench</a> · Measures both correctness and runtime of generated data-science programs.</li>
       <li><a href="/benchmarks/dycodeeval/">DyCodeEval</a> · Tests programming ability using dynamically generated problems.</li>
       <li><a href="/benchmarks/edit2tikz/">Edit2TikZ</a> · Edits diagrams by modifying compilable TikZ source code.</li>
       <li><a href="/benchmarks/evallab/">EvalLab</a> · Solves a frozen Python task set used for paired model comparisons.</li>
       <li><a href="/records/arxiv/2610.03971/">Executable HLS Repair Benchmark</a> · Repairs high-level synthesis designs and validates the resulting implementation.</li>
       <li><a href="/records/arxiv/2611.23268/">f2x50</a> · Migrates Fortran repositories to other languages with behavior checks.</li>
-      <li><a href="/benchmarks/fastkernels/">FastKernels</a> · Writes efficient kernels for production inference operators.</li>
       <li><a href="/benchmarks/flame-vlm-code/">Flame-VLM-Code</a> · Uses visual inputs to generate code in the Flame-VLM evaluation.</li>
       <li><a href="/benchmarks/frontiercs/">FrontierCS</a> · Solves advanced computer science tasks that require theory and implementation.</li>
       <li><a href="/benchmarks/gnn-cb/">GNN-CB</a> · Implements solutions to graph-structured machine learning problems.</li>
-      <li><a href="/benchmarks/gpuphysbench/">GPUPhysBench</a> · Implements GPU physics simulations and measures correctness and speed.</li>
       <li><a href="/benchmarks/humaneval-2/">HumanEval</a> · Writes Python functions from docstrings and checks them with unit tests.</li>
       <li><a href="/benchmarks/humanevalfim-average/">HumanEval FIM Average</a> · Aggregates results across HumanEval fill-in-the-middle settings.</li>
       <li><a href="/benchmarks/humaneval-plus/">HumanEval+</a> · Runs HumanEval solutions against EvalPlus&#x27;s expanded tests.</li>
@@ -529,12 +550,6 @@
       <li><a href="/benchmarks/isa-bench/">ISA-Bench</a> · Writes constrained instruction sequences for programming puzzles.</li>
       <li><a href="/benchmarks/ishigaki-ids-bench/">Ishigaki-IDS-Bench</a> · Generates machine-readable XML requirements for building-information models.</li>
       <li><a href="/benchmarks/itpeval/">ITPEval</a> · Translates formal proofs across interactive theorem provers.</li>
-      <li><a href="/benchmarks/jeto-bench/">JETO-Bench</a> · Improves Java execution time on tasks drawn from real optimization patches.</li>
-      <li><a href="/benchmarks/kernelbench-hard/">KernelBench Hard</a> · Optimizes GPU kernels on the hardest reported problem set.</li>
-      <li><a href="/benchmarks/kernel-bench-l3/">KernelBench Level 3</a> · Optimizes GPU kernel workloads and measures both correctness and speed.</li>
-      <li><a href="/benchmarks/kernelbenchinternal/">KernelBenchInternal</a> · Measures GPU kernel programming in an internal evaluation with limited public task details in Radar.</li>
-      <li><a href="/benchmarks/kernelgen-1p/">KernelGen 1P</a> · Implements and optimizes compute kernels.</li>
-      <li><a href="/benchmarks/kernelgenbench/">KernelGenBench</a> · Generates and verifies Triton kernels corresponding to 210 operators.</li>
       <li><a href="/benchmarks/lbpp-v2/">LBPP v2</a> · Solves Python programming tasks in the revised Less Basic Python Problems suite.</li>
       <li><a href="/benchmarks/lilybench/">LilyBench</a> · Generates symbolic music in compilable LilyPond notation.</li>
       <li><a href="/benchmarks/livecodebench-6/">LiveCodeBench</a> · Evaluates coding tasks from a continuously refreshed set of programming contests.</li>
@@ -573,17 +588,13 @@
       <li><a href="/benchmarks/pace-bench/">PACE-Bench</a> · Adapts existing simulation code to a target problem and validates it in a simulator.</li>
       <li><a href="/benchmarks/pair-bench/">PAIR-Bench</a> · Repairs incorrect programs using diagnostic feedback.</li>
       <li><a href="/benchmarks/paperbench-2/">PaperBench</a> · Reimplements AI research papers and checks their code and results against rubrics.</li>
-      <li><a href="/benchmarks/perfopt-bench/">PERFOPT-Bench</a> · Profiles and improves slow software while preserving correctness.</li>
       <li><a href="/records/arxiv/2603.15976/">PETSc Scientific Code Evaluation</a> · Measures generated scientific code using executable PETSc programming tasks.</li>
-      <li><a href="/benchmarks/phi-bench/">Phi-Bench</a> · Implements kernels and optimizes end-to-end components of LLM infrastructure.</li>
       <li><a href="/benchmarks/physimcode/">PhySimCode</a> · Generates simulation code from videos of physical phenomena.</li>
       <li><a href="/benchmarks/polycodeeval/">PolyCodeEval</a> · Measures code generation across multiple languages and levels of software scope.</li>
       <li><a href="/benchmarks/porting-benchmark/">Porting Benchmark</a> · Backports fixes across versions, branches and repositories.</li>
       <li><a href="/benchmarks/powercodebench/">PowerCodeBench</a> · Provides a benchmark generator for executable power-system programming tasks.</li>
-      <li><a href="/benchmarks/ptxbench/">PTXBench</a> · Writes PTX implementations checked for correctness and GPU performance.</li>
       <li><a href="/benchmarks/qc-stark/">QC-Stark</a> · Writes and debugs programs across quantum computing tasks.</li>
       <li><a href="/benchmarks/qiskit-quantumkatas/">Qiskit QuantumKatas</a> · Solves quantum programming exercises checked with circuit simulation.</li>
-      <li><a href="/benchmarks/realistictritonbench/">RealisticTritonBench</a> · Writes Triton kernels based on real development changes.</li>
       <li><a href="/benchmarks/revengebench/">RevengeBench</a> · Reconstructs programmatic game policies from observed behaviors.</li>
       <li><a href="/benchmarks/rexbench/">RExBench</a> · Implements extensions to published AI research code.</li>
       <li><a href="/benchmarks/rle-bench/">RLE-Bench</a> · Writes and improves software for robot learning experiments.</li>
@@ -593,17 +604,12 @@
       <li><a href="/benchmarks/scicode-3/">SciCode</a> · Writes executable solutions to research problems curated by scientists.</li>
       <li><a href="/benchmarks/scifigure2code/">SciFigure2Code</a> · Generates editable plotting code that reproduces scientific figures.</li>
       <li><a href="/records/crossref/10.1145/3832131/">ScratchNet</a> · Completes Scratch programming tasks from multimodal inputs.</li>
-      <li><a href="/benchmarks/segabench/">SeGaBench</a> · Implements semantic optimizations that preserve program behavior.</li>
       <li><a href="/benchmarks/skillsbench-2/">SkillsBench</a> · Completes self-contained programming tasks drawn from varied software development scenarios.</li>
       <li><a href="/benchmarks/slopcodebench/">SlopCodeBench</a> · Extends its own earlier solution through a sequence of tested checkpoints.</li>
       <li><a href="/benchmarks/socsci-repro-bench/">SocSci-Repro-Bench</a> · Writes and runs code to reproduce published social-science results.</li>
       <li><a href="/benchmarks/soliditybench/">SolidityBench</a> · Generates Solidity code using repository context and smart contract requirements.</li>
       <li><a href="/benchmarks/spec2game/">Spec2Game</a> · Implements playable games and checks specified behaviors.</li>
       <li><a href="/benchmarks/studenteval/">StudentEval</a> · Writes Python programs from prompts written by novice programmers.</li>
-      <li><a href="/benchmarks/swe-fficiency/">SWE-fficiency</a> · Optimizes real software and measures the resulting runtime.</li>
-      <li><a href="/records/github-organization/ibm/swe-kernel-bench/">SWE-kernel-bench</a> · Produces GPU kernels for a live evaluation with runnable tasks.</li>
-      <li><a href="/records/arxiv/2606.25530/">SWE-Opt</a> · Optimizes performance in existing software repositories.</li>
-      <li><a href="/benchmarks/swe-perf/">SWE-Perf</a> · Improves the performance of existing software.</li>
       <li><a href="/benchmarks/syntaxbench/">SyntaxBench</a> · Repairs or completes code with fine-grained syntactic constraints.</li>
       <li><a href="/benchmarks/t2j-bench/">T2J-Bench</a> · Migrates PyTorch codebases to JAX and verifies equivalence.</li>
       <li><a href="/benchmarks/texfix-bench/">TeXFix-Bench</a> · Repairs document source code in LaTeX, Typst and Markdown.</li>

@@ -242,6 +242,30 @@ def test_seed_ranks_score_points_without_source_preference():
     assert "LLM Stats" in markup
 
 
+def test_score_ranking_seed_counts_a_month_precision_date_by_its_month():
+    def record(slug: str, released: str) -> dict:
+        summary = {"numeric_count": 4, "display_max": 50, "unit": "percent", "normalized_max": 50}
+        return {
+            "slug": slug,
+            "name": slug,
+            "source": "model_reports",
+            "released": released,
+            "score_summary": summary,
+        }
+
+    index = [
+        record("december-month", "2023-12"),
+        record("january-month", "2024-01"),
+        record("january-day", "2024-01-01"),
+    ]
+    markup = _score_ranking_seed({}, index)[
+        '<ol class="leaderboard-top-list" id="score-ranking-list"></ol>'
+    ]
+    assert "december-month" not in markup
+    assert "january-month" in markup
+    assert "january-day" in markup
+
+
 def test_browser_date_and_score_filter_contracts():
     node = shutil.which("node")
     assert node, "Node.js is required for the site behavior tests"

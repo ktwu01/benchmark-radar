@@ -723,6 +723,67 @@ h1 {
   letter-spacing: -0.015em;
 }
 
+/* The homepage tiles (#438): four counts, each a link to the view it comes
+   from. One compact row, so the first result stays on the first screen. */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-stat[hidden] {
+  display: none;
+}
+
+.home-stat:hover,
+.home-stat:focus-visible {
+  border-color: var(--muted);
+}
+
+.home-stat-value {
+  font-size: 1.6rem;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stat-label {
+  font-size: 0.9rem;
+}
+
+.home-stat-detail {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 560px) {
+  .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .home-stat {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .home-stat-value {
+    font-size: 1.25rem;
+  }
+}
+
 #today-view {
   padding-top: clamp(0.75rem, 1vw, 1.25rem);
 }

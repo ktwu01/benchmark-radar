@@ -3404,6 +3404,47 @@ benchmarks:
       models and VLM agents) were evaluated, and the best reaches 8.3%
       latency-aligned temporal success.
 
+  # #1860. Release dates use arXiv v1. The authors describe the March 2026
+  # data correction at https://github.com/mll-lab-nu/MindCube.
+  - id: mindcube
+    name: MindCube
+    aliases: ["MindCube: Spatial Mental Modeling from Limited Views"]
+    domain: spatial_reasoning
+    url: https://arxiv.org/abs/2506.21458
+    released: 2025-06-26
+    caveat: >-
+      MindCube asks 21,154 questions about position, perspective and motion
+      across 3,268 images. Check the data revision before comparing accuracy:
+      the authors corrected data in March 2026. Also distinguish models trained
+      to build cognitive maps from models evaluated without that training.
+
+  # Table 1 reproduction: https://github.com/zai-org/ImageReward#reproduce-experiments-in-table-1
+  - id: imagereward
+    name: ImageReward
+    aliases: ["ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation"]
+    domain: text-to-image
+    url: https://arxiv.org/abs/2304.05977
+    released: 2023-04-12
+    caveat: >-
+      The ImageReward evaluation compares automatic image rankings with human
+      preferences on 100 prompts, with ten images per prompt per generator.
+      A reward predicted for one image is not agreement with human rankings.
+      The 137,000 expert comparisons describe training, not the test set.
+
+  # The challenge page links separate papers for FutureX and FutureX Pro:
+  # https://futurex-ai.github.io/
+  - id: futurex
+    name: FutureX
+    aliases: ["FutureX: An Advanced Live Benchmark for LLM Agents in Future Prediction"]
+    domain: agent
+    url: https://arxiv.org/abs/2508.11987
+    released: 2025-08-16
+    caveat: >-
+      Agents predict real events before their outcomes are known. FutureX
+      updates its questions daily, so compare runs on the same events with
+      the same forecast cutoff and search or tool access. FutureX Pro is a
+      separate evaluation.
+
   # Backfilled for #1762: published before the discovery window, so no crawl
   # picked it up. Facts read on 2026-12-25 from arXiv 2306.03310v2 (v1
   # submitted 2023-06-05, v2 2023-10-14), Section 4.2 and Section 5 of the
@@ -12961,3 +13002,17 @@ model_cards:
     url: https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11
     retrieved_at: 2026-12-28
     benchmarks: [sen1floods11]
+
+  # Qwen2.5-VL Technical Report (arXiv:2502.13923v1, Tables 3-9).
+  # Covers Qwen2.5-VL-72B, Qwen2.5-VL-7B, and Qwen2.5-VL-3B. OmniDocBench
+  # (edit distance vs percent accuracy) and IFEval (prompt-strict vs loose not
+  # stated in Table 4) are listed on the card with no score rows; GPQA is kept
+  # off the card because Table 4 does not name a split.
+  - id: qwen2_5_vl_technical_report
+    organization: Qwen
+    model: "Qwen2.5-VL (72B / 7B / 3B)"
+    document_type: technical_report
+    published: 2025-02-19
+    url: https://arxiv.org/abs/2502.13923
+    retrieved_at: 2026-12-29
+    benchmarks: [mmmu, mmmu_pro, mathvista, mathvision, mmbench, mmstar, hallusionbench, realworldqa, mmlu_pro, mmlu_redux, livebench, math, gsm8k, humaneval, ifeval, cc_ocr, omnidocbench, ai2d, docvqa, infovqa, chartqa, ocrbench, refcoco, countbench, video_mme, videommmu, longvideobench, lvbench, mlvu, screenspot_pro, androidworld, osworld]

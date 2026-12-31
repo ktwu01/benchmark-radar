@@ -9,7 +9,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from .query import QUERY_SCHEMA_VERSION, SEARCH_SCOPES, QueryError, QueryService, error_payload
+from .query import (
+    QUERY_SCHEMA_VERSION,
+    SEARCH_AXES,
+    SEARCH_SCOPES,
+    QueryError,
+    QueryService,
+    error_payload,
+)
 
 LOGGER = logging.getLogger(__name__)
 
@@ -114,6 +121,9 @@ def create_query_server(
                         "source",
                         "direction",
                         "sort",
+                        "offset",
+                        "view",
+                        *SEARCH_AXES,
                     },
                 )
                 query = _value(parameters, "q")
@@ -143,6 +153,9 @@ def create_query_server(
                     modality=_value(parameters, "modality"),
                     source=_value(parameters, "source"),
                     direction=_value(parameters, "direction"),
+                    offset=_integer(parameters, "offset", default=0),
+                    view=_value(parameters, "view") or "full",
+                    **{axis: _value(parameters, axis) for axis in SEARCH_AXES},
                     sort=_value(parameters, "sort") or "impact",
                 )
 

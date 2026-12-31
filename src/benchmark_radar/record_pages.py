@@ -96,6 +96,156 @@ def newest_per_record(observations: Iterable[dict[str, Any]]) -> list[dict[str, 
     return list(newest.values())
 
 
+_RELEASE_SOURCE = "github release"
+
+
+def _release_repo(item: dict[str, Any]) -> str | None:
+    """``owner/repo`` of a GitHub Release record (``owner/repo@tag``), else None."""
+    if str(item.get("source") or "").casefold() != _RELEASE_SOURCE:
+        return None
+    repo, separator, tag = str(item.get("source_id") or "").partition("@")
+    return repo if separator and tag and "/" in repo else None
+
+
+def _carried_release_tags(item: dict[str, Any], repo: str) -> list[str]:
+    """Release tags a row carries only as links (#599).
+
+    Ingest keeps one row per repository release batch, and the releases it
+    folded in survive only as ``/releases/tag/<tag>`` entries in
+    ``artifact_urls``: MTEB 2.18.17 to 2.18.19 are links on one row.
+    """
+    prefix = f"https://github.com/{repo}/releases/tag/".casefold()
+    tags: list[str] = []
+    for value in item.get("artifact_urls") or []:
+        link = str(value or "")
+        if link.casefold().startswith(prefix):
+            tag = link[len(prefix) :].strip("/")
+            if tag and "/" not in tag:
+                tags.append(tag)
+    return tags
+
+
+_RELEASE_TAG_LINK = re.compile(
+    r"https://github\.com/(?P<repo>[^/]+/[^/]+)/releases/tag/(?P<tag>[^/]+)/?", re.IGNORECASE
+)
+
+
+def _link_identity(link: str) -> str:
+    """A link for comparison: a release link's repository is case-blind, as
+    GitHub's is, but its tag is not (``v1.0`` and ``V1.0`` are two tags)."""
+    match = _RELEASE_TAG_LINK.fullmatch(link)
+    if match is None:
+        return link
+    return f"release:{match['repo'].casefold()}@{match['tag']}"
+
+
+def fold_release_versions(
+    rows: list[dict[str, Any]], legacy_slugs: dict[str, str] | None = None
+) -> list[dict[str, Any]]:
+    """One record per repository's releases instead of one per release (#599).
+
+    Every tagged release of a repository arrives as its own GitHub Release
+    record, so MTEB, which tags a release every few days, had about 80 record
+    pages, one per version. The corpus already joins them to one repository
+    (``corpus.exact_artifact_key`` drops the tag); this does the same for the
+    pages. The newest release supplies the page's facts, every version stays
+    listed with its date and release notes, and each version's old address is
+    kept as a redirect through ``absorbed_source_ids``. Only the exact
+    ``owner/repo`` before the ``@`` is compared, so no two repositories merge.
+
+    A release a row carries only as a link is listed too, without a date, and
+    the row's other links stay on the page. ``legacy_slugs`` maps each record
+    key to the address it had before folding; a release whose address carried a
+    collision hash (``v1.0+cpu`` beside ``v1.0-cpu``) keeps that exact address
+    as a redirect through ``absorbed_slugs``, since its source id alone would
+    rebuild only the shared readable slug.
+    """
+    groups: dict[str, list[dict[str, Any]]] = {}
+    folded: list[dict[str, Any]] = []
+    for row in rows:
+        repo = _release_repo(row)
+        if repo is None:
+            folded.append(row)
+        else:
+            groups.setdefault(repo.casefold(), []).append(row)
+    for releases in groups.values():
+        releases.sort(
+            key=lambda item: (
+                str(item.get("published_at") or item.get("snapshot_date") or ""),
+                str(item.get("snapshot_date") or ""),
+                str(item.get("source_id") or ""),
+            ),
+            reverse=True,
+        )
+        newest = releases[0]
+        repo = _release_repo(newest) or ""
+        absorbed = {str(item["source_id"]) for item in releases}
+        for item in releases:
+            absorbed |= {str(value) for value in item.get("absorbed_source_ids") or []}
+        versions: list[dict[str, Any]] = []
+        # Tags compare exactly: GitHub tag names are case-sensitive.
+        seen_tags = {str(item["source_id"]).partition("@")[2] for item in releases}
+        for item in releases:
+            versions.append(
+                {
+                    "tag": str(item["source_id"]).partition("@")[2],
+                    "published_at": item.get("published_at"),
+                    "url": item.get("url"),
+                }
+            )
+            for tag in _carried_release_tags(item, repo):
+                if tag in seen_tags:
+                    continue
+                seen_tags.add(tag)
+                # Ingest kept no date for a release it folded into a link.
+                versions.append(
+                    {
+                        "tag": tag,
+                        "published_at": None,
+                        "url": f"https://github.com/{repo}/releases/tag/{tag}",
+                    }
+                )
+        release_links = {_link_identity(str(version["url"])) for version in versions}
+        related: list[str] = []
+        for item in releases:
+            for value in item.get("artifact_urls") or []:
+                link = str(value or "")
+                if link and _link_identity(link) not in release_links and link not in related:
+                    related.append(link)
+        old_slugs = sorted(
+            {
+                (legacy_slugs[key], str(item["source_id"]))
+                for item in releases
+                if legacy_slugs and (key := source_record_key(item)) in legacy_slugs
+            }
+        )
+        folded.append(
+            {
+                **newest,
+                "source_id": repo,
+                "title": f"{repo} releases",
+                # One release's notes describe that release, not the project.
+                "summary": (
+                    f"Every release of {repo} that Benchmark Radar has seen, newest first. "
+                    f"The newest is {str(newest['source_id']).partition('@')[2]}."
+                ),
+                "url": f"https://github.com/{repo}/releases",
+                # The earliest sighting, so the page's slug order stays fixed
+                # as later releases arrive.
+                "discovered_at": min(
+                    str(item.get("discovered_at") or item.get("snapshot_date") or "")
+                    for item in releases
+                ),
+                "release_versions": versions,
+                "artifact_urls": related,
+                "absorbed_source_ids": sorted(absorbed),
+                "absorbed_slugs": [list(pair) for pair in old_slugs],
+                "folded_record_keys": [source_record_key(item) for item in releases],
+            }
+        )
+    return folded
+
+
 def assign_slugs(observations: Iterable[dict[str, Any]]) -> list[tuple[str, dict[str, Any]]]:
     """Give every record a unique slug that stays the same as the archive grows.
 
@@ -103,8 +253,16 @@ def assign_slugs(observations: Iterable[dict[str, Any]]) -> list[tuple[str, dict
     readable slug, and later ones get a hash of their own record key. A record
     that arrives later therefore never takes an address that was already given out.
     """
+    rows = newest_per_record(observations)
+    # The addresses records had before a repository's releases were folded
+    # into one page (#599), so each release's exact old address redirects.
+    legacy = {source_record_key(item): slug for slug, item in _assign_slugs(rows)}
+    return _assign_slugs(fold_release_versions(rows, legacy))
+
+
+def _assign_slugs(rows: Iterable[dict[str, Any]]) -> list[tuple[str, dict[str, Any]]]:
     ordered = sorted(
-        newest_per_record(observations),
+        rows,
         key=lambda item: (
             str(item.get("discovered_at") or item.get("snapshot_date") or ""),
             source_record_key(item),
@@ -291,6 +449,26 @@ def _record_cite_box(title: str, canonical: str, snapshot: str | None) -> str:
     )
 
 
+def _versions_html(item: dict[str, Any]) -> str:
+    """Every release a folded repository page stands for, newest first (#599)."""
+    versions = item.get("release_versions") or []
+    if not versions:
+        return ""
+    rows = []
+    for version in versions:
+        tag = _esc(version.get("tag") or "")
+        link = _http_url(version.get("url"))
+        name = f'<a href="{_esc(link)}" rel="nofollow">{tag}</a>' if link else tag
+        day = _day(version.get("published_at"))
+        rows.append(f"<li>{name}" + (f" ({day})" if day else "") + "</li>")
+    count = len(versions)
+    noun = "release" if count == 1 else "releases"
+    return (
+        f'<section class="versions"><h2>{count:,} {noun} seen by the radar</h2>'
+        f'<ul class="links">{"".join(rows)}</ul></section>\n'
+    )
+
+
 def page_html(slug: str, item: dict[str, Any]) -> str:
     # Decoded as the browser decodes the same record's card (#1626).
     title = decode_entities(item.get("title") or item.get("source_id") or slug)
@@ -316,7 +494,7 @@ def page_html(slug: str, item: dict[str, Any]) -> str:
     body = f"""<div class="record-heading"><h1>{_esc(title)}</h1></div>
 {lede}
 <dl>{facts}</dl>
-{_record_cite_box(title, canonical, _day(item.get("snapshot_date")))}
+{_versions_html(item)}{_record_cite_box(title, canonical, _day(item.get("snapshot_date")))}
 <section class="correct">
 <strong>Is this record right?</strong>
 If you made this work and something here is wrong or missing,
