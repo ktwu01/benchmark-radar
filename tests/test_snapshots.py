@@ -580,6 +580,7 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
         "about",
         "media",
         "faq",
+        "start",
     ):
         assert (tmp_path / "site" / slug / "index.html").exists()
     # The alias paths ship beside /about/ but stay out of the sitemap: they
@@ -606,6 +607,7 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
         f"{SITE_URL}/about/",
         f"{SITE_URL}/media/",
         f"{SITE_URL}/faq/",
+        f"{SITE_URL}/start/",
         f"{SITE_URL}/guides/swe/",
         f"{SITE_URL}/talks/",
         f"{SITE_URL}/bfe/",
