@@ -485,7 +485,30 @@ def test_protocols_on_source_records(catalog):
     assert cohub["axes"]["skill"] == "composite"
     assert cohub["evaluation_profiles"][0]["environment"] == ["simulator"]
     assert [p["environment"] for p in by_name["DuoBench"]] == [["simulator"], ["physical_robot"]]
-    assert all(p["views"] == ["multi_view"] for p in by_name["TouchSafeBench"])
+    touch = by_name["TouchSafeBench"]
+    assert len(touch) == 2
+    for profile in touch:
+        assert profile["views"] == ["multi_view"]
+        assert profile["temporal"] == ["video_clip"]
+        assert profile["environment"] == ["offline"]
+        assert "fixed_external" not in profile["placement"]
+    assert "exocentric" in touch[1]["viewpoint"]
+    assert by_name["DuoBench"][1]["loop"] == ["real_world"]
+    closed_sim = {
+        key
+        for key, settings in profiles.items()
+        if any(
+            "simulator" in p.get("environment", []) and "closed_loop" in p.get("loop", [])
+            for p in settings
+        )
+    }
+    assert {
+        "arxiv:2609.07047",
+        "arxiv:2609.34782",
+        "arxiv:2606.17833",
+        "model-reports:libero",
+    } <= closed_sim
+    assert "arxiv:2605.31196" not in closed_sim
 
 
 @pytest.mark.parametrize(

@@ -90,36 +90,42 @@ profiles:
       driving_stage: [language_reasoning]
       loop: [open_loop]
   arxiv:2609.34782:
-    - evidence: "CoHuB: simulated teams of two or three humanoids act on egocentric observations"
+    - evidence: "CoHuB v1, Control and feedback: the agent inspects new egocentric observations after acting"
       environment: [simulator]
+      loop: [closed_loop]
       role: [policy_input]
       viewpoint: [egocentric]
   arxiv:2605.31196:
-    - evidence: "TouchSafeBench v2, tables 4 and 6: robot arm and human head RGB views"
+    - evidence: "TouchSafeBench v2, section 3 and tables 4 and 6: three-frame clips from robot arm and human head RGB views"
       environment: [offline]
+      temporal: [video_clip]
       viewpoint: [egocentric]
       placement: [head]
       visual: [rgb]
       views: [multi_view]
       role: [perception]
-    - evidence: "TouchSafeBench v2, tables 4 and 6: both ego views plus two external cameras"
+    - evidence: "TouchSafeBench v2, section 3 and tables 4 and 6: three-frame RGB clips from both ego views plus two third-person views"
       environment: [offline]
+      temporal: [video_clip]
       viewpoint: [egocentric, exocentric]
-      placement: [head, fixed_external]
+      placement: [head]
       visual: [rgb]
       views: [multi_view]
       role: [perception]
   arxiv:2606.11901:
     - evidence: "DuoBench: simulated bimanual manipulation"
       environment: [simulator]
-    - evidence: "DuoBench: physical FR3 Duo subset"
+    - evidence: "DuoBench v1, section 4.3: four tasks evaluated on physical FR3 Duo hardware"
       environment: [physical_robot]
+      loop: [real_world]
   arxiv:2609.07047:
-    - evidence: "MEMOBench: simulated history-dependent manipulation tasks"
+    - evidence: "MEMOBench v1, section 5.1: policies replan every 5, 20, 35 or 50 simulator steps"
       environment: [simulator]
+      loop: [closed_loop]
   model-reports:libero:
-    - evidence: "LIBERO: four simulated manipulation suites"
+    - evidence: "LIBERO, libero/lifelong/metric.py: the policy acts on observations returned by env.step"
       environment: [simulator]
+      loop: [closed_loop]
   arxiv:2609.30979:
     - evidence: "CCRV-Bench: causal reasoning about single-image physical scenarios"
       temporal: [single_image]
@@ -129,7 +135,8 @@ profiles:
       temporal: [streaming_video]
       viewpoint: [egocentric]
   arxiv:2606.17833:
-    - evidence: "HumanoidArena: egocentric whole-body control in simulation"
+    - evidence: "HumanoidArena, figure S10: the simulated policy uses updated observations to recover from a missed kick"
       environment: [simulator]
+      loop: [closed_loop]
       viewpoint: [egocentric]
       role: [policy_input]
