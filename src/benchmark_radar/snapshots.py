@@ -69,6 +69,7 @@ from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_ent
 from .site_seo import site_lastmod, talk_page_entries, write_sitemap
 from .site_showcase import write_showcase
 from .site_standalone import write_standalone_pages
+from .site_start import write_start
 from .site_talks import write_talks
 from .sources import github_release_title
 from .topic_radar import write_direction_feeds
@@ -1671,10 +1672,57 @@ def _share_images(share: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def home_stats(dashboard: dict[str, Any], catalog: dict[str, int] | None = None) -> dict[str, int]:
+    """The homepage tiles' numbers, each taken from what this build published (#438).
+
+    Every value is a count another surface already states: the unified
+    catalog's records, scores and scored records (/benchmarks/, /saturation/),
+    the records badge's records and days, and the model-card leaderboard's
+    cards and labs. The score totals come from the catalog, not from the
+    model-card score progression, because the catalog also holds every
+    registry and leaderboard score with its cited document; the progression
+    alone undercounts them. A count this build does not have is left out, and
+    the page hides that tile rather than show a guess.
+    """
+    catalog = catalog or {}
+    corpus = dashboard.get("corpus") or {}
+    cards = dashboard.get("model_card_leaderboard") or {}
+    values = {
+        "catalog_benchmarks": catalog.get("records"),
+        "records": corpus.get("observation_count"),
+        "days": dashboard.get("snapshot_count"),
+        "model_cards": cards.get("model_card_count"),
+        "labs": cards.get("organization_count"),
+        "scores": catalog.get("scores"),
+        "scored_benchmarks": catalog.get("scored_records"),
+    }
+    return {key: value for key, value in values.items() if isinstance(value, int) and value > 0}
+
+
+def catalog_counts(index_path: Path) -> dict[str, int] | None:
+    """The unified catalog's record count and score totals, or None without one.
+
+    ``score_count`` is each record's number of score observations across every
+    registered source, the same field the catalog pages report.
+    """
+    if not index_path.exists():
+        return None
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    records = index.get("benchmarks") or []
+    counts = [int(record.get("score_count") or 0) for record in records]
+    count = index.get("count")
+    return {
+        "records": count if isinstance(count, int) else len(records),
+        "scores": sum(counts),
+        "scored_records": sum(1 for value in counts if value > 0),
+    }
+
+
 def dashboard_bootstrap(
     dashboard: dict[str, Any],
     *,
     payload_revision: str | None = None,
+    catalog: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Return the small payload needed for the first useful dashboard paint.
 
@@ -1701,6 +1749,9 @@ def dashboard_bootstrap(
         bootstrap["payload_revision"] = payload_revision
     if dashboard.get("institution_ranking"):
         bootstrap["institution_ranking"] = dashboard["institution_ranking"]
+    # Computed from the full corpus before it is trimmed above, so the
+    # homepage's record count is the whole collection's, not the latest day's.
+    bootstrap["home_stats"] = home_stats(dashboard, catalog)
     return bootstrap
 
 
@@ -1734,6 +1785,7 @@ def dashboard_trends(
     dashboard: dict[str, Any],
     *,
     payload_revision: str | None = None,
+    catalog: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Return the chart payload for Trends, without daily evidence items.
 
@@ -1754,6 +1806,10 @@ def dashboard_trends(
     }
     if payload_revision is not None:
         result["payload_revision"] = payload_revision
+    # Trends and its Refresh button replace the page's data with this payload,
+    # so it carries the homepage tiles' numbers too: a reader who refreshes
+    # here and then returns to Today sees this build's totals, not the last.
+    result["home_stats"] = home_stats(dashboard, catalog)
     return result
 
 
@@ -2059,9 +2115,10 @@ def dashboard_search_index(dashboard: dict[str, Any]) -> dict[str, Any]:
         "published_basis_inferred",
         # Links the record's author asked to add (#1465), shown under their labels.
         "author_links",
-        # Whether the author corrected the title (#1843) or the description,
-        # and the per-file licences the author gave (#1464).
+        # Whether the author corrected the title (#1843), the authors (#1880)
+        # or the description, and the per-file licences the author gave (#1464).
         "title_corrected",
+        "authors_corrected",
         "summary_corrected",
         "author_licenses",
         "author_licenses_source",
@@ -2193,7 +2250,12 @@ def link_record_pages(dashboard: dict[str, Any], rows: list[dict[str, Any]]) -> 
     An address can carry a hash that only the whole archive decides, so the
     browser reads it instead of working it out.
     """
-    paths = {source_record_key(row): f"{RECORDS_PATH}{slug}/" for slug, row in assign_slugs(rows)}
+    paths: dict[str, str] = {}
+    for slug, row in assign_slugs(rows):
+        paths[source_record_key(row)] = f"{RECORDS_PATH}{slug}/"
+        # Each release of a repository shares its repository's page (#599).
+        for key in row.get("folded_record_keys") or []:
+            paths[key] = f"{RECORDS_PATH}{slug}/"
     for row in rows:
         row["record_path"] = paths[source_record_key(row)]
     for day in dashboard.get("days") or []:
@@ -2246,16 +2308,17 @@ def rebuild_dashboard(
     # the sharded search index) so no browser path loads radar.json (#1608).
     graph = dashboard_graph(value)
     payload_revision = dashboard_payload_revision(value, graph)
+    catalog = catalog_counts(benchmark_shard_dir.parent / "benchmark-index.json")
     bootstrap_path = output.with_name(f"{output.stem}-bootstrap{output.suffix}")
     _write_json(
         bootstrap_path,
-        dashboard_bootstrap(value, payload_revision=payload_revision),
+        dashboard_bootstrap(value, payload_revision=payload_revision, catalog=catalog),
         indent=None,
     )
     trends_path = output.with_name(f"{output.stem}-trends{output.suffix}")
     _write_json(
         trends_path,
-        dashboard_trends(value, payload_revision=payload_revision),
+        dashboard_trends(value, payload_revision=payload_revision, catalog=catalog),
         indent=None,
     )
     for window_days in TODAY_WINDOW_DAYS:
@@ -2312,6 +2375,9 @@ def rebuild_dashboard(
             days=value.get("snapshot_count") or None,
         )
         page_entries.extend((path, site_updated) for path in faq["paths"])
+        # /start/ walks a first visit through the views (#498).
+        start = write_start(sitemap_output.parent)
+        page_entries.extend((path, site_updated) for path in start["paths"])
         # /guides/swe/ and /logos.html are hand-written, but wear the shared
         # chrome like every other page (#1540), so they are written here too.
         write_standalone_pages(sitemap_output.parent)

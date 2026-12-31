@@ -37,6 +37,7 @@ FAQ_DESCRIPTION = (
 )
 REPO_URL = "https://github.com/ktwu01/benchmark-radar"
 SUBMIT_URL = f"{REPO_URL}/issues/new?template=submit-benchmark.yml"
+COAUTHORS_URL = "https://benchmarkcoauthors.com/"
 BFE_PAPER = (
     "Benchmarks' First Exam: 13 Levels of AI Benchmarks",
     "https://arxiv.org/abs/2612.02337",
@@ -103,10 +104,15 @@ def _questions(records: int | None, days: int | None) -> list[tuple[str, str, st
         ),
         (
             "Can I promote my project here?",
-            "Open-source benchmarks and evaluation tools can be submitted with the same "
-            f"form. For anything else, write to {_link(mail, MEDIA_CONTACT)}.",
-            "Open-source benchmarks and evaluation tools can be submitted with the same "
-            f"form. For anything else, write to {MEDIA_CONTACT}.",
+            f"Yes. {_link(COAUTHORS_URL, 'Benchmark Coauthors')} is our platform for "
+            "promoting benchmark projects: list yours there to find coauthors, task "
+            "authors, and reviewers. Open-source benchmarks and evaluation tools can also "
+            f"be submitted with the form above. For anything else, write to "
+            f"{_link(mail, MEDIA_CONTACT)}.",
+            f"Yes. Benchmark Coauthors ({COAUTHORS_URL}) is our platform for promoting "
+            "benchmark projects: list yours there to find coauthors, task authors, and "
+            "reviewers. Open-source benchmarks and evaluation tools can also be submitted "
+            f"with the form above. For anything else, write to {MEDIA_CONTACT}.",
         ),
         ("Who uses Benchmark Radar?", esc(_USED_BY), _USED_BY),
         (
@@ -213,9 +219,13 @@ def _questions_zh(records: int | None, days: int | None) -> list[tuple[str, str,
         ),
         (
             "我想宣传我的项目",
-            "开源的 benchmark 和评测工具可以用同一个表单提交。其他项目请发邮件至 "
+            f"我们有一个专门的平台 {_link(COAUTHORS_URL, 'Benchmark Coauthors')}，"
+            "你可以在这里提交你的 benchmark 项目，招募合著者、任务作者和审稿人。"
+            "开源的 benchmark 和评测工具也可以用上面的表单提交。其他项目请发邮件至 "
             f"{_link(mail, MEDIA_CONTACT)}。",
-            "开源的 benchmark 和评测工具可以用同一个表单提交。"
+            f"我们有一个专门的平台 Benchmark Coauthors（{COAUTHORS_URL}），"
+            "你可以在这里提交你的 benchmark 项目，招募合著者、任务作者和审稿人。"
+            "开源的 benchmark 和评测工具也可以用上面的表单提交。"
             f"其他项目请发邮件至 {MEDIA_CONTACT}。",
         ),
         ("谁在使用 Benchmark Radar？", esc(_USED_BY_ZH), _USED_BY_ZH),

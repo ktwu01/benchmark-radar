@@ -5013,6 +5013,7 @@ benchmarks:
   model-reports:frontierswe: frontierswe-2
   model-reports:full_duplex_bench: full-duplex-bench
   model-reports:futuresim: futuresim
+  model-reports:futurex: futurex
   model-reports:gaia2: gaia2-2
   model-reports:gamedevbench: gamedevbench
   model-reports:gap_benchmark: gap-benchmark
@@ -5063,6 +5064,7 @@ benchmarks:
   model-reports:ifeval: ifeval-2
   model-reports:ifeval_voicebench: ifeval-voicebench
   model-reports:iheval: iheval
+  model-reports:imagereward: imagereward
   model-reports:imo_answer_bench: imoanswerbench
   model-reports:impossiblebench: impossiblebench
   model-reports:in_context_scheming_evaluations: in-context-scheming-evaluations
@@ -5203,6 +5205,7 @@ benchmarks:
   model-reports:milu: milu
   model-reports:mimic_cdm: mimic-cdm
   model-reports:mimic_iii_benchmarks: mimic-iii-benchmarks
+  model-reports:mindcube: mindcube
   model-reports:mindgames: mindgames
   model-reports:minimal_linuxbench: minimal-linuxbench
   model-reports:mirrorcode: mirrorcode-2
@@ -5270,6 +5273,8 @@ benchmarks:
   model-reports:openphysics_bench: openphysics-bench
   model-reports:openphysics_bench_lite: openphysics-bench-lite
   model-reports:openrca: openrca-2
+  model-reports:openrsi_ai_infra_bench: openrsi-ai-infra-bench
+  model-reports:openrsi_index: openrsi-index
   model-reports:or_bench: or-bench-3
   model-reports:organic_chemistry: organic-chemistry-internal
   model-reports:os_harm: os-harm
@@ -5406,6 +5411,7 @@ benchmarks:
   model-reports:securevibebench_secureagentbench: securevibebench-secureagentbench
   model-reports:security_benchmarks_dfir: security-benchmarks-dfir
   model-reports:secvuleval: secvuleval
+  model-reports:sen1floods11: sen1floods11
   model-reports:sesame_turnbench_v2: sesame-turnbench-v2
   model-reports:sevra_bench: sevra-bench-2
   model-reports:shade_arena: shade-arena

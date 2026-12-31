@@ -93,6 +93,8 @@ Benchmark Radar originated as internal research infrastructure to track new eval
 
 ## Dashboard tour
 
+New here? The [Getting started](https://benchmark-radar.org/start/) page walks through every view, one step at a time.
+
 **Today:** Every benchmark signal discovered in the past 24 hours, ranked by disclosed signals, paired with a daily brief citing its primary evidence.
 
 <p align="center">
