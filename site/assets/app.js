@@ -1221,6 +1221,8 @@ const I18N = {
     "over {count} days": "覆盖 {count} 天",
     "from {count} labs": "来自 {count} 家实验室",
     "on {count} benchmarks": "涉及 {count} 个 benchmark",
+    "Jump to a section": "跳转到版块",
+    "Email updates": "邮件订阅",
     "Cite this work": "引用这项工作",
     "Pick the format your paper or repository needs, then click it to copy.":
       "选择你的论文或仓库需要的格式，点击即可复制。",
@@ -3986,6 +3988,48 @@ function renderHomeStats() {
   strip.hidden = shown === 0;
 }
 
+// The section jump bar (#438). A link shows when its section is shown and has
+// content, so the bar never points at an empty or hidden card; CSS shows the
+// bar only where the sidebar stacks under the results.
+function renderHomeJump() {
+  const bar = byId("home-jump");
+  if (!bar) return;
+  let shown = 0;
+  bar.querySelectorAll("a[href^='#']").forEach((link) => {
+    const target = document.getElementById(link.getAttribute("href").slice(1));
+    // The briefing and questions fill a `-body` element. A day without one
+    // leaves only an empty-state note there, which is not worth a jump. The
+    // collapsed cards count as long as they are shown.
+    const body = target?.querySelector("[id$='-body']");
+    const empty = body != null && !body.querySelector(":scope > :not(.empty-state)");
+    link.hidden = !target || target.hidden || empty;
+    if (!link.hidden) shown += 1;
+  });
+  bar.hidden = shown === 0;
+}
+
+function bindHomeJump() {
+  // Sources and All-time totals are collapsed cards: opening one on arrival
+  // shows what the link promised instead of a lone summary line.
+  // The scroll is done here rather than by the fragment, so the address and
+  // the history stay as they were and Back still leaves the page.
+  byId("home-jump")?.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    const target = link && document.getElementById(link.getAttribute("href").slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (link.hasAttribute("data-home-jump-open")) {
+      const details = target.querySelector("details");
+      if (details) details.open = true;
+    }
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    // Keyboard and screen-reader users continue from the section they chose.
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  });
+}
+
 function renderToday({ resultsOnly = false } = {}) {
   // Events are bound before the data file resolves (initialize), so a nav
   // click or filter keystroke in the load window must no-op, not throw.
@@ -4030,6 +4074,7 @@ function renderToday({ resultsOnly = false } = {}) {
 
     renderDailyBriefing(day);
     renderDailyQuestions(day);
+    renderHomeJump();
     syncFilters();
   }
   // The badge tracks the secondary filters live, including during the
@@ -13652,6 +13697,7 @@ const scheduleLeaderboardRender = debounce(() => {
 });
 
 function bindEvents() {
+  bindHomeJump();
   const compactBrowser = window.matchMedia?.("(max-width: 1050px)");
   if (compactBrowser) {
     const syncBrowser = () => {
