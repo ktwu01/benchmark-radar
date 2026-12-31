@@ -38,13 +38,33 @@ def arxiv_id(artifact: dict[str, Any]) -> str | None:
     return match.group(1) if match else None
 
 
+# Sources whose records mark the links their own card declares, apart from
+# papers a README only cites (catalog_opencompass._mark_card_declared).
+DECLARING_SOURCES = frozenset({"opencompass_hub"})
+
+
 def record_arxiv_id(record: dict[str, Any]) -> str | None:
-    """The record's first arXiv paper, in the order its source lists them."""
-    for artifact in record.get("artifacts") or []:
-        found = arxiv_id(artifact)
-        if found:
-            return found
-    return None
+    """The record's own arXiv paper, or None when it cannot be told apart.
+
+    Most sources list the benchmark's paper first. An OpenCompass record also
+    keeps every arXiv link its README cites, sorted by id, and marks the ones
+    its hub card declares: there only a declared arXiv paper counts, or the
+    single paper of a record that has one. A card that declares a paper
+    elsewhere (CHARM's ACL paper) leaves README citations, so several
+    undeclared papers read as unknown rather than as the first by id.
+    """
+    papers = [
+        (artifact, found)
+        for artifact in record.get("artifacts") or []
+        if (found := arxiv_id(artifact))
+    ]
+    if record.get("source") not in DECLARING_SOURCES:
+        return papers[0][1] if papers else None
+    declared = [found for artifact, found in papers if artifact.get("declared")]
+    if declared:
+        return declared[0]
+    all_papers = [a for a in record.get("artifacts") or [] if a.get("kind") == "paper"]
+    return papers[0][1] if len(papers) == 1 and len(all_papers) == 1 else None
 
 
 def load_paper_citations(path: Path = DEFAULT_PAPER_CITATIONS_PATH) -> dict[str, Any] | None:

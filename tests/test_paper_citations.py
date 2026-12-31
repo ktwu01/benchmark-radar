@@ -59,6 +59,22 @@ def test_a_record_takes_its_first_arxiv_paper():
     assert record_arxiv_id(record) == "2401.00001"
 
 
+def test_an_opencompass_record_counts_only_its_declared_paper():
+    def hub(*artifacts):
+        return {"key": "k", "source": "opencompass_hub", "artifacts": list(artifacts)}
+
+    cited = _paper("arxiv:1809.05053")
+    own = {**_paper("arxiv:2402.13109"), "declared": True}
+    # The card declares one of the arXiv links: that one, wherever it sorts.
+    assert record_arxiv_id(hub(cited, own)) == "2402.13109"
+    # CHARM: the card's paper is on ACL, so the README's citations are left.
+    assert record_arxiv_id(hub(cited, _paper("arxiv:2004.05986"))) is None
+    # A record whose only paper is on arXiv keeps it.
+    assert record_arxiv_id(hub(_paper("arxiv:2405.14191"))) == "2405.14191"
+    # Other sources list their own paper first.
+    assert record_arxiv_id({"source": "model_reports", "artifacts": [cited, own]}) == "1809.05053"
+
+
 def test_counts_reach_records_by_their_paper_and_zero_is_a_count():
     records = [
         _record("counted", _paper("arxiv:2605.21858")),
