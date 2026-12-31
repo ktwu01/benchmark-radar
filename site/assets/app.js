@@ -1224,7 +1224,9 @@ const I18N = {
     "Most cited": "被引最多",
     "Cited {count} times": "被引 {count} 次",
     "Citations unknown": "被引次数未知",
-    "Citations of arXiv:{paper} counted by OpenAlex on {date}": "arXiv:{paper} 的被引次数，由 OpenAlex 于 {date} 统计",
+    "Citations of arXiv:{paper} counted by {source} on {date}": "arXiv:{paper} 的被引次数，由 {source} 于 {date} 统计",
+    "Jump to a section": "跳转到版块",
+    "Email updates": "邮件订阅",
     "Cite this work": "引用这项工作",
     "Pick the format your paper or repository needs, then click it to copy.":
       "选择你的论文或仓库需要的格式，点击即可复制。",
@@ -3990,6 +3992,48 @@ function renderHomeStats() {
   strip.hidden = shown === 0;
 }
 
+// The section jump bar (#438). A link shows when its section is shown and has
+// content, so the bar never points at an empty or hidden card; CSS shows the
+// bar only where the sidebar stacks under the results.
+function renderHomeJump() {
+  const bar = byId("home-jump");
+  if (!bar) return;
+  let shown = 0;
+  bar.querySelectorAll("a[href^='#']").forEach((link) => {
+    const target = document.getElementById(link.getAttribute("href").slice(1));
+    // The briefing and questions fill a `-body` element. A day without one
+    // leaves only an empty-state note there, which is not worth a jump. The
+    // collapsed cards count as long as they are shown.
+    const body = target?.querySelector("[id$='-body']");
+    const empty = body != null && !body.querySelector(":scope > :not(.empty-state)");
+    link.hidden = !target || target.hidden || empty;
+    if (!link.hidden) shown += 1;
+  });
+  bar.hidden = shown === 0;
+}
+
+function bindHomeJump() {
+  // Sources and All-time totals are collapsed cards: opening one on arrival
+  // shows what the link promised instead of a lone summary line.
+  // The scroll is done here rather than by the fragment, so the address and
+  // the history stay as they were and Back still leaves the page.
+  byId("home-jump")?.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    const target = link && document.getElementById(link.getAttribute("href").slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (link.hasAttribute("data-home-jump-open")) {
+      const details = target.querySelector("details");
+      if (details) details.open = true;
+    }
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    // Keyboard and screen-reader users continue from the section they chose.
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  });
+}
+
 function renderToday({ resultsOnly = false } = {}) {
   // Events are bound before the data file resolves (initialize), so a nav
   // click or filter keystroke in the load window must no-op, not throw.
@@ -4034,6 +4078,7 @@ function renderToday({ resultsOnly = false } = {}) {
 
     renderDailyBriefing(day);
     renderDailyQuestions(day);
+    renderHomeJump();
     syncFilters();
   }
   // The badge tracks the secondary filters live, including during the
@@ -7189,7 +7234,7 @@ function libraryCompare(sort) {
       return vb - va || tie(a, b);
     };
   }
-  // OpenAlex's citation count of the record's arXiv paper (#540). Records
+  // The citation count of the record's arXiv paper (#540). Records
   // without a counted paper are listed after every counted one, never dropped.
   if (sort === "cited") {
     const value = (record) => record.paper_citations?.cited_by_count;
@@ -7340,7 +7385,7 @@ function libraryArtifactLinks(record) {
 // Observed GitHub stars and the 30-day gain, dated and attributed, so the
 // number reads as an observation of the repository rather than a score.
 // Under the citation sort, each row says what it was sorted by: the paper's
-// OpenAlex count and the day it was read, or that it is unknown.
+// count, who counted it and on what day, or that it is unknown.
 function libraryCitationFact(record) {
   if (state.librarySort !== "cited" || state.libraryQuery) return null;
   const citations = record.paper_citations;
@@ -7350,8 +7395,9 @@ function libraryCitationFact(record) {
   return element("span", {
     className: "library-signal",
     text: t("Cited {count} times", { count: citations.cited_by_count.toLocaleString() }),
-    attrs: { title: t("Citations of arXiv:{paper} counted by OpenAlex on {date}", {
+    attrs: { title: t("Citations of arXiv:{paper} counted by {source} on {date}", {
       paper: citations.arxiv || "—",
+      source: citations.source || "—",
       date: citations.retrieved_on || "—",
     }) },
   });
@@ -13688,6 +13734,7 @@ const scheduleLeaderboardRender = debounce(() => {
 });
 
 function bindEvents() {
+  bindHomeJump();
   const compactBrowser = window.matchMedia?.("(max-width: 1050px)");
   if (compactBrowser) {
     const syncBrowser = () => {

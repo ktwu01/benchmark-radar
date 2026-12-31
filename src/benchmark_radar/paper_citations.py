@@ -1,14 +1,15 @@
-"""Citation counts of benchmark papers, as OpenAlex reports them (#540).
+"""Citation counts of benchmark papers, as Semantic Scholar reports them (#540).
 
 A count is an observation of a paper on a date, not a property of the
-benchmark: OpenAlex's `cited_by_count` for the work whose DOI is the paper's
-arXiv DOI (10.48550/arXiv.<id>), read on the day in the file. It reaches a
-catalog record through that record's first arXiv paper artifact, exactly; a
-record without an arXiv paper, or whose paper OpenAlex did not return, has no
-count and stays in every list as unknown.
+benchmark: Semantic Scholar's `citationCount` for the paper it resolves from
+the arXiv id, read on the day in the file. Semantic Scholar joins a preprint to
+its published version, so a paper later printed at a venue keeps one count.
+It reaches a catalog record through that record's first arXiv paper artifact,
+exactly; a record without an arXiv paper, or whose paper the source did not
+return, has no count and stays in every list as unknown.
 
 data/catalog/paper_citations.json is written by
-scripts/fetch_paper_citations.py and committed, so a build never calls OpenAlex.
+scripts/fetch_paper_citations.py and committed, so a build never calls the API.
 """
 
 from __future__ import annotations
@@ -62,7 +63,8 @@ def assign_paper_citations(
     if not document:
         return {}
     papers: dict[str, Any] = document.get("papers") or {}
-    retrieved_on = str((document.get("source") or {}).get("retrieved_on") or "")
+    source = document.get("source") or {}
+    retrieved_on = str(source.get("retrieved_on") or "")
     assigned: dict[str, dict[str, Any]] = {}
     for record in records:
         paper = record_arxiv_id(record)
@@ -74,7 +76,8 @@ def assign_paper_citations(
         assigned[record["key"]] = {
             "cited_by_count": count,
             "arxiv": paper,
-            "openalex": entry.get("openalex"),
+            "source": source.get("name"),
+            "source_id": entry.get("source_id"),
             "retrieved_on": retrieved_on,
         }
     return assigned

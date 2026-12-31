@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Fetch OpenAlex citation counts for the catalog's arXiv papers (#540).
+"""Fetch citation counts for the catalog's arXiv papers from Semantic Scholar (#540).
 
 Reads the normalized source records (run `benchmark-radar normalize-catalog`
-first), collects each record's first arXiv paper, asks OpenAlex for the works
-whose DOI is that paper's arXiv DOI in batches of 50, and writes
-data/catalog/paper_citations.json with the day it was read. A paper OpenAlex
+first), collects each record's first arXiv paper, and asks Semantic Scholar's
+paper batch endpoint for `ARXIV:<id>` in batches of 100. The answer lists one
+entry per id asked, in order, and null for a paper it does not know, so each
+count is tied to the id that was asked. Writes
+data/catalog/paper_citations.json with the day it was read. A paper the source
 does not return is left out, so its records read as unknown, never as zero.
 
-Needs OPENALEX_API_KEY (free at openalex.org), the same key the daily OpenAlex
-connector uses.
+SEMANTIC_SCHOLAR_API_KEY is optional, as for the daily Semantic Scholar
+connector; without it the requests are spaced out to stay inside the shared
+rate limit.
 """
 
 from __future__ import annotations
@@ -22,11 +25,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from benchmark_radar.http import get_json
+from benchmark_radar.http import post_json
 from benchmark_radar.paper_citations import DEFAULT_PAPER_CITATIONS_PATH, record_arxiv_id
 
 CATALOG_DIR = Path("data/catalog")
-BATCH = 50
+BATCH = 100
+URL = "https://api.semanticscholar.org/graph/v1/paper/batch?fields=citationCount"
 
 
 def catalog_arxiv_ids(catalog_dir: Path = CATALOG_DIR) -> list[str]:
@@ -38,40 +42,34 @@ def catalog_arxiv_ids(catalog_dir: Path = CATALOG_DIR) -> list[str]:
     return sorted(ids)
 
 
-def arxiv_doi(paper: str) -> str:
-    return f"10.48550/arxiv.{paper}"
-
-
-def papers_from_works(works: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """OpenAlex works keyed by arXiv id, read from their arXiv DOI."""
-    prefix = "https://doi.org/10.48550/arxiv."
+def papers_from_batch(asked: list[str], answer: list[Any]) -> dict[str, dict[str, Any]]:
+    """Counts keyed by the arXiv id asked; the answer is aligned with the ids."""
+    if not isinstance(answer, list) or len(answer) != len(asked):
+        raise ValueError("Semantic Scholar's batch answer does not match the ids asked")
     papers: dict[str, dict[str, Any]] = {}
-    for work in works:
-        doi = str(work.get("doi") or "").lower()
-        count = work.get("cited_by_count")
-        if not doi.startswith(prefix) or isinstance(count, bool) or not isinstance(count, int):
+    for paper, entry in zip(asked, answer, strict=True):
+        count = (entry or {}).get("citationCount")
+        # bool is an int in Python, so a stray true is no count.
+        if isinstance(count, bool) or not isinstance(count, int) or count < 0:
             continue
-        papers[doi[len(prefix) :]] = {
-            "cited_by_count": count,
-            "openalex": str(work.get("id") or "").rsplit("/", 1)[-1] or None,
-        }
+        papers[paper] = {"cited_by_count": count, "source_id": (entry or {}).get("paperId")}
     return papers
 
 
-def fetch(ids: list[str], api_key: str, delay: float = 0.2) -> dict[str, dict[str, Any]]:
+def fetch(ids: list[str], api_key: str) -> dict[str, dict[str, Any]]:
+    headers = {"x-api-key": api_key} if api_key else {}
+    delay = 1.1 if api_key else 3.0
     papers: dict[str, dict[str, Any]] = {}
     for start in range(0, len(ids), BATCH):
         batch = ids[start : start + BATCH]
-        payload = get_json(
-            "https://api.openalex.org/works",
-            params={
-                "api_key": api_key,
-                "filter": "doi:" + "|".join(arxiv_doi(paper) for paper in batch),
-                "select": "id,doi,cited_by_count",
-                "per_page": BATCH,
-            },
+        answer = post_json(
+            URL,
+            {"ids": [f"ARXIV:{paper}" for paper in batch]},
+            headers=headers,
+            attempts=4,
+            timeout=60,
         )
-        papers.update(papers_from_works(payload.get("results") or []))
+        papers.update(papers_from_batch(batch, answer))
         print(f"{min(start + BATCH, len(ids))}/{len(ids)} papers asked, {len(papers)} found")
         time.sleep(delay)
     return papers
@@ -81,22 +79,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_PAPER_CITATIONS_PATH)
     args = parser.parse_args()
-    api_key = os.getenv("OPENALEX_API_KEY", "").strip()
-    if not api_key:
-        print("OPENALEX_API_KEY is not set", file=sys.stderr)
-        return 1
     ids = catalog_arxiv_ids()
     if not ids:
         print(
             "No arXiv papers found; run `benchmark-radar normalize-catalog` first", file=sys.stderr
         )
         return 1
-    papers = fetch(ids, api_key)
+    papers = fetch(ids, os.getenv("SEMANTIC_SCHOLAR_API_KEY", "").strip())
     document = {
         "schema_version": 1,
         "source": {
-            "name": "OpenAlex",
-            "field": "cited_by_count",
+            "name": "Semantic Scholar",
+            "field": "citationCount",
             "retrieved_on": datetime.now(UTC).date().isoformat(),
             "papers_asked": len(ids),
         },

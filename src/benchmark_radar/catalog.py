@@ -939,9 +939,9 @@ def build_benchmark_index(
                 # benchmark-radar.com, labelled with their date and join
                 # (library_signals.py); never a score or a ranking.
                 "attention_signals": signals_by_key.get(record["key"]),
-                # OpenAlex's citation count of the record's arXiv paper, with
-                # the day it was read (paper_citations.py, #540). An observation
-                # of the paper, never a score; None when unknown.
+                # The citation count of the record's arXiv paper, with who
+                # counted it and on what day (paper_citations.py, #540). An
+                # observation of the paper, never a score; None when unknown.
                 "paper_citations": citations_by_key.get(record["key"]),
             }
         )
