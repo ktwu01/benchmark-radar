@@ -1,5 +1,8 @@
 :root {
   color-scheme: light;
+  /* A strong ease-out for UI feedback, from emil-design-eng (#422): the
+     built-in curves are too weak for a press to read as immediate. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --panel: #ffffff;
   --canvas: #f4f6f7;
   --ink: #172026;
@@ -429,12 +432,29 @@ th {
     transform 60ms ease;
 }
 
-.repo-badge:hover,
 .repo-badge:focus-visible {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--panel);
   transform: translateY(-1px);
+}
+
+/* Touch screens fire a hover on tap and keep it until the next tap
+   elsewhere, so the lifted dark badge and its label stuck on after the
+   language button was tapped. Only a real pointer gets the hover (#422). */
+@media (hover: hover) and (pointer: fine) {
+  .repo-badge:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--panel);
+    transform: translateY(-1px);
+  }
+
+  .repo-badge:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    visibility: visible;
+  }
 }
 
 /* Utility labels should appear with the interaction, not after the browser's
@@ -464,7 +484,6 @@ th {
   white-space: nowrap;
 }
 
-.repo-badge:hover::after,
 .repo-badge:focus-visible::after {
   opacity: 1;
   transform: translate(-50%, 0);
@@ -483,9 +502,14 @@ th {
   transform: translate(0, -0.2rem);
 }
 
-.masthead-end > .repo-badge:last-child:hover::after,
 .masthead-end > .repo-badge:last-child:focus-visible::after {
   transform: translate(0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .masthead-end > .repo-badge:last-child:hover::after {
+    transform: translate(0, 0);
+  }
 }
 
 /* The language control is a <button>, not an <a>, because it
@@ -966,10 +990,16 @@ select:focus-visible {
   background: var(--blue);
 }
 
-.content-grid-divider:hover .content-grid-divider-grip,
 .content-grid-divider:focus-visible .content-grid-divider-grip {
   background: var(--blue);
   transform: scaleX(1.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .content-grid-divider:hover .content-grid-divider-grip {
+    background: var(--blue);
+    transform: scaleX(1.25);
+  }
 }
 
 .content-grid-divider[data-dragging="true"]::before {
@@ -8428,4 +8458,17 @@ dialog.share-queue[open] {
   margin-top: var(--space-2, 0.5rem);
   font-family: var(--utility, monospace);
   font-size: 0.75rem;
+}
+
+/* Press feedback (#422, emil-design-eng's button recipe): a pressable
+   element shrinks slightly while held, so a tap visibly lands. `scale` is
+   the standalone property, so it adds to a button's own `transform` rather
+   than replacing it. `:where()` keeps the transition at zero specificity: a
+   button with its own `transition` keeps it and presses without easing. */
+:where(button) {
+  transition: scale 160ms var(--ease-out);
+}
+
+button:not(:disabled, [aria-disabled="true"]):active {
+  scale: 0.97;
 }

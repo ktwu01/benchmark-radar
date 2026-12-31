@@ -171,10 +171,17 @@
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.sc .sc-button:hover,
 .sc .sc-button:focus-visible {
   transform: translateY(-1px);
   box-shadow: 0 12px 28px rgb(220 99 63 / 40%);
+}
+
+/* Touch fires a hover on tap; only a real pointer lifts the button (#422). */
+@media (hover: hover) and (pointer: fine) {
+  .sc .sc-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgb(220 99 63 / 40%);
+  }
 }
 
 /* ---- Sample task ---- */
