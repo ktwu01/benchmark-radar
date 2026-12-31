@@ -117,8 +117,16 @@ h1 {
   text-decoration: underline;
 }
 
-.radar-note {
+.highlight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 22px;
+  align-items: start;
   margin: 0 0 28px;
+}
+
+.radar-note {
+  margin: 0;
   padding: 18px 22px;
   border: 1px solid rgba(29, 107, 102, 0.28);
   border-left: 4px solid var(--teal);
@@ -127,7 +135,7 @@ h1 {
 }
 
 .radar-note h2 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 18px;
   color: var(--teal);
 }
@@ -136,6 +144,28 @@ h1 {
   margin: 0;
   font-size: 15px;
   color: var(--ink);
+}
+
+.photo-card {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.photo-card figcaption {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .poster-frame {
@@ -169,6 +199,10 @@ h1 {
     padding: 20px 16px 48px;
   }
 
+  .highlight-grid {
+    grid-template-columns: 1fr;
+  }
+
   .poster-frame {
     padding: 10px;
   }
@@ -200,16 +234,23 @@ h1 {
     </div>
   </header>
 
-  <section class="radar-note" aria-labelledby="radar-section-heading">
-    <h2 id="radar-section-heading">Benchmark Radar section on the poster</h2>
-    <p>
-      The lower half of the poster carries a dedicated <strong>&ldquo;Benchmark Radar is All You Need&rdquo;</strong>
-      section posing <em>&ldquo;the same provenance question, asked of AI benchmarks: where did this score come from?&rdquo;</em>
-      It highlights the snapshot printed for NeurIPS (52,867+ records across 41 sources, 410+ GitHub stars,
-      300+ users, #1 Hugging Face Paper of the Day on September 14, 2026), the live Trends view, and a QR link to
-      <a class="link" href="/">benchmark-radar.org</a>.
-    </p>
-  </section>
+  <div class="highlight-grid">
+    <section class="radar-note" aria-labelledby="radar-section-heading">
+      <h2 id="radar-section-heading">Benchmark Radar section on the poster</h2>
+      <p>
+        The lower half of the poster carries a dedicated <strong>&ldquo;Benchmark Radar is All You Need&rdquo;</strong>
+        section posing <em>&ldquo;the same provenance question, asked of AI benchmarks: where did this score come from?&rdquo;</em>
+        It highlights the snapshot printed for NeurIPS (52,867+ records across 41 sources, 410+ GitHub stars,
+        300+ users, #1 Hugging Face Paper of the Day on September 14, 2026), the live Trends view, and a QR link to
+        <a class="link" href="/">benchmark-radar.org</a>.
+      </p>
+    </section>
+
+    <figure class="photo-card">
+      <img src="assets/neurips-photo.jpg" alt="Koutian Wu wearing a NeurIPS lanyard beside the What Git Does Not Record poster pinned to the Hall C1 board in Atlanta" width="968" height="1010">
+      <figcaption>Koutian Wu at Hall C1, Atlanta during the NeurIPS 2026 AI-Native Academia Workshop poster session.</figcaption>
+    </figure>
+  </div>
 
   <figure class="poster-frame">
     <a href="https://zenodo.org/records/25428518/files/neurips2026-provenance-poster.pdf" rel="noopener">

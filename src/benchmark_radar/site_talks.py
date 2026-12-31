@@ -60,8 +60,8 @@ TALKS: tuple[Talk, ...] = (
         ),
         when="Saturday, December 12, 2026, 12:15 to 1:00 PM Eastern Time · Hall C1, Atlanta",
         image_alt=(
-            "NeurIPS 2026 workshop poster: What Git Does Not Record, featuring the "
-            "Benchmark Radar section"
+            "Koutian Wu beside the NeurIPS 2026 workshop poster What Git Does Not Record "
+            "and its Benchmark Radar section"
         ),
         links=(
             (
