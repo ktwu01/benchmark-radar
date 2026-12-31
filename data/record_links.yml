@@ -171,11 +171,17 @@ records:
   # names no authors, so it now lists him as he signs, Abdulkerim Mussa Ahmed
   # (his citation reads "Mussa, Abdulkerim"). The rest of those requests
   # (copyright terms, commit hashes, repositories the radar has no record of)
-  # is not something a record carries.
+  # is not something a record carries. In #1890 he asked for links to his two
+  # profiles, which the summary already names.
   - source: Hugging Face
     source_id: abdulkerim-nlp/Amharic-NLP-Evaluation
-    requested_by: "The author, Abdulkerim Mussa (GitHub user abdulkerim27), in the issue, #1872, #1874 and #1878"
+    requested_by: "The author, Abdulkerim Mussa (GitHub user abdulkerim27), in the issue, #1872, #1874, #1878 and #1890"
     issue: 1742
+    links:
+      - label: "Creator on Hugging Face (abdulkerim-nlp)"
+        url: https://huggingface.co/abdulkerim-nlp
+      - label: "Creator on GitHub (abdulkerim27)"
+        url: https://github.com/abdulkerim27
     authors_was: []
     authors: ["Abdulkerim Mussa Ahmed"]
     summary_was: Decker
