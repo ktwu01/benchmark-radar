@@ -27,7 +27,7 @@ import re
 import shutil
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -227,6 +227,8 @@ class CatalogContext:
     bfe_labels: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Every page of a consolidated `equivalent` group -> its group's primary page.
     primary_by_slug: dict[str, str] = field(default_factory=dict)
+    # Primary slugs that have a /saturation/<slug>/ page (#635).
+    saturation_slugs: frozenset[str] = frozenset()
 
 
 def _source_label(record: dict[str, Any]) -> str | None:
@@ -1133,9 +1135,16 @@ def _page_html(
         f"<dt>{_esc(label)}</dt><dd>{_esc(value)}</dd>" for label, value in _facts(record)
     )
     scores = _scores_sections(scores_by_source)
+    saturation_link = (
+        f'<p><a href="{saturation_page_path(context.primary_by_slug.get(slug, slug))}">'
+        f"{_esc(_benchmark_phrase(name))} saturation</a>: "
+        "how close the best reported scores are to its ceiling.</p>"
+        if context.primary_by_slug.get(slug, slug) in context.saturation_slugs
+        else ""
+    )
     if scores:
         scores_html = (
-            f"<section><h2>{_esc(name)} results and reported scores</h2>{scores}"
+            f"<section><h2>{_esc(name)} results and reported scores</h2>{saturation_link}{scores}"
             '<p class="caveat">Scores are partitioned by the source that reported '
             "them and are never merged into a single cross-source ranking, because "
             "the sources measure different things and say so.</p></section>"
@@ -1290,6 +1299,344 @@ def _load_shard(path: Path) -> tuple[str, dict[str, Any]]:
     return slug, shard
 
 
+# --- Saturation pages (#635) -------------------------------------------------
+#
+# Someone who searches "<name> benchmark saturation" should land on a page with
+# that title. A benchmark gets one when a single source holds at least
+# SATURATION_MIN_SCORES numeric scores, so every page has a real score history
+# behind it rather than a near-empty shell. Each source keeps its own block, as
+# on the benchmark page: its series summary is shown as the shard states it
+# (the highest or lowest reported value, the stated ceiling, the dates), never
+# merged across sources or recomputed.
+
+SATURATION_MIN_SCORES = 5
+SATURATION_TOP_MODELS = 5
+
+
+def saturation_sources(shard: dict[str, Any]) -> list[tuple[str, dict[str, Any], list[dict]]]:
+    """Each source whose series has enough numeric scores, in source order."""
+    found = []
+    for source in sorted(shard.get("scores_by_source") or {}):
+        entry = (shard.get("scores_by_source") or {})[source] or {}
+        series = entry.get("series") or {}
+        count = (series.get("score_summary") or {}).get("numeric_count")
+        if isinstance(count, int) and count >= SATURATION_MIN_SCORES:
+            found.append((source, series, entry.get("rows") or []))
+    return found
+
+
+def saturation_page_path(slug: str) -> str:
+    return f"/saturation/{slug}/"
+
+
+def _saturation_canonical(slug: str) -> str:
+    return f"{SITE_URL}{saturation_page_path(slug)}"
+
+
+def saturation_groups(
+    loaded: Iterable[tuple[str, dict[str, Any]]], primary_by_slug: dict[str, str]
+) -> dict[str, list[tuple[str, dict[str, Any]]]]:
+    """Primary slug -> the pages of its group that hold a long enough series.
+
+    A reviewed `equivalent` group (#1105) is one benchmark, so it gets one
+    saturation page, at its primary's address, even when the long series sits
+    on another member's page (TriviaQA's primary has the paper links, while
+    its scores come from another source's record). The primary comes first,
+    then the other members by slug.
+    """
+    groups: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for slug, shard in loaded:
+        if saturation_sources(shard):
+            groups.setdefault(primary_by_slug.get(slug, slug), []).append((slug, shard))
+    for primary, members in groups.items():
+        members.sort(key=lambda item: (item[0] != primary, item[0]))
+    return groups
+
+
+def _shown(value: Any, multiplier: Any) -> str | None:
+    """A series value on the scale the source displays it, without noise digits."""
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return None
+    scale = multiplier if isinstance(multiplier, int | float) and multiplier else 1
+    return f"{round(value * scale, 4):g}"
+
+
+def _reference_row(rows: list[dict], reference: dict[str, Any]) -> dict[str, Any]:
+    wanted = reference.get("obs_id") or reference.get("observation_id")
+    return next((row for row in rows if wanted and row.get("obs_id") == wanted), {})
+
+
+def _saturation_block(source: str, series: dict[str, Any], rows: list[dict]) -> tuple[str, str]:
+    """One source's block, and a short phrase about its extreme for the snippet."""
+    summary = series.get("score_summary") or {}
+    multiplier = summary.get("display_multiplier")
+    lower = series.get("direction") == "lower_is_better"
+    reference = (
+        summary.get("minimum_source_reference") if lower else summary.get("source_reference")
+    ) or {}
+    raw_best = summary.get("raw_min") if lower else summary.get("raw_max")
+    best = _shown(raw_best, multiplier)
+    row = _reference_row(rows, reference)
+    facts: list[tuple[str, str]] = [
+        ("Scores on record", str(summary.get("numeric_count"))),
+    ]
+    if isinstance(summary.get("model_count"), int):
+        facts.append(("Models", str(summary["model_count"])))
+    if best is not None:
+        who = ", ".join(
+            part
+            for part in (
+                str(row.get("model_name") or "").strip(),
+                str(reference.get("reported_date") or reference.get("reported_at") or "").strip(),
+            )
+            if part
+        )
+        facts.append(
+            (
+                "Lowest reported value" if lower else "Highest reported value",
+                f"{best}" + (f" ({who})" if who else ""),
+            )
+        )
+    ceiling = None
+    if not lower and not series.get("max_score_contradicted"):
+        ceiling = _shown(series.get("declared_max"), multiplier)
+        if ceiling is not None:
+            facts.append(("Stated ceiling", ceiling))
+            gap = (
+                _shown(series["declared_max"] - raw_best, multiplier) if best is not None else None
+            )
+            if gap is not None:
+                facts.append(("Headroom left", gap))
+    dates = sorted(
+        str(item.get("reported_date") or "")
+        for item in rows
+        if str(item.get("reported_date") or "")
+    )
+    first_report = series.get("first_score_report") or series.get("first_score_record") or {}
+    first = first_report.get("reported_at") or (dates[0] if dates else None)
+    if first:
+        facts.append(("First score", str(first)))
+    if dates:
+        facts.append(("Latest score", dates[-1]))
+    unit = str(series.get("unit") or summary.get("unit") or "").strip()
+    if unit and unit != "score":
+        facts.append(("Unit", unit))
+    label = SOURCE_LABELS.get(source, source.replace("_", " "))
+    numeric = [
+        item
+        for item in rows
+        if isinstance(item.get("value"), int | float) and not isinstance(item.get("value"), bool)
+    ]
+    leaders = sorted(numeric, key=lambda item: item["value"], reverse=not lower)[
+        :SATURATION_TOP_MODELS
+    ]
+    leaders_html = (
+        '<div class="record-table-scroll" tabindex="0" role="region" '
+        'aria-label="Top reported scores"><table><thead><tr><th>Model</th>'
+        "<th>Organization</th><th>Score</th><th>Reported</th></tr></thead><tbody>"
+        + "".join(
+            f"<tr><td>{_cell(item.get('model_name'))}</td><td>{_cell(item.get('organization'))}</td>"
+            f"<td>{_cell(_shown(item['value'], multiplier))}</td>"
+            f"<td>{_cell(item.get('reported_date'))}</td></tr>"
+            for item in leaders
+        )
+        + "</tbody></table></div>"
+        if leaders
+        else ""
+    )
+    evidence = reference.get("source_url")
+    evidence_html = (
+        f'<p><a href="{_esc(str(evidence))}" rel="noopener">Evidence for the '
+        f"{'lowest' if lower else 'highest'} reported value</a></p>"
+        if evidence and str(evidence).startswith(("https://", "http://"))
+        else ""
+    )
+    block = (
+        f"<section><h2>{_esc(label)}</h2>"
+        "<dl>" + "".join(f"<dt>{_esc(k)}</dt><dd>{_esc(v)}</dd>" for k, v in facts) + "</dl>"
+        f"{evidence_html}{leaders_html}"
+        '<p class="caveat">Runs in this source can differ in protocol, so the '
+        f"{'lowest' if lower else 'highest'} value is the most extreme reported, "
+        "not a like-for-like ranking. Each run and its protocol is on the benchmark page.</p>"
+        "</section>"
+    )
+    count = summary.get("numeric_count")
+    extreme = "lowest" if lower else "highest"
+    if best is None:
+        phrase = ""
+    elif ceiling is not None:
+        phrase = (
+            f"the highest of {count} reported scores is {best} "
+            f"against a stated ceiling of {ceiling} ({label})"
+        )
+    else:
+        phrase = f"the {extreme} of {count} reported scores is {best} ({label})"
+    return block, phrase
+
+
+def _saturation_breadcrumb_jsonld(slug: str, name: str) -> str:
+    return _json_ld(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "@id": f"{_saturation_canonical(slug)}#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Benchmark Radar",
+                    "item": f"{SITE_URL}/",
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Saturation",
+                    "item": f"{SITE_URL}/saturation/",
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": name,
+                    "item": _saturation_canonical(slug),
+                },
+            ],
+        }
+    )
+
+
+def _saturation_page_html(
+    slug: str,
+    shard: dict[str, Any],
+    members: list[tuple[str, dict[str, Any]]],
+    header: str = "",
+    footer: str = "",
+) -> str:
+    record = shard.get("record") or {}
+    name = _text(record, "name") or slug
+    phrase = _benchmark_phrase(name)
+    blocks = [
+        _saturation_block(source, series, rows)
+        for _, member in members
+        for source, series, rows in saturation_sources(member)
+    ]
+    lead = next((p for _, p in blocks if p), "")
+    description = _clip(
+        f"{phrase} saturation: {lead}. Scores, dates and evidence links, kept apart by source."
+        if lead
+        else f"{phrase} saturation: reported scores, dates and evidence links, "
+        "kept apart by source."
+    )
+    title = f"{phrase} Saturation | Benchmark Radar"
+    history = f"{SITE_URL}/saturation/?lfrontier={slug}"
+    study = next(
+        (
+            fact
+            for fact in (
+                _saturation_index_fact(m.get("record") or {}) for _, m in [(slug, shard), *members]
+            )
+            if fact
+        ),
+        None,
+    )
+    study_html = f"<dl><dt>{_esc(study[0])}</dt><dd>{_esc(study[1])}</dd></dl>" if study else ""
+    canonical = _saturation_canonical(slug)
+    webpage = _json_ld(
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": canonical,
+            "name": title,
+            "url": canonical,
+            "description": description,
+            "inLanguage": ["en", "zh-Hans"],
+            "isPartOf": website_reference(),
+            "about": {"@type": "Dataset", "@id": f"{_canonical(slug)}#dataset", "name": name},
+        }
+    )
+    body = (
+        f'<section><p class="lede">How close reported scores on {_esc(name)} are to the '
+        "benchmark's ceiling, from the score history on record. A benchmark nears "
+        "saturation when its best reported scores approach the highest score it allows.</p>"
+        f"{study_html}"
+        f'<p><a href="{_canonical(slug)}">{_esc(_heading_phrase(name))}: '
+        "what it tests, every run and its protocol</a></p>"
+        "</section>" + "".join(block for block, _ in blocks)
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{_esc(description)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>{_esc(title)}</title>
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Benchmark Radar">
+<meta property="og:title" content="{_esc(title)}">
+<meta property="og:description" content="{_esc(description)}">
+<meta property="og:url" content="{canonical}">
+<script type="application/ld+json">{webpage}</script>
+<script type="application/ld+json">{_saturation_breadcrumb_jsonld(slug, name)}</script>
+<style>@layer legacy {{{_BENCH_CSS}}}</style>
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/design-system.css">
+</head>
+<body class="record-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+{header}
+<main id="main-content" tabindex="-1">
+  <div class="record-heading">
+    <h1>{_esc(phrase)} Saturation</h1>
+    <a class="record-history-link" href="{history}">Explore score history ↗</a>
+  </div>
+  {body}
+</main>
+{footer}
+</body>
+</html>
+"""
+
+
+def write_saturation_pages(
+    loaded: list[tuple[str, dict[str, Any]]],
+    site_dir: Path,
+    primary_by_slug: dict[str, str],
+    header: str = "",
+    footer: str = "",
+) -> int:
+    """Write /saturation/<slug>/ for each eligible benchmark, replacing the last
+    build's pages. /saturation/index.html, the dashboard view, is left alone."""
+    out = site_dir / "saturation"
+    out.mkdir(parents=True, exist_ok=True)
+    for child in out.iterdir():
+        if child.is_dir():
+            shutil.rmtree(child)
+    shards = dict(loaded)
+    groups = saturation_groups(loaded, primary_by_slug)
+    for primary in sorted(groups):
+        (out / primary).mkdir(parents=True)
+        (out / primary / "index.html").write_text(
+            _saturation_page_html(primary, shards[primary], groups[primary], header, footer),
+            encoding="utf-8",
+        )
+    return len(groups)
+
+
+def saturation_sitemap_entries(shard_dir: Path) -> list[tuple[str, str | None]]:
+    """Saturation page paths for the sitemap, from the same rule that writes them."""
+    if not shard_dir.is_dir():
+        return []
+    loaded = [
+        (path.stem, json.loads(path.read_text(encoding="utf-8")))
+        for path in sorted(shard_dir.glob("*.json"))
+    ]
+    return [
+        (saturation_page_path(slug), None)
+        for slug in sorted(saturation_groups(loaded, primary_slugs(loaded)))
+    ]
+
+
 def benchmark_slugs(shard_dir: Path) -> list[str]:
     """Stable sorted slugs of every page that is its own canonical, for the sitemap.
 
@@ -1395,6 +1742,10 @@ def write_benchmark_pages(
         bfe_labels=labels_by_record(bfe_labels_path),
         primary_by_slug=primary_slugs(loaded),
     )
+    context = replace(
+        context,
+        saturation_slugs=frozenset(saturation_groups(loaded, context.primary_by_slug)),
+    )
 
     from .blog_shell import chrome_i18n_table, extract_site_chrome
 
@@ -1460,11 +1811,18 @@ def write_benchmark_pages(
 
     entries.sort(key=lambda item: (item[0].lower(), item[1]))
     (staging / "index.html").write_text(_directory_html(entries, header, footer), encoding="utf-8")
+    saturation_count = write_saturation_pages(
+        loaded, output_dir.parent, context.primary_by_slug, *page_chrome("/saturation/")
+    )
 
     if output_dir.exists():
         shutil.rmtree(output_dir)
     staging.rename(output_dir)
-    report: dict[str, Any] = {"page_count": len(shard_paths), "output_dir": output_dir}
+    report: dict[str, Any] = {
+        "page_count": len(shard_paths),
+        "output_dir": output_dir,
+        "saturation_page_count": saturation_count,
+    }
     if card_site_dir is not None:
         from .card_page import write_card_page
 
