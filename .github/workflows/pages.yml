@@ -51,6 +51,8 @@ on:
       - "data/catalog/opencompass_overrides.yml"
       - "data/catalog/claire_library_categories.json"
       - "data/catalog/claire_library_signals.json"
+      # Citation counts behind the Library's Most cited sort (#540).
+      - "data/catalog/paper_citations.json"
       - "data/catalog/library_direction_reviews.yml"
       # Ties Radar records to the benchmarks of Agent Studies in the direction feeds (#1591).
       - "data/external/agent_studies_cybersecurity_benchmarks.json"
