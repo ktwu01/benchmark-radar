@@ -576,12 +576,18 @@ def main() -> None:
         from .library_signals import assign_library_signals, load_library_signals
 
         signals = assign_library_signals(all_records, load_library_signals())
+        from .paper_citations import assign_paper_citations, load_paper_citations
+
+        # Raw records, as for the signals: a paper a record only borrows through
+        # identity inheritance is not its own paper.
+        citations = assign_paper_citations(all_records, load_paper_citations())
         index = build_benchmark_index(
             resolved_records,
             series_by_key,
             all_observations,
             directions_by_key=directions,
             signals_by_key=signals,
+            citations_by_key=citations,
         )
         index_path = write_benchmark_index(
             index,

@@ -802,6 +802,7 @@ def build_benchmark_index(
     observations: list[dict[str, Any]] | None = None,
     directions_by_key: dict[str, dict[str, Any]] | None = None,
     signals_by_key: dict[str, dict[str, Any]] | None = None,
+    citations_by_key: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """The small search payload: one entry per source record, never per merge.
 
@@ -813,6 +814,7 @@ def build_benchmark_index(
     series_by_key = series_by_key or {}
     directions_by_key = directions_by_key or {}
     signals_by_key = signals_by_key or {}
+    citations_by_key = citations_by_key or {}
     models_by_key: dict[str, dict[str, dict[str, Any]]] = {}
     for observation in observations or []:
         name = observation.get("model_name")
@@ -937,6 +939,10 @@ def build_benchmark_index(
                 # benchmark-radar.com, labelled with their date and join
                 # (library_signals.py); never a score or a ranking.
                 "attention_signals": signals_by_key.get(record["key"]),
+                # OpenAlex's citation count of the record's arXiv paper, with
+                # the day it was read (paper_citations.py, #540). An observation
+                # of the paper, never a score; None when unknown.
+                "paper_citations": citations_by_key.get(record["key"]),
             }
         )
     index.sort(key=lambda item: (item["name"].lower(), item["key"]))

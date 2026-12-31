@@ -1221,6 +1221,10 @@ const I18N = {
     "over {count} days": "覆盖 {count} 天",
     "from {count} labs": "来自 {count} 家实验室",
     "on {count} benchmarks": "涉及 {count} 个 benchmark",
+    "Most cited": "被引最多",
+    "Cited {count} times": "被引 {count} 次",
+    "Citations unknown": "被引次数未知",
+    "Citations of arXiv:{paper} counted by OpenAlex on {date}": "arXiv:{paper} 的被引次数，由 OpenAlex 于 {date} 统计",
     "Cite this work": "引用这项工作",
     "Pick the format your paper or repository needs, then click it to copy.":
       "选择你的论文或仓库需要的格式，点击即可复制。",
@@ -7185,6 +7189,19 @@ function libraryCompare(sort) {
       return vb - va || tie(a, b);
     };
   }
+  // OpenAlex's citation count of the record's arXiv paper (#540). Records
+  // without a counted paper are listed after every counted one, never dropped.
+  if (sort === "cited") {
+    const value = (record) => record.paper_citations?.cited_by_count;
+    return (a, b) => {
+      const va = value(a);
+      const vb = value(b);
+      if ((va ?? null) === null || (vb ?? null) === null) {
+        return ((va ?? null) === null) - ((vb ?? null) === null) || tie(a, b);
+      }
+      return vb - va || tie(a, b);
+    };
+  }
   return (a, b) => codePointCompare(b.released || "", a.released || "") || tie(a, b);
 }
 
@@ -7322,6 +7339,24 @@ function libraryArtifactLinks(record) {
 
 // Observed GitHub stars and the 30-day gain, dated and attributed, so the
 // number reads as an observation of the repository rather than a score.
+// Under the citation sort, each row says what it was sorted by: the paper's
+// OpenAlex count and the day it was read, or that it is unknown.
+function libraryCitationFact(record) {
+  if (state.librarySort !== "cited" || state.libraryQuery) return null;
+  const citations = record.paper_citations;
+  if (!citations) {
+    return element("span", { className: "library-signal", text: t("Citations unknown") });
+  }
+  return element("span", {
+    className: "library-signal",
+    text: t("Cited {count} times", { count: citations.cited_by_count.toLocaleString() }),
+    attrs: { title: t("Citations of arXiv:{paper} counted by OpenAlex on {date}", {
+      paper: citations.arxiv || "—",
+      date: citations.retrieved_on || "—",
+    }) },
+  });
+}
+
 function librarySignalFact(record) {
   const signals = record.attention_signals;
   if (!signals || signals.github_stars === null || signals.github_stars === undefined) return null;
@@ -7394,6 +7429,7 @@ function libraryRow(record, names, saved) {
       : null,
     ...libraryArtifactLinks(record),
     librarySignalFact(record),
+    libraryCitationFact(record),
   ];
   return element("article", { className: "library-row" }, [
     star,
@@ -11610,7 +11646,7 @@ function renderLeaderboardTop(board) {
 const LATEST_WINDOWS = ["7d", "30d", "90d"];
 // The Library's address parameters, read and written with the other views'.
 const LIBRARY_PAGE_SIZE = 120;
-const LIBRARY_SORTS = ["latest", "documented", "stars", "stars30", "name"];
+const LIBRARY_SORTS = ["latest", "documented", "stars", "stars30", "cited", "name"];
 // The Trends direction table's windows, in days; ?twin= is one of them.
 const DIRECTION_TREND_WINDOWS = [30, 60, 90];
 // The Models matrix's column orders (modelOrder); the first is the default.
