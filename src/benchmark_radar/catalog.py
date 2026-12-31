@@ -929,6 +929,7 @@ def build_benchmark_index(
                 # with the evidence they came from (benchmark_axes.py, #1815).
                 "axes": record.get("axes"),
                 "axes_basis": record.get("axes_basis"),
+                "evaluation_profiles": record.get("evaluation_profiles", []),
                 # A reviewed classification from benchmark-radar.com's Library,
                 # kept apart from the source `categories` that search ranks on
                 # and labelled with its basis and join (library_directions.py).

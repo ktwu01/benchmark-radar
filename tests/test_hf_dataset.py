@@ -195,6 +195,9 @@ def test_export_hf_dataset(tmp_path: Path):
         for row in index["benchmarks"]
     }
     first_catalog = catalog_lines[0]
+    assert {row["benchmark_id"]: row["evaluation_profiles"] for row in catalog_lines} == {
+        row["key"]: row["evaluation_profiles"] for row in index["benchmarks"]
+    }
     assert "benchmark_id" in first_catalog
     assert "name" in first_catalog
     assert "source" in first_catalog
