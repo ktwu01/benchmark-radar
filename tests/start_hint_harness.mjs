@@ -30,7 +30,11 @@ function run(storage) {
 
 const memory = () => {
   const store = {};
-  return { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => (store[k] = String(v)) };
+  return {
+    getItem: (k) => (k in store ? store[k] : null),
+    setItem: (k, v) => (store[k] = String(v)),
+    removeItem: (k) => delete store[k],
+  };
 };
 const out = {};
 const storage = memory();
@@ -42,7 +46,12 @@ out.next_visit_after_dismiss = !run(storage).nodes["start-hint"].hidden;
 const followed = memory();
 p = run(followed);
 p.handlers["start-hint-link"]();
+// The page Back restores from the cache is this same page.
+out.after_following_same_page = !p.nodes["start-hint"].hidden;
 out.next_visit_after_following = !run(followed).nodes["start-hint"].hidden;
 const blocked = { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } };
 out.without_storage = !run(blocked).nodes["start-hint"].hidden;
+// Readable but full: nothing stored yet, and every write fails.
+const full = { getItem: () => null, setItem: () => { throw new Error("quota"); }, removeItem: () => {} };
+out.readable_but_full = !run(full).nodes["start-hint"].hidden;
 console.log(JSON.stringify(out));

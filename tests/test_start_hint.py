@@ -50,7 +50,9 @@ def test_the_tip_shows_once_and_stays_gone_once_dismissed_or_followed():
         "first_visit": True,
         "after_dismiss": False,
         "next_visit_after_dismiss": False,
+        "after_following_same_page": False,
         "next_visit_after_following": False,
         # It could not stay dismissed, so it never shows.
         "without_storage": False,
+        "readable_but_full": False,
     }

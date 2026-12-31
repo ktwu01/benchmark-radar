@@ -4024,9 +4024,15 @@ const START_HINT_KEY = "benchmark-radar:start-hint-done:v1";
 
 function startHintDone() {
   try {
-    return window.localStorage.getItem(START_HINT_KEY) === "1";
+    if (window.localStorage.getItem(START_HINT_KEY) === "1") return true;
+    // Readable is not enough: with a full quota a dismissal could not be
+    // written, and the tip would come back on every visit. Probe a write.
+    const probe = `${START_HINT_KEY}:probe`;
+    window.localStorage.setItem(probe, "1");
+    window.localStorage.removeItem(probe);
+    return false;
   } catch (_) {
-    // Without storage the tip could not stay dismissed, so it never shows.
+    // Without writable storage the tip could not stay dismissed, so it never shows.
     return true;
   }
 }
@@ -4047,7 +4053,9 @@ function bindStartHint() {
     markStartHintDone();
     hint.hidden = true;
   };
-  byId("start-hint-link")?.addEventListener("click", markStartHintDone);
+  // Hidden as well as remembered, so a page restored by Back from the
+  // back/forward cache does not still show it.
+  byId("start-hint-link")?.addEventListener("click", done);
   byId("start-hint-dismiss")?.addEventListener("click", done);
 }
 
