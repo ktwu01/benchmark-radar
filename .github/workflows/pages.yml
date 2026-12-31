@@ -45,6 +45,7 @@ on:
       # Labels and reviews behind the five axes of every record (#1815).
       - "data/catalog/axis_lexicon.yml"
       - "data/catalog/axis_reviews.yml"
+      - "data/catalog/evaluation_profiles.yml"
       - "data/catalog/benchmark_slugs.yml"
       - "data/catalog/legacy_benchmark_slugs.yml"
       - "data/catalog/llm_stats_identity_overrides.yml"

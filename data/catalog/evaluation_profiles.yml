@@ -1,0 +1,142 @@
+# One row per documented setting, keyed by the source record, not a paper alias.
+# Missing facets mean unknown. A list describes one setting, not alternatives.
+schema_version: 1
+facets:
+  temporal: [single_image, video_clip, streaming_video]
+  spatial: [single_view_grounding, cross_view_correspondence, spatial_reconstruction, spatial_inference]
+  role: [perception, policy_input, progress_estimation, verification]
+  viewpoint: [egocentric, exocentric]
+  placement: [wrist, head, fixed_external, overhead]
+  visual: [rgb, depth, rgb_d, monocular, stereo]
+  observations: [proprioception, force_torque, tactile]
+  views: [single_view, multi_view]
+  environment: [offline, text_only, linux_container, gui, simulator, physical_robot, non_container_software]
+  driving_stage: [perception, localization_mapping, motion_forecasting, planning, vehicle_control, reconstruction, world_modeling, traffic_simulation, language_reasoning, risk_assessment]
+  loop: [open_loop, closed_loop, real_world]
+  sensors: [camera, lidar, radar, map]
+  system: [end_to_end, agentic_driving]
+
+# Evidence refers to the keyed snapshot description unless a paper section is given.
+profiles:
+  arxiv:2607.07844:
+    - evidence: "Shift & Drift: closed-loop planning with simulated ego dynamics and safety/progress scoring"
+      environment: [simulator]
+      driving_stage: [planning]
+      loop: [closed_loop]
+  arxiv:2609.06809:
+    - evidence: "ZDPShift: stereo matching on 21,495 movie frame pairs"
+      environment: [offline]
+      visual: [stereo]
+      spatial: [cross_view_correspondence]
+      views: [multi_view]
+  arxiv:2606.19161:
+    - evidence: "HT-Bench: first-person vision and full-hand tactile representation tasks"
+      viewpoint: [egocentric]
+      observations: [tactile]
+  arxiv:2606.11042:
+    - evidence: "Workflow-GYM: end-to-end operation of graphical user interfaces"
+      environment: [gui]
+  arxiv:2605.23176:
+    - evidence: "DRIVESPATIAL: multi-view relational QA on five driving datasets"
+      environment: [offline]
+      spatial: [spatial_inference]
+      views: [multi_view]
+      driving_stage: [language_reasoning]
+      loop: [open_loop]
+  arxiv:2606.02482:
+    - evidence: "X-Stream: multi-view QA with online inference at a fixed video token rate"
+      temporal: [streaming_video]
+      views: [multi_view]
+      environment: [offline]
+  arxiv:2606.03890:
+    - evidence: "OVO-S-Bench v2, section 4.2: question with 128 sampled frames"
+      temporal: [video_clip]
+      spatial: [spatial_inference]
+      environment: [offline]
+    - evidence: "OVO-S-Bench v2, section 4.2: process the stream before the question"
+      temporal: [streaming_video]
+      spatial: [spatial_inference]
+      environment: [offline]
+  arxiv:2606.31875:
+    - evidence: "SENSE-VAD: per-frame anomaly labels on recorded synthetic and real videos"
+      temporal: [video_clip]
+      role: [perception]
+      environment: [offline]
+      driving_stage: [perception]
+      loop: [open_loop]
+  arxiv:2607.19911:
+    - evidence: "LoRFT: reconstruct highway trajectories from fixed cameras; the map is used for scoring"
+      viewpoint: [exocentric]
+      placement: [fixed_external]
+      environment: [offline]
+      driving_stage: [reconstruction]
+      loop: [open_loop]
+      sensors: [camera]
+  arxiv:2607.23537:
+    - evidence: "ObsDriveBench: adverse-weather multiple-choice questions about observable hazards"
+      environment: [offline]
+      driving_stage: [language_reasoning, risk_assessment]
+      loop: [open_loop]
+      sensors: [camera, lidar, radar]
+  arxiv:2608.15539:
+    - evidence: "CrossView: joint video QA across simultaneous cameras, including occlusion resolution"
+      temporal: [video_clip]
+      views: [multi_view]
+      spatial: [spatial_inference]
+      environment: [offline]
+  arxiv:2609.03677:
+    - evidence: "AD-Diff Bench: caption differences between sets of driving images"
+      environment: [offline]
+      driving_stage: [language_reasoning]
+      loop: [open_loop]
+  arxiv:2609.34782:
+    - evidence: "CoHuB v1, Control and feedback: the agent inspects new egocentric observations after acting"
+      environment: [simulator]
+      loop: [closed_loop]
+      role: [policy_input]
+      viewpoint: [egocentric]
+  arxiv:2605.31196:
+    - evidence: "TouchSafeBench v2, section 3 and tables 4 and 6: three-frame clips from robot arm and human head RGB views"
+      environment: [offline]
+      temporal: [video_clip]
+      viewpoint: [egocentric]
+      placement: [head]
+      visual: [rgb]
+      views: [multi_view]
+      role: [perception]
+    - evidence: "TouchSafeBench v2, section 3 and tables 4 and 6: three-frame RGB clips from both ego views plus two third-person views"
+      environment: [offline]
+      temporal: [video_clip]
+      viewpoint: [egocentric, exocentric]
+      placement: [head]
+      visual: [rgb]
+      views: [multi_view]
+      role: [perception]
+  arxiv:2606.11901:
+    - evidence: "DuoBench: simulated bimanual manipulation"
+      environment: [simulator]
+    - evidence: "DuoBench v1, section 4.3: four tasks evaluated on physical FR3 Duo hardware"
+      environment: [physical_robot]
+      loop: [real_world]
+  arxiv:2609.07047:
+    - evidence: "MEMOBench v1, section 5.1: policies replan every 5, 20, 35 or 50 simulator steps"
+      environment: [simulator]
+      loop: [closed_loop]
+  model-reports:libero:
+    - evidence: "LIBERO, libero/lifelong/metric.py: the policy acts on observations returned by env.step"
+      environment: [simulator]
+      loop: [closed_loop]
+  arxiv:2609.30979:
+    - evidence: "CCRV-Bench: causal reasoning about single-image physical scenarios"
+      temporal: [single_image]
+      environment: [offline]
+  arxiv:2609.06721:
+    - evidence: "BuddyVQA: streaming first-person question answering"
+      temporal: [streaming_video]
+      viewpoint: [egocentric]
+  arxiv:2606.17833:
+    - evidence: "HumanoidArena, figure S10: the simulated policy uses updated observations to recover from a missed kick"
+      environment: [simulator]
+      loop: [closed_loop]
+      viewpoint: [egocentric]
+      role: [policy_input]
