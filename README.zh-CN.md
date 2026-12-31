@@ -86,6 +86,8 @@ Benchmark Radar 最初构建为面向评测研究的内部基础设施，旨在�
 
 ## 核心视图导览
 
+第一次来？[新手入门](https://benchmark-radar.org/start/)页面会一步步介绍每个视图。
+
 **Today：** 过去 24 小时新发现的 benchmark 信号，按公开指标排序，并附带引用原始证据的每日简报。
 
 <p align="center">

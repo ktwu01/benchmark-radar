@@ -412,6 +412,32 @@
         <h1 class="visually-hidden" data-i18n="Search AI, LLM, agent, multimodal, and AI-for-science benchmarks">
           Search AI, LLM, agent, multimodal, and AI-for-science benchmarks
         </h1>
+        <!-- What the radar holds, at a glance, in the spirit of benchlm.ai's
+             stat tiles (#438). Each tile opens the view its number comes from.
+             The build ships the numbers in radar-bootstrap.json (home_stats);
+             the strip stays hidden until they arrive, and a tile whose number
+             this build lacks stays hidden, so no placeholder is ever shown. -->
+        <nav class="home-stats" id="home-stats" aria-label="Benchmark Radar at a glance" data-i18n-aria="Benchmark Radar at a glance" hidden>
+          <a class="home-stat" href="/benchmarks/" data-home-stat="catalog_benchmarks" hidden>
+            <strong class="home-stat-value"></strong>
+            <span class="home-stat-label" data-i18n="Benchmarks in the catalog">Benchmarks in the catalog</span>
+          </a>
+          <a class="home-stat" href="/trends/" data-home-stat="records" data-home-detail="days" hidden>
+            <strong class="home-stat-value"></strong>
+            <span class="home-stat-label" data-i18n="Records collected">Records collected</span>
+            <span class="home-stat-detail"></span>
+          </a>
+          <a class="home-stat" href="/models/" data-home-stat="model_cards" data-home-detail="labs" hidden>
+            <strong class="home-stat-value"></strong>
+            <span class="home-stat-label" data-i18n="Model cards read">Model cards read</span>
+            <span class="home-stat-detail"></span>
+          </a>
+          <a class="home-stat" href="/saturation/" data-home-stat="scores" data-home-detail="scored_benchmarks" hidden>
+            <strong class="home-stat-value"></strong>
+            <span class="home-stat-label" data-i18n="Scores from cited documents">Scores from cited documents</span>
+            <span class="home-stat-detail"></span>
+          </a>
+        </nav>
         <form class="filter-panel today-filters" id="filters">
           <label class="search-field">
             <span class="visually-hidden" data-i18n="Search">Search</span>
@@ -1392,6 +1418,7 @@
         </nav>
         <nav class="footer-links" aria-label="Project" data-i18n-aria="Project">
           <h2 data-i18n="Project">Project</h2>
+          <a href="/start/" data-i18n="Getting started">Getting started</a>
           <a href="/about/" data-i18n="About">About</a>
           <a href="/faq/" data-i18n="FAQ">FAQ</a>
           <a href="/cite/" data-i18n="Cite">Cite</a>

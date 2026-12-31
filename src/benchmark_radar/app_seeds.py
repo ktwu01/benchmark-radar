@@ -763,6 +763,14 @@ def _score_browser_seed(
     return seeds
 
 
+def _reaches_score_cohort(value: str | None) -> bool:
+    """Mirror skyline.js: a month-precision date counts by the last day of its month."""
+    if value is None:
+        return True
+    end = f"{value}-31" if len(value) == 7 else value
+    return end >= "2024-01-01"
+
+
 def _score_ranking_seed(
     dashboard: dict[str, Any], catalog_index: list[dict[str, Any]]
 ) -> dict[str, str]:
@@ -770,7 +778,7 @@ def _score_ranking_seed(
     rows = [
         row
         for row in _catalog_score_rows(catalog_index)
-        if _has_reported_score(row) and (row["date"][0] is None or row["date"][0] >= "2024-01-01")
+        if _has_reported_score(row) and _reaches_score_cohort(row["date"][0])
     ]
     if not rows:
         return {}

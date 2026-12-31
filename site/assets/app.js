@@ -647,6 +647,7 @@ const I18N = {
     Talks: "演讲",
     Media: "媒体报道",
     FAQ: "常见问题",
+    "Getting started": "新手入门",
     "Get benchmark updates by email": "通过邮件获取 benchmark 更新",
     "Email address": "邮箱地址",
     Subscribe: "订阅",
@@ -1212,6 +1213,14 @@ const I18N = {
     Cite: "引用",
     "Search AI, LLM, agent, multimodal, and AI-for-science benchmarks":
       "搜索 AI、大模型、智能体、多模态与科学智能 benchmark",
+    "Benchmark Radar at a glance": "Benchmark Radar 概览",
+    "Benchmarks in the catalog": "目录中的 benchmark",
+    "Records collected": "已收集记录",
+    "Model cards read": "已读取的模型卡",
+    "Scores from cited documents": "来自引用文档的分数",
+    "over {count} days": "覆盖 {count} 天",
+    "from {count} labs": "来自 {count} 家实验室",
+    "on {count} benchmarks": "涉及 {count} 个 benchmark",
     "Cite this work": "引用这项工作",
     "Pick the format your paper or repository needs, then click it to copy.":
       "选择你的论文或仓库需要的格式，点击即可复制。",
@@ -3947,10 +3956,41 @@ function clearTodayResultsForLoadError() {
   byId("today-page-next").disabled = true;
 }
 
+// The homepage tiles (#438). Numbers come from the build's home_stats; a tile
+// without its number stays hidden, and so does the strip if none arrived.
+const HOME_STAT_DETAILS = {
+  days: "over {count} days",
+  labs: "from {count} labs",
+  scored_benchmarks: "on {count} benchmarks",
+};
+
+function renderHomeStats() {
+  const strip = byId("home-stats");
+  if (!strip) return;
+  const stats = state.data?.home_stats || {};
+  const locale = getLang() === "zh" ? "zh-CN" : "en-US";
+  let shown = 0;
+  strip.querySelectorAll("[data-home-stat]").forEach((tile) => {
+    const value = stats[tile.dataset.homeStat];
+    tile.hidden = !(Number.isInteger(value) && value > 0);
+    if (tile.hidden) return;
+    shown += 1;
+    tile.querySelector(".home-stat-value").textContent = value.toLocaleString(locale);
+    const detail = tile.querySelector(".home-stat-detail");
+    if (!detail) return;
+    const count = stats[tile.dataset.homeDetail];
+    detail.textContent = Number.isInteger(count) && count > 0
+      ? t(HOME_STAT_DETAILS[tile.dataset.homeDetail], { count: count.toLocaleString(locale) })
+      : "";
+  });
+  strip.hidden = shown === 0;
+}
+
 function renderToday({ resultsOnly = false } = {}) {
   // Events are bound before the data file resolves (initialize), so a nav
   // click or filter keystroke in the load window must no-op, not throw.
   if (!state.data) return;
+  renderHomeStats();
   const showingAllDates = todayIsMultiDate();
   const requestedDate = showingAllDates ? state.data.latest_date : state.todayDate;
   const day = dailySnapshot(requestedDate);

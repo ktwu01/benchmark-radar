@@ -13,6 +13,9 @@ from benchmark_radar.site_talks import TALKS, write_talks
 DASHBOARD = Path("site/index.html")
 APP_JS = Path("site/assets/app.js")
 RECORDING = "https://www.youtube.com/watch?v=1J4scKjeUoI"
+NEURIPS_POSTER_PDF = "https://zenodo.org/records/25428518/files/neurips2026-provenance-poster.pdf"
+NEURIPS_ZENODO_DOI = "https://doi.org/10.5281/zenodo.25428518"
+NEURIPS_PAPER = "https://arxiv.org/abs/2610.28655"
 
 
 def _site(tmp_path: Path) -> Path:
@@ -55,12 +58,23 @@ def test_talks_marks_its_own_nav_entry_active(talks: str):
 
 
 def test_cohere_talk_links_the_recording_first_and_drops_luma(talks: str):
-    cohere = re.search(r'<li class="talk">.*?</li>', talks, re.S).group(0)
+    cards = re.findall(r'<li class="talk">.*?</li>', talks, re.S)
+    cohere = next(card for card in cards if "/talks/cohere-labs-2026/" in card)
     links = re.findall(r'<div class="talk-links">(.*?)</div>', cohere, re.S)[0]
     first = re.match(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', links)
     assert first and first.groups() == (RECORDING, "Recording")
     assert "luma.com" not in talks
     assert "Sign up on Luma" not in talks
+
+
+def test_neurips_2026_poster_lists_verified_links_newest_first(talks: str):
+    cards = re.findall(r'<li class="talk">.*?</li>', talks, re.S)
+    slugs = [re.search(r'href="/talks/([^/]+)/"', card).group(1) for card in cards]
+    assert slugs.index("neurips-2026") < slugs.index("cohere-labs-2026")
+    neurips = next(card for card in cards if "/talks/neurips-2026/" in card)
+    assert NEURIPS_POSTER_PDF in neurips
+    assert NEURIPS_ZENODO_DOI in neurips
+    assert NEURIPS_PAPER in neurips
 
 
 def test_every_listed_deck_is_committed():

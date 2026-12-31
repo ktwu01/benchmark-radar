@@ -149,3 +149,109 @@ def test_a_folded_version_seen_on_its_own_keeps_its_own_page(tmp_path):
     page = _page(tmp_path, "datacite/10.5281/zenodo.20965124")
     assert "SigNest, first version" in page
     assert "noindex" not in page
+
+
+def _release(repo, tag, date):
+    return {
+        "observation_kind": "evidence",
+        "source": "GitHub Release",
+        "source_id": f"{repo}@{tag}",
+        "title": f"{repo} {tag}",
+        "url": f"https://github.com/{repo}/releases/tag/{tag}",
+        "published_at": f"{date}T08:00:00+00:00",
+        "snapshot_date": date,
+        "discovered_at": f"{date}T13:00:00+00:00",
+    }
+
+
+def test_a_repositorys_releases_share_one_page_that_lists_every_version(tmp_path):
+    # #599: MTEB tags a release every few days, and each release had its own
+    # page. One page per repository lists every version; each version's old
+    # address leads there and stays out of the sitemap.
+    rows = [
+        _release("embeddings-benchmark/mteb", "2.20.11", "2026-10-02"),
+        _release("embeddings-benchmark/mteb", "2.28.20", "2026-12-20"),
+        _release("embeddings-benchmark/mteb", "2.26.30", "2026-11-28"),
+        _release("other/tool", "1.0.0", "2026-11-01"),
+    ]
+    report = write_record_pages(rows, tmp_path)
+    assert report["page_count"] == 2
+    page = _page(tmp_path, "github-release/embeddings-benchmark/mteb")
+    tags = [
+        tag
+        for tag in ("2.28.20", "2.26.30", "2.20.11")
+        if f'href="https://github.com/embeddings-benchmark/mteb/releases/tag/{tag}"' in page
+    ]
+    assert tags == ["2.28.20", "2.26.30", "2.20.11"]
+    assert page.index("2.28.20") < page.index("2.26.30") < page.index("2.20.11")
+    # One release's notes are not shown as the project's description.
+    assert "embeddings-benchmark/mteb 2.28.20" not in page
+    for tag in ("2.20.11", "2.26.30", "2.28.20"):
+        old = _page(tmp_path, f"github-release/embeddings-benchmark/mteb-{tag}")
+        assert 'url=/records/github-release/embeddings-benchmark/mteb/"' in old
+        assert "noindex" in old
+    locs = _sitemap_locs(tmp_path)
+    assert f"{SITE_URL}/records/github-release/embeddings-benchmark/mteb/" in locs
+    assert not [loc for loc in locs if "/mteb-2." in loc]
+    # Repositories never merge: the other one keeps a page of its own.
+    assert "other/tool releases" in _page(tmp_path, "github-release/other/tool")
+
+
+def test_search_rows_for_every_release_link_to_the_repository_page():
+    from benchmark_radar.snapshots import link_record_pages
+
+    rows = [
+        _release("embeddings-benchmark/mteb", "2.20.11", "2026-10-02"),
+        _release("embeddings-benchmark/mteb", "2.28.20", "2026-12-20"),
+    ]
+    link_record_pages({"days": []}, rows)
+    assert {row["record_path"] for row in rows} == {
+        "/records/github-release/embeddings-benchmark/mteb/"
+    }
+
+
+def test_releases_carried_only_as_links_stay_listed(tmp_path):
+    # Ingest folds a batch of releases into one row, and the others survive
+    # only as release links (MTEB 2.18.17 to 2.18.19 in the 2026-08-14 snapshot).
+    row = _release("embeddings-benchmark/mteb", "2.18.16", "2026-08-14")
+    row["artifact_urls"] = [
+        "https://github.com/embeddings-benchmark/mteb",
+        "https://github.com/embeddings-benchmark/mteb/releases/tag/2.18.19",
+        "https://github.com/embeddings-benchmark/mteb/releases/tag/2.18.18",
+    ]
+    rows = [row, _release("embeddings-benchmark/mteb", "2.20.11", "2026-10-02")]
+    write_record_pages(rows, tmp_path)
+    page = _page(tmp_path, "github-release/embeddings-benchmark/mteb")
+    for tag in ("2.20.11", "2.18.16", "2.18.19", "2.18.18"):
+        assert f'href="https://github.com/embeddings-benchmark/mteb/releases/tag/{tag}"' in page
+    # The row's other links stay on the page.
+    assert 'href="https://github.com/embeddings-benchmark/mteb"' in page
+
+
+def test_a_release_address_that_carried_a_hash_still_redirects(tmp_path):
+    # v1.0+cpu and v1.0-cpu share a readable slug, so before folding the one
+    # seen second had a hashed address; that exact address must still lead to
+    # the repository page instead of a 404.
+    from benchmark_radar.record_pages import _assign_slugs
+
+    rows = [
+        _release("lab/tool", "v1.0-cpu", "2026-11-01"),
+        _release("lab/tool", "v1.0+cpu", "2026-11-02"),
+    ]
+    before = {item["source_id"]: slug for slug, item in _assign_slugs(rows)}
+    assert before["lab/tool@v1.0+cpu"] != before["lab/tool@v1.0-cpu"]
+
+    write_record_pages(rows, tmp_path)
+    for old in before.values():
+        assert 'url=/records/github-release/lab/tool/"' in _page(tmp_path, old)
+
+
+def test_release_tags_that_differ_only_in_case_are_two_versions(tmp_path):
+    # GitHub tag names are case-sensitive: a row for v1.0 carrying a link to
+    # V1.0 stands for two releases.
+    row = _release("lab/tool", "v1.0", "2026-11-01")
+    row["artifact_urls"] = ["https://github.com/Lab/Tool/releases/tag/V1.0"]
+    write_record_pages([row, _release("lab/tool", "v2.0", "2026-12-01")], tmp_path)
+    page = _page(tmp_path, "github-release/lab/tool")
+    assert 'href="https://github.com/lab/tool/releases/tag/v1.0"' in page
+    assert 'href="https://github.com/lab/tool/releases/tag/V1.0"' in page
