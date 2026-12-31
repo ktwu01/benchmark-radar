@@ -3997,10 +3997,12 @@ function renderHomeJump() {
   let shown = 0;
   bar.querySelectorAll("a[href^='#']").forEach((link) => {
     const target = document.getElementById(link.getAttribute("href").slice(1));
-    // The briefing and questions fill a `-body` element; an empty one means
-    // this day has none. The collapsed cards count as long as they are shown.
+    // The briefing and questions fill a `-body` element. A day without one
+    // leaves only an empty-state note there, which is not worth a jump. The
+    // collapsed cards count as long as they are shown.
     const body = target?.querySelector("[id$='-body']");
-    link.hidden = !target || target.hidden || (body != null && !body.children.length && !body.textContent.trim());
+    const empty = body != null && !body.querySelector(":scope > :not(.empty-state)");
+    link.hidden = !target || target.hidden || empty;
     if (!link.hidden) shown += 1;
   });
   bar.hidden = shown === 0;
