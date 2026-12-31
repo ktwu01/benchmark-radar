@@ -26,6 +26,7 @@ from .feed import SITE_URL
 from .media import MEDIA_CONTACT
 from .site_about import _USED_BY, CITE_PATH, _write_page
 from .site_shell import breadcrumb_schema, esc, organization_reference, website_reference
+from .site_video import CLI_TUTORIAL, video_embed, video_schema
 
 FAQ_PATH = "/faq/"
 FAQ_TITLE = "Benchmark Radar FAQ"
@@ -46,6 +47,19 @@ RADAR_PAPER = (
     "Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation",
     "https://arxiv.org/abs/2609.11115",
 )
+# The CLI walkthrough runs exactly this question's task, so it sits under it
+# in both languages instead of in a block of its own.
+FIND_QUESTION = "How do I find benchmarks for a research direction?"
+FIND_QUESTION_ZH = "我想找某个研究方向的 benchmark"
+VIDEOS = {
+    FIND_QUESTION: video_embed(
+        CLI_TUTORIAL,
+        "Watch: the CLI finds AI4Science benchmarks for a blog post (2 min, in Chinese)",
+    ),
+    FIND_QUESTION_ZH: video_embed(
+        CLI_TUTORIAL, "视频：用命令行工具为一篇博客找到 AI4Science 方向的 benchmark（2 分钟）"
+    ),
+}
 
 
 def _link(href: str, text: str) -> str:
@@ -80,13 +94,13 @@ def _questions(records: int | None, days: int | None) -> list[tuple[str, str, st
             "It writes a cited LaTeX section and the BibTeX entries your manuscript is missing.",
         ),
         (
-            "How do I find benchmarks for a research direction?",
+            FIND_QUESTION,
             f"Browse the {_link('/library/', 'Library')} by direction, or use the "
             f"{_link('/cli/', 'command-line tool')}: <code>search</code> ranks matching "
             "benchmarks, and <code>watch run --direction</code> follows one direction.",
             "Browse the Library (/library/) by direction, or use the command-line tool "
             "(/cli/): search ranks matching benchmarks, and watch run --direction follows "
-            "one direction.",
+            "one direction. Video walkthrough (in Chinese): " + CLI_TUTORIAL.watch_url,
         ),
         (
             "How do I cite Benchmark Radar?",
@@ -197,7 +211,7 @@ def _questions_zh(records: int | None, days: int | None) -> list[tuple[str, str,
             "它会生成带引用的 LaTeX 章节，并补上稿件缺少的 BibTeX 条目。",
         ),
         (
-            "我想找某个研究方向的 benchmark",
+            FIND_QUESTION_ZH,
             f"在{_link('/library/', 'Library')}按方向浏览，或使用{_link('/cli/', '命令行工具')}："
             "<code>search</code> 对匹配的 benchmark 排序，"
             "<code>watch run --direction</code> 持续跟踪一个方向。",
@@ -278,7 +292,7 @@ def _language_block(
     tag = "h2" if zh else "h1"
     lang = ' lang="zh-Hans"' if zh else ""
     entries = "".join(
-        f"<section><h2>{esc(question)}</h2><p>{answer}</p></section>"
+        f"<section><h2>{esc(question)}</h2><p>{answer}</p>{VIDEOS.get(question, '')}</section>"
         for question, answer, _ in questions
     )
     return f"""<div data-lang-content="{language}"{lang}{" hidden" if zh else ""}>
@@ -337,6 +351,7 @@ def faq_page(
         chrome_i18n=chrome_i18n,
         schemas=(
             faq,
+            video_schema(CLI_TUTORIAL),
             breadcrumb_schema(
                 ("Benchmark Radar", f"{SITE_URL}/"),
                 ("FAQ", canonical),

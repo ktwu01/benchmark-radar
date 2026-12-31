@@ -8,7 +8,9 @@ generated the way /about/ and /media/ are: the masthead and footer come from
 
 Only ``site/talks/index.html`` is written. Each deck under
 ``site/talks/<venue>-<year>/`` stays hand-written and committed: a deck is a
-fixed 16:9 full-screen page that the site chrome would break.
+fixed 16:9 full-screen page that the site chrome would break. A recording with
+no deck (a video walkthrough) sets ``href`` and ``image`` instead, and its card
+points at the video.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from .blog_shell import chrome_i18n_table, extract_site_chrome, render_page
 from .feed import SITE_URL
 from .site_seo import TALKS_PATH
 from .site_shell import breadcrumb_schema, esc, organization_reference, website_reference
+from .site_video import CLI_TUTORIAL
 
 TALKS_TITLE = "Talks · Benchmark Radar"
 TALKS_DESCRIPTION = (
@@ -27,8 +30,8 @@ TALKS_DESCRIPTION = (
     "about attention, saturation, and audits. Slides, posters, recordings, and speaker notes."
 )
 TALKS_LEDE = (
-    "Slides, posters, and speaker notes from talks and presentations about Benchmark Radar "
-    "and what its record of AI benchmarks shows."
+    "Slides, posters, recordings, and speaker notes from talks and presentations about "
+    "Benchmark Radar and what its record of AI benchmarks shows."
 )
 
 
@@ -41,10 +44,31 @@ class Talk(NamedTuple):
     image_alt: str
     # (label, href) in display order.
     links: tuple[tuple[str, str], ...]
+    # Set both for an entry with no deck folder; empty means /talks/<slug>/.
+    href: str = ""
+    image: str = ""
 
 
 # Newest first. Each deck lives in its own folder: /talks/<venue>-<year>/.
 TALKS: tuple[Talk, ...] = (
+    Talk(
+        slug="cli-tutorial-2026",
+        venue="Video walkthrough · in Chinese",
+        title="Benchmark Radar CLI: finding benchmarks to test a research idea",
+        summary=(
+            "Paste the blog post Beating Neural Nets with Code into an agent with the "
+            "Benchmark Radar skill, ask for AI4Science benchmarks that can test its idea, "
+            "and get a checked list. Chinese subtitles."
+        ),
+        when=f"December 31, 2026 · {CLI_TUTORIAL.minutes} minutes",
+        image_alt="Title card: Benchmark Radar, 为你的研究假设，找到真正可验证的基准",
+        links=(
+            ("Watch on YouTube", CLI_TUTORIAL.watch_url),
+            ("Install the CLI", "/cli/"),
+        ),
+        href=CLI_TUTORIAL.watch_url,
+        image=CLI_TUTORIAL.thumbnail,
+    ),
     Talk(
         slug="neurips-2026",
         venue="NeurIPS 2026 Workshop on AI-Native Academia · Poster",
@@ -98,19 +122,17 @@ def _rel(href: str) -> str:
 
 
 def _talk_card(talk: Talk) -> str:
-    deck = f"{TALKS_PATH}{talk.slug}/"
+    deck = talk.href or f"{TALKS_PATH}{talk.slug}/"
+    src = talk.image or f"{deck}assets/title.jpg"
     links = "".join(
         f'<a href="{esc(href)}"{_rel(href)}>{esc(label)}</a>' for label, href in talk.links
     )
-    image = (
-        f'<img src="{esc(deck)}assets/title.jpg" alt="{esc(talk.image_alt)}" '
-        'width="1200" height="675">'
-    )
+    image = f'<img src="{esc(src)}" alt="{esc(talk.image_alt)}" width="1200" height="675">'
     return f"""<li class="talk">
-  <a href="{esc(deck)}">{image}</a>
+  <a href="{esc(deck)}"{_rel(deck)}>{image}</a>
   <div class="talk-body">
     <div class="talk-venue">{esc(talk.venue)}</div>
-    <h2><a href="{esc(deck)}">{esc(talk.title)}</a></h2>
+    <h2><a href="{esc(deck)}"{_rel(deck)}>{esc(talk.title)}</a></h2>
     <p class="talk-meta">{esc(talk.summary)}</p>
     <p class="talk-meta talk-when">{esc(talk.when)}</p>
     <div class="talk-links">{links}</div>

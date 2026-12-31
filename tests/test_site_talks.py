@@ -9,6 +9,7 @@ import pytest
 
 from benchmark_radar.feed import SITE_URL
 from benchmark_radar.site_talks import TALKS, write_talks
+from benchmark_radar.site_video import CLI_TUTORIAL
 
 DASHBOARD = Path("site/index.html")
 APP_JS = Path("site/assets/app.js")
@@ -69,7 +70,7 @@ def test_cohere_talk_links_the_recording_first_and_drops_luma(talks: str):
 
 def test_neurips_2026_poster_lists_verified_links_newest_first(talks: str):
     cards = re.findall(r'<li class="talk">.*?</li>', talks, re.S)
-    slugs = [re.search(r'href="/talks/([^/]+)/"', card).group(1) for card in cards]
+    slugs = [m.group(1) for card in cards if (m := re.search(r'href="/talks/([^/]+)/"', card))]
     assert slugs.index("neurips-2026") < slugs.index("cohere-labs-2026")
     neurips = next(card for card in cards if "/talks/neurips-2026/" in card)
     assert NEURIPS_POSTER_PDF in neurips
@@ -79,6 +80,9 @@ def test_neurips_2026_poster_lists_verified_links_newest_first(talks: str):
 
 def test_every_listed_deck_is_committed():
     for talk in TALKS:
+        if talk.href:
+            assert Path("site", talk.image.lstrip("/")).is_file()
+            continue
         deck = Path("site/talks") / talk.slug
         assert (deck / "index.html").is_file()
         assert (deck / "assets" / "title.jpg").is_file()
@@ -91,3 +95,11 @@ def test_writing_talks_keeps_the_deck_folders(tmp_path: Path):
     deck.write_text("deck", encoding="utf-8")
     write_talks(site)
     assert deck.read_text(encoding="utf-8") == "deck"
+
+
+def test_the_cli_walkthrough_card_comes_first_and_points_at_the_video(talks: str):
+    """A recording with no deck links its thumbnail and title to the video itself."""
+    first = re.findall(r'<li class="talk">.*?</li>', talks, re.S)[0]
+    assert f'<img src="{CLI_TUTORIAL.thumbnail}"' in first
+    assert first.count(f'href="{CLI_TUTORIAL.watch_url}" rel="noopener"') == 3
+    assert "/talks/cli-tutorial-2026/" not in talks

@@ -342,3 +342,25 @@ function initCiteBoxes() {
   });
 }
 initCiteBoxes();
+
+// Click-to-play video thumbnails (site_video.py). The page ships only a local
+// thumbnail and a link; the player loads from youtube-nocookie.com on the
+// reader's click, so a visit makes no request to YouTube until then. A
+// modified click (new tab, new window) keeps the plain link behavior.
+function initVideoEmbeds() {
+  document.querySelectorAll(".video-embed a[data-youtube-id]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const frame = document.createElement("iframe");
+      const id = encodeURIComponent(link.dataset.youtubeId);
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&cc_load_policy=1&rel=0`;
+      frame.title = link.getAttribute("aria-label") || "Video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      link.replaceWith(frame);
+    });
+  });
+}
+initVideoEmbeds();
