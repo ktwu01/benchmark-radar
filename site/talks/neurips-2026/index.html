@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Git Does Not Record · NeurIPS 2026 Poster · Benchmark Radar</title>
+<meta name="description" content="NeurIPS 2026 AI-Native Academia Workshop poster by Koutian Wu, Zesen Huang, and Hejia Geng, featuring the Benchmark Radar section and archived on Zenodo.">
+<link rel="canonical" href="https://benchmark-radar.org/talks/neurips-2026/">
+<meta property="og:title" content="What Git Does Not Record · NeurIPS 2026 Workshop Poster">
+<meta property="og:description" content="NeurIPS 2026 AI-Native Academia Workshop poster featuring the Benchmark Radar section (DOI 10.5281/zenodo.25428518).">
+<meta property="og:url" content="https://benchmark-radar.org/talks/neurips-2026/">
+<meta property="og:image" content="https://benchmark-radar.org/talks/neurips-2026/assets/title.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f3efe6;
+  --surface: #fffdf8;
+  --ink: #142120;
+  --ink-soft: #4a5856;
+  --teal: #1d6b66;
+  --teal-bg: #e8f3f1;
+  --amber: #c2410c;
+  --line: rgba(20, 33, 32, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+
+.wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+}
+
+.topbar a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topbar a:hover {
+  text-decoration: underline;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--teal);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(26px, 3.6vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 22px 0 26px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #165551;
+}
+
+.link {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.radar-note {
+  margin: 0 0 28px;
+  padding: 18px 22px;
+  border: 1px solid rgba(29, 107, 102, 0.28);
+  border-left: 4px solid var(--teal);
+  border-radius: 12px;
+  background: var(--teal-bg);
+}
+
+.radar-note h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--teal);
+}
+
+.radar-note p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.poster-frame {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.poster-frame a {
+  display: block;
+}
+
+.poster-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(20, 33, 32, 0.1);
+  border-radius: 8px;
+}
+
+.poster-frame figcaption {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding: 20px 16px 48px;
+  }
+
+  .poster-frame {
+    padding: 10px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="/talks/">← All talks</a>
+    <a href="/">Benchmark Radar</a>
+  </nav>
+
+  <header>
+    <p class="kicker">NeurIPS 2026 Workshop on AI-Native Academia · Poster</p>
+    <h1>What Git Does Not Record: Provenance Legibility in Two AI-Assisted Research Repositories</h1>
+    <p class="meta">
+      <strong>Koutian Wu</strong> (The University of Texas at Austin, Jackson School of Geosciences),
+      Zesen Huang (University of California, Los Angeles), and Hejia Geng (University of Oxford)
+    </p>
+    <p class="meta">
+      Saturday, December 12, 2026, 12:15 to 1:00 PM Eastern Time · Hall C1, Atlanta (Board A325)
+    </p>
+    <div class="actions">
+      <a class="btn" href="https://zenodo.org/records/25428518/files/neurips2026-provenance-poster.pdf" rel="noopener">Download Poster PDF (Zenodo)</a>
+      <a class="link" href="https://doi.org/10.5281/zenodo.25428518" rel="noopener">Zenodo DOI</a>
+      <a class="link" href="https://arxiv.org/abs/2610.28655" rel="noopener">Paper (arXiv:2610.28655)</a>
+      <a class="link" href="https://arxiv.org/abs/2609.11115" rel="noopener">Benchmark Radar paper (arXiv:2609.11115)</a>
+    </div>
+  </header>
+
+  <section class="radar-note" aria-labelledby="radar-section-heading">
+    <h2 id="radar-section-heading">Benchmark Radar section on the poster</h2>
+    <p>
+      The lower half of the poster carries a dedicated <strong>&ldquo;Benchmark Radar is All You Need&rdquo;</strong>
+      section posing <em>&ldquo;the same provenance question, asked of AI benchmarks: where did this score come from?&rdquo;</em>
+      It highlights the snapshot printed for NeurIPS (52,867+ records across 41 sources, 410+ GitHub stars,
+      300+ users, #1 Hugging Face Paper of the Day on September 14, 2026), the live Trends view, and a QR link to
+      <a class="link" href="/">benchmark-radar.org</a>.
+    </p>
+  </section>
+
+  <figure class="poster-frame">
+    <a href="https://zenodo.org/records/25428518/files/neurips2026-provenance-poster.pdf" rel="noopener">
+      <img src="assets/poster.jpg" alt="NeurIPS 2026 AI-Native Academia Workshop A1 poster for What Git Does Not Record, featuring the Benchmark Radar is All You Need section" width="1684" height="2384">
+    </a>
+    <figcaption>
+      A1 portrait poster archived under CC-BY-4.0 at
+      <a class="link" href="https://zenodo.org/records/25428518" rel="noopener">Zenodo (DOI 10.5281/zenodo.25428518)</a>.
+      Click the poster to open the full vector PDF.
+    </figcaption>
+  </figure>
+</main>
+</body>
+</html>

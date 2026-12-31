@@ -23,12 +23,12 @@ from .site_shell import breadcrumb_schema, esc, organization_reference, website_
 
 TALKS_TITLE = "Talks · Benchmark Radar"
 TALKS_DESCRIPTION = (
-    "Talks about Benchmark Radar: what a living record of AI benchmarks shows about "
-    "attention, saturation, and audits. Slides, recordings, and speaker notes."
+    "Talks and posters about Benchmark Radar: what a living record of AI benchmarks shows "
+    "about attention, saturation, and audits. Slides, posters, recordings, and speaker notes."
 )
 TALKS_LEDE = (
-    "Slides and speaker notes from talks about Benchmark Radar and what its record of "
-    "AI benchmarks shows."
+    "Slides, posters, and speaker notes from talks and presentations about Benchmark Radar "
+    "and what its record of AI benchmarks shows."
 )
 
 
@@ -45,6 +45,34 @@ class Talk(NamedTuple):
 
 # Newest first. Each deck lives in its own folder: /talks/<venue>-<year>/.
 TALKS: tuple[Talk, ...] = (
+    Talk(
+        slug="neurips-2026",
+        venue="NeurIPS 2026 Workshop on AI-Native Academia · Poster",
+        title=(
+            "What Git Does Not Record: Provenance Legibility in Two AI-Assisted "
+            "Research Repositories"
+        ),
+        summary=(
+            "Koutian Wu (UT Austin), Zesen Huang (UCLA), and Hejia Geng (Oxford). "
+            "Workshop poster auditing AI provenance in two Git repositories, with a "
+            "dedicated Benchmark Radar section asking the same provenance question of "
+            "AI benchmark scores."
+        ),
+        when="Saturday, December 12, 2026, 12:15 to 1:00 PM Eastern Time · Hall C1, Atlanta",
+        image_alt=(
+            "NeurIPS 2026 workshop poster: What Git Does Not Record, featuring the "
+            "Benchmark Radar section"
+        ),
+        links=(
+            (
+                "Poster PDF",
+                "https://zenodo.org/records/25428518/files/neurips2026-provenance-poster.pdf",
+            ),
+            ("Poster page", "/talks/neurips-2026/"),
+            ("Zenodo DOI", "https://doi.org/10.5281/zenodo.25428518"),
+            ("Paper (arXiv)", "https://arxiv.org/abs/2610.28655"),
+        ),
+    ),
     Talk(
         slug="cohere-labs-2026",
         venue="Cohere Labs Open Science Community · 2026",
