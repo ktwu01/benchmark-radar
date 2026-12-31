@@ -155741,5 +155741,166 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Independent Researcher"
+        ],
+        "authors": [
+          "Milad Shabani"
+        ],
+        "blurb": "The new study “Same Agent, Same Task, Different Outcome” finds that 28–36% of coding-agent and task pairs changed between success and failure across five runs.",
+        "blurb_zh": "新研究“Same Agent, Same Task, Different Outcome”发现，在五次运行中，28–36%的编码智能体与任务组合在成功和失败之间发生了变化。",
+        "categories": [
+          "benchmark",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-31T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Same Agent, Same Task, Different Outcome: What Can a Harness Recover from Coding-Agent Run-to-Run Variance?",
+        "url": "https://arxiv.org/abs/2612.47484"
+      },
+      {
+        "affiliations": [
+          "Tsinghua University",
+          "Xiaomi Corporation"
+        ],
+        "authors": [
+          "Xingqun Li",
+          "Can Gao",
+          "Yongqing Wang",
+          "Gang Wang",
+          "Li Liu",
+          "Ze Yan",
+          "Biqing Huang"
+        ],
+        "blurb": "MICAR-bench is a new Chinese-language benchmark with 1,000 in-car agent tasks, five fictional user histories, 300 simulated trips, 500 vehicle tools, changing vehicle states, and persistent memory.",
+        "blurb_zh": "MICAR-bench是一个新的中文基准，包含1,000项车载智能体任务、五段虚构用户历史、300次模拟行程、500个车辆工具、不断变化的车辆状态以及持久记忆。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset",
+          "agentic"
+        ],
+        "published_at": "2026-12-31T05:58:39+00:00",
+        "source": "DataCite",
+        "title": "MICAR-bench: Multi-scenario Intelligent Cockpit Agent Reasoning Benchmark",
+        "url": "https://doi.org/10.48550/arxiv.2612.48363"
+      },
+      {
+        "affiliations": [
+          "Peking University"
+        ],
+        "authors": [
+          "Enhan Zhao",
+          "Yuanrui Zhang",
+          "Zhang Zhang",
+          "Wei Wu",
+          "Di He"
+        ],
+        "blurb": "P4Bench is a new mathematical evaluation framework that uses zero-knowledge proofs: a solver can prove that an answer satisfies a published checker without revealing the answer itself.",
+        "blurb_zh": "P4Bench是一个使用零知识证明的新数学评估框架：求解器可以在不披露答案本身的情况下，证明答案满足已发布的检查器。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "data_quality"
+        ],
+        "published_at": "2026-12-31T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "P$^{4}$Bench: Proof-Carrying, Publicly Verifiable, and Privacy-Preserving LLM Evaluation via Zero-Knowledge Proofs",
+        "url": "https://arxiv.org/abs/2612.47714"
+      },
+      {
+        "affiliations": [
+          "Siebel School of Computing and Data Science University of Illinois Urbana-Champaign",
+          "Project Page Code Dataset"
+        ],
+        "authors": [
+          "Yuen Chen",
+          "Hari Sundaram",
+          "Han Zhao"
+        ],
+        "blurb": "CausalMix is a new evaluation suite for causal discovery—the task of inferring which variables influence others.",
+        "blurb_zh": "CausalMix是一个用于因果发现的新评估套件——因果发现是推断哪些变量会影响其他变量的任务。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2026-12-31T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+        "url": "https://arxiv.org/abs/2612.47348"
+      },
+      {
+        "affiliations": [
+          "Department of Computer Science and Engineering (AI & ML), School of Engineering, Dayananda Sagar University, Harohalli Campus, Bengaluru, Karnataka, India"
+        ],
+        "authors": [
+          "Yogesh",
+          "Sudir Prakash",
+          "Princy Randhawa"
+        ],
+        "blurb": "A new audit of a 10,600-image banana nutrient-deficiency dataset found near-duplicate images concentrated in particular classes, including complete detected duplication in two classes.",
+        "blurb_zh": "一项针对包含10,600张图像的香蕉营养缺乏数据集的新审计发现，近重复图像集中在特定类别中，其中两个类别被检测出完全重复。",
+        "categories": [
+          "benchmark",
+          "dataset"
+        ],
+        "published_at": "2026-12-31T00:00:00+00:00",
+        "source": "Crossref",
+        "title": "Detected Near-Duplicate Contamination Is Concentrated, Not Uniform: A Class-Level Audit of a Public Banana Nutrient-Deficiency Image Dataset and Its Effect on Benchmark Accuracy",
+        "url": "https://doi.org/10.57159/jcmm.5.6.261677"
+      },
+      {
+        "affiliations": [
+          "University of Pretoria",
+          "University of Wisconsin–Stevens Point",
+          "King Abdullah University of Science and Technology (KAUST)"
+        ],
+        "authors": [
+          "Ibrahim Said Ahmad",
+          "Youssef Mohamed",
+          "Idris Abdulmumin",
+          "Shamsuddeen Hassan Muhammad"
+        ],
+        "blurb": "ArtEmotion-28 is a new benchmark that asks native speakers of 28 languages, mostly African and Asian, to report emotional responses to the same paintings.",
+        "blurb_zh": "ArtEmotion-28是一个新基准，要求28种语言的母语者报告自己对相同画作的情绪反应，这些语言主要来自非洲和亚洲。",
+        "categories": [
+          "benchmark",
+          "evaluation"
+        ],
+        "published_at": "2026-12-31T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "ArtEmotion-28: A 28-Language Benchmark for Culture-Dependent Emotion in Vision and Language",
+        "url": "https://arxiv.org/abs/2612.48866"
+      },
+      {
+        "affiliations": [
+          "AWS Machine Learning"
+        ],
+        "authors": [],
+        "blurb": "Amazon released SageMaker inference recommendations for HyperPod clusters.",
+        "blurb_zh": "Amazon发布了面向HyperPod集群的SageMaker推理建议。",
+        "categories": [
+          "benchmark"
+        ],
+        "published_at": "2026-12-30T23:30:18+00:00",
+        "source": "First-party feed",
+        "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+        "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/"
+      }
+    ],
+    "date": "2026-12-31",
+    "schema_version": 1,
+    "top": [
+      "https://arxiv.org/abs/2612.47484",
+      "https://doi.org/10.48550/arxiv.2612.48363",
+      "https://arxiv.org/abs/2612.47714"
+    ]
+  },
   "since": "2026-12-29T12:48:08.181381+00:00"
 }
