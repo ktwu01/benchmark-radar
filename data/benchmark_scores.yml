@@ -1078,6 +1078,12 @@ benchmarks:
     metric: accuracy
     direction: higher_is_better
     unit: percent
+  - benchmark_id: odinw13
+    metric: mean_average_precision
+    direction: higher_is_better
+    unit: points
+    min_score: 0
+    max_score: 100
   - benchmark_id: screenspot_pro
     metric: accuracy
     direction: higher_is_better
@@ -38983,6 +38989,33 @@ results:
     reported_at: 2025-02-19
     value: 84.0
     read_from: html_text
+  - benchmark_id: odinw13
+    instrument: odinw13
+    protocol: "Table 6, ODinW-13; mAP over the 13 ODinW datasets"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 43.1
+    read_from: pdf_text
+  - benchmark_id: odinw13
+    instrument: odinw13
+    protocol: "Table 6, ODinW-13; mAP over the 13 ODinW datasets"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 37.3
+    read_from: pdf_text
+  - benchmark_id: odinw13
+    instrument: odinw13
+    protocol: "Table 6, ODinW-13; mAP over the 13 ODinW datasets"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 37.5
+    read_from: pdf_text
   - benchmark_id: countbench
     instrument: countbench
     protocol: "Table 7, CountBench"

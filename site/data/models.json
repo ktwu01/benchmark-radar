@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1252,
+  "model_count": 1256,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 503
+    "model_reports": 507
   },
   "multiple_sources": 188,
   "organizations": [
@@ -10729,6 +10729,39 @@
       }
     },
     {
+      "key": "qwen-qwen2-5-vl-3b",
+      "model": "Qwen2.5-VL-3B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 24
+      }
+    },
+    {
+      "key": "qwen-qwen2-5-vl-72b",
+      "model": "Qwen2.5-VL-72B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 35
+      }
+    },
+    {
+      "key": "qwen-qwen2-5-vl-72b-7b-3b",
+      "model": "Qwen2.5-VL (72B / 7B / 3B)",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "qwen-qwen2-5-vl-72b-instruct",
       "model": "Qwen2.5 VL 72B Instruct",
       "organization": "Qwen",
@@ -10737,6 +10770,17 @@
       ],
       "source_counts": {
         "llm_stats": 30
+      }
+    },
+    {
+      "key": "qwen-qwen2-5-vl-7b",
+      "model": "Qwen2.5-VL-7B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 25
       }
     },
     {
