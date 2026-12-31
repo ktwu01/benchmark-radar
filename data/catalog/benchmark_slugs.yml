@@ -4998,6 +4998,7 @@ benchmarks:
   model-reports:frontierswe: frontierswe-2
   model-reports:full_duplex_bench: full-duplex-bench
   model-reports:futuresim: futuresim
+  model-reports:futurex: futurex
   model-reports:gaia2: gaia2-2
   model-reports:gamedevbench: gamedevbench
   model-reports:gap_benchmark: gap-benchmark
@@ -5047,6 +5048,7 @@ benchmarks:
   model-reports:ifeval: ifeval-2
   model-reports:ifeval_voicebench: ifeval-voicebench
   model-reports:iheval: iheval
+  model-reports:imagereward: imagereward
   model-reports:imo_answer_bench: imoanswerbench
   model-reports:impossiblebench: impossiblebench
   model-reports:in_context_scheming_evaluations: in-context-scheming-evaluations
@@ -5167,6 +5169,7 @@ benchmarks:
   model-reports:mgsm: mgsm-2
   model-reports:mhbench: mhbench
   model-reports:milu: milu
+  model-reports:mindcube: mindcube
   model-reports:mindgames: mindgames
   model-reports:minimal_linuxbench: minimal-linuxbench
   model-reports:mirrorcode: mirrorcode-2
