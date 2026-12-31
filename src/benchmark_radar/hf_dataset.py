@@ -172,6 +172,11 @@ Contains {catalog_count:,} normalized benchmark records.
   labels), `labels_and_description`, `same_name` (the same benchmark in another source),
   `reviewed` (set by hand) or `unknown`. Every column holds `unknown` when the source
   says too little
+- `evaluation_profiles`: One object per documented protocol, with evidence and
+  lists of values for observed facets (temporal, spatial, role, viewpoint,
+  placement, visual, observations, views, environment, driving_stage, loop,
+  sensors and system). Match filters within a single object. Missing facets
+  are unknown; an empty list means no reviewed protocol.
 - `languages`: Languages evaluated (e.g. `en`, `zh`)
 - `modality`: Evaluated modality (`text`, `multimodal`, `code`, etc.)
 - `publisher`: Creator organization or research lab
@@ -457,6 +462,7 @@ def export_hf_dataset(
                 "interaction": axes.get("interaction"),
                 "goal": axes.get("goal"),
                 "axes_basis": b.get("axes_basis"),
+                "evaluation_profiles": b.get("evaluation_profiles", []),
                 "languages": b.get("languages", []),
                 "modality": b.get("modality"),
                 "publisher": b.get("publisher"),

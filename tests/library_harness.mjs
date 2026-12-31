@@ -173,3 +173,20 @@ console.log("Library filters, sorts, saved list and followed directions passed."
 assert.equal(lib.signedCount(5), "+5");
 assert.equal(lib.signedCount(-5), "-5");
 assert.equal(lib.signedCount(0), "0");
+
+// A simulator and a physical run in the same paper need not share a camera.
+state.benchmarkIndex = [
+  { name: "Dual", evaluation_profiles: [
+    { environment: ["simulator"], viewpoint: ["exocentric"] },
+    { environment: ["physical_robot"], viewpoint: ["egocentric", "exocentric"] },
+  ] },
+  { name: "Unreviewed" },
+];
+state.libraryQuery = "dual";
+state.evaluationFilters = { environment: "simulator", viewpoint: "egocentric" };
+assert.deepEqual(lib.libraryMatches(), []);
+state.evaluationFilters = { environment: "physical_robot", viewpoint: "egocentric" };
+assert.equal(lib.libraryMatches().length, 1);
+state.libraryQuery = "";
+state.evaluationFilters = {};
+assert.equal(lib.libraryMatches().length, 2);

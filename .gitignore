@@ -99,6 +99,7 @@ graphify-out/
 # Labels and reviews behind the five axes of every record (#1815).
 !/data/catalog/axis_lexicon.yml
 !/data/catalog/axis_reviews.yml
+!/data/catalog/evaluation_profiles.yml
 # The six benchmark design fields and their reviewed values (#1859).
 !/data/catalog/design_fields.yml
 
