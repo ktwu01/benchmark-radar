@@ -103,3 +103,6 @@ repositories:
   - full_name: OpenRSI-Foundation/OpenRSI-Index
     issue: https://github.com/ktwu01/benchmark-radar/issues/1840
     requested_at: 2026-12-27
+  - full_name: Elvin-yk/RoboRookie
+    issue: https://github.com/ktwu01/benchmark-radar/issues/1869
+    requested_at: 2026-12-29
