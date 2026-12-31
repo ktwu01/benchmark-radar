@@ -3458,6 +3458,58 @@ benchmarks:
       the same forecast cutoff and search or tool access. FutureX Pro is a
       separate evaluation.
 
+  # #1285 follow-up: benchmarks from BenchmarkList's "New Benchmarks" list that
+  # the catalog did not have, each read from its own primary source. MIOH, SWE-
+  # Bench Pro V2 and LiveBench 2.0 are left out until a primary source gives
+  # their release facts; the rest of that list was already catalogued.
+  #
+  # Facts from arXiv 2611.13246 (Vrdoljak et al., Toptal ExpertCrowd). No
+  # release date is given: the paper's PDF shows none, and Toptal's page does
+  # not date the launch.
+  - id: expertcrowd_swe
+    name: ExpertCrowd-SWE
+    aliases: ["EC-SWE", "ExpertCrowd-SWE: Measuring Frontier Coding Agents on Expert-Authored Engineering Tasks in Unfamiliar Codebases"]
+    domain: coding_agent
+    url: https://arxiv.org/abs/2611.13246
+    caveat: >-
+      100 engineering tasks written by engineers across 87 open-source projects
+      in 11 languages; 24 are public (Hugging Face ExpertCrowd/ec-swe) and 76
+      are held out. Each run gets a weighted rubric score with partial credit,
+      capped by must-pass blockers, and the benchmark score is the macro
+      average over tasks, five runs per model in the HUD harness with a
+      1,000-step limit. Compare only runs on the same task set and harness.
+
+  # Android Developers Blog, 2026-09-17, and the methodology page linked there
+  # (developer.android.com/bench/methodology/2).
+  - id: android_bench_2_0
+    name: Android Bench 2.0
+    aliases: ["Android Bench 2"]
+    domain: coding_agent
+    url: https://android-developers.googleblog.com/2026/09/android-bench-2-long-horizon-tasks.html
+    released: 2026-09-17
+    caveat: >-
+      Long-horizon Android engineering tasks (building apps, migrations, new
+      features and cross-platform conversions) on a private codebase, scored
+      by a continuous completion rate rather than Android Bench 1.0's pass or
+      fail on small GitHub patches. Scores are not comparable with 1.0, and
+      model runs and agent runs (such as a model inside its provider's coding
+      agent) are separate rows.
+
+  # Release date is arXiv v1 (2608.25561, submitted 2026-08-26).
+  - id: egoargus
+    name: EgoArgus
+    aliases: ["EgoArgus: Benchmarking VLMs as Situational Assistants for Modality-Grounded User Supports"]
+    domain: multimodal
+    url: https://arxiv.org/abs/2608.25561
+    released: 2026-08-26
+    caveat: >-
+      Tests vision-language models as assistants on first-person video plus
+      user dialogue that is complementary, irrelevant or contradictory:
+      6,978 multiple-choice understanding questions and 789 decision episodes
+      that score whether, when and how to intervene. Accuracy is reported per
+      video-dialogue relation and intervention timing as a signed error, so
+      compare the same split and metric.
+
   # Backfilled for #1762: published before the discovery window, so no crawl
   # picked it up. Facts read on 2026-12-25 from arXiv 2306.03310v2 (v1
   # submitted 2023-06-05, v2 2023-10-14), Section 4.2 and Section 5 of the

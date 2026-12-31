@@ -4755,6 +4755,7 @@ benchmarks:
   model-reports:alignment_faking: alignment-faking
   model-reports:among_us: among-us
   model-reports:analog_design_bench: analog-design-bench-2
+  model-reports:android_bench_2_0: android-bench-2-0
   model-reports:androidworld: androidworld-2
   model-reports:anthropic_sycophancy_eval: anthropic-sycophancy-eval
   model-reports:anti_scheming_covert_action_evaluations: anti-scheming-covert-action-evaluations
@@ -4957,6 +4958,7 @@ benchmarks:
   model-reports:ecco: ecco
   model-reports:eclektic: eclektic-2
   model-reports:eebench: eebench
+  model-reports:egoargus: egoargus
   model-reports:ehrnoteqa: ehrnoteqa-2
   model-reports:ehrshot: ehrshot
   model-reports:ehrsql: ehrsql
@@ -4982,6 +4984,7 @@ benchmarks:
   model-reports:excel_modeling_benchmark: excel-modeling-benchmark
   model-reports:excytin_bench: excytin-bench
   model-reports:expert_swe: expert-swe-internal
+  model-reports:expertcrowd_swe: expertcrowd-swe
   model-reports:exploitbench: exploitbench
   model-reports:exploitgym: exploitgym
   model-reports:facts_parametric: facts-parametric
