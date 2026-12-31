@@ -79,6 +79,8 @@ against every catalog source after removing case and punctuation; no fuzzy merge
 | HealthBench | `healthbench` | existing | [Website](https://openai.com/index/healthbench/) |
 | HealthBench Professional | `healthbench_professional` | existing | [Paper](https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf) |
 | Med-Fact | `med_fact` | existing | [Paper](https://aclanthology.org/2023.eacl-main.194/) |
+| LifeSci Diamond | `lifesci_diamond` | existing | [Website](https://www.arca.inc/blog/lifesci-diamond) |
+| OncologyBench | `latchbio_oncologybench` | existing | [Repository](https://github.com/latchbio/oncologybench/blob/96eb31b7e5611dd8f5c178d9b962d6e0cc1a4c76/README.md) |
 | MedXpertQA | `medxpertqa` | curated | [Paper](https://arxiv.org/abs/2501.18362) |
 | MedCalc-Bench Verified | `medcalc_bench_verified` | curated | [Repository](https://github.com/nikhilk7153/MedCalc-Bench-Verified) |
 | SLAKE | `slake` | curated | [Paper](https://arxiv.org/abs/2102.09542) |
