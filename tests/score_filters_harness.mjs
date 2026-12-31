@@ -1,7 +1,7 @@
 // Execute production functions with small deterministic inputs, without a browser.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SKYLINE_START_DATE, benchmarkDate, benchmarkDateLabel, skylineModel as buildSkylineModel, skylineGeometry, skylineDateLanes, skylineScoreLanes, skylineCapPositions, skylineFrontierSteps, scorePopulation, matchesScoreCutoff } from '../site/assets/skyline.js';
+import { SKYLINE_START_DATE, dateBounds, benchmarkDate, benchmarkDateLabel, skylineModel as buildSkylineModel, skylineGeometry, skylineDateLanes, skylineScoreLanes, skylineCapPositions, skylineFrontierSteps, scorePopulation, matchesScoreCutoff } from '../site/assets/skyline.js';
 import { searchCatalog } from '../site/assets/catalog-search.js';
 const source = readFileSync('site/assets/app.js', 'utf8');
 function fn(name) {
@@ -577,7 +577,7 @@ const fullModes = new Map([['models',full],['documents',cardSkyline(benchmarkRec
 for(const [heightMetric,fullMode] of fullModes) for(const cutoff of [10,30,70,100]) {
   state.lscore=cutoff;
   const current=buildSkylineModel(catalog,cutoff,null,heightMetric);
-  assert.deepEqual(current.visible,fullMode.all.filter(row=>(row.date===null || row.date>=SKYLINE_START_DATE) && matchesScoreCutoff(row.summary,cutoff)));
+  assert.deepEqual(current.visible,fullMode.all.filter(row=>(row.date===null || dateBounds(row.date).end>=SKYLINE_START_DATE) && matchesScoreCutoff(row.summary,cutoff)));
   assert.equal(current.visible.length+current.hidden,expected);
   assert.equal(current.rows.length+current.pending.length,current.visible.length);
   assert.equal(current.unscored,full.unscored,'the missing-score exclusion is independent of the cutoff');
@@ -665,7 +665,7 @@ for(const [heightMetric,fullMode] of fullModes) for(const cutoff of [10,30,70,10
   for(const mark of drawn.filter(node=>'data-benchmark-date' in node.attrs)) {
     const row=current.dated.find(row=>row.id===mark.attrs['data-benchmark-id']);
     assert.equal(mark.attrs['data-benchmark-date'],row.date);
-    assert(row.date>=SKYLINE_START_DATE);
+    assert(dateBounds(row.date).end>=SKYLINE_START_DATE);
     if(row.dateReference) {
       assert.equal(mark.details.url,row.dateReference.source_url,
         'recovered dates must expose their primary source on the visible mark');

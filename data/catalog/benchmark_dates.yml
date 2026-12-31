@@ -3816,6 +3816,22 @@ benchmarks:
       the cited page. The reviewed record artificial-analysis:aa-briefcase cites the same source and date.
     released: '2026-06-18'
     source_url: https://artificialanalysis.ai/articles/aa-briefcase
+  model-reports:aa_coding_agent_index:
+    basis: release_announcement
+    name: AA Coding Agent Index
+    note: The version history on the Artificial Analysis methodology page lists Version 1.0, May 2026 -
+      June 2026, as the initial release. The page gives a month only. The record also collects v2.0 scores;
+      the same page dates Version 2.0 to October 2026.
+    released: 2026-05
+    source_url: https://artificialanalysis.ai/methodology/coding-agents-benchmarking
+  model-reports:aa_intelligence_index:
+    basis: release_announcement
+    name: AA Intelligence Index
+    note: The version history on the Artificial Analysis methodology page lists Version 1.0-1.3 as starting
+      in January 2024. The page gives a month only. The record names the unversioned index, so the earliest
+      version is used.
+    released: 2024-01
+    source_url: https://artificialanalysis.ai/methodology/intelligence-benchmarking
   model-reports:aa_omniscience:
     basis: release_announcement
     name: AA-Omniscience
@@ -3964,6 +3980,13 @@ benchmarks:
       cites the same source and date.'
     released: '2026-05-11'
     source_url: https://arxiv.org/abs/2605.10865
+  model-reports:beyond_aime:
+    basis: release_announcement
+    name: BeyondAIME
+    note: First dataset upload commit on Hugging Face, dated June 17, 2025. The reviewed record llm-stats:beyond-aime
+      cites the same source and date. No paper or dated announcement of the dataset was found.
+    released: '2025-06-17'
+    source_url: https://huggingface.co/api/datasets/ByteDance-Seed/BeyondAIME/commits/main
   model-reports:bfcl_v4:
     basis: release_announcement
     name: BFCL-V4
@@ -4223,6 +4246,14 @@ benchmarks:
       cites the same source and date.'
     released: '2026-01-26'
     source_url: https://arxiv.org/abs/2601.18137
+  model-reports:design_arena:
+    basis: release_announcement
+    name: Design Arena
+    note: 'Show HN: DesignArena - crowdsourced benchmark for AI-generated UI/UX, posted on 2025-07-12 by
+      the account that later posted the Launch HN for Design Arena; the date was read from the Hacker News
+      API. This is the earliest owner announcement found. The site may have been live slightly earlier.'
+    released: '2025-07-12'
+    source_url: https://news.ycombinator.com/item?id=44542578
   model-reports:diligence_bench:
     basis: release_announcement
     name: Diligence Bench
@@ -4409,6 +4440,15 @@ benchmarks:
       the same source and date.'
     released: '2026-02-12'
     source_url: https://arxiv.org/abs/2602.11964
+  model-reports:genai_bench:
+    basis: paper_first_version
+    name: GenAI-Bench
+    note: 'First version of the paper GenAI-Bench: Evaluating and Improving Compositional Text-to-Visual
+      Generation. The arXiv v1 date was read from the arXiv API. The date matches the record opencompass:1376.
+      Google''s Gemini 3.1 Flash Image card uses GenAI-Bench without a citation; this entry takes it to
+      be the same benchmark. Its prompts first appeared in the VQAScore paper, arXiv 2404.01291 (v1 2024-04-01).'
+    released: '2024-06-19'
+    source_url: https://arxiv.org/abs/2406.13743
   model-reports:genebench:
     basis: paper_first_version
     name: GeneBench
@@ -4457,6 +4497,14 @@ benchmarks:
       as the ART benchmark. The record label also names the Gray Swan IPI arena; the date is for ART.'
     released: '2025-07-28'
     source_url: https://arxiv.org/abs/2507.20526
+  model-reports:gsci_fact:
+    basis: paper_publication
+    name: Gsci-Fact
+    note: 'Introduced with Med-Fact in Multi2Claim: Generating Scientific Claims from Multi-Choice Questions
+      for Scientific Fact-Checking (EACL 2023). The ACL Anthology page lists Month: May, Year: 2023. No
+      arXiv version was found, so the date has month precision.'
+    released: 2023-05
+    source_url: https://aclanthology.org/2023.eacl-main.194/
   model-reports:hallusionbench:
     basis: paper_first_version
     name: HallusionBench
@@ -4535,6 +4583,14 @@ benchmarks:
       API. The reviewed record llm-stats:infovqa cites the same source and date.'
     released: '2021-04-26'
     source_url: https://arxiv.org/abs/2104.12756
+  model-reports:internal_research_debugging_evaluation:
+    basis: release_announcement
+    name: Internal Research Debugging Evaluation
+    note: First public description of this internal OpenAI evaluation, in the GPT-5.5 system card published
+      April 23, 2026. The reviewed record llm-stats:internal-research-debugging-evaluation cites the same
+      source and date; that citation was not re-opened for this entry. The tasks are not public.
+    released: '2026-04-23'
+    source_url: https://deploymentsafety.openai.com/gpt-5-5
   model-reports:intphys_2:
     basis: paper_first_version
     name: IntPhys 2
@@ -4652,6 +4708,14 @@ benchmarks:
       source and date.'
     released: '2024-06-12'
     source_url: https://arxiv.org/abs/2406.08035
+  model-reports:makemesay:
+    basis: dataset_published
+    name: MakeMeSay
+    note: First commit that adds the eval to the public openai/evals repository, add MakeMeSay eval (#1351);
+      the author date 2023-09-19 was read from the GitHub API. This is a commit date. No paper or dated
+      announcement of the eval was found, and an earlier one was not searched for exhaustively.
+    released: '2023-09-19'
+    source_url: https://github.com/openai/evals/commit/82dff2f9963b8fe3f720176fbc24395e239b8d58
   model-reports:mars_bench:
     basis: paper_first_version
     name: MARS-Bench
@@ -4682,6 +4746,32 @@ benchmarks:
       the same source and date.'
     released: '2025-06-02'
     source_url: https://arxiv.org/abs/2506.01776
+  model-reports:med_fact:
+    basis: paper_publication
+    name: Med-Fact
+    note: 'Introduced with Gsci-Fact in Multi2Claim: Generating Scientific Claims from Multi-Choice Questions
+      for Scientific Fact-Checking (EACL 2023). The ACL Anthology page lists Month: May, Year: 2023. No
+      arXiv version was found, so the date has month precision. This is the Multi2Claim dataset; later datasets
+      named MedFact are unrelated.'
+    released: 2023-05
+    source_url: https://aclanthology.org/2023.eacl-main.194/
+  model-reports:medcalc_bench_verified:
+    basis: dataset_published
+    name: MedCalc-Bench Verified
+    note: First GitHub release of the Verified dataset (tag MedCalc-Bench-Verified, name v1.0.0), published
+      2025-12-14 per the GitHub API. The official ncbi-nlp/MedCalc-Bench README points to this repository
+      by the first author. The Verified variant has no paper of its own; the 2024-06-17 arXiv paper covers
+      the original MedCalc-Bench.
+    released: '2025-12-14'
+    source_url: https://github.com/nikhilk7153/MedCalc-Bench-Verified/releases
+  model-reports:medchembench:
+    basis: release_announcement
+    name: MedChemBench (internal)
+    note: First public description of this internal OpenAI benchmark, in the article dated June 3, 2026.
+      The reviewed record llm-stats:medchembench cites the same source and date; that citation was not re-opened
+      for this entry. The tasks are not public.
+    released: '2026-06-03'
+    source_url: https://openai.com/index/introducing-new-capabilities-to-gpt-rosalind/
   model-reports:medxpertqa:
     basis: paper_first_version
     name: MedXpertQA
@@ -4745,6 +4835,15 @@ benchmarks:
       source and date.'
     released: '2023-07-12'
     source_url: https://arxiv.org/abs/2307.06281
+  model-reports:mmeb:
+    basis: paper_first_version
+    name: MMEB
+    note: 'First version of the paper that introduces MMEB: VLM2Vec: Training Vision-Language Models for
+      Massive Multimodal Embedding Tasks. The arXiv v1 date was read from the arXiv API. The date is for
+      the original MMEB. The record''s only report (Google EmbeddingGemma 2) gives an MMEB v2 score; MMEB
+      v2 is introduced in arXiv 2507.04590 (v1 2025-07-07).'
+    released: '2024-10-07'
+    source_url: https://arxiv.org/abs/2410.05160
   model-reports:mmlongbench_doc:
     basis: paper_first_version
     name: MMLongBench-Doc
@@ -4768,6 +4867,23 @@ benchmarks:
       The reviewed record llm-stats:motionbench cites the same source and date.'
     released: '2025-01-06'
     source_url: https://arxiv.org/abs/2501.02955
+  model-reports:moviegenbench:
+    basis: paper_first_version
+    name: MovieGenBench
+    note: 'First version of the introducing paper: Movie Gen: A Cast of Media Foundation Models, which releases
+      Movie Gen Video Bench and Movie Gen Audio Bench. The arXiv v1 date was read from the arXiv API. The
+      facebookresearch/MovieGenBench repository was created on 2024-10-11; no dated announcement of the
+      benchmark was found.'
+    released: '2024-10-17'
+    source_url: https://arxiv.org/abs/2410.13720
+  model-reports:mteb:
+    basis: paper_first_version
+    name: MTEB
+    note: 'First version of the introducing paper: MTEB: Massive Text Embedding Benchmark. The arXiv v1
+      date was read from the arXiv API. The date is for the original MTEB. The record''s only report (Google
+      EmbeddingGemma 2) gives MTEB Code v1 and MTEB Multilingual v2 scores, two later variants.'
+    released: '2022-10-13'
+    source_url: https://arxiv.org/abs/2210.07316
   model-reports:multi_challenge:
     basis: paper_first_version
     name: MultiChallenge
@@ -4805,6 +4921,14 @@ benchmarks:
       The arXiv v1 date was read from the arXiv API.'
     released: '2019-03-26'
     source_url: https://arxiv.org/abs/1903.11027v1
+  model-reports:ocrbench:
+    basis: paper_first_version
+    name: OCRBench
+    note: Version 5 of On the Hidden Mystery of OCR in Large Multimodal Models, the first version of the
+      paper that names OCRBench; its date was read from the arXiv API. The date matches the records llm-stats:ocrbench
+      and opencompass:557. Version 1 of the same paper is dated 2023-05-13.
+    released: '2024-01-17'
+    source_url: https://arxiv.org/abs/2305.07895v5
   model-reports:odinw13:
     basis: paper_first_version
     name: ODinW13
@@ -4849,6 +4973,16 @@ benchmarks:
       release to the preprint of 11 December.
     released: '2026-12-01'
     source_url: https://github.com/OpenRSI-Foundation/openphysics-bench/blob/e6f0e43235d7a50a3b9d50a3af171cbd81a8540b/README.md#version-history
+  model-reports:openrca:
+    basis: paper_publication
+    name: OpenRCA
+    note: 'ICLR 2025 publication on OpenReview of OpenRCA: Can Large Language Models Locate the Root Cause
+      of Software Failures?, the forum cited in the microsoft/OpenRCA README. The date matches the reviewed
+      record llm-stats:openrca. The forum page shows 23 Jan 2025 in a UTC+13 browser, so the UTC day is
+      22 or 23 January. No arXiv version was found. An anonymous revision was readable by everyone on 2024-11-21
+      and the repository''s first commit is 2024-10-30.'
+    released: '2025-01-22'
+    source_url: https://openreview.net/forum?id=M4qNIzQYpd
   model-reports:paperbench:
     basis: paper_first_version
     name: PaperBench
@@ -4857,6 +4991,15 @@ benchmarks:
       cites the same source and date.'
     released: '2025-04-02'
     source_url: https://arxiv.org/abs/2504.01848
+  model-reports:perceptionbench:
+    basis: paper_first_version
+    name: PerceptionBench
+    note: 'First version of the introducing paper: PerceptionBench: Evaluating Atomic Visual Perception
+      in Multimodal Large Language Models. The arXiv v1 date was read from the arXiv API. The record arxiv:2607.24957
+      carries the same date. The Kimi blog post on the benchmark shows no visible date; its structured data
+      says 2026-07-16.'
+    released: '2026-07-27'
+    source_url: https://arxiv.org/abs/2607.24957
   model-reports:petri:
     basis: release_announcement
     name: Petri
@@ -4896,6 +5039,15 @@ benchmarks:
       cites the same source and date.'
     released: '2023-05-17'
     source_url: https://arxiv.org/abs/2305.10415
+  model-reports:pmpp_hard:
+    basis: dataset_published
+    name: PMPP-Hard
+    note: Annotated git tag v0.1.1 on the author's repository, whose single commit is titled Release PMPP-Hard
+      0.1.1; the tagger date 2026-08-03 was read from the GitHub API. Thinking Machines Lab links the author's
+      blog for this benchmark. The author's release post carries no date, and the repository may have become
+      public slightly after the tag date.
+    released: '2026-08-03'
+    source_url: https://github.com/SinatrasC/pmpp-hard/tree/v0.1.1
   model-reports:polymath:
     basis: paper_first_version
     name: PolyMATH
@@ -4977,6 +5129,14 @@ benchmarks:
       llm-stats:refspatialbench cites the same source and date.'
     released: '2025-06-04'
     source_url: https://arxiv.org/abs/2506.04308
+  model-reports:relbench:
+    basis: paper_first_version
+    name: RelBench
+    note: 'First version of the paper that introduces RelBench: Relational Deep Learning: Graph Representation
+      Learning on Relational Databases. The arXiv v1 date was read from the arXiv API. The xAI Grok 4.5
+      model card cites the later paper titled RelBench, arXiv 2407.20060 (v1 2024-07-29).'
+    released: '2023-12-07'
+    source_url: https://arxiv.org/abs/2312.04615
   model-reports:remote_labor_index:
     basis: paper_first_version
     name: Remote Labor Index
@@ -5088,6 +5248,15 @@ benchmarks:
       for Medical Visual Question Answering. The arXiv v1 date was read from the arXiv API.'
     released: '2021-02-18'
     source_url: https://arxiv.org/abs/2102.09542
+  model-reports:slopcodebench:
+    basis: release_announcement
+    name: SlopCodeBench
+    note: 'Release post by first author Gabriel Orlanski: SlopCodeBench: Measuring Code Erosion Under Iterative
+      Specification Refinement. The page shows the year only; the day is the page''s article:published_time
+      metadata (2025-12-17), and the SprocketLab/slop-code-bench repository was created the same day. The
+      paper arXiv 2603.24755 followed on 2026-03-25.'
+    released: '2025-12-17'
+    source_url: https://gabeorlanski.github.io/posts/slop-code-bench
   model-reports:speech_to_speech_index:
     basis: release_announcement
     name: Speech-to-Speech Index
@@ -5320,6 +5489,15 @@ benchmarks:
       cites the same source and date.'
     released: '2024-01-25'
     source_url: https://arxiv.org/abs/2401.13919
+  model-reports:wildclawbench:
+    basis: paper_first_version
+    name: WildClawBench
+    note: 'First version of the introducing paper: WildClawBench: A Benchmark for Real-World, Long-Horizon
+      Agent Evaluation. The arXiv v1 date was read from the arXiv API. The reviewed record llm-stats:wildclawbench
+      cites the same source and date. The InternLM/WildClawBench repository was created on 2026-03-23 and
+      opencompass:2445 lists 2026-04-07; no dated release announcement was found.'
+    released: '2026-05-11'
+    source_url: https://arxiv.org/abs/2605.10912
   model-reports:wmdp:
     basis: paper_first_version
     name: WMDP
@@ -5344,6 +5522,14 @@ benchmarks:
       cites the same source and date.'
     released: '2026-01-28'
     source_url: https://arxiv.org/abs/2602.02537
+  model-reports:zclawbench:
+    basis: release_announcement
+    name: ZClawBench
+    note: Hugging Face commit titled initial release by the Z.ai organization, dated March 18, 2026. The
+      reviewed record llm-stats:zclawbench cites the same source and date. No paper or dated announcement
+      of the dataset was found.
+    released: '2026-03-18'
+    source_url: https://huggingface.co/datasets/zai-org/ZClawBench/commit/6dc7915ba7f91555314887e8c38e42784410ad12
   model-reports:zerobench:
     basis: paper_first_version
     name: ZeroBench
