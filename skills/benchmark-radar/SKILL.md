@@ -66,6 +66,11 @@ Skip this job picker whenever the user already arrived with a question.
 - Discover records:
   `benchmark-radar search --query "<query>" --scope catalog|radar|all --json`
   (the query may also be positional: `benchmark-radar search "<query>" ...`)
+  For a broad topic, start with `--view compact` (name, one-line description,
+  year, link, score count) and page with `--offset <next_offset>` instead of
+  raising `--limit`; narrow with `--subject`, `--skill`, `--interaction` or
+  `--goal` (unknown values return the valid list), then `show` the few records
+  worth reading in full.
 - Inspect one known **catalog** key or slug (`show` is catalog-only; passing a
   `radar:` key returns `wrong_layer` — use `search --scope radar` or `recent` for
   Radar leads):
@@ -80,6 +85,9 @@ Skip this job picker whenever the user already arrived with a question.
   `benchmark-radar status --json`
 - Start the local HTTP interface only when requested:
   `benchmark-radar serve --host 127.0.0.1 --port 8765`
+- Start the MCP server only when an MCP client is configured to launch it
+  (it speaks over stdio and offers `search`, `get_record`, `related_work`):
+  `benchmark-radar mcp`
 
 Use `catalog` for normalized benchmark records and `radar` for observed recent
 evidence. Search them separately during discovery: a Radar item is a lead such as
