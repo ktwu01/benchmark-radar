@@ -17,7 +17,7 @@ from benchmark_radar.site_pages import (
 )
 
 
-def _rows(source: str, values: list[float]) -> list[dict]:
+def _rows(source: str, values: list[float], precision: str = "document_publication") -> list[dict]:
     return [
         {
             "obs_id": f"{source}:{index}",
@@ -26,6 +26,7 @@ def _rows(source: str, values: list[float]) -> list[dict]:
             "value": value,
             "reported_date": f"2026-0{1 + index % 9}-1{index % 9}",
             "source_url": f"https://example.org/{source}/{index}",
+            "date_precision": precision,
         }
         for index, value in enumerate(values)
     ]
@@ -85,8 +86,10 @@ def _shard(slug: str, name: str, sources: dict[str, dict], siblings: list | None
     }
 
 
-def _source(name: str, values: list[float], **series_options) -> dict:
-    rows = _rows(name, values)
+def _source(
+    name: str, values: list[float], precision: str = "document_publication", **series_options
+) -> dict:
+    rows = _rows(name, values, precision)
     return {"rows": rows, "series": _series(name, rows, **series_options)}
 
 
@@ -206,9 +209,62 @@ def test_an_equivalent_group_gets_one_page_at_its_primary(tmp_path):
     assert saturation_sitemap_entries(shard_dir) == [(f"/saturation/{only}/", None)]
     html = (site / "saturation" / only / "index.html").read_text()
     assert f'<link rel="canonical" href="{SITE_URL}/saturation/{only}/">' in html
+    # Once the group qualifies, the primary's short series is shown too.
+    assert html.count("<h2>") == 2
+    assert "a_source model 0" in html and "b_source model 0" in html
     for slug in ("group-bench", "group-bench-2"):
         page = (site / "benchmarks" / slug / "index.html").read_text()
         assert f'href="/saturation/{only}/"' in page
+
+
+def test_unscored_primary_links_to_the_page_and_history_opens_a_scored_member(tmp_path):
+    primary = _shard(
+        "bare-bench",
+        "Bare",
+        {},
+        siblings=[{"slug": "bare-bench-2", "relation": "equivalent"}],
+    )
+    primary["record"]["artifacts"] = {"paper": "https://arxiv.org/abs/2401.00002"}
+    member = _shard(
+        "bare-bench-2",
+        "Bare",
+        {"b_source": _source("b_source", ENOUGH)},
+        siblings=[{"slug": "bare-bench", "relation": "equivalent"}],
+    )
+    _, site = _build(tmp_path, primary, member)
+
+    (only,) = [path.name for path in (site / "saturation").iterdir() if path.is_dir()]
+    for slug in ("bare-bench", "bare-bench-2"):
+        page = (site / "benchmarks" / slug / "index.html").read_text()
+        assert f'href="/saturation/{only}/"' in page
+    html = (site / "saturation" / only / "index.html").read_text()
+    assert set(re.findall(r"lfrontier=([a-z0-9-]+)", html)) == {"bare-bench-2"}
+
+
+def test_model_announcement_dates_are_not_presented_as_score_dates(tmp_path):
+    shard = _shard(
+        "dated-bench",
+        "Dated",
+        {
+            "a_source": _source("a_source", ENOUGH, precision="document_publication"),
+            "b_source": _source("b_source", ENOUGH, precision="model_announcement"),
+        },
+    )
+    _, site = _build(tmp_path, shard)
+    html = (site / "saturation" / "dated-bench" / "index.html").read_text()
+    published, announced = html.split("<h2>")[1:]
+
+    def date_labels(block: str) -> set[str]:
+        return {
+            label
+            for label, value in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", block)
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value)
+        }
+
+    # Both sources show their date range, but a model's announcement date never
+    # sits under the label a reported score's date uses.
+    assert date_labels(published) and date_labels(announced)
+    assert not date_labels(published) & date_labels(announced)
 
 
 def test_pages_link_both_ways_and_stale_pages_are_removed(tmp_path):

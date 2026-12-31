@@ -1150,7 +1150,10 @@ def _page_html(
             "the sources measure different things and say so.</p></section>"
         )
     else:
+        # An unscored page of a group still links to the group's saturation
+        # page, so the canonical page is reachable both ways (Codex on #1917).
         scores_html = (
+            f"{saturation_link}"
             '<p class="caveat">No reported scores are on record for this benchmark yet.</p>'
         )
     body = (
@@ -1313,16 +1316,24 @@ SATURATION_MIN_SCORES = 5
 SATURATION_TOP_MODELS = 5
 
 
-def saturation_sources(shard: dict[str, Any]) -> list[tuple[str, dict[str, Any], list[dict]]]:
-    """Each source whose series has enough numeric scores, in source order."""
+def _scored_sources(
+    shard: dict[str, Any], minimum: int = 1
+) -> list[tuple[str, dict[str, Any], list[dict]]]:
+    """Each source whose series holds at least `minimum` numeric scores."""
     found = []
     for source in sorted(shard.get("scores_by_source") or {}):
         entry = (shard.get("scores_by_source") or {})[source] or {}
         series = entry.get("series") or {}
         count = (series.get("score_summary") or {}).get("numeric_count")
-        if isinstance(count, int) and count >= SATURATION_MIN_SCORES:
+        if isinstance(count, int) and count >= minimum:
             found.append((source, series, entry.get("rows") or []))
     return found
+
+
+def saturation_sources(shard: dict[str, Any]) -> list[tuple[str, dict[str, Any], list[dict]]]:
+    """Each source long enough to qualify a page. The five-score bar only decides
+    whether a page exists; once it does, every source with a score is shown."""
+    return _scored_sources(shard, SATURATION_MIN_SCORES)
 
 
 def saturation_page_path(slug: str) -> str:
@@ -1336,18 +1347,25 @@ def _saturation_canonical(slug: str) -> str:
 def saturation_groups(
     loaded: Iterable[tuple[str, dict[str, Any]]], primary_by_slug: dict[str, str]
 ) -> dict[str, list[tuple[str, dict[str, Any]]]]:
-    """Primary slug -> the pages of its group that hold a long enough series.
+    """Primary slug -> every page of its group that holds a numeric score.
 
     A reviewed `equivalent` group (#1105) is one benchmark, so it gets one
-    saturation page, at its primary's address, even when the long series sits
-    on another member's page (TriviaQA's primary has the paper links, while
-    its scores come from another source's record). The primary comes first,
+    saturation page, at its primary's address, when any member has a long
+    enough series (TriviaQA's primary has the paper links, while its long
+    series comes from another source's record). Once the group qualifies,
+    every member's scored sources are shown, short ones included, so no
+    source's results are left off (Codex on #1917). The primary comes first,
     then the other members by slug.
     """
+    loaded = list(loaded)
+    qualified = {
+        primary_by_slug.get(slug, slug) for slug, shard in loaded if saturation_sources(shard)
+    }
     groups: dict[str, list[tuple[str, dict[str, Any]]]] = {}
     for slug, shard in loaded:
-        if saturation_sources(shard):
-            groups.setdefault(primary_by_slug.get(slug, slug), []).append((slug, shard))
+        primary = primary_by_slug.get(slug, slug)
+        if primary in qualified and _scored_sources(shard):
+            groups.setdefault(primary, []).append((slug, shard))
     for primary, members in groups.items():
         members.sort(key=lambda item: (item[0] != primary, item[0]))
     return groups
@@ -1359,6 +1377,25 @@ def _shown(value: Any, multiplier: Any) -> str | None:
         return None
     scale = multiplier if isinstance(multiplier, int | float) and multiplier else 1
     return f"{round(value * scale, 4):g}"
+
+
+# What a row's date is the date of (`date_precision` in the shards). Only the
+# first two date a score; an aggregator's rows carry the model's announcement
+# date as a proxy, which can precede the benchmark itself (Codex on #1917),
+# so those are labelled as model dates and never called score dates.
+_DATE_KINDS = {
+    "measurement": "measured",
+    "document_publication": "published",
+    "model_announcement": "model announced",
+}
+_SCORE_DATE_KINDS = {"measurement", "document_publication"}
+
+
+def _dated(row: dict[str, Any], date: Any = None) -> str:
+    """`published 2026-04-27`, or "" when the date or what it dates is unknown."""
+    value = str(date or row.get("reported_date") or "").strip()
+    kind = _DATE_KINDS.get(str(row.get("date_precision") or ""))
+    return f"{kind} {value}" if value and kind else ""
 
 
 def _reference_row(rows: list[dict], reference: dict[str, Any]) -> dict[str, Any]:
@@ -1387,7 +1424,7 @@ def _saturation_block(source: str, series: dict[str, Any], rows: list[dict]) -> 
             part
             for part in (
                 str(row.get("model_name") or "").strip(),
-                str(reference.get("reported_date") or reference.get("reported_at") or "").strip(),
+                _dated(row, reference.get("reported_date") or reference.get("reported_at")),
             )
             if part
         )
@@ -1407,17 +1444,18 @@ def _saturation_block(source: str, series: dict[str, Any], rows: list[dict]) -> 
             )
             if gap is not None:
                 facts.append(("Headroom left", gap))
-    dates = sorted(
-        str(item.get("reported_date") or "")
-        for item in rows
-        if str(item.get("reported_date") or "")
-    )
-    first_report = series.get("first_score_report") or series.get("first_score_record") or {}
-    first = first_report.get("reported_at") or (dates[0] if dates else None)
-    if first:
-        facts.append(("First score", str(first)))
-    if dates:
-        facts.append(("Latest score", dates[-1]))
+    for kinds, first_label, latest_label in (
+        (_SCORE_DATE_KINDS, "First score", "Latest score"),
+        ({"model_announcement"}, "Earliest model announced", "Latest model announced"),
+    ):
+        dates = sorted(
+            str(item.get("reported_date"))
+            for item in rows
+            if item.get("reported_date") and item.get("date_precision") in kinds
+        )
+        if dates:
+            facts.append((first_label, dates[0]))
+            facts.append((latest_label, dates[-1]))
     unit = str(series.get("unit") or summary.get("unit") or "").strip()
     if unit and unit != "score":
         facts.append(("Unit", unit))
@@ -1433,11 +1471,11 @@ def _saturation_block(source: str, series: dict[str, Any], rows: list[dict]) -> 
     leaders_html = (
         '<div class="record-table-scroll" tabindex="0" role="region" '
         'aria-label="Top reported scores"><table><thead><tr><th>Model</th>'
-        "<th>Organization</th><th>Score</th><th>Reported</th></tr></thead><tbody>"
+        "<th>Organization</th><th>Score</th><th>Date</th></tr></thead><tbody>"
         + "".join(
             f"<tr><td>{_cell(item.get('model_name'))}</td><td>{_cell(item.get('organization'))}</td>"
             f"<td>{_cell(_shown(item['value'], multiplier))}</td>"
-            f"<td>{_cell(item.get('reported_date'))}</td></tr>"
+            f"<td>{_cell(_dated(item))}</td></tr>"
             for item in leaders
         )
         + "</tbody></table></div>"
@@ -1514,12 +1552,26 @@ def _saturation_page_html(
     record = shard.get("record") or {}
     name = _text(record, "name") or slug
     phrase = _benchmark_phrase(name)
-    blocks = [
-        _saturation_block(source, series, rows)
+    sources = [
+        (source, series, rows)
         for _, member in members
-        for source, series, rows in saturation_sources(member)
+        for source, series, rows in _scored_sources(member)
     ]
-    lead = next((p for _, p in blocks if p), "")
+    blocks = [_saturation_block(source, series, rows) for source, series, rows in sources]
+    # The snippet leads with the longest series, the one that qualified the page.
+    counts = [
+        (series.get("score_summary") or {}).get("numeric_count") or 0 for _, series, _ in sources
+    ]
+    lead = next(
+        (
+            phrase_
+            for (_, phrase_), _count in sorted(
+                zip(blocks, counts, strict=True), key=lambda item: -item[1]
+            )
+            if phrase_
+        ),
+        "",
+    )
     description = _clip(
         f"{phrase} saturation: {lead}. Scores, dates and evidence links, kept apart by source."
         if lead
@@ -1527,7 +1579,9 @@ def _saturation_page_html(
         "kept apart by source."
     )
     title = f"{phrase} Saturation | Benchmark Radar"
-    history = f"{SITE_URL}/saturation/?lfrontier={slug}"
+    # The interactive history loads one record's shard, so it opens on the
+    # first member that holds scores, which is not always the primary (#1917).
+    history = f"{SITE_URL}/saturation/?lfrontier={members[0][0] if members else slug}"
     study = next(
         (
             fact
