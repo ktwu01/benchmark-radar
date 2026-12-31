@@ -82,6 +82,15 @@ SEARCH_SCOPES = ("catalog", "radar", "all")
 # How matched records are ordered (#1545). Matching decides which records are
 # results and full matches stay above partial ones in every order.
 SEARCH_SORTS = ("impact", "relevance", "recent")
+# How much of each result a search returns (#1862). "full" is every field with
+# the match explanation; "compact" is the few fields an agent needs to decide
+# what to open next, so a broad query costs a few hundred characters a result
+# instead of several thousand. Both views come from the same ranked list.
+SEARCH_VIEWS = ("full", "compact")
+# The #1815 axes a search can filter on, besides `modality` (the record's own
+# field). Each catalog record carries one value per axis under `axes`.
+SEARCH_AXES = ("subject", "skill", "interaction", "goal")
+COMPACT_DESCRIPTION_CHARS = 200
 SEARCH_SORT_DESCRIPTIONS = {
     "impact": (
         "exact name matches first, then records matched by name or primary direction, "
@@ -1241,6 +1250,13 @@ def _matches_filter(record: dict[str, Any], filters: dict[str, Any]) -> bool:
     sources = filters.get("sources")
     if sources is not None and _filter_value(record.get("source")) not in sources:
         return False
+    for axis in SEARCH_AXES:
+        wanted_axis = filters.get(axis)
+        if wanted_axis is not None:
+            # Radar records carry no axes, which is not a match.
+            axes = record.get("axes") or {}
+            if _filter_value(axes.get(axis)) != _filter_value(wanted_axis):
+                return False
     direction = filters.get("direction")
     if direction is not None:
         # Radar records have no direction, which is not the same as "unclassified".
@@ -1252,6 +1268,51 @@ def _matches_filter(record: dict[str, Any], filters: dict[str, Any]) -> bool:
         if wanted not in {_filter_value(value) for value in assigned["categories"]}:
             return False
     return True
+
+
+def _one_line(text: Any, limit: int = COMPACT_DESCRIPTION_CHARS) -> str | None:
+    """The first sentence of a description, cut at a word near `limit`."""
+    value = " ".join(str(text or "").split())
+    if not value:
+        return None
+    end = re.search(r"(?<=[.!?])\s", value)
+    if end and end.start() <= limit:
+        return value[: end.start()]
+    if len(value) <= limit:
+        return value
+    cut = value[:limit].rsplit(" ", 1)[0].rstrip(",;:")
+    return f"{cut}…"
+
+
+def compact_result(record: dict[str, Any], *, radar_year: str | None = None) -> dict[str, Any]:
+    """The compact view of one search result (#1862).
+
+    Every field but a Radar hit's year is read from the same record the full
+    view returns, so the two views never disagree; a catalog result's `key` is
+    what `show` takes to get the full record. A Radar hit's `published_at` can be
+    an announcement, update or registration date rather than its publication,
+    and the compact view drops the fields that say which, so its year is the one
+    the search's own publication-date policy found (`_radar_publication_year`),
+    passed in as `radar_year`, and None when the source does not establish it.
+    """
+    catalog = record.get("kind") == "catalog"
+    slug = record.get("slug")
+    return {
+        "rank": record.get("rank"),
+        "key": record.get("key"),
+        "kind": record.get("kind"),
+        "name": record.get("name"),
+        "description": _one_line(record.get("description")),
+        "year": _leading_year(record.get("released")) if catalog else radar_year,
+        "url": (
+            f"https://benchmark-radar.org/benchmarks/{slug}/"
+            if catalog and slug
+            else record.get("url")
+        ),
+        "source_url": record.get("source_url") if catalog else None,
+        "score_count": record.get("score_count") if catalog else None,
+        "missing_tokens": list(record.get("match", {}).get("missing_tokens") or []),
+    }
 
 
 @dataclass(frozen=True, slots=True)
@@ -1952,8 +2013,32 @@ class QueryService:
         direction: str | None = None,
         sources: frozenset[str] | None = None,
         sort: str = "impact",
+        offset: int = 0,
+        view: str = "full",
+        subject: str | None = None,
+        skill: str | None = None,
+        interaction: str | None = None,
+        goal: str | None = None,
     ) -> dict[str, Any]:
         query = validate_search_query(query)
+        if view not in SEARCH_VIEWS:
+            raise QueryError(
+                f"view must be one of {', '.join(SEARCH_VIEWS)}",
+                code="invalid_view",
+                status=400,
+            )
+        if offset < 0:
+            raise QueryError("offset must be 0 or more", code="invalid_offset", status=400)
+        axis_filters = {
+            axis: value
+            for axis, value in {
+                "subject": subject,
+                "skill": skill,
+                "interaction": interaction,
+                "goal": goal,
+            }.items()
+            if value is not None
+        }
         query_tokens = _unique_query_tokens(query)
         if sort not in SEARCH_SORTS:
             raise QueryError(
@@ -1980,6 +2065,20 @@ class QueryService:
             raise QueryError(
                 f"unknown direction {direction!r}", code="invalid_direction", status=400
             )
+        if axis_filters and scope == "radar":
+            raise QueryError(
+                "axis filters apply to catalog records only",
+                code="invalid_filter",
+                status=400,
+            )
+        for axis, value in axis_filters.items():
+            known = self.available_axis_values(axis)
+            if _filter_value(value) not in known:
+                raise QueryError(
+                    f"unknown {axis} {value!r}; one of {', '.join(sorted(known))}",
+                    code="invalid_axis",
+                    status=400,
+                )
         if limit < 1 or limit > 200:
             raise QueryError(
                 "limit must be between 1 and 200",
@@ -1996,6 +2095,7 @@ class QueryService:
                 "modality": modality,
                 "source": source,
                 "direction": direction,
+                **axis_filters,
             }.items()
             if value is not None
         }
@@ -2005,13 +2105,16 @@ class QueryService:
         catalog_years = [_leading_year(record.get("released")) for record in catalog_candidates]
         candidates: list[dict[str, Any]] = [*catalog_candidates]
         radar_years: list[str | None] = []
+        radar_year_by_key: dict[Any, str | None] = {}
         if scope in {"radar", "all"}:
             dated_items = self._radar_candidates_with_items()
             snapshots = self._load_snapshots()
             corpus_end = snapshots[-1]["date"] if snapshots else ""
             for record, item in dated_items:
                 candidates.append(record)
-                radar_years.append(_radar_publication_year(item, corpus_end))
+                year = _radar_publication_year(item, corpus_end)
+                radar_years.append(year)
+                radar_year_by_key[record.get("key")] = year
 
         corpus = _build_search_corpus(candidates)
         scored: list[tuple[tuple[Any, ...], dict[str, Any]]] = []
@@ -2073,9 +2176,16 @@ class QueryService:
         scored.sort(key=lambda value: value[0])
         full_match_count = sum(not record["match"]["missing_tokens"] for _, record in scored)
         partial_match_count = len(scored) - full_match_count
+        page = scored[offset : offset + limit]
         results = [
-            {**record, "rank": rank} for rank, (_, record) in enumerate(scored[:limit], start=1)
+            {**record, "rank": rank} for rank, (_, record) in enumerate(page, start=offset + 1)
         ]
+        if view == "compact":
+            results = [
+                compact_result(record, radar_year=radar_year_by_key.get(record.get("key")))
+                for record in results
+            ]
+        next_offset = offset + limit if offset + limit < len(scored) else None
         if full_match_count:
             status = "full_matches_found"
             decision = "matches"
@@ -2142,6 +2252,9 @@ class QueryService:
             },
             "filters": filters,
             "limit": limit,
+            "offset": offset,
+            "next_offset": next_offset,
+            "view": view,
             "candidate_count": candidate_count,
             "total_matches": len(scored),
             "weak_filtered_count": weak_filtered_count,
@@ -2723,6 +2836,15 @@ class QueryService:
             "required_citations": required_citations(),
             "results": results,
         }
+
+    def available_axis_values(self, axis: str) -> set[str]:
+        """The values one #1815 axis takes across the catalog, normalised."""
+        values = {
+            _filter_value((record.get("axes") or {}).get(axis))
+            for record in self._load_index()["benchmarks"]
+        }
+        values.discard("")
+        return values
 
     def available_directions(self) -> dict[str, dict[str, Any]]:
         """Return Library taxonomy directions from the local catalog index."""

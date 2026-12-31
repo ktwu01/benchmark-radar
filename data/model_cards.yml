@@ -562,6 +562,31 @@ source_documents:
     benchmarks: [openphysics_bench, openphysics_bench_lite]
     retrieved_at: 2026-12-22
 
+  # OpenRSI AI-Infra-Bench's own leaderboard (#1840), 6 models. Its README's
+  # Overall Summary table, read at the pinned commit; results/main.json gives
+  # the snapshot date, 2026-12-02. The headline numbers are unchanged since the
+  # first commit (0f95a08); later commits only re-linked the per-task runs.
+  - id: openrsi_ai_infra_bench_leaderboard_2026_12_02
+    name: OpenRSI AI-Infra-Bench leaderboard (2026-12-02)
+    publisher: OpenRSI Foundation
+    document_type: benchmark_leaderboard
+    url: https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/blob/608da9a1b9e41b1d15c25906854f0f350f2abb67/README.md#leaderboard
+    benchmarks: [openrsi_ai_infra_bench]
+    retrieved_at: 2026-12-28
+
+  # AI Intelligence Test's technical report (#1821) at 9544795, its "Flash
+  # results after individual rechecks" table: the author's own runs of two
+  # models at three settings on all 67 boards of the current set (2026-12-28).
+  # Its other tables are left out: the Claude and GPT totals combine these runs
+  # with ChessBench v2's, and the 44-board archive rescored ChessBench's runs.
+  - id: ai_intelligence_test_report_2026_12_28
+    name: AI Intelligence Test report, Flash results on 67 boards (2026-12-28)
+    publisher: AI Model Tester
+    document_type: benchmark_leaderboard
+    url: https://github.com/qikeng2/ai-model-tester/blob/9544795bfc34bbfc6ef327bf4c895554d3697d18/docs/ai-intelligence-test/README.md#flash-results-after-individual-rechecks
+    benchmarks: [ai_intelligence_test]
+    retrieved_at: 2026-12-28
+
   # Continual-ARC's paper (#1807). Table 1 is the authors' own runs, so the rows are
   # publisher runs. The numbers are read from Table 1 of arXiv 2611.14505v1; the
   # authors' repository keeps that version's LaTeX source (paper/sections/tables/
@@ -641,6 +666,18 @@ source_documents:
     benchmarks: [livekit_eot_bench]
     published: 2026-12-28
     retrieved_at: 2026-12-28
+
+  # RoboRookie's own leaderboard (#1869): leaderboard/leaderboard.json at the
+  # commit that last changed it (2026-12-15, file "updated_at" 2026-12-15).
+  # Every entry is marked "verified" with 60 episodes and no deviation; the
+  # values match Tables 3 and 4 of arXiv:2612.26252v2.
+  - id: roborookie_leaderboard_2026_12_15
+    name: RoboRookie leaderboard v1.0 (2026-12-15)
+    publisher: RoboRookie Authors
+    document_type: benchmark_leaderboard
+    url: https://github.com/Elvin-yk/RoboRookie/blob/f74d461ef2c3a96ab2042f93b157fe71a587a1fd/leaderboard/leaderboard.json
+    benchmarks: [roborookie]
+    retrieved_at: 2026-12-29
 
 benchmarks:
   - id: gobench
@@ -3380,6 +3417,47 @@ benchmarks:
       models and VLM agents) were evaluated, and the best reaches 8.3%
       latency-aligned temporal success.
 
+  # #1860. Release dates use arXiv v1. The authors describe the March 2026
+  # data correction at https://github.com/mll-lab-nu/MindCube.
+  - id: mindcube
+    name: MindCube
+    aliases: ["MindCube: Spatial Mental Modeling from Limited Views"]
+    domain: spatial_reasoning
+    url: https://arxiv.org/abs/2506.21458
+    released: 2025-06-26
+    caveat: >-
+      MindCube asks 21,154 questions about position, perspective and motion
+      across 3,268 images. Check the data revision before comparing accuracy:
+      the authors corrected data in March 2026. Also distinguish models trained
+      to build cognitive maps from models evaluated without that training.
+
+  # Table 1 reproduction: https://github.com/zai-org/ImageReward#reproduce-experiments-in-table-1
+  - id: imagereward
+    name: ImageReward
+    aliases: ["ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation"]
+    domain: text-to-image
+    url: https://arxiv.org/abs/2304.05977
+    released: 2023-04-12
+    caveat: >-
+      The ImageReward evaluation compares automatic image rankings with human
+      preferences on 100 prompts, with ten images per prompt per generator.
+      A reward predicted for one image is not agreement with human rankings.
+      The 137,000 expert comparisons describe training, not the test set.
+
+  # The challenge page links separate papers for FutureX and FutureX Pro:
+  # https://futurex-ai.github.io/
+  - id: futurex
+    name: FutureX
+    aliases: ["FutureX: An Advanced Live Benchmark for LLM Agents in Future Prediction"]
+    domain: agent
+    url: https://arxiv.org/abs/2508.11987
+    released: 2025-08-16
+    caveat: >-
+      Agents predict real events before their outcomes are known. FutureX
+      updates its questions daily, so compare runs on the same events with
+      the same forecast cutoff and search or tool access. FutureX Pro is a
+      separate evaluation.
+
   # Backfilled for #1762: published before the discovery window, so no crawl
   # picked it up. Facts read on 2026-12-25 from arXiv 2306.03310v2 (v1
   # submitted 2023-06-05, v2 2023-10-14), Section 4.2 and Section 5 of the
@@ -3839,7 +3917,11 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. It
+      duplicates the existing bfcl benchmark: the one release that reported it,
+      Qwen3.5-397B-A17B, is recorded on qwen3_5_model_card as bfcl with instrument
+      bfcl_v4, so it is not linked a second time; whether it should become an
+      alias of bfcl waits on the version rule (#1698).
 
   - id: big_bench_audio
     name: "Big Bench Audio"
@@ -4306,7 +4388,10 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. The matrix
+      took Kimi K3's mention from the DataLearner tracker, and the registered Kimi
+      K3 card (moonshot_kimi_k3_model_card) does not list it, so no document links
+      it yet (#1698).
 
   - id: deepplanning
     name: "DeepPlanning"
@@ -4476,7 +4561,11 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. Grok 4.5
+      reports it in its model card PDF
+      (https://media.x.ai/v1/website/4p5-5184fdf9.pdf, section 2.11), which the
+      registry does not hold; the registered xai_grok_4_5 entry is the release
+      post, so no document links it yet (#1698).
 
   - id: fd_bench
     name: "FD-bench"
@@ -4897,7 +4986,10 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. The release
+      that reported it is GLM-5.1, but the registered GLM-5.1 card
+      (zai_glm_5_1_model_card, the Hugging Face model card) does not list it, so
+      no document links it yet (#1698).
 
   - id: kernelbenchinternal
     name: "KernelBenchInternal"
@@ -4911,12 +5003,13 @@ benchmarks:
   - id: kernelgen_1p
     name: "KernelGen 1P (internal)"
     aliases: ["KernelGen 1P (internal)"]
-    domain: uncategorized
+    domain: performance
     creator: "OpenAI"
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      An OpenAI internal test of writing correct, fast kernels for its custom AI hardware.
+      The tasks and scoring are not public, so nobody else can check a score. The time
+      allowed matters: GPT-6.3 Astra got 60.8% at max effort and 76.5% in persistent mode,
+      which allows up to 24 hours per problem.
 
   - id: kimi_claw_24_7
     name: "Kimi Claw 24/7"
@@ -5059,12 +5152,16 @@ benchmarks:
   - id: medcalc_bench_verified
     name: "MedCalc-Bench Verified"
     aliases: ["MedCalc-Bench Verified"]
-    domain: uncategorized
+    domain: health
     creator: "NIH (original MedCalc-Bench)"
+    url: https://github.com/nikhilk7153/MedCalc-Bench-Verified
+    released: 2025-12-14
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Corrected version of MedCalc-Bench v1.2 with 1,100 test instances over
+      55 calculators. It is still revised through numbered releases, and the
+      authors ask users to state the version. Decimal equation answers count
+      within 5% of the reference, other answers need an exact match, and
+      scores do not compare with the original MedCalc-Bench.
 
   - id: medchembench
     name: "MedChemBench (internal)"
@@ -5089,12 +5186,16 @@ benchmarks:
   - id: medxpertqa
     name: "MedXpertQA"
     aliases: ["MedXpertQA", "MedXpertQA-MM"]
-    domain: uncategorized
+    domain: health
     creator: "Tsinghua"
+    url: https://arxiv.org/abs/2501.18362
+    released: 2025-01-30
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 3 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      4,460 expert-level questions over 17 specialties in two subsets, Text
+      and multimodal MM, plus a reasoning subset. A score must name the
+      subset, because MM needs image input and the two are not the same test.
+      Questions were filtered for difficulty and rewritten to limit leakage,
+      so results do not carry over from the source exams.
 
   - id: memorybench
     name: "MemoryBench"
@@ -5108,12 +5209,18 @@ benchmarks:
   - id: mentalhealthbench
     name: "MentalHealthBench"
     aliases: ["MentalHealthBench"]
-    domain: uncategorized
+    domain: health
     creator: "OpenAI"
+    url: https://openai.com/index/introducing-mentalhealthbench/
+    # No `released`: the announcement is dated 2026-09-23, but a card dated
+    # 2026-09-22 (jw_openai_gpt_6_sol_luna) already reports the benchmark.
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Synthetic mental health conversations in which only the reply to the
+      last user message is graded, against weighted criteria written by
+      licensed experts. The grader is an OpenAI model, so scores depend on
+      that grader and may not match a run with another one. OpenAI also says
+      the scenario mix does not represent how often these topics occur in
+      ChatGPT.
 
   - id: meta_internal_coding_bench
     name: "Meta Internal Coding Bench"
@@ -5470,11 +5577,15 @@ benchmarks:
   - id: physicianbench
     name: "PhysicianBench"
     aliases: ["PhysicianBench"]
-    domain: uncategorized
+    domain: health
+    url: https://arxiv.org/abs/2605.02240
+    released: 2026-05-04
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      100 long-horizon physician tasks in an electronic health record
+      environment, split into 670 checkpoints. The paper's headline figure is
+      full-task success on one attempt (pass@1), so checkpoint-level or
+      multi-attempt results are not comparable. With 100 tasks, one task moves
+      the score by a full point, and the agent scaffold is part of the result.
 
   - id: pinchbench
     name: "PinchBench"
@@ -5489,11 +5600,14 @@ benchmarks:
   - id: pmc_vqa
     name: "PMC-VQA"
     aliases: ["PMC-VQA"]
-    domain: uncategorized
+    domain: health
+    url: https://arxiv.org/abs/2305.10415
+    released: 2023-05-17
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      227k question-answer pairs on 149k images, built by a scalable pipeline
+      mainly to train a model. The authors also propose a manually verified
+      test set that is significantly harder, so a score must say which test
+      set was used and whether answers were multiple choice or free text.
 
   - id: pmpp_hard
     name: "PMPP-Hard"
@@ -5692,7 +5806,10 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. The release
+      that reported it is GLM-5.2, but the registered GLM-5.2 card
+      (zai_glm_5_2_model_card, the Hugging Face model card) does not list it, so
+      no document links it yet (#1698).
 
   - id: refcoco
     name: "RefCOCO"
@@ -5720,7 +5837,11 @@ benchmarks:
     caveat: >-
       Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
       reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      have not been checked against the benchmark's own documentation. Grok 4.5
+      reports it in its model card PDF
+      (https://media.x.ai/v1/website/4p5-5184fdf9.pdf, section 5.2), which the
+      registry does not hold; the registered xai_grok_4_5 entry is the release
+      post, so no document links it yet (#1698).
 
   - id: remote_labor_index
     name: "Remote Labor Index"
@@ -5878,11 +5999,16 @@ benchmarks:
   - id: slake
     name: "SLAKE"
     aliases: ["SLAKE"]
-    domain: uncategorized
+    domain: health
+    url: https://arxiv.org/abs/2102.09542
+    released: 2021-02-18
     caveat: >-
-      Added from Jason Wei's 2026 release-eval matrix, where 1 of 12 companies
-      reported it. Not yet curated: protocol, task set and score comparability
-      have not been checked against the benchmark's own documentation.
+      Bilingual (English and Chinese) medical visual question answering with
+      labels by physicians and a medical knowledge base. Many papers report
+      only the English part, and closed and open questions are often scored
+      separately, so a figure needs its language and question type. The
+      authors say their cleaned download may differ slightly from the paper's
+      version.
 
   - id: spacexai_mts_eval
     name: "SpaceXAI MTS Eval (internal)"
@@ -10264,6 +10390,46 @@ benchmarks:
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench
         - https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main
 
+  # #1840: the OpenRSI Foundation's other two benchmarks, beside OpenPhysics-Bench
+  # above. Both release dates are the launch entries in OpenRSI-Index's NEWS.md
+  # at d0e2311 (2026-09-23 and 2026-11-23); the AI-Infra-Bench repository's own
+  # history starts later, on 2026-12-02, so its first commit is not the release.
+  - id: openrsi_index
+    name: OpenRSI Index
+    aliases: ["OpenRSI Index", "OpenRSI-Index"]
+    domain: agent
+    creator: OpenRSI Foundation
+    url: https://github.com/OpenRSI-Foundation/OpenRSI-Index
+    released: 2026-09-23
+    caveat: >-
+      Preview v0.1 of an open benchmark for research agents: each task is a real,
+      fully open model-development project, and the agent tries to improve on the
+      original authors' released recipe. The score is the final artifact's result
+      minus that recipe's result rerun unchanged, re-checked by an independent
+      verifier, with hard policy violations scored zero. Tasks keep arriving
+      through its RSI-Anything pipeline, so the task set changes between releases
+      and a result needs its task and date. Apache-2.0 code. No scores are
+      recorded. Not to be confused with Scale AI's RSI-Bench, or with the
+      llm-stats "RSI Index" record, which is OpenAI's aggregate of internal
+      AI-research evaluations.
+  - id: openrsi_ai_infra_bench
+    name: OpenRSI AI-Infra-Bench
+    aliases: ["OpenRSI AI-Infra-Bench", "OpenRSI-AI-Infra-Bench", "AI-Infra-Bench"]
+    domain: coding_agent
+    creator: OpenRSI Foundation
+    url: https://github.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench
+    released: 2026-11-23
+    caveat: >-
+      Part of OpenRSI Index, built with the SGLang-Omni team: 8 single-GPU tasks
+      in which a coding agent speeds up a real speech serving stack (5 TTS, 3 ASR)
+      with the model weights and GPU fixed. A score is a throughput ratio against
+      the task's starting baseline (1.0x), verified under quality and latency
+      limits, and each accepted improvement becomes the next baseline. Its own
+      leaderboard reports one 24-hour run per model and agent program, so a result
+      needs its harness, effort level and GPU. Apache-2.0 code. The recorded score
+      is the leaderboard's geometric mean speedup over all 8 tasks; its per-task
+      ratios and the TTS and ASR means stay in the source.
+
   # #1807. `released` is the first arXiv version, 10 November 2026.
   - id: continual_arc
     name: Continual-ARC
@@ -10631,6 +10797,700 @@ benchmarks:
       the agent's previous line is supplied as context.
 
 
+  - id: sen1floods11
+    name: Sen1Floods11
+    aliases: ["Sen1Floods11", "Sen1Floods 11"]
+    domain: vision
+    creator: Cloud to Street
+    url: https://openaccess.thecvf.com/content_CVPRW_2020/html/w11/Bonafilia_Sen1Floods11_A_Georeferenced_Dataset_to_Train_and_Test_Deep_Learning_CVPRW_2020_paper.html
+    caveat: >-
+      Flood-water segmentation of Sentinel-1 and Sentinel-2 chips. The
+      hand-labeled set is small (446 chips from 11 flood events), so the test
+      split and the held-out Bolivia event give different numbers for the same
+      model, and they are separate instruments here. Results also depend on
+      which sensor and bands go in, how many timesteps, and whether a score is
+      mIoU over both classes or IoU of the water class alone.
+
+
+  - id: vals_code_migration
+    name: "Vals Code Migration"
+    aliases: ["Vals Code Migration", "Code Migration", "Vals Code Migration v1.1", "Code Migration v1.1"]
+    domain: coding_agent
+    url: https://www.vals.ai/benchmarks/code-migration-v1-1
+    creator: "Vals AI"
+    caveat: >-
+      Private benchmark: rewrite a working program in another language without
+      changing its behavior, scored by hidden-test pass rate (120 CLI tasks and
+      10 COBOL-to-Java tasks weighted 75/25). v1.1 switched the harness and
+      revised the hidden tests, so v1 and v1.1 scores are not comparable.
+
+  - id: julius_deepfinance
+    name: "DeepFinance (Julius)"
+    aliases: ["DeepFinance", "Julius DeepFinance"]
+    domain: finance
+    url: https://arxiv.org/abs/2611.10926
+    released: 2026-11-07
+    creator: "Julius Research"
+    caveat: >-
+      21 long private-equity and investment-banking tasks (about 27 human hours
+      each), scored by the share of expert rubric criteria met. The score is a
+      share of criteria, not of tasks completed, so it is not comparable with
+      pass-rate benchmarks.
+
+  # #1869, submitted by the first author. The date is arXiv:2612.26252 v1
+  # (2026-12-16); the repository says its code was released on 2026-12-12.
+  - id: roborookie
+    name: RoboRookie
+    aliases: ["RoboRookie"]
+    domain: robotics
+    creator: RoboRookie Authors
+    url: https://github.com/Elvin-yk/RoboRookie
+    released: 2026-12-16
+    caveat: >-
+      An eval-only, photorealistic dual-arm tabletop manipulation benchmark
+      (Isaac Sim 5.1, dual ARX X5) for generalist multimodal agents: five
+      domestic hidden-state search tasks with an unknown number of targets,
+      where the agent must call done() itself. The score is success rate over
+      60 episodes (5 tasks x 4 fixed seeds x 3 repeats). 15 of the 60 episodes
+      have no target, so stopping without retrieving anything succeeds there: a
+      model with 0% success when a target exists can still score up to 21.7%
+      on the main track. Results differ by track (pure RGB, +3D tools, or known
+      target count with ground-truth pose) and by agent harness, so a result
+      needs both. The two dual-arm topological tasks added on 2026-12-25 are not
+      in the v1.0 leaderboard. MIT code; the paper is CC BY-NC-SA 4.0.
+
+  # Clinical and medical AI benchmarks (first backfill batch). Each url was
+  # opened and each caveat written from the cited source, retrieved 2026-12-19.
+  - id: medmcqa
+    name: MedMCQA
+    aliases: ["MedMCQA"]
+    domain: health
+    url: https://arxiv.org/abs/2203.14371
+    released: 2022-03-27
+    caveat: >-
+      More than 194k multiple-choice questions from Indian AIIMS and NEET PG
+      entrance exams across 21 medical subjects. A reported accuracy needs its
+      split and prompting stated, and the questions are real entrance-exam
+      items, so pretraining exposure is plausible. It is also one of the sets
+      folded into MultiMedQA, where the same number can appear under that name.
+
+  - id: pubmedqa
+    name: PubMedQA
+    aliases: ["PubMedQA"]
+    domain: health
+    url: https://arxiv.org/abs/1909.06146
+    released: 2019-09-13
+    caveat: >-
+      Yes/no/maybe answers to research questions from PubMed abstracts. Only 1k
+      instances are expert-annotated; 61.2k are unlabeled and 211.3k are
+      artificially generated, so a score depends on which subset was used. The
+      paper reports single-human accuracy of 78.0% and a majority baseline of
+      55.2%, which leaves a narrow band in which model differences are
+      meaningful.
+
+  - id: multimedqa
+    name: MultiMedQA
+    aliases: ["MultiMedQA", "HealthSearchQA"]
+    domain: health
+    url: https://arxiv.org/abs/2212.13138
+    released: 2022-12-26
+    caveat: >-
+      A suite, not one test: six existing open medical QA datasets (including
+      MedQA, MedMCQA, PubMedQA and MMLU clinical topics) plus HealthSearchQA, a
+      free-response set of consumer questions. There is no single MultiMedQA
+      score; multiple-choice parts are reported as per-dataset accuracy, and the
+      long-form parts were rated by human evaluators on axes such as factuality
+      and possible harm, which cannot be reproduced from the data alone.
+
+  - id: agentclinic
+    name: AgentClinic
+    aliases: ["AgentClinic"]
+    domain: health
+    url: https://arxiv.org/abs/2405.07960
+    released: 2024-05-13
+    caveat: >-
+      Diagnosis in a simulated clinical environment with patient interaction,
+      incomplete information and tool use, across nine specialties and seven
+      languages. The simulation itself is model-driven, so the simulator, the
+      tools allowed and the agent configuration are part of every score. The
+      paper states that accuracy on MedQA problems recast in this sequential
+      format can fall to below a tenth of the original accuracy, so numbers are
+      not comparable to MedQA.
+
+  - id: medagentbench
+    name: MedAgentBench
+    aliases: ["MedAgentBench"]
+    domain: health
+    url: https://arxiv.org/abs/2501.14654
+    released: 2025-01-24
+    caveat: >-
+      300 physician-written tasks in 10 categories, run against a FHIR-compliant
+      interactive environment holding 100 patient profiles. The score is an
+      agent task success rate, so the agent setup is part of the result, and the
+      paper reports significant variation across task categories that an overall
+      figure hides. Distinct from the similarly named MedAgentsBench, a medical
+      question-answering benchmark.
+
+  - id: medhelm
+    name: MedHELM
+    aliases: ["MedHELM"]
+    domain: health
+    url: https://arxiv.org/abs/2505.23802
+    released: 2025-05-26
+    caveat: >-
+      An extensible framework of 35 benchmarks (17 existing, 18 newly
+      formulated) under a taxonomy of 5 categories and 121 tasks. Headline
+      results are pairwise win rates and normalized 0-1 scores aggregated across
+      benchmarks, several of them graded by an LLM jury (agreement with
+      clinicians ICC 0.47), so a MedHELM figure depends on which benchmark
+      version set and jury were used. The paper describes the suite as
+      extensible, so the benchmark set can change between releases.
+
+  - id: ehrshot
+    name: EHRSHOT
+    aliases: ["EHRSHOT"]
+    domain: health
+    url: https://arxiv.org/abs/2307.02028
+    released: 2023-07-05
+    caveat: >-
+      15 few-shot clinical prediction tasks over de-identified structured EHR
+      data for 6,739 patients from a single health system (Stanford Medicine).
+      Results are reported per task and per number of training shots, so a
+      single number is meaningless without both; the data is coded records
+      rather than text, and access requires a research data use agreement.
+
+  - id: emrqa
+    name: emrQA
+    aliases: ["emrQA"]
+    domain: health
+    url: https://arxiv.org/abs/1809.00732
+    released: 2018-09-03
+    caveat: >-
+      Question-answer pairs generated by re-purposing existing expert
+      annotations on i2b2 clinical notes, not written by clinicians question by
+      question: 1 million question-logical form pairs and 400,000+
+      question-answer evidence pairs. The size reflects generation from a
+      limited pool of annotated notes rather than a million independent
+      questions, and the two tasks (question to logical form, question to
+      answer) are scored separately.
+
+  - id: pathvqa
+    name: PathVQA
+    aliases: ["PathVQA", "Path-VQA"]
+    domain: health
+    url: https://arxiv.org/abs/2003.10286
+    released: 2020-03-07
+    caveat: >-
+      32,799 open-ended questions on 4,998 pathology images taken from textbooks
+      and online digital libraries, with question-answer pairs generated from
+      image captions by a semi-automated pipeline and then manually checked.
+      Questions derived from captions test what the caption says rather than
+      independent diagnosis, and open-ended answers can be scored by exact match
+      or by overlap, so the metric must be stated.
+
+  - id: medconceptsqa
+    name: MedConceptsQA
+    aliases: ["MedConceptsQA"]
+    domain: health
+    url: https://arxiv.org/abs/2405.07348
+    released: 2024-05-12
+    caveat: >-
+      Multiple-choice questions about medical codes and concepts (diagnoses,
+      procedures, drugs) across several vocabularies, at three difficulty
+      levels. Scores are reported per vocabulary and difficulty and separately
+      for zero-shot and few-shot prompting; the paper reports clinical language
+      models near random guessing, so an average across levels hides most of the
+      spread. It tests knowledge of coding systems, not clinical reasoning.
+
+  - id: craft_md
+    name: CRAFT-MD
+    aliases: ["CRAFT-MD", "Conversational Reasoning Assessment Framework for Testing in Medicine"]
+    domain: health
+    url: https://www.nature.com/articles/s41591-024-03328-5
+    released: 2025-01-02
+    caveat: >-
+      An evaluation framework in which simulated AI agents interact with the
+      tested model in natural dialogue, across 12 medical specialties, instead
+      of presenting a structured exam question. Results depend on the simulating
+      agents and on the format used, and the paper's finding is that
+      conversational history-taking exposes limitations that exam-style
+      evaluation does not, so figures from the conversational and exam-style
+      formats must not be compared.
+
+  - id: trec_clinical_trials_2021
+    name: TREC Clinical Trials Track 2021
+    aliases: ["TREC Clinical Trials 2021", "TREC 2021 Clinical Trials Track", "TREC CT 2021"]
+    domain: health
+    url: https://www.trec-cds.org/2021.html
+    caveat: >-
+      A retrieval task, not a question-answering exam: synthetic patient
+      descriptions written as admission notes are queries against an April 27,
+      2021 snapshot of ClinicalTrials.gov, with trials judged eligible, excludes
+      or not relevant. Scores are ranking metrics over the track's relevance
+      judgments, which are not comparable to accuracy on trial-matching sets
+      that reuse the topics under their own protocol. The track page planned 30
+      to 50 topics, so per-topic variance is wide.
+
+  - id: ddxplus
+    name: DDXPlus
+    aliases: ["DDXPlus", "DDXPlus Dataset"]
+    domain: health
+    url: https://arxiv.org/abs/2205.09148
+    released: 2022-05-18
+    caveat: >-
+      Roughly 1.3 million synthetic patients, each with a differential
+      diagnosis, ground-truth pathology, symptoms and antecedents. Patients are
+      generated rather than real, so accuracy here says little about real
+      clinical presentations, and a result must say whether it scores the single
+      ground-truth pathology or the differential, and whether the system had to
+      collect the evidence interactively.
+
+  - id: bioasq
+    name: BioASQ
+    aliases: ["BioASQ", "BioASQ Challenge", "BioASQ-QA"]
+    domain: health
+    url: https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-015-0564-6
+    released: 2015-04-30
+    caveat: >-
+      An annual challenge, not a fixed test set: the first edition (2013) had a
+      semantic indexing task and a question answering task with 29 development
+      and 282 test questions, and the challenge has continued since with new
+      questions. A BioASQ score is meaningless without the year, task and batch,
+      and indexing and question answering use different metrics.
+
+  - id: mednli
+    name: MedNLI
+    aliases: ["MedNLI"]
+    domain: health
+    url: https://arxiv.org/abs/1808.06752
+    released: 2018-08-21
+    caveat: >-
+      Natural language inference pairs annotated by doctors and grounded in
+      patient medical histories. Distributed through PhysioNet only to
+      credentialed users who sign a data use agreement, which restricts where it
+      can be run. A three-way classification accuracy, so it is not comparable
+      to generative clinical benchmarks.
+
+  - id: mimic_iii_benchmarks
+    name: MIMIC-III Benchmarks
+    aliases: ["MIMIC-III Benchmarks", "MIMIC-III clinical prediction benchmarks", "mimic3-benchmarks"]
+    domain: health
+    url: https://arxiv.org/abs/1703.07771
+    released: 2017-03-22
+    caveat: >-
+      Four clinical time-series prediction tasks derived from MIMIC-III:
+      in-hospital mortality, length-of-stay forecasting, physiologic decline
+      detection and phenotype classification. Each task has its own metric and
+      there is no combined score. Single-database intensive care data, and
+      distinct from the many other task definitions also described as MIMIC
+      benchmarks.
+
+  - id: blurb
+    name: BLURB
+    aliases: ["BLURB", "Biomedical Language Understanding and Reasoning Benchmark"]
+    domain: health
+    url: https://arxiv.org/abs/2007.15779
+    released: 2020-07-31
+    caveat: >-
+      A biomedical NLP suite compiled from existing public datasets, with a
+      leaderboard, introduced alongside a study of pretraining and task-specific
+      fine-tuning of BERT-style models. The constituent tasks have different
+      metrics, and leaderboard entries are fine-tuned models; a zero-shot or
+      few-shot prompted model measured on the same data is a different protocol
+      and not comparable to them.
+
+  - id: medmnist_v2
+    name: MedMNIST v2
+    aliases: ["MedMNIST v2", "MedMNIST"]
+    domain: health
+    url: https://arxiv.org/abs/2110.14795
+    released: 2021-10-27
+    caveat: >-
+      A collection of 12 2D and 6 3D biomedical image classification datasets
+      (708,069 2D images and 10,214 3D images) pre-processed down to 28x28 or
+      28x28x28. The tiny resolution makes it a lightweight machine-learning
+      benchmark rather than a measure of diagnostic performance, results are per
+      dataset (sizes range from 100 to 100,000), and the official site now also
+      offers 64, 128 and 224 sizes, so a result must state the image size.
+
+  - id: omnimedvqa
+    name: OmniMedVQA
+    aliases: ["OmniMedVQA"]
+    domain: health
+    url: https://arxiv.org/abs/2402.09181
+    released: 2024-02-14
+    caveat: >-
+      Medical visual question answering assembled from 73 existing medical
+      datasets covering 12 modalities and more than 20 anatomical regions.
+      Because it is built from many source datasets, results vary strongly by
+      modality and an overall accuracy hides that; the paper reports
+      medical-specialized models scoring below general-domain ones, which is a
+      property of this question set and not a general ranking.
+
+  - id: med_halt
+    name: Med-HALT
+    aliases: ["Med-HALT", "MedHALT", "Medical Domain Hallucination Test"]
+    domain: health
+    url: https://arxiv.org/abs/2307.15343
+    released: 2023-07-28
+    caveat: >-
+      A hallucination test built from medical examinations of several countries,
+      with two categories of tests (reasoning-based and memory-based) that are
+      scored separately. There is no single hallucination rate, so a figure must
+      name the test, and it is distinct from the similarly named MedHallu.
+
+  - id: medbullets
+    name: Medbullets
+    aliases: ["Medbullets", "MedBullets"]
+    domain: health
+    url: https://github.com/HanjieChen/ChallengeClinicalQA/tree/main/medbullets
+    released: 2024-02-28
+    caveat: >-
+      Simulated clinical multiple-choice questions with expert-written
+      explanations, released together with JAMA Clinical Challenge in one
+      paper. Answer accuracy and explanation quality are evaluated separately
+      (the latter by automatic and human evaluation), and the paper's results
+      span several prompts, so a figure must state the prompt. This entry
+      tracks the evaluation set defined in arXiv 2402.18060. The dataset is
+      published in 4-option and 5-option versions, which are not comparable.
+
+  - id: jama_clinical_challenge
+    name: JAMA Clinical Challenge
+    aliases: ["JAMA Clinical Challenge"]
+    domain: health
+    url: https://jamanetwork.com/collections/44038/clinical-challenge
+    released: 2024-02-28
+    caveat: >-
+      Multiple-choice questions based on challenging published clinical cases,
+      with expert-written explanations, released together with Medbullets in
+      one paper. The authors do not redistribute the data for licence reasons
+      and provide article links and a scraper instead, so the question set a
+      reader obtains depends on scrape date and journal access, and the source
+      cases are published articles that models may have seen. This entry
+      tracks the evaluation set defined in arXiv 2402.18060, not every case on
+      the linked journal page, which keeps growing.
+
+  - id: meds_bench
+    name: MedS-Bench
+    aliases: ["MedS-Bench", "MedS Bench"]
+    domain: health
+    url: https://arxiv.org/abs/2408.12547
+    released: 2024-08-22
+    caveat: >-
+      Spans 11 high-level clinical tasks (report summarization, treatment
+      recommendation, diagnosis, named entity recognition, concept explanation
+      and others) with a different metric per task, so there is no single score.
+      The authors state that they plan to update the test set regularly on a
+      dynamic leaderboard, so a figure needs its test-set version, and the
+      paper's results use few-shot prompting.
+
+  - id: mmedbench
+    name: MMedBench
+    aliases: ["MMedBench"]
+    domain: health
+    url: https://arxiv.org/abs/2402.13963
+    released: 2024-02-21
+    caveat: >-
+      A multilingual medical multiple-choice benchmark with rationales,
+      introduced with a corpus covering six main languages. A cross-language
+      average hides per-language differences, and choice accuracy and rationale
+      quality are separate measurements. Not to be confused with MMed-Bench-IR
+      or the multimodal MMBench family.
+
+  - id: cmexam
+    name: CMExam
+    aliases: ["CMExam"]
+    domain: health
+    url: https://arxiv.org/abs/2306.03030
+    released: 2023-06-05
+    caveat: >-
+      60K+ multiple-choice questions from the Chinese National Medical Licensing
+      Examination, with explanations and five extra per-question annotations. In
+      Chinese only; the paper reports GPT-4 accuracy of 61.6% against human
+      accuracy of 71.6%, and separately scores open-ended explanations, so the
+      choice and explanation tasks must not be mixed. Public exam questions
+      carry a pretraining exposure risk.
+
+  - id: medr_bench
+    name: MedR-Bench
+    aliases: ["MedR-Bench", "MedRBench"]
+    domain: health
+    url: https://arxiv.org/abs/2503.04691
+    released: 2025-03-06
+    caveat: >-
+      1,453 structured patient cases derived from published clinical case
+      reports, scored in three stages (examination recommendation, diagnostic
+      decision-making, treatment planning). Reasoning quality is scored by an
+      automated LLM-based evaluator on efficiency, factuality and completeness,
+      so results depend on that evaluator, and diagnosis accuracy changes
+      sharply with how much examination information is supplied.
+
+  - id: diagnosisarena
+    name: DiagnosisArena
+    aliases: ["DiagnosisArena", "Diagnosis Arena"]
+    domain: health
+    url: https://arxiv.org/abs/2505.14107
+    released: 2025-05-20
+    caveat: >-
+      1,113 segmented patient cases with diagnoses from case reports in 10
+      medical journals, across 28 specialties. Source cases are published
+      literature; the authors report checks to prevent leakage, but newer models
+      may still have seen the reports, and a result must say whether diagnoses
+      were open-ended or selected from options.
+
+  - id: medcasereasoning
+    name: MedCaseReasoning
+    aliases: ["MedCaseReasoning"]
+    domain: health
+    url: https://arxiv.org/abs/2505.11733
+    released: 2025-05-16
+    caveat: >-
+      14,489 diagnostic question-answer cases with clinician-authored reasoning
+      statements derived from open-access case reports. Two different numbers
+      are reported: diagnostic accuracy, quoted in the paper as 10-shot
+      accuracy, and recall of the clinicians' reasoning statements. The paper
+      also fine-tunes on reasoning traces from the dataset, so a result must say
+      which split it is and whether the model was trained on the rest.
+
+  - id: sdbench
+    name: SDBench
+    aliases: ["SDBench", "Sequential Diagnosis Benchmark", "SD Bench"]
+    domain: health
+    url: https://arxiv.org/abs/2506.22405
+    released: 2025-06-27
+    caveat: >-
+      304 New England Journal of Medicine clinicopathological conference cases
+      turned into stepwise encounters, where a gatekeeper model reveals findings
+      only on request. Performance is two-dimensional, diagnostic accuracy and
+      the cost of the visits and tests ordered, so an accuracy quoted without
+      its cost is half the result. The cases are chosen as diagnostically
+      challenging, so the quoted 20% physician average is not general clinical
+      accuracy, and the benchmark was introduced together with the authors' own
+      orchestrator, MAI-DxO.
+
+  - id: aci_bench
+    name: ACI-Bench
+    aliases: ["ACI-Bench", "ACI-BENCH", "Ambient Clinical Intelligence Benchmark"]
+    domain: health
+    url: https://arxiv.org/abs/2306.02022
+    released: 2023-06-03
+    caveat: >-
+      A corpus for generating visit notes from doctor-patient dialogue.
+      Generated notes are compared with a reference note, so automatic scores
+      reward similarity to one clinician's wording rather than clinical
+      correctness, and a figure must state the metric and the test split.
+
+  - id: longhealth
+    name: LongHealth
+    aliases: ["LongHealth"]
+    domain: health
+    url: https://arxiv.org/abs/2401.14490
+    released: 2024-01-25
+    caveat: >-
+      20 fictional patient cases of 5,090 to 6,754 words each, with 400
+      multiple-choice questions in three categories (information extraction,
+      negation, sorting). Only 20 underlying cases, so questions are not
+      independent and variance is wide, and the documents are fictional rather
+      than real records.
+
+  - id: medalign
+    name: MedAlign
+    aliases: ["MedAlign"]
+    domain: health
+    url: https://arxiv.org/abs/2308.14089
+    released: 2023-08-27
+    caveat: >-
+      983 clinician-written instructions over 276 longitudinal EHRs, of which
+      only 303 have clinician-written reference responses. The paper's main
+      results are clinician rankings of model responses, which cannot be re-run,
+      and it reports an 8.3% accuracy drop for one model when context shrinks
+      from 32k to 2k, so context length is part of any score. Available only
+      under a research data use agreement.
+
+  - id: ehrsql
+    name: EHRSQL
+    aliases: ["EHRSQL"]
+    domain: health
+    url: https://arxiv.org/abs/2301.07695
+    released: 2023-01-16
+    caveat: >-
+      Text-to-SQL over the MIMIC-III and eICU databases, with questions
+      collected from 222 hospital staff and deliberately including unanswerable
+      questions. A score therefore has to combine correct SQL with correct
+      abstention, and how wrong answers on unanswerable questions are penalized
+      must be stated. The MIMIC-IV version described in the later EHRXQA paper
+      is a different instrument.
+
+  - id: afrimed_qa
+    name: AfriMed-QA
+    aliases: ["AfriMed-QA", "AfriMedQA"]
+    domain: health
+    url: https://arxiv.org/abs/2411.15640
+    released: 2024-11-23
+    caveat: >-
+      15,000 questions, both open and closed-ended, sourced from over 60 medical
+      schools in 16 African countries across 32 specialties. Multiple-choice
+      accuracy and open-ended answer quality are different measurements, the
+      open-ended part relies on human or model rating, and the paper notes
+      multiple-choice performance clearly below MedQA, so the two exam scores
+      are not interchangeable.
+
+  - id: mimic_cdm
+    name: MIMIC-CDM
+    aliases: ["MIMIC-CDM"]
+    domain: health
+    url: https://www.nature.com/articles/s41591-024-03097-1
+    released: 2024-07-04
+    caveat: >-
+      2,400 real patient cases from the MIMIC database restricted to four common
+      abdominal pathologies, with a framework that simulates a realistic
+      clinical setting in which the model must gather information. The paper
+      reports that models are sensitive to the quantity and order of information
+      and often fail to follow instructions, so the information-provision
+      protocol is part of any score, and four pathologies do not represent
+      general diagnostic ability.
+
+  - id: medqa
+    name: MedQA (USMLE)
+    aliases: ["MedQA (USMLE)", "MedQA", "USMLE / MedQA"]
+    domain: health
+    url: https://arxiv.org/abs/2009.13081
+    released: 2020-09-28
+    caveat: >-
+      Multiple-choice questions from professional medical board exams in three
+      languages: 12,723 English, 34,251 simplified Chinese and 14,123
+      traditional Chinese. Vendors usually report only the English USMLE part,
+      and accuracy differs widely by language, so a score needs its language
+      stated. The questions are public exam items, so pretraining exposure is
+      plausible, and MultiMedQA includes the English set.
+
+  - id: chexpert
+    name: CheXpert
+    aliases: ["CheXpert", "CheXpert CXR"]
+    domain: health
+    url: https://arxiv.org/abs/1901.07031
+    released: 2019-01-21
+    caveat: >-
+      224,316 chest radiographs of 65,240 patients labelled for 14
+      observations. Training labels come from an automatic report labeler with
+      an explicit uncertain class, while the 200-study validation and
+      500-study test sets are labelled by radiologists, so results depend on
+      the split and on how uncertain labels are treated. The paper compares
+      models with radiologists on 5 selected pathologies, not all 14.
+
+  - id: vqa_rad
+    name: VQA-RAD
+    aliases: ["VQA-RAD", "VQA-Rad"]
+    domain: health
+    url: https://www.nature.com/articles/sdata2018251
+    released: 2018-11-20
+    caveat: >-
+      Questions that clinicians asked about radiology images, with their
+      reference answers. Closed (yes/no or choice) and free-text answers are
+      different tasks, so a single accuracy hides the mix, and free-text
+      scores depend on the matching rule or judge. The set is often used for
+      fine-tuning too, so zero-shot and fine-tuned results are not comparable.
+
+  - id: medcalc_bench
+    name: MedCalc-Bench
+    aliases: ["MedCalc-Bench"]
+    domain: health
+    url: https://arxiv.org/abs/2406.12036
+    released: 2024-06-17
+    caveat: >-
+      Over 1,000 patient notes across 55 medical calculation tasks. Equation
+      answers that are decimals count as correct within 5% of the reference;
+      the other answers need an exact match. The test set was revised after
+      release and its authors now recommend MedCalc-Bench Verified, so scores
+      on the original, v1.2 and Verified versions are not interchangeable.
+
+  - id: ehrnoteqa
+    name: EHRNoteQA
+    aliases: ["EHRNoteQA"]
+    domain: health
+    url: https://arxiv.org/abs/2402.16040
+    released: 2024-02-25
+    caveat: >-
+      962 question-answer pairs on MIMIC-IV discharge summaries, drafted by
+      GPT-4 and then reviewed and refined by three clinicians. It has an
+      open-ended and a multiple-choice format with separate evaluation
+      methods, so a score must name the format. Some questions need several
+      long notes, which makes context length part of the result.
+
+  - id: medsafetybench
+    name: MedSafetyBench
+    aliases: ["MedSafetyBench"]
+    domain: health
+    url: https://arxiv.org/abs/2403.03744
+    released: 2024-03-06
+    caveat: >-
+      Measures medical safety as defined from the American Medical
+      Association's Principles of Medical Ethics, not clinical accuracy. The
+      same dataset is also used to fine-tune models for safety, so a reported
+      result should say whether the model was tuned on it.
+
+  - id: medhallu
+    name: MedHallu
+    aliases: ["MedHallu"]
+    domain: health
+    url: https://arxiv.org/abs/2502.14302
+    released: 2025-02-20
+    caveat: >-
+      10,000 question-answer pairs derived from PubMedQA, with hallucinated
+      answers generated by a pipeline. The task is to detect a hallucination,
+      not to avoid producing one. Results are F1 and split by difficulty, and
+      allowing a "not sure" answer raises F1, so figures with and without that
+      option, or on the hard subset alone, are not comparable.
+
+  - id: cmb
+    name: CMB
+    aliases: ["CMB", "Comprehensive Medical Benchmark in Chinese"]
+    domain: health
+    url: https://arxiv.org/abs/2308.08833
+    released: 2023-08-17
+    caveat: >-
+      Chinese medical benchmark with two parts: CMB-Exam (11,200
+      multiple-choice and multiple-answer test questions) and CMB-Clin
+      (clinical cases), so a score must name the part. The CMB-Exam test
+      answers were published in January 2024 and corrected in February 2024,
+      so later models may have seen them and earlier scores may use the
+      uncorrected key.
+
+  - id: gmai_mmbench
+    name: GMAI-MMBench
+    aliases: ["GMAI-MMBench"]
+    domain: health
+    url: https://arxiv.org/abs/2408.03361
+    released: 2024-08-06
+    caveat: >-
+      Visual question answering built from 284 existing datasets covering 38
+      imaging modalities, 18 clinical tasks and 18 departments. Because its
+      images come from existing datasets, some may appear in training data.
+      Its lexical tree lets users build custom subsets, so an overall accuracy
+      and a subset accuracy are not comparable.
+
+  # #1821. The date is the "Archive · December 26, 2026" study in the test's
+  # technical report at 9544795, the first published selection and scores.
+  - id: ai_intelligence_test
+    name: AI Intelligence Test
+    aliases: ["AI Intelligence Test", "AI Model Tester chess test"]
+    domain: reasoning
+    creator: AI Model Tester
+    url: https://github.com/qikeng2/ai-model-tester/tree/9544795bfc34bbfc6ef327bf4c895554d3697d18/docs/ai-intelligence-test
+    released: 2026-12-26
+    caveat: >-
+      An interactive chess-puzzle test adapted from ChessBench v2 (Lichess
+      positions, vorahardik7/chess-bench): eight boards go in one prompt, and a
+      two-move puzzle counts only when both moves match the solution. Its board
+      set changed on 2026-12-28 from 44 positions in four archive levels to 67
+      in four new levels, and the report says to compare scores only on the same
+      boards. Its reference results mix ChessBench's own one-puzzle-per-request
+      runs with the author's batched and rechecked local runs, which the report
+      says cannot isolate the model, so a result needs its board set and
+      procedure. MIT-licensed. Recorded scores are the author's own runs on all
+      67 boards of the 2026-12-28 set: boards solved out of 67, run in groups of
+      one to eight boards, with incomplete answers retried one board at a time
+      or with a higher output cap.
 
 model_cards:
   - id: openai_gpt_5_system_card
@@ -10990,6 +11850,10 @@ model_cards:
       - swe_bench_verified
       - swe_bench_pro
       - terminal_bench
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # the post describes the task (predicting how a protein's sequence variations
+      # affect its function) without naming it.
+      - protein_sequence_function
 
   # The headline comparison table in this release is published as an image, so
   # a text-only reading of the page sees only the benchmarks named in prose.
@@ -11041,6 +11905,14 @@ model_cards:
       - exploitbench
       - browsecomp
       - terminal_bench
+      # Re-read 2026-12-27 (#1698): Section 9.1.1.8, SecureBio's external evaluation.
+      # The card prints ReproBAIT 85% for the railfree GPT-5.6 against 82% for
+      # GPT-5.5, but SecureBio ran it and a model-card row cannot name an outside
+      # evaluator (measured_by needs a benchmark leaderboard), so no score is
+      # recorded yet. ABC-Bench is named (a new high on Advanced Screening Evasion)
+      # with no value.
+      - reprobait
+      - abc_bench
 
   - id: openai_gpt_5_6_release
     organization: OpenAI
@@ -11080,6 +11952,9 @@ model_cards:
       - mmmu_pro
       - mmmlu
       - mrcr
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # named in the Frontier Safety table (Machine Learning R&D).
+      - re_bench
 
   - id: google_gemma_4_model_card
     organization: Google
@@ -11104,6 +11979,10 @@ model_cards:
       - omnidocbench
       - mathvision
       - mrcr
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # the Audio section's CoVoST row, scored for the E4B and E2B models (and 12B
+      # Unified, released 2026-06-03 and added to the card later).
+      - covost
 
   - id: qwen3_5_model_card
     organization: Qwen
@@ -11148,6 +12027,22 @@ model_cards:
       - omnidocbench
       - video_mme
       - osworld
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # the card labels three rows AI2D_TEST, SUNRGBD and Nuscene.
+      - deepplanning
+      - nova_63
+      - global_piqa
+      - polymath
+      - we_math
+      - hallusionbench
+      - mmlongbench_doc
+      - ai2d
+      - lingoqa
+      - hypersim
+      - sun_rgb_d
+      - nuscenes
+      - slake
+      - pmc_vqa
 
   - id: deepseek_v4_model_card
     organization: DeepSeek
@@ -11186,6 +12081,19 @@ model_cards:
       - gdpval
       - mcp_atlas
       - tool_decathlon
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # most are rows of the base-model table.
+      - chinese_simpleqa
+      - corpusqa_1m
+      - cmmlu
+      - multiloko
+      - facts_parametric
+      - triviaqa
+      - bbh
+      - cluewsc
+      - bigcodebench
+      - mgsm
+      - cmath
 
   - id: deepseek_v4_technical_report
     organization: DeepSeek
@@ -11219,6 +12127,9 @@ model_cards:
       - mcp_atlas
       - tool_decathlon
       - longbench
+      # Re-read 2026-12-27 (#1698): Table 7 compares the sizes and reasoning modes.
+      - chinese_simpleqa
+      - corpusqa_1m
 
   - id: moonshot_kimi_k3_model_card
     organization: Moonshot AI
@@ -11252,6 +12163,12 @@ model_cards:
       - mmmu_pro
       - mathvision
       - swe_bench_verified
+      # Re-read 2026-12-22 (#1698): on this card but left unlinked by the matrix import;
+      # DECK-Bench, which the matrix took from a tracker, is not on the card.
+      - researchrubrics
+      - spreadsheetbench_2
+      - saas_bench
+      - corpfin
 
   - id: zai_glm_5_model_card
     organization: Z.ai
@@ -11454,6 +12371,8 @@ model_cards:
       - chartography
       - babyvision
       - zerobench
+      # Re-read 2026-12-27 (#1698): the base model table's BBH row.
+      - bbh
 
   - id: zai_glm_5_3_flash_model_card
     organization: Z.ai
@@ -12682,6 +13601,14 @@ model_cards:
     source_urls: ["https://deepmind.google/models/model-cards/gemini-4-neon/", "https://deepmind.google/models/evals-methodology/gemini-4-neon/"]
     benchmarks: [aa_intelligence_index, vals_index, cursor_bench, terminal_bench, frontiercode, swe_sweep, automationbench, agents_last_exam, riemannbench, terminal_bench_science, hle, mka, chartography, lvbench, graphwalks, cwe_bench, sec_bench_pro, webexploitbench]
 
+  - id: openai_gpt_6_3_astra_release_post
+    organization: "OpenAI"
+    model: "GPT-6.3 Astra"
+    document_type: release_post
+    published: 2026-12-11
+    url: "https://openai.com/index/introducing-gpt-6-3-astra/"
+    retrieved_at: 2026-12-23
+    benchmarks: [vals_index, aa_intelligence_index, terminal_bench, frontiercode_aa_2_0, vals_code_migration, terminal_bench_science, harvey_lab, julius_deepfinance, internal_data_science_tasks, lvbench, kernelgen_1p]
   # Issue #1822: Moonshot Kimi K3.2 Flash quickstart (retrieved 2026-12-27).
   # The page does not expose an explicit publication date, so `published` is left
   # unset and the five numeric scores on the page are deferred until a dated
@@ -12738,3 +13665,26 @@ model_cards:
     url: https://huggingface.co/isseninc/issen-eot
     retrieved_at: 2026-12-27
     benchmarks: [sesame_turnbench_v2, livekit_eot_bench, krisp_turn_taking_test_v1, pipecat_smart_turn_data_v3_2_test, easy_turn_testset, issen_learner_calls_500_pauses]
+  - id: ibm_nasa_prithvi_eo_1_0_100m_sen1floods11_model_card
+    organization: IBM and NASA
+    model: Prithvi-EO-1.0-100M-sen1floods11
+    model_kind: specialized
+    document_type: model_card
+    published: 2023-08-01
+    url: https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11
+    retrieved_at: 2026-12-28
+    benchmarks: [sen1floods11]
+
+  # Qwen2.5-VL Technical Report (arXiv:2502.13923v1, Tables 3-9).
+  # Covers Qwen2.5-VL-72B, Qwen2.5-VL-7B, and Qwen2.5-VL-3B. OmniDocBench
+  # (edit distance vs percent accuracy) and IFEval (prompt-strict vs loose not
+  # stated in Table 4) are listed on the card with no score rows; GPQA is kept
+  # off the card because Table 4 does not name a split.
+  - id: qwen2_5_vl_technical_report
+    organization: Qwen
+    model: "Qwen2.5-VL (72B / 7B / 3B)"
+    document_type: technical_report
+    published: 2025-02-19
+    url: https://arxiv.org/abs/2502.13923
+    retrieved_at: 2026-12-29
+    benchmarks: [mmmu, mmmu_pro, mathvista, mathvision, mmbench, mmstar, hallusionbench, realworldqa, mmlu_pro, mmlu_redux, livebench, math, gsm8k, humaneval, ifeval, cc_ocr, omnidocbench, ai2d, docvqa, infovqa, chartqa, ocrbench, refcoco, odinw13, countbench, video_mme, videommmu, longvideobench, lvbench, mlvu, screenspot_pro, androidworld, osworld]

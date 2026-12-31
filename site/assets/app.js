@@ -419,6 +419,22 @@ const I18N = {
     "Saturation": "饱和度",
     "Library": "Benchmark 库",
     "Search the library": "搜索 benchmark 库",
+    "Vision, robotics and driving": "视觉、机器人与自动驾驶",
+    "Clear evaluation filters": "清除评测筛选",
+    "Benchmarks with reviewed settings": "已核实评测设置的 benchmark",
+    "Temporal input": "时间输入",
+    "Spatial reasoning": "空间推理",
+    "Evaluation role": "评测角色",
+    "Viewpoint": "观察视角",
+    "Camera placement": "相机位置",
+    "Visual input": "视觉输入",
+    "Other observations": "其他观测",
+    "View configuration": "视角配置",
+    "Execution environment": "执行环境",
+    "Driving stage": "驾驶任务阶段",
+    "Evaluation loop": "评测闭环",
+    "Driving sensors": "驾驶传感器",
+    "Driving system": "驾驶系统",
     "Research directions": "研究方向",
     "All benchmarks": "全部 benchmark",
     "Not yet classified": "尚未分类",
@@ -647,6 +663,7 @@ const I18N = {
     Talks: "演讲",
     Media: "媒体报道",
     FAQ: "常见问题",
+    "Getting started": "新手入门",
     "Get benchmark updates by email": "通过邮件获取 benchmark 更新",
     "Email address": "邮箱地址",
     Subscribe: "订阅",
@@ -1212,6 +1229,16 @@ const I18N = {
     Cite: "引用",
     "Search AI, LLM, agent, multimodal, and AI-for-science benchmarks":
       "搜索 AI、大模型、智能体、多模态与科学智能 benchmark",
+    "Benchmark Radar at a glance": "Benchmark Radar 概览",
+    "Benchmarks in the catalog": "目录中的 benchmark",
+    "Records collected": "已收集记录",
+    "Model cards read": "已读取的模型卡",
+    "Scores from cited documents": "来自引用文档的分数",
+    "over {count} days": "覆盖 {count} 天",
+    "from {count} labs": "来自 {count} 家实验室",
+    "on {count} benchmarks": "涉及 {count} 个 benchmark",
+    "Jump to a section": "跳转到版块",
+    "Email updates": "邮件订阅",
     "Cite this work": "引用这项工作",
     "Pick the format your paper or repository needs, then click it to copy.":
       "选择你的论文或仓库需要的格式，点击即可复制。",
@@ -1695,6 +1722,7 @@ const state = {
   // Library (#420): the merged benchmark-radar.com catalog browser.
   libraryQuery: "",
   libraryDirection: "",
+  evaluationFilters: {},
   librarySort: "latest",
   librarySaved: false,
   libraryFollowing: false,
@@ -2256,6 +2284,10 @@ function readUrl() {
   state.benchmarkModel = (params.get("bmodel") || "").trim();
   state.libraryQuery = (params.get("libq") || "").trim();
   state.libraryDirection = params.get("dir") || "";
+  state.evaluationFilters = Object.fromEntries(
+    Object.keys(EVALUATION_FIELDS).filter(key => params.get("eval_" + key))
+      .map(key => [key, params.get("eval_" + key)])
+  );
   state.directionFocus = params.get("tdir") || "";
   state.directionFocusOpen = Boolean(state.directionFocus);
   state.directionTrendWindow = DIRECTION_TREND_WINDOWS.includes(Number(params.get("twin"))) ? Number(params.get("twin")) : 30;
@@ -2390,6 +2422,9 @@ function writeUrl(mode = "replace") {
   if (!utility && state.view === "library") {
     if (state.libraryQuery) params.set("libq", state.libraryQuery);
     if (state.libraryDirection) params.set("dir", state.libraryDirection);
+    for (const [key, value] of Object.entries(state.evaluationFilters)) {
+      params.set("eval_" + key, value);
+    }
     if (state.librarySort !== "latest") params.set("lsort", state.librarySort);
     if (state.librarySaved) params.set("saved", "1");
     if (state.libraryFollowing) params.set("following", "1");
@@ -3947,10 +3982,83 @@ function clearTodayResultsForLoadError() {
   byId("today-page-next").disabled = true;
 }
 
+// The homepage tiles (#438). Numbers come from the build's home_stats; a tile
+// without its number stays hidden, and so does the strip if none arrived.
+const HOME_STAT_DETAILS = {
+  days: "over {count} days",
+  labs: "from {count} labs",
+  scored_benchmarks: "on {count} benchmarks",
+};
+
+function renderHomeStats() {
+  const strip = byId("home-stats");
+  if (!strip) return;
+  const stats = state.data?.home_stats || {};
+  const locale = getLang() === "zh" ? "zh-CN" : "en-US";
+  let shown = 0;
+  strip.querySelectorAll("[data-home-stat]").forEach((tile) => {
+    const value = stats[tile.dataset.homeStat];
+    tile.hidden = !(Number.isInteger(value) && value > 0);
+    if (tile.hidden) return;
+    shown += 1;
+    tile.querySelector(".home-stat-value").textContent = value.toLocaleString(locale);
+    const detail = tile.querySelector(".home-stat-detail");
+    if (!detail) return;
+    const count = stats[tile.dataset.homeDetail];
+    detail.textContent = Number.isInteger(count) && count > 0
+      ? t(HOME_STAT_DETAILS[tile.dataset.homeDetail], { count: count.toLocaleString(locale) })
+      : "";
+  });
+  strip.hidden = shown === 0;
+}
+
+// The section jump bar (#438). A link shows when its section is shown and has
+// content, so the bar never points at an empty or hidden card; CSS shows the
+// bar only where the sidebar stacks under the results.
+function renderHomeJump() {
+  const bar = byId("home-jump");
+  if (!bar) return;
+  let shown = 0;
+  bar.querySelectorAll("a[href^='#']").forEach((link) => {
+    const target = document.getElementById(link.getAttribute("href").slice(1));
+    // The briefing and questions fill a `-body` element. A day without one
+    // leaves only an empty-state note there, which is not worth a jump. The
+    // collapsed cards count as long as they are shown.
+    const body = target?.querySelector("[id$='-body']");
+    const empty = body != null && !body.querySelector(":scope > :not(.empty-state)");
+    link.hidden = !target || target.hidden || empty;
+    if (!link.hidden) shown += 1;
+  });
+  bar.hidden = shown === 0;
+}
+
+function bindHomeJump() {
+  // Sources and All-time totals are collapsed cards: opening one on arrival
+  // shows what the link promised instead of a lone summary line.
+  // The scroll is done here rather than by the fragment, so the address and
+  // the history stay as they were and Back still leaves the page.
+  byId("home-jump")?.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    const target = link && document.getElementById(link.getAttribute("href").slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (link.hasAttribute("data-home-jump-open")) {
+      const details = target.querySelector("details");
+      if (details) details.open = true;
+    }
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    // Keyboard and screen-reader users continue from the section they chose.
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  });
+}
+
 function renderToday({ resultsOnly = false } = {}) {
   // Events are bound before the data file resolves (initialize), so a nav
   // click or filter keystroke in the load window must no-op, not throw.
   if (!state.data) return;
+  renderHomeStats();
   const showingAllDates = todayIsMultiDate();
   const requestedDate = showingAllDates ? state.data.latest_date : state.todayDate;
   const day = dailySnapshot(requestedDate);
@@ -3990,6 +4098,7 @@ function renderToday({ resultsOnly = false } = {}) {
 
     renderDailyBriefing(day);
     renderDailyQuestions(day);
+    renderHomeJump();
     syncFilters();
   }
   // The badge tracks the secondary filters live, including during the
@@ -7148,24 +7257,65 @@ function libraryCompare(sort) {
   return (a, b) => codePointCompare(b.released || "", a.released || "") || tie(a, b);
 }
 
+const EVALUATION_FIELDS = {
+  temporal: "Temporal input", spatial: "Spatial reasoning", role: "Evaluation role",
+  viewpoint: "Viewpoint", placement: "Camera placement", visual: "Visual input",
+  observations: "Other observations", views: "View configuration", environment: "Execution environment",
+  driving_stage: "Driving stage", loop: "Evaluation loop", sensors: "Driving sensors", system: "Driving system",
+};
+
+function renderEvaluationFilters() {
+  const panel = byId("evaluation-filter");
+  const profiles = state.benchmarkIndex.flatMap(row => row.evaluation_profiles || []);
+  panel.hidden = !profiles.length;
+  const filters = state.evaluationFilters;
+  const reviewed = state.benchmarkIndex.filter(row => row.evaluation_profiles?.length).length;
+  panel.querySelector("p").textContent = t("Benchmarks with reviewed settings") + ": " + reviewed;
+  if (Object.keys(filters).length) panel.open = true;
+  const controls = [];
+  for (const [field, label] of Object.entries(EVALUATION_FIELDS)) {
+    const values = new Set(profiles.flatMap(profile => profile[field] || []));
+    if (!values.size && !filters[field]) continue;
+    if (filters[field]) values.add(filters[field]);
+    const select = element("select", { className: "library-sort" });
+    select.name = field;
+    select.add(new Option(t("All"), ""));
+    for (const value of [...values].sort()) {
+      const name = value.replaceAll("_", " ");
+      select.add(new Option(({ rgb: "RGB", lidar: "LiDAR", rgb_d: "RGB-D", gui: "GUI" })[value]
+        || name[0].toUpperCase() + name.slice(1), value));
+    }
+    select.value = filters[field] || "";
+    controls.push(element("label", { text: t(label) }, [select]));
+  }
+  panel.querySelector("div").replaceChildren(...controls);
+}
+
 // The query narrows first and keeps the shared catalog search's rank, the same
 // one Saturation uses; without a query the reader's sort decides. Direction and
 // saved filters apply to both.
 function libraryMatches() {
   const records = state.benchmarkIndex || [];
   const query = state.libraryQuery;
-  if (!query) return records;
+  const filters = state.evaluationFilters;
+  const entries = Object.entries(filters || {});
+  if (!query && !entries.length) return records;
   const prev = libraryMatches._cache;
   if (
     prev &&
     prev.records === records &&
+    prev.filters === filters &&
     prev.length === records.length &&
     prev.query === query
   ) {
     return prev.result;
   }
-  const result = searchBenchmarkIndex(records, state.libraryQuery);
-  libraryMatches._cache = { records, length: records.length, query, result };
+  const ranked = query ? searchBenchmarkIndex(records, state.libraryQuery) : records;
+  // All conditions must hold in the same run setting, even for multi-track papers.
+  const result = entries.length ? ranked.filter(row => row.evaluation_profiles?.some(
+    profile => entries.every(([field, value]) => profile[field]?.includes(value))
+  )) : ranked;
+  libraryMatches._cache = { records, length: records.length, query, filters, result };
   return result;
 }
 
@@ -7388,6 +7538,7 @@ function renderLibrary() {
     return;
   }
   byId("library-search").value = state.libraryQuery;
+  renderEvaluationFilters();
   // A query lists results by search relevance, so the selector says so rather
   // than showing a sort the list is not in.
   byId("library-sort").value = state.libraryQuery ? "relevance" : state.librarySort;
@@ -7444,6 +7595,21 @@ function renderLibrary() {
 function initLibrary() {
   const input = byId("library-search");
   if (!input || input.dataset.bound === "1") return;
+  const panel = byId("evaluation-filter");
+  function updateFilters(filters) {
+    state.evaluationFilters = filters;
+    state.libraryVisibleLimit = LIBRARY_PAGE_SIZE;
+    renderLibrary();
+    writeUrl();
+  }
+  panel.addEventListener("change", ({ target }) => {
+    const next = { ...state.evaluationFilters };
+    if (target.value) next[target.name] = target.value;
+    else delete next[target.name];
+    updateFilters(next);
+    panel.querySelector("select[name=" + target.name + "]").focus();
+  });
+  panel.querySelector("button").addEventListener("click", () => updateFilters({}));
   input.dataset.bound = "1";
   input.addEventListener("input", debounce(() => {
     state.libraryQuery = input.value.trim();
@@ -13619,6 +13785,7 @@ const scheduleLeaderboardRender = debounce(() => {
 });
 
 function bindEvents() {
+  bindHomeJump();
   const compactBrowser = window.matchMedia?.("(max-width: 1050px)");
   if (compactBrowser) {
     const syncBrowser = () => {

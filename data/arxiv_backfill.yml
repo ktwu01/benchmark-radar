@@ -89,3 +89,32 @@ records:
       Qwen3.5-0.8B through a sandboxed Python kernel and a forward-pass tool,
       without gradients.
     requested_in: https://github.com/ktwu01/benchmark-radar/issues/1770
+  - id: "2506.21458"
+    url: https://arxiv.org/abs/2506.21458
+    title: "MindCube: Spatial Mental Modeling from Limited Views"
+    published_at: "2025-06-26"
+    updated_at: "2026-03-31"
+    abstract_excerpt: >-
+      Our MindCube benchmark with 21,154 questions across 3,268 images exposes
+      this critical gap, where existing VLMs exhibit near-random performance.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/1860
+  - id: "2304.05977"
+    url: https://arxiv.org/abs/2304.05977
+    title: "ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation"
+    published_at: "2023-04-12"
+    updated_at: "2023-12-28"
+    abstract_excerpt: >-
+      In human evaluation, ImageReward outperforms existing scoring models and
+      metrics, making it a promising automatic metric for evaluating
+      text-to-image synthesis.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/1860
+  - id: "2508.11987"
+    url: https://arxiv.org/abs/2508.11987
+    title: "FutureX: An Advanced Live Benchmark for LLM Agents in Future Prediction"
+    published_at: "2025-08-16"
+    updated_at: "2025-09-05"
+    abstract_excerpt: >-
+      To address this, we introduce $\textbf{FutureX}$, a dynamic and live
+      evaluation benchmark specifically designed for LLM agents performing
+      future prediction tasks.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/1860

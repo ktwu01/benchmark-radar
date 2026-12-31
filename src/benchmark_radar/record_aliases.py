@@ -111,11 +111,19 @@ def absorbed_targets(
     """
     targets: dict[str, tuple[str, list[tuple[str, dict[str, Any]]]]] = {}
     for slug, item in assigned:
-        for source_id in item.get("absorbed_source_ids") or []:
-            alias = base_slug({"source": item.get("source"), "source_id": source_id})
-            if alias in taken:
+        # A folded release's recorded old address first (#599): one that carried
+        # a collision hash cannot be rebuilt from its source id.
+        recorded = [
+            (str(old), str(source_id)) for old, source_id in item.get("absorbed_slugs") or []
+        ]
+        rebuilt = [
+            (base_slug({"source": item.get("source"), "source_id": source_id}), str(source_id))
+            for source_id in item.get("absorbed_source_ids") or []
+        ]
+        for alias, source_id in [*recorded, *rebuilt]:
+            if alias in taken or alias == slug:
                 continue
-            _, holders = targets.setdefault(alias, (str(source_id), []))
+            _, holders = targets.setdefault(alias, (source_id, []))
             if all(existing != slug for existing, _ in holders):
                 holders.append((slug, item))
     return targets

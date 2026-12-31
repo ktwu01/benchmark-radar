@@ -94,12 +94,45 @@ health, across the CLI, the HTTP surface, and the public consumer Skill.
   the same catalog key and arXiv paper as the citation. An entry without verified
   authors carries a BibTeX `key` field and an `authors_missing` verification flag.
   Every payload carries a coverage statement naming the corpus window.
+- For a topic-organized Markdown reading draft, run
+  `benchmark-radar related-work "Browser tasks=browser agent" --format review > review.md`.
+  The `review` field in the CLI and HTTP JSON contains the same text. Each topic lists
+  the retained works, an excerpt from each available record description, and the number
+  of records with paper and dataset links. Works shared by two queries keep one source
+  number. The source list labels catalog records and unverified Radar leads.
+  Follow those sources to check task designs, scores, and limitations before
+  drawing conclusions. Link counts describe the retrieved records only.
 - Catalog records and daily discovery observations describe different things.
   Label a discovery observation as evidence of a mention or release, and retain
   the benchmark record it refers to. Source membership must not establish a
   preferred trust tier or change the shared query ranking. A search result is a candidate, not a suitability claim. Agent query
   expansion and final relevance judgment happen in the public Skill as a small
   number of short variants and never change service-side ranking per interface.
+- Search pages and views (issue #1862). `offset` skips that many ranked results
+  and the payload's `next_offset` gives the next page (null on the last one), so
+  an agent pages through a broad query instead of raising `limit`. `view` is
+  `full` (default) or `compact`; compact results keep `rank`, `key`, `kind`,
+  `name`, a one-line `description`, `year`, `url`, `source_url`, `score_count`
+  and `missing_tokens`, projected from the same ranked records (a Radar hit's
+  `year` is its publication year under the coverage window's policy, null when
+  the source does not establish it, not the year of `published_at`), and the rest of
+  the payload (match counts, coverage window, provenance, required citations)
+  is unchanged. `subject`, `skill`, `interaction` and `goal` filter catalog
+  records by their #1815 axes; an unknown value fails with `invalid_axis` and
+  lists the valid ones, and Radar records carry no axes. The CLI (`--offset`,
+  `--view`, `--subject` ...) and HTTP (`offset=`, `view=`, `subject=` ...) take
+  the same arguments.
+- `benchmark-radar mcp` serves the same contract as Model Context Protocol tools
+  over stdio (`mcp_server.py`, standard library only): `search` (compact view
+  and limit 10 by default, otherwise the service's arguments), `get_record`
+  (`show`, catalog records only: a `radar:` key is refused with `wrong_layer`)
+  and `related_work`. Each tool returns the service payload unchanged as
+  `structuredContent` and as JSON text. A query the service refuses is a tool
+  result with `isError: true` carrying the error payload; arguments outside a
+  tool's schema are a JSON-RPC `-32602` error. Only protocol messages go to
+  stdout, and both streams are UTF-8 whatever the locale. A client launches it with the same data flags as other commands, for
+  example `{"command": "benchmark-radar", "args": ["mcp"]}` in its MCP server
+  settings, after `benchmark-radar init`.
 - `QueryService` also exposes `topic_radar` (`benchmark-radar watch` and
   `GET /api/v1/topic-radar`) for reusable topic monitoring by Library direction
   and optional subtopic terms (issue #1591). Catalog benchmarks and recent Radar
