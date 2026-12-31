@@ -109,7 +109,7 @@ assert.deepEqual(lib.libraryRows().map((row) => row.slug), ["b", "a", "c"]);
 state.librarySort = "stars30";
 assert.deepEqual(lib.libraryRows().map((row) => row.slug), ["a", "b", "c"]);
 // Citation sort (#540): counted papers first, zero is a count, unknown after.
-const cited = (row, count) => ({ ...row, paper_citations: { cited_by_count: count } });
+const cited = (row, count) => ({ ...row, paper_citations: count });
 state.benchmarkIndex = [
   record("u", "Unknown", null, null),
   cited(record("z", "Zero", null, null), 0),

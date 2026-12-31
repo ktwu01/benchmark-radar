@@ -56,16 +56,27 @@ def load_paper_citations(path: Path = DEFAULT_PAPER_CITATIONS_PATH) -> dict[str,
     return document
 
 
+def paper_citations_source(document: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Who counted and on what day: one value for every count in the file, so
+    the index states it once instead of on each record."""
+    if not document:
+        return None
+    source = document.get("source") or {}
+    return {
+        "name": source.get("name"),
+        "field": source.get("field"),
+        "retrieved_on": source.get("retrieved_on"),
+    }
+
+
 def assign_paper_citations(
     records: list[dict[str, Any]], document: dict[str, Any] | None
-) -> dict[str, dict[str, Any]]:
-    """Map catalog record keys to their paper's dated citation count."""
+) -> dict[str, int]:
+    """Map catalog record keys to their paper's citation count."""
     if not document:
         return {}
     papers: dict[str, Any] = document.get("papers") or {}
-    source = document.get("source") or {}
-    retrieved_on = str(source.get("retrieved_on") or "")
-    assigned: dict[str, dict[str, Any]] = {}
+    assigned: dict[str, int] = {}
     for record in records:
         paper = record_arxiv_id(record)
         entry = papers.get(paper) if paper else None
@@ -73,11 +84,5 @@ def assign_paper_citations(
         # bool is an int in Python, so a stray true is no count.
         if isinstance(count, bool) or not isinstance(count, int) or count < 0:
             continue
-        assigned[record["key"]] = {
-            "cited_by_count": count,
-            "arxiv": paper,
-            "source": source.get("name"),
-            "source_id": entry.get("source_id"),
-            "retrieved_on": retrieved_on,
-        }
+        assigned[record["key"]] = count
     return assigned

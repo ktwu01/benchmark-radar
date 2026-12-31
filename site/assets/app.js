@@ -1224,7 +1224,7 @@ const I18N = {
     "Most cited": "被引最多",
     "Cited {count} times": "被引 {count} 次",
     "Citations unknown": "被引次数未知",
-    "Citations of arXiv:{paper} counted by {source} on {date}": "arXiv:{paper} 的被引次数，由 {source} 于 {date} 统计",
+    "Citations of the benchmark's arXiv paper, counted by {source} on {date}": "该 benchmark 的 arXiv 论文被引次数，由 {source} 于 {date} 统计",
     "Jump to a section": "跳转到版块",
     "Email updates": "邮件订阅",
     "Cite this work": "引用这项工作",
@@ -6226,6 +6226,7 @@ function loadBenchmarkIndex() {
         if (!Array.isArray(payload.benchmarks)) throw new Error("Invalid benchmark catalog");
         state.catalogDocuments = payload.document_registry || null;
         state.libraryTaxonomy = payload.library_taxonomy || null;
+        state.paperCitationsSource = payload.paper_citations_source || null;
         return payload.benchmarks;
       })
       .catch(() => null);
@@ -7237,7 +7238,7 @@ function libraryCompare(sort) {
   // The citation count of the record's arXiv paper (#540). Records
   // without a counted paper are listed after every counted one, never dropped.
   if (sort === "cited") {
-    const value = (record) => record.paper_citations?.cited_by_count;
+    const value = (record) => (typeof record.paper_citations === "number" ? record.paper_citations : null);
     return (a, b) => {
       const va = value(a);
       const vb = value(b);
@@ -7388,17 +7389,17 @@ function libraryArtifactLinks(record) {
 // count, who counted it and on what day, or that it is unknown.
 function libraryCitationFact(record) {
   if (state.librarySort !== "cited" || state.libraryQuery) return null;
-  const citations = record.paper_citations;
-  if (!citations) {
+  const count = record.paper_citations;
+  if (typeof count !== "number") {
     return element("span", { className: "library-signal", text: t("Citations unknown") });
   }
+  const source = state.paperCitationsSource || {};
   return element("span", {
     className: "library-signal",
-    text: t("Cited {count} times", { count: citations.cited_by_count.toLocaleString() }),
-    attrs: { title: t("Citations of arXiv:{paper} counted by {source} on {date}", {
-      paper: citations.arxiv || "—",
-      source: citations.source || "—",
-      date: citations.retrieved_on || "—",
+    text: t("Cited {count} times", { count: count.toLocaleString() }),
+    attrs: { title: t("Citations of the benchmark's arXiv paper, counted by {source} on {date}", {
+      source: source.name || "—",
+      date: source.retrieved_on || "—",
     }) },
   });
 }

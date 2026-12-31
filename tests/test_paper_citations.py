@@ -67,14 +67,8 @@ def test_counts_reach_records_by_their_paper_and_zero_is_a_count():
         _record("no-paper", {"kind": "repo", "id": "gh:a/b"}),
     ]
     assigned = assign_paper_citations(records, DOCUMENT)
-    assert assigned["counted"] == {
-        "cited_by_count": 42,
-        "arxiv": "2605.21858",
-        "source": "Semantic Scholar",
-        "source_id": "s2a",
-        "retrieved_on": "2026-12-31",
-    }
-    assert assigned["zero"]["cited_by_count"] == 0
+    assert assigned["counted"] == 42
+    assert assigned["zero"] == 0
     # A paper OpenAlex did not return, and a record without one, stay unknown.
     assert "not-returned" not in assigned and "no-paper" not in assigned
     assert assign_paper_citations(records, None) == {}
@@ -91,8 +85,30 @@ def test_the_index_carries_the_count_or_none():
         records, citations_by_key=assign_paper_citations(records, DOCUMENT)
     )
     by_key = {row["key"]: row for row in index}
-    assert by_key["counted"]["paper_citations"]["cited_by_count"] == 42
+    assert by_key["counted"]["paper_citations"] == 42
     assert by_key["unknown"]["paper_citations"] is None
+
+
+def test_the_index_states_who_counted_once(tmp_path):
+    from benchmark_radar.catalog import write_benchmark_index
+    from benchmark_radar.paper_citations import paper_citations_source
+
+    records = [_record("counted", _paper("arxiv:2605.21858"))]
+    index = build_benchmark_index(
+        records, citations_by_key=assign_paper_citations(records, DOCUMENT)
+    )
+    path = write_benchmark_index(
+        index,
+        tmp_path / "benchmark-index.json",
+        paper_citations_source=paper_citations_source(DOCUMENT),
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    assert payload["paper_citations_source"] == {
+        "name": "Semantic Scholar",
+        "field": "citationCount",
+        "retrieved_on": "2026-12-31",
+    }
+    assert payload["benchmarks"][0]["paper_citations"] == 42
 
 
 def test_the_loader_refuses_another_schema(tmp_path):
@@ -138,4 +154,4 @@ def test_the_library_offers_the_citation_sort_and_lists_unknown_records_last():
     # The comparator puts a record without a count after every counted one.
     block = app[app.index('if (sort === "cited")') :]
     block = block[: block.index("\n  }\n")]
-    assert "paper_citations?.cited_by_count" in block and "=== null" in block
+    assert "record.paper_citations" in block and "=== null" in block

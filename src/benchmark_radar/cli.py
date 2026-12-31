@@ -576,11 +576,16 @@ def main() -> None:
         from .library_signals import assign_library_signals, load_library_signals
 
         signals = assign_library_signals(all_records, load_library_signals())
-        from .paper_citations import assign_paper_citations, load_paper_citations
+        from .paper_citations import (
+            assign_paper_citations,
+            load_paper_citations,
+            paper_citations_source,
+        )
 
         # Raw records, as for the signals: a paper a record only borrows through
         # identity inheritance is not its own paper.
-        citations = assign_paper_citations(all_records, load_paper_citations())
+        citations_document = load_paper_citations()
+        citations = assign_paper_citations(all_records, citations_document)
         index = build_benchmark_index(
             resolved_records,
             series_by_key,
@@ -594,6 +599,7 @@ def main() -> None:
             Path("site/data/benchmark-index.json"),
             documents=document_registry(resolved_records),
             library_taxonomy=library_taxonomy(library_document),
+            paper_citations_source=paper_citations_source(citations_document),
         )
 
         shard_report = write_shards(
