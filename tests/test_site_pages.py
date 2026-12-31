@@ -766,8 +766,8 @@ def test_benchmark_sitemap_omits_unverified_page_change_dates(tmp_path):
     """Release/score dates describe evidence, not when the page changed (#987)."""
     shard_dir = _write_shards(
         tmp_path,
-        _shard("zeta-bench", "Zeta Bench", released=None),
-        _shard("release-only", "Release Only", released="2025-03-04"),
+        _shard("zeta-bench", "Zeta Bench", released=None, description="Zeta tasks."),
+        _shard("release-only", "Release Only", released="2025-03-04", description="Release tasks."),
         _shard("alpha-bench", "Alpha Bench", released="2024-02-01"),
     )
     alpha = json.loads((shard_dir / "alpha-bench.json").read_text(encoding="utf-8"))
@@ -1179,8 +1179,9 @@ def test_reviewed_equivalent_pages_share_one_canonical_and_one_sitemap_entry(tmp
     stats_ifeval = _shard("llm-stats-ifeval", "IFEval", source="llm_stats", scores=[{"score": 80}])
     _equivalent(ifeval, stats_ifeval)
     # A variant is related, not the same benchmark: it never consolidates.
-    mmmu = _shard("mmmu", "MMMU")
-    mmmu_pro = _shard("mmmu-pro", "MMMU-Pro")
+    # Each has a description, so the indexability gate (#1910) keeps it listed.
+    mmmu = _shard("mmmu", "MMMU", description="Multimodal questions.")
+    mmmu_pro = _shard("mmmu-pro", "MMMU-Pro", description="Harder multimodal questions.")
     mmmu["siblings"] = [
         {
             "key": "test_source:mmmu-pro",
@@ -1191,7 +1192,9 @@ def test_reviewed_equivalent_pages_share_one_canonical_and_one_sitemap_entry(tmp
         }
     ]
     # A shared name without a reviewed group never consolidates either.
-    same_name = _shard("llm-stats-mmmu", "MMMU", source="llm_stats")
+    same_name = _shard(
+        "llm-stats-mmmu", "MMMU", source="llm_stats", description="Multimodal questions."
+    )
     shards = (mmlu, stats, hub, ifeval, stats_ifeval, mmmu, mmmu_pro, same_name)
     output = _generated_pages(tmp_path, *shards)
 
@@ -1235,6 +1238,42 @@ def test_reviewed_equivalent_pages_share_one_canonical_and_one_sitemap_entry(tmp
     forward = _page_text(output, "llm-stats-old-mmlu")
     assert 'href="/benchmarks/llm-stats-mmlu/"' in forward
     assert _canonical_href(forward) == f"{SITE_URL}/benchmarks/mmlu/"
+
+
+def _robots(page: str) -> str:
+    return re.search(r'<meta name="robots" content="([^"]+)">', page).group(1)
+
+
+def test_pages_with_nothing_of_their_own_are_noindex_and_left_out_of_the_sitemap(tmp_path):
+    """#1910: a page is indexable once it has a description, a paper, code, or a score."""
+    bare = _shard("bare-bench", "Bare Bench", source="huggingface_bench")
+    bare["record"]["artifacts"] = [
+        {"kind": "dataset", "url": "https://huggingface.co/datasets/someone/bare-bench"}
+    ]
+    described = _shard("described-bench", "Described Bench", description="Tests things.")
+    paper = _shard("paper-bench", "Paper Bench")
+    paper["record"]["artifacts"] = [{"kind": "paper", "url": "https://arxiv.org/abs/2401.00001"}]
+    code = _shard("code-bench", "Code Bench")
+    code["record"]["artifacts"] = [{"kind": "repo", "url": "https://github.com/someone/code"}]
+    scored = _shard("scored-bench", "Scored Bench", scores=[{"score": 50}])
+    shards = (bare, described, paper, code, scored)
+    output = _generated_pages(tmp_path, *shards)
+
+    indexable = {"described-bench", "paper-bench", "code-bench", "scored-bench"}
+    for shard in shards:
+        slug = shard["record"]["slug"]
+        robots = _robots(_page_text(output, slug))
+        assert robots.startswith("index") is (slug in indexable), (slug, robots)
+    assert _robots(_page_text(output, "bare-bench")) == "noindex,follow"
+
+    sitemap = {path for path, _ in benchmark_sitemap_entries(tmp_path / "shards")}
+    assert sitemap == {f"/benchmarks/{slug}/" for slug in indexable}
+    # The bare page is still built, canonical to itself, and listed in the directory.
+    assert benchmark_page_urls(tmp_path / "shards") == [
+        f"{SITE_URL}/benchmarks/{slug}/" for slug in sorted({*indexable, "bare-bench"})
+    ]
+    directory = (output / "index.html").read_text(encoding="utf-8")
+    assert f'href="{SITE_URL}/benchmarks/bare-bench/"' in directory
 
 
 class _ReportedBy(HTMLParser):

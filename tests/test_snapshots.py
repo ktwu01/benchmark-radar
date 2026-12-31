@@ -545,7 +545,9 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
     shard_dir = tmp_path / "shards"
     shard_dir.mkdir()
     for slug in ("alpha-bench", "zeta-bench"):
-        (shard_dir / f"{slug}.json").write_text("{}", encoding="utf-8")
+        # A description makes the page indexable, so it is listed (#1910).
+        shard = {"record": {"description": {"en": f"{slug} tasks."}}}
+        (shard_dir / f"{slug}.json").write_text(json.dumps(shard), encoding="utf-8")
 
     data_output.parent.mkdir(parents=True, exist_ok=True)
     (data_output.parent / "benchmark-index.json").write_text(
