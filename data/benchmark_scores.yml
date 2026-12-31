@@ -1026,6 +1026,12 @@ benchmarks:
     metric: human_normalised_average_score
     direction: higher_is_better
     unit: score
+  - benchmark_id: roborookie
+    metric: success_rate
+    direction: higher_is_better
+    unit: percent
+    min_score: 0
+    max_score: 100
   - benchmark_id: mmbench
     metric: accuracy
     direction: higher_is_better
@@ -36065,6 +36071,66 @@ results:
     reported_at: 2026-12-18
     value: 68.3
     read_from: html_text
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort high; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "DeepSeek-V4.1-Flash-1214"
+    organization: DeepSeek
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 54
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort low; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "DeepSeek-V4.1-Flash-1214"
+    organization: DeepSeek
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 53
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort off (thinking disabled); groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "DeepSeek-V4.1-Flash-1214"
+    organization: DeepSeek
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 28
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort high; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 52
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort low; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 53
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort off (thinking disabled); groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 33
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
 
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
@@ -38292,64 +38358,184 @@ results:
     reported_at: 2023-08-01
     value: 86.66
     read_from: html_text
-  - benchmark_id: ai_intelligence_test
-    instrument: ai_intelligence_test_67_boards_2026_12_28
-    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort high; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
-    model: "DeepSeek-V4.1-Flash-1214"
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 68.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 51.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot + agy-cli, action mode ee_pose"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 38.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4 Max"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 16.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4-35B-A3B"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 3.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "DeepSeek-V4.1-Flash"
     organization: DeepSeek
-    source_id: ai_intelligence_test_report_2026_12_28
-    reported_at: 2026-12-28
-    value: 54
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 21.7
     read_from: html_text
     measurement_kind: benchmark_publisher_run
-  - benchmark_id: ai_intelligence_test
-    instrument: ai_intelligence_test_67_boards_2026_12_28
-    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort low; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
-    model: "DeepSeek-V4.1-Flash-1214"
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 68.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 60.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness agy-cli, action mode ee_pose"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 56.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4 Max"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 20.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4-35B-A3B"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 23.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "DeepSeek-V4.1-Flash"
     organization: DeepSeek
-    source_id: ai_intelligence_test_report_2026_12_28
-    reported_at: 2026-12-28
-    value: 53
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 20.0
     read_from: html_text
     measurement_kind: benchmark_publisher_run
-  - benchmark_id: ai_intelligence_test
-    instrument: ai_intelligence_test_67_boards_2026_12_28
-    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort off (thinking disabled); groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
-    model: "DeepSeek-V4.1-Flash-1214"
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 80.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 85.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness agy-cli, action mode ee_pose"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 75.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4 Max"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 33.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4-35B-A3B"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 28.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "DeepSeek-V4.1-Flash"
     organization: DeepSeek
-    source_id: ai_intelligence_test_report_2026_12_28
-    reported_at: 2026-12-28
-    value: 28
-    read_from: html_text
-    measurement_kind: benchmark_publisher_run
-  - benchmark_id: ai_intelligence_test
-    instrument: ai_intelligence_test_67_boards_2026_12_28
-    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort high; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
-    model: "GLM-5.3-Flash"
-    organization: Z.ai
-    source_id: ai_intelligence_test_report_2026_12_28
-    reported_at: 2026-12-28
-    value: 52
-    read_from: html_text
-    measurement_kind: benchmark_publisher_run
-  - benchmark_id: ai_intelligence_test
-    instrument: ai_intelligence_test_67_boards_2026_12_28
-    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort low; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
-    model: "GLM-5.3-Flash"
-    organization: Z.ai
-    source_id: ai_intelligence_test_report_2026_12_28
-    reported_at: 2026-12-28
-    value: 53
-    read_from: html_text
-    measurement_kind: benchmark_publisher_run
-  - benchmark_id: ai_intelligence_test
-    instrument: ai_intelligence_test_67_boards_2026_12_28
-    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort off (thinking disabled); groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
-    model: "GLM-5.3-Flash"
-    organization: Z.ai
-    source_id: ai_intelligence_test_report_2026_12_28
-    reported_at: 2026-12-28
-    value: 33
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 30.0
     read_from: html_text
     measurement_kind: benchmark_publisher_run
 

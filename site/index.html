@@ -438,6 +438,18 @@
             <span class="home-stat-detail"></span>
           </a>
         </nav>
+        <!-- A row of links to the sidebar's sections, after benchlm.ai's section
+             jump bar (#438). It shows only when the sidebar stacks below the
+             results (1050px and narrower), where the briefing would otherwise sit
+             past a page of results; on a wide screen the sidebar is already in
+             view. A link whose section this build does not show stays hidden. -->
+        <nav class="home-jump" id="home-jump" aria-label="Jump to a section" data-i18n-aria="Jump to a section" hidden>
+          <a href="#daily-briefing" data-i18n="Daily briefing" hidden>Daily briefing</a>
+          <a href="#daily-questions" data-i18n="Questions for today" hidden>Questions for today</a>
+          <a href="#briefing-signup" data-i18n="Email updates" hidden>Email updates</a>
+          <a href="#source-health-panel" data-home-jump-open data-i18n="Source" hidden>Sources</a>
+          <a href="#corpus-totals-panel" data-home-jump-open data-i18n="All-time totals" hidden>All-time totals</a>
+        </nav>
         <form class="filter-panel today-filters" id="filters">
           <label class="search-field">
             <span class="visually-hidden" data-i18n="Search">Search</span>
@@ -597,7 +609,7 @@
             <!-- The signup sits above the briefing because that card is what
                  the weekly email repeats, so a reader decides with the sample
                  in view (issue #906). -->
-            <section class="email-signup email-signup-card" aria-labelledby="briefing-signup-heading">
+            <section class="email-signup email-signup-card" id="briefing-signup" aria-labelledby="briefing-signup-heading">
               <h2 class="email-signup-title" id="briefing-signup-heading" data-i18n="Get benchmark updates by email">Get benchmark updates by email</h2>
               <form class="email-signup-form" action="https://app.kit.com/forms/10097391/subscriptions" method="post" target="_blank">
                 <div class="email-signup-row">
@@ -647,7 +659,7 @@
                 <ul id="health-list"></ul>
               </details>
             </aside>
-            <aside class="health-panel corpus-totals-panel" aria-labelledby="corpus-totals-heading">
+            <aside class="health-panel corpus-totals-panel" id="corpus-totals-panel" aria-labelledby="corpus-totals-heading">
               <details id="corpus-totals-details">
                 <summary>
                   <span class="health-panel-title" id="corpus-totals-heading" data-i18n="All-time totals">All-time totals</span>

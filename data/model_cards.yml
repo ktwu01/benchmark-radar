@@ -667,6 +667,18 @@ source_documents:
     published: 2026-12-28
     retrieved_at: 2026-12-28
 
+  # RoboRookie's own leaderboard (#1869): leaderboard/leaderboard.json at the
+  # commit that last changed it (2026-12-15, file "updated_at" 2026-12-15).
+  # Every entry is marked "verified" with 60 episodes and no deviation; the
+  # values match Tables 3 and 4 of arXiv:2612.26252v2.
+  - id: roborookie_leaderboard_2026_12_15
+    name: RoboRookie leaderboard v1.0 (2026-12-15)
+    publisher: RoboRookie Authors
+    document_type: benchmark_leaderboard
+    url: https://github.com/Elvin-yk/RoboRookie/blob/f74d461ef2c3a96ab2042f93b157fe71a587a1fd/leaderboard/leaderboard.json
+    benchmarks: [roborookie]
+    retrieved_at: 2026-12-29
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -10798,6 +10810,28 @@ benchmarks:
       each), scored by the share of expert rubric criteria met. The score is a
       share of criteria, not of tasks completed, so it is not comparable with
       pass-rate benchmarks.
+
+  # #1869, submitted by the first author. The date is arXiv:2612.26252 v1
+  # (2026-12-16); the repository says its code was released on 2026-12-12.
+  - id: roborookie
+    name: RoboRookie
+    aliases: ["RoboRookie"]
+    domain: robotics
+    creator: RoboRookie Authors
+    url: https://github.com/Elvin-yk/RoboRookie
+    released: 2026-12-16
+    caveat: >-
+      An eval-only, photorealistic dual-arm tabletop manipulation benchmark
+      (Isaac Sim 5.1, dual ARX X5) for generalist multimodal agents: five
+      domestic hidden-state search tasks with an unknown number of targets,
+      where the agent must call done() itself. The score is success rate over
+      60 episodes (5 tasks x 4 fixed seeds x 3 repeats). 15 of the 60 episodes
+      have no target, so stopping without retrieving anything succeeds there: a
+      model with 0% success when a target exists can still score up to 21.7%
+      on the main track. Results differ by track (pure RGB, +3D tools, or known
+      target count with ground-truth pose) and by agent harness, so a result
+      needs both. The two dual-arm topological tasks added on 2026-12-25 are not
+      in the v1.0 leaderboard. MIT code; the paper is CC BY-NC-SA 4.0.
 
   # #1821. The date is the "Archive · December 26, 2026" study in the test's
   # technical report at 9544795, the first published selection and scores.
