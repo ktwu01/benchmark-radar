@@ -412,6 +412,16 @@
         <h1 class="visually-hidden" data-i18n="Search AI, LLM, agent, multimodal, and AI-for-science benchmarks">
           Search AI, LLM, agent, multimodal, and AI-for-science benchmarks
         </h1>
+        <!-- A first visit gets one line pointing at the Getting started page
+             (#498), which is otherwise only in the footer and on About. It is a
+             line, not a pop-up, so the results stay on the first screen; it
+             stays hidden once dismissed or followed, and for scripts that
+             cannot remember that, it shows only when storage works. -->
+        <p class="start-hint" id="start-hint" hidden>
+          <span data-i18n="New here?">New here?</span>
+          <a href="/start/" id="start-hint-link" data-i18n="Getting started walks through each view">Getting started walks through each view</a>
+          <button type="button" class="start-hint-dismiss" id="start-hint-dismiss" aria-label="Hide this tip" data-i18n-aria="Hide this tip">×</button>
+        </p>
         <!-- What the radar holds, at a glance, in the spirit of benchlm.ai's
              stat tiles (#438). Each tile opens the view its number comes from.
              The build ships the numbers in radar-bootstrap.json (home_stats);
