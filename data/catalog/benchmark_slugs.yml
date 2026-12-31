@@ -4528,7 +4528,7 @@ benchmarks:
   huggingface-hub-stats:Avkov/FDM-Placement-12: fdm-placement-12
   huggingface-hub-stats:Awab-Ml/agent-llm-traces-v2: agent-llm-traces-v2
   huggingface-hub-stats:AwaisAdilKhokhar/lineagebench: lineagebench
-  huggingface-hub-stats:AxiomicLabs/ACI-Bench: aci-bench
+  huggingface-hub-stats:AxiomicLabs/ACI-Bench: aci-bench-2
   huggingface-hub-stats:AxiomicLabs/Tiny_Theory_of_Mind: tiny-theory-of-mind
   huggingface-hub-stats:Axym-Labs/axobench: axobench
   huggingface-hub-stats:Ayanami0730/rag_test: rag-test-2
@@ -6528,7 +6528,7 @@ benchmarks:
   huggingface-hub-stats:ML0037/tatemae-af: tatemae-af
   huggingface-hub-stats:ML4Sustain/LAE-1M: lae-1m
   huggingface-hub-stats:ML4USpeech/AAC-Bench: aac-bench
-  huggingface-hub-stats:MLL-Lab/MindCube: mindcube
+  huggingface-hub-stats:MLL-Lab/MindCube: mindcube-2
   huggingface-hub-stats:MLL-Lab/MindTopo: mindtopo-2
   huggingface-hub-stats:MLL-Lab/Theory-of-Space: theory-of-space
   huggingface-hub-stats:MLL-Lab/embodied-exam-data: embodied-exam-data
@@ -10331,7 +10331,7 @@ benchmarks:
   huggingface-hub-stats:aviadcohz/Detecture_Benchmarking: detecture-benchmarking
   huggingface-hub-stats:aviadcohz/Detecture_ICLR_Benchmarking: detecture-iclr-benchmarking
   huggingface-hub-stats:awinml/legalbench-rag: legalbench-rag
-  huggingface-hub-stats:awinml/medmcqa: medmcqa
+  huggingface-hub-stats:awinml/medmcqa: medmcqa-2
   huggingface-hub-stats:awinml/medqa: medqa
   huggingface-hub-stats:axiegameboy/ai-api-relay-monitoring: ai-api-relay-monitoring
   huggingface-hub-stats:axiong/MMEB-V3-img-video-visdoc: mmeb-v3-img-video-visdoc
