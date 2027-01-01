@@ -3458,6 +3458,27 @@ benchmarks:
       the same forecast cutoff and search or tool access. FutureX Pro is a
       separate evaluation.
 
+  # #1860: the Artificial Analysis Intelligence Index replaced CritPt with
+  # FrontierPhysics. Facts from arXiv 2611.06910 (v1 listed 2026-11-04); its
+  # repository request is in data/requested_github_repositories.yml (#1744).
+  - id: frontierphysics
+    name: FrontierPhysics
+    aliases: ["FrontierPhysics: Evaluating Agents for End-to-End Physics Research", "Frontier Physics"]
+    domain: scientific_agent
+    url: https://arxiv.org/abs/2611.06910
+    released: 2026-11-04
+    caveat: >-
+      56 research tasks written by 42 physicists from their own work, across
+      nine domains from condensed matter to high-energy physics. An agent
+      reviews the literature, runs its research and submits numerical outputs
+      and a manuscript. A rollout scores zero unless the deterministic
+      verifier and every blocking rubric pass; otherwise it gets the weighted
+      rubric score out of 100. The paper's headline is Pass@1 over three
+      rollouts per task, in a named agent harness (Codex CLI, Claude Code,
+      Grok Build or Antigravity CLI). Artificial Analysis runs its own
+      implementation on private tasks and reports a mean score, so compare
+      only runs with the same task set, harness and metric.
+
   # #1285 follow-up: benchmarks from BenchmarkList's "New Benchmarks" list that
   # the catalog did not have, each read from its own primary source. MIOH, SWE-
   # Bench Pro V2 and LiveBench 2.0 are left out until a primary source gives
