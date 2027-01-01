@@ -1242,6 +1242,10 @@ const I18N = {
     "over {count} days": "覆盖 {count} 天",
     "from {count} labs": "来自 {count} 家实验室",
     "on {count} benchmarks": "涉及 {count} 个 benchmark",
+    "Most cited": "被引最多",
+    "Cited {count} times": "被引 {count} 次",
+    "Citations unknown": "被引次数未知",
+    "Citations of the benchmark's arXiv paper, counted by {source} on {date}": "该 benchmark 的 arXiv 论文被引次数，由 {source} 于 {date} 统计",
     "Jump to a section": "跳转到版块",
     "Email updates": "邮件订阅",
     "Cite this work": "引用这项工作",
@@ -6220,6 +6224,7 @@ function loadBenchmarkIndex() {
         if (!Array.isArray(payload.benchmarks)) throw new Error("Invalid benchmark catalog");
         state.catalogDocuments = payload.document_registry || null;
         state.libraryTaxonomy = payload.library_taxonomy || null;
+        state.paperCitationsSource = payload.paper_citations_source || null;
         return payload.benchmarks;
       })
       .catch(() => null);
@@ -7228,6 +7233,19 @@ function libraryCompare(sort) {
       return vb - va || tie(a, b);
     };
   }
+  // The citation count of the record's arXiv paper (#540). Records
+  // without a counted paper are listed after every counted one, never dropped.
+  if (sort === "cited") {
+    const value = (record) => (typeof record.paper_citations === "number" ? record.paper_citations : null);
+    return (a, b) => {
+      const va = value(a);
+      const vb = value(b);
+      if ((va ?? null) === null || (vb ?? null) === null) {
+        return ((va ?? null) === null) - ((vb ?? null) === null) || tie(a, b);
+      }
+      return vb - va || tie(a, b);
+    };
+  }
   return (a, b) => codePointCompare(b.released || "", a.released || "") || tie(a, b);
 }
 
@@ -7406,6 +7424,25 @@ function libraryArtifactLinks(record) {
 
 // Observed GitHub stars and the 30-day gain, dated and attributed, so the
 // number reads as an observation of the repository rather than a score.
+// Under the citation sort, each row says what it was sorted by: the paper's
+// count, who counted it and on what day, or that it is unknown.
+function libraryCitationFact(record) {
+  if (state.librarySort !== "cited" || state.libraryQuery) return null;
+  const count = record.paper_citations;
+  if (typeof count !== "number") {
+    return element("span", { className: "library-signal", text: t("Citations unknown") });
+  }
+  const source = state.paperCitationsSource || {};
+  return element("span", {
+    className: "library-signal",
+    text: t("Cited {count} times", { count: count.toLocaleString() }),
+    attrs: { title: t("Citations of the benchmark's arXiv paper, counted by {source} on {date}", {
+      source: source.name || "—",
+      date: source.retrieved_on || "—",
+    }) },
+  });
+}
+
 function librarySignalFact(record) {
   const signals = record.attention_signals;
   if (!signals || signals.github_stars === null || signals.github_stars === undefined) return null;
@@ -7478,6 +7515,7 @@ function libraryRow(record, names, saved) {
       : null,
     ...libraryArtifactLinks(record),
     librarySignalFact(record),
+    libraryCitationFact(record),
   ];
   return element("article", { className: "library-row" }, [
     star,
@@ -11710,7 +11748,7 @@ function renderLeaderboardTop(board) {
 const LATEST_WINDOWS = ["7d", "30d", "90d"];
 // The Library's address parameters, read and written with the other views'.
 const LIBRARY_PAGE_SIZE = 120;
-const LIBRARY_SORTS = ["latest", "documented", "stars", "stars30", "name"];
+const LIBRARY_SORTS = ["latest", "documented", "stars", "stars30", "cited", "name"];
 // The Trends direction table's windows, in days; ?twin= is one of them.
 const DIRECTION_TREND_WINDOWS = [30, 60, 90];
 // The Models matrix's column orders (modelOrder); the first is the default.
