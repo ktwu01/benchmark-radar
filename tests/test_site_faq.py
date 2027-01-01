@@ -133,8 +133,13 @@ def test_the_cli_walkthrough_sits_under_the_find_benchmarks_answer(faq: str):
             rf"<section><h2>{re.escape(question)}</h2>(.*?)</section>", _block(faq, language), re.S
         )
         assert section, question
-        assert f'data-youtube-id="{CLI_TUTORIAL.youtube_id}"' in section.group(1)
         assert f'<img src="{CLI_TUTORIAL.thumbnail}"' in section.group(1)
+        # YouTube is blocked in mainland China: the Chinese card opens Bilibili,
+        # and each card links to the other platform.
+        youtube_player = f'data-youtube-id="{CLI_TUTORIAL.youtube_id}"' in section.group(1)
+        assert youtube_player == (language == "en")
+        assert f'href="{CLI_TUTORIAL.bilibili_url}"' in section.group(1)
+        assert f'href="{CLI_TUTORIAL.watch_url}"' in section.group(1)
     # The player is not on the page until a click: no iframe, nothing fetched from YouTube.
     assert "<iframe" not in faq
     assert faq.count('class="video-embed"') == 2
@@ -144,6 +149,7 @@ def test_the_cli_walkthrough_sits_under_the_find_benchmarks_answer(faq: str):
 def test_the_walkthrough_ships_as_video_structured_data(faq: str):
     video = _schema(faq, "VideoObject")
     assert video["contentUrl"] == "https://www.youtube.com/watch?v=yKLfTTwv-CU"
+    assert video["sameAs"] == ["https://www.bilibili.com/video/BV1hr2YzjEHi/"]
     assert video["thumbnailUrl"] == f"{SITE_URL}/assets/video/cli-tutorial.jpg"
     assert video["uploadDate"] == "2026-12-31"
     assert video["inLanguage"] == "zh-Hans"
