@@ -1,10 +1,10 @@
-"""The /about/ and /media/ pages, and the alias paths that redirect into /cite/ (issue #593).
+"""The /about/ and /media/ pages, and the aliases redirecting into /publications/ (#593, #1928).
 
 Two gaps this closes. The project's own story lived only in the GitHub README,
 so a reader who arrived from search had no page explaining what the catalog is,
-who collects it, or where else the work is published; and the citation sheet
-sits at /cite/, a path nobody searches for, while "publications" is the word a
-researcher actually types and clicks.
+who collects it, or where else the work is published; and earlier links point
+at /cite/ or /publication/, which now redirect cleanly into the canonical
+/publications/ showcase page.
 
 The about page is a static document rather than a dashboard route, because it is
 prose rather than a view over the corpus: it reuses the blog's chrome extractor
@@ -12,8 +12,8 @@ so the masthead, nav, and footer stay the single copy that lives in
 ``site/index.html``.
 
 The aliases are HTML redirects, not server rules. GitHub Pages serves static
-files and has no rewrite layer, so ``/publications/`` ships a document that
-refreshes to ``/cite/`` and points its canonical there. The canonical does the
+files and has no rewrite layer, so ``/cite/`` and ``/publication/`` ship documents
+that refresh to ``/publications/`` and point their canonical there. The canonical does the
 consolidating on its own: Google's canonicalization guidance is that ``noindex``
 blocks a page from Search entirely rather than folding it into its canonical, so
 an alias that carried both would throw away the signal it exists to pass on.
@@ -30,16 +30,17 @@ from urllib.parse import urlsplit
 from .blog_shell import SiteChrome, chrome_i18n_table, extract_site_chrome, render_page
 from .feed import SITE_URL
 from .media import MEDIA_CONTACT, MEDIA_COVERAGE
+from .site_seo import PUBLICATIONS_PATH
 from .site_shell import breadcrumb_schema, esc, organization_reference, website_reference
 
 ABOUT_PATH = "/about/"
-CITE_PATH = "/cite/"
+CITE_PATH = PUBLICATIONS_PATH
 MEDIA_PATH = "/media/"
-# Both the singular and the plural, because a reader types either one and a
-# 404 on the second is a lost citation.
+# /cite/ (earlier citation modal URL) and /publication/ (singular shorthand)
+# both consolidate onto the canonical /publications/ showcase page.
 ALIAS_PATHS: tuple[tuple[str, str], ...] = (
-    ("/publications/", CITE_PATH),
-    ("/publication/", CITE_PATH),
+    ("/cite/", PUBLICATIONS_PATH),
+    ("/publication/", PUBLICATIONS_PATH),
 )
 
 # The project's published name, from the technical report. The title tag takes
@@ -166,7 +167,11 @@ _INSIDE: tuple[tuple[str, str, str], ...] = (
     ("/cli/", "CLI", "Query the whole catalog offline from the command line"),
     ("/start/", "Getting started", "New here? A step-by-step walk through each view"),
     ("/faq/", "FAQ", "Short answers on following, citing, submitting, and using the data"),
-    (CITE_PATH, "Cite", "Cite the technical report, or read the publications behind it"),
+    (
+        PUBLICATIONS_PATH,
+        "Publications",
+        "Read the papers and open monograph behind Benchmark Radar, and copy BibTeX or APA",
+    ),
     (
         MEDIA_PATH,
         "Media",
@@ -447,10 +452,10 @@ def alias_page(target: str) -> str:
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="0; url={esc(target)}">
 <link rel="canonical" href="{esc(destination)}">
-<title>Cite · Benchmark Radar</title>
+<title>Publications · Benchmark Radar</title>
 </head>
 <body>
-<p>This page has moved to <a href="{esc(target)}">Cite</a>.</p>
+<p>This page has moved to <a href="{esc(target)}">Publications</a>.</p>
 <script>window.location.replace({json.dumps(target)});</script>
 </body>
 </html>

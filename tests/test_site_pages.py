@@ -746,7 +746,6 @@ def test_sitemap_includes_benchmark_pages_when_entries_are_passed(tmp_path):
         f"{SITE_URL}/leaderboard/",
         f"{SITE_URL}/explore/",
         f"{SITE_URL}/cli/",
-        f"{SITE_URL}/cite/",
         f"{SITE_URL}/rubric/",
         f"{SITE_URL}/benchmarks/",
         f"{SITE_URL}/benchmarks/alpha-bench/",
@@ -758,8 +757,8 @@ def test_sitemap_includes_benchmark_pages_when_entries_are_passed(tmp_path):
             "sm:url/sm:lastmod", {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         )
     ]
-    # Eleven site-wide dates, then the benchmark's own; the undated page gets none.
-    assert lastmods == ["2026-08-21"] * 11 + ["2025-05-22"]
+    # Ten site-wide dates, then the benchmark's own; the undated page gets none.
+    assert lastmods == ["2026-08-21"] * 10 + ["2025-05-22"]
 
 
 def test_benchmark_sitemap_omits_unverified_page_change_dates(tmp_path):

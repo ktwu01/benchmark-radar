@@ -140,7 +140,7 @@ npx skills add ktwu01/benchmark-radar
 | --- | --- |
 | **方法论与规范** | [设计原则](design.md) · [评分规则](https://benchmark-radar.org/rubric/) · [技术报告](https://arxiv.org/abs/2609.11115) |
 | **数据结构与契约** | [目录数据结构](docs/catalog/STRUCTURE.md) · [模型报告登记册](data/model_cards.yml) · [公开语料 schema](docs/cumulative-corpus.schema.json) · [配置](config.yml) |
-| **指南与演讲** | [SWE benchmark 指南](https://benchmark-radar.org/guides/swe/) · [演讲幻灯片与讲稿](https://benchmark-radar.org/talks/) · [引用信息](https://benchmark-radar.org/cite/) · [媒体报道](https://benchmark-radar.org/media/) |
+| **指南与演讲** | [SWE benchmark 指南](https://benchmark-radar.org/guides/swe/) · [论文与引用](https://benchmark-radar.org/publications/) · [演讲幻灯片与讲稿](https://benchmark-radar.org/talks/) · [媒体报道](https://benchmark-radar.org/media/) |
 | **开发环境** | `python -m pip install -e '.[dev]' && benchmark-radar normalize-catalog` |
 
 ---

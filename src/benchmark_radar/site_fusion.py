@@ -784,7 +784,7 @@ def _en_body(coverage: dict[str, Any] | None = None) -> str:
     <a href="/saturation/">Explore Saturation curves →</a>
     <a href="/leaderboard/">Explore Landscape &amp; Frontier →</a>
     <a href="/bfe/">Read BFE 13 capability levels →</a>
-    <a href="/cite/">Cite Benchmark Radar →</a>
+    <a href="/publications/">Cite Benchmark Radar →</a>
   </div>
 </section>
 </div>"""
@@ -1164,7 +1164,7 @@ def _zh_body(coverage: dict[str, Any] | None = None) -> str:
     <a href="/saturation/">查看饱和曲线 →</a>
     <a href="/leaderboard/">查看全景与前沿 →</a>
     <a href="/bfe/">查看 BFE 13 级能力分级 →</a>
-    <a href="/cite/">引用 Benchmark Radar →</a>
+    <a href="/publications/">引用 Benchmark Radar →</a>
   </div>
 </section>
 </div>"""

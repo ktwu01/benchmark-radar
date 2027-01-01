@@ -620,16 +620,6 @@ button.repo-badge svg {
   background: var(--panel);
 }
 
-/* Cite is the same kind of dialog-opener as CLI: a real page path that still
-   opens the familiar panel, so it gets the same inactive-blue treatment. */
-#cite-nav:not(.nav-active) {
-  color: var(--blue-deep);
-}
-
-#cite-nav:not(.nav-active):hover {
-  background: var(--panel);
-}
-
 main {
   min-height: calc(100vh - 210px);
 }
@@ -4248,7 +4238,7 @@ dialog {
   box-shadow: 0 25px 90px rgb(15 29 35 / 35%);
 }
 
-/* The generated /cli/, /cite/ and /rubric/ documents ship their familiar
+/* The generated /cli/ and /rubric/ documents ship their familiar
    dialog already open, so their useful content is visible before app.js runs.
    A non-modal <dialog open> otherwise keeps its document position near the
    footer; pin the seeded first paint inside the viewport. The router promotes
@@ -4292,7 +4282,7 @@ dialog::backdrop {
   line-height: 1.2;
 }
 
-/* On /cli/, /cite/ and /rubric/ the open sheet's title is the page's h1
+/* On /cli/ and /rubric/ the open sheet's title is the page's h1
    (issue #945). This restates the h2 values the global h1 rule changes, at the
    same specificity as a bare h1, so the tag never changes how it looks. */
 h1:where(.detail-title) {
@@ -4411,60 +4401,13 @@ h1:where(.detail-title) {
   word-break: break-all;
 }
 
-/* Shared by the citation panel at /cite/ and the CLI panel at /cli/: blocks of
+/* Used by the CLI panel at /cli/: blocks of
    text a reader came to copy, stacked in one column so each one's label is
    readable before a character of the block itself is. */
 .copy-blocks {
   display: grid;
   gap: 1.5rem;
   margin: 1.5rem 0;
-}
-
-/* The source credit closes the citation card, so it is deliberately quiet: a
-   footnote under the formats a reader came for, not a section competing with
-   them. LLM Stats asks for credit visible to readers with a link back, and a
-   line nobody can find would not honor that, so it stays legible while staying
-   small. */
-.cite-credit {
-  margin: 1.6rem 0 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
-.cite-credit a {
-  color: inherit;
-  text-decoration: underline;
-}
-
-.cite-media {
-  margin-top: 1.6rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
-}
-
-.cite-media-title {
-  margin: 0 0 0.7rem;
-  font-size: 0.95rem;
-}
-
-.cite-media-list {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-
-.cite-media-list a {
-  color: var(--ink);
-}
-
-.cite-media-note {
-  color: var(--muted);
-  font-size: 0.78rem;
 }
 
 .copy-label {

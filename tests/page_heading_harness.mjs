@@ -118,12 +118,11 @@ open("saturation-view");
 open("today-view");
 assert.deepEqual(sections[0].heading.childNodes, ["Search"]);
 
-// /cli/, /cite/, /rubric/: the open sheet's title holds the h1, then hands it back.
+// /cli/ and /rubric/: the open sheet's title holds the h1, then hands it back.
 openSheet("cli");
 assert.equal(sheets.cli.holder.heading.getAttribute("class"), "detail-title cli-title");
-openSheet("cite");
-assert.equal(sheets.cli.holder.heading.tagName, "H2");
 openSheet("rubric");
+assert.equal(sheets.cli.holder.heading.tagName, "H2");
 openSheet(null);
 assert.deepEqual(h1s(), ["today-view"]);
 open("library-view");

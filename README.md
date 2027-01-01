@@ -153,7 +153,7 @@ Then ask your coding agent about benchmarks. On first use, it installs the offli
 | --- | --- |
 | **Methodology & rules** | [Design principles](design.md) · [Scoring rubric](https://benchmark-radar.org/rubric/) · [Technical report](https://arxiv.org/abs/2609.11115) |
 | **Data contracts** | [Catalog structure](docs/catalog/STRUCTURE.md) · [Model-report registry](data/model_cards.yml) · [Public corpus schema](docs/cumulative-corpus.schema.json) · [Configuration](config.yml) |
-| **Guides & talks** | [SWE benchmark guide](https://benchmark-radar.org/guides/swe/) · [Talks & slides](https://benchmark-radar.org/talks/) · [Citation sheet](https://benchmark-radar.org/cite/) · [Media coverage](https://benchmark-radar.org/media/) |
+| **Guides & talks** | [SWE benchmark guide](https://benchmark-radar.org/guides/swe/) · [Publications](https://benchmark-radar.org/publications/) · [Talks & slides](https://benchmark-radar.org/talks/) · [Media coverage](https://benchmark-radar.org/media/) |
 | **Developer setup** | `python -m pip install -e '.[dev]' && benchmark-radar normalize-catalog` |
 
 ---
