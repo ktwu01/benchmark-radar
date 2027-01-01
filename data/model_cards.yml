@@ -1523,8 +1523,8 @@ benchmarks:
     name: OfficeQA Pro
     aliases: ["OfficeQA Pro", "OfficeQA"]
     domain: vision
-    url: https://github.com/OfficeQA/OfficeQA-Pro
-    released: 2025-06-01
+    url: https://github.com/databricks/officeqa
+    released: 2025-12-09
     caveat: >-
       Visual QA benchmark on professional document corpus (PDF without
       embedded text). Scores depend on context length and image resolution.
@@ -1533,8 +1533,8 @@ benchmarks:
     name: CharXiv Reasoning
     aliases: ["CharXiv Reasoning", "CharXiv"]
     domain: vision
-    url: https://github.com/CharXiv/CharXiv
-    released: 2025-06-01
+    url: https://arxiv.org/abs/2406.18521
+    released: 2024-06-26
     caveat: >-
       Chart reasoning benchmark with tool access. Scores depend on context
       length and tool configuration.
@@ -1543,8 +1543,8 @@ benchmarks:
     name: Chartography
     aliases: ["Chartography"]
     domain: vision
-    url: https://github.com/Chartography/Chartography
-    released: 2025-06-01
+    url: https://surgehq.ai/blog/chartography
+    released: 2026-07-16
     caveat: >-
       Chart comprehension benchmark with tool access. Scores depend on context
       length and tool configuration.
@@ -1553,8 +1553,8 @@ benchmarks:
     name: MVbench
     aliases: ["MVbench", "MVBench"]
     domain: vision
-    url: https://github.com/MVBench/MVBench
-    released: 2025-06-01
+    url: https://arxiv.org/abs/2311.17005
+    released: 2023-11-28
     caveat: >-
       Video understanding benchmark. For non-video-native models, uses 1 fps
       frame extraction. Scores depend on frame sampling strategy and context
@@ -1564,8 +1564,8 @@ benchmarks:
     name: MMVU
     aliases: ["MMVU"]
     domain: vision
-    url: https://github.com/MMVU/MMVU
-    released: 2025-06-01
+    url: https://arxiv.org/abs/2501.12380
+    released: 2025-01-21
     caveat: >-
       Video understanding benchmark. For non-video-native models, uses 1 fps
       frame extraction. Scores depend on frame sampling strategy and context
