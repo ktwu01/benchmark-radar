@@ -62,9 +62,10 @@ def test_publications_marks_its_own_nav_entry_active(publications: str):
     assert 'aria-current="page" href="/publications/"' in header
 
 
-def test_publications_lists_all_three_works_with_committed_title_thumbnails(publications: str):
+def test_publications_lists_all_works_with_committed_title_thumbnails(publications: str):
     cards = re.findall(r'<li class="talk publication"[^>]*>.*?</li>', publications, re.S)
-    assert len(cards) == 3
+    assert len(cards) == 4
+    assert "https://bigbenchtheory.com/" in publications
     for pub, card in zip(PUBLICATIONS, cards, strict=True):
         assert Path("site", pub.image.lstrip("/")).is_file(), pub.image
         assert f'<img src="{pub.image}"' in card
@@ -94,7 +95,7 @@ def test_publications_declares_collection_page_and_breadcrumb_schema(publication
     types = {block["@type"] for block in blocks}
     assert types == {"CollectionPage", "BreadcrumbList"}
     page = next(block for block in blocks if block["@type"] == "CollectionPage")
-    assert len(page["hasPart"]) == 3
+    assert len(page["hasPart"]) == 4
 
 
 def test_publications_credits_its_score_sources_and_keeps_github_referrer(publications: str):
