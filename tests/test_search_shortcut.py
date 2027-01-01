@@ -54,6 +54,10 @@ def test_an_open_sheet_leaves_the_press_to_the_browser(presses):
     assert presses["announced_behind_sheet"] is False
 
 
+def test_closing_a_sheet_with_escape_restores_the_announcement(presses):
+    assert presses["reannounced_after_escape"] is True
+
+
 def test_only_the_box_the_shortcut_focuses_announces_it(presses):
     assert presses["announced_on"] == ["benchmark-search-input"]
 

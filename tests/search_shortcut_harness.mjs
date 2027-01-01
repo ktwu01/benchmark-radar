@@ -54,4 +54,28 @@ out.announced_on = [first, second].filter((b) => b.attrs["aria-keyshortcuts"]).m
 const sheet = box("library", true);
 lib.syncSearchShortcutTarget(root([sheet], true));
 out.announced_behind_sheet = Boolean(sheet.attrs["aria-keyshortcuts"]);
+// Closing a sheet with Escape fires only a non-bubbling `close`. Bind the real
+// handler against a fake page, open a sheet, close it, and see whether the
+// search box announces the shortcut again.
+{
+  const bind = new Function(
+    "document", "window",
+    `${["isTypingTarget", "visibleSearchBox", "searchShortcutPressed", "syncSearchShortcutTarget", "bindSearchShortcut"].map(fn).join("\n")}
+    bindSearchShortcut();`,
+  );
+  const listeners = [];
+  const target = (name) => ({ addEventListener: (type, cb, capture) => listeners.push({ on: name, type, cb, capture: Boolean(capture) }) });
+  const search = box("search-filter", true);
+  let sheetOpen = false;
+  const page = { ...target("document"), ...root([search]), querySelector: (sel) => (sel === "dialog[open]" && sheetOpen ? {} : null) };
+  // Run the re-pick immediately instead of on the next frame.
+  globalThis.requestAnimationFrame = (cb) => { cb(); return 0; };
+  bind(page, target("window"));
+  sheetOpen = true;
+  listeners.filter((l) => l.type === "click").forEach((l) => l.cb());
+  const hiddenWhileOpen = !search.attrs["aria-keyshortcuts"];
+  sheetOpen = false;
+  listeners.filter((l) => l.type === "close" && l.on === "document" && l.capture).forEach((l) => l.cb());
+  out.reannounced_after_escape = hiddenWhileOpen && Boolean(search.attrs["aria-keyshortcuts"]);
+}
 console.log(JSON.stringify(out));

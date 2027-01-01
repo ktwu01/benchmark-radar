@@ -2082,9 +2082,11 @@ function bindSearchShortcut() {
     });
   };
   // Views and panels change on clicks and history moves; re-pick the target
-  // after they render.
+  // after they render. A sheet closed with Escape fires only `close`, which
+  // does not bubble, so it is caught on the way down.
   sync();
   document.addEventListener("click", sync);
+  document.addEventListener("close", sync, true);
   window.addEventListener("popstate", sync);
   document.addEventListener("keydown", (event) => {
     if (!searchShortcutPressed(event, isTypingTarget(event.target))) return;
