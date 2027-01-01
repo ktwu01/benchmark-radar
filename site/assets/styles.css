@@ -2509,6 +2509,39 @@ td a {
   background-color: white;
 }
 
+/* The "/" shortcut hint (#438) sits inside the box's right edge and gives way
+   once the reader is typing, so it never covers what they entered. */
+.today-filters .search-field {
+  position: relative;
+}
+
+.search-shortcut-hint {
+  position: absolute;
+  top: 50%;
+  right: 0.7rem;
+  transform: translateY(-50%);
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: var(--utility);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.search-field:focus-within .search-shortcut-hint,
+.search-field:has(input:not(:placeholder-shown)) .search-shortcut-hint {
+  display: none;
+}
+
+/* Touch screens have no "/" key at hand, so the hint would promise nothing. */
+@media (pointer: coarse) {
+  .search-shortcut-hint {
+    display: none;
+  }
+}
+
 .today-filters .date-field {
   display: flex;
   gap: 0.5rem;
