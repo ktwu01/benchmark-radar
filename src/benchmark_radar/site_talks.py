@@ -61,7 +61,7 @@ TALKS: tuple[Talk, ...] = (
             "its idea, and get a checked list. Chinese and English subtitles."
         ),
         when=f"December 31, 2026 · {CLI_TUTORIAL.minutes} minutes",
-        image_alt="Title card: Benchmark Radar, 为你的研究假设，找到真正可验证的基准",
+        image_alt="Title card: Benchmark Radar and its skill install command",
         links=(
             ("Watch on YouTube", CLI_TUTORIAL.watch_url),
             ("Install the CLI", "/cli/"),
