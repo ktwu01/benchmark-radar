@@ -1227,8 +1227,12 @@ const I18N = {
     "About this site": "关于本站",
     "About this benchmark": "关于这个 benchmark",
     Cite: "引用",
-    "Search AI, LLM, agent, multimodal, and AI-for-science benchmarks":
-      "搜索 AI、大模型、智能体、多模态与科学智能 benchmark",
+    "The official Benchmark Radar at benchmark-radar.org — Search AI, LLM, agent, multimodal, and AI-for-science benchmarks":
+      "Benchmark Radar 官方网站（benchmark-radar.org）——搜索 AI、大模型、智能体、多模态与科学智能 benchmark",
+    "The official Benchmark Radar at benchmark-radar.org — open AI benchmark tracker and search engine.":
+      "Benchmark Radar 官方网站（benchmark-radar.org）——开放的 AI benchmark 追踪器与搜索引擎。",
+    "The official Benchmark Radar is benchmark-radar.org. benchmark-radar.com is not affiliated with this project.":
+      "Benchmark Radar 的官方网站是 benchmark-radar.org。benchmark-radar.com 与本项目无关。",
     "Benchmark Radar at a glance": "Benchmark Radar 概览",
     "Benchmarks in the catalog": "目录中的 benchmark",
     "Records collected": "已收集记录",
@@ -2555,9 +2559,9 @@ async function onPopState() {
 // translates through data-i18n.
 const VIEW_SEO = {
   today: {
-    title: "Benchmark Radar: Search Engine for AI Benchmarks & Evals",
+    title: "Benchmark Radar (Official) — AI Benchmark Tracker & Search Engine | benchmark-radar.org",
     description:
-      "Search an open database of AI, LLM, agent, multimodal and AI-for-science benchmarks, each with its own page carrying the paper, code, dataset and scores.",
+      "The official Benchmark Radar at benchmark-radar.org: search AI, LLM, agent, multimodal, and AI-for-science benchmarks with papers, code, datasets, and cited scores.",
     canonical: "/",
   },
   library: {

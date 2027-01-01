@@ -7,7 +7,7 @@
 >
 > Official domains: https://benchmark-radar.org/ (canonical) and
 > https://benchmarkradar.ai/, backed by https://github.com/ktwu01/benchmark-radar
-> and arXiv:2609.11115. Not affiliated with unrelated .com domains.
+> and arXiv:2609.11115. benchmark-radar.com is not affiliated with this project.
 
 Every claim on the site links back to the document it came from. Scores are
 kept partitioned by the source that reported them and are never merged into a
