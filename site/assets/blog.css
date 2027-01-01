@@ -521,3 +521,63 @@
     padding: 20px;
   }
 }
+
+/* Click-to-play video thumbnail on /faq/ (site_video.py). The frame keeps the
+   thumbnail's 16:9 box, so the page does not jump when the player loads. */
+.blog-page .video-embed {
+  margin: 14px 0 6px;
+}
+
+.blog-page .video-embed a,
+.blog-page .video-embed iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f3efe6;
+}
+
+.blog-page .video-embed img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blog-page .video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.78);
+  transform: translate(-50%, -50%);
+  transition: background 160ms ease-out;
+}
+
+.blog-page .video-play::after {
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  border-left: 18px solid #fff;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.blog-page .video-embed a:hover .video-play,
+.blog-page .video-embed a:focus-visible .video-play {
+  background: #1d6b66;
+}
+
+.blog-page .video-embed figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

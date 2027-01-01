@@ -120,3 +120,31 @@ def test_the_footer_and_the_about_directory_link_to_the_faq(tmp_path: Path):
     site = _site(tmp_path)
     write_about(site)
     assert 'href="/faq/"' in (site / "about" / "index.html").read_text(encoding="utf-8")
+
+
+def test_the_cli_walkthrough_sits_under_the_find_benchmarks_answer(faq: str):
+    from benchmark_radar.site_video import CLI_TUTORIAL
+
+    for language, question in (
+        ("en", "How do I find benchmarks for a research direction?"),
+        ("zh", "我想找某个研究方向的 benchmark"),
+    ):
+        section = re.search(
+            rf"<section><h2>{re.escape(question)}</h2>(.*?)</section>", _block(faq, language), re.S
+        )
+        assert section, question
+        assert f'data-youtube-id="{CLI_TUTORIAL.youtube_id}"' in section.group(1)
+        assert f'<img src="{CLI_TUTORIAL.thumbnail}"' in section.group(1)
+    # The player is not on the page until a click: no iframe, nothing fetched from YouTube.
+    assert "<iframe" not in faq
+    assert faq.count('class="video-embed"') == 2
+    assert Path("site", CLI_TUTORIAL.thumbnail.lstrip("/")).is_file()
+
+
+def test_the_walkthrough_ships_as_video_structured_data(faq: str):
+    video = _schema(faq, "VideoObject")
+    assert video["contentUrl"] == "https://www.youtube.com/watch?v=yKLfTTwv-CU"
+    assert video["thumbnailUrl"] == f"{SITE_URL}/assets/video/cli-tutorial.jpg"
+    assert video["uploadDate"] == "2026-12-31"
+    assert video["inLanguage"] == "zh-Hans"
+    assert video["creator"] == {"@type": "Person", "name": "Junjie Zhou"}
