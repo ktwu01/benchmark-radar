@@ -29,7 +29,7 @@ from urllib.parse import urlsplit
 
 from .blog_shell import SiteChrome, chrome_i18n_table, extract_site_chrome, render_page
 from .feed import SITE_URL
-from .media import MEDIA_CONTACT, MEDIA_COVERAGE
+from .media import MEDIA_CONTACT, MEDIA_COVERAGE, MEDIA_PUBLIC_VIEWS
 from .site_seo import PUBLICATIONS_PATH
 from .site_shell import breadcrumb_schema, esc, organization_reference, website_reference
 
@@ -388,9 +388,11 @@ MEDIA_DESCRIPTION = (
 
 def media_body() -> str:
     contact = f'<a href="mailto:{esc(MEDIA_CONTACT)}">{esc(MEDIA_CONTACT)}</a>'
+    count = len(MEDIA_COVERAGE)
     return f"""<header class="blog-hero">
   <h1>{esc(MEDIA_TITLE)}</h1>
-  <p class="blog-lede">Articles, paper summaries, and community posts about Benchmark Radar.
+  <p class="blog-lede"><strong>{count}+</strong> articles, paper summaries, and community posts
+  about Benchmark Radar, with <strong>{esc(MEDIA_PUBLIC_VIEWS)}</strong> public post views.
   For press and media inquiries, contact {contact}.</p>
 </header>
 <div class="blog-prose">
