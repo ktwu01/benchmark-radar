@@ -289,3 +289,43 @@ def test_benchmark_without_a_long_series_links_to_no_saturation_page(tmp_path):
     _, site = _build(tmp_path, shard)
     benchmark = (site / "benchmarks" / "quiet-bench" / "index.html").read_text()
     assert 'href="/saturation/quiet-bench/"' not in benchmark
+
+
+def test_values_are_shown_as_reported_not_rescaled(tmp_path):
+    """A source on a 0-1 scale that the site would display x100 still shows
+    its own numbers: 0.08 stays 0.08, in the facts, the table and the snippet."""
+    source = _source("a_source", [0.08, 0.2, 0.3, 0.35, 0.4], direction="lower_is_better")
+    source["series"]["score_summary"]["display_multiplier"] = 100
+    source["series"]["declared_max"] = 1.0
+    shard = _shard("scaled-bench", "Scaled", {"a_source": source})
+    _, site = _build(tmp_path, shard)
+    html = (site / "saturation" / "scaled-bench" / "index.html").read_text()
+
+    facts = dict(re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", html))
+    # The extreme value and the stated ceiling, and each table row's score.
+    shown = [value.split()[0] for key, value in facts.items() if "value" in key or "ceiling" in key]
+    shown += re.findall(r"<tr><td>[^<]*</td><td>[^<]*</td><td>([^<]*)</td>", html)
+    assert len(shown) > 2 and all(float(value) <= 1 for value in shown)
+    description = re.search(r'name="description" content="([^"]*)"', html).group(1)
+    assert "0.08" in description
+
+
+def test_study_index_is_found_on_an_unscored_member_of_the_group(tmp_path):
+    primary = _shard(
+        "indexed-bench",
+        "Indexed",
+        {"a_source": _source("a_source", ENOUGH)},
+        siblings=[{"slug": "indexed-bench-2", "relation": "equivalent"}],
+    )
+    primary["record"]["artifacts"] = {"paper": "https://arxiv.org/abs/2401.00003"}
+    study = _shard(
+        "indexed-bench-2",
+        "Indexed",
+        {},
+        siblings=[{"slug": "indexed-bench", "relation": "equivalent"}],
+    )
+    study["record"]["source_metadata"] = {"benchmark_saturation": {"saturation_index": "0.9123"}}
+    _, site = _build(tmp_path, primary, study)
+
+    (only,) = [path.name for path in (site / "saturation").iterdir() if path.is_dir()]
+    assert "0.9123" in (site / "saturation" / only / "index.html").read_text()

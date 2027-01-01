@@ -1374,12 +1374,13 @@ def saturation_groups(
     return groups
 
 
-def _shown(value: Any, multiplier: Any) -> str | None:
-    """A series value on the scale the source displays it, without noise digits."""
+def _shown(value: Any) -> str | None:
+    """A value as the source reported it, without float noise digits. Values are
+    never rescaled here: a Brier score of 0.08 stays 0.08, not 8 (Codex on
+    #1917), so the page, its description and the source agree."""
     if isinstance(value, bool) or not isinstance(value, int | float):
         return None
-    scale = multiplier if isinstance(multiplier, int | float) and multiplier else 1
-    return f"{round(value * scale, 4):g}"
+    return f"{round(value, 6):g}"
 
 
 # What a row's date is the date of (`date_precision` in the shards). Only the
@@ -1409,13 +1410,12 @@ def _reference_row(rows: list[dict], reference: dict[str, Any]) -> dict[str, Any
 def _saturation_block(source: str, series: dict[str, Any], rows: list[dict]) -> tuple[str, str]:
     """One source's block, and a short phrase about its extreme for the snippet."""
     summary = series.get("score_summary") or {}
-    multiplier = summary.get("display_multiplier")
     lower = series.get("direction") == "lower_is_better"
     reference = (
         summary.get("minimum_source_reference") if lower else summary.get("source_reference")
     ) or {}
     raw_best = summary.get("raw_min") if lower else summary.get("raw_max")
-    best = _shown(raw_best, multiplier)
+    best = _shown(raw_best)
     row = _reference_row(rows, reference)
     facts: list[tuple[str, str]] = [
         ("Scores on record", str(summary.get("numeric_count"))),
@@ -1439,12 +1439,10 @@ def _saturation_block(source: str, series: dict[str, Any], rows: list[dict]) -> 
         )
     ceiling = None
     if not lower and not series.get("max_score_contradicted"):
-        ceiling = _shown(series.get("declared_max"), multiplier)
+        ceiling = _shown(series.get("declared_max"))
         if ceiling is not None:
             facts.append(("Stated ceiling", ceiling))
-            gap = (
-                _shown(series["declared_max"] - raw_best, multiplier) if best is not None else None
-            )
+            gap = _shown(series["declared_max"] - raw_best) if best is not None else None
             if gap is not None:
                 facts.append(("Headroom left", gap))
     for kinds, first_label, latest_label in (
@@ -1477,7 +1475,7 @@ def _saturation_block(source: str, series: dict[str, Any], rows: list[dict]) -> 
         "<th>Organization</th><th>Score</th><th>Date</th></tr></thead><tbody>"
         + "".join(
             f"<tr><td>{_cell(item.get('model_name'))}</td><td>{_cell(item.get('organization'))}</td>"
-            f"<td>{_cell(_shown(item['value'], multiplier))}</td>"
+            f"<td>{_cell(_shown(item['value']))}</td>"
             f"<td>{_cell(_dated(item))}</td></tr>"
             for item in leaders
         )
@@ -1551,7 +1549,12 @@ def _saturation_page_html(
     members: list[tuple[str, dict[str, Any]]],
     header: str = "",
     footer: str = "",
+    group: list[tuple[str, dict[str, Any]]] | None = None,
 ) -> str:
+    """`members` are the group's scored pages, for the score blocks and the
+    history link. `group` is every page of the group, scored or not, so facts a
+    record holds without scores (the Benchmark Saturation study's index) are
+    still found (Codex on #1917)."""
     record = shard.get("record") or {}
     name = _text(record, "name") or slug
     phrase = _benchmark_phrase(name)
@@ -1589,7 +1592,8 @@ def _saturation_page_html(
         (
             fact
             for fact in (
-                _saturation_index_fact(m.get("record") or {}) for _, m in [(slug, shard), *members]
+                _saturation_index_fact(m.get("record") or {})
+                for _, m in [(slug, shard), *(group or members)]
             )
             if fact
         ),
@@ -1671,10 +1675,18 @@ def write_saturation_pages(
             shutil.rmtree(child)
     shards = dict(loaded)
     groups = saturation_groups(loaded, primary_by_slug)
+    whole: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for slug, shard in loaded:
+        primary = primary_by_slug.get(slug, slug)
+        if primary in groups:
+            whole.setdefault(primary, []).append((slug, shard))
     for primary in sorted(groups):
+        group = sorted(whole[primary], key=lambda item: (item[0] != primary, item[0]))
         (out / primary).mkdir(parents=True)
         (out / primary / "index.html").write_text(
-            _saturation_page_html(primary, shards[primary], groups[primary], header, footer),
+            _saturation_page_html(
+                primary, shards[primary], groups[primary], header, footer, group=group
+            ),
             encoding="utf-8",
         )
     return len(groups)
