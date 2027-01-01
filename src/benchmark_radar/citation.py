@@ -22,15 +22,20 @@ TITLE = "Benchmark Radar: A living database and search engine for AI benchmarks 
 TITLE_ARXIV = (
     "Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation"
 )
+# APA 7 lists the first 19 authors, an ellipsis, then the last once a work has 21 or more.
 AUTHORS_APA = (
     "Wu, K., Zhang, W., Zhou, J., Han, P., Bao, Q., Shang, E., Wang, J., Wang, J., Xu, W., "
-    "Lu, S., Li, Y., Mizrahi Celekli, R., Ravshanov, L., Bian, Y., Han, X., & Shi, L."
+    "Lu, S., Li, Y., Mizrahi Celekli, R., Ravshanov, L., Bian, Y., Han, X., Khan, F., "
+    "Yang, X., Xu, J., Wu, C., ... Yang, L."
 )
 AUTHORS_BIBTEX = (
     "Koutian Wu and Wenjun Zhang and Junjie Zhou and Pengqian Han and Qiming Bao and "
-    "Ergan Shang and Jiayu Wang and Junkai Wang and Wanghan Xu and "
-    "Songyuanyi Lu and Yixuan Li and Rudy {Mizrahi Celekli} and "
-    "Lazizbek Ravshanov and Yaoliang Bian and Xudong Han and Lin Shi"
+    "Ergan Shang and Jiayu Wang and Junkai Wang and Wanghan Xu and Songyuanyi Lu and "
+    "Yixuan Li and Rudy {Mizrahi Celekli} and Lazizbek Ravshanov and Yaoliang Bian and "
+    "Xudong Han and Faizan Khan and Xinmei Yang and Jiajun Xu and Chenwei Wu and "
+    "Yixiong Chen and Jiaru Zou and Xichong Zhang and Yuan Gao and Pinxin Liu and "
+    "Jianshu Zhang and Zhiheng Lyu and Shentao Yang and Xiyuan Yang and Zundong Wu and "
+    "Tongxu Luo and Qi Jiang and Zongzheng Zhang and Lin Shi and Yingcheng Wu and Ling Yang"
 )
 BIBTEX_KEY = "wu2026benchmarkradarlivingdatabase"
 ARXIV_ID = "2609.11115"
