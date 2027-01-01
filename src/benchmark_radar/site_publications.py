@@ -27,8 +27,8 @@ from .site_shell import breadcrumb_schema, esc, organization_reference, website_
 PUBLICATIONS_TITLE = "Publications · Benchmark Radar"
 PUBLICATIONS_DESCRIPTION = (
     "Papers and open monograph from Benchmark Radar: the living AI benchmark database, "
-    "the 13-level Benchmarks' First Exam taxonomy, and Understanding AI Benchmarks, "
-    "with primary links and one-click BibTeX and APA citations."
+    "Benchmarks' First Exam, Big Bench Theory, and Understanding AI Benchmarks, "
+    "with BibTeX and APA citations."
 )
 PUBLICATIONS_LEDE = (
     "Papers and open monograph from Benchmark Radar, with primary links and "
@@ -123,6 +123,29 @@ BOOK_BIBTEX = "\n".join(
     )
 )
 
+BBT_URL = "https://bigbenchtheory.com/"
+BBT_PAPER_URL = "https://www.alphaxiv.org/abs/2612.big-bench-theory"
+BBT_APA = (
+    "Wu, K., Liu, W., Xu, J., Zhang, X., Yang, X., & Li, X. (2026). "
+    "Big Bench Theory: An empirical audit of AI benchmarks, Goodhart inversion, "
+    f"and what replaces them. {BBT_URL}"
+)
+BBT_BIBTEX = "\n".join(
+    (
+        "@misc{wu2026bigbenchtheory,",
+        "  title  = {Big Bench Theory: An Empirical Audit of AI Benchmarks, "
+        "Goodhart Inversion, and What Replaces Them},",
+        "  author = {Wu, Koutian and Liu, Weihao and Xu, Jiajun and Zhang, Xuan "
+        "and Yang, Xinmei and Li, Xinye},",
+        "  year   = {2026},",
+        "  month  = dec,",
+        "  note   = {alphaXiv preprint, https://www.alphaxiv.org/abs/2612.big-bench-theory; "
+        "project page at https://bigbenchtheory.com},",
+        "  url    = {https://bigbenchtheory.com}",
+        "}",
+    )
+)
+
 
 class Publication(NamedTuple):
     slug: str
@@ -194,6 +217,33 @@ PUBLICATIONS: tuple[Publication, ...] = (
         ),
         bibtex=BFE_BIBTEX,
         apa=BFE_APA,
+    ),
+    Publication(
+        slug="big-bench-theory-2026",
+        venue="Preprint · alphaXiv · December 2026",
+        title=(
+            "Big Bench Theory: An Empirical Audit of AI Benchmarks, Goodhart Inversion, "
+            "and What Replaces Them"
+        ),
+        authors="Koutian Wu, Weihao Liu, Jiajun Xu, Xuan Zhang, Xinmei Yang, and Xinye Li",
+        note=(
+            "Empirical audit across 43,264 Benchmark Radar discovery artifacts, 4,146 catalog "
+            "records, and 1,335 GitHub repositories examining benchmark lifecycle survival, "
+            "protocol singleton drift, Goodhart inversion, and post-benchmark evaluation design."
+        ),
+        href=BBT_URL,
+        image="/assets/publications/big-bench-theory-2026.jpg",
+        image_alt=(
+            "First page of Big Bench Theory: An Empirical Audit of AI Benchmarks, "
+            "Goodhart Inversion, and What Replaces Them"
+        ),
+        links=(
+            ("Interactive site", BBT_URL),
+            ("Paper (alphaXiv)", BBT_PAPER_URL),
+            ("Code", "https://github.com/ktwu01/big-bench-theory-website"),
+        ),
+        bibtex=BBT_BIBTEX,
+        apa=BBT_APA,
     ),
     Publication(
         slug="understanding-ai-benchmarks-2026",
