@@ -144421,5 +144421,158 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 0
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [
+          "Chung-Ang University",
+          "KAIST"
+        ],
+        "authors": [
+          "Yeseul E. Chang",
+          "Woosang Lim",
+          "Jaewoo Lee"
+        ],
+        "blurb": "The newly released AuthActBench tests whether a vision-language model agent combines visual uncertainty with authorization.",
+        "blurb_zh": "新发布的 AuthActBench 测试视觉语言模型智能体能否将视觉不确定性与授权结合起来。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2027-01-01T05:36:42+00:00",
+        "source": "DataCite",
+        "title": "Can an Embodied Agent Act Now? AuthActBench: A Diagnostic Benchmark for Authorization-Aware Action under Visual Uncertainty",
+        "url": "https://doi.org/10.48550/arxiv.2612.49213"
+      },
+      {
+        "affiliations": [
+          "Gradient Network"
+        ],
+        "authors": [
+          "Dingjie Song",
+          "Lehigh University)",
+          "Yaoyao Qian",
+          "Lichao Sun",
+          "Tianyu Shi",
+          "Eric Yang"
+        ],
+        "blurb": "The newly released Verifier² audits the graders used by agent benchmarks by inspecting task statements, tests, reference solutions, and agent runs.",
+        "blurb_zh": "新发布的 Verifier² 通过检查任务陈述、测试、参考解答和智能体运行记录，审计智能体基准所使用的评分器。",
+        "categories": [
+          "benchmark",
+          "agentic"
+        ],
+        "published_at": "2027-01-01T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks",
+        "url": "https://arxiv.org/abs/2612.50941"
+      },
+      {
+        "affiliations": [
+          "Tsinghua University"
+        ],
+        "authors": [
+          "Zheng Jiang",
+          "Fang Niu",
+          "Deyao Hong",
+          "Yong Yan",
+          "Houde Qian",
+          "Bo Peng",
+          "Huan-ang Gao",
+          "Lifeng Sun"
+        ],
+        "blurb": "The newly released PersonalOSWorld evaluates persistent personal agents across 102 tasks that unfold over four to eight sessions.",
+        "blurb_zh": "新发布的 PersonalOSWorld 在 102 项任务中评估持久化个人智能体，这些任务会跨越四到八次会话逐步展开。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2027-01-01T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments",
+        "url": "https://arxiv.org/abs/2612.51073"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Yiru Dong",
+          "ChengLin Dai",
+          "Jihuan Shang",
+          "Leijun Zhou",
+          "Yanke Yu",
+          "Zhihao Liu",
+          "Qu Xiang",
+          "Xuejun Wu",
+          "Buyue Qian",
+          "Xi Chen",
+          "Yaowei Zheng",
+          "Junhao Hu"
+        ],
+        "blurb": "The newly released FlemingBench measures “ExDiscovery,” meaning useful scientific findings made beyond the assigned task.",
+        "blurb_zh": "新发布的 FlemingBench 衡量“ExDiscovery”，即超出指定任务范围所取得的有用科学发现。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2027-01-01T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "FlemingBench: How Many Scientific Discoveries Are Our AI Agents Missing?",
+        "url": "https://arxiv.org/abs/2612.50532"
+      },
+      {
+        "affiliations": [
+          "Wearton"
+        ],
+        "authors": [
+          "Nina Wearton"
+        ],
+        "blurb": "The newly released WeatherWearBench turns clothing advice into 765 structured tasks graded entirely by code.",
+        "blurb_zh": "新发布的 WeatherWearBench 将穿衣建议转化为 765 项完全由代码评分的结构化任务。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2027-01-01T10:42:55+00:00",
+        "source": "DataCite",
+        "title": "WeatherWearBench: a benchmark dataset for clothing advice from hourly forecasts, outdoor plans and comfort feedback",
+        "url": "https://doi.org/10.5281/zenodo.25864578"
+      },
+      {
+        "affiliations": [
+          "Khoury College of Computer Sciences, Northeastern University, Boston, MA, USA",
+          "Huazhong University of Science and Technology, Wuhan, China"
+        ],
+        "authors": [
+          "Xinyi Liu",
+          "Ziqin Xu",
+          "Jiaguo Feng",
+          "David A. Smith"
+        ],
+        "blurb": "The newly released Codebook for Benchmark Lineage documents how one benchmark is derived from another.",
+        "blurb_zh": "新发布的 Codebook for Benchmark Lineage 记录一个基准如何从另一个基准派生而来。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "agentic"
+        ],
+        "published_at": "2027-01-01T05:00:00+00:00",
+        "source": "arXiv",
+        "title": "A Codebook for Benchmark Lineage: Coding What Changes When a Benchmark Is Built from Another",
+        "url": "https://arxiv.org/abs/2612.50530"
+      }
+    ],
+    "date": "2027-01-01",
+    "schema_version": 1,
+    "top": [
+      "https://doi.org/10.48550/arxiv.2612.49213",
+      "https://arxiv.org/abs/2612.50941",
+      "https://arxiv.org/abs/2612.51073"
+    ]
+  },
   "since": "2026-12-30T13:17:56.402142+00:00"
 }
