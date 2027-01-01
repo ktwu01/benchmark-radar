@@ -18,6 +18,7 @@ from .site_shell import esc
 class Video(NamedTuple):
     youtube_id: str
     title: str
+    creator: str
     description: str
     upload_date: str  # ISO date, as YouTube shows it
     duration: str  # ISO 8601, e.g. PT1M57S
@@ -33,8 +34,10 @@ class Video(NamedTuple):
 CLI_TUTORIAL = Video(
     youtube_id="yKLfTTwv-CU",
     title="Benchmark Radar CLI 使用教程：让 AI 为研究思路找到可验证的 benchmark",
+    creator="Junjie Zhou",
     description=(
-        "A two-minute walkthrough in Chinese, with Chinese subtitles: paste the blog post "
+        "A two-minute walkthrough by Junjie Zhou, in Chinese with Chinese and English subtitles: "
+        "paste the blog post "
         "Beating Neural Nets with Code into an agent with the Benchmark Radar skill and ask "
         "for AI4Science benchmarks that can test its idea."
     ),
@@ -71,6 +74,7 @@ def video_schema(video: Video) -> dict[str, Any]:
         "uploadDate": video.upload_date,
         "duration": video.duration,
         "inLanguage": video.language,
+        "creator": {"@type": "Person", "name": video.creator},
         "contentUrl": video.watch_url,
         "embedUrl": f"https://www.youtube-nocookie.com/embed/{video.youtube_id}",
     }

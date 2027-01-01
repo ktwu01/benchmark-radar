@@ -147,3 +147,4 @@ def test_the_walkthrough_ships_as_video_structured_data(faq: str):
     assert video["thumbnailUrl"] == f"{SITE_URL}/assets/video/cli-tutorial.jpg"
     assert video["uploadDate"] == "2026-12-31"
     assert video["inLanguage"] == "zh-Hans"
+    assert video["creator"] == {"@type": "Person", "name": "Junjie Zhou"}

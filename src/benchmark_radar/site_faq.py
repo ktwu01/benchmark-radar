@@ -54,10 +54,13 @@ FIND_QUESTION_ZH = "我想找某个研究方向的 benchmark"
 VIDEOS = {
     FIND_QUESTION: video_embed(
         CLI_TUTORIAL,
-        "Watch: the CLI finds AI4Science benchmarks for a blog post (2 min, in Chinese)",
+        "Watch: the CLI finds AI4Science benchmarks for a blog post. By Junjie Zhou, "
+        "2 min, in Chinese with English subtitles.",
     ),
     FIND_QUESTION_ZH: video_embed(
-        CLI_TUTORIAL, "视频：用命令行工具为一篇博客找到 AI4Science 方向的 benchmark（2 分钟）"
+        CLI_TUTORIAL,
+        "视频：用命令行工具为一篇博客找到 AI4Science 方向的 benchmark。"
+        "周君杰制作，2 分钟，中英文字幕。",
     ),
 }
 

@@ -354,7 +354,10 @@ function initVideoEmbeds() {
       event.preventDefault();
       const frame = document.createElement("iframe");
       const id = encodeURIComponent(link.dataset.youtubeId);
-      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&cc_load_policy=1&rel=0`;
+      // Captions follow the language block the reader is in: English under /faq/ English.
+      const zh = link.closest("[data-lang-content]")?.dataset.langContent === "zh";
+      const captions = zh ? "zh-Hans" : "en";
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&cc_load_policy=1&cc_lang_pref=${captions}&rel=0`;
       frame.title = link.getAttribute("aria-label") || "Video";
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;

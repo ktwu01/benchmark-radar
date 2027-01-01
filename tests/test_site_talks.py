@@ -103,3 +103,4 @@ def test_the_cli_walkthrough_card_comes_first_and_points_at_the_video(talks: str
     assert f'<img src="{CLI_TUTORIAL.thumbnail}"' in first
     assert first.count(f'href="{CLI_TUTORIAL.watch_url}" rel="noopener"') == 3
     assert "/talks/cli-tutorial-2026/" not in talks
+    assert "Junjie Zhou (周君杰)" in first

@@ -56,9 +56,9 @@ TALKS: tuple[Talk, ...] = (
         venue="Video walkthrough · in Chinese",
         title="Benchmark Radar CLI: finding benchmarks to test a research idea",
         summary=(
-            "Paste the blog post Beating Neural Nets with Code into an agent with the "
-            "Benchmark Radar skill, ask for AI4Science benchmarks that can test its idea, "
-            "and get a checked list. Chinese subtitles."
+            "Junjie Zhou (周君杰). Paste the blog post Beating Neural Nets with Code into an "
+            "agent with the Benchmark Radar skill, ask for AI4Science benchmarks that can test "
+            "its idea, and get a checked list. Chinese and English subtitles."
         ),
         when=f"December 31, 2026 · {CLI_TUTORIAL.minutes} minutes",
         image_alt="Title card: Benchmark Radar, 为你的研究假设，找到真正可验证的基准",
