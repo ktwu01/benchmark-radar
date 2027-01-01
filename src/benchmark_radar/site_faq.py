@@ -26,6 +26,7 @@ from .feed import SITE_URL
 from .media import MEDIA_CONTACT
 from .site_about import _USED_BY, CITE_PATH, _write_page
 from .site_shell import breadcrumb_schema, esc, organization_reference, website_reference
+from .site_video import CLI_TUTORIAL, video_embed, video_schema
 
 FAQ_PATH = "/faq/"
 FAQ_TITLE = "Benchmark Radar FAQ"
@@ -37,6 +38,7 @@ FAQ_DESCRIPTION = (
 )
 REPO_URL = "https://github.com/ktwu01/benchmark-radar"
 SUBMIT_URL = f"{REPO_URL}/issues/new?template=submit-benchmark.yml"
+COAUTHORS_URL = "https://benchmarkcoauthors.com/"
 BFE_PAPER = (
     "Benchmarks' First Exam: 13 Levels of AI Benchmarks",
     "https://arxiv.org/abs/2612.02337",
@@ -45,6 +47,22 @@ RADAR_PAPER = (
     "Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation",
     "https://arxiv.org/abs/2609.11115",
 )
+# The CLI walkthrough runs exactly this question's task, so it sits under it
+# in both languages instead of in a block of its own.
+FIND_QUESTION = "How do I find benchmarks for a research direction?"
+FIND_QUESTION_ZH = "我想找某个研究方向的 benchmark"
+VIDEOS = {
+    FIND_QUESTION: video_embed(
+        CLI_TUTORIAL,
+        "Watch: the CLI finds AI4Science benchmarks for a blog post. By Junjie Zhou, "
+        "2 min, in Chinese with English subtitles.",
+    ),
+    FIND_QUESTION_ZH: video_embed(
+        CLI_TUTORIAL,
+        "视频：用命令行工具为一篇博客找到 AI4Science 方向的 benchmark。"
+        "周君杰制作，2 分钟，中英文字幕。",
+    ),
+}
 
 
 def _link(href: str, text: str) -> str:
@@ -79,13 +97,13 @@ def _questions(records: int | None, days: int | None) -> list[tuple[str, str, st
             "It writes a cited LaTeX section and the BibTeX entries your manuscript is missing.",
         ),
         (
-            "How do I find benchmarks for a research direction?",
+            FIND_QUESTION,
             f"Browse the {_link('/library/', 'Library')} by direction, or use the "
             f"{_link('/cli/', 'command-line tool')}: <code>search</code> ranks matching "
             "benchmarks, and <code>watch run --direction</code> follows one direction.",
             "Browse the Library (/library/) by direction, or use the command-line tool "
             "(/cli/): search ranks matching benchmarks, and watch run --direction follows "
-            "one direction.",
+            "one direction. Video walkthrough (in Chinese): " + CLI_TUTORIAL.watch_url,
         ),
         (
             "How do I cite Benchmark Radar?",
@@ -103,10 +121,15 @@ def _questions(records: int | None, days: int | None) -> list[tuple[str, str, st
         ),
         (
             "Can I promote my project here?",
-            "Open-source benchmarks and evaluation tools can be submitted with the same "
-            f"form. For anything else, write to {_link(mail, MEDIA_CONTACT)}.",
-            "Open-source benchmarks and evaluation tools can be submitted with the same "
-            f"form. For anything else, write to {MEDIA_CONTACT}.",
+            f"Yes. {_link(COAUTHORS_URL, 'Benchmark Coauthors')} is our platform for "
+            "promoting benchmark projects: list yours there to find coauthors, task "
+            "authors, and reviewers. Open-source benchmarks and evaluation tools can also "
+            f"be submitted with the form above. For anything else, write to "
+            f"{_link(mail, MEDIA_CONTACT)}.",
+            f"Yes. Benchmark Coauthors ({COAUTHORS_URL}) is our platform for promoting "
+            "benchmark projects: list yours there to find coauthors, task authors, and "
+            "reviewers. Open-source benchmarks and evaluation tools can also be submitted "
+            f"with the form above. For anything else, write to {MEDIA_CONTACT}.",
         ),
         ("Who uses Benchmark Radar?", esc(_USED_BY), _USED_BY),
         (
@@ -153,6 +176,16 @@ def _questions(records: int | None, days: int | None) -> list[tuple[str, str, st
             "resale, bulk redistribution, and automated scraping require a written license "
             f"from Koutian Wu ({MEDIA_CONTACT}).",
         ),
+        (
+            "What is the official Benchmark Radar website?",
+            "The official Benchmark Radar is "
+            f"{_link(f'{SITE_URL}/', 'benchmark-radar.org')} "
+            f"(with {_link('https://benchmarkradar.ai/', 'BenchmarkRadar.ai')} as an "
+            "official domain). benchmark-radar.com is not affiliated with this project.",
+            "The official Benchmark Radar is benchmark-radar.org "
+            "(with BenchmarkRadar.ai as an official domain). "
+            "benchmark-radar.com is not affiliated with this project.",
+        ),
     ]
     # An answer with no markup is its own plain text.
     return [(q, html, text or html) for q, html, text in items]
@@ -191,7 +224,7 @@ def _questions_zh(records: int | None, days: int | None) -> list[tuple[str, str,
             "它会生成带引用的 LaTeX 章节，并补上稿件缺少的 BibTeX 条目。",
         ),
         (
-            "我想找某个研究方向的 benchmark",
+            FIND_QUESTION_ZH,
             f"在{_link('/library/', 'Library')}按方向浏览，或使用{_link('/cli/', '命令行工具')}："
             "<code>search</code> 对匹配的 benchmark 排序，"
             "<code>watch run --direction</code> 持续跟踪一个方向。",
@@ -213,9 +246,13 @@ def _questions_zh(records: int | None, days: int | None) -> list[tuple[str, str,
         ),
         (
             "我想宣传我的项目",
-            "开源的 benchmark 和评测工具可以用同一个表单提交。其他项目请发邮件至 "
+            f"我们有一个专门的平台 {_link(COAUTHORS_URL, 'Benchmark Coauthors')}，"
+            "你可以在这里提交你的 benchmark 项目，招募合著者、任务作者和审稿人。"
+            "开源的 benchmark 和评测工具也可以用上面的表单提交。其他项目请发邮件至 "
             f"{_link(mail, MEDIA_CONTACT)}。",
-            "开源的 benchmark 和评测工具可以用同一个表单提交。"
+            f"我们有一个专门的平台 Benchmark Coauthors（{COAUTHORS_URL}），"
+            "你可以在这里提交你的 benchmark 项目，招募合著者、任务作者和审稿人。"
+            "开源的 benchmark 和评测工具也可以用上面的表单提交。"
             f"其他项目请发邮件至 {MEDIA_CONTACT}。",
         ),
         ("谁在使用 Benchmark Radar？", esc(_USED_BY_ZH), _USED_BY_ZH),
@@ -251,6 +288,14 @@ def _questions_zh(records: int | None, days: int | None) -> list[tuple[str, str,
             "非商业学术与个人使用在规范引用前提下免费；商业使用、转售、批量再分发与自动抓取"
             f"须获得 Koutian Wu 的书面授权（{MEDIA_CONTACT}）。",
         ),
+        (
+            "Benchmark Radar 的官方网站是什么？",
+            f"Benchmark Radar 的官方网站是 {_link(f'{SITE_URL}/', 'benchmark-radar.org')}"
+            f"（{_link('https://benchmarkradar.ai/', 'BenchmarkRadar.ai')} 同为官方域名）。"
+            "benchmark-radar.com 与本项目无关。",
+            "Benchmark Radar 的官方网站是 benchmark-radar.org"
+            "（BenchmarkRadar.ai 同为官方域名）。benchmark-radar.com 与本项目无关。",
+        ),
     ]
     return [(q, html, text or html) for q, html, text in items]
 
@@ -268,7 +313,7 @@ def _language_block(
     tag = "h2" if zh else "h1"
     lang = ' lang="zh-Hans"' if zh else ""
     entries = "".join(
-        f"<section><h2>{esc(question)}</h2><p>{answer}</p></section>"
+        f"<section><h2>{esc(question)}</h2><p>{answer}</p>{VIDEOS.get(question, '')}</section>"
         for question, answer, _ in questions
     )
     return f"""<div data-lang-content="{language}"{lang}{" hidden" if zh else ""}>
@@ -327,6 +372,7 @@ def faq_page(
         chrome_i18n=chrome_i18n,
         schemas=(
             faq,
+            video_schema(CLI_TUTORIAL),
             breadcrumb_schema(
                 ("Benchmark Radar", f"{SITE_URL}/"),
                 ("FAQ", canonical),

@@ -438,3 +438,8 @@ def test_the_committed_file_credits_the_amharic_space_to_its_creator():
         apply_author_corrections(sighting)
         assert sighting["authors"] == ["Abdulkerim Mussa Ahmed"]
         assert sighting["authors_corrected"] is True
+        # #1890: links to the creator's two profiles.
+        assert [link["url"] for link in sighting["author_links"]] == [
+            "https://huggingface.co/abdulkerim-nlp",
+            "https://github.com/abdulkerim27",
+        ]

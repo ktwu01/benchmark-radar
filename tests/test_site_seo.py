@@ -180,6 +180,30 @@ def test_homepage_links_the_project_to_its_paper_and_not_to_the_founders_profile
     assert not {founder["url"], *founder["sameAs"]} & set(organization["sameAs"])
 
 
+def test_homepage_metadata_and_schema_identify_official_org_domain():
+    """The homepage head, JSON-LD, and footer identify benchmark-radar.org as official (#1925)."""
+    from benchmark_radar.app_pages import load_view_seo
+
+    html = Path("site/index.html").read_text(encoding="utf-8")
+    today_seo = load_view_seo(Path("site/assets/app.js"))["today"]
+    assert "Official" in today_seo["title"]
+    assert "benchmark-radar.org" in today_seo["title"]
+    assert f"<title>{today_seo['title'].replace('&', '&amp;')}</title>" in html
+    assert f'<link rel="canonical" href="{SITE_URL}/">' in html
+    assert f'<meta property="og:url" content="{SITE_URL}/">' in html
+
+    blocks = {
+        block["@type"]: block
+        for block in (
+            json.loads(chunk.split(">", 1)[1].split("</script>", 1)[0])
+            for chunk in html.split('type="application/ld+json"')[1:]
+        )
+    }
+    assert blocks["Organization"]["url"] == f"{SITE_URL}/"
+    assert blocks["WebSite"]["url"] == f"{SITE_URL}/"
+    assert "benchmark-radar.com is not affiliated" in html
+
+
 def test_sitemap_lists_the_blog_with_a_per_brief_lastmod():
     """A brief from three weeks ago did not change when today's snapshot landed."""
     root = sitemap_tree(

@@ -723,8 +723,123 @@ h1 {
   letter-spacing: -0.015em;
 }
 
+/* The homepage tiles (#438): four counts, each a link to the view it comes
+   from. One compact row, so the first result stays on the first screen. */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-stat[hidden] {
+  display: none;
+}
+
+.home-stat:hover,
+.home-stat:focus-visible {
+  border-color: var(--muted);
+}
+
+.home-stat-value {
+  font-size: 1.6rem;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stat-label {
+  font-size: 0.9rem;
+}
+
+.home-stat-detail {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* The section jump bar (#438) shows only where the sidebar stacks under the
+   results; on a wide screen the sidebar is already beside them. One scrolling
+   row, so it never grows past a line on a phone. */
+.home-jump {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .home-jump:not([hidden]) {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .home-jump a {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    /* Touch targets (design.md, "Controls and theme"). */
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .home-jump a[hidden] {
+    display: none;
+  }
+
+  /* Arrive below the sticky masthead, not under it. */
+  #today-briefing-pane > [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  .home-jump a:hover,
+  .home-jump a:focus-visible {
+    border-color: var(--muted);
+  }
+}
+
+@media (max-width: 560px) {
+  .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .home-stat {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .home-stat-value {
+    font-size: 1.25rem;
+  }
+}
+
 #today-view {
   padding-top: clamp(0.75rem, 1vw, 1.25rem);
+}
+
+.official-site-subhead {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
 }
 
 .today-toolbar {
@@ -4634,7 +4749,8 @@ footer {
   color: var(--muted);
 }
 
-.copyright {
+.copyright,
+.official-domain-note {
   margin: 0;
   font-size: 0.72rem;
 }
@@ -6830,6 +6946,34 @@ a.library-saved-toggle:not([hidden]) {
   margin: 0 0 0 auto;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+#evaluation-filter {
+  margin-bottom: 1rem;
+}
+
+#evaluation-filter summary {
+  cursor: pointer;
+  padding-block: 0.75rem;
+  font-weight: 600;
+}
+
+#evaluation-filter > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+#evaluation-filter label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+#evaluation-filter select {
+  width: 100%;
 }
 
 .library-layout {

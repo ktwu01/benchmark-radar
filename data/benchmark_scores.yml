@@ -756,6 +756,12 @@ benchmarks:
     direction: higher_is_better
     unit: score
     max_score: 1
+  - benchmark_id: ai_intelligence_test
+    metric: boards_solved
+    direction: higher_is_better
+    unit: boards
+    min_score: 0
+    max_score: 67
   - benchmark_id: openphysics_bench
     metric: mean_points
     direction: higher_is_better
@@ -1020,6 +1026,84 @@ benchmarks:
     metric: human_normalised_average_score
     direction: higher_is_better
     unit: score
+  - benchmark_id: roborookie
+    metric: success_rate
+    direction: higher_is_better
+    unit: percent
+    min_score: 0
+    max_score: 100
+  - benchmark_id: mmbench
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: mmstar
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: realworldqa
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: cc_ocr
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: docvqa
+    metric: anls
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: infovqa
+    metric: anls
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: chartqa
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: ocrbench
+    metric: score
+    direction: higher_is_better
+    unit: points
+    min_score: 0
+    max_score: 1000
+  - benchmark_id: videommmu
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: longvideobench
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: mlvu
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: livebench
+    metric: score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: refcoco
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: countbench
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: odinw13
+    metric: mean_average_precision
+    direction: higher_is_better
+    unit: points
+    min_score: 0
+    max_score: 100
+  - benchmark_id: screenspot_pro
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: androidworld
+    metric: success
+    direction: higher_is_better
+    unit: percent
 
 results:
   - benchmark_id: harvey_lab
@@ -35993,6 +36077,66 @@ results:
     reported_at: 2026-12-18
     value: 68.3
     read_from: html_text
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort high; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "DeepSeek-V4.1-Flash-1214"
+    organization: DeepSeek
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 54
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort low; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "DeepSeek-V4.1-Flash-1214"
+    organization: DeepSeek
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 53
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort off (thinking disabled); groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "DeepSeek-V4.1-Flash-1214"
+    organization: DeepSeek
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 28
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort high; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 52
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort low; groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 53
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: ai_intelligence_test
+    instrument: ai_intelligence_test_67_boards_2026_12_28
+    protocol: "All 67 boards of the 2026-12-28 set (levels 1-4); a two-move board counts only when both moves match; author's runs via Claude Code CLI with tools and web search disabled through Ant Digital, effort off (thinking disabled); groups of one to eight boards, incomplete answers retried one board at a time or with a higher output cap, first complete answer scored"
+    model: "GLM-5.3-Flash"
+    organization: Z.ai
+    source_id: ai_intelligence_test_report_2026_12_28
+    reported_at: 2026-12-28
+    value: 33
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
 
   - benchmark_id: terminal_bench
     instrument: terminal_bench_4.1
@@ -38219,4 +38363,944 @@ results:
     source_id: ibm_nasa_prithvi_eo_1_0_100m_sen1floods11_model_card
     reported_at: 2023-08-01
     value: 86.66
+    read_from: html_text
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 68.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 51.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot + agy-cli, action mode ee_pose"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 38.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4 Max"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 16.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4-35B-A3B"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 3.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_standard_rgb
+    protocol: "Standard track (main leaderboard): 3-camera pure RGB observe(), unknown target count K >= 0 including target-free episodes, atomic ee_pose control, autonomous done(); 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 21.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 68.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 60.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness agy-cli, action mode ee_pose"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 56.7
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4 Max"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 20.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4-35B-A3B"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 23.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_3d_tools
+    protocol: "+3D Tools track: the same 60 episodes with RGB-D and pixel_to_3d depth queries; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 20.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.3 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 80.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "GPT-6.2 Astra"
+    organization: OpenAI
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 85.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness agy-cli, action mode ee_pose"
+    model: "Gemini 4 Neon"
+    organization: Google
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 75.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4 Max"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 33.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "Qwen4-35B-A3B"
+    organization: Qwen
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 28.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roborookie
+    instrument: roborookie_known_k_gt_pose
+    protocol: "Known K + GT Pose track (oracle diagnostic): the same 60 episodes with the target count and ground-truth poses given; 60 episodes (5 search tasks x 4 fixed seeds x 3 repeats); harness roborookie-nanobot, action mode ee_pose"
+    model: "DeepSeek-V4.1-Flash"
+    organization: DeepSeek
+    source_id: roborookie_leaderboard_2026_12_15
+    reported_at: 2026-12-15
+    value: 30.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+
+  # ---------------------------------------------------------------------------
+  # Qwen2.5-VL Technical Report (arXiv:2502.13923v1, Tables 3-9, html_text)
+  # ---------------------------------------------------------------------------
+  - benchmark_id: mmmu
+    instrument: mmmu
+    protocol: "Table 3, MMMU val"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 70.2
+    read_from: html_text
+  - benchmark_id: mmmu
+    instrument: mmmu
+    protocol: "Table 3, MMMU val"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 58.6
+    read_from: html_text
+  - benchmark_id: mmmu
+    instrument: mmmu
+    protocol: "Table 3, MMMU val"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 53.1
+    read_from: html_text
+  - benchmark_id: mmmu_pro
+    instrument: mmmu_pro
+    protocol: "Table 3, MMMU-Pro overall"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 51.1
+    read_from: html_text
+  - benchmark_id: mmmu_pro
+    instrument: mmmu_pro
+    protocol: "Table 3, MMMU-Pro overall"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 38.3
+    read_from: html_text
+  - benchmark_id: mmmu_pro
+    instrument: mmmu_pro
+    protocol: "Table 3, MMMU-Pro overall"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 31.56
+    read_from: html_text
+  - benchmark_id: mathvista
+    instrument: mathvista_mini
+    protocol: "Table 3, MathVista mini"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 74.8
+    read_from: html_text
+  - benchmark_id: mathvista
+    instrument: mathvista_mini
+    protocol: "Table 3, MathVista mini"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 68.2
+    read_from: html_text
+  - benchmark_id: mathvista
+    instrument: mathvista_mini
+    protocol: "Table 3, MathVista mini"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 62.3
+    read_from: html_text
+  - benchmark_id: mathvision
+    instrument: mathvision
+    protocol: "Table 3, MATH-Vision full"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 38.1
+    read_from: html_text
+  - benchmark_id: mathvision
+    instrument: mathvision
+    protocol: "Table 3, MATH-Vision full"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 25.1
+    read_from: html_text
+  - benchmark_id: mathvision
+    instrument: mathvision
+    protocol: "Table 3, MATH-Vision full"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 21.2
+    read_from: html_text
+  - benchmark_id: video_mme
+    instrument: video_mme
+    protocol: "Table 8, Video-MME w/o sub."
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 73.3
+    read_from: html_text
+  - benchmark_id: video_mme
+    instrument: video_mme
+    protocol: "Table 8, Video-MME w/o sub."
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 65.1
+    read_from: html_text
+  - benchmark_id: video_mme
+    instrument: video_mme
+    protocol: "Table 8, Video-MME w/o sub."
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 61.5
+    read_from: html_text
+  - benchmark_id: video_mme
+    instrument: video_mme
+    protocol: "Table 8, Video-MME w/ sub."
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 79.1
+    read_from: html_text
+  - benchmark_id: video_mme
+    instrument: video_mme
+    protocol: "Table 8, Video-MME w/ sub."
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 71.6
+    read_from: html_text
+  - benchmark_id: video_mme
+    instrument: video_mme
+    protocol: "Table 8, Video-MME w/ sub."
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 67.6
+    read_from: html_text
+  - benchmark_id: lvbench
+    instrument: lvbench
+    protocol: "Table 8, LVBench"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 47.3
+    read_from: html_text
+  - benchmark_id: lvbench
+    instrument: lvbench
+    protocol: "Table 8, LVBench"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 45.3
+    read_from: html_text
+  - benchmark_id: lvbench
+    instrument: lvbench
+    protocol: "Table 8, LVBench"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 43.3
+    read_from: html_text
+  - benchmark_id: mmbench
+    instrument: mmbench_en_test
+    protocol: "Table 3, MMBench-EN test"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 88.6
+    read_from: html_text
+  - benchmark_id: mmbench
+    instrument: mmbench_en_test
+    protocol: "Table 3, MMBench-EN test"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 83.5
+    read_from: html_text
+  - benchmark_id: mmbench
+    instrument: mmbench_en_test
+    protocol: "Table 3, MMBench-EN test"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 79.1
+    read_from: html_text
+  - benchmark_id: mmbench
+    instrument: mmbench_v1_1_en_test
+    protocol: "Table 3, MMBench-V1.1-EN test"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 88.4
+    read_from: html_text
+  - benchmark_id: mmbench
+    instrument: mmbench_v1_1_en_test
+    protocol: "Table 3, MMBench-V1.1-EN test"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 82.6
+    read_from: html_text
+  - benchmark_id: mmbench
+    instrument: mmbench_v1_1_en_test
+    protocol: "Table 3, MMBench-V1.1-EN test"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 77.4
+    read_from: html_text
+  - benchmark_id: mmstar
+    instrument: mmstar
+    protocol: "Table 3, MMStar"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 70.8
+    read_from: html_text
+  - benchmark_id: mmstar
+    instrument: mmstar
+    protocol: "Table 3, MMStar"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 63.9
+    read_from: html_text
+  - benchmark_id: mmstar
+    instrument: mmstar
+    protocol: "Table 3, MMStar"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 55.9
+    read_from: html_text
+  - benchmark_id: realworldqa
+    instrument: realworldqa
+    protocol: "Table 3, RealWorldQA avg"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 75.7
+    read_from: html_text
+  - benchmark_id: realworldqa
+    instrument: realworldqa
+    protocol: "Table 3, RealWorldQA avg"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 68.5
+    read_from: html_text
+  - benchmark_id: realworldqa
+    instrument: realworldqa
+    protocol: "Table 3, RealWorldQA avg"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 65.4
+    read_from: html_text
+  - benchmark_id: cc_ocr
+    instrument: cc_ocr
+    protocol: "Table 5, CC-OCR"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 79.8
+    read_from: html_text
+  - benchmark_id: cc_ocr
+    instrument: cc_ocr
+    protocol: "Table 5, CC-OCR"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 77.8
+    read_from: html_text
+  - benchmark_id: cc_ocr
+    instrument: cc_ocr
+    protocol: "Table 5, CC-OCR"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 74.5
+    read_from: html_text
+  - benchmark_id: docvqa
+    instrument: docvqa_test
+    protocol: "Table 5, DocVQA test"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 96.4
+    read_from: html_text
+  - benchmark_id: docvqa
+    instrument: docvqa_test
+    protocol: "Table 5, DocVQA test"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 95.7
+    read_from: html_text
+  - benchmark_id: docvqa
+    instrument: docvqa_test
+    protocol: "Table 5, DocVQA test"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 93.9
+    read_from: html_text
+  - benchmark_id: infovqa
+    instrument: infovqa_test
+    protocol: "Table 5, InfoVQA test"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 87.3
+    read_from: html_text
+  - benchmark_id: infovqa
+    instrument: infovqa_test
+    protocol: "Table 5, InfoVQA test"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 82.6
+    read_from: html_text
+  - benchmark_id: infovqa
+    instrument: infovqa_test
+    protocol: "Table 5, InfoVQA test"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 77.1
+    read_from: html_text
+  - benchmark_id: chartqa
+    instrument: chartqa_test_avg
+    protocol: "Table 5, ChartQA test Avg."
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 89.5
+    read_from: html_text
+  - benchmark_id: chartqa
+    instrument: chartqa_test_avg
+    protocol: "Table 5, ChartQA test Avg."
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 87.3
+    read_from: html_text
+  - benchmark_id: chartqa
+    instrument: chartqa_test_avg
+    protocol: "Table 5, ChartQA test Avg."
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 84.0
+    read_from: html_text
+  - benchmark_id: ocrbench
+    instrument: ocrbench
+    protocol: "Table 5, OCRBench (0-1000 points)"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 885
+    read_from: html_text
+  - benchmark_id: ocrbench
+    instrument: ocrbench
+    protocol: "Table 5, OCRBench (0-1000 points)"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 864
+    read_from: html_text
+  - benchmark_id: ocrbench
+    instrument: ocrbench
+    protocol: "Table 5, OCRBench (0-1000 points)"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 797
+    read_from: html_text
+  - benchmark_id: videommmu
+    instrument: videommmu
+    protocol: "Table 8, Video-MMMU"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 60.2
+    read_from: html_text
+  - benchmark_id: videommmu
+    instrument: videommmu
+    protocol: "Table 8, Video-MMMU"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 47.4
+    read_from: html_text
+  - benchmark_id: longvideobench
+    instrument: longvideobench_val
+    protocol: "Table 8, LongVideoBench val"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 60.7
+    read_from: html_text
+  - benchmark_id: longvideobench
+    instrument: longvideobench_val
+    protocol: "Table 8, LongVideoBench val"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 56.0
+    read_from: html_text
+  - benchmark_id: longvideobench
+    instrument: longvideobench_val
+    protocol: "Table 8, LongVideoBench val"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 54.2
+    read_from: html_text
+  - benchmark_id: mlvu
+    instrument: mlvu_m_avg
+    protocol: "Table 8, MLVU M-Avg"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 74.6
+    read_from: html_text
+  - benchmark_id: mlvu
+    instrument: mlvu_m_avg
+    protocol: "Table 8, MLVU M-Avg"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 70.2
+    read_from: html_text
+  - benchmark_id: mlvu
+    instrument: mlvu_m_avg
+    protocol: "Table 8, MLVU M-Avg"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 68.2
+    read_from: html_text
+  - benchmark_id: hallusionbench
+    instrument: hallusionbench
+    protocol: "Table 3, HallBench avg"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 55.2
+    read_from: html_text
+  - benchmark_id: hallusionbench
+    instrument: hallusionbench
+    protocol: "Table 3, HallBench avg"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 52.9
+    read_from: html_text
+  - benchmark_id: hallusionbench
+    instrument: hallusionbench
+    protocol: "Table 3, HallBench avg"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 46.3
+    read_from: html_text
+  - benchmark_id: mmlu_pro
+    instrument: mmlu_pro
+    protocol: "Table 4, MMLU-Pro"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 71.2
+    read_from: html_text
+  - benchmark_id: mmlu_redux
+    instrument: mmlu_redux
+    protocol: "Table 4, MMLU-redux"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 85.9
+    read_from: html_text
+  - benchmark_id: livebench
+    instrument: livebench_0831
+    protocol: "Table 4, LiveBench-0831"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 57.0
+    read_from: html_text
+  - benchmark_id: math
+    instrument: math
+    protocol: "Table 4, MATH"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 83.0
+    read_from: html_text
+  - benchmark_id: gsm8k
+    instrument: gsm8k
+    protocol: "Table 4, GSM8K"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 95.3
+    read_from: html_text
+  - benchmark_id: humaneval
+    instrument: humaneval
+    protocol: "Table 4, HumanEval"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 87.8
+    read_from: html_text
+  - benchmark_id: ai2d
+    instrument: ai2d_test
+    protocol: "Table 5, AI2D w. M."
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 88.7
+    read_from: html_text
+  - benchmark_id: ai2d
+    instrument: ai2d_test
+    protocol: "Table 5, AI2D w. M."
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 83.9
+    read_from: html_text
+  - benchmark_id: ai2d
+    instrument: ai2d_test
+    protocol: "Table 5, AI2D w. M."
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 81.6
+    read_from: html_text
+  - benchmark_id: refcoco
+    instrument: refcoco_val
+    protocol: "Table 6, RefCOCO val"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 92.7
+    read_from: html_text
+  - benchmark_id: refcoco
+    instrument: refcoco_val
+    protocol: "Table 6, RefCOCO val"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 90.0
+    read_from: html_text
+  - benchmark_id: refcoco
+    instrument: refcoco_val
+    protocol: "Table 6, RefCOCO val"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 89.1
+    read_from: html_text
+  - benchmark_id: refcoco
+    instrument: refcoco_testa
+    protocol: "Table 6, RefCOCO testA"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 94.6
+    read_from: html_text
+  - benchmark_id: refcoco
+    instrument: refcoco_testa
+    protocol: "Table 6, RefCOCO testA"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 92.5
+    read_from: html_text
+  - benchmark_id: refcoco
+    instrument: refcoco_testa
+    protocol: "Table 6, RefCOCO testA"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 91.7
+    read_from: html_text
+  - benchmark_id: refcoco
+    instrument: refcoco_testb
+    protocol: "Table 6, RefCOCO testB"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 89.7
+    read_from: html_text
+  - benchmark_id: refcoco
+    instrument: refcoco_testb
+    protocol: "Table 6, RefCOCO testB"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 85.4
+    read_from: html_text
+  - benchmark_id: refcoco
+    instrument: refcoco_testb
+    protocol: "Table 6, RefCOCO testB"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 84.0
+    read_from: html_text
+  - benchmark_id: odinw13
+    instrument: odinw13
+    protocol: "Table 6, ODinW-13; mAP over the 13 ODinW datasets"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 43.1
+    read_from: pdf_text
+  - benchmark_id: odinw13
+    instrument: odinw13
+    protocol: "Table 6, ODinW-13; mAP over the 13 ODinW datasets"
+    model: Qwen2.5-VL-7B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 37.3
+    read_from: pdf_text
+  - benchmark_id: odinw13
+    instrument: odinw13
+    protocol: "Table 6, ODinW-13; mAP over the 13 ODinW datasets"
+    model: Qwen2.5-VL-3B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 37.5
+    read_from: pdf_text
+  - benchmark_id: countbench
+    instrument: countbench
+    protocol: "Table 7, CountBench"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 93.6
+    read_from: html_text
+  - benchmark_id: screenspot_pro
+    instrument: screenspot_pro
+    protocol: "Table 9, ScreenSpot Pro"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 43.6
+    read_from: html_text
+  - benchmark_id: androidworld
+    instrument: androidworld
+    protocol: "Table 9, AndroidWorld SR"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 35.0
+    read_from: html_text
+  - benchmark_id: osworld
+    instrument: osworld
+    protocol: "Table 9, OSWorld"
+    model: Qwen2.5-VL-72B
+    organization: Qwen
+    source_id: qwen2_5_vl_technical_report
+    reported_at: 2025-02-19
+    value: 8.83
     read_from: html_text

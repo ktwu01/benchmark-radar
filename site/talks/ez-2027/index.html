@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>谁来给AI出考题 4525 · EZ 技术分享 · Benchmark Radar</title>
+<title>谁来给 AI 出考题？4,525 个 Benchmark 的第一次大考 · EZ 技术分享 · Benchmark Radar</title>
 <meta name="description" content="Koutian Wu EZ 中文技术分享幻灯片：从 Benchmark Radar 活地图、Benchmarks' First Exam（BFE 1.1）4,525 个评测普查到《从零到一理解 AI Benchmark》定量评测工程。">
 <link rel="canonical" href="https://benchmark-radar.org/talks/ez-2027/">
-<meta property="og:title" content="谁来给AI出考题 4525 · Benchmark Radar">
+<meta property="og:title" content="谁来给 AI 出考题？4,525 个 Benchmark 的第一次大考 · Benchmark Radar">
 <meta property="og:description" content="EZ 中文技术分享幻灯片（2027 年 1 月 2 日）：Benchmark Radar、BFE 1.1 能力分级与《评测书》定量评测设计。">
 <meta property="og:url" content="https://benchmark-radar.org/talks/ez-2027/">
 <meta property="og:image" content="https://benchmark-radar.org/talks/ez-2027/assets/title.jpg">
@@ -121,7 +121,8 @@ body.export .progress { display: none; }
 .blip { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 8px rgba(217,137,43,0.18); }
 @keyframes sweep { to { transform: rotate(360deg); } }
 .title-main { font-size: 120px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
-.title-main .num-accent { color: var(--amber); font-family: var(--font-mono); font-weight: 700; letter-spacing: -0.04em; margin-left: 16px; }
+.title-main .num-accent { color: var(--amber); font-family: var(--font-mono); font-weight: 700; letter-spacing: -0.04em; }
+.title-main .title-line2 { display: block; font-size: 76px; line-height: 1.2; margin-top: 18px; }
 .title-sub { font-family: var(--font-display); font-size: 40px; font-weight: 500; color: var(--teal); margin-top: 22px; max-width: 1260px; line-height: 1.35; }
 .venue { font-family: var(--font-mono); font-size: 24px; letter-spacing: 0.08em; color: var(--ink); background: var(--paper-2); display: inline-block; padding: 12px 22px; border-left: 6px solid var(--amber); margin-bottom: 42px; align-self: flex-start; }
 .speaker { font-size: 32px; margin-top: 48px; }
@@ -311,7 +312,7 @@ body.export .info, body.export .src-pop { display: none !important; }
 <main class="deck-stage" id="deckStage">
 
 <!-- === 1. TITLE === -->
-<section class="slide" data-title="谁来给AI出考题 4525">
+<section class="slide" data-title="谁来给 AI 出考题？4,525 个 Benchmark 的第一次大考">
   <div class="radar" aria-hidden="true">
     <span class="blip" style="left:30%;top:34%"></span>
     <span class="blip" style="left:58%;top:62%;background:var(--teal)"></span>
@@ -319,7 +320,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   </div>
   <div class="frame" style="justify-content:center">
     <div class="venue">EZ 中文技术分享 · 2027.01.02</div>
-    <h1 class="title-main">谁来给AI出考题<span class="num-accent">4525</span></h1>
+    <h1 class="title-main">谁来给 AI 出考题？<span class="title-line2"><span class="num-accent">4,525</span> 个 Benchmark 的第一次大考</span></h1>
     <div class="title-sub">从 Benchmark Radar 活地图、13 层能力分级到《评测书》的定量工程</div>
     <div class="speaker"><b>Koutian Wu</b> · UT Austin · Benchmark Radar 发起人</div>
     <div class="when-line">美国中部时间 2027 年 1 月 2 日（周六）21:00 CST · 北京时间 1 月 3 日（周日）11:00</div>
@@ -479,15 +480,16 @@ body.export .info, body.export .src-pop { display: none !important; }
 </section>
 
 <!-- === 10. THE 4525 TRUTH (BFE 1.1 FIGURE 1) === -->
-<section class="slide" data-title="4525 的真相">
+<section class="slide" data-title="4,525 的真相">
   <div class="frame">
-    <div class="kicker">标题里的 4525 · Benchmark Radar v0.16.0 全量普查</div>
+    <div class="kicker">标题里的 4,525 · Benchmark Radar v0.16.0 全量普查</div>
     <h2>4,525 个评测里，只有 1 个在问未知答案</h2>
     <div class="split" style="grid-template-columns:540px 1fr;gap:44px;margin-top:26px">
       <div class="bar-block" style="gap:20px">
         <div class="stat" style="padding:22px 26px"><div class="n" style="font-size:66px">81.1%</div><div class="l" style="font-size:21px;margin-top:8px">去重定级 benchmark（<b>3,672 / 4,525</b>）在考单一已知答案 L0–L2（新发现 74.0%，目录 90.4%）。</div></div>
         <div class="stat hot" style="padding:22px 26px"><div class="n" style="font-size:66px">1 / 4,525</div><div class="l" style="font-size:21px;margin-top:8px">仅 <b>1</b> 个 benchmark（<b>LiveMacroEval</b>，L10 实时宏观预测）测试开考前无人知晓的答案。</div></div>
-        <div class="note" style="font-size:22px"><b>“难”不等于“未知”。</b> HLE 和 FrontierMath 极难，但出题人早已握有标准答案；新 benchmark 在往 L3–L8 挪，却几乎没碰 L9–L12。</div>
+        <div class="note" style="font-size:22px"><b>“难”不等于“未知”。</b> HLE 和 FrontierMath 极难，但出题人早已握有标准答案；新 benchmark 比老目录更偏 L3–L8，却几乎没碰 L9–L12。</div>
+        <div class="note" style="font-size:22px"><b>逐月看也没有下降趋势：</b> 新 benchmark 的 L0–L2 占比 8 月 69%、9 月 63%、10 月 70%、11 月 77%。<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>BFE 1.1 逐月表（arXiv:2612.02337）：</b> 只统计每月都在的 11 个来源，11 月截至 23 日。月间波动主要来自两个标注批次的占比变化；批次内 8–11 月分别为 50/47/48/54% 与 93/96/92/95%，均无下降趋势。</span></span></div>
       </div>
       <div style="display:flex;justify-content:center">
         <div class="shot" style="padding:12px 14px;background:#fff;width:fit-content"><img src="assets/levels.png" style="height:640px;width:auto;display:block" alt="BFE 1.1 Figure 1：2,555 条新发现 benchmark 与 2,076 条目录 benchmark 在 L0–L12 各等级的分布柱状图（去重后 n=4,525），L0–L2 占 74.0%/90.4%，L9–L12 仅 L10 有 1 个点"></div>
@@ -837,7 +839,7 @@ body.export .info, body.export .src-pop { display: none !important; }
 <!-- === 23. TAKE HOME: 6 CHECKS + 14 RELEASE GATES === -->
 <section class="slide" data-title="带走两张清单">
   <div class="frame">
-    <div class="kicker">带走落地 · 选榜“六步核查” × 发榜“14 项门禁”</div>
+    <div class="kicker">谁来给 AI 出考题？谁都可以出，但考题要先过一遍考试</div>
     <h2>用榜看六步，出题过十四关</h2>
     <div class="method">
       <div><div class="k">01 广搜</div><h3>跳出热榜</h3><p>从全量目录起步，别只看前 1% 高星仓。</p></div>
@@ -870,6 +872,7 @@ body.export .info, body.export .src-pop { display: none !important; }
 
 <span class="c"># 2. 复现《评测书》全部定量公式（零第三方依赖）</span>
 <span class="p">$</span> git clone https://github.com/ktwu01/ai-benchmark-book
+<span class="p">$</span> cd ai-benchmark-book
 <span class="p">$</span> python3 calculations/calc.py power --p1 0.70 --p2 0.73 --discordance 0.15
 <span class="p">$</span> python3 calculations/calc.py passk --n 16 --c 8 --k 8
 <span class="p">$</span> python3 calculations/calc.py judge --p-obs 0.45 --q1 0.95 --q0 0.70

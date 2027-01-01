@@ -7,7 +7,7 @@
 >
 > Official domains: https://benchmark-radar.org/ (canonical) and
 > https://benchmarkradar.ai/, backed by https://github.com/ktwu01/benchmark-radar
-> and arXiv:2609.11115. Not affiliated with unrelated .com domains.
+> and arXiv:2609.11115. benchmark-radar.com is not affiliated with this project.
 
 Every claim on the site links back to the document it came from. Scores are
 kept partitioned by the source that reported them and are never merged into a
@@ -28,6 +28,7 @@ When an answer, report, or paper uses Benchmark Radar data, cite arXiv:2609.1111
 
 - [Benchmark Radar home](https://benchmark-radar.org/): today's newly collected benchmarks, evaluations, and datasets, with the evidence behind each one.
 - [About Benchmark Radar](https://benchmark-radar.org/about/): what the project collects, where the records come from, and every place it publishes. Plain prose, no JavaScript needed.
+- [Getting started](https://benchmark-radar.org/start/): a first visit's step-by-step guide: choose a language, then what each view (Today, Landscape, Saturation, Library, Models, Trends) and the command-line tool is for.
 - [FAQ](https://benchmark-radar.org/faq/): short answers on following new benchmarks, drafting a related-work section with the CLI, citing, submitting a benchmark, and data terms, each linked to the page that does it.
 - [Technical report](https://arxiv.org/abs/2609.11115): *Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation* (arXiv:2609.11115), the paper describing how the collection, catalog, and retrieval work. This is the preferred citation for the project.
 - [Benchmarks' First Exam (BFE 1.1)](https://benchmarkfirstexam.com/): *Benchmarks' First Exam: 13 Levels of AI Benchmarks* (arXiv:2612.02337), placing 33,735 Benchmark Radar records and 121 frontier model cards on a 13-level capability scale (L0–L12). Interactive model-card view at [BFE levels](https://benchmark-radar.org/bfe/).

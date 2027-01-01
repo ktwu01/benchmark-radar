@@ -350,7 +350,37 @@ def load_axis_reviews(
     unexplained = [key for key, reason in reviews["not_agentic"].items() if not reason]
     if unexplained:
         raise CatalogError(f"{path}: not_agentic entries need a reason: {unexplained[:5]}")
+    profile_path = path.with_name("evaluation_profiles.yml")
+    if profile_path.exists():
+        reviews["profiles"] = load_evaluation_profiles(profile_path, keys)
     return reviews
+
+
+def load_evaluation_profiles(path: Path, keys: set[str]) -> dict[str, list[dict[str, Any]]]:
+    """Validate settings separately: a paper may report several incompatible protocols."""
+    document = _read(path)
+    facets = document["facets"]
+    profiles = document["profiles"]
+    for key, settings in profiles.items():
+        if key not in keys or not isinstance(settings, list) or not settings:
+            raise CatalogError(f"{path}: unknown record or empty settings: {key}")
+        for setting in settings:
+            if not isinstance(setting, dict) or not setting.get("evidence") or len(setting) < 2:
+                raise CatalogError(f"{path}: {key} needs evidence and a facet")
+            for field, values in setting.items():
+                if field == "evidence":
+                    continue
+                if (
+                    not isinstance(values, list)
+                    or not values
+                    or any(v not in facets.get(field, ()) for v in values)
+                ):
+                    raise CatalogError(f"{path}: {key}: invalid {field}: {values!r}")
+            if "agentic_driving" in setting.get("system", []) and not set(
+                setting.get("loop", [])
+            ).intersection({"closed_loop", "real_world"}):
+                raise CatalogError(f"{path}: {key}: agentic driving requires feedback")
+    return profiles
 
 
 def _labels(record: dict[str, Any]) -> list[tuple[str, float]]:
@@ -799,6 +829,9 @@ def assign_benchmark_axes(
             if item["axes_basis"] == UNKNOWN and key not in reviews["axes"]
         ],
     }
+    # Settings belong to a specific source. Never copy them through same_name.
+    for key, settings in reviews.get("profiles", {}).items():
+        assigned[key]["evaluation_profiles"] = settings
     return assigned, report
 
 

@@ -1,0 +1,76 @@
+# How a benchmark is built: six design fields beside the five axes (#1859).
+# Read by src/benchmark_radar/design_fields.py.
+#
+# The five axes (#1815) say what a benchmark tests. These fields say how the
+# system reaches the task, how the score is computed, and whether the task set
+# stays valid, as five people who build benchmarks described it in #1859.
+#
+# fields: each field's definition and allowed values, in the order the issue
+#   gives them. A field with `parts` takes one value per part. Every field and
+#   part also takes `unknown`, which is what a record has until a review sets it.
+# reviews: catalog key -> the values its documentation supports, with
+#   `source` (the page that was read) and `basis` (what that page says). A
+#   review may set only some fields, or only one part; the rest stay `unknown`.
+#   Values come from cited documentation only, never from a benchmark's name.
+#   A record without a review stays `unknown` and stays in the census.
+schema_version: 1
+
+fields:
+  harness:
+    definition: >-
+      How the evaluated system reaches the task (Yuan Gao). A coarser
+      alternative to the L-levels that is harder to inflate.
+    values:
+      qa_retrieval: "Question answering or retrieval: the system answers and the answer is scored."
+      judged: "The output is judged by human experts or by an LLM."
+      repository_pr: "The system changes a code repository, SWE-bench style, and the change is tested."
+      terminal_container: "The system works in a full-terminal container, such as Harbor."
+      mcp_sandbox: "The system acts only through MCP tools in a sandbox."
+
+  score_type:
+    definition: How a task's score is computed (Yuan Gao, Wenjie Qu).
+    values:
+      binary: "Each task passes or fails."
+      graded: "Each task gets partial credit on a bounded scale."
+      open_ended_verifiable: >-
+        A result can be checked, and there is no ceiling at the best known human
+        result, for example a cryptanalysis attack cheaper than the best published one.
+
+  verifier_setup:
+    definition: >-
+      Where the verifier runs and what it checks (Yuan Gao). Output-only
+      verifiers can reject valid alternative solutions, and same-container
+      verifiers are exposed to reward hacking.
+    parts:
+      location:
+        same_container: "The verifier runs in the container the system worked in."
+        separate_container: "The verifier runs in a separate container."
+      scope:
+        output_only: "The verifier checks the final output only."
+        trajectory: "The verifier checks the trajectory as well as the final output."
+
+  task_provenance:
+    definition: Where the tasks come from (Eric Ning Yang, kw).
+    values:
+      expert_written: "Written by experts."
+      synthetic_pipeline: "Produced by a synthetic pipeline."
+      mined_public_repositories: "Mined from public repositories, such as commits and pull requests."
+      seeded_from_failures: "Seeded from model failure modes."
+
+  temporal_validity:
+    definition: Whether the task set stays valid over time (Eric Ning Yang, Xuan Zhang).
+    values:
+      fixed: "A fixed task set."
+      rolling_post_cutoff: >-
+        A rolling set limited to questions after a model's knowledge cutoff,
+        such as ForecastBench.
+      self_updating: "A set that updates itself."
+
+  human_scaffolding:
+    definition: How much the task statement guides the system (Xichong Zhang).
+    values:
+      heavy_expert_prompt: "A heavy expert prompt."
+      light_instruction: "A light instruction."
+      autonomous_goal: "A fully autonomous goal."
+
+reviews: {}

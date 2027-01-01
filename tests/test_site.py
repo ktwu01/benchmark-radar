@@ -556,6 +556,7 @@ def test_clean_route_model_migrates_legacy_urls_and_preserves_utility_background
             # readUrl and writeUrl resolve the leaderboard mode and window
             # (issue #530) through these.
             section("const LATEST_WINDOWS =", "function latestReleasesWindowKey("),
+            section("const EVALUATION_FIELDS =", "function renderEvaluationFilters("),
             section("function readUrl()", "// `push` adds a history entry"),
             section("function writeUrl(", "// A pushed entry changes the URL"),
             section("function cliSearchUrl(", "function renderSearchScopeBanner("),
@@ -2918,7 +2919,8 @@ def test_heading_outline_and_scale_stay_quiet():
     # heading keeps its words and gives up its pixels (issue #593).
     assert (
         '<h1 class="visually-hidden" '
-        'data-i18n="Search AI, LLM, agent, multimodal, and AI-for-science benchmarks">' in html
+        'data-i18n="The official Benchmark Radar at benchmark-radar.org — '
+        'Search AI, LLM, agent, multimodal, and AI-for-science benchmarks">' in html
     )
     assert '<h2 id="today-heading" class="today-heading" data-i18n="Today\'s radar">' in html
     for heading_id in (

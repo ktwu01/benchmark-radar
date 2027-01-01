@@ -8,7 +8,9 @@ generated the way /about/ and /media/ are: the masthead and footer come from
 
 Only ``site/talks/index.html`` is written. Each deck under
 ``site/talks/<venue>-<year>/`` stays hand-written and committed: a deck is a
-fixed 16:9 full-screen page that the site chrome would break.
+fixed 16:9 full-screen page that the site chrome would break. A recording with
+no deck (a video walkthrough) sets ``href`` and ``image`` instead, and its card
+points at the video.
 """
 
 from __future__ import annotations
@@ -20,15 +22,16 @@ from .blog_shell import chrome_i18n_table, extract_site_chrome, render_page
 from .feed import SITE_URL
 from .site_seo import TALKS_PATH
 from .site_shell import breadcrumb_schema, esc, organization_reference, website_reference
+from .site_video import CLI_TUTORIAL
 
 TALKS_TITLE = "Talks · Benchmark Radar"
 TALKS_DESCRIPTION = (
-    "Talks about Benchmark Radar: what a living record of AI benchmarks shows about "
-    "attention, saturation, and audits. Slides, recordings, and speaker notes."
+    "Talks and posters about Benchmark Radar: what a living record of AI benchmarks shows "
+    "about attention, saturation, and audits. Slides, posters, recordings, and speaker notes."
 )
 TALKS_LEDE = (
-    "Slides and speaker notes from talks about Benchmark Radar and what its record of "
-    "AI benchmarks shows."
+    "Slides, posters, recordings, and speaker notes from talks and presentations about "
+    "Benchmark Radar and what its record of AI benchmarks shows."
 )
 
 
@@ -41,6 +44,9 @@ class Talk(NamedTuple):
     image_alt: str
     # (label, href) in display order.
     links: tuple[tuple[str, str], ...]
+    # Set both for an entry with no deck folder; empty means /talks/<slug>/.
+    href: str = ""
+    image: str = ""
 
 
 # Newest first. Each deck lives in its own folder: /talks/<venue>-<year>/.
@@ -48,18 +54,64 @@ TALKS: tuple[Talk, ...] = (
     Talk(
         slug="ez-2027",
         venue="EZ · 中文技术分享 · 2027",
-        title="谁来给AI出考题 4525",
+        title="谁来给 AI 出考题？4,525 个 Benchmark 的第一次大考",
         summary=(
             "Koutian Wu, UT Austin. 4,525 个 AI 评测里，只有 1 个在问开考前没人知道答案的"
             "问题。从 Benchmark Radar、Benchmarks’ First Exam 到开源《从零到一理解 AI "
             "Benchmark》：怎么读分数，怎么出好题。"
         ),
         when="Saturday, January 2, 2027, 9:00 PM Central Time (2027 年 1 月 3 日 北京时间 11:00)",
-        image_alt="标题页：谁来给AI出考题 4525 — EZ 中文技术分享",
+        image_alt="标题页：谁来给 AI 出考题？4,525 个 Benchmark 的第一次大考 — EZ 中文技术分享",
         links=(
             ("Slides (中文)", "/talks/ez-2027/"),
             ("Bench Book (中文)", "https://ai-benchmark-book.com/zh-CN/"),
             ("Benchmarks’ First Exam", "https://benchmarkfirstexam.com/"),
+        ),
+    ),
+    Talk(
+        slug="cli-tutorial-2026",
+        venue="Video walkthrough · in Chinese",
+        title="Benchmark Radar CLI: finding benchmarks to test a research idea",
+        summary=(
+            "Junjie Zhou (周君杰). Paste the blog post Beating Neural Nets with Code into an "
+            "agent with the Benchmark Radar skill, ask for AI4Science benchmarks that can test "
+            "its idea, and get a checked list. Chinese and English subtitles."
+        ),
+        when=f"December 31, 2026 · {CLI_TUTORIAL.minutes} minutes",
+        image_alt="Title card: Benchmark Radar and its skill install command",
+        links=(
+            ("Watch on YouTube", CLI_TUTORIAL.watch_url),
+            ("Install the CLI", "/cli/"),
+        ),
+        href=CLI_TUTORIAL.watch_url,
+        image=CLI_TUTORIAL.thumbnail,
+    ),
+    Talk(
+        slug="neurips-2026",
+        venue="NeurIPS 2026 Workshop on AI-Native Academia · Poster",
+        title=(
+            "What Git Does Not Record: Provenance Legibility in Two AI-Assisted "
+            "Research Repositories"
+        ),
+        summary=(
+            "Koutian Wu (UT Austin), Zesen Huang (UCLA), and Hejia Geng (Oxford). "
+            "Workshop poster auditing AI provenance in two Git repositories, with a "
+            "dedicated Benchmark Radar section asking the same provenance question of "
+            "AI benchmark scores."
+        ),
+        when="Saturday, December 12, 2026, 12:15 to 1:00 PM Eastern Time · Hall C1, Atlanta",
+        image_alt=(
+            "Koutian Wu beside the NeurIPS 2026 workshop poster What Git Does Not Record "
+            "and its Benchmark Radar section"
+        ),
+        links=(
+            (
+                "Poster PDF",
+                "https://zenodo.org/records/25428518/files/neurips2026-provenance-poster.pdf",
+            ),
+            ("Poster page", "/talks/neurips-2026/"),
+            ("Zenodo DOI", "https://doi.org/10.5281/zenodo.25428518"),
+            ("Paper (arXiv)", "https://arxiv.org/abs/2610.28655"),
         ),
     ),
     Talk(
@@ -87,19 +139,17 @@ def _rel(href: str) -> str:
 
 
 def _talk_card(talk: Talk) -> str:
-    deck = f"{TALKS_PATH}{talk.slug}/"
+    deck = talk.href or f"{TALKS_PATH}{talk.slug}/"
+    src = talk.image or f"{deck}assets/title.jpg"
     links = "".join(
         f'<a href="{esc(href)}"{_rel(href)}>{esc(label)}</a>' for label, href in talk.links
     )
-    image = (
-        f'<img src="{esc(deck)}assets/title.jpg" alt="{esc(talk.image_alt)}" '
-        'width="1200" height="675">'
-    )
+    image = f'<img src="{esc(src)}" alt="{esc(talk.image_alt)}" width="1200" height="675">'
     return f"""<li class="talk">
-  <a href="{esc(deck)}">{image}</a>
+  <a href="{esc(deck)}"{_rel(deck)}>{image}</a>
   <div class="talk-body">
     <div class="talk-venue">{esc(talk.venue)}</div>
-    <h2><a href="{esc(deck)}">{esc(talk.title)}</a></h2>
+    <h2><a href="{esc(deck)}"{_rel(deck)}>{esc(talk.title)}</a></h2>
     <p class="talk-meta">{esc(talk.summary)}</p>
     <p class="talk-meta talk-when">{esc(talk.when)}</p>
     <div class="talk-links">{links}</div>

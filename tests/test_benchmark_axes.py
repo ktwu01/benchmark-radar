@@ -11,6 +11,7 @@ from benchmark_radar.benchmark_axes import (
     attach_benchmark_axes,
     load_axis_lexicon,
     load_axis_reviews,
+    load_evaluation_profiles,
 )
 from benchmark_radar.catalog import CatalogError
 
@@ -449,6 +450,92 @@ def test_3dcodebench_and_sevra_claire_radar_axes(catalog_axes):
         "interaction": "agentic",
         "goal": "safety",
     }
+
+
+def test_protocols_on_source_records(catalog):
+    from pathlib import Path
+
+    rows, _, reviews = catalog
+    path = Path("data/catalog/evaluation_profiles.yml")
+    keys = {r["key"] for r in rows} | {"model-reports:libero"}
+    profiles = load_evaluation_profiles(path, keys)
+    assigned, _ = assign_benchmark_axes(
+        rows,
+        load_axis_lexicon(),
+        {
+            **NO_REVIEWS,
+            **reviews,
+            "profiles": {k: v for k, v in profiles.items() if k.startswith("arxiv:")},
+        },
+    )
+    by_name = {r["name"]: assigned[r["key"]].get("evaluation_profiles", []) for r in rows}
+    assert by_name["DRIVESPATIAL"][0]["views"] == ["multi_view"]
+    assert by_name["X-Stream"][0]["temporal"] == ["streaming_video"]
+    assert [p["temporal"] for p in by_name["OVO-S-Bench"]] == [["video_clip"], ["streaming_video"]]
+    assert by_name["SENSE-VAD"][0]["environment"] == ["offline"]
+    assert by_name["Shift & Drift"][0]["loop"] == ["closed_loop"]
+    assert "system" not in by_name["Shift & Drift"][0]
+    assert by_name["ZDPShift"][0]["visual"] == ["stereo"]
+    assert by_name["LoRFT"][0]["sensors"] == ["camera"]
+    assert by_name["ObsDriveBench"][0]["sensors"] == ["camera", "lidar", "radar"]
+    assert by_name["CrossView"][0]["spatial"] == ["spatial_inference"]
+    assert "temporal" not in by_name["AD-Diff Bench"][0]
+    assert by_name["AD-Diff Bench"][0]["loop"] == ["open_loop"]
+    cohub = assigned["arxiv:2609.34782"]
+    assert cohub["axes"]["skill"] == "composite"
+    assert cohub["evaluation_profiles"][0]["environment"] == ["simulator"]
+    assert [p["environment"] for p in by_name["DuoBench"]] == [["simulator"], ["physical_robot"]]
+    touch = by_name["TouchSafeBench"]
+    assert len(touch) == 2
+    for profile in touch:
+        assert profile["views"] == ["multi_view"]
+        assert profile["temporal"] == ["video_clip"]
+        assert profile["environment"] == ["offline"]
+        assert "fixed_external" not in profile["placement"]
+    assert "exocentric" in touch[1]["viewpoint"]
+    assert by_name["DuoBench"][1]["loop"] == ["real_world"]
+    closed_sim = {
+        key
+        for key, settings in profiles.items()
+        if any(
+            "simulator" in p.get("environment", []) and "closed_loop" in p.get("loop", [])
+            for p in settings
+        )
+    }
+    assert {
+        "arxiv:2609.07047",
+        "arxiv:2609.34782",
+        "arxiv:2606.17833",
+        "model-reports:libero",
+    } <= closed_sim
+    assert "arxiv:2605.31196" not in closed_sim
+
+
+@pytest.mark.parametrize(
+    "setting",
+    [
+        {"environment": ["typo"]},
+        {"unknown_field": ["simulator"]},
+        {"loop": ["open_loop"], "system": ["agentic_driving"]},
+    ],
+)
+def test_reject_invalid_protocol(tmp_path, setting):
+    path = tmp_path / "evaluation_profiles.yml"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "facets": {
+                    "environment": ["simulator"],
+                    "loop": ["open_loop"],
+                    "system": ["agentic_driving"],
+                },
+                "profiles": {"a": [{"evidence": "test", **setting}]},
+            }
+        )
+    )
+    with pytest.raises(CatalogError, match="invalid|feedback"):
+        load_evaluation_profiles(path, {"a"})
 
 
 def test_no_record_is_lost_and_each_takes_one_value_on_each_axis(catalog):

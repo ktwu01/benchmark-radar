@@ -9,10 +9,14 @@ import pytest
 
 from benchmark_radar.feed import SITE_URL
 from benchmark_radar.site_talks import TALKS, write_talks
+from benchmark_radar.site_video import CLI_TUTORIAL
 
 DASHBOARD = Path("site/index.html")
 APP_JS = Path("site/assets/app.js")
 RECORDING = "https://www.youtube.com/watch?v=1J4scKjeUoI"
+NEURIPS_POSTER_PDF = "https://zenodo.org/records/25428518/files/neurips2026-provenance-poster.pdf"
+NEURIPS_ZENODO_DOI = "https://doi.org/10.5281/zenodo.25428518"
+NEURIPS_PAPER = "https://arxiv.org/abs/2610.28655"
 
 
 def _site(tmp_path: Path) -> Path:
@@ -64,18 +68,29 @@ def test_cohere_talk_links_the_recording_first_and_drops_luma(talks: str):
     assert "Sign up on Luma" not in talks
 
 
-def test_ez_2027_talk_is_listed_first_with_deck_and_companion_links(talks: str):
+def test_ez_2027_talk_is_listed_first_with_its_links(talks: str):
     cards = re.findall(r'<li class="talk">.*?</li>', talks, re.S)
-    assert len(cards) >= 2
-    first_card = cards[0]
-    assert "/talks/ez-2027/" in first_card
-    assert "谁来给AI出考题 4525" in first_card
-    assert "https://ai-benchmark-book.com/zh-CN/" in first_card
-    assert "https://benchmarkfirstexam.com/" in first_card
+    ez = next(talk for talk in TALKS if talk.slug == "ez-2027")
+    assert ez.title in cards[0]
+    hrefs = re.findall(r'href="([^"]+)"', cards[0])
+    assert {href for _, href in ez.links} <= set(hrefs)
+
+
+def test_neurips_2026_poster_lists_verified_links_newest_first(talks: str):
+    cards = re.findall(r'<li class="talk">.*?</li>', talks, re.S)
+    slugs = [m.group(1) for card in cards if (m := re.search(r'href="/talks/([^/]+)/"', card))]
+    assert slugs.index("neurips-2026") < slugs.index("cohere-labs-2026")
+    neurips = next(card for card in cards if "/talks/neurips-2026/" in card)
+    assert NEURIPS_POSTER_PDF in neurips
+    assert NEURIPS_ZENODO_DOI in neurips
+    assert NEURIPS_PAPER in neurips
 
 
 def test_every_listed_deck_is_committed():
     for talk in TALKS:
+        if talk.href:
+            assert Path("site", talk.image.lstrip("/")).is_file()
+            continue
         deck = Path("site/talks") / talk.slug
         html = (deck / "index.html").read_text(encoding="utf-8")
         assert (deck / "assets" / "title.jpg").is_file()
@@ -90,3 +105,13 @@ def test_writing_talks_keeps_the_deck_folders(tmp_path: Path):
     deck.write_text("deck", encoding="utf-8")
     write_talks(site)
     assert deck.read_text(encoding="utf-8") == "deck"
+
+
+def test_the_cli_walkthrough_card_points_at_the_video(talks: str):
+    """A recording with no deck links its thumbnail and title to the video itself."""
+    cards = re.findall(r'<li class="talk">.*?</li>', talks, re.S)
+    card = next(card for card in cards if CLI_TUTORIAL.thumbnail in card)
+    assert f'<img src="{CLI_TUTORIAL.thumbnail}"' in card
+    assert card.count(f'href="{CLI_TUTORIAL.watch_url}" rel="noopener"') == 3
+    assert "/talks/cli-tutorial-2026/" not in talks
+    assert "Junjie Zhou (周君杰)" in card

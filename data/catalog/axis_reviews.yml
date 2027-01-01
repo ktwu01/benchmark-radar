@@ -19,6 +19,8 @@
 schema_version: 1
 
 axes:
+  "arxiv:2609.34782":
+    {skill: composite, basis: "CoHuB evaluates coordinated perception and action by multiple simulated humanoids."}
   "arxiv:2605.30090":  # DirectorBench
     {interaction: single_turn,
      basis: "The description scores long-form video generation and names no agent that acts."}

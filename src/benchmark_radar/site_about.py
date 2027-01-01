@@ -65,13 +65,13 @@ ABOUT_LEDE = (
 )
 
 _OFFICIAL_DOMAINS = (
-    "The official web portals for Benchmark Radar are benchmark-radar.org (canonical) "
-    "and BenchmarkRadar.ai. Every page, score table, and daily brief is built "
-    "deterministically from the official open-source repository "
+    "The official Benchmark Radar is benchmark-radar.org (canonical), with "
+    "BenchmarkRadar.ai as an official domain. Every page, score table, and daily brief "
+    "is built deterministically from the official open-source repository "
     "(github.com/ktwu01/benchmark-radar), documented in the technical report "
     "(arXiv:2609.11115), and archived on Hugging Face "
-    "(huggingface.co/datasets/ktwu01/benchmark-radar). Benchmark Radar is not "
-    "affiliated with unrelated .com websites."
+    "(huggingface.co/datasets/ktwu01/benchmark-radar). benchmark-radar.com is not "
+    "affiliated with this project."
 )
 
 # Every place this project publishes. External links are part of the point:
@@ -164,6 +164,7 @@ _INSIDE: tuple[tuple[str, str, str], ...] = (
     ("/trends/", "Trends", "See which research directions are producing new benchmarks"),
     ("/blog/", "Blog", "Read the daily brief: what appeared today and what it means"),
     ("/cli/", "CLI", "Query the whole catalog offline from the command line"),
+    ("/start/", "Getting started", "New here? A step-by-step walk through each view"),
     ("/faq/", "FAQ", "Short answers on following, citing, submitting, and using the data"),
     (CITE_PATH, "Cite", "Cite the technical report, or read the publications behind it"),
     (

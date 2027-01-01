@@ -8,7 +8,9 @@ slug, readable with JavaScript disabled. Every benchmark gets its own title,
 description, and structured data. Each page is its own canonical URL and is
 listed in the sitemap, except where several sources' pages are one reviewed
 benchmark: those name one primary page as canonical and only it is listed
-(#1105).
+(#1105). A page with nothing of its own (no description, paper, code, or
+score) is built, served, and linked like any other, but asks search engines
+not to index it and stays out of the sitemap until it gains one (#1910).
 
 The pages derive from the shards exactly as the shards derive from the crawl
 CSVs, so they are generated and gitignored, never committed. The build calls
@@ -1168,6 +1170,7 @@ def _page_html(
         flags=re.S,
     )
     jsonld = _webpage_jsonld(slug, name, description, title, record, artifacts)
+    robots = "index,follow,max-image-preview:large" if is_indexable(shard) else "noindex,follow"
     interactive = f"{SITE_URL}/saturation/?lfrontier={slug}"
     bfe_css = '<link rel="stylesheet" href="/assets/bfe.css">\n' if "record-bfe" in body else ""
     return f"""<!doctype html>
@@ -1176,7 +1179,7 @@ def _page_html(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{_esc(description)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{robots}">
 <title>{_esc(title)}</title>
 <link rel="canonical" href="{_canonical(context.primary_by_slug.get(slug, slug))}">
 <meta property="og:type" content="website">
@@ -1290,21 +1293,49 @@ def _load_shard(path: Path) -> tuple[str, dict[str, Any]]:
     return slug, shard
 
 
-def benchmark_slugs(shard_dir: Path) -> list[str]:
-    """Stable sorted slugs of every page that is its own canonical, for the sitemap.
+def is_indexable(shard: dict[str, Any]) -> bool:
+    """True when a benchmark page has something of its own for a searcher (#1910).
+
+    That is its own description, a paper or code link, or a reported score. A
+    page with only a name and a dataset link is still built, served, linked,
+    searchable, and exported; it only asks search engines not to index it, so
+    thousands of near-empty pages do not count against the pages that answer
+    a query. The first build after it gains any of the four lists it again.
+    """
+    record = shard.get("record") or {}
+    if _own_description(record):
+        return True
+    if any(kind in ("paper", "repo") for kind, _, _ in _artifacts(record)):
+        return True
+    return _score_count(shard.get("scores_by_source") or {}) > 0
+
+
+def _primary_shards(shard_dir: Path) -> list[tuple[str, dict[str, Any]]]:
+    """(slug, shard) for every page that is its own canonical, in slug order.
 
     That is every shard except the non-primary pages of a consolidated
     `equivalent` group (#1105), which name their primary as canonical.
     """
     if not shard_dir.is_dir():
         return []
-    paths = sorted(shard_dir.glob("*.json"))
-    # Only the sibling list matters here, so a shard is not validated as a
-    # page would be; one without siblings simply joins no group.
-    primaries = primary_slugs(
-        (path.stem, json.loads(path.read_text(encoding="utf-8"))) for path in paths
+    # Only the sibling list and the indexability fields matter here, so a
+    # shard is not validated as a page would be; one without siblings simply
+    # joins no group.
+    loaded = [
+        (path.stem, json.loads(path.read_text(encoding="utf-8")))
+        for path in sorted(shard_dir.glob("*.json"))
+    ]
+    primaries = primary_slugs(loaded)
+    # Sorted by slug, not by file name: `a-b.json` sorts before `a.json`.
+    return sorted(
+        ((slug, shard) for slug, shard in loaded if primaries.get(slug, slug) == slug),
+        key=lambda item: item[0],
     )
-    return sorted(path.stem for path in paths if primaries.get(path.stem, path.stem) == path.stem)
+
+
+def benchmark_slugs(shard_dir: Path) -> list[str]:
+    """Stable sorted slugs of every page that is its own canonical."""
+    return [slug for slug, _ in _primary_shards(shard_dir)]
 
 
 def _is_calendar_date(value: str) -> bool:
@@ -1329,12 +1360,18 @@ def _is_calendar_date(value: str) -> bool:
 
 
 def benchmark_sitemap_entries(shard_dir: Path) -> list[tuple[str, str | None]]:
-    """Benchmark paths without lastmod until page-change dates are tracked.
+    """Indexable canonical benchmark paths, without lastmod.
 
-    Release and score dates describe the evidence, not the page's last
-    significant change. A rebuild timestamp does not establish that either.
+    Only pages that pass `is_indexable` are listed (#1910); a sitemap entry for
+    a page marked noindex would contradict the page. Release and score dates
+    describe the evidence, not the page's last significant change, and a
+    rebuild timestamp does not establish that either, so no lastmod is given.
     """
-    return [(f"/benchmarks/{slug}/", None) for slug in benchmark_slugs(shard_dir)]
+    return [
+        (f"/benchmarks/{slug}/", None)
+        for slug, shard in _primary_shards(shard_dir)
+        if is_indexable(shard)
+    ]
 
 
 def benchmark_page_urls(shard_dir: Path) -> list[str]:
@@ -1464,7 +1501,12 @@ def write_benchmark_pages(
     if output_dir.exists():
         shutil.rmtree(output_dir)
     staging.rename(output_dir)
-    report: dict[str, Any] = {"page_count": len(shard_paths), "output_dir": output_dir}
+    report: dict[str, Any] = {
+        "page_count": len(shard_paths),
+        # Built and served, but noindex and left out of the sitemap (#1910).
+        "noindex_count": sum(1 for _, shard in loaded if not is_indexable(shard)),
+        "output_dir": output_dir,
+    }
     if card_site_dir is not None:
         from .card_page import write_card_page
 
