@@ -22,21 +22,27 @@ TITLE = "Benchmark Radar: A living database and search engine for AI benchmarks 
 TITLE_ARXIV = (
     "Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation"
 )
+# APA 7 lists the first 19 authors, an ellipsis, then the last once a work has 21 or more.
 AUTHORS_APA = (
     "Wu, K., Zhang, W., Zhou, J., Han, P., Bao, Q., Shang, E., Wang, J., Wang, J., Xu, W., "
-    "Lu, S., Li, Y., Mizrahi Celekli, R., Ravshanov, L., Bian, Y., Han, X., & Shi, L."
+    "Lu, S., Li, Y., Mizrahi Celekli, R., Ravshanov, L., Bian, Y., Han, X., Khan, F., "
+    "Yang, X., Xu, J., Wu, C., ... Yang, L."
 )
 AUTHORS_BIBTEX = (
     "Koutian Wu and Wenjun Zhang and Junjie Zhou and Pengqian Han and Qiming Bao and "
-    "Ergan Shang and Jiayu Wang and Junkai Wang and Wanghan Xu and "
-    "Songyuanyi Lu and Yixuan Li and Rudy {Mizrahi Celekli} and "
-    "Lazizbek Ravshanov and Yaoliang Bian and Xudong Han and Lin Shi"
+    "Ergan Shang and Jiayu Wang and Junkai Wang and Wanghan Xu and Songyuanyi Lu and "
+    "Yixuan Li and Rudy {Mizrahi Celekli} and Lazizbek Ravshanov and Yaoliang Bian and "
+    "Xudong Han and Faizan Khan and Xinmei Yang and Jiajun Xu and Chenwei Wu and "
+    "Yixiong Chen and Jiaru Zou and Xichong Zhang and Yuan Gao and Pinxin Liu and "
+    "Jianshu Zhang and Zhiheng Lyu and Shentao Yang and Xiyuan Yang and Zundong Wu and "
+    "Tongxu Luo and Qi Jiang and Zongzheng Zhang and Lin Shi and Yingcheng Wu and Ling Yang"
 )
 BIBTEX_KEY = "wu2026benchmarkradarlivingdatabase"
 ARXIV_ID = "2609.11115"
 ARXIV_URL = f"https://arxiv.org/abs/{ARXIV_ID}"
 DOI = f"10.48550/arXiv.{ARXIV_ID}"
-CITE_PATH = "/cite/"
+PUBLICATIONS_PATH = "/publications/"
+CITE_PATH = PUBLICATIONS_PATH
 CITE_URL = f"https://benchmark-radar.org{CITE_PATH}"
 CITATION_REQUIREMENT_ID = "benchmark-radar"
 CITATION_REQUIREMENT_REASON = (
@@ -186,7 +192,7 @@ def cite_box(
     """The cite box shown under a guide title or on a record page (#1548).
 
     The copy buttons ship hidden and blog.js reveals the ones it can serve, so
-    a reader without JavaScript still sees the sentence and the /cite/ link.
+    a reader without JavaScript still sees the sentence and the /publications/ link.
     ``snapshot_html`` replaces the escaped snapshot text when a page fills the
     date in live (the showcase does).
     """

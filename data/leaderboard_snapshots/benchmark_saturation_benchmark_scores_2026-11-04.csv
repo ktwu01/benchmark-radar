@@ -5,7 +5,6 @@ benchmark_id,benchmark_name,rank,model_name,organization_name,benchmark_score,so
 1,Math (math 500),4,GLM-4.5,,98.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 1,Math (math 500),5,Claude Opus 4,,98.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 2,GPQA: A Graduate-Level Google-Proof Q&A Benchmark,1,Grok4,,87.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-2,GPQA: A Graduate-Level Google-Proof Q&A Benchmark,2,GPT-5,,85.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 2,GPQA: A Graduate-Level Google-Proof Q&A Benchmark,3,Gemini-2.5 Pro,,84.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 2,GPQA: A Graduate-Level Google-Proof Q&A Benchmark,4,Claude-4.5 Sonnet,,83.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 2,GPQA: A Graduate-Level Google-Proof Q&A Benchmark,5,GLM 4.6,,82.9,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
@@ -16,21 +15,16 @@ benchmark_id,benchmark_name,rank,model_name,organization_name,benchmark_score,so
 3,MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark,5,Claude Opus 4,,86.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 4,Big Bench Hard (BBH),1,Claude 3.5 Sonnet,,93.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 4,Big Bench Hard (BBH),2,Gemini 1.5 Pro,,89.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-4,Big Bench Hard (BBH),3,Qwen 3,,88.87,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 4,Big Bench Hard (BBH),4,Kimi K2,,88.71,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-4,Big Bench Hard (BBH),5,Gemma 3 27B,,87.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 5,ARC-AGI,1,J. Berman,,79.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 5,ARC-AGI,2,E. Pang,,77.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 5,ARC-AGI,3,GPT-5 Pro,,70.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-5,ARC-AGI,4,Grok 4,,66.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-5,ARC-AGI,5,Claude Sonnet 4.5,,63.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 6,MMLU: Measuring Massive Multitask Language Understanding,1,Gpt-5-2025-08-07,,93.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 6,MMLU: Measuring Massive Multitask Language Understanding,2,Claude-Opus-4-1-20250805,,93.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 6,MMLU: Measuring Massive Multitask Language Understanding,3,Claude-Opus-4-20250514,,92.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 6,MMLU: Measuring Massive Multitask Language Understanding,4,Gemini-2.5-Pro-Preview-06-05,,92.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 6,MMLU: Measuring Massive Multitask Language Understanding,5,O3-2025-04-16,,92.3,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 7,Winogrande,1,GPT 4,,87.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-7,Winogrande,2,Command R,,85.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 7,Winogrande,3,KImi K2 - Base,,85.32,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 7,Winogrande,4,Qwen2 72B Instruct,,85.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 7,Winogrande,5,Llama 3.1,,84.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
@@ -62,18 +56,8 @@ benchmark_id,benchmark_name,rank,model_name,organization_name,benchmark_score,so
 13,LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models,1,GPT 5,,84.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 13,LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models,2,Gemini 2.5 Pro Exp,,83.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 13,LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models,3,Grok 4,,83.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-13,LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models,4,Claude Sonnet 4.5,,83.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 13,LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models,5,Gemini 2.5 Flash Preview,,82.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-14,AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies,1,Claude 3.5 Sonnet,,90.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-14,AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies,2,Claude 4.5 Sonnet,,89.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-14,AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies,3,Claude 4 Sonnet,,88.3,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 14,AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies,4,gpt-oss-120b,,88.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-14,AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies,5,GPT-5 nano,,87.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-15,SWE-bench: Can Language Models Resolve Real-World GitHub Issues?,1,Claude 4.5 Sonnet,,70.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-15,SWE-bench: Can Language Models Resolve Real-World GitHub Issues?,2,Claude 4 Opus,,67.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-15,SWE-bench: Can Language Models Resolve Real-World GitHub Issues?,3,GPT-5,,65.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-15,SWE-bench: Can Language Models Resolve Real-World GitHub Issues?,4,Claude 4 Sonnet,,64.93,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-15,SWE-bench: Can Language Models Resolve Real-World GitHub Issues?,5,GPT-5 mini,,59.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 16,RewardBench: Evaluating Reward Models for Language Modeling,1,infly/INF-ORM-Llama3.1-70B,,95.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 16,RewardBench: Evaluating Reward Models for Language Modeling,2,ShikaiChen/LDL-Reward-Gemma-2-27B-v0.1,,95.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 16,RewardBench: Evaluating Reward Models for Language Modeling,3,nicolinho/QRM-Gemma-2-27B,,94.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
@@ -122,20 +106,9 @@ benchmark_id,benchmark_name,rank,model_name,organization_name,benchmark_score,so
 25,Multilingual Competition Level Math (MCLM),3,DeepSeek r1,,73.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 25,Multilingual Competition Level Math (MCLM),4,OpenAI o1,,67.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 26,"SIB-200: A Simple, Inclusive, and Big Evaluation Dataset for Topic Classification in 200+ Languages and Dialects",1,XLM-R,,75.9,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-26,"SIB-200: A Simple, Inclusive, and Big Evaluation Dataset for Topic Classification in 200+ Languages and Dialects",2,XLM-R,,71.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 26,"SIB-200: A Simple, Inclusive, and Big Evaluation Dataset for Topic Classification in 200+ Languages and Dialects",3,Glot-500,,64.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 26,"SIB-200: A Simple, Inclusive, and Big Evaluation Dataset for Topic Classification in 200+ Languages and Dialects",4,MLP,,62.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 26,"SIB-200: A Simple, Inclusive, and Big Evaluation Dataset for Topic Classification in 200+ Languages and Dialects",5,GPT-3.5-Turbo,,43.3,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-27,MMLU-Indic,1,Sarvam-M,,79.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-27,MMLU-Indic,2,Llama 4 Scout,,77.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-27,MMLU-Indic,3,Gemma 3,,75.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-27,MMLU-Indic,4,Llama 3.3,,74.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-27,MMLU-Indic,5,Mistral Small,,64.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-28,GSM8k-Indic,1,Sarvam-M,,92.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-28,GSM8k-Indic,2,Gemma 3,,89.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-28,GSM8k-Indic,3,Llama 3.3,,86.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-28,GSM8k-Indic,4,Llama 4 Scout,,83.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-28,GSM8k-Indic,5,Mistral Small,,82.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 29,HEAD-QA: A Healthcare Dataset for Complex Reasoning,1,Claude 3.7 Sonnet (20250219),,91.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 29,HEAD-QA: A Healthcare Dataset for Complex Reasoning,2,Claude 3.5 Sonnet (20241022),,90.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 29,HEAD-QA: A Healthcare Dataset for Complex Reasoning,3,GPT-4o (2024-05-13),,90.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
@@ -156,23 +129,13 @@ benchmark_id,benchmark_name,rank,model_name,organization_name,benchmark_score,so
 32,SocialIQa,3,"Gemini Pro (k-shot, CoT)",,78.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 32,SocialIQa,4,"GPT-3.5 Turbo (k-shot, CoT)",,78.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 32,SocialIQa,5,"Llama-2-70b (k-shot, CoT)",,77.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-33,OpenBookQA,1,Claude 3.5 Sonnet,,97.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-33,OpenBookQA,2,GPT-4 Turbo,,97.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-33,OpenBookQA,3,GPT-4o,,96.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-33,OpenBookQA,4,Claude 3.5 Sonnet,,96.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-33,OpenBookQA,5,GPT-4o,,96.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-34,RACE,1,ALBERT-SingleChoice + transfer learning,,91.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-34,RACE,2,Megatron-BERT,,90.9,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 34,RACE,3,ALBERT-SingleChoice + transfer learning,,90.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-34,RACE,4,ALBERT + DUMA,,89.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 34,RACE,5,Megatron-BERT,,89.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 35,HumanEval,1,Kimi K2 0905,,94.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 35,HumanEval,2,Claude 3.5 Sonnet,,93.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 35,HumanEval,3,GPT-5,,93.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 35,HumanEval,4,Kimi K2 Instruct,,93.3,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 35,HumanEval,5,Qwen2.5-Coder 32B Instruct,,92.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-36,MBPP,1,O1 Preview,,95.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-36,MBPP,2,O1 Mini,,93.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 36,MBPP,3,Llama-3.3 Nemotron Super 49B v1,,91.3,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 36,MBPP,4,Qwen2.5-Coder-32B-Instruct,,90.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 36,MBPP,5,Gemini 1.5 Pro 002,,89.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
@@ -191,16 +154,6 @@ benchmark_id,benchmark_name,rank,model_name,organization_name,benchmark_score,so
 39,Natural Questions,3,PaLM-2 (Bison),,81.3,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 39,Natural Questions,4,GPT-4o (2024-05-13),,80.3,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 39,Natural Questions,5,GPT-4 Turbo (2024-04-09),,79.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-40,LAMBADA,1,PaLM-540B,,89.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-40,LAMBADA,2,PaLM 2-L,,86.9,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-40,LAMBADA,3,GPT-3 175B,,86.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-40,LAMBADA,4,PaLM 2-M,,83.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-40,LAMBADA,5,PaLM-540B,,81.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-41,ANLI,1,T5-3B,,81.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-41,ANLI,2,T0-11B,,75.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-41,ANLI,3,InfoBERT,,75.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-41,ANLI,4,PaLM 2-L,,73.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-41,ANLI,5,RoBERTa,,72.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 42,Tydiqa,1,TuLRv6 - XXL,,84.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 42,Tydiqa,2,BLOOMA,,75.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 42,Tydiqa,3,gpt-4-32k,,71.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
@@ -221,7 +174,6 @@ benchmark_id,benchmark_name,rank,model_name,organization_name,benchmark_score,so
 45,QuAC,3,AERmodel,,75.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 45,QuAC,4,RoR,,74.9,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 45,QuAC,5,EL-QA,,74.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-46,AGI Eval,1,Olmo 3,,88.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 46,AGI Eval,2,Kimi k2,,84.23,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 46,AGI Eval,3,Deepseek v3 base,,79.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 46,AGI Eval,4,GPT-4o,,71.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
@@ -242,10 +194,7 @@ benchmark_id,benchmark_name,rank,model_name,organization_name,benchmark_score,so
 49,Flores-101,4,Claude 3.7 Sonnet,,82.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 49,Flores-101,5,Command A,,81.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 50,QuALITY,1,Llama 3 405B,,95.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-50,QuALITY,2,Claude 3 opus,,90.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 50,QuALITY,3,Clustering and Decomposition using Qwen2.5-7b and chat using DeepSeek,,88.0,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-50,QuALITY,4,RAPTOR + GPT-4,,82.6,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-50,QuALITY,5,Long-context GPT3.5,,74.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 51,MMLU-Redux,1,Kimi K2-Thinking-0905,,94.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 51,MMLU-Redux,2,Claude opus 4,,94.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 51,MMLU-Redux,3,Qwen3-235B-A22B-Thinking-2507,,93.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
@@ -266,16 +215,6 @@ benchmark_id,benchmark_name,rank,model_name,organization_name,benchmark_score,so
 54,IFEval,3,Nova Pro,,92.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 54,IFEval,4,Llama 3.3 70B Instruct,,92.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 54,IFEval,5,Gemma 3 27B,,90.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-55,Terminal Bench,1,Apex2,,64.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-55,Terminal Bench,2,Abacus AI Desktop,,62.3,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-55,Terminal Bench,3,Ante,,60.3,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-55,Terminal Bench,4,Droid (claude-opus-4-1),,58.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-55,Terminal Bench,5,Droid (claude-sonnet-4-5),,57.5,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-56,Terminal Bench 2.0,1,Droid (Claude Opus 4.5),,63.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-56,Terminal Bench 2.0,2,Warp,,61.2,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-56,Terminal Bench 2.0,3,Codex CLI,,60.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-56,Terminal Bench 2.0,4,Letta Code (Claude Opus 4.5),,59.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
-56,Terminal Bench 2.0,5,Warp,,59.1,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 57,τ2-Bench,1,Gemini-3.0-Pro,,85.4,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 57,τ2-Bench,2,Claude-Sonnet-4.5,,84.7,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv
 57,τ2-Bench,3,Qwen3-Max-Thinking-Preview,,80.8,https://github.com/evaleval/benchmark-saturation/blob/6285e3dda145f575a0ccb3f7f4d70cd429832add/data/manual_annotation_data.csv

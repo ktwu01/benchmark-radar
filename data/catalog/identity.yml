@@ -860,6 +860,27 @@ equivalent:
       (860 public split) and the 2024-12-17 release, and llm-stats:facts-grounding
       describes the same 1,719-example, 32k-token benchmark.
 
+  # #1860: three CritPt records, checked for being one benchmark. Two are; the
+  # third is left out until its source shows which instrument it scores.
+  - group_id: critpt
+    basis: reviewer_asserted
+    members: [artificial-analysis:critpt, model-reports:critpt]
+    inherit_from: model-reports:critpt
+    anchors: [arxiv:2509.26574]
+    reviewed_by: jellyfishing2346
+    reviewed_at: 2026-12-31
+    note: >-
+      Both are CritPt (Zhu et al., "Probing the Critical Point (CritPt) of AI
+      Reasoning: a Frontier Physics Research Benchmark"). The model-reports
+      record cites arXiv:2509.26574. Artificial Analysis's CritPt page
+      (https://artificialanalysis.ai/evaluations/critpt) describes the same 71
+      research-level physics challenges, links the same paper, and says it
+      keeps its results on the original dataset, with the authors' revised
+      CritPt v2 on a separate page; v2 is not part of this group.
+      llm-stats:critpt is not included: its page links no paper and describes
+      CritPT as a Qwen-reported mathematical reasoning benchmark, and its
+      GLM-5.2 score (0.167) does not match GLM-5.2's own model card (20.9).
+
 # Related, cross-linked, never merged. Two kinds share this block:
 #
 # The first three are the OpenCompass-internal anchor-sharing pairs from

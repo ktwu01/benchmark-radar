@@ -955,7 +955,7 @@ papers:
   '2610.38544':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-29'
+    retrieved_at: '2027-01-01'
     institutions: []
   '2610.38568':
     basis: null
@@ -2081,7 +2081,7 @@ papers:
   '2612.33656':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.33656
-    retrieved_at: '2026-12-29'
+    retrieved_at: '2027-01-01'
     institutions:
     - YSDA, Applied AI Institute
     - GigaCode Research Center
@@ -2097,7 +2097,7 @@ papers:
   '2612.34255':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.34255
-    retrieved_at: '2026-12-29'
+    retrieved_at: '2027-01-01'
     institutions:
     - Shanghai Jiao Tong University
     - Zhongguancun Academy
@@ -2117,7 +2117,7 @@ papers:
   '2612.37516':
     basis: arxiv_html_affiliations
     source_url: https://arxiv.org/html/2612.37516
-    retrieved_at: '2026-12-29'
+    retrieved_at: '2027-01-01'
     institutions:
     - The Hong Kong Polytechnic University
     - Nanyang Technological University
@@ -2154,6 +2154,12 @@ papers:
     source_url: null
     retrieved_at: '2026-12-31'
     institutions: []
+  '2612.39124':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7254322907
+    retrieved_at: '2027-01-01'
+    institutions:
+    - Tencent (China)
   '2612.39241':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7254268197
@@ -2219,8 +2225,14 @@ papers:
   '2612.42483':
     basis: null
     source_url: null
-    retrieved_at: '2026-12-29'
+    retrieved_at: '2027-01-01'
     institutions: []
+  '2612.44359':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7255046127
+    retrieved_at: '2027-01-01'
+    institutions:
+    - Nanjing University
   '2612.45578':
     basis: openalex_linked_institutions
     source_url: https://openalex.org/W7255101770
@@ -2234,6 +2246,12 @@ papers:
     institutions:
     - University of Warwick
     - University of Hertfordshire
+  '2612.47348':
+    basis: openalex_linked_institutions
+    source_url: https://openalex.org/W7255280755
+    retrieved_at: '2027-01-01'
+    institutions:
+    - University of Illinois Urbana-Champaign
   '2612.47800':
     basis: arxiv_pdf_affiliations
     source_url: https://arxiv.org/pdf/2612.47800

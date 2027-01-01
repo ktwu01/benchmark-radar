@@ -117,7 +117,7 @@ def test_fusion_publishes_inline_charts_limits_and_only_public_sources(fusion: s
     assert fusion.count('<svg class="fusion-svg"') == 4  # 2 charts x (EN + ZH)
     assert 'class="fusion-limits"' in fusion
     assert "vendor-data-qc" not in fusion.lower()
-    for internal_href in ("/saturation/", "/leaderboard/", "/bfe/", "/cite/"):
+    for internal_href in ("/saturation/", "/leaderboard/", "/bfe/", "/publications/"):
         assert f'href="{internal_href}"' in fusion
     assert "scripts/audit_fusion_evidence.py" in fusion
 

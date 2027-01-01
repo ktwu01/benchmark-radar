@@ -25,7 +25,7 @@ from benchmark_radar.site_pages import write_benchmark_pages
 from benchmark_radar.site_showcase import write_showcase
 from benchmark_radar.site_standalone import PAGES_SOURCE_DIR, STANDALONE_PAGES
 
-CITE_LINK = 'href="/cite/"'
+CITE_LINK = 'href="/publications/"'
 
 
 def _site(tmp_path: Path) -> Path:
@@ -55,7 +55,7 @@ def _copy_text(page: str) -> dict:
 
 
 def test_cite_formats_url_is_the_cite_page():
-    assert CITE_URL == "https://benchmark-radar.org/cite/"
+    assert CITE_URL == "https://benchmark-radar.org/publications/"
 
 
 @pytest.mark.parametrize(

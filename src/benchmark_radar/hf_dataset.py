@@ -290,11 +290,16 @@ CC BY-NC-SA 4.0, as stated in the
 @misc{{wu2026benchmarkradarlivingdatabase,
   title={{Benchmark Radar: A Living Database and Search Engine
          for AI Benchmarks and Evaluation}},
-  author={{Wu, Koutian and Zhang, Wenjun and Zhou, Junjie and Han, Pengqian and Bao, Qiming
-          and Shang, Ergan and Wang, Jiayu and Wang, Junkai and Xu, Wanghan
-          and Lu, Songyuanyi and Li, Yixuan and Mizrahi Celekli, Rudy
-          and Ravshanov, Lazizbek and Bian, Yaoliang and Han, Xudong
-          and Shi, Lin}},
+  author={{Wu, Koutian and Zhang, Wenjun and Zhou, Junjie and Han, Pengqian
+          and Bao, Qiming and Shang, Ergan and Wang, Jiayu and Wang, Junkai
+          and Xu, Wanghan and Lu, Songyuanyi and Li, Yixuan
+          and Mizrahi Celekli, Rudy and Ravshanov, Lazizbek and Bian, Yaoliang
+          and Han, Xudong and Khan, Faizan and Yang, Xinmei and Xu, Jiajun
+          and Wu, Chenwei and Chen, Yixiong and Zou, Jiaru and Zhang, Xichong
+          and Gao, Yuan and Liu, Pinxin and Zhang, Jianshu and Lyu, Zhiheng
+          and Yang, Shentao and Yang, Xiyuan and Wu, Zundong and Luo, Tongxu
+          and Jiang, Qi and Zhang, Zongzheng and Shi, Lin and Wu, Yingcheng
+          and Yang, Ling}},
   year={{2026}},
   eprint={{2609.11115}},
   archivePrefix={{arXiv}},
