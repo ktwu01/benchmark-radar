@@ -38,7 +38,7 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Generate contributors image
-        uses: jaywcjlove/github-action-contributors@86707f6d4c2469ce6b46bc3367253ebd41ee242c # v2.1.0
+        uses: jaywcjlove/github-action-contributors@7c055b13b82a59453e7419efffc0df86015ae0b9 # v2.1.0
         with:
           output: assets/contributors.svg
           avatarSize: 42
