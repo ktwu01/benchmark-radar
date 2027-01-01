@@ -1105,6 +1105,20 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  # RobotAgentBench (#1945). Average is the mean of the five task-level scores;
+  # Open-Ended is scenario-level progress, reported separately.
+  - benchmark_id: robotagentbench
+    metric: task_level_average
+    direction: higher_is_better
+    unit: score
+    min_score: 0
+    max_score: 100
+  - benchmark_id: robotagentbench_open_ended
+    metric: open_ended_progress
+    direction: higher_is_better
+    unit: score
+    min_score: 0
+    max_score: 100
 results:
   - benchmark_id: harvey_lab
     instrument: harvey_lab_mercor_1749
@@ -39304,3 +39318,446 @@ results:
     reported_at: 2025-02-19
     value: 8.83
     read_from: html_text
+  # RobotAgentBench (#1945): Table 1 of arXiv 2610.34649v1 for the paper's 18
+  # entries, and the leaderboard data at commit 14eb98c for the four added since.
+  # Average and Open-Ended are separate metrics, so each has its own benchmark id.
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "π0.5"
+    organization: "Kevin Black et al."
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 11.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "π0.5"
+    organization: "Kevin Black et al."
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 1.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "Xiaomi Robotics-1"
+    organization: "Xiaomi"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 12.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "Xiaomi Robotics-1"
+    organization: "Xiaomi"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 0.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness; fine-tuned on the RobotAgentBench simulation dataset (Appendix C)"
+    model: "InternVLA-A1.5"
+    organization: "InternRobotics"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 18.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness; fine-tuned on the RobotAgentBench simulation dataset (Appendix C)"
+    model: "InternVLA-A1.5"
+    organization: "InternRobotics"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 1.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "MolmoAct2"
+    organization: "Allen AI"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 3.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "MolmoAct2"
+    organization: "Allen AI"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 1.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "LingBot-VLA2"
+    organization: "Robbyant"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 5.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "LingBot-VLA2"
+    organization: "Robbyant"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 0.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "HY-VLA"
+    organization: "Tencent"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 7.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "HY-VLA"
+    organization: "Tencent"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 0.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "Galaxea G0.5"
+    organization: "Yicheng Liu et al."
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 11.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "Galaxea G0.5"
+    organization: "Yicheng Liu et al."
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 1.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "X-VLA"
+    organization: "Jinliang Zheng et al."
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 5.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
+    model: "X-VLA"
+    organization: "Jinliang Zheng et al."
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 0.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "leaderboard data (app.js, Table 1 block); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness; zero-shot, controlling only the arms and grippers with the head, waist and mobile base fixed; the leaderboard leaves the Discovery cell blank but includes its measured value in Average"
+    model: "Dream-1"
+    organization: "Dream Labs"
+    source_id: robotagentbench_leaderboard_14eb98c
+    reported_at: 2026-11-19
+    value: 19.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "leaderboard data (app.js, Table 1 block); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness; zero-shot, controlling only the arms and grippers with the head, waist and mobile base fixed; the leaderboard leaves the Discovery cell blank but includes its measured value in Average"
+    model: "Dream-1"
+    organization: "Dream Labs"
+    source_id: robotagentbench_leaderboard_14eb98c
+    reported_at: 2026-11-19
+    value: 3.0
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness"
+    model: "τ0 (low-level policy)"
+    organization: "SII Research"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 4.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness"
+    model: "τ0 (low-level policy)"
+    organization: "SII Research"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 0.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness"
+    model: "OpenWAM-Alpha"
+    organization: "Yuran Wang et al."
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 8.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness"
+    model: "OpenWAM-Alpha"
+    organization: "Yuran Wang et al."
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 2.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness"
+    model: "LingBot-VA"
+    organization: "Robbyant"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 3.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness"
+    model: "LingBot-VA"
+    organization: "Robbyant"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 0.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6 Astra"
+    organization: "OpenAI"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 31.0
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6 Astra"
+    organization: "OpenAI"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 8.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Claude Code powered by Opus 5.5; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 33.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Claude Code powered by Opus 5.5; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 9.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Antigravity CLI powered by Gemini 4 Argon; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "Gemini 4 Argon"
+    organization: "Google"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 39.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Antigravity CLI powered by Gemini 4 Argon; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "Gemini 4 Argon"
+    organization: "Google"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 9.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "leaderboard data (app.js, Table 1 block); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6.2 Astra (listed as Astra 6.2); planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robotagentbench_leaderboard_14eb98c
+    reported_at: 2026-11-19
+    value: 62.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "leaderboard data (app.js, Table 1 block); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6.2 Astra (listed as Astra 6.2); planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6.2 Astra"
+    organization: "OpenAI"
+    source_id: robotagentbench_leaderboard_14eb98c
+    reported_at: 2026-11-19
+    value: 17.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "leaderboard data (app.js, Table 1 block); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Claude Code powered by Fable 5.2; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "Claude Fable 5.2"
+    organization: "Anthropic"
+    source_id: robotagentbench_leaderboard_14eb98c
+    reported_at: 2026-11-19
+    value: 49.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "leaderboard data (app.js, Table 1 block); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Claude Code powered by Fable 5.2; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "Claude Fable 5.2"
+    organization: "Anthropic"
+    source_id: robotagentbench_leaderboard_14eb98c
+    reported_at: 2026-11-19
+    value: 10.1
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "leaderboard data (app.js, Table 1 block); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Antigravity CLI powered by Gemini 4 Carbon; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "Gemini 4 Carbon"
+    organization: "Google"
+    source_id: robotagentbench_leaderboard_14eb98c
+    reported_at: 2026-11-19
+    value: 46.9
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "leaderboard data (app.js, Table 1 block); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Antigravity CLI powered by Gemini 4 Carbon; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "Gemini 4 Carbon"
+    organization: "Google"
+    source_id: robotagentbench_leaderboard_14eb98c
+    reported_at: 2026-11-19
+    value: 9.3
+    read_from: html_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra with InternVLA-A1.5; planner/executor/verifier –/L/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6 Astra + InternVLA-A1.5 (–/L/C)"
+    organization: "OpenAI and InternRobotics"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 23.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra with InternVLA-A1.5; planner/executor/verifier –/L/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6 Astra + InternVLA-A1.5 (–/L/C)"
+    organization: "OpenAI and InternRobotics"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 3.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra with InternVLA-A1.5; planner/executor/verifier C/L/– (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6 Astra + InternVLA-A1.5 (C/L/–)"
+    organization: "OpenAI and InternRobotics"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 26.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra with InternVLA-A1.5; planner/executor/verifier C/L/– (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6 Astra + InternVLA-A1.5 (C/L/–)"
+    organization: "OpenAI and InternRobotics"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 9.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra with InternVLA-A1.5; planner/executor/verifier C/H/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6 Astra + InternVLA-A1.5 (C/H/C)"
+    organization: "OpenAI and InternRobotics"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 48.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra with InternVLA-A1.5; planner/executor/verifier C/H/C (C coding agent, L learned policy, H hybrid, – absent)"
+    model: "GPT-6 Astra + InternVLA-A1.5 (C/H/C)"
+    organization: "OpenAI and InternRobotics"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 15.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench
+    instrument: robotagentbench_task_level
+    protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent); harness-level recursive self-improvement, round 10 of 10"
+    model: "GPT-6 Astra (10 RSI rounds)"
+    organization: "OpenAI"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 42.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: robotagentbench_open_ended
+    instrument: robotagentbench_open_ended
+    protocol: "Table 1 (§3.2); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; robot agent: Codex powered by GPT-6 Astra; planner/executor/verifier C/C/C (C coding agent, L learned policy, H hybrid, – absent); harness-level recursive self-improvement, round 10 of 10"
+    model: "GPT-6 Astra (10 RSI rounds)"
+    organization: "OpenAI"
+    source_id: robotagentbench_paper_2610_34649v1
+    reported_at: 2026-10-26
+    value: 10.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
