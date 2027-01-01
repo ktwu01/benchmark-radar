@@ -57,7 +57,26 @@ RADAR_HIGHWIRE_AUTHORS: tuple[str, ...] = (
     "Ravshanov, Lazizbek",
     "Bian, Yaoliang",
     "Han, Xudong",
+    "Khan, Faizan",
+    "Yang, Xinmei",
+    "Xu, Jiajun",
+    "Wu, Chenwei",
+    "Chen, Yixiong",
+    "Zou, Jiaru",
+    "Zhang, Xichong",
+    "Gao, Yuan",
+    "Liu, Pinxin",
+    "Zhang, Jianshu",
+    "Lyu, Zhiheng",
+    "Yang, Shentao",
+    "Yang, Xiyuan",
+    "Wu, Zundong",
+    "Luo, Tongxu",
+    "Jiang, Qi",
+    "Zhang, Zongzheng",
     "Shi, Lin",
+    "Wu, Yingcheng",
+    "Yang, Ling",
 )
 
 # The catalogs the score layer reads. LLM Stats asks for credit visible to
@@ -128,7 +147,11 @@ PUBLICATIONS: tuple[Publication, ...] = (
         authors=(
             "Koutian Wu, Wenjun Zhang, Junjie Zhou, Pengqian Han, Qiming Bao, Ergan Shang, "
             "Jiayu Wang, Junkai Wang, Wanghan Xu, Songyuanyi Lu, Yixuan Li, "
-            "Rudy Mizrahi Celekli, Lazizbek Ravshanov, Yaoliang Bian, Xudong Han, and Lin Shi"
+            "Rudy Mizrahi Celekli, Lazizbek Ravshanov, Yaoliang Bian, Xudong Han, Faizan Khan, "
+            "Xinmei Yang, Jiajun Xu, Chenwei Wu, Yixiong Chen, Jiaru Zou, Xichong Zhang, "
+            "Yuan Gao, Pinxin Liu, Jianshu Zhang, Zhiheng Lyu, Shentao Yang, Xiyuan Yang, "
+            "Zundong Wu, Tongxu Luo, Qi Jiang, Zongzheng Zhang, Lin Shi, Yingcheng Wu, "
+            "and Ling Yang"
         ),
         note=(
             "Primary citation for Benchmark Radar. Cite this report whenever your paper, "
