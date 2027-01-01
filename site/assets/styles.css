@@ -835,6 +835,13 @@ h1 {
   padding-top: clamp(0.75rem, 1vw, 1.25rem);
 }
 
+.official-site-subhead {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
 .today-toolbar {
   display: flex;
   justify-content: flex-end;
@@ -4742,7 +4749,8 @@ footer {
   color: var(--muted);
 }
 
-.copyright {
+.copyright,
+.official-domain-note {
   margin: 0;
   font-size: 0.72rem;
 }

@@ -65,13 +65,13 @@ ABOUT_LEDE = (
 )
 
 _OFFICIAL_DOMAINS = (
-    "The official web portals for Benchmark Radar are benchmark-radar.org (canonical) "
-    "and BenchmarkRadar.ai. Every page, score table, and daily brief is built "
-    "deterministically from the official open-source repository "
+    "The official Benchmark Radar is benchmark-radar.org (canonical), with "
+    "BenchmarkRadar.ai as an official domain. Every page, score table, and daily brief "
+    "is built deterministically from the official open-source repository "
     "(github.com/ktwu01/benchmark-radar), documented in the technical report "
     "(arXiv:2609.11115), and archived on Hugging Face "
-    "(huggingface.co/datasets/ktwu01/benchmark-radar). Benchmark Radar is not "
-    "affiliated with unrelated .com websites."
+    "(huggingface.co/datasets/ktwu01/benchmark-radar). benchmark-radar.com is not "
+    "affiliated with this project."
 )
 
 # Every place this project publishes. External links are part of the point:

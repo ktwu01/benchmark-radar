@@ -176,6 +176,16 @@ def _questions(records: int | None, days: int | None) -> list[tuple[str, str, st
             "resale, bulk redistribution, and automated scraping require a written license "
             f"from Koutian Wu ({MEDIA_CONTACT}).",
         ),
+        (
+            "What is the official Benchmark Radar website?",
+            "The official Benchmark Radar is "
+            f"{_link(f'{SITE_URL}/', 'benchmark-radar.org')} "
+            f"(with {_link('https://benchmarkradar.ai/', 'BenchmarkRadar.ai')} as an "
+            "official domain). benchmark-radar.com is not affiliated with this project.",
+            "The official Benchmark Radar is benchmark-radar.org "
+            "(with BenchmarkRadar.ai as an official domain). "
+            "benchmark-radar.com is not affiliated with this project.",
+        ),
     ]
     # An answer with no markup is its own plain text.
     return [(q, html, text or html) for q, html, text in items]
@@ -277,6 +287,14 @@ def _questions_zh(records: int | None, days: int | None) -> list[tuple[str, str,
             f"须获得 Koutian Wu 的书面授权（{_link(mail, MEDIA_CONTACT)}）。",
             "非商业学术与个人使用在规范引用前提下免费；商业使用、转售、批量再分发与自动抓取"
             f"须获得 Koutian Wu 的书面授权（{MEDIA_CONTACT}）。",
+        ),
+        (
+            "Benchmark Radar 的官方网站是什么？",
+            f"Benchmark Radar 的官方网站是 {_link(f'{SITE_URL}/', 'benchmark-radar.org')}"
+            f"（{_link('https://benchmarkradar.ai/', 'BenchmarkRadar.ai')} 同为官方域名）。"
+            "benchmark-radar.com 与本项目无关。",
+            "Benchmark Radar 的官方网站是 benchmark-radar.org"
+            "（BenchmarkRadar.ai 同为官方域名）。benchmark-radar.com 与本项目无关。",
         ),
     ]
     return [(q, html, text or html) for q, html, text in items]
