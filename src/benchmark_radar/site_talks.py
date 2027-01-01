@@ -52,6 +52,23 @@ class Talk(NamedTuple):
 # Newest first. Each deck lives in its own folder: /talks/<venue>-<year>/.
 TALKS: tuple[Talk, ...] = (
     Talk(
+        slug="ez-2027",
+        venue="EZ · 中文技术分享 · 2027",
+        title="谁来给 AI 出考题？4,525 个 Benchmark 的第一次大考",
+        summary=(
+            "Koutian Wu, UT Austin. Benchmark 就是给 AI 的一套统一考试。我们给 4,525 套考题分了级，"
+            "只有 1 套在问开考前没人知道答案的问题。这场分享讲考题都在考什么，分数怎么读，"
+            "好题怎么出。"
+        ),
+        when="Saturday, January 2, 2027, 9:00 PM Central Time (2027 年 1 月 3 日 北京时间 11:00)",
+        image_alt="标题页：谁来给 AI 出考题？4,525 个 Benchmark 的第一次大考 — EZ 中文技术分享",
+        links=(
+            ("Slides (中文)", "/talks/ez-2027/"),
+            ("Bench Book (中文)", "https://ai-benchmark-book.com/zh-CN/"),
+            ("Benchmarks’ First Exam", "https://benchmarkfirstexam.com/"),
+        ),
+    ),
+    Talk(
         slug="cli-tutorial-2026",
         venue="Video walkthrough · in Chinese",
         title="Benchmark Radar CLI: finding benchmarks to test a research idea",
@@ -161,7 +178,7 @@ def talks_page(dashboard_html: str, app_js: str) -> str:
         "name": TALKS_TITLE,
         "url": canonical,
         "description": TALKS_DESCRIPTION,
-        "inLanguage": ["en"],
+        "inLanguage": ["en", "zh-Hans"],
         "isPartOf": website_reference(),
         "about": organization_reference(),
     }
