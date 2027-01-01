@@ -93,6 +93,15 @@ the steps in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). When the us
 merge, run `gh pr merge --merge --admin --match-head-commit <sha>`. A push after
 your check then cannot slip in. Never squash.
 
+Right before that merge, fetch the head and the latest `main` and run
+`python scripts/check_merge_result.py pr/<N>`. CI checked the PR against an
+older `main`, and two PRs can each give the same slug or logo ID to a
+different record without any line conflict, as #1706, #1871 and #1842 did
+(#1911). The check takes seconds. If it reports anything, ask for the fix it
+prints instead of merging: merge `main`, delete the PR's own entry for the
+colliding value (both rebuild scripts keep existing assignments), and rerun the
+rebuild it names.
+
 ## 9. Does it do what the linked issue asks, and is the result easier to read?
 
 Open the issue and the PR description side by side. List each thing the issue

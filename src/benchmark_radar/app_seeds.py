@@ -24,8 +24,6 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
-from .citation import apa_citation
-from .media import MEDIA_COVERAGE
 from .model_scores import (
     CAPABILITY_ORDER,
     DATE_LABELS,
@@ -1702,40 +1700,9 @@ def view_seeds(
 
 # --- Utility dialogs ----------------------------------------------------------
 
-# These are the verbatim public values used by openCite and openCli in app.js.
+# These are the verbatim public values used by openCli in app.js.
 # Tests compare both renderers so a change to either copy fails instead of
-# quietly giving a crawler a different setup prompt or citation than a reader.
-CITE_DOI_URL = "https://arxiv.org/abs/2609.11115"
-CITE_CFF_URL = "https://github.com/ktwu01/benchmark-radar/blob/main/CITATION.cff"
-# The site dialog and the CLI reminder share citation.py's title and author
-# list, so the APA a reader copies is the APA an agent is asked for.
-CITE_APA = apa_citation()
-CITE_BIBTEX = """@misc{wu2026benchmarkradarlivingdatabase,
-      title={Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation},
-      author={Koutian Wu and Wenjun Zhang and Junjie Zhou and Pengqian Han and Qiming Bao and
-              Ergan Shang and Jiayu Wang and Junkai Wang and Wanghan Xu and
-              Songyuanyi Lu and Yixuan Li and Rudy {Mizrahi Celekli} and
-              Lazizbek Ravshanov and Yaoliang Bian and Xudong Han and Lin Shi},
-      year={2026},
-      eprint={2609.11115},
-      archivePrefix={arXiv},
-      primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2609.11115},
-}"""
-
-# The catalogs the score layer reads. LLM Stats asks for credit visible to
-# readers with a link back, and the citation card is where a reader goes to ask
-# where this data came from, so the credit lives there rather than in a file
-# only contributors open.
-SCORE_SOURCE_LINKS: tuple[tuple[str, str], ...] = (
-    ("LLM Stats", "https://llm-stats.com"),
-    ("Artificial Analysis", "https://artificialanalysis.ai"),
-    ("OpenCompass Hub", "https://hub.opencompass.org.cn"),
-    ("Benchmark Saturation", "https://github.com/evaleval/benchmark-saturation"),
-    ("Aider", "https://aider.chat/docs/leaderboards/"),
-)
-CITE_CREDIT_LEAD = "Benchmark score data comes from lab model reports and from"
-
+# quietly giving a crawler a different setup prompt than a reader.
 CLI_SKILL_URL = (
     "https://github.com/ktwu01/benchmark-radar/blob/main/skills/benchmark-radar/SKILL.md"
 )
@@ -1760,54 +1727,6 @@ def _copy_block(label: str, value: str, hint: str, hide_label: bool = False) -> 
         "</button>"
         "</section>"
     )
-
-
-def _cite_credit() -> str:
-    """The sentence both renderers draw, so the seed and app.js cannot drift."""
-    links = [
-        f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(name)}</a>'
-        for name, url in SCORE_SOURCE_LINKS
-    ]
-    joined = f"{', '.join(links[:-1])} and {links[-1]}"
-    return f"{esc(CITE_CREDIT_LEAD)} {joined}."
-
-
-def _cite_media() -> str:
-    """Coverage under the citation formats, mirrored by app.js's citeMedia()."""
-    rows = "".join(
-        f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>'
-        f' <span class="cite-media-note">{esc(note)}</span></li>'
-        for label, url, note in MEDIA_COVERAGE
-    )
-    return (
-        '<section class="cite-media" aria-labelledby="cite-media-title">'
-        '<h3 class="cite-media-title" id="cite-media-title">In the media</h3>'
-        f'<ul class="cite-media-list">{rows}</ul></section>'
-    )
-
-
-def _cite_seed() -> dict[str, str]:
-    blocks = "".join(
-        (
-            _copy_block("APA", CITE_APA, "Click to copy"),
-            _copy_block("BibTeX", CITE_BIBTEX, "Click to copy"),
-            _copy_block("Citation file (.cff)", CITE_CFF_URL, "Click to copy link"),
-        )
-    )
-    content = (
-        '<p class="detail-source">Benchmark Radar</p>'
-        '<h2 class="detail-title cite-title" id="cite-title">Cite this work</h2>'
-        '<p class="detail-summary">'
-        "Pick the format your paper or repository needs, then click it to copy."
-        "</p>"
-        f'<div class="copy-blocks">{blocks}</div>'
-        '<a class="secondary-link dialog-link" '
-        f'href="{esc(CITE_CFF_URL)}" target="_blank" rel="noopener">'
-        "View the citation file</a>"
-        f'<p class="cite-credit">{_cite_credit()}</p>'
-        f"{_cite_media()}"
-    )
-    return {'<div id="cite-content"></div>': (f'<div id="cite-content" data-seed>{content}</div>')}
 
 
 def _cli_seed() -> dict[str, str]:
@@ -1902,6 +1821,5 @@ def utility_seeds(dashboard: dict[str, Any]) -> dict[str, dict[str, str]]:
     """Initial content for every utility route's existing dashboard dialog."""
     return {
         "cli": _cli_seed(),
-        "cite": _cite_seed(),
         "rubric": _rubric_seed(dashboard),
     }

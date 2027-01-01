@@ -576,18 +576,30 @@ def main() -> None:
         from .library_signals import assign_library_signals, load_library_signals
 
         signals = assign_library_signals(all_records, load_library_signals())
+        from .paper_citations import (
+            assign_paper_citations,
+            load_paper_citations,
+            paper_citations_source,
+        )
+
+        # Raw records, as for the signals: a paper a record only borrows through
+        # identity inheritance is not its own paper.
+        citations_document = load_paper_citations()
+        citations = assign_paper_citations(all_records, citations_document)
         index = build_benchmark_index(
             resolved_records,
             series_by_key,
             all_observations,
             directions_by_key=directions,
             signals_by_key=signals,
+            citations_by_key=citations,
         )
         index_path = write_benchmark_index(
             index,
             Path("site/data/benchmark-index.json"),
             documents=document_registry(resolved_records),
             library_taxonomy=library_taxonomy(library_document),
+            paper_citations_source=paper_citations_source(citations_document),
         )
 
         shard_report = write_shards(
@@ -614,7 +626,9 @@ def main() -> None:
             f"index: {len(index)} searchable records -> {index_path}\n"
             f"shards: {shard_report['shard_count']} files, "
             f"{shard_report['total_bytes'] / 1024:.0f} KiB -> {shard_report['output_dir']}\n"
-            f"benchmark pages: {pages_report['page_count']} files -> {pages_report['output_dir']}\n"
+            f"benchmark pages: {pages_report['page_count']} files "
+            f"({pages_report['noindex_count']} noindex, not in the sitemap) "
+            f"-> {pages_report['output_dir']}\n"
             f"card lookup: {pages_report['card']['key_count']} links, "
             f"{pages_report['card']['benchmark_count']} benchmarks -> "
             f"{pages_report['card']['lookup_path']}\n"

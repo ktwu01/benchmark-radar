@@ -873,6 +873,7 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
         load_library_directions,
     )
     from .library_signals import assign_library_signals, load_library_signals
+    from .paper_citations import assign_paper_citations, load_paper_citations
 
     catalog_dir = root / "data" / "catalog"
     try:
@@ -915,12 +916,16 @@ def _trace_rebuild(root: Path, population: list[dict[str, Any]], key: str) -> di
         signals = assign_library_signals(
             population, load_library_signals(catalog_dir / "claire_library_signals.json")
         )
+        citations = assign_paper_citations(
+            population, load_paper_citations(catalog_dir / "paper_citations.json")
+        )
         [index_row] = build_benchmark_index(
             [record],
             series_by_key,
             observations,
             directions_by_key=directions,
             signals_by_key=signals,
+            citations_by_key=citations,
         )
         related_index = build_related_index(resolved_population, identity.siblings_by_key)
         shard = build_shard(

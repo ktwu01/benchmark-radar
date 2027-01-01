@@ -1,5 +1,8 @@
 :root {
   color-scheme: light;
+  /* A strong ease-out for UI feedback, from emil-design-eng (#422): the
+     built-in curves are too weak for a press to read as immediate. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --panel: #ffffff;
   --canvas: #f4f6f7;
   --ink: #172026;
@@ -429,12 +432,29 @@ th {
     transform 60ms ease;
 }
 
-.repo-badge:hover,
 .repo-badge:focus-visible {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--panel);
   transform: translateY(-1px);
+}
+
+/* Touch screens fire a hover on tap and keep it until the next tap
+   elsewhere, so the lifted dark badge and its label stuck on after the
+   language button was tapped. Only a real pointer gets the hover (#422). */
+@media (hover: hover) and (pointer: fine) {
+  .repo-badge:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--panel);
+    transform: translateY(-1px);
+  }
+
+  .repo-badge:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    visibility: visible;
+  }
 }
 
 /* Utility labels should appear with the interaction, not after the browser's
@@ -464,7 +484,6 @@ th {
   white-space: nowrap;
 }
 
-.repo-badge:hover::after,
 .repo-badge:focus-visible::after {
   opacity: 1;
   transform: translate(-50%, 0);
@@ -483,9 +502,14 @@ th {
   transform: translate(0, -0.2rem);
 }
 
-.masthead-end > .repo-badge:last-child:hover::after,
 .masthead-end > .repo-badge:last-child:focus-visible::after {
   transform: translate(0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .masthead-end > .repo-badge:last-child:hover::after {
+    transform: translate(0, 0);
+  }
 }
 
 /* The language control is a <button>, not an <a>, because it
@@ -617,16 +641,6 @@ button.repo-badge svg {
 }
 
 #cli-nav:not(.nav-active):hover {
-  background: var(--panel);
-}
-
-/* Cite is the same kind of dialog-opener as CLI: a real page path that still
-   opens the familiar panel, so it gets the same inactive-blue treatment. */
-#cite-nav:not(.nav-active) {
-  color: var(--blue-deep);
-}
-
-#cite-nav:not(.nav-active):hover {
   background: var(--panel);
 }
 
@@ -868,6 +882,13 @@ h1 {
   padding-top: clamp(0.75rem, 1vw, 1.25rem);
 }
 
+.official-site-subhead {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
 .today-toolbar {
   display: flex;
   justify-content: flex-end;
@@ -999,10 +1020,16 @@ select:focus-visible {
   background: var(--blue);
 }
 
-.content-grid-divider:hover .content-grid-divider-grip,
 .content-grid-divider:focus-visible .content-grid-divider-grip {
   background: var(--blue);
   transform: scaleX(1.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .content-grid-divider:hover .content-grid-divider-grip {
+    background: var(--blue);
+    transform: scaleX(1.25);
+  }
 }
 
 .content-grid-divider[data-dragging="true"]::before {
@@ -4274,7 +4301,7 @@ dialog {
   box-shadow: 0 25px 90px rgb(15 29 35 / 35%);
 }
 
-/* The generated /cli/, /cite/ and /rubric/ documents ship their familiar
+/* The generated /cli/ and /rubric/ documents ship their familiar
    dialog already open, so their useful content is visible before app.js runs.
    A non-modal <dialog open> otherwise keeps its document position near the
    footer; pin the seeded first paint inside the viewport. The router promotes
@@ -4318,7 +4345,7 @@ dialog::backdrop {
   line-height: 1.2;
 }
 
-/* On /cli/, /cite/ and /rubric/ the open sheet's title is the page's h1
+/* On /cli/ and /rubric/ the open sheet's title is the page's h1
    (issue #945). This restates the h2 values the global h1 rule changes, at the
    same specificity as a bare h1, so the tag never changes how it looks. */
 h1:where(.detail-title) {
@@ -4437,60 +4464,13 @@ h1:where(.detail-title) {
   word-break: break-all;
 }
 
-/* Shared by the citation panel at /cite/ and the CLI panel at /cli/: blocks of
+/* Used by the CLI panel at /cli/: blocks of
    text a reader came to copy, stacked in one column so each one's label is
    readable before a character of the block itself is. */
 .copy-blocks {
   display: grid;
   gap: 1.5rem;
   margin: 1.5rem 0;
-}
-
-/* The source credit closes the citation card, so it is deliberately quiet: a
-   footnote under the formats a reader came for, not a section competing with
-   them. LLM Stats asks for credit visible to readers with a link back, and a
-   line nobody can find would not honor that, so it stays legible while staying
-   small. */
-.cite-credit {
-  margin: 1.6rem 0 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
-.cite-credit a {
-  color: inherit;
-  text-decoration: underline;
-}
-
-.cite-media {
-  margin-top: 1.6rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
-}
-
-.cite-media-title {
-  margin: 0 0 0.7rem;
-  font-size: 0.95rem;
-}
-
-.cite-media-list {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-
-.cite-media-list a {
-  color: var(--ink);
-}
-
-.cite-media-note {
-  color: var(--muted);
-  font-size: 0.78rem;
 }
 
 .copy-label {
@@ -4775,7 +4755,8 @@ footer {
   color: var(--muted);
 }
 
-.copyright {
+.copyright,
+.official-domain-note {
   margin: 0;
   font-size: 0.72rem;
 }
@@ -8461,4 +8442,17 @@ dialog.share-queue[open] {
   margin-top: var(--space-2, 0.5rem);
   font-family: var(--utility, monospace);
   font-size: 0.75rem;
+}
+
+/* Press feedback (#422, emil-design-eng's button recipe): a pressable
+   element shrinks slightly while held, so a tap visibly lands. `scale` is
+   the standalone property, so it adds to a button's own `transform` rather
+   than replacing it. `:where()` keeps the transition at zero specificity: a
+   button with its own `transition` keeps it and presses without easing. */
+:where(button) {
+  transition: scale 160ms var(--ease-out);
+}
+
+button:not(:disabled, [aria-disabled="true"]):active {
+  scale: 0.97;
 }

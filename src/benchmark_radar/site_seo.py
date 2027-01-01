@@ -36,11 +36,11 @@ INDEXABLE_VIEWS: tuple[tuple[str, str], ...] = (
     ("Landscape", "/leaderboard/"),
     ("Explore", "/explore/"),
     ("CLI", "/cli/"),
-    ("Cite", "/cite/"),
     ("Scoring rubric", "/rubric/"),
 )
 
 BENCHMARK_DIRECTORY_PATH = "/benchmarks/"
+PUBLICATIONS_PATH = "/publications/"
 
 # Each talk deck is a hand-written page committed under site/talks/<slug>/, and
 # the build writes only site/talks/index.html, so the sitemap finds them on disk.

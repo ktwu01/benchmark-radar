@@ -33,8 +33,46 @@ authors:
     given-names: Yaoliang
   - family-names: Han
     given-names: Xudong
+  - family-names: Khan
+    given-names: Faizan
+  - family-names: Yang
+    given-names: Xinmei
+  - family-names: Xu
+    given-names: Jiajun
+  - family-names: Wu
+    given-names: Chenwei
+  - family-names: Chen
+    given-names: Yixiong
+  - family-names: Zou
+    given-names: Jiaru
+  - family-names: Zhang
+    given-names: Xichong
+  - family-names: Gao
+    given-names: Yuan
+  - family-names: Liu
+    given-names: Pinxin
+  - family-names: Zhang
+    given-names: Jianshu
+  - family-names: Lyu
+    given-names: Zhiheng
+  - family-names: Yang
+    given-names: Shentao
+  - family-names: Yang
+    given-names: Xiyuan
+  - family-names: Wu
+    given-names: Zundong
+  - family-names: Luo
+    given-names: Tongxu
+  - family-names: Jiang
+    given-names: Qi
+  - family-names: Zhang
+    given-names: Zongzheng
   - family-names: Shi
     given-names: Lin
+  - family-names: Wu
+    given-names: Yingcheng
+  - family-names: Yang
+    given-names: Ling
 repository-code: "https://github.com/ktwu01/benchmark-radar"
 url: "https://benchmark-radar.org/"
 license: MIT
@@ -78,8 +116,46 @@ preferred-citation:
       given-names: Yaoliang
     - family-names: Han
       given-names: Xudong
+    - family-names: Khan
+      given-names: Faizan
+    - family-names: Yang
+      given-names: Xinmei
+    - family-names: Xu
+      given-names: Jiajun
+    - family-names: Wu
+      given-names: Chenwei
+    - family-names: Chen
+      given-names: Yixiong
+    - family-names: Zou
+      given-names: Jiaru
+    - family-names: Zhang
+      given-names: Xichong
+    - family-names: Gao
+      given-names: Yuan
+    - family-names: Liu
+      given-names: Pinxin
+    - family-names: Zhang
+      given-names: Jianshu
+    - family-names: Lyu
+      given-names: Zhiheng
+    - family-names: Yang
+      given-names: Shentao
+    - family-names: Yang
+      given-names: Xiyuan
+    - family-names: Wu
+      given-names: Zundong
+    - family-names: Luo
+      given-names: Tongxu
+    - family-names: Jiang
+      given-names: Qi
+    - family-names: Zhang
+      given-names: Zongzheng
     - family-names: Shi
       given-names: Lin
+    - family-names: Wu
+      given-names: Yingcheng
+    - family-names: Yang
+      given-names: Ling
   doi: "10.48550/arXiv.2609.11115"
   month: 9
   year: 2026
