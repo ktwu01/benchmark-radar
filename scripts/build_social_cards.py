@@ -263,7 +263,7 @@ def build_16x9(
   }}
   .domain-pill {{
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--teal);
     background: rgba(29, 107, 102, 0.10);
@@ -271,6 +271,7 @@ def build_16x9(
     padding: 4px 11px;
     border-radius: 999px;
     margin-left: 4px;
+    white-space: nowrap;
   }}
   .tagline {{
     font-size: 18px;
@@ -455,9 +456,9 @@ def build_16x9(
     <header class="header">
       <div class="brand-col">
         <div class="brand-row">
-          <img class="brand-icon" src="{icon_uri}" alt="BenchmarkRadar.Ai">
-          <h1 class="brand-name">BenchmarkRadar.Ai</h1>
-          <span class="domain-pill">Open-Source AI Eval Registry</span>
+          <img class="brand-icon" src="{icon_uri}" alt="BenchmarkRadar.AI">
+          <h1 class="brand-name">BenchmarkRadar.AI</h1>
+          <span class="domain-pill">https://github.com/ktwu01/benchmark-radar</span>
         </div>
         <p class="tagline">
           The open living database &amp; search engine for AI benchmarks:
@@ -519,7 +520,7 @@ def build_16x9(
       <div class="proof-panel">
         <div class="panel-head">
           <div class="panel-title"><strong>{n_contrib}</strong> GitHub contributors</div>
-          <div class="panel-sub">github.com/ktwu01/benchmark-radar</div>
+          <div class="panel-sub">Open-source collaboration</div>
         </div>
         <div class="avatars-grid">
           {render_avatars(avatars, 33)}
@@ -630,13 +631,14 @@ def build_3x1(
   }}
   .domain-pill {{
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--teal);
     background: rgba(29, 107, 102, 0.10);
     border: 1px solid rgba(29, 107, 102, 0.24);
-    padding: 4px 11px;
+    padding: 4px 10px;
     border-radius: 999px;
+    white-space: nowrap;
   }}
   .tagline {{
     font-size: 16.5px;
@@ -839,9 +841,9 @@ def build_3x1(
     <div class="left-col">
       <div class="brand-head">
         <div class="brand-row">
-          <img class="brand-icon" src="{icon_uri}" alt="BenchmarkRadar.Ai">
-          <h1 class="brand-name">BenchmarkRadar.Ai</h1>
-          <span class="domain-pill">Open-Source AI Eval Registry</span>
+          <img class="brand-icon" src="{icon_uri}" alt="BenchmarkRadar.AI">
+          <h1 class="brand-name">BenchmarkRadar.AI</h1>
+          <span class="domain-pill">https://github.com/ktwu01/benchmark-radar</span>
         </div>
         <p class="tagline">
           The open living database &amp; search engine for AI benchmarks:
@@ -893,7 +895,7 @@ def build_3x1(
       </div>
       <div class="footer-strip">
         <span>$ npx skills add ktwu01/benchmark-radar</span>
-        <span class="gh-link">github.com/ktwu01/benchmark-radar</span>
+        <span class="gh-link">https://BenchmarkRadar.AI</span>
       </div>
     </div>
     <div class="right-col">
@@ -922,7 +924,7 @@ def build_3x1(
           <div class="box-title">
             Viewed or used by researchers at <strong>60+</strong> institutions
           </div>
-          <div class="box-mono">BenchmarkRadar.Ai/media</div>
+          <div class="box-mono">BenchmarkRadar.AI/media</div>
         </div>
         <div class="logos-wrap">
           {render_logos(FEATURED_LOGOS_COMPACT, 16)}
@@ -1031,13 +1033,14 @@ def build_3x4(
   }}
   .domain-pill {{
     font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--teal);
     background: rgba(29, 107, 102, 0.10);
     border: 1px solid rgba(29, 107, 102, 0.24);
     padding: 4px 12px;
     border-radius: 999px;
+    white-space: nowrap;
   }}
   .repo-pill {{
     font-family: 'JetBrains Mono', monospace;
@@ -1270,12 +1273,11 @@ def build_3x4(
     <header class="hero">
       <div class="top-bar">
         <div class="brand-row">
-          <img class="brand-icon" src="{icon_uri}" alt="BenchmarkRadar.Ai">
+          <img class="brand-icon" src="{icon_uri}" alt="BenchmarkRadar.AI">
           <div class="brand-title-wrap">
-            <h1 class="brand-name">BenchmarkRadar.Ai</h1>
+            <h1 class="brand-name">BenchmarkRadar.AI</h1>
             <div class="domain-row">
-              <span class="domain-pill">Open-Source AI Eval Registry</span>
-              <span class="repo-pill">github.com/ktwu01/benchmark-radar</span>
+              <span class="domain-pill">https://github.com/ktwu01/benchmark-radar</span>
             </div>
           </div>
         </div>
@@ -1326,7 +1328,7 @@ def build_3x4(
       <div class="panel">
         <div class="panel-header">
           <div class="panel-heading"><strong>{metrics.publications}</strong> Publications</div>
-          <div class="panel-url">BenchmarkRadar.Ai/publications</div>
+          <div class="panel-url">BenchmarkRadar.AI/publications</div>
         </div>
         <ul class="item-list">
           <li><strong>Benchmark Radar</strong> &mdash; living AI benchmark database
@@ -1342,7 +1344,7 @@ def build_3x4(
       <div class="panel">
         <div class="panel-header">
           <div class="panel-heading"><strong>{metrics.talks}</strong> Talks &amp; Demos</div>
-          <div class="panel-url">BenchmarkRadar.Ai/talks</div>
+          <div class="panel-url">BenchmarkRadar.AI/talks</div>
         </div>
         <ul class="item-list teal-dots">
           <li><strong>Cohere Labs</strong> Open Science Community talk</li>
@@ -1366,7 +1368,7 @@ def build_3x4(
         <div class="panel-heading">
           Viewed or used by researchers at <strong>60+</strong> institutions
         </div>
-        <div class="panel-url">BenchmarkRadar.Ai/media</div>
+        <div class="panel-url">BenchmarkRadar.AI/media</div>
       </div>
       <div class="logos-wrap">
         {render_logos(FEATURED_LOGOS_POSTER, 21)}
@@ -1375,7 +1377,7 @@ def build_3x4(
     </section>
     <footer class="bottom-cta">
       <div class="cta-left">
-        Explore live at <strong>BenchmarkRadar.Ai</strong> or install the local agent skill:
+        Explore live at <strong>BenchmarkRadar.AI</strong> or install the local agent skill:
       </div>
       <div class="cta-cmd">npx skills add ktwu01/benchmark-radar</div>
     </footer>
