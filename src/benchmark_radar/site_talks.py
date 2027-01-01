@@ -56,9 +56,9 @@ TALKS: tuple[Talk, ...] = (
         venue="EZ · 中文技术分享 · 2027",
         title="谁来给 AI 出考题？4,525 个 Benchmark 的第一次大考",
         summary=(
-            "Koutian Wu, UT Austin. 4,525 个 AI 评测里，只有 1 个在问开考前没人知道答案的"
-            "问题。从 Benchmark Radar、Benchmarks’ First Exam 到开源《从零到一理解 AI "
-            "Benchmark》：怎么读分数，怎么出好题。"
+            "Koutian Wu, UT Austin. Benchmark 就是给 AI 的一套统一考试。我们给 4,525 套考题分了级，"
+            "只有 1 套在问开考前没人知道答案的问题。这场分享讲考题都在考什么，分数怎么读，"
+            "好题怎么出。"
         ),
         when="Saturday, January 2, 2027, 9:00 PM Central Time (2027 年 1 月 3 日 北京时间 11:00)",
         image_alt="标题页：谁来给 AI 出考题？4,525 个 Benchmark 的第一次大考 — EZ 中文技术分享",
