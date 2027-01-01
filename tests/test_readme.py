@@ -143,20 +143,17 @@ def test_citation_metadata_prefers_the_technical_report():
 
 
 def test_every_hand_copied_bibtex_entry_matches_citation_py():
-    """The BibTeX entry is hand-copied into five surfaces, so compare them.
+    """The BibTeX entry is hand-copied into three surfaces, so compare them.
 
-    #601 shipped the arXiv entry to all five in one commit and left nothing
-    checking that they agree. The next edit can update one and silently leave
-    the rest stale, so each field is compared against citation.py. Whitespace
-    is normalized first because the Python and JavaScript copies wrap the
-    author line.
+    An edit can update one copy and silently leave the rest stale, so each
+    field is compared against citation.py. The site renders its entry from
+    citation.py directly (#1928), so it holds no copy to compare. Whitespace
+    is normalized first so a wrapped author line still matches.
     """
     surfaces = (
         README,
         README_ZH,
         Path("CITATION.md"),
-        Path("src/benchmark_radar/app_seeds.py"),
-        Path("site/assets/app.js"),
     )
     fields = (
         f"@misc{{{BIBTEX_KEY},",
