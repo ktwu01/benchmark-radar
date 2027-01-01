@@ -238,6 +238,12 @@ body.export .progress { display: none; }
 .job { margin-top: 40px; background: var(--amber); color: #1a1205; border-radius: 18px; padding: 30px 40px; font-size: 28px; line-height: 1.48; max-width: 1180px; }
 .job b { font-weight: 700; }
 .job .cta { margin-top: 14px; font-size: 34px; font-weight: 700; }
+.discuss .frame { justify-content: center; }
+.discuss h2 { font-size: 88px; }
+.discuss .question { font-size: 50px; margin-top: 40px; }
+.discuss .next { margin-top: 96px; }
+.next { font-size: 30px; line-height: 1.5; color: #b9cbc7; border-left: 4px solid var(--amber); padding-left: 22px; max-width: 1560px; }
+.next b { color: #fff; font-weight: 600; }
 .qa-grid { display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: start; margin-top: 16px; }
 .qa-grid .qr img { width: 200px; height: 200px; padding: 12px; }
 .qa-grid .qr-row { gap: 24px; margin-top: 32px; }
@@ -321,7 +327,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="frame" style="justify-content:center">
     <div class="venue">EZ 中文技术分享 · 2027.01.02</div>
     <h1 class="title-main">谁来给 AI 出考题？<span class="title-line2"><span class="num-accent">4,525</span> 个 Benchmark 的第一次大考</span></h1>
-    <div class="title-sub">Benchmark 是什么，都在考什么，分数该怎么读</div>
+    <div class="title-sub">为什么要给 AI 考试，考题都在考什么，好题怎么出</div>
     <div class="speaker"><b>Koutian Wu</b> · UT Austin · Benchmark Radar 发起人</div>
     <div class="when-line">美国中部时间 2027 年 1 月 2 日（周六）21:00 CST · 北京时间 1 月 3 日（周日）11:00</div>
     <div class="title-pillars">
@@ -334,10 +340,25 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/talks/ez-2027/</span><span class="pg"></span></div>
 </section>
 
-<!-- === 2. WHAT A BENCHMARK IS === -->
+<!-- === 2. AGENDA === -->
+<section class="slide" data-title="今天聊什么">
+  <div class="frame">
+    <div class="kicker">今天聊什么</div>
+    <h2>三段内容，中间停三次，一起聊聊</h2>
+    <div class="cards" style="margin-top:44px">
+      <div class="card"><div class="tag" style="font-size:20px">第一段 · 背景</div><h3 style="font-size:38px">为什么要考试，怎么考</h3><p style="margin-top:16px;font-size:26px">Benchmark 是什么，为什么大家都离不开它，一个分数是怎么来的，考题分几级。</p></div>
+      <div class="card"><div class="tag" style="font-size:20px">第二段 · 我们的工作</div><h3 style="font-size:38px">给 4,525 套考题考一次试</h3><p style="margin-top:16px;font-size:26px">AI benchmark 的搜索引擎。4,525 个 benchmark 和 18 家实验室的模型卡，都在考什么。</p></div>
+      <div class="card"><div class="tag" style="font-size:20px">第三段 · 门道</div><h3 style="font-size:38px">考题会错在哪，好题怎么出</h3><p style="margin-top:16px;font-size:26px">考满、作弊、错题、题太少、谁来判分。最后带走两张清单。</p></div>
+    </div>
+    <div class="note" style="margin-top:56px;font-size:30px"><b>随时打断。</b> 有问题直接开麦，或者在聊天框里打字。中间会停下来三次，听听大家的经验。</div>
+  </div>
+  <div class="footer"><span>benchmark-radar.org/talks/ez-2027/</span><span class="pg"></span></div>
+</section>
+
+<!-- === 3. WHAT A BENCHMARK IS === -->
 <section class="slide" data-title="Benchmark 是什么">
   <div class="frame">
-    <div class="kicker">先说清楚一个词</div>
+    <div class="kicker">第一段 · 背景</div>
     <h2>Benchmark 就是给 AI 的一套统一考试</h2>
     <p style="font-size:31px;line-height:1.5;color:var(--ink-soft);margin-top:24px;max-width:1640px">同一套题、同样的考试条件、同一种判分办法，拿来考不同的模型，分数才能放在一起比。以 <b style="color:var(--ink)">SWE-bench Verified</b> 为例，它考的是 AI 会不会修真实软件里的 bug：</p>
     <div class="cards four" style="margin-top:30px">
@@ -346,82 +367,30 @@ body.export .info, body.export .src-pop { display: none !important; }
       <div class="card"><div class="tag" style="font-size:22px">谁来判</div><h3 style="font-size:42px">判分</h3><p style="margin-top:16px;font-size:28px;line-height:1.5">跑单元测试。该通过的测试都通过，这道题才算对。</p></div>
       <div class="card"><div class="tag" style="font-size:22px">考得怎么样</div><h3 style="font-size:42px">分数</h3><p style="margin-top:16px;font-size:28px;line-height:1.5">做对的比例。Claude Opus 4.5 考了 <b>80.9%</b>，大约修好了八成。</p></div>
     </div>
-    <div class="finding-grid" style="margin-top:36px;gap:40px;flex:0 1 auto">
-      <div class="note" style="font-size:29px"><b>大家拿分数干什么？</b> 比较哪个模型强，看技术有没有进步，决定一个模型能不能放心用。</div>
-      <div class="note" style="font-size:29px;border-left-color:var(--teal)"><b>看到一个分数，先问三句：</b> 考的是什么题？谁判的分？标准答案是不是早就有了？</div>
-    </div>
+    <div class="note" style="margin-top:36px;font-size:29px;border-left-color:var(--teal)"><b>看到一个分数，先问三句：</b> 考的是什么题？谁判的分？标准答案是不是早就有了？</div>
   </div>
   <div class="footer"><span>benchmark-radar.org · ai-benchmark-book.com/zh-CN/ 第 1 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 3. WHERE IT STARTED === -->
-<section class="slide" data-title="为什么做 Benchmark Radar">
+<!-- === 4. WHY BENCHMARK === -->
+<section class="slide" data-title="为什么要 benchmark">
   <div class="frame">
-    <div class="kicker">为什么做 Benchmark Radar</div>
-    <h2>想出一套新考题，先查查有没有人出过</h2>
-    <ul class="points" style="margin-top:38px;gap:28px">
-      <li><b>信息太散。</b> 论文在 arXiv，代码在 GitHub，数据在 Hugging Face，分数在各家的模型卡和排行榜里。</li>
-      <li><b>光知道名字没用。</b> 它到底考什么？代码还在不在？分数是谁跑的？提示词、工具、重试次数又是怎么设的？</li>
-      <li><b>新的还在不停冒出来。</b> 截至 2026-12-30，过去 90 天我们收到了 <b>4,740</b> 条新的 benchmark 发布。<span class="cite"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Benchmark Radar 90 天实测（2026-12-30）：</b> <code>scripts/release_repo_findings.py --window 90d</code> 统计近 90 天共 4,740 条新发布，对应 1,320 个去重 GitHub 仓库。</span></span></li>
-    </ul>
-  </div>
-  <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
-</section>
-
-<!-- === 4. A REAL CASE === -->
-<section class="slide" data-title="一次真实的查重">
-  <div class="frame">
-    <div class="kicker">一个真实例子</div>
-    <h2>查一次重：225 条线索，最后剩 2 篇</h2>
-    <div class="finding-grid case">
-      <ul class="steps">
-        <li><div><b>想法</b>合作者 Jiayu Wang 想做一个评测：训练 Agent 时，怎么判断是哪一步立了功（credit assignment）。动手前要先确认，2026 年 8 月有没有人用小号 Qwen 模型做过。</div></li>
-        <li><div><b>让 Agent 去搜</b>把编程 Agent 接到 Benchmark Radar 上，换着关键词搜了几轮。</div></li>
-        <li><div><b>人来核对</b>Jiayu 一篇篇点开看。四个条件（8 月、credit assignment、小号 Qwen、代码开源）都符合的，只有 <b>SRPO</b> 和 <b>HindSearch</b>。</div></li>
-      </ul>
-      <div class="bar-block">
-        <div class="bar-row"><div class="lbl"><span>搜到的线索</span><b>225</b></div><div class="bar"><span style="--w:100%"></span></div></div>
-        <div class="bar-row"><div class="lbl"><span>关键词全对上</span><b>47</b></div><div class="bar"><span style="--w:21%"></span></div></div>
-        <div class="bar-row"><div class="lbl"><span>时间是 2026 年 8 月</span><b>38</b></div><div class="bar"><span style="--w:17%"></span></div></div>
-        <div class="bar-row"><div class="lbl"><span>四个条件都符合</span><b>2</b></div><div class="bar"><span class="amber" style="--w:3%"></span></div></div>
-        <div class="note">工具负责把范围缩小，算不算重复，还是研究者自己说了算。</div>
-      </div>
+    <div class="kicker">为什么要 benchmark</div>
+    <h2>没有统一考试，就只能比谁的 demo 好看</h2>
+    <div class="cards" style="margin-top:40px">
+      <div class="card"><div class="tag" style="font-size:20px">挑模型的人</div><h3 style="font-size:38px">花钱之前先比一比</h3><p style="margin-top:16px;font-size:26px">选哪个模型、值不值得换，先看它们在同一套题上各考多少分。</p></div>
+      <div class="card"><div class="tag" style="font-size:20px">做研究的人</div><h3 style="font-size:38px">证明“我的方法更好”</h3><p style="margin-top:16px;font-size:26px">论文说有进步，要在别人也考过的题上考出更高的分，审稿人才认。</p></div>
+      <div class="card"><div class="tag" style="font-size:20px">定方向的人</div><h3 style="font-size:38px">分数决定大家往哪儿跑</h3><p style="margin-top:16px;font-size:26px">哪套题还没考满，大家就往哪儿冲。题出歪了，整个领域跟着歪。</p></div>
+    </div>
+    <div class="finding-grid" style="margin-top:44px;gap:40px;flex:0 1 auto">
+      <div class="note" style="font-size:29px"><b>demo 和考试的区别：</b> demo 可以挑最好看的那一次；考试要把每道题都算进去，做错的也算。</div>
+      <div class="note" style="font-size:29px;border-left-color:var(--teal)"><b>也有代价：</b> 一个指标变成大家追的目标，就容易被刷坏（古德哈特定律）。第三段会讲具体怎么刷坏的。</div>
     </div>
   </div>
-  <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
+  <div class="footer"><span>benchmark-radar.org · ai-benchmark-book.com/zh-CN/</span><span class="pg"></span></div>
 </section>
 
-<!-- === 5. WHAT BENCHMARK RADAR IS (DEC 30, 2026) === -->
-<section class="slide" data-title="Benchmark Radar 是什么">
-  <div class="frame">
-    <div class="kicker">数据截至 2026-12-30</div>
-    <h2>Benchmark Radar：AI benchmark 的搜索引擎</h2>
-    <div class="stats">
-      <div class="stat"><div class="n">42</div><div class="l">个公开来源<br>每天自动抓一遍</div></div>
-      <div class="stat"><div class="n">43,117</div><div class="l">条新发布，已去重<br>（154 天，共抓到 82,073 次）</div></div>
-      <div class="stat"><div class="n">6,050</div><div class="l">条 benchmark 目录<br>（11 个来源，1,252 个模型）</div></div>
-      <div class="stat hot"><div class="n">501★</div><div class="l">GitHub 星标<br>HF 每日论文 <b>#1</b>（2026-09-14）</div></div>
-    </div>
-    <ul class="points" style="margin-top:38px;gap:20px">
-      <li><b>两本账分开记：</b> 一本记每天新冒出来的论文、代码和数据集；一本是 benchmark 目录，里面有 <b>16,531</b> 条分数。两边口径不同，数字不能相加。<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>2026-12-30 本地全量重建核验：</b> <code>records-badge.json</code> 显示 82,073 条观测 · 154 天（2026-07-23 至 2026-12-30），<code>radar-bootstrap.json</code> 含 43,117 去重 artifact 实体；<code>benchmark-index.json</code> 含 6,050 条记录、11 源、16,531 条分数观测；<code>models.json</code> 含 1,252 模型 / 140 机构。技术报告：<a href="https://arxiv.org/abs/2609.11115" target="_blank" rel="noopener">arXiv:2609.11115</a>。</span></span></li>
-      <li><b>不评价好坏：</b> 只按公开信息排序。空壳仓库往后排，但不会偷偷删掉。</li>
-      <li><b>全部开放：</b> 抓取代码用 MIT，网页用 AGPL-3.0，数据放在 Hugging Face 上（非商业使用免费，须引用技术报告；第三方数据按原来的协议）。</li>
-    </ul>
-  </div>
-  <div class="footer"><span>benchmark-radar.org · arXiv:2609.11115</span><span class="pg"></span></div>
-</section>
-
-<!-- === 6. REACH === -->
-<section class="slide" data-title="谁在看、谁在用">
-  <div class="frame">
-    <div class="kicker">62 个机构标识，来自 59 家独立机构</div>
-    <h2>谁在看、谁在用 Benchmark Radar</h2>
-    <div class="logos"><img src="assets/researchers.svg" alt="看过或用过 Benchmark Radar 的研究者所在的 62 个机构标识"></div>
-  </div>
-  <div class="footer"><span>这些机构里有研究者看过或用过本站或数据集，不代表机构背书 · benchmark-radar.org</span><span class="pg"></span></div>
-</section>
-
-<!-- === 7. WHAT A SCORE DEPENDS ON === -->
+<!-- === 5. WHAT A SCORE DEPENDS ON === -->
 <section class="slide" data-title="一个分数背后有什么">
   <div class="frame">
     <div class="kicker">怎么记分数</div>
@@ -444,7 +413,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org · ai-benchmark-book.com/zh-CN/ 第 1 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 8. BFE 1.1: L0-L7 === -->
+<!-- === 6. BFE 1.1: L0-L7 === -->
 <section class="slide" data-title="考题分 13 级：L0–L7">
   <div class="frame">
     <div class="kicker">Benchmarks’ First Exam（BFE 1.1）· 先给考题考一次试</div>
@@ -464,7 +433,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmarkfirstexam.com · arXiv:2612.02337</span><span class="pg"></span></div>
 </section>
 
-<!-- === 9. BFE 1.1: L8-L12 === -->
+<!-- === 7. BFE 1.1: L8-L12 === -->
 <section class="slide" data-title="考题分 13 级：L8–L12">
   <div class="frame">
     <div class="kicker">从 L9 开始，开考前谁也不知道答案</div>
@@ -483,7 +452,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmarkfirstexam.com · benchmark-radar.org/bfe/</span><span class="pg"></span></div>
 </section>
 
-<!-- === 10. LEVELS DO NOT PREDICT EACH OTHER === -->
+<!-- === 8. LEVELS DO NOT PREDICT EACH OTHER === -->
 <section class="slide" data-title="一张卷子的高分说明不了另一张">
   <div class="frame">
     <div class="kicker">分级有什么用</div>
@@ -498,7 +467,85 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmarkfirstexam.com</span><span class="pg"></span></div>
 </section>
 
-<!-- === 11. THE 4,525 CENSUS (BFE 1.1 FIGURE 1) === -->
+<!-- === 9. DISCUSSION === -->
+<section class="slide dark discuss" data-title="聊一聊：你看哪个榜单">
+  <div class="frame">
+    <div class="kicker">停一下，聊一聊</div>
+    <h2 style="color:#fff">你们平时挑模型，看哪个榜单？</h2>
+    <div class="question" style="max-width:1560px">你信它到什么程度？有没有哪一次，榜单上的排名和你自己用下来的感觉对不上？</div>
+    <div class="next"><b>接下来：</b>这么多考题，上哪儿找？我们做了一个搜索引擎，还给 4,525 套考题考了一次试。</div>
+  </div>
+  <div class="footer"><span>benchmark-radar.org/talks/ez-2027/</span><span class="pg"></span></div>
+</section>
+
+<!-- === 10. WHERE IT STARTED === -->
+<section class="slide" data-title="为什么做 Benchmark Radar">
+  <div class="frame">
+    <div class="kicker">第二段 · 我们的工作</div>
+    <h2>想出一套新考题，先查查有没有人出过</h2>
+    <ul class="points" style="margin-top:38px;gap:28px">
+      <li><b>信息太散。</b> 论文在 arXiv，代码在 GitHub，数据在 Hugging Face，分数在各家的模型卡和排行榜里。</li>
+      <li><b>光知道名字没用。</b> 它到底考什么？代码还在不在？分数是谁跑的？提示词、工具、重试次数又是怎么设的？</li>
+      <li><b>新的还在不停冒出来。</b> 截至 2026-12-30，过去 90 天我们收到了 <b>4,740</b> 条新的 benchmark 发布。<span class="cite"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>Benchmark Radar 90 天实测（2026-12-30）：</b> <code>scripts/release_repo_findings.py --window 90d</code> 统计近 90 天共 4,740 条新发布，对应 1,320 个去重 GitHub 仓库。</span></span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
+</section>
+
+<!-- === 11. A REAL CASE === -->
+<section class="slide" data-title="一次真实的查重">
+  <div class="frame">
+    <div class="kicker">一个真实例子</div>
+    <h2>查一次重：225 条线索，最后剩 2 篇</h2>
+    <div class="finding-grid case">
+      <ul class="steps">
+        <li><div><b>想法</b>合作者 Jiayu Wang 想做一个评测：训练 Agent 时，怎么判断是哪一步立了功（credit assignment）。动手前要先确认，2026 年 8 月有没有人用小号 Qwen 模型做过。</div></li>
+        <li><div><b>让 Agent 去搜</b>把编程 Agent 接到 Benchmark Radar 上，换着关键词搜了几轮。</div></li>
+        <li><div><b>人来核对</b>Jiayu 一篇篇点开看。四个条件（8 月、credit assignment、小号 Qwen、代码开源）都符合的，只有 <b>SRPO</b> 和 <b>HindSearch</b>。</div></li>
+      </ul>
+      <div class="bar-block">
+        <div class="bar-row"><div class="lbl"><span>搜到的线索</span><b>225</b></div><div class="bar"><span style="--w:100%"></span></div></div>
+        <div class="bar-row"><div class="lbl"><span>关键词全对上</span><b>47</b></div><div class="bar"><span style="--w:21%"></span></div></div>
+        <div class="bar-row"><div class="lbl"><span>时间是 2026 年 8 月</span><b>38</b></div><div class="bar"><span style="--w:17%"></span></div></div>
+        <div class="bar-row"><div class="lbl"><span>四个条件都符合</span><b>2</b></div><div class="bar"><span class="amber" style="--w:3%"></span></div></div>
+        <div class="note">工具负责把范围缩小，算不算重复，还是研究者自己说了算。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>benchmark-radar.org</span><span class="pg"></span></div>
+</section>
+
+<!-- === 12. WHAT BENCHMARK RADAR IS (DEC 30, 2026) === -->
+<section class="slide" data-title="Benchmark Radar 是什么">
+  <div class="frame">
+    <div class="kicker">数据截至 2026-12-30</div>
+    <h2>Benchmark Radar：AI benchmark 的搜索引擎</h2>
+    <div class="stats">
+      <div class="stat"><div class="n">42</div><div class="l">个公开来源<br>每天自动抓一遍</div></div>
+      <div class="stat"><div class="n">43,117</div><div class="l">条新发布，已去重<br>（154 天，共抓到 82,073 次）</div></div>
+      <div class="stat"><div class="n">6,050</div><div class="l">条 benchmark 目录<br>（11 个来源，1,252 个模型）</div></div>
+      <div class="stat hot"><div class="n">501★</div><div class="l">GitHub 星标<br>HF 每日论文 <b>#1</b>（2026-09-14）</div></div>
+    </div>
+    <ul class="points" style="margin-top:38px;gap:20px">
+      <li><b>两本账分开记：</b> 一本记每天新冒出来的论文、代码和数据集；一本是 benchmark 目录，里面有 <b>16,531</b> 条分数。两边口径不同，数字不能相加。<span class="cite up"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>2026-12-30 本地全量重建核验：</b> <code>records-badge.json</code> 显示 82,073 条观测 · 154 天（2026-07-23 至 2026-12-30），<code>radar-bootstrap.json</code> 含 43,117 去重 artifact 实体；<code>benchmark-index.json</code> 含 6,050 条记录、11 源、16,531 条分数观测；<code>models.json</code> 含 1,252 模型 / 140 机构。技术报告：<a href="https://arxiv.org/abs/2609.11115" target="_blank" rel="noopener">arXiv:2609.11115</a>。</span></span></li>
+      <li><b>不评价好坏：</b> 只按公开信息排序。空壳仓库往后排，但不会偷偷删掉。</li>
+      <li><b>全部开放：</b> 抓取代码用 MIT，网页用 AGPL-3.0，数据放在 Hugging Face 上（非商业使用免费，须引用技术报告；第三方数据按原来的协议）。</li>
+    </ul>
+  </div>
+  <div class="footer"><span>benchmark-radar.org · arXiv:2609.11115</span><span class="pg"></span></div>
+</section>
+
+<!-- === 13. REACH === -->
+<section class="slide" data-title="谁在看、谁在用">
+  <div class="frame">
+    <div class="kicker">62 个机构标识，来自 59 家独立机构</div>
+    <h2>谁在看、谁在用 Benchmark Radar</h2>
+    <div class="logos"><img src="assets/researchers.svg" alt="看过或用过 Benchmark Radar 的研究者所在的 62 个机构标识"></div>
+  </div>
+  <div class="footer"><span>这些机构里有研究者看过或用过本站或数据集，不代表机构背书 · benchmark-radar.org</span><span class="pg"></span></div>
+</section>
+
+<!-- === 14. THE 4,525 CENSUS (BFE 1.1 FIGURE 1) === -->
 <section class="slide" data-title="4,525 个 benchmark 都在考什么">
   <div class="frame">
     <div class="kicker">标题里的 4,525 就是这么来的</div>
@@ -519,7 +566,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmarkfirstexam.com · arXiv:2612.02337</span><span class="pg"></span></div>
 </section>
 
-<!-- === 12. 121 MODEL CARDS (BFE 1.1 FIGURE 2) === -->
+<!-- === 15. 121 MODEL CARDS (BFE 1.1 FIGURE 2) === -->
 <section class="slide" data-title="大厂自己考什么">
   <div class="frame">
     <div class="kicker">各家发布新模型时，会附一份成绩单，叫模型卡</div>
@@ -539,7 +586,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/bfe/ · arXiv:2612.02337</span><span class="pg"></span></div>
 </section>
 
-<!-- === 13. ATTENTION & PAPERS === -->
+<!-- === 16. ATTENTION & PAPERS === -->
 <section class="slide" data-title="大部分新 benchmark 没人看">
   <div class="frame">
     <div class="kicker">最近 90 天的 1,248 个 GitHub 仓库 · 2026-12-30</div>
@@ -565,10 +612,10 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org · 数据截至 2026-12-30</span><span class="pg"></span></div>
 </section>
 
-<!-- === 14. SATURATION & HALF-LIFE === -->
+<!-- === 17. SATURATION & HALF-LIFE === -->
 <section class="slide" data-title="考题很快就不够用了">
   <div class="frame">
-    <div class="kicker">考题的寿命</div>
+    <div class="kicker">第三段 · 门道</div>
     <h2>题还没出完，上一套已经快考满了</h2>
     <div class="split" style="grid-template-columns:620px 1fr;gap:48px">
       <div class="bar-block" style="gap:20px">
@@ -586,7 +633,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/saturation · ai-benchmark-book.com/zh-CN/ 第 6 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 15. CONTAMINATION === -->
+<!-- === 18. CONTAMINATION === -->
 <section class="slide" data-title="模型是怎么作弊的">
   <div class="frame">
     <div class="kicker">分数涨了，能力不一定涨</div>
@@ -607,7 +654,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 7 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 16. AUDITS I === -->
+<!-- === 19. AUDITS I === -->
 <section class="slide" data-title="考题自己也会出错">
   <div class="frame">
     <div class="kicker">有人把考题重新检查了一遍</div>
@@ -645,7 +692,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>june.kim · arXiv:2611.28477 · benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 17. AUDITS II: BENCHMARKS' LAST EXAM === -->
+<!-- === 20. AUDITS II: BENCHMARKS' LAST EXAM === -->
 <section class="slide" data-title="749 道题，336 道没通过检查">
   <div class="frame">
     <div class="kicker">James Zhu &amp; Zekki Cat · Benchmarks’ Last Exam</div>
@@ -664,7 +711,18 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmarks-last-exam.com · ai-benchmark-book.com/zh-CN/ 第 6 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 18. BENCH BOOK OVERVIEW === -->
+<!-- === 21. DISCUSSION === -->
+<section class="slide dark discuss" data-title="聊一聊：分数高，一用就不行">
+  <div class="frame">
+    <div class="kicker">停一下，聊一聊</div>
+    <h2 style="color:#fff">你有没有遇到过：分数很高，一用就不行？</h2>
+    <div class="question" style="max-width:1560px">是题被背过了，题本身出错了，还是你要做的事根本不在考题里？</div>
+    <div class="next"><b>接下来：</b>从书里挑五个最容易踩的坑，讲讲好题怎么出。</div>
+  </div>
+  <div class="footer"><span>benchmark-radar.org/talks/ez-2027/</span><span class="pg"></span></div>
+</section>
+
+<!-- === 22. BENCH BOOK OVERVIEW === -->
 <section class="slide" data-title="《从零到一理解 AI Benchmark》">
   <div class="frame">
     <div class="kicker">踩过的坑，写成了一本开源书</div>
@@ -688,7 +746,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ · github.com/ktwu01/ai-benchmark-book</span><span class="pg"></span></div>
 </section>
 
-<!-- === 19. SAMPLE SIZE === -->
+<!-- === 23. SAMPLE SIZE === -->
 <section class="slide" data-title="300 道题，差 2 分不算赢">
   <div class="frame">
     <div class="kicker">题目够不够多</div>
@@ -724,7 +782,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 4 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 20. PASS@K VS PASS^K === -->
+<!-- === 24. PASS@K VS PASS^K === -->
 <section class="slide" data-title="8 次对 1 次，还是 8 次全对">
   <div class="frame">
     <div class="kicker">考几次才算数</div>
@@ -761,7 +819,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 5 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 21. SPEC OWNERSHIP & JUDGES === -->
+<!-- === 25. SPEC OWNERSHIP & JUDGES === -->
 <section class="slide" data-title="不能让考生自己定评分标准">
   <div class="frame">
     <div class="kicker">谁来判分</div>
@@ -797,7 +855,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 8 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 22. HOW TO WRITE A GOOD TASK === -->
+<!-- === 26. HOW TO WRITE A GOOD TASK === -->
 <section class="slide" data-title="好题从哪儿来">
   <div class="frame">
     <div class="kicker">怎么出一道好题</div>
@@ -830,7 +888,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 9–10 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 23. PRODUCTION EVALS & PROVENANCE === -->
+<!-- === 27. PRODUCTION EVALS & PROVENANCE === -->
 <section class="slide" data-title="公司自己的考题">
   <div class="frame">
     <div class="kicker">用在自己的产品上</div>
@@ -861,7 +919,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>arXiv:2610.28655 · ai-benchmark-book.com/zh-CN/ 第 11–12 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 24. TAKE HOME === -->
+<!-- === 28. TAKE HOME === -->
 <section class="slide" data-title="带走两张清单">
   <div class="frame">
     <div class="kicker">谁来给 AI 出考题？谁都可以，但考题自己要先过关</div>
@@ -883,7 +941,18 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org · ai-benchmark-book.com/zh-CN/ 第 13 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 25. TOOLS === -->
+<!-- === 29. DISCUSSION === -->
+<section class="slide dark discuss" data-title="聊一聊：你这行的考题">
+  <div class="frame">
+    <div class="kicker">停一下，聊一聊</div>
+    <h2 style="color:#fff">你这行，有没有值得出成考题的事？</h2>
+    <div class="question" style="max-width:1560px">AI 在你这行反复做错的事，就是最好的出题素材。说说看，说不定我们可以一起出。</div>
+    <div class="next"><b>接下来：</b>两个现在就能用的工具，以及怎么一起来做。</div>
+  </div>
+  <div class="footer"><span>benchmark-radar.org/talks/ez-2027/</span><span class="pg"></span></div>
+</section>
+
+<!-- === 30. TOOLS === -->
 <section class="slide" data-title="现在就能用">
   <div class="frame">
     <div class="kicker">现在就能用</div>
@@ -910,7 +979,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/cli/ · github.com/ktwu01/ai-benchmark-book</span><span class="pg"></span></div>
 </section>
 
-<!-- === 26. GET INVOLVED === -->
+<!-- === 31. GET INVOLVED === -->
 <section class="slide" data-title="一起来做">
   <div class="frame">
     <div class="kicker">都是开源的，欢迎来玩</div>
@@ -932,7 +1001,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org · huggingface.co/datasets/ktwu01/benchmark-radar</span><span class="pg"></span></div>
 </section>
 
-<!-- === 27. ACKNOWLEDGMENTS & CITATIONS === -->
+<!-- === 32. ACKNOWLEDGMENTS & CITATIONS === -->
 <section class="slide" data-title="致谢">
   <div class="frame">
     <div class="kicker">谢谢大家</div>
@@ -949,7 +1018,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/cite/</span><span class="pg"></span></div>
 </section>
 
-<!-- === 28. Q&A === -->
+<!-- === 33. Q&A === -->
 <section class="slide dark" data-title="Q&amp;A">
   <div class="frame">
     <div class="kicker">Q&amp;A</div>
