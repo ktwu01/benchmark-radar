@@ -281,4 +281,6 @@ James Zhu 和 Zekki Cat 做得更彻底。8 个 benchmark，749 道题，一道�
 
 最后把这个问题留在屏幕上：你最信哪个 benchmark？上一次有人检查它的题目和判分，是什么时候？
 
+另外说一件私事：我在找 AI 评测方向的工作，2月就能入职。之前拿到过腾讯混元 AI for Science 数据与评测的实习 offer。大家那边在招人，或者能帮忙内推的话，欢迎发邮件到 ktwu@utexas.edu。
+
 想聊 benchmark、给书挑错、一起出考题，都欢迎加微信，或者发邮件到 k@benchmark-radar.org。谢谢大家！
