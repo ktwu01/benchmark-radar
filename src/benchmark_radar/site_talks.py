@@ -9,8 +9,9 @@ generated the way /about/ and /media/ are: the masthead and footer come from
 Only ``site/talks/index.html`` is written. Each deck under
 ``site/talks/<venue>-<year>/`` stays hand-written and committed: a deck is a
 fixed 16:9 full-screen page that the site chrome would break. A recording with
-no deck (a video walkthrough) sets ``href`` and ``image`` instead, and its card
-points at the video.
+no deck sets ``href`` and ``image`` instead, and its card points at the video.
+The list holds talks given at a venue; a product walkthrough video sits beside
+the feature it teaches (/faq/, the CLI dialog), not here.
 """
 
 from __future__ import annotations
@@ -22,7 +23,6 @@ from .blog_shell import chrome_i18n_table, extract_site_chrome, render_page
 from .feed import SITE_URL
 from .site_seo import TALKS_PATH
 from .site_shell import breadcrumb_schema, esc, organization_reference, website_reference
-from .site_video import CLI_TUTORIAL
 
 TALKS_TITLE = "Talks · Benchmark Radar"
 TALKS_DESCRIPTION = (
@@ -67,24 +67,6 @@ TALKS: tuple[Talk, ...] = (
             ("Bench Book (中文)", "https://ai-benchmark-book.com/zh-CN/"),
             ("Benchmarks’ First Exam", "https://benchmarkfirstexam.com/"),
         ),
-    ),
-    Talk(
-        slug="cli-tutorial-2026",
-        venue="Video walkthrough · in Chinese",
-        title="Benchmark Radar CLI: finding benchmarks to test a research idea",
-        summary=(
-            "Junjie Zhou (周君杰). Paste the blog post Beating Neural Nets with Code into an "
-            "agent with the Benchmark Radar skill, ask for AI4Science benchmarks that can test "
-            "its idea, and get a checked list. Chinese and English subtitles."
-        ),
-        when=f"December 31, 2026 · {CLI_TUTORIAL.minutes} minutes",
-        image_alt="Title card: Benchmark Radar and its skill install command",
-        links=(
-            ("Watch on YouTube", CLI_TUTORIAL.watch_url),
-            ("Install the CLI", "/cli/"),
-        ),
-        href=CLI_TUTORIAL.watch_url,
-        image=CLI_TUTORIAL.thumbnail,
     ),
     Talk(
         slug="neurips-2026",

@@ -1269,6 +1269,7 @@ const I18N = {
     "Continue your search for “{query}” with the CLI.": "用命令行继续搜索“{query}”。",
     "Agent prompt": "给编程智能体的提示词",
     "Read the setup guide": "查看安装指南",
+    "Watch the 2-minute video": "观看 2 分钟视频教程",
     "Share Benchmark Radar": "分享 Benchmark Radar",
     "Share card": "分享卡片",
     "Share {name} as a card": "将 {name} 分享为卡片",
@@ -13563,6 +13564,12 @@ function finishUtilityClose(utility, ownsHistoryEntry) {
 const CLI_SKILL_URL =
   "https://github.com/ktwu01/benchmark-radar/blob/main/skills/benchmark-radar/SKILL.md";
 const CLI_SKILL_INSTALL = "npx skills add ktwu01/benchmark-radar";
+// Mirrors CLI_TUTORIAL in site_video.py. YouTube is blocked in mainland China,
+// so a reader on the Chinese page gets the Bilibili upload.
+const CLI_VIDEO_URL = {
+  en: "https://www.youtube.com/watch?v=yKLfTTwv-CU",
+  zh: "https://www.bilibili.com/video/BV1hr2YzjEHi/",
+};
 
 function cliAgentPrompt(query) {
   return [
@@ -13611,6 +13618,11 @@ function openCli(updateUrl = true) {
       className: "secondary-link dialog-link",
       text: t("Read the setup guide"),
       attrs: { href: CLI_SKILL_URL, target: "_blank", rel: "noopener noreferrer" },
+    }),
+    element("a", {
+      className: "secondary-link dialog-link",
+      text: t("Watch the 2-minute video"),
+      attrs: { href: CLI_VIDEO_URL[getLang()] ?? CLI_VIDEO_URL.en, target: "_blank", rel: "noopener" },
     }),
   ]);
   showModalDialog(dialog);

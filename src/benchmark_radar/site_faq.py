@@ -26,7 +26,7 @@ from .feed import SITE_URL
 from .media import MEDIA_CONTACT
 from .site_about import _USED_BY, CITE_PATH, _write_page
 from .site_shell import breadcrumb_schema, esc, organization_reference, website_reference
-from .site_video import CLI_TUTORIAL, video_embed, video_schema
+from .site_video import CLI_TUTORIAL, video_embed, video_link_zh, video_schema
 
 FAQ_PATH = "/faq/"
 FAQ_TITLE = "Benchmark Radar FAQ"
@@ -57,7 +57,7 @@ VIDEOS = {
         "Watch: the CLI finds AI4Science benchmarks for a blog post. By Junjie Zhou, "
         "2 min, in Chinese with English subtitles.",
     ),
-    FIND_QUESTION_ZH: video_embed(
+    FIND_QUESTION_ZH: video_link_zh(
         CLI_TUTORIAL,
         "视频：用命令行工具为一篇博客找到 AI4Science 方向的 benchmark。"
         "周君杰制作，2 分钟，中英文字幕。",

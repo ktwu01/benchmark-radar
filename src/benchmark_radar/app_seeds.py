@@ -36,6 +36,7 @@ from .model_scores import (
 )
 from .site_pages import benchmark_page_path
 from .site_shell import SOURCE_LABELS, esc, record_source_label
+from .site_video import CLI_TUTORIAL
 
 
 def _signed(value: int) -> str:
@@ -1740,6 +1741,9 @@ def _cli_seed() -> dict[str, str]:
         '<a class="secondary-link dialog-link" '
         f'href="{esc(CLI_SKILL_URL)}" target="_blank" rel="noopener">'
         "Read the setup guide</a>"
+        '<a class="secondary-link dialog-link" '
+        f'href="{esc(CLI_TUTORIAL.watch_url)}" target="_blank" rel="noopener">'
+        "Watch the 2-minute video</a>"
     )
     return {'<div id="cli-content"></div>': (f'<div id="cli-content" data-seed>{content}</div>')}
 

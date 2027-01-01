@@ -676,13 +676,14 @@
   text-decoration: underline;
 }
 
-/* Click-to-play video thumbnail on /faq/ (site_video.py). The frame keeps the
-   thumbnail's 16:9 box, so the page does not jump when the player loads. */
+/* Video thumbnail on /faq/ (site_video.py). The frame keeps the thumbnail's
+   16:9 box, so the page does not jump when the player loads. Only the direct
+   child link is the frame; the caption's link to the other platform is text. */
 .blog-page .video-embed {
   margin: 14px 0 6px;
 }
 
-.blog-page .video-embed a,
+.blog-page .video-embed > a,
 .blog-page .video-embed iframe {
   position: relative;
   display: block;
@@ -725,8 +726,8 @@
   transform: translate(-50%, -50%);
 }
 
-.blog-page .video-embed a:hover .video-play,
-.blog-page .video-embed a:focus-visible .video-play {
+.blog-page .video-embed > a:hover .video-play,
+.blog-page .video-embed > a:focus-visible .video-play {
   background: #1d6b66;
 }
 
