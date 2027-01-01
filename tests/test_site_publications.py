@@ -65,8 +65,8 @@ def test_publications_marks_its_own_nav_entry_active(publications: str):
 def test_publications_lists_all_works_with_committed_title_thumbnails(publications: str):
     cards = re.findall(r'<li class="talk publication"[^>]*>.*?</li>', publications, re.S)
     assert len(cards) == 4
-    hrefs = set(re.findall(r'href="([^"]+)"', publications))
-    assert "https://bigbenchtheory.com/" in hrefs
+    hrefs = re.findall(r'href="([^"]+)"', publications)
+    assert any(href == "https://bigbenchtheory.com/" for href in hrefs)
     for pub, card in zip(PUBLICATIONS, cards, strict=True):
         assert Path("site", pub.image.lstrip("/")).is_file(), pub.image
         assert f'<img src="{pub.image}"' in card
