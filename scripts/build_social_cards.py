@@ -455,12 +455,12 @@ def build_16x9(
     <header class="header">
       <div class="brand-col">
         <div class="brand-row">
-          <img class="brand-icon" src="{icon_uri}" alt="Benchmark Radar">
-          <h1 class="brand-name">Benchmark Radar</h1>
-          <span class="domain-pill">benchmark-radar.org</span>
+          <img class="brand-icon" src="{icon_uri}" alt="BenchmarkRadar.Ai">
+          <h1 class="brand-name">BenchmarkRadar.Ai</h1>
+          <span class="domain-pill">Open-Source AI Eval Registry</span>
         </div>
         <p class="tagline">
-          The open living database &amp; search engine for AI benchmarks &mdash;
+          The open living database &amp; search engine for AI benchmarks:
           <strong>{metrics.records}</strong> records tracked daily across
           <strong>{metrics.sources}</strong> public sources
         </p>
@@ -839,12 +839,12 @@ def build_3x1(
     <div class="left-col">
       <div class="brand-head">
         <div class="brand-row">
-          <img class="brand-icon" src="{icon_uri}" alt="Benchmark Radar">
-          <h1 class="brand-name">Benchmark Radar</h1>
-          <span class="domain-pill">benchmark-radar.org</span>
+          <img class="brand-icon" src="{icon_uri}" alt="BenchmarkRadar.Ai">
+          <h1 class="brand-name">BenchmarkRadar.Ai</h1>
+          <span class="domain-pill">Open-Source AI Eval Registry</span>
         </div>
         <p class="tagline">
-          The open living database &amp; search engine for AI benchmarks &mdash;
+          The open living database &amp; search engine for AI benchmarks:
           <strong>{metrics.records}</strong> records tracked daily across
           <strong>{metrics.sources}</strong> public sources
         </p>
@@ -922,7 +922,7 @@ def build_3x1(
           <div class="box-title">
             Viewed or used by researchers at <strong>60+</strong> institutions
           </div>
-          <div class="box-mono">benchmark-radar.org/media</div>
+          <div class="box-mono">BenchmarkRadar.Ai/media</div>
         </div>
         <div class="logos-wrap">
           {render_logos(FEATURED_LOGOS_COMPACT, 16)}
@@ -1270,11 +1270,11 @@ def build_3x4(
     <header class="hero">
       <div class="top-bar">
         <div class="brand-row">
-          <img class="brand-icon" src="{icon_uri}" alt="Benchmark Radar">
+          <img class="brand-icon" src="{icon_uri}" alt="BenchmarkRadar.Ai">
           <div class="brand-title-wrap">
-            <h1 class="brand-name">Benchmark Radar</h1>
+            <h1 class="brand-name">BenchmarkRadar.Ai</h1>
             <div class="domain-row">
-              <span class="domain-pill">benchmark-radar.org</span>
+              <span class="domain-pill">Open-Source AI Eval Registry</span>
               <span class="repo-pill">github.com/ktwu01/benchmark-radar</span>
             </div>
           </div>
@@ -1282,7 +1282,7 @@ def build_3x4(
         <img class="hf-badge" src="{hf_uri}" alt="Hugging Face #1 Paper of the Day">
       </div>
       <p class="headline">
-        The open living database &amp; search engine for AI benchmarks &mdash; tracking
+        The open living database &amp; search engine for AI benchmarks: tracking
         <strong>{metrics.records}</strong> benchmark &amp; evaluation records daily across
         <strong>{metrics.sources}</strong> public sources, with source-cited model score histories
         and saturation trajectories.
@@ -1326,7 +1326,7 @@ def build_3x4(
       <div class="panel">
         <div class="panel-header">
           <div class="panel-heading"><strong>{metrics.publications}</strong> Publications</div>
-          <div class="panel-url">/publications/</div>
+          <div class="panel-url">BenchmarkRadar.Ai/publications</div>
         </div>
         <ul class="item-list">
           <li><strong>Benchmark Radar</strong> &mdash; living AI benchmark database
@@ -1342,7 +1342,7 @@ def build_3x4(
       <div class="panel">
         <div class="panel-header">
           <div class="panel-heading"><strong>{metrics.talks}</strong> Talks &amp; Demos</div>
-          <div class="panel-url">/talks/</div>
+          <div class="panel-url">BenchmarkRadar.Ai/talks</div>
         </div>
         <ul class="item-list teal-dots">
           <li><strong>Cohere Labs</strong> Open Science Community talk</li>
@@ -1366,7 +1366,7 @@ def build_3x4(
         <div class="panel-heading">
           Viewed or used by researchers at <strong>60+</strong> institutions
         </div>
-        <div class="panel-url">/media/</div>
+        <div class="panel-url">BenchmarkRadar.Ai/media</div>
       </div>
       <div class="logos-wrap">
         {render_logos(FEATURED_LOGOS_POSTER, 21)}
@@ -1375,7 +1375,7 @@ def build_3x4(
     </section>
     <footer class="bottom-cta">
       <div class="cta-left">
-        Explore live at <strong>benchmark-radar.org</strong> or install the local agent skill:
+        Explore live at <strong>BenchmarkRadar.Ai</strong> or install the local agent skill:
       </div>
       <div class="cta-cmd">npx skills add ktwu01/benchmark-radar</div>
     </footer>
