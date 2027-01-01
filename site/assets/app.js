@@ -2042,7 +2042,11 @@ function isTypingTarget(element) {
   return tag === "input" || tag === "textarea" || tag === "select";
 }
 
+// The shortcut targets the first search box on screen. While a sheet (CLI,
+// Rubric, Contact, Share) is open the page behind it is inert, so there is no
+// target and the browser keeps its own Ctrl/⌘K.
 function visibleSearchBox(root = document) {
+  if (root.querySelector("dialog[open]")) return null;
   return (
     [...root.querySelectorAll('main input[type="search"]')].find(
       (input) => !input.disabled && input.offsetParent !== null,
@@ -2057,10 +2061,31 @@ function searchShortcutPressed(event, typing) {
   return key === "/" && !event.metaKey && !event.ctrlKey && !typing;
 }
 
-function bindSearchShortcut() {
-  for (const input of document.querySelectorAll('main input[type="search"]')) {
-    input.setAttribute("aria-keyshortcuts", "/ Control+K Meta+K");
+// Announce the shortcut only on the box it will focus, so assistive
+// technology never advertises it on a second filter in the same view.
+function syncSearchShortcutTarget(root = document) {
+  const target = visibleSearchBox(root);
+  for (const input of root.querySelectorAll('main input[type="search"]')) {
+    if (input === target) input.setAttribute("aria-keyshortcuts", "/ Control+K Meta+K");
+    else input.removeAttribute("aria-keyshortcuts");
   }
+}
+
+function bindSearchShortcut() {
+  let frame = 0;
+  const sync = () => {
+    if (frame) return;
+    const later = globalThis.requestAnimationFrame || ((callback) => setTimeout(callback, 0));
+    frame = later(() => {
+      frame = 0;
+      syncSearchShortcutTarget();
+    });
+  };
+  // Views and panels change on clicks and history moves; re-pick the target
+  // after they render.
+  sync();
+  document.addEventListener("click", sync);
+  window.addEventListener("popstate", sync);
   document.addEventListener("keydown", (event) => {
     if (!searchShortcutPressed(event, isTypingTarget(event.target))) return;
     const box = visibleSearchBox();

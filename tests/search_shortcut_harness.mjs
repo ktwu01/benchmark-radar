@@ -9,8 +9,8 @@ function fn(name) {
   return source.slice(start, source.indexOf("\n}\n", start) + 2);
 }
 const lib = new Function(
-  `${["isTypingTarget", "visibleSearchBox", "searchShortcutPressed"].map(fn).join("\n")}
-  return { isTypingTarget, visibleSearchBox, searchShortcutPressed };`,
+  `${["isTypingTarget", "visibleSearchBox", "searchShortcutPressed", "syncSearchShortcutTarget"].map(fn).join("\n")}
+  return { isTypingTarget, visibleSearchBox, searchShortcutPressed, syncSearchShortcutTarget };`,
 )();
 
 const key = (k, extra = {}) => ({ key: k, metaKey: false, ctrlKey: false, altKey: false, shiftKey: false, ...extra });
@@ -28,9 +28,30 @@ const out = {
   composing: lib.searchShortcutPressed({ ...key("/"), isComposing: true }, false),
 };
 // The box chosen is the first one on screen: hidden views' boxes are skipped.
-const box = (id, shown, disabled = false) => ({ id, disabled, offsetParent: shown ? {} : null });
-const root = (boxes) => ({ querySelectorAll: () => boxes });
+const box = (id, shown, disabled = false) => {
+  const attrs = {};
+  return {
+    id, disabled, offsetParent: shown ? {} : null, attrs,
+    setAttribute: (name, value) => { attrs[name] = value; },
+    removeAttribute: (name) => { delete attrs[name]; },
+  };
+};
+const root = (boxes, dialogOpen = false) => ({
+  querySelectorAll: () => boxes,
+  querySelector: (selector) => (selector === "dialog[open]" && dialogOpen ? {} : null),
+});
 out.picks_visible_box = lib.visibleSearchBox(root([box("today", false), box("library", true)]))?.id ?? null;
 out.skips_disabled_box = lib.visibleSearchBox(root([box("today", true, true), box("models", true)]))?.id ?? null;
 out.no_box_on_screen = lib.visibleSearchBox(root([box("today", false)]));
+// An open sheet makes the page behind it inert: no target, so the press is not taken.
+out.no_target_behind_open_sheet = lib.visibleSearchBox(root([box("library", true)], true));
+// Only the box the shortcut focuses announces it; a second filter in the view does not.
+const first = box("benchmark-search-input", true);
+const second = box("benchmark-model-input", true);
+second.attrs["aria-keyshortcuts"] = "/ Control+K Meta+K";
+lib.syncSearchShortcutTarget(root([box("today", false), first, second]));
+out.announced_on = [first, second].filter((b) => b.attrs["aria-keyshortcuts"]).map((b) => b.id);
+const sheet = box("library", true);
+lib.syncSearchShortcutTarget(root([sheet], true));
+out.announced_behind_sheet = Boolean(sheet.attrs["aria-keyshortcuts"]);
 console.log(JSON.stringify(out));

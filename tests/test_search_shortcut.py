@@ -49,6 +49,15 @@ def test_the_shortcut_goes_to_the_search_box_on_screen(presses):
     assert presses["no_box_on_screen"] is None
 
 
+def test_an_open_sheet_leaves_the_press_to_the_browser(presses):
+    assert presses["no_target_behind_open_sheet"] is None
+    assert presses["announced_behind_sheet"] is False
+
+
+def test_only_the_box_the_shortcut_focuses_announces_it(presses):
+    assert presses["announced_on"] == ["benchmark-search-input"]
+
+
 def test_the_shortcut_is_bound_and_the_homepage_hint_is_decorative():
     app = APP.read_text(encoding="utf-8")
     bind = re.search(r"function bindEvents\(\) \{(.*?)\n\}", app, re.S)
