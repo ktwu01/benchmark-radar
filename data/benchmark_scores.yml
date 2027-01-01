@@ -39321,6 +39321,8 @@ results:
   # RobotAgentBench (#1945): Table 1 of arXiv 2610.34649v1 for the paper's 18
   # entries, and the leaderboard data at commit 14eb98c for the four added since.
   # Average and Open-Ended are separate metrics, so each has its own benchmark id.
+  # The leaderboard does not name Dream-1's maker; Dream Labs' own release page
+  # (https://dreamlabs.ai/research/dream-1/) presents it as the company's model.
   - benchmark_id: robotagentbench
     instrument: robotagentbench_task_level
     protocol: "Table 1 (§3.2); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone VLA policy, no agent harness"
@@ -39483,7 +39485,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: robotagentbench
     instrument: robotagentbench_task_level
-    protocol: "leaderboard data (app.js, Table 1 block); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness; zero-shot, controlling only the arms and grippers with the head, waist and mobile base fixed; the leaderboard leaves the Discovery cell blank but includes its measured value in Average"
+    protocol: "leaderboard data (app.js, Table 1 block); Average of the five task-level scores (manipulation on 18 short tasks, task discovery, context reasoning, failure recovery, robustness); Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness; zero-shot, controlling only the arms and grippers with the head, waist and mobile base fixed; the leaderboard leaves the Discovery cell blank but includes its measured value in Average; organization from Dream Labs' release page, https://dreamlabs.ai/research/dream-1/ (Zero-Shot to New Robots: Introducing Dream-1, October 2026)"
     model: "Dream-1"
     organization: "Dream Labs"
     source_id: robotagentbench_leaderboard_14eb98c
@@ -39493,7 +39495,7 @@ results:
     measurement_kind: benchmark_publisher_run
   - benchmark_id: robotagentbench_open_ended
     instrument: robotagentbench_open_ended
-    protocol: "leaderboard data (app.js, Table 1 block); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness; zero-shot, controlling only the arms and grippers with the head, waist and mobile base fixed; the leaderboard leaves the Discovery cell blank but includes its measured value in Average"
+    protocol: "leaderboard data (app.js, Table 1 block); Open-Ended progress across the four household scenarios; Isaac Sim, AgiBot G1; 30 instances per task or scenario; standalone world-action model policy, no agent harness; zero-shot, controlling only the arms and grippers with the head, waist and mobile base fixed; the leaderboard leaves the Discovery cell blank but includes its measured value in Average; organization from Dream Labs' release page, https://dreamlabs.ai/research/dream-1/ (Zero-Shot to New Robots: Introducing Dream-1, October 2026)"
     model: "Dream-1"
     organization: "Dream Labs"
     source_id: robotagentbench_leaderboard_14eb98c
