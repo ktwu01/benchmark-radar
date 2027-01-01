@@ -36,7 +36,8 @@ BIBTEX_KEY = "wu2026benchmarkradarlivingdatabase"
 ARXIV_ID = "2609.11115"
 ARXIV_URL = f"https://arxiv.org/abs/{ARXIV_ID}"
 DOI = f"10.48550/arXiv.{ARXIV_ID}"
-CITE_PATH = "/cite/"
+PUBLICATIONS_PATH = "/publications/"
+CITE_PATH = PUBLICATIONS_PATH
 CITE_URL = f"https://benchmark-radar.org{CITE_PATH}"
 CITATION_REQUIREMENT_ID = "benchmark-radar"
 CITATION_REQUIREMENT_REASON = (
@@ -186,7 +187,7 @@ def cite_box(
     """The cite box shown under a guide title or on a record page (#1548).
 
     The copy buttons ship hidden and blog.js reveals the ones it can serve, so
-    a reader without JavaScript still sees the sentence and the /cite/ link.
+    a reader without JavaScript still sees the sentence and the /publications/ link.
     ``snapshot_html`` replaces the escaped snapshot text when a page fills the
     date in live (the showcase does).
     """

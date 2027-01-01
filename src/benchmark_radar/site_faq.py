@@ -107,10 +107,10 @@ def _questions(records: int | None, days: int | None) -> list[tuple[str, str, st
         ),
         (
             "How do I cite Benchmark Radar?",
-            f"The {_link(CITE_PATH, 'Cite page')} has BibTeX for the technical report "
-            "(arXiv:2609.11115). State the snapshot date you used.",
-            "The Cite page (/cite/) has BibTeX for the technical report (arXiv:2609.11115). "
-            "State the snapshot date you used.",
+            f"The {_link(CITE_PATH, 'Publications page')} has BibTeX and APA for the technical "
+            "report (arXiv:2609.11115) and companion works. State the snapshot date you used.",
+            f"The Publications page ({CITE_PATH}) has BibTeX and APA for the technical report "
+            "(arXiv:2609.11115) and companion works. State the snapshot date you used.",
         ),
         (
             "How do I add my benchmark?",
@@ -233,9 +233,10 @@ def _questions_zh(records: int | None, days: int | None) -> list[tuple[str, str,
         ),
         (
             "我想引用 Benchmark Radar",
-            f"{_link(CITE_PATH, '引用页面')}提供技术报告（arXiv:2609.11115）的 BibTeX。"
-            "请注明你使用的快照日期。",
-            "引用页面（/cite/）提供技术报告（arXiv:2609.11115）的 BibTeX。请注明你使用的快照日期。",
+            f"{_link(CITE_PATH, '论文与引用页面')}提供技术报告（arXiv:2609.11115）"
+            "及相关作品的 BibTeX。请注明你使用的快照日期。",
+            f"论文与引用页面（{CITE_PATH}）提供技术报告（arXiv:2609.11115）"
+            "及相关作品的 BibTeX。请注明你使用的快照日期。",
         ),
         (
             "我想提交或补录我的 benchmark",

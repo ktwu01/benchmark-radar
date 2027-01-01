@@ -28,7 +28,6 @@ from benchmark_radar.app_pages import (
     render_app_page,
     write_app_pages,
 )
-from benchmark_radar.app_seeds import SCORE_SOURCE_LINKS
 from benchmark_radar.feed import SITE_URL
 from benchmark_radar.site_shell import esc
 
@@ -242,7 +241,6 @@ def test_utility_seo_is_read_from_the_script_the_browser_uses():
     seo = load_utility_seo(SITE / "assets" / "app.js")
     assert {page: entry["canonical"] for page, entry in seo.items()} == {
         "cli": "/cli/",
-        "cite": "/cite/",
         "rubric": "/rubric/",
     }
     assert all(entry["title"] and entry["description"] for entry in seo.values())
@@ -257,11 +255,6 @@ def test_utility_seo_parser_does_not_depend_on_two_space_indentation(tmp_path):
         description: "Local search",
         canonical: "/cli/"
     },
-    cite: {
-        title: "Cite",
-        description: "Citation formats",
-        canonical: "/cite/"
-    },
     rubric: {
         title: "Rubric",
         description: "Scoring method",
@@ -274,7 +267,6 @@ def test_utility_seo_parser_does_not_depend_on_two_space_indentation(tmp_path):
     seo = load_utility_seo(script)
     assert {page: entry["canonical"] for page, entry in seo.items()} == {
         "cli": "/cli/",
-        "cite": "/cite/",
         "rubric": "/rubric/",
     }
 
@@ -442,7 +434,6 @@ def test_each_generated_page_marks_its_navigation_entry_current(tmp_path):
         "saturation": 'data-view="saturation"',
         "trends": 'data-view="trends"',
         "cli": 'id="cli-nav"',
-        "cite": 'id="cite-nav"',
     }
     for path, identifying_attribute in ids.items():
         page = (tmp_path / path / "index.html").read_text(encoding="utf-8")
@@ -455,7 +446,7 @@ def test_each_generated_page_marks_its_navigation_entry_current(tmp_path):
         assert opening
         assert 'class="' in opening.group(0) and "nav-active" in opening.group(0)
         assert 'aria-current="page"' in opening.group(0)
-        if path in {"cli", "cite", "rubric"}:
+        if path in {"cli", "rubric"}:
             assert 'aria-expanded="true"' in opening.group(0)
 
 
@@ -502,7 +493,7 @@ def test_each_page_has_one_h1_naming_its_own_view(tmp_path):
         assert f'id="{heading}"' in h1s[0], (path, h1s)
         assert '<h2 class="visually-hidden"' in page
     # The utility routes are pages too: their one h1 is the open sheet's title.
-    for path in ("cli", "cite", "rubric"):
+    for path in ("cli", "rubric"):
         page = (tmp_path / path / "index.html").read_text(encoding="utf-8")
         h1s = re.findall(r"<h1 ([^>]*)>", page)
         assert len(h1s) == 1, (path, h1s)
@@ -559,7 +550,7 @@ def test_every_generated_route_describes_itself_and_not_the_homepage(tmp_path):
 
 def test_utility_schema_names_the_clean_route(tmp_path):
     _write(tmp_path, _dashboard())
-    for utility, label in (("cli", "CLI"), ("cite", "Cite"), ("rubric", "Scoring rubric")):
+    for utility, label in (("cli", "CLI"), ("rubric", "Scoring rubric")):
         page = (tmp_path / utility / "index.html").read_text(encoding="utf-8")
         blocks = [
             json.loads(block)
@@ -578,7 +569,6 @@ def test_utility_pages_ship_the_existing_dialog_open_with_content(tmp_path):
     _write(tmp_path, _dashboard())
     expected = {
         "cli": ("Query it locally (CLI version)", "npx skills add ktwu01/benchmark-radar"),
-        "cite": ("Cite this work", "@misc{wu2026benchmarkradarlivingdatabase"),
         "rubric": ("How priority is scored", "Priority is not benchmark quality."),
     }
     for utility, phrases in expected.items():
@@ -597,56 +587,13 @@ def test_utility_pages_ship_the_existing_dialog_open_with_content(tmp_path):
 
 def test_seeded_copy_controls_have_names_values_and_fallback_hints(tmp_path):
     _write(tmp_path, _dashboard())
-    for utility, count in (("cli", 1), ("cite", 3)):
-        page = (tmp_path / utility / "index.html").read_text(encoding="utf-8")
-        buttons = re.findall(r'<button class="copy-target"([^>]*)>(.*?)</button>', page, re.DOTALL)
-        assert len(buttons) == count
-        for attributes, content in buttons:
-            assert 'aria-label="' in attributes
-            assert '<code class="copy-text">' in content
-            assert '<span class="copy-status">' in content
-
-
-def test_cite_page_credits_its_score_sources_with_links(tmp_path):
-    """LLM Stats grants reuse on one condition: credit visible to readers with
-    a link back. The README is not where readers are; the citation card is. If
-    this assertion ever fails, the site is out of compliance, not just untidy.
-    """
-    _write(tmp_path, _dashboard())
-    page = (tmp_path / "cite" / "index.html").read_text(encoding="utf-8")
-    for name, url in SCORE_SOURCE_LINKS:
-        assert f'href="{url}"' in page, f"{name} lost its link back"
-        assert f">{name}</a>" in page
-    # Lab model reports are publications, not a site, so they are named without
-    # a link -- but they must still be named, because they supply scores too.
-    assert "lab model reports" in page
-
-
-def test_cite_credit_is_the_same_sentence_in_both_renderers():
-    """The seed is what a crawler and a script-disabled reader get; app.js
-    overwrites it on first paint. A credit in only one of them is a credit that
-    half the readers never see, so the source list has to match exactly.
-    """
-    script = (SITE / "assets" / "app.js").read_text(encoding="utf-8")
-    for name, url in SCORE_SOURCE_LINKS:
-        assert f'["{name}", "{url}"]' in script, f"app.js and the seed disagree on {name}"
-    assert "citeCredit()" in script
-    assert 'className: "cite-credit"' in script
-
-
-def test_cite_card_lists_the_media_coverage_in_both_renderers(tmp_path):
-    """Coverage sits under the citation formats, seeded and hydrated alike."""
-    from benchmark_radar.media import MEDIA_COVERAGE
-
-    _write(tmp_path, _dashboard())
-    page = (tmp_path / "cite" / "index.html").read_text(encoding="utf-8")
-    seeded = page.split('<div id="cite-content" data-seed>', 1)[1]
-    assert seeded.index('class="cite-credit"') < seeded.index('class="cite-media"')
-    script = (SITE / "assets" / "app.js").read_text(encoding="utf-8")
-    for label, url, note in MEDIA_COVERAGE:
-        assert f'href="{url}"' in seeded, label
-        assert json.dumps([label, url, note]) in script, label
-    assert "citeMedia()," in script
+    page = (tmp_path / "cli" / "index.html").read_text(encoding="utf-8")
+    buttons = re.findall(r'<button class="copy-target"([^>]*)>(.*?)</button>', page, re.DOTALL)
+    assert len(buttons) == 1
+    for attributes, content in buttons:
+        assert 'aria-label="' in attributes
+        assert '<code class="copy-text">' in content
+        assert '<span class="copy-status">' in content
 
 
 def test_links_to_the_repository_tell_github_where_the_visit_came_from(tmp_path):
@@ -655,7 +602,7 @@ def test_links_to_the_repository_tell_github_where_the_visit_came_from(tmp_path)
     """
     repository = "https://github.com/ktwu01/benchmark-radar"
     _write(tmp_path, _dashboard())
-    for path in ("index.html", "cli/index.html", "cite/index.html", "rubric/index.html"):
+    for path in ("index.html", "cli/index.html", "rubric/index.html"):
         page = (tmp_path / path).read_text(encoding="utf-8")
         links = [tag for tag in re.findall(r"<a\b[^>]*>", page) if f'href="{repository}' in tag]
         assert links, path
@@ -699,7 +646,7 @@ def test_the_browser_hides_the_referrer_from_other_sites_only():
 
 def test_no_page_ships_a_second_url_for_itself(tmp_path):
     _write(tmp_path, _dashboard())
-    for path in ("leaderboard", "saturation", "trends", "explore", "cli", "cite", "rubric"):
+    for path in ("leaderboard", "saturation", "trends", "explore", "cli", "rubric"):
         page = (tmp_path / path / "index.html").read_text(encoding="utf-8")
         assert "?view=" not in page
 
@@ -823,7 +770,7 @@ def test_a_view_with_no_data_is_not_published(tmp_path):
     dashboard = _dashboard()
     dashboard["model_card_leaderboard"] = {}
     report = _write(tmp_path, dashboard)
-    assert report["paths"] == ["/trends/", "/explore/", "/cli/", "/cite/", "/rubric/"]
+    assert report["paths"] == ["/trends/", "/explore/", "/cli/", "/rubric/"]
     assert not (tmp_path / "leaderboard").exists()
 
 
@@ -833,7 +780,7 @@ def test_rubric_route_is_not_published_without_a_rubric(tmp_path):
     report = _write(tmp_path, dashboard)
     assert "/rubric/" not in report["paths"]
     assert not (tmp_path / "rubric").exists()
-    assert {"/cli/", "/cite/"} <= set(report["paths"])
+    assert {"/cli/"} <= set(report["paths"])
 
 
 def test_a_moved_anchor_fails_the_build_instead_of_shipping(tmp_path):
@@ -855,7 +802,7 @@ def test_rebuilding_the_same_data_produces_the_same_bytes(tmp_path):
     first, second = tmp_path / "first", tmp_path / "second"
     _write(first, _dashboard())
     _write(second, _dashboard())
-    for path in ("leaderboard", "saturation", "trends", "explore", "cli", "cite", "rubric"):
+    for path in ("leaderboard", "saturation", "trends", "explore", "cli", "rubric"):
         assert (first / path / "index.html").read_bytes() == (
             second / path / "index.html"
         ).read_bytes()

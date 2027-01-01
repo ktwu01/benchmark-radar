@@ -76,9 +76,8 @@ Open-source companion monograph on evaluation validity, statistical power, satur
 ## The paper
 
 Read or link the report at <https://arxiv.org/abs/2609.11115>. You can also
-cite it from the site footer: click **Cite** (or open
-<https://benchmark-radar.org/cite/>), then click the APA or BibTeX block to
-copy it.
+browse all project papers and copy APA or BibTeX citations at
+<https://benchmark-radar.org/publications/>.
 
 ## If you are an AI agent
 

@@ -118,7 +118,7 @@ def test_about_links_out_to_the_project_and_the_build_log(about: str):
 
 def test_about_links_into_the_catalog(about: str):
     """An About page that is a dead end wastes the only prose page on the site."""
-    for path in ("/benchmarks/", "/leaderboard/", "/blog/", "/cite/", "/media/"):
+    for path in ("/benchmarks/", "/leaderboard/", "/blog/", "/publications/", "/media/"):
         assert f'href="{path}"' in about
 
 

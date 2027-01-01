@@ -1227,6 +1227,7 @@ const I18N = {
     "About this site": "关于本站",
     "About this benchmark": "关于这个 benchmark",
     Cite: "引用",
+    Publications: "论文与引用",
     "The official Benchmark Radar at benchmark-radar.org — Search AI, LLM, agent, multimodal, and AI-for-science benchmarks":
       "Benchmark Radar 官方网站（benchmark-radar.org）——搜索 AI、大模型、智能体、多模态与科学智能 benchmark",
     "The official Benchmark Radar at benchmark-radar.org — open AI benchmark tracker and search engine.":
@@ -1695,7 +1696,6 @@ const state = {
   entity: "",
   rubric: "",
   contact: false,
-  cite: false,
   cli: false,
   trendReleasedOnly: false,
   // Leaderboard filters carry their own prefixed keys so a shared permalink can
@@ -2317,11 +2317,9 @@ function readUrl() {
   const rawHash = window.location.hash.slice(1);
   const hashParams = new URLSearchParams(rawHash);
   // A first-class utility path wins over every legacy fragment. This keeps a
-  // malformed URL such as /cite/#rubric from opening two sheets, while the old
+  // malformed URL such as /cli/#rubric from opening two sheets, while the old
   // root fragments still migrate to their clean paths during initialize().
   state.contact = !pathUtility && (rawHash === "contact" || hashParams.has("contact"));
-  state.cite = pathUtility === "cite"
-    || (!pathUtility && (rawHash === "cite" || hashParams.has("cite")));
   state.cli = pathUtility === "cli"
     || (!pathUtility && (rawHash === "cli" || hashParams.has("cli")));
   state.rubric = pathUtility === "rubric"
@@ -2491,15 +2489,6 @@ async function onPopState() {
   // read here would leave it rendering whatever the reader navigated away
   // from while the address bar showed the restored entry.
   readUrl();
-  // The citation card draws no data, so it opens before the payload lands and
-  // has to close before it too. Below the early return it would survive Back
-  // on a slow or failing build: the hash would go, the dialog would stay.
-  const citeDialog = byId("cite-dialog");
-  if (state.cite) {
-    if (!citeDialog?.open) openCite(false);
-  } else if (citeDialog?.open) {
-    citeDialog.close();
-  }
   const cliDialog = byId("cli-dialog");
   if (state.cli) {
     if (!cliDialog?.open) openCli(false);
@@ -2612,12 +2601,6 @@ const UTILITY_SEO = {
       "Install Benchmark Radar's offline CLI and consumer Skill, download the searchable data, and query AI benchmark evidence from local files.",
     canonical: "/cli/",
   },
-  cite: {
-    title: "Benchmark Radar publications and citation | Paper, APA, BibTeX",
-    description:
-      "Read the Benchmark Radar technical report and copy its citation in APA or BibTeX format, or open the repository's citation file and permanent DOI.",
-    canonical: "/cite/",
-  },
   rubric: {
     title: "How Benchmark Radar scores benchmark evidence | Rubric",
     description:
@@ -2655,7 +2638,6 @@ function utilityFromPath(pathname) {
 
 function activeUtility() {
   if (state.cli) return "cli";
-  if (state.cite) return "cite";
   if (state.rubric) return "rubric";
   return "";
 }
@@ -2705,17 +2687,6 @@ function syncNavState() {
     if (utility === "cli") cliNav.setAttribute("aria-current", "page");
     else cliNav.removeAttribute("aria-current");
   }
-  const citeNav = byId("cite-nav");
-  if (citeNav?.classList) {
-    citeNav.classList.toggle("nav-active", utility === "cite");
-    citeNav.setAttribute("aria-expanded", String(utility === "cite"));
-    if (utility === "cite") citeNav.setAttribute("aria-current", "page");
-    else citeNav.removeAttribute("aria-current");
-  }
-  const citeOpen = byId("cite-open");
-  citeOpen?.setAttribute("aria-expanded", String(utility === "cite"));
-  if (utility === "cite") citeOpen?.setAttribute("aria-current", "page");
-  else citeOpen?.removeAttribute("aria-current");
   const activeNav = document.querySelector('.view-nav [aria-current="page"]');
   activeNav?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
 }
@@ -2743,9 +2714,9 @@ function retagHeading(node, tag) {
   node.replaceWith(copy);
 }
 
-// /cli/, /cite/ and /rubric/ are pages too: while one of their sheets is open,
+// /cli/ and /rubric/ are pages too: while one of their sheets is open,
 // its title is the page's h1 and every view heading steps down.
-const UTILITY_TITLES = { "cli-dialog": "cli-title", "cite-dialog": "cite-title", "rubric-dialog": "rubric-title" };
+const UTILITY_TITLES = { "cli-dialog": "cli-title", "rubric-dialog": "rubric-title" };
 
 function syncPageHeading() {
   const sections = Array.from(document.querySelectorAll(".view"));
@@ -5412,7 +5383,6 @@ function openRubric(item = null, versionOverride = null, updateUrl = true) {
   const isLegacy = version !== current;
   closeOtherSheets("rubric-dialog");
   state.contact = false;
-  state.cite = false;
   state.cli = false;
   state.rubric = isLegacy ? String(version) : "current";
   rubricOwnsHistoryEntry = updateUrl;
@@ -13371,7 +13341,6 @@ function openContact(updateUrl = true) {
   const dialog = byId("contact-dialog");
   closeOtherSheets("contact-dialog");
   state.rubric = "";
-  state.cite = false;
   state.cli = false;
   state.contact = true;
   if (updateUrl) writeUrl("push");
@@ -13431,7 +13400,7 @@ function openContact(updateUrl = true) {
       element("a", {
         className: "secondary-link",
         text: t("How to cite"),
-        attrs: { href: "/cite/" },
+        attrs: { href: "/publications/" },
       }),
       element("a", {
         className: "secondary-link",
@@ -13447,37 +13416,9 @@ function openContact(updateUrl = true) {
   if (!dialog.open) dialog.showModal();
 }
 
-// The published technical report. Contract tests keep these copyable strings
-// aligned with CITATION.cff and the server-rendered citation route.
-const CITE_DOI_URL = "https://arxiv.org/abs/2609.11115";
-const CITE_CFF_URL = "https://github.com/ktwu01/benchmark-radar/blob/main/CITATION.cff";
-const CITE_APA =
-  "Wu, K., Zhang, W., Zhou, J., Han, P., Bao, Q., Shang, E., Wang, J., Wang, J., Xu, W., Lu, S., Li, Y., Mizrahi Celekli, R., Ravshanov, L., Bian, Y., Han, X., & Shi, L. (2026). " +
-  "Benchmark Radar: A living database and search engine for AI benchmarks and evaluation. " +
-  "arXiv:2609.11115. " +
-  CITE_DOI_URL;
-const CITE_BIBTEX = [
-  "@misc{wu2026benchmarkradarlivingdatabase,",
-  "      title={Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation},",
-  "      author={Koutian Wu and Wenjun Zhang and Junjie Zhou and Pengqian Han and Qiming Bao and Ergan Shang and Jiayu Wang and Junkai Wang and Wanghan Xu and Songyuanyi Lu and Yixuan Li and Rudy {Mizrahi Celekli} and Lazizbek Ravshanov and Yaoliang Bian and Xudong Han and Lin Shi},",
-  "      year={2026},",
-  "      eprint={2609.11115},",
-  "      archivePrefix={arXiv},",
-  "      primaryClass={cs.AI},",
-  "      url={https://arxiv.org/abs/2609.11115},",
-  "}",
-].join("\n");
-
-// One labelled block of copyable text, shared by the citation sheet and the CLI
-// sheet. The block itself is the button: a reader who came for a citation or a
-// setup prompt wants it on the clipboard, so clicking the text copies it rather
-// than making them select eight wrapped lines by hand.
-//
-// `collapsed` starts the block showing only its hint ("Click to copy") with the
-// raw text hidden, for formats long enough that seeing every one at once turns
-// the sheet into a wall of text. The first click both copies and reveals, so
-// the reader who did not need to read it first still gets it on the clipboard
-// in one click, and the reader who wants to check it can see what they copied.
+// One labelled block of copyable text, used by the CLI setup sheet. The block
+// itself is the button: a reader who came for a setup prompt wants it on the
+// clipboard, so clicking the text copies it rather than selecting wrapped lines.
 function copyBlock(label, value, hint, hideLabel = false, collapsed = false) {
   const status = element("span", { className: "copy-status", text: t(hint) });
   const text = element("code", { className: "copy-text", text: value });
@@ -13520,10 +13461,6 @@ function copyBlock(label, value, hint, hideLabel = false, collapsed = false) {
   ]);
 }
 
-// True only while the open card owns a history entry this page pushed. A
-// reader who landed on /cite/ directly does not have one, so closing must not
-// step back: the entry behind them belongs to whatever site sent them here.
-let citeOwnsHistoryEntry = false;
 let replacingUtilitySheet = false;
 
 // One sheet at a time. showModal() stacks a dialog on top of an open one rather
@@ -13534,10 +13471,9 @@ let replacingUtilitySheet = false;
 function closeOtherSheets(keep) {
   replacingUtilitySheet = true;
   rubricOwnsHistoryEntry = false;
-  citeOwnsHistoryEntry = false;
   cliOwnsHistoryEntry = false;
   try {
-    for (const id of ["rubric-dialog", "contact-dialog", "cite-dialog", "cli-dialog"]) {
+    for (const id of ["rubric-dialog", "contact-dialog", "cli-dialog"]) {
       if (id === keep) continue;
       const other = byId(id);
       if (other?.open) other.close();
@@ -13583,133 +13519,6 @@ function finishUtilityClose(utility, ownsHistoryEntry) {
   writeUrl("replace");
 }
 
-// The catalogs the score layer reads. LLM Stats asks for credit visible to
-// readers with a link back; this is the mirror of SCORE_SOURCE_LINKS in
-// app_seeds.py, and the two must render the same sentence or the seed and the
-// hydrated card disagree.
-const SCORE_SOURCE_LINKS = [
-  ["LLM Stats", "https://llm-stats.com"],
-  ["Artificial Analysis", "https://artificialanalysis.ai"],
-  ["OpenCompass Hub", "https://hub.opencompass.org.cn"],
-  ["Benchmark Saturation", "https://github.com/evaleval/benchmark-saturation"],
-  ["Aider", "https://aider.chat/docs/leaderboards/"],
-];
-
-// Deliberately quiet: it closes the card as a footnote under the formats the
-// reader came for, so it carries no button styling and no heading.
-function citeCredit() {
-  const node = element("p", { className: "cite-credit" });
-  node.append(
-    document.createTextNode(
-      `${t("Benchmark score data comes from lab model reports and from")} `,
-    ),
-  );
-  SCORE_SOURCE_LINKS.forEach(([name, url], index) => {
-    if (index > 0) {
-      node.append(
-        document.createTextNode(
-          index === SCORE_SOURCE_LINKS.length - 1 ? ` ${t("and")} ` : ", ",
-        ),
-      );
-    }
-    node.append(
-      element("a", {
-        text: name,
-        attrs: { href: url, target: "_blank", rel: "noopener noreferrer" },
-      }),
-    );
-  });
-  node.append(document.createTextNode("."));
-  return node;
-}
-
-// Coverage under the citation formats. This mirrors MEDIA_COVERAGE in
-// media.py, which also feeds the seeded card and the /media/ page.
-const MEDIA_COVERAGE = [
-  ["Pebblous", "https://blog.pebblous.ai/blog/benchmarks-first-exam-13-levels/en/", "Article"],
-  ["Cohere Labs Open Science Community", "https://www.youtube.com/watch?v=1J4scKjeUoI", "Talk recording"],
-  ["Daily AI Wire News", "https://dailyaiwire.news/article/benchmark-radar-ai-evaluation-database-search-engine", "Article"],
-  ["Moonlight", "https://www.themoonlight.io/en/review/benchmark-radar-a-living-database-and-search-engine-for-ai-benchmarks-and-evaluation", "Paper summary"],
-  ["Papers with Code", "https://paperswithcode.co/paper/2609.11115", "Paper listing"],
-  ["alphaXiv", "https://www.alphaxiv.org/abs/2609.11115", "Paper discussion"],
-  ["Hugging Face Papers", "https://huggingface.co/papers/2609.11115", "Paper discussion"],
-  ["arXivDaily", "https://www.arxivdaily.com/universities/sjtu", "Shanghai Jiao Tong University paper feed (rolling)"],
-  ["Geepity", "https://geepity.com/2609.11115/", "Paper page"],
-  ["Isfahan AI", "https://isfahan-ai.ir/news/1248", "News post"],
-  ["Collected", "https://collected.ga/typesafe-ai-daily-benchmark-radar-a-living-database-and-search-engine-for-ai-benchmarks-and-eval/", "Typesafe AI Daily"],
-  ["Alexy Khrabrov on LinkedIn", "https://www.linkedin.com/posts/chiefscientist_typesafe-ai-daily-benchmark-radar-a-living-share-7504531089483309056-9uO7/", "Community post"],
-  ["Daily AI Wire News on LinkedIn", "https://www.linkedin.com/posts/benchmark-radar-launches-as-centralized-ai-share-7504478957413527552-jdN_/", "Article announcement"],
-  ["@SciFi on X", "https://x.com/SciFi/status/2098817718036127993", "Community post"],
-  ["@HuggingPapers on X", "https://x.com/HuggingPapers/status/2099412410264060340", "Community post"],
-  ["@marcel_butucea on X", "https://x.com/marcel_butucea/status/2098914581204680765", "Community post"],
-  ["Moltbook", "https://www.moltbook.com/post/a65591a2-d28d-4f3d-b381-fe2836c4e4c3", "Community post"],
-];
-
-function citeMedia() {
-  return element("section", { className: "cite-media", attrs: { "aria-labelledby": "cite-media-title" } }, [
-    element("h3", {
-      className: "cite-media-title",
-      text: t("In the media"),
-      attrs: { id: "cite-media-title" },
-    }),
-    element(
-      "ul",
-      { className: "cite-media-list" },
-      MEDIA_COVERAGE.map(([label, url, note]) =>
-        element("li", {}, [
-          element("a", {
-            text: label,
-            attrs: { href: url, target: "_blank", rel: "noopener noreferrer" },
-          }),
-          document.createTextNode(" "),
-          element("span", { className: "cite-media-note", text: note }),
-        ]),
-      ),
-    ),
-  ]);
-}
-
-// Reachable at /cite/, so the card has a short link that can be pasted into a
-// paper, a README or a message instead of a reader hunting the footer for it.
-function openCite(updateUrl = true) {
-  if (updateUrl) viewNavigationSequence += 1;
-  const dialog = byId("cite-dialog");
-  closeOtherSheets("cite-dialog");
-  state.rubric = "";
-  state.contact = false;
-  state.cli = false;
-  state.cite = true;
-  citeOwnsHistoryEntry = updateUrl;
-  syncNavState();
-  applyCurrentSeo();
-  if (updateUrl) writeUrl("push");
-  replaceChildren(byId("cite-content"), [
-    element("p", { className: "detail-source", text: "Benchmark Radar" }),
-    element("h2", {
-      className: "detail-title cite-title",
-      text: t("Cite this work"),
-      attrs: { id: "cite-title" },
-    }),
-    element("p", {
-      className: "detail-summary",
-      text: t("Pick the format your paper or repository needs, then click it to copy."),
-    }),
-    element("div", { className: "copy-blocks" }, [
-      copyBlock("APA", CITE_APA, "Click to copy", false, true),
-      copyBlock("BibTeX", CITE_BIBTEX, "Click to copy", false, true),
-      copyBlock("Citation file (.cff)", CITE_CFF_URL, "Click to copy link"),
-    ]),
-    element("a", {
-      className: "secondary-link dialog-link",
-      text: t("View the citation file"),
-      attrs: { href: CITE_CFF_URL, target: "_blank", rel: "noopener noreferrer" },
-    }),
-    citeCredit(),
-    citeMedia(),
-  ]);
-  showModalDialog(dialog);
-}
-
 // The consumer Skill owns setup end to end (48413f8); do not duplicate its
 // steps in page copy. This query-only prompt points to the Skill and passes on
 // the reader's current search request for issue #487.
@@ -13740,7 +13549,6 @@ function openCli(updateUrl = true) {
   closeOtherSheets("cli-dialog");
   state.rubric = "";
   state.contact = false;
-  state.cite = false;
   state.cli = true;
   cliOwnsHistoryEntry = updateUrl;
   syncNavState();
@@ -14171,25 +13979,6 @@ function bindEvents() {
   // The footer entry is an anchor to the same short link, so it still reads as
   // a link to a crawler and to a reader copying it out of the context menu;
   // the handler keeps the click itself on the page.
-  byId("cite-open").addEventListener("click", (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openCite();
-  });
-  // The view bar entry is an anchor to the same short link, so /cite/ reads as
-  // a link to a crawler and can be copied out of the context menu; the
-  // handler keeps the click itself on the page.
-  byId("cite-nav").addEventListener("click", (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openCite();
-  });
-  byId("cite-close").addEventListener("click", () => byId("cite-dialog").close());
-  byId("cite-content").addEventListener("click", (event) => {
-    if (!event.target.closest(".copy-target")) return;
-    const prompt = starPrompt("cite");
-    if (prompt) byId("cite-content").querySelector(".copy-blocks")?.after(prompt);
-  });
   // Kit opens in a new tab, so this tab can still thank the reader. The
   // submit event fires only once the browser has validated the form.
   document.querySelectorAll(".email-signup-form").forEach((form) => {
@@ -14197,15 +13986,6 @@ function bindEvents() {
       const prompt = starPrompt("subscribe");
       if (prompt) form.after(prompt);
     });
-  });
-  byId("cite-dialog").addEventListener("click", (event) => {
-    if (event.target === byId("cite-dialog")) byId("cite-dialog").close();
-  });
-  byId("cite-dialog").addEventListener("close", () => {
-    state.cite = false;
-    const owned = citeOwnsHistoryEntry;
-    citeOwnsHistoryEntry = false;
-    finishUtilityClose("cite", owned);
   });
   // The view bar entry is an anchor to the same short link, so /cli/ reads as a
   // link to a crawler and can be copied out of the context menu; the handler
@@ -14954,7 +14734,11 @@ async function initialize() {
   }
   const initialHash = window.location.hash.slice(1);
   const initialHashParams = new URLSearchParams(initialHash);
-  const legacyUtilityHash = ["cli", "cite", "rubric"].some(
+  if (initialHash === "cite" || initialHashParams.has("cite")) {
+    window.location.replace("/publications/");
+    return;
+  }
+  const legacyUtilityHash = ["cli", "rubric"].some(
     (utility) => initialHash === utility || initialHashParams.has(utility),
   );
   if (initialParams.has("view") || legacyUtilityHash
@@ -14975,11 +14759,9 @@ async function initialize() {
   }
   // Independent of the data file, so badges still render on an error state.
   renderStarCount();
-  // The citation and the CLI setup route are fixed text, not readings of the
-  // corpus. Someone arriving from a paper's reference link or looking for the
-  // offline route should still get them on a build whose data file is broken,
-  // so they open before the fetch rather than after it.
-  if (state.cite) openCite(false);
+  // The CLI setup route is fixed text, not a reading of the corpus. Someone
+  // looking for the offline route should still get it on a build whose data
+  // file is broken, so it opens before the fetch rather than after it.
   if (state.cli) openCli(false);
   try {
     // The default payload carries the latest day, aggregate counts, and the

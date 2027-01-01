@@ -522,6 +522,160 @@
   }
 }
 
+/* Publications showcase (/publications/, issue #1928): reuses the .talks / .talk
+   card layout above with portrait first-page previews, inline award badge,
+   one-click citation buttons (44px touch targets), collapsible BibTeX/APA
+   blocks, and quiet source credit. */
+.blog-page .publication > a {
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.blog-page .publication img {
+  aspect-ratio: 960 / 1242;
+}
+
+@media (max-width: 720px) {
+  .blog-page .publication > a {
+    padding: 12px 28px;
+  }
+
+  .blog-page .publication img {
+    max-width: 280px;
+  }
+}
+
+.blog-page .pub-award {
+  margin: 14px 0 0;
+}
+
+.blog-page .pub-award a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.blog-page .talk .pub-award img {
+  display: block;
+  width: 180px;
+  height: 48px;
+  aspect-ratio: auto;
+}
+
+.blog-page .pub-cite {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.blog-page .pub-cite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.blog-page .pub-cite-actions:not(:has(:not([hidden]))) {
+  display: none;
+}
+
+.blog-page .pub-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #1d6b66;
+  border-radius: 999px;
+  background: #fff;
+  color: #1d6b66;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.blog-page .pub-copy-btn:hover,
+.blog-page .pub-copy-btn.is-copied {
+  background: #1d6b66;
+  color: #fff;
+}
+
+.blog-page .pub-copy-status {
+  color: #1d6b66;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.blog-page .pub-formats {
+  margin-top: 6px;
+}
+
+.blog-page .pub-formats summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.blog-page .pub-formats summary:hover {
+  color: var(--ink);
+}
+
+.blog-page .pub-formats-body {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.blog-page .pub-format-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.blog-page .pub-format-block pre {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f7f4ec;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.blog-page .publications-footer {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.blog-page .publications-note {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.blog-page .publications-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* Click-to-play video thumbnail on /faq/ (site_video.py). The frame keeps the
    thumbnail's 16:9 box, so the page does not jump when the player loads. */
 .blog-page .video-embed {

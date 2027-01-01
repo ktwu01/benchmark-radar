@@ -312,7 +312,7 @@ if (activeNav?.scrollIntoView) {
 // Cite boxes (#1548) under guide titles and on record pages. The copy text is
 // the #radar-citation block citation.py writes; each button ships hidden and
 // is shown only when this script can serve it, so a reader without JavaScript
-// or clipboard access sees the sentence and the /cite/ link, never a dead button.
+// or clipboard access sees the sentence and the /publications/ link, never a dead button.
 function initCiteBoxes() {
   const boxes = document.querySelectorAll(".cite-box");
   if (!boxes.length || !navigator.clipboard?.writeText) return;
@@ -335,13 +335,44 @@ function initCiteBoxes() {
           await navigator.clipboard.writeText(text);
           if (status) status.textContent = `${label.replace(/^Copy /, "")} copied`;
         } catch (_) {
-          if (status) status.textContent = "Copy failed. Every format is on the Cite page.";
+          if (status) status.textContent = "Copy failed. Every format is on the Publications page.";
         }
       });
     });
   });
 }
 initCiteBoxes();
+
+// One-click BibTeX / APA copy buttons on /publications/ (#1928). Each button
+// reads verbatim from the collapsible <pre> block on the same card and stays
+// hidden when the browser offers no clipboard API.
+function initPublicationCopy() {
+  const buttons = document.querySelectorAll("[data-pub-copy]");
+  if (!buttons.length || !navigator.clipboard?.writeText) return;
+  buttons.forEach((button) => {
+    const target = document.getElementById(button.dataset.pubCopy);
+    const text = target?.textContent?.trim();
+    if (!text) return;
+    const status = button.closest(".pub-cite")?.querySelector(".pub-copy-status");
+    const label = button.textContent;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        button.classList.add("is-copied");
+        if (status) status.textContent = `${label.replace(/^Copy /, "")} copied`;
+        setTimeout(() => {
+          button.classList.remove("is-copied");
+        }, 1600);
+      } catch (_) {
+        const details = button.closest(".pub-cite")?.querySelector(".pub-formats");
+        if (details) details.open = true;
+        if (status) status.textContent = "Copy failed. Select the text below.";
+      }
+    });
+  });
+}
+initPublicationCopy();
 
 // Click-to-play video thumbnails (site_video.py). The page ships only a local
 // thumbnail and a link; the player loads from youtube-nocookie.com on the

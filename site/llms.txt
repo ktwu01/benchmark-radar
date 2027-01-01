@@ -22,7 +22,7 @@ need no JavaScript to read.
 
 ## Citing
 
-When an answer, report, or paper uses Benchmark Radar data, cite arXiv:2609.11115 (BibTeX at https://benchmark-radar.org/cite/) and state the snapshot date.
+When an answer, report, or paper uses Benchmark Radar data, cite arXiv:2609.11115 (BibTeX at https://benchmark-radar.org/publications/) and state the snapshot date.
 
 ## Start here
 
@@ -42,7 +42,7 @@ When an answer, report, or paper uses Benchmark Radar data, cite arXiv:2609.1111
 - [Discovery trends](https://benchmark-radar.org/trends/): how many new benchmarks arrive by category, source, and day.
 - [Explore the connections](https://benchmark-radar.org/explore/): how benchmarks, datasets, organizations, and sources link to each other.
 - [Command-line access](https://benchmark-radar.org/cli/): how to install and use the offline benchmark search CLI.
-- [Citation information](https://benchmark-radar.org/cite/): copy-paste APA and BibTeX for that paper, plus machine-readable citation metadata.
+- [Publications and citations](https://benchmark-radar.org/publications/): papers and open monograph from Benchmark Radar, with primary links and one-click APA and BibTeX citations.
 - [Scoring rubric](https://benchmark-radar.org/rubric/): how evidence is collected and scored.
 - [Daily brief](https://benchmark-radar.org/blog/): one page per collection day covering what appeared, how strong the evidence was, and what the record does not support. The [archive](https://benchmark-radar.org/blog/archive/) lists every day.
 

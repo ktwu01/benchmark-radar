@@ -66,7 +66,8 @@ from .site_faq import write_faq
 from .site_fusion import write_fusion
 from .site_not_found import write_not_found
 from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
-from .site_seo import site_lastmod, talk_page_entries, write_sitemap
+from .site_publications import write_publications
+from .site_seo import PUBLICATIONS_PATH, site_lastmod, talk_page_entries, write_sitemap
 from .site_showcase import write_showcase
 from .site_standalone import write_standalone_pages
 from .site_start import write_start
@@ -2386,7 +2387,9 @@ def rebuild_dashboard(
         # /card/ is written by normalize-catalog with the benchmark pages (#1018).
         if (sitemap_output.parent / CARD_PAGE_PATH.strip("/") / "index.html").is_file():
             page_entries.append((CARD_PAGE_PATH, None))
-        # /talks/ is written before the sitemap looks for it on disk.
+        # /publications/ and /talks/ are written before the sitemap lists them.
+        write_publications(sitemap_output.parent)
+        page_entries.append((PUBLICATIONS_PATH, None))
         write_talks(sitemap_output.parent)
         page_entries.extend(talk_page_entries(sitemap_output.parent))
         # /showcase/ is the maintainer's own work, so it stays out of the nav,

@@ -104,7 +104,7 @@ def test_the_answers_link_to_the_pages_that_do_the_thing(faq: str):
         "/blog/",
         "/blog/zh/",
         "/cli/",
-        "/cite/",
+        "/publications/",
         "/library/",
         "https://github.com/ktwu01/benchmark-radar/issues/new?template=submit-benchmark.yml",
         "https://arxiv.org/abs/2609.11115",

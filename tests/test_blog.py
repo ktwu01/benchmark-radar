@@ -651,7 +651,7 @@ def test_a_page_cannot_claim_a_section_the_dashboard_does_not_link_to():
     """
     dashboard = Path("site/index.html").read_text(encoding="utf-8")
     marker = 'class="nav-active" aria-current="page"'
-    for path in ("/trends/", "/cite/", "/about/", "/blog/", "/media/"):
+    for path in ("/trends/", "/publications/", "/about/", "/blog/", "/media/"):
         assert marker in extract_site_chrome(dashboard, active_path=path).header, path
     for path in ("/benchmarks/",):
         assert marker in extract_site_chrome(dashboard, active_path=path).footer, path
