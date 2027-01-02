@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "model_count": 1258,
+  "model_count": 1272,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 509
+    "model_reports": 529
   },
-  "multiple_sources": 188,
+  "multiple_sources": 193,
   "organizations": [
     "4Axiom Robotics",
     "AI21 Labs",
@@ -1356,7 +1356,7 @@
       ],
       "source_counts": {
         "llm_stats": 27,
-        "model_reports": 13
+        "model_reports": 15
       }
     },
     {
@@ -1391,7 +1391,7 @@
       ],
       "source_counts": {
         "llm_stats": 17,
-        "model_reports": 12
+        "model_reports": 14
       }
     },
     {
@@ -1472,7 +1472,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 163
+        "model_reports": 164
       }
     },
     {
@@ -2111,7 +2111,7 @@
       ],
       "source_counts": {
         "llm_stats": 6,
-        "model_reports": 14
+        "model_reports": 16
       }
     },
     {
@@ -2215,6 +2215,17 @@
       ],
       "source_counts": {
         "model_reports": 2
+      }
+    },
+    {
+      "key": "bytedance-ui-tars-1-5-7b",
+      "model": "UI-TARS-1.5-7B",
+      "organization": "ByteDance",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -3078,7 +3089,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 55
+        "model_reports": 57
       }
     },
     {
@@ -3894,7 +3905,7 @@
       ],
       "source_counts": {
         "llm_stats": 20,
-        "model_reports": 33
+        "model_reports": 34
       }
     },
     {
@@ -4071,7 +4082,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 93
+        "model_reports": 94
       }
     },
     {
@@ -6301,6 +6312,17 @@
       }
     },
     {
+      "key": "microsoft-fara-7b",
+      "model": "Fara-7B",
+      "organization": "Microsoft",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 5
+      }
+    },
+    {
       "key": "microsoft-magma-8b",
       "model": "Magma-8B",
       "organization": "Microsoft",
@@ -6316,10 +6338,12 @@
       "model": "MAI-Code-1.1-Flash",
       "organization": "Microsoft",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 2
+        "llm_stats": 2,
+        "model_reports": 1
       }
     },
     {
@@ -6632,10 +6656,12 @@
       "model": "MiniMax-M2.7",
       "organization": "MiniMax",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 18
+        "artificial_analysis": 18,
+        "model_reports": 2
       }
     },
     {
@@ -7530,7 +7556,7 @@
       ],
       "source_counts": {
         "llm_stats": 40,
-        "model_reports": 5
+        "model_reports": 7
       }
     },
     {
@@ -7567,7 +7593,7 @@
       "source_counts": {
         "artificial_analysis": 21,
         "llm_stats": 28,
-        "model_reports": 14
+        "model_reports": 16
       }
     },
     {
@@ -8252,6 +8278,17 @@
       }
     },
     {
+      "key": "nvidia-noca-with-opus-4-7",
+      "model": "NOCA with Opus 4.7",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "nvidia-nvidia-nemotron-3-nano-30b-a3b-non-reasoning",
       "model": "NVIDIA Nemotron 3 Nano 30B A3B (Non-reasoning)",
       "organization": "NVIDIA",
@@ -8362,6 +8399,17 @@
       }
     },
     {
+      "key": "openai-computer-use-preview",
+      "model": "computer-use-preview",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "openai-gpt-3-5-turbo-01980bfe1c59b0a30a5b43179af678564dd5803680a39da2d2f548e38fe18e15",
       "model": "gpt-3.5-turbo",
       "organization": "OpenAI",
@@ -8420,7 +8468,7 @@
         "aider": 1,
         "artificial_analysis": 13,
         "llm_stats": 29,
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -8524,7 +8572,7 @@
       "source_counts": {
         "aider": 5,
         "llm_stats": 46,
-        "model_reports": 2
+        "model_reports": 6
       }
     },
     {
@@ -8620,7 +8668,7 @@
       ],
       "source_counts": {
         "llm_stats": 34,
-        "model_reports": 6
+        "model_reports": 10
       }
     },
     {
@@ -8993,7 +9041,7 @@
       ],
       "source_counts": {
         "llm_stats": 23,
-        "model_reports": 24
+        "model_reports": 25
       }
     },
     {
@@ -9050,7 +9098,7 @@
       ],
       "source_counts": {
         "llm_stats": 15,
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -9434,7 +9482,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 32
+        "model_reports": 33
       }
     },
     {
@@ -9960,7 +10008,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 218
+        "model_reports": 219
       }
     },
     {
@@ -10004,7 +10052,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 24
+        "model_reports": 25
       }
     },
     {
@@ -10204,7 +10252,7 @@
         "aider": 2,
         "artificial_analysis": 13,
         "llm_stats": 22,
-        "model_reports": 5
+        "model_reports": 9
       }
     },
     {
@@ -11444,6 +11492,17 @@
       }
     },
     {
+      "key": "qwen-qwen3-5-397b",
+      "model": "Qwen3.5-397B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "qwen-qwen3-5-397b-a17b",
       "model": "Qwen3.5-397B-A17B",
       "organization": "Qwen",
@@ -11699,11 +11758,13 @@
       "organization": "Qwen",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 16,
-        "llm_stats": 65
+        "llm_stats": 65,
+        "model_reports": 2
       }
     },
     {
@@ -13647,7 +13708,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 20
+        "model_reports": 21
       }
     },
     {
@@ -13828,7 +13889,7 @@
       "source_counts": {
         "artificial_analysis": 21,
         "llm_stats": 31,
-        "model_reports": 4
+        "model_reports": 6
       }
     },
     {
@@ -14031,6 +14092,17 @@
       ],
       "source_counts": {
         "model_reports": 6
+      }
+    },
+    {
+      "key": "z-ai-glm-4-1v-9b-thinking",
+      "model": "GLM-4.1V-9B-Thinking",
+      "organization": "Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -14262,7 +14334,7 @@
       ],
       "source_counts": {
         "llm_stats": 18,
-        "model_reports": 12
+        "model_reports": 14
       }
     },
     {

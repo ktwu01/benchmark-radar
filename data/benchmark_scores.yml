@@ -1130,10 +1130,6 @@ benchmarks:
     metric: success_rate
     direction: higher_is_better
     unit: percent
-  - benchmark_id: androidworld
-    metric: success_rate
-    direction: higher_is_better
-    unit: percent
   - benchmark_id: mobileworld
     metric: success_rate
     direction: higher_is_better
@@ -1150,24 +1146,12 @@ benchmarks:
     metric: success_rate
     direction: higher_is_better
     unit: percent
-  - benchmark_id: webvoyager
-    metric: "task success rate"
-    direction: higher_is_better
-    unit: percent
-  - benchmark_id: online_mind2web
-    metric: "task success rate"
-    direction: higher_is_better
-    unit: percent
   - benchmark_id: real
     metric: success_rate
     direction: higher_is_better
     unit: percent
   - benchmark_id: odysseys
     metric: average_rubric_score
-    direction: higher_is_better
-    unit: percent
-  - benchmark_id: screenspot_pro
-    metric: accuracy
     direction: higher_is_better
     unit: percent
   - benchmark_id: venusbench_gd
