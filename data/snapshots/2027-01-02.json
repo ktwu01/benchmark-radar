@@ -142237,5 +142237,140 @@
     "taxonomy_version": "sha256:5ee3bd8146ce",
     "watchlisted": 1
   },
+  "share": {
+    "basis": "briefing",
+    "cards": [
+      {
+        "affiliations": [],
+        "authors": [
+          "Nobody"
+        ],
+        "blurb": "FinOR-Bench is a new financial-language-model benchmark that separates harmful over-refusal, referral-only “soft refusals,” and safe completion.",
+        "blurb_zh": "FinOR-Bench 是一个新的金融语言模型基准，区分有害的过度拒绝、仅提供转介的“软拒绝”和安全完成。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2027-01-02T10:30:56+00:00",
+        "source": "Hugging Face",
+        "title": "w940033147/FinOR-Bench",
+        "url": "https://huggingface.co/datasets/w940033147/FinOR-Bench"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Zeqing Wang"
+        ],
+        "blurb": "VRef-STG-Bench is a new video evaluation dataset in which a model receives a video, a reference image identifying an object, and a text request.",
+        "blurb_zh": "VRef-STG-Bench 是一个新的视频评测数据集，模型会收到一段视频、一张用于标识某个对象的参考图像，以及一项文本请求。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2027-01-02T10:25:42+00:00",
+        "source": "Hugging Face",
+        "title": "NNaptmn/VRef-STG-Bench",
+        "url": "https://huggingface.co/datasets/NNaptmn/VRef-STG-Bench"
+      },
+      {
+        "affiliations": [
+          "School of Life Science, Jiangxi Normal University",
+          "School of Biomedical Engineering, University of Science and Technology of China (USTC)",
+          "Department of Computer Science and Engineering, The Chinese University of Hong Kong",
+          "School of Computer and Information Engineering, Jiangxi Normal University"
+        ],
+        "authors": [
+          "Gengyun Niu",
+          "Chenxi Wang",
+          "Heqin Zhu",
+          "Yunqian Zhou",
+          "Ao Chang",
+          "Haobin Chen",
+          "Haihe Shi",
+          "Peng Xiong",
+          "S. Kevin Zhou",
+          "Meicai Wei"
+        ],
+        "blurb": "The new mtRNAFold dataset provides 8,931 non-redundant animal mitochondrial ribosomal RNA sequence-structure records, globally clustered at 90% sequence identity, with a fixed, length-stratified 8:1:1 train-validation-test manifest and a recorded random seed.",
+        "blurb_zh": "新的 mtRNAFold 数据集提供了 8,931 条非冗余的动物线粒体核糖体 RNA 序列—结构记录，并按 90% 的序列一致性在全局范围内进行聚类，同时采用固定的、按长度分层的 8:1:1 训练—验证—测试清单，并记录了随机种子。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2027-01-01T23:58:28+00:00",
+        "source": "DataCite",
+        "title": "mtRNAFold Animal Mitochondrial Small-Subunit rRNA Secondary-Structure Benchmark Dataset (v1.0.0)",
+        "url": "https://doi.org/10.5281/zenodo.25883398"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Tiansheng Hu"
+        ],
+        "blurb": "DeepLitSearch is a new benchmark containing 1,500 researcher-style literature questions across five tasks.",
+        "blurb_zh": "DeepLitSearch 是一个新的基准，包含横跨五项任务的 1,500 个研究人员风格的文献问题。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2027-01-01T15:44:59+00:00",
+        "source": "Hugging Face",
+        "title": "HughieHu/deeplitsearch-bench",
+        "url": "https://huggingface.co/datasets/HughieHu/deeplitsearch-bench"
+      },
+      {
+        "affiliations": [],
+        "authors": [
+          "Zixuan Yin"
+        ],
+        "blurb": "TraceWeave’s version 2 update packages 26,538 cryptographically sealed evaluations for language-model diagnosis of continuous-integration build failures, along with frozen benchmark tiers, an executable offline gate, an archive verifier, and checksum verification for all 270 listed files.",
+        "blurb_zh": "TraceWeave 的 version 2 更新打包了 26,538 项经密码学封存的评测，用于评估语言模型对持续集成构建失败的诊断能力；同时还提供冻结的基准层级、可执行的离线门禁程序、归档验证器，以及对所列全部 270 个文件的校验和验证。",
+        "categories": [
+          "benchmark",
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2027-01-02T00:00:00+00:00",
+        "source": "Zenodo",
+        "title": "TraceWeave: Metamorphic Testing and Log Normalization for LLM-Based CI Build-Failure Diagnosis (Unified Replication Package v2)",
+        "url": "https://zenodo.org/records/25892772"
+      },
+      {
+        "affiliations": [
+          "University of Hassan II Casablanca",
+          "Université Ibn Zohr",
+          "Cadi Ayyad University",
+          "Université Moulay Ismail de Meknes"
+        ],
+        "authors": [
+          "Mouaad Mohy-eddine",
+          "Kamal Bella",
+          "Azidine Guezzaz",
+          "Mourade Azrour"
+        ],
+        "blurb": "The new Labeled Flow Captures dataset intentionally embeds network-data problems at known strengths, including identifiers, repeated flows, row-order effects, host and time confinement, formatting differences, and capture-dependent encoding.",
+        "blurb_zh": "新的 Labeled Flow Captures 数据集有意以已知强度嵌入网络数据问题，包括标识符、重复流、行顺序效应、主机和时间限制、格式差异，以及依赖抓包的编码方式。",
+        "categories": [
+          "evaluation",
+          "dataset"
+        ],
+        "published_at": "2027-01-01T21:32:14+00:00",
+        "source": "DataCite",
+        "title": "Labeled Flow Captures from Two Isolated IoT Testbeds, for Testing Dataset Audits and Evaluation Protocols",
+        "url": "https://doi.org/10.5281/zenodo.25728636"
+      }
+    ],
+    "date": "2027-01-02",
+    "schema_version": 1,
+    "top": [
+      "https://huggingface.co/datasets/w940033147/FinOR-Bench",
+      "https://huggingface.co/datasets/NNaptmn/VRef-STG-Bench",
+      "https://doi.org/10.5281/zenodo.25883398"
+    ]
+  },
   "since": "2026-12-31T11:50:39.620919+00:00"
 }
