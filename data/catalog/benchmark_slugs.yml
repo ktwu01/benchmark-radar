@@ -5014,6 +5014,7 @@ benchmarks:
   model-reports:frontiercs_2: frontiercs-2-fci
   model-reports:frontiercyber: frontiercyber
   model-reports:frontiermath: frontiermath-3
+  model-reports:frontierphysics: frontierphysics
   model-reports:frontierrsi: frontierrsi
   model-reports:frontierscience: frontierscience
   model-reports:frontierswe: frontierswe-2
