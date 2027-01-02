@@ -664,6 +664,9 @@ const I18N = {
     Media: "媒体报道",
     FAQ: "常见问题",
     "Getting started": "新手入门",
+    "New here?": "第一次来？",
+    "Getting started walks through each view": "新手入门逐一介绍每个视图",
+    "Hide this tip": "隐藏此提示",
     "Get benchmark updates by email": "通过邮件获取 benchmark 更新",
     "Email address": "邮箱地址",
     Subscribe: "订阅",
@@ -3995,6 +3998,47 @@ function renderHomeStats() {
 // The section jump bar (#438). A link shows when its section is shown and has
 // content, so the bar never points at an empty or hidden card; CSS shows the
 // bar only where the sidebar stacks under the results.
+// A first visit's pointer to /start/ (#498). Shown only where storage works,
+// so a reader who dismissed or followed it never sees it again.
+const START_HINT_KEY = "benchmark-radar:start-hint-done:v1";
+
+function startHintDone() {
+  try {
+    if (window.localStorage.getItem(START_HINT_KEY) === "1") return true;
+    // Readable is not enough: with a full quota a dismissal could not be
+    // written, and the tip would come back on every visit. Probe a write.
+    const probe = `${START_HINT_KEY}:probe`;
+    window.localStorage.setItem(probe, "1");
+    window.localStorage.removeItem(probe);
+    return false;
+  } catch (_) {
+    // Without writable storage the tip could not stay dismissed, so it never shows.
+    return true;
+  }
+}
+
+function markStartHintDone() {
+  try {
+    window.localStorage.setItem(START_HINT_KEY, "1");
+  } catch (_) {
+    // Storage can be unavailable (private browsing, some readers).
+  }
+}
+
+function bindStartHint() {
+  const hint = byId("start-hint");
+  if (!hint) return;
+  hint.hidden = startHintDone();
+  const done = () => {
+    markStartHintDone();
+    hint.hidden = true;
+  };
+  // Hidden as well as remembered, so a page restored by Back from the
+  // back/forward cache does not still show it.
+  byId("start-hint-link")?.addEventListener("click", done);
+  byId("start-hint-dismiss")?.addEventListener("click", done);
+}
+
 function renderHomeJump() {
   const bar = byId("home-jump");
   if (!bar) return;
@@ -13641,6 +13685,7 @@ const scheduleLeaderboardRender = debounce(() => {
 
 function bindEvents() {
   bindHomeJump();
+  bindStartHint();
   const compactBrowser = window.matchMedia?.("(max-width: 1050px)");
   if (compactBrowser) {
     const syncBrowser = () => {

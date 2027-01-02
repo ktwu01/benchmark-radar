@@ -786,6 +786,39 @@ h1 {
 /* The section jump bar (#438) shows only where the sidebar stacks under the
    results; on a wide screen the sidebar is already beside them. One scrolling
    row, so it never grows past a line on a phone. */
+/* A first visit's pointer to Getting started (#498): one quiet line. */
+.start-hint:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.start-hint a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.start-hint-dismiss {
+  /* Touch target (design.md, "Controls and theme"). */
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.start-hint-dismiss:hover,
+.start-hint-dismiss:focus-visible {
+  color: var(--ink);
+}
+
 .home-jump {
   display: none;
 }
