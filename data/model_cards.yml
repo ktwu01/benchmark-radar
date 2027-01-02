@@ -11544,6 +11544,51 @@ benchmarks:
       one to eight boards, with incomplete answers retried one board at a time
       or with a higher output cap.
 
+  # Date of the dataset upload. The paper followed on 3 June 2025 (arXiv 2506.02839).
+  # https://huggingface.co/datasets/DeepShop/DeepShop/commit/96cd194a8dfddfd072fc61eb7747a0e9d09f4103
+  - id: deepshop
+    name: DeepShop
+    domain: agent
+    url: https://huggingface.co/datasets/DeepShop/DeepShop
+    caveat: >-
+      Shopping agents search live sites for products that meet multiple constraints. Stock
+      changes and bot blocking affect what can be found. Check the site access, run date and
+      judge before comparing success rates.
+    creator: "Lyu et al."
+    released: 2025-05-13
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: MIT
+      data_license: "CC-BY-4.0"
+      data_located: found
+      evidence:
+        - https://github.com/youganglyu/DeepShop/blob/00260000e2b7d4a08570f426eec8926c7602ab5e/LICENSE.txt
+        - https://github.com/youganglyu/DeepShop/blob/00260000e2b7d4a08570f426eec8926c7602ab5e/README.md
+        - https://huggingface.co/datasets/DeepShop/DeepShop/tree/96cd194a8dfddfd072fc61eb7747a0e9d09f4103
+
+  # The 2025 test split from Fara-7B. The dataset viewer now defaults to test_v2.
+  - id: webtailbench
+    name: WebTailBench
+    domain: agent
+    url: https://huggingface.co/datasets/microsoft/WebTailBench
+    caveat: >-
+      Fara-7B used the original test split (V1, November 2025). Some of the 609 web tasks are
+      date-sensitive. The May 2026 refresh (test_v2) changes tasks and grading rubrics. The
+      separate refusal split tests a different outcome.
+    released: 2025-11-24
+    creator: Microsoft
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: MIT
+      data_license: MIT
+      data_located: found
+      evidence:
+        - https://github.com/microsoft/fara/blob/a675d6d61c41c47ae87bacefeab22caad18e3e84/LICENSE
+        - https://github.com/microsoft/fara/blob/a675d6d61c41c47ae87bacefeab22caad18e3e84/README.md
+        - https://huggingface.co/datasets/microsoft/WebTailBench/tree/50cc93ed008a4d54271ca3e5779e83d4a39ae647
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
@@ -13740,3 +13785,12 @@ model_cards:
     url: https://arxiv.org/abs/2502.13923
     retrieved_at: 2026-12-29
     benchmarks: [mmmu, mmmu_pro, mathvista, mathvision, mmbench, mmstar, hallusionbench, realworldqa, mmlu_pro, mmlu_redux, livebench, math, gsm8k, humaneval, ifeval, cc_ocr, omnidocbench, ai2d, docvqa, infovqa, chartqa, ocrbench, refcoco, odinw13, countbench, video_mme, videommmu, longvideobench, lvbench, mlvu, screenspot_pro, androidworld, osworld]
+
+  - id: microsoft_fara_7b_model_card
+    organization: Microsoft
+    model: Fara-7B
+    document_type: model_card
+    published: 2025-11-24
+    url: https://huggingface.co/microsoft/Fara-7B
+    retrieved_at: 2026-12-28
+    benchmarks: [webvoyager, online_mind2web, deepshop, webtailbench]

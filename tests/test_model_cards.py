@@ -1187,9 +1187,11 @@ def test_shipped_registry_changes_openness_for_reviewed_benchmarks_only():
             "ai_professions_prompt_benchmark",
             "confidencebench",
             "continual_arc",
+            "deepshop",
             "frontierai4s",
             "openphysics_bench",
             "openphysics_bench_lite",
+            "webtailbench",
         }
     )
 

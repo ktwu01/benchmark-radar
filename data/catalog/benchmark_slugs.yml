@@ -4939,6 +4939,7 @@ benchmarks:
   model-reports:deepplanning: deepplanning-2
   model-reports:deepsearchqa: deepsearchqa
   model-reports:deepsecbench: deepsecbench
+  model-reports:deepshop: deepshop
   model-reports:deepswe: deepswe-2
   model-reports:defenderbench: defenderbench
   model-reports:design_arena: design-arena
@@ -5541,6 +5542,7 @@ benchmarks:
   model-reports:webarena: webarena
   model-reports:webexploitbench: webexploitbench
   model-reports:websitebench: websitebench
+  model-reports:webtailbench: webtailbench-2
   model-reports:webvoyager: webvoyager-2
   model-reports:werewolf_benchmark_foaster: werewolf-benchmark-foaster
   model-reports:widesearch: widesearch
