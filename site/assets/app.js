@@ -2032,6 +2032,72 @@ function bindInfoTip(wrapper, toggle) {
   });
 }
 
+// A keyboard shortcut to the search box (#438, as benchlm.ai's ⌘K does):
+// "/" when the reader is not already typing, and Ctrl+K or ⌘K anywhere. It
+// goes to the search box of the view on screen, since each view has its own.
+function isTypingTarget(element) {
+  if (!element) return false;
+  if (element.isContentEditable) return true;
+  const tag = String(element.tagName || "").toLowerCase();
+  return tag === "input" || tag === "textarea" || tag === "select";
+}
+
+// The shortcut targets the first search box on screen. While a sheet (CLI,
+// Rubric, Contact, Share) is open the page behind it is inert, so there is no
+// target and the browser keeps its own Ctrl/⌘K.
+function visibleSearchBox(root = document) {
+  if (root.querySelector("dialog[open]")) return null;
+  return (
+    [...root.querySelectorAll('main input[type="search"]')].find(
+      (input) => !input.disabled && input.offsetParent !== null,
+    ) || null
+  );
+}
+
+function searchShortcutPressed(event, typing) {
+  if (event.defaultPrevented || event.isComposing || event.altKey) return false;
+  const key = String(event.key || "");
+  if ((event.metaKey || event.ctrlKey) && !event.shiftKey && key.toLowerCase() === "k") return true;
+  return key === "/" && !event.metaKey && !event.ctrlKey && !typing;
+}
+
+// Announce the shortcut only on the box it will focus, so assistive
+// technology never advertises it on a second filter in the same view.
+function syncSearchShortcutTarget(root = document) {
+  const target = visibleSearchBox(root);
+  for (const input of root.querySelectorAll('main input[type="search"]')) {
+    if (input === target) input.setAttribute("aria-keyshortcuts", "/ Control+K Meta+K");
+    else input.removeAttribute("aria-keyshortcuts");
+  }
+}
+
+function bindSearchShortcut() {
+  let frame = 0;
+  const sync = () => {
+    if (frame) return;
+    const later = globalThis.requestAnimationFrame || ((callback) => setTimeout(callback, 0));
+    frame = later(() => {
+      frame = 0;
+      syncSearchShortcutTarget();
+    });
+  };
+  // Views and panels change on clicks and history moves; re-pick the target
+  // after they render. A sheet closed with Escape fires only `close`, which
+  // does not bubble, so it is caught on the way down.
+  sync();
+  document.addEventListener("click", sync);
+  document.addEventListener("close", sync, true);
+  window.addEventListener("popstate", sync);
+  document.addEventListener("keydown", (event) => {
+    if (!searchShortcutPressed(event, isTypingTarget(event.target))) return;
+    const box = visibleSearchBox();
+    if (!box) return;
+    event.preventDefault();
+    box.focus();
+    box.select?.();
+  });
+}
+
 // Coalesce bursts of input (typing in a filter box) into a single trailing
 // render, so the corpus is not re-filtered and the DOM rebuilt on every
 // keystroke. Used by the filter panels that re-render their whole view.
@@ -14003,6 +14069,7 @@ function bindEvents() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeFiltersDrawer();
   });
+  bindSearchShortcut();
   byId("refresh-button").addEventListener("click", refreshData);
   // Every close path (button, backdrop, Esc) hands the h1 back to the view.
   for (const id of Object.keys(UTILITY_TITLES)) byId(id).addEventListener("close", syncPageHeading);
