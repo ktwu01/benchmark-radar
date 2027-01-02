@@ -12942,8 +12942,10 @@ model_cards:
   - id: jw_deepseek_deepseek_ocr_2
     organization: "DeepSeek"
     model: "DeepSeek-OCR 2"
+    release_id: jw_deepseek_deepseek_ocr_2
     model_kind: specialized
-    document_type: release_post
+    # Retyped 2026-12-27 (#1698): the url is the model's GitHub README, its model card.
+    document_type: model_card
     published: 2026-01-28
     url: "https://github.com/deepseek-ai/DeepSeek-OCR-2"
     retrieved_at: 2026-12-06
@@ -12951,8 +12953,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: tracker
     source_urls: ["https://github.com/deepseek-ai/DeepSeek-OCR-2", "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2", "https://arxiv.org/abs/2601.20552"]
+    # Split 2026-12-27 (#1698): the import read the README and the arXiv paper together;
+    # both name OmniDocBench (v1.5). The paper is deepseek_ocr_2_paper.
     benchmarks: [omnidocbench]
     tracker_benchmarks: [omnidocbench]
+
+  - id: deepseek_ocr_2_paper
+    organization: "DeepSeek"
+    model: "DeepSeek-OCR 2"
+    release_id: jw_deepseek_deepseek_ocr_2
+    model_kind: specialized
+    document_type: technical_report
+    published: 2026-01-28
+    url: "https://arxiv.org/abs/2601.20552"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): "DeepSeek-OCR 2: Visual Causal Flow" (arXiv 2601.20552v1,
+    # 2026-01-28) reports OmniDocBench v1.5.
+    benchmarks: [omnidocbench]
 
   - id: jw_z_ai_glm_ocr
     organization: "Z.ai"
@@ -12985,6 +13002,7 @@ model_cards:
   - id: jw_anthropic_claude_opus_4_6
     organization: "Anthropic"
     model: "Claude Opus 4.6"
+    release_id: jw_anthropic_claude_opus_4_6
     document_type: release_post
     published: 2026-02-05
     url: "https://www.anthropic.com/news/claude-opus-4-6"
@@ -12993,9 +13011,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://www.anthropic.com/news/claude-opus-4-6", "https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf"]
-    benchmarks: [swe_bench_verified, swe_bench_multilingual, terminal_bench, openrca, tau2_bench, osworld, arc_agi, arc_agi_2, gdpval, gpqa_diamond, aime, mmmlu, finance_agent, real_world_finance, vending_bench, mcp_atlas, cybergym, mrcr, graphwalks, lab_bench, mmmu_pro, charxiv_reasoning, webarena, browsecomp, hle, biglaw_bench, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, cybench, bbq, petri, gray_swan_red_teaming_arenas, simpleqa, 100q_hard, aa_omniscience, eclektic, shade_arena, subversion_strategy_eval, securebio_vct]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_opus_4_6_system_card.
+    benchmarks: [swe_bench_verified, terminal_bench, openrca, tau2_bench, osworld, arc_agi_2, gdpval, gpqa_diamond, mmmlu, finance_agent, vending_bench, mcp_atlas, cybergym, mrcr, mmmu_pro, browsecomp, hle, biglaw_bench]
     # Held back: the registry dates these benchmarks after this release.
     held_back_benchmarks: [deepsearchqa, biomysterybench]
+
+  - id: anthropic_claude_opus_4_6_system_card
+    organization: "Anthropic"
+    model: "Claude Opus 4.6"
+    release_id: jw_anthropic_claude_opus_4_6
+    document_type: system_card
+    published: 2026-02-05
+    url: "https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    # The card is dated "February 2026"; it shipped with the model on 2026-02-05.
+    benchmarks: [swe_bench_verified, swe_bench_multilingual, terminal_bench, openrca, tau2_bench, osworld, arc_agi, arc_agi_2, gdpval, gpqa_diamond, aime, mmmlu, finance_agent, real_world_finance, vending_bench, mcp_atlas, cybergym, mrcr, graphwalks, lab_bench, mmmu_pro, charxiv_reasoning, webarena, browsecomp, hle, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, cybench, bbq, petri, gray_swan_red_teaming_arenas, simpleqa, 100q_hard, aa_omniscience, eclektic, shade_arena, subversion_strategy_eval, securebio_vct]
 
   - id: jw_google_gemini_3_deep_think
     organization: "Google"
@@ -13014,7 +13047,9 @@ model_cards:
   - id: jw_anthropic_claude_sonnet_4_6
     organization: "Anthropic"
     model: "Claude Sonnet 4.6"
-    document_type: release_post
+    # Retyped 2026-12-27 (#1698): the url, and the only source the import read, is the
+    # Claude Sonnet 4.6 system card PDF, not the release post.
+    document_type: system_card
     published: 2026-02-17
     url: "https://www-cdn.anthropic.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf"
     retrieved_at: 2026-12-06
@@ -13055,6 +13090,7 @@ model_cards:
   - id: jw_openai_gpt_5_4_gpt_5_4_pro
     organization: "OpenAI"
     model: "GPT-5.4 / GPT-5.4 Pro"
+    release_id: jw_openai_gpt_5_4_gpt_5_4_pro
     document_type: release_post
     published: 2026-03-05
     url: "https://openai.com/index/introducing-gpt-5-4/"
@@ -13063,15 +13099,39 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://openai.com/index/introducing-gpt-5-4/", "https://deploymentsafety.openai.com/gpt-5-4-thinking/gpt-5-4-thinking.pdf"]
-    benchmarks: [gdpval, swe_bench_pro, osworld, tool_decathlon, browsecomp, webarena, online_mind2web, mmmu_pro, omnidocbench, investment_banking_modeling_tasks, biglaw_bench, finance_agent, office_qa_pro, terminal_bench, mcp_atlas, tau2_bench, frontierscience, frontiermath, gpqa_diamond, hle, graphwalks, mrcr, arc_agi, arc_agi_2, healthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, capture_the_flag_challenges, cvebench, cyber_range, irregular_atomic_challenges, cyscenariobench, monorepo_bench, mle_bench, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control]
+    # Split 2026-12-27 (#1698): the import read the post and the GPT-5.4 Thinking system
+    # card together.
+    # Kept here: what the post shows as text, default charts, customer quotes and every tab
+    # of its own Evaluations table (the tab contents are in the page).
+    # BigLaw Bench is in the default Harvey quote. The card is openai_gpt_5_4_thinking_system_card.
+    benchmarks: [gdpval, swe_bench_pro, osworld, tool_decathlon, browsecomp, webarena, online_mind2web, mmmu_pro, omnidocbench, investment_banking_modeling_tasks, biglaw_bench, finance_agent, office_qa_pro, terminal_bench, mcp_atlas, tau2_bench, frontierscience, frontiermath, gpqa_diamond, hle, graphwalks, mrcr, arc_agi, arc_agi_2, cot_control]
+
+  - id: openai_gpt_5_4_thinking_system_card
+    organization: "OpenAI"
+    model: "GPT-5.4 / GPT-5.4 Pro"
+    release_id: jw_openai_gpt_5_4_gpt_5_4_pro
+    document_type: system_card
+    published: 2026-03-05
+    url: "https://deploymentsafety.openai.com/gpt-5-4-thinking/gpt-5-4-thinking.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): kept here only where the card reports a result. Multi-select
+    # Multimodal Troubleshooting Virology (SecureBio) is SecureBio VCT and ProtocolQA Open-Ended is
+    # LAB-Bench; GPQA and HLE appear only as CoT-Control source datasets, TerminalBench
+    # only by name.
+    benchmarks: [healthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, capture_the_flag_challenges, cvebench, cyber_range, irregular_atomic_challenges, cyscenariobench, monorepo_bench, mle_bench, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control]
 
   - id: jw_xai_grok_4_20
     organization: "xAI"
     model: "Grok 4.20"
-    document_type: release_post
-    published: 2026-03-09
-    url: "https://docs.x.ai/developers/models/grok-4.20"
-    retrieved_at: 2026-12-06
+    # Re-pointed 2026-12-27 (#1698): the import's url was the xAI API docs page, which names
+    # no benchmark; every benchmark below is in the Grok 4.20 System Card (sections 2 to 4,
+    # Tables 1, 2 and 4; LAB-Bench through its ProtocolQA, FigQA and CloningScenarios
+    # subtasks), so the record is that card. It is dated 2026-04-07; the import had used
+    # the model's 2026-03-09 API date.
+    document_type: system_card
+    published: 2026-04-07
+    url: "https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf"
+    retrieved_at: 2026-12-27
     compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
     compiled_as_of: 2026-11-10
     basis: official+tracker
@@ -13157,6 +13217,7 @@ model_cards:
   - id: jw_anthropic_claude_opus_4_7
     organization: "Anthropic"
     model: "Claude Opus 4.7"
+    release_id: jw_anthropic_claude_opus_4_7
     document_type: release_post
     published: 2026-04-16
     url: "https://www.anthropic.com/news/claude-opus-4-7"
@@ -13165,9 +13226,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://www.anthropic.com/news/claude-opus-4-7", "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf"]
-    benchmarks: [cursor_bench, biglaw_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, cybergym, office_qa_pro, rakuten_swe_bench, xbow_visual_acuity_benchmark, gpqa_diamond, mmmlu, usamo_2026, graphwalks, mrcr, hle, browsecomp, deepsearchqa, draco, lab_bench, charxiv_reasoning, screenspot_pro, osworld, finance_agent, mcp_atlas, vending_bench, gdpval, arc_agi, arc_agi_2, global_mmlu, milu, include, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, protocols, cybench, firefox_147_exploit_development, securebio_vct, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_opus_4_7_system_card.
+    benchmarks: [cursor_bench, biglaw_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, cybergym, office_qa_pro, rakuten_swe_bench, xbow_visual_acuity_benchmark, gpqa_diamond, mmmlu, hle, browsecomp, charxiv_reasoning, osworld, finance_agent, mcp_atlas, gdpval]
     # Held back: the registry dates these benchmarks after this release.
     held_back_benchmarks: [biomysterybench]
+
+  - id: anthropic_claude_opus_4_7_system_card
+    organization: "Anthropic"
+    model: "Claude Opus 4.7"
+    release_id: jw_anthropic_claude_opus_4_7
+    document_type: system_card
+    published: 2026-04-16
+    url: "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, cybergym, office_qa_pro, gpqa_diamond, mmmlu, usamo_2026, graphwalks, mrcr, hle, browsecomp, deepsearchqa, draco, lab_bench, charxiv_reasoning, screenspot_pro, osworld, finance_agent, mcp_atlas, vending_bench, gdpval, arc_agi, arc_agi_2, global_mmlu, milu, include, biopipelinebench, structural_biology, organic_chemistry, phylogenetics, protocols, cybench, firefox_147_exploit_development, securebio_vct, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
 
   - id: jw_qwen_qwen3_6_35b_a3b_qwen3_6_flash
     organization: "Qwen"
@@ -13225,6 +13300,7 @@ model_cards:
   - id: jw_openai_gpt_5_5_gpt_5_5_pro
     organization: "OpenAI"
     model: "GPT-5.5 / GPT-5.5 Pro"
+    release_id: jw_openai_gpt_5_5_gpt_5_5_pro
     document_type: release_post
     published: 2026-04-23
     url: "https://openai.com/index/introducing-gpt-5-5/"
@@ -13233,7 +13309,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://openai.com/index/introducing-gpt-5-5/", "https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf"]
-    benchmarks: [terminal_bench, expert_swe, gdpval, osworld, tool_decathlon, browsecomp, frontiermath, cybergym, swe_bench_pro, finance_agent, investment_banking_modeling_tasks, office_qa_pro, mmmu_pro, mcp_atlas, tau2_bench, genebench, bixbench, gpqa_diamond, hle, capture_the_flag_challenges, graphwalks, mrcr, arc_agi, arc_agi_2, healthbench, healthbench_professional, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, cvebench, cyber_range, vulnlmp, irregular_atomic_challenges, cyscenariobench, uk_aisi_cyber_evaluations, monorepo_bench, mle_bench, internal_research_debugging_evaluation, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control, basharena]
+    # Split 2026-12-27 (#1698): the import read the post and the GPT-5.5 system card together.
+    # Kept here: what the post shows as text, default charts, customer quotes and every tab
+    # of its own Evaluations table (the tab contents are in the page).
+    # GPQA Diamond and HLE are in that table. The card is openai_gpt_5_5_system_card.
+    benchmarks: [terminal_bench, expert_swe, gdpval, osworld, tool_decathlon, browsecomp, frontiermath, cybergym, swe_bench_pro, finance_agent, investment_banking_modeling_tasks, office_qa_pro, mmmu_pro, mcp_atlas, tau2_bench, genebench, bixbench, gpqa_diamond, hle, capture_the_flag_challenges, graphwalks, mrcr, arc_agi, arc_agi_2]
+
+  - id: openai_gpt_5_5_system_card
+    organization: "OpenAI"
+    model: "GPT-5.5 / GPT-5.5 Pro"
+    release_id: jw_openai_gpt_5_5_gpt_5_5_pro
+    document_type: system_card
+    published: 2026-04-23
+    url: "https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): kept here only where the card reports a result (SecureBio VCT as
+    # Multimodal Troubleshooting Virology, LAB-Bench as ProtocolQA Open-Ended, BashArena as monitor
+    # recall). GPQA and HLE appear only as CoT-Control source datasets, TerminalBench only by name.
+    benchmarks: [capture_the_flag_challenges, healthbench, healthbench_professional, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, cvebench, cyber_range, vulnlmp, irregular_atomic_challenges, cyscenariobench, uk_aisi_cyber_evaluations, monorepo_bench, mle_bench, internal_research_debugging_evaluation, openai_proof_q_a, apollo_research_sabotage_evaluation, cot_control, basharena]
 
   - id: jw_thinking_machines_lab_tml_interaction_small
     organization: "Thinking Machines Lab"
@@ -13251,6 +13344,7 @@ model_cards:
   - id: jw_google_gemini_3_5_flash
     organization: "Google"
     model: "Gemini 3.5 Flash"
+    release_id: jw_google_gemini_3_5_flash
     document_type: release_post
     published: 2026-05-19
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/"
@@ -13259,8 +13353,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/", "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash", "https://deepmind.google/models/model-cards/gemini-3-5-flash/"]
-    benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval, swe_bench_pro, tool_decathlon, osworld, finance_agent, mmmu_pro, blueprint_bench_2, mrcr, hle, arc_agi_2]
+    # Split 2026-12-28 (#1698): the import read the post and the model card together. Kept here:
+    # what the post's text names (Terminal-Bench 2.1, GDPval-AA, MCP Atlas, CharXiv Reasoning). Its
+    # results-table image was not read (the saved page links it; not available here), so this
+    # list may be short of what the post shows. The card is google_gemini_3_5_flash_model_card.
+    benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval]
     tracker_benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval]
+
+  - id: google_gemini_3_5_flash_model_card
+    organization: "Google"
+    model: "Gemini 3.5 Flash"
+    release_id: jw_google_gemini_3_5_flash
+    document_type: model_card
+    published: 2026-05-19
+    url: "https://deepmind.google/models/model-cards/gemini-3-5-flash/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the card's evaluation table names every benchmark here.
+    benchmarks: [terminal_bench, mcp_atlas, charxiv_reasoning, gdpval, swe_bench_pro, tool_decathlon, osworld, finance_agent, mmmu_pro, blueprint_bench_2, mrcr, hle, arc_agi_2]
 
   - id: jw_qwen_qwen3_7_max
     organization: "Qwen"
@@ -13277,6 +13386,7 @@ model_cards:
   - id: jw_anthropic_claude_opus_4_8
     organization: "Anthropic"
     model: "Claude Opus 4.8"
+    release_id: jw_anthropic_claude_opus_4_8
     document_type: release_post
     published: 2026-05-28
     url: "https://www.anthropic.com/news/claude-opus-4-8"
@@ -13285,8 +13395,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/news/claude-opus-4-8", "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude%20Opus%204.8%20System%20Card.pdf"]
-    benchmarks: [online_mind2web, harvey_lab, terminal_bench, frontierswe, osworld, finance_agent, cursor_bench, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, programbench, gpqa_diamond, usamo_2026, arxivmath, graphwalks, hle, browsecomp, deepsearchqa, draco, chartqapro, chartmuseum, lab_bench, charxiv_reasoning, screenspot_pro, office_qa_pro, mcp_atlas, vending_bench, gdpval, tool_decathlon, automationbench, healthbench_professional, global_mmlu, milu, include, biopipelinebench, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, cybergym, firefox_147_exploit_development, oss_fuzz_binary_exploitation_benchmark, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_opus_4_8_system_card.
+    benchmarks: [online_mind2web, harvey_lab, terminal_bench, osworld, finance_agent, cursor_bench, swe_bench_pro, hle, gdpval]
     tracker_benchmarks: [online_mind2web]
+
+  - id: anthropic_claude_opus_4_8_system_card
+    organization: "Anthropic"
+    model: "Claude Opus 4.8"
+    release_id: jw_anthropic_claude_opus_4_8
+    document_type: system_card
+    published: 2026-05-28
+    url: "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude%20Opus%204.8%20System%20Card.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [harvey_lab, terminal_bench, frontierswe, osworld, finance_agent, swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, programbench, gpqa_diamond, usamo_2026, arxivmath, graphwalks, hle, browsecomp, deepsearchqa, draco, chartqapro, chartmuseum, lab_bench, charxiv_reasoning, screenspot_pro, office_qa_pro, mcp_atlas, vending_bench, gdpval, tool_decathlon, automationbench, healthbench_professional, global_mmlu, milu, include, biopipelinebench, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, cybergym, firefox_147_exploit_development, oss_fuzz_binary_exploitation_benchmark, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, gray_swan_red_teaming_arenas, petri, mask, shade_arena, minimal_linuxbench]
 
   - id: jw_qwen_qwen3_7_plus
     organization: "Qwen"
@@ -13303,7 +13427,9 @@ model_cards:
   - id: jw_nvidia_nemotron_3_ultra
     organization: "NVIDIA"
     model: "Nemotron 3 Ultra"
-    document_type: release_post
+    release_id: jw_nvidia_nemotron_3_ultra
+    # Retyped 2026-12-27 (#1698): the url is the Nemotron 3 Ultra technical report PDF.
+    document_type: technical_report
     published: 2026-06-04
     url: "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf"
     retrieved_at: 2026-12-06
@@ -13311,8 +13437,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16", "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard"]
+    # Split 2026-12-27 (#1698): the import read the technical report and the model card
+    # together. The report names all of these (Tables 3, 5, 10 and 18); the model card
+    # is nvidia_nemotron_3_ultra_model_card.
     benchmarks: [swe_bench_verified, livecodebench, imo_answer_bench, terminal_bench, mmlu_prox, gdpval, swe_bench_multilingual, profbench, pinchbench, gpqa_diamond, hle, tau3_bench, browsecomp, scicode, critpt, ifbench, aa_omniscience, aa_lcr, multichallenge]
     tracker_benchmarks: [livecodebench, imo_answer_bench, mmlu_prox]
+
+  - id: nvidia_nemotron_3_ultra_model_card
+    organization: "NVIDIA"
+    model: "Nemotron 3 Ultra"
+    release_id: jw_nvidia_nemotron_3_ultra
+    document_type: model_card
+    published: 2026-06-04
+    url: "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the Benchmarks table names each (TauBench V3 for tau3-bench,
+    # OmniScience for AA-Omniscience, GPQA for GPQA Diamond); the same card is on Hugging Face.
+    benchmarks: [swe_bench_verified, terminal_bench, gdpval, swe_bench_multilingual, profbench, pinchbench, gpqa_diamond, hle, tau3_bench, browsecomp, scicode, critpt, ifbench, aa_omniscience, aa_lcr]
 
   - id: jw_moonshot_ai_kimi_k2_7_code
     organization: "Moonshot AI"
@@ -13330,6 +13471,7 @@ model_cards:
   - id: jw_anthropic_claude_sonnet_5
     organization: "Anthropic"
     model: "Claude Sonnet 5"
+    release_id: jw_anthropic_claude_sonnet_5
     document_type: release_post
     published: 2026-06-30
     url: "https://www.anthropic.com/news/claude-sonnet-5"
@@ -13338,8 +13480,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/news/claude-sonnet-5", "https://www.anthropic.com/claude-sonnet-5-system-card", "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf"]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_sonnet_5_system_card.
+    benchmarks: [swe_bench_pro, terminal_bench, osworld, browsecomp, hle, gdpval, firefox_147_exploit_development]
+    tracker_benchmarks: [swe_bench_pro, terminal_bench, osworld, browsecomp, hle, gdpval]
+
+  - id: anthropic_claude_sonnet_5_system_card
+    organization: "Anthropic"
+    model: "Claude Sonnet 5"
+    release_id: jw_anthropic_claude_sonnet_5
+    document_type: system_card
+    published: 2026-06-30
+    url: "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
     benchmarks: [swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, osworld, browsecomp, hle, frontiercode, automationbench, healthbench_professional, gdpval, cursor_bench, usamo_2026, arxivmath, programbench, gdp_pdf, benchcad, chartmuseum, charxiv_reasoning, office_qa_pro, real_world_finance, harvey_lab, tool_decathlon, aa_briefcase, healthbench, global_mmlu, milu, include, biomysterybench, latchbio, structural_biology, proteingym_hard, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, cybergym, firefox_147_exploit_development, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
-    tracker_benchmarks: [swe_bench_verified, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench, osworld, browsecomp, hle, frontiercode, automationbench, healthbench_professional, gdpval]
 
   - id: jw_meta_muse_spark_1_1
     organization: "Meta"
@@ -13357,6 +13513,7 @@ model_cards:
   - id: jw_thinking_machines_lab_inkling
     organization: "Thinking Machines Lab"
     model: "Inkling"
+    release_id: jw_thinking_machines_lab_inkling
     document_type: release_post
     published: 2026-07-15
     url: "https://thinkingmachines.ai/news/introducing-inkling/"
@@ -13365,7 +13522,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://thinkingmachines.ai/news/introducing-inkling/", "https://thinkingmachines.ai/model-card/inkling/", "https://huggingface.co/thinkingmachines/Inkling"]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its model
+    # card together. The post's tables are text and name every benchmark here; the
+    # card is thinking_machines_inkling_model_card.
     benchmarks: [hle, aime, gpqa_diamond, swe_bench_verified, swe_bench_pro, terminal_bench, gdpval, mcp_atlas, tau3_bench, toolathlon_verified, browsecomp, simpleqa, aa_omniscience, ifbench, global_mmlu, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, fortress, strongreject, design_arena, forecastbench, prophet_arena]
+
+  - id: thinking_machines_inkling_model_card
+    organization: "Thinking Machines Lab"
+    model: "Inkling"
+    release_id: jw_thinking_machines_lab_inkling
+    document_type: model_card
+    published: 2026-07-15
+    url: "https://thinkingmachines.ai/model-card/inkling/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): section 5 (Evaluations) names each benchmark (HLE for
+    # Humanity's Last Exam, Audio MC for Audio MultiChallenge); dated by its release date.
+    benchmarks: [hle, aime, gpqa_diamond, swe_bench_verified, swe_bench_pro, terminal_bench, gdpval, mcp_atlas, tau3_bench, toolathlon_verified, browsecomp, simpleqa, aa_omniscience, ifbench, global_mmlu, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, fortress, strongreject]
 
   - id: jw_google_gemini_3_5_flash_lite
     organization: "Google"
@@ -13397,6 +13569,7 @@ model_cards:
   - id: jw_thinking_machines_lab_inkling_small
     organization: "Thinking Machines Lab"
     model: "Inkling-Small"
+    release_id: jw_thinking_machines_lab_inkling_small
     document_type: release_post
     published: 2026-07-30
     url: "https://thinkingmachines.ai/news/inkling-small/"
@@ -13405,7 +13578,25 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://thinkingmachines.ai/news/inkling-small/", "https://thinkingmachines.ai/model-card/inkling-small/"]
-    benchmarks: [aa_intelligence_index, swe_bench_verified, swe_bench_pro, terminal_bench, scicode, gdpval, mcp_atlas, tau3_bench, browsecomp, toolathlon_verified, aa_briefcase, gpqa_diamond, hle, aime, hmmt, critpt, arc_agi, arc_agi_2, simpleqa, aa_omniscience, ifbench, global_mmlu, strongreject, fortress, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, forecastbench, prophet_arena]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its model
+    # card together. Kept here: what the post's text tables, notes and source list name
+    # (tau3-Banking for tau3-bench, Audio MC for Audio MultiChallenge). The post credits
+    # Artificial Analysis as a data source but does not report the AA Intelligence Index;
+    # the card does. The card is thinking_machines_inkling_small_model_card.
+    benchmarks: [swe_bench_verified, swe_bench_pro, terminal_bench, scicode, gdpval, mcp_atlas, tau3_bench, browsecomp, toolathlon_verified, aa_briefcase, gpqa_diamond, hle, aime, hmmt, critpt, arc_agi, arc_agi_2, simpleqa, aa_omniscience, ifbench, global_mmlu, strongreject, fortress, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench, forecastbench, prophet_arena]
+
+  - id: thinking_machines_inkling_small_model_card
+    organization: "Thinking Machines Lab"
+    model: "Inkling-Small"
+    release_id: jw_thinking_machines_lab_inkling_small
+    document_type: model_card
+    published: 2026-07-30
+    url: "https://thinkingmachines.ai/model-card/inkling-small/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the evaluation tables name each benchmark here; they do
+    # not include ForecastBench or Prophet Arena, which only the post reports. Dated by
+    # its release date.
+    benchmarks: [aa_intelligence_index, swe_bench_verified, swe_bench_pro, terminal_bench, scicode, gdpval, mcp_atlas, tau3_bench, browsecomp, toolathlon_verified, aa_briefcase, gpqa_diamond, hle, aime, hmmt, critpt, arc_agi, arc_agi_2, simpleqa, aa_omniscience, ifbench, global_mmlu, strongreject, fortress, mmmu_pro, charxiv_reasoning, audio_multichallenge, mmau, voicebench]
 
   - id: jw_qwen_qwen3_8_max
     organization: "Qwen"
@@ -13463,6 +13654,7 @@ model_cards:
   - id: jw_xai_grok_4_6
     organization: "xAI"
     model: "Grok 4.6"
+    release_id: jw_xai_grok_4_6
     document_type: release_post
     published: 2026-08-12
     url: "https://x.ai/news/grok-4-6"
@@ -13471,12 +13663,28 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://x.ai/news/grok-4-6", "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"]
-    benchmarks: [aa_intelligence_index, gdpval, cursor_bench, deepswe, frontiercode, apex_agents, apex_swe, aa_briefcase, terminal_bench, harvey_lab, swe_marathon, office_qa_pro, eebench, 3dcodebench, partbench, cadgenbench, cadbench, spacexai_mts_eval, inferenceeval, kernelbenchinternal, deepsearchqa, cybergym, cvebench, securecodereview, hackerbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
+    # Split 2026-12-27 (#1698): the import read the post and the model card together.
+    # Kept here: the post's Evals table and chart tabs (read from a full-page screenshot).
+    # The card is xai_grok_4_6_model_card.
+    benchmarks: [aa_intelligence_index, gdpval, cursor_bench, deepswe, frontiercode, apex_agents, apex_swe, aa_briefcase, terminal_bench, harvey_lab]
     tracker_benchmarks: [aa_intelligence_index]
+
+  - id: xai_grok_4_6_model_card
+    organization: "xAI"
+    model: "Grok 4.6"
+    release_id: jw_xai_grok_4_6
+    document_type: model_card
+    published: 2026-08-12
+    url: "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): each benchmark has its own section (2.1 to 12.1); the card
+    # is dated 2026-08-12, revised 2026-08-17. It does not name the AA Intelligence Index.
+    benchmarks: [gdpval, cursor_bench, deepswe, frontiercode, apex_agents, apex_swe, aa_briefcase, terminal_bench, harvey_lab, swe_marathon, office_qa_pro, eebench, 3dcodebench, partbench, cadgenbench, cadbench, spacexai_mts_eval, inferenceeval, kernelbenchinternal, deepsearchqa, cybergym, cvebench, securecodereview, hackerbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
 
   - id: jw_google_gemini_3_7_flash
     organization: "Google"
     model: "Gemini 3.7 Flash"
+    release_id: jw_google_gemini_3_7_flash
     document_type: release_post
     published: 2026-08-13
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/"
@@ -13485,8 +13693,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: tracker
     source_urls: ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/", "https://deepmind.google/models/model-cards/gemini-3-7-flash/"]
+    # Split 2026-12-28 (#1698): the import read the post and the model card together. Kept here:
+    # what the post's text names (FrontierCode 1.1, DeepSWE v1.1, Arena.ai's WebDev Arena as Code
+    # Arena, GDP.pdf). Its chart images were not read (the saved page links them; not available
+    # here), so this list may be short of what the post shows. The card is
+    # google_gemini_3_7_flash_model_card.
+    benchmarks: [frontiercode, deepswe, code_arena, gdp_pdf]
+    tracker_benchmarks: [frontiercode, deepswe, code_arena, gdp_pdf]
+
+  - id: google_gemini_3_7_flash_model_card
+    organization: "Google"
+    model: "Gemini 3.7 Flash"
+    release_id: jw_google_gemini_3_7_flash
+    document_type: model_card
+    published: 2026-08-13
+    url: "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the card's evaluation table names every benchmark here.
     benchmarks: [aa_intelligence_index, frontiercode, deepswe, code_arena, terminal_bench, gdpval, gdp_pdf, mrcr, osworld, hle]
-    tracker_benchmarks: [aa_intelligence_index, frontiercode, deepswe, code_arena, terminal_bench, gdpval, gdp_pdf, mrcr, osworld, hle]
 
   - id: jw_z_ai_glm_5_3
     organization: "Z.ai"
@@ -13560,6 +13784,7 @@ model_cards:
   - id: jw_anthropic_claude_fable_5_1_claude_mythos_5_1
     organization: "Anthropic"
     model: "Claude Fable 5.1 / Claude Mythos 5.1"
+    release_id: jw_anthropic_claude_fable_5_1_claude_mythos_5_1
     document_type: release_post
     published: 2026-09-01
     url: "https://www.anthropic.com/claude-fable-and-mythos-5-1"
@@ -13568,8 +13793,22 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-fable-and-mythos-5-1", "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf"]
-    benchmarks: [terminal_bench_science, terminal_bench, frontierswe, gdpval, osworld, hle, automationbench, cursor_bench, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, frontiercode, critpt, arxivmath, programbench, draco, chartography, benchcad, gdp_pdf, office_qa_pro, harvey_lab, aa_briefcase, toolathlon_verified, arc_agi, arc_agi_2, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, proteingym_hard, protein_design, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, firefox_147_exploit_development, exploitgym, securebio_vct, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_fable_5_1_mythos_5_1_system_card.
+    benchmarks: [terminal_bench_science, terminal_bench, gdpval, osworld, hle, automationbench, cursor_bench]
     tracker_benchmarks: [terminal_bench, terminal_bench_science, gdpval, osworld, hle, automationbench, cursor_bench]
+
+  - id: anthropic_claude_fable_5_1_mythos_5_1_system_card
+    organization: "Anthropic"
+    model: "Claude Fable 5.1 / Claude Mythos 5.1"
+    release_id: jw_anthropic_claude_fable_5_1_claude_mythos_5_1
+    document_type: system_card
+    published: 2026-09-01
+    url: "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [terminal_bench_science, terminal_bench, frontierswe, gdpval, osworld, hle, automationbench, cursor_bench, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, frontiercode, critpt, arxivmath, programbench, draco, chartography, benchcad, gdp_pdf, office_qa_pro, harvey_lab, aa_briefcase, toolathlon_verified, arc_agi, arc_agi_2, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, proteingym_hard, protein_design, organic_chemistry, protocols, exploitbench, oss_fuzz_binary_exploitation_benchmark, firefox_147_exploit_development, exploitgym, securebio_vct, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
 
   - id: jw_meta_muse_voice_transcribe
     organization: "Meta"
@@ -13600,10 +13839,13 @@ model_cards:
   - id: jw_google_gemini_3_8_flash
     organization: "Google"
     model: "Gemini 3.8 Flash"
-    document_type: release_post
+    # Re-pointed 2026-12-27 (#1698): the import's url was the Gemini API docs page, which
+    # names no benchmark and links to this model card; every benchmark below is in the
+    # card's Results table (read 2026-12-27), so the record is the model card.
+    document_type: model_card
     published: 2026-09-02
-    url: "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash"
-    retrieved_at: 2026-12-06
+    url: "https://deepmind.google/models/model-cards/gemini-3-8-flash/"
+    retrieved_at: 2026-12-27
     compiled_from: https://claude.ai/artifact/22cBPJt6Aos6bYpjmB1BHw
     compiled_as_of: 2026-11-10
     basis: official+tracker
@@ -13627,6 +13869,7 @@ model_cards:
   - id: jw_openai_gpt_6_astra
     organization: "OpenAI"
     model: "GPT-6 Astra"
+    release_id: jw_openai_gpt_6_astra
     document_type: release_post
     published: 2026-09-03
     url: "https://openai.com/index/gpt-6-astra/"
@@ -13635,12 +13878,30 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://openai.com/index/gpt-6-astra/", "https://deploymentsafety.openai.com/gpt-6-astra"]
-    benchmarks: [arc_agi_3, mrcr, computer_use_safety, exploitgym, hallucination_rate, internal_database_migration, internal_data_science_tasks, internal_design_tasks, medchembench, terminal_bench, agents_last_exam, terminal_bench_science, automationbench, screenspot_pro, frontiermath, healthbench_professional, aa_intelligence_index, healthbench, gray_swan_red_teaming_arenas, securebio_capability_tests, exploitbench, sre_bench, sandbox_bench, irregular_atomic_challenges, kernelgen_1p, nanogpt, posttrainbench, mle_bench, cot_control, browsecomp, deepswe, osworld]
+    # Split 2026-12-27 (#1698): the import read the post and the GPT-6 Astra system card together.
+    # Kept here: what the post shows as text, default charts, customer quotes and every tab
+    # of its own Evaluations table (the tab contents are in the page).
+    # The card is openai_gpt_6_astra_system_card.
+    benchmarks: [arc_agi_3, mrcr, computer_use_safety, exploitgym, hallucination_rate, internal_database_migration, internal_data_science_tasks, internal_design_tasks, medchembench, terminal_bench, agents_last_exam, terminal_bench_science, automationbench, screenspot_pro, frontiermath, healthbench_professional, aa_intelligence_index, exploitbench, sre_bench, browsecomp, deepswe, osworld]
     tracker_benchmarks: [arc_agi_3, mrcr, computer_use_safety, exploitgym, hallucination_rate, internal_database_migration, internal_data_science_tasks, internal_design_tasks, medchembench]
+
+  - id: openai_gpt_6_astra_system_card
+    organization: "OpenAI"
+    model: "GPT-6 Astra"
+    release_id: jw_openai_gpt_6_astra
+    document_type: system_card
+    published: 2026-09-03
+    url: "https://deploymentsafety.openai.com/gpt-6-astra"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the card's PDF: kept here only where the card reports a result
+    # for GPT-6 Astra (Irregular's Atomic Challenges in 10.1.2.6; the SecureBio tests in the bio
+    # section). Dated 2026-09-03; later revisions add the Sol/Luna and dots appendices.
+    benchmarks: [exploitgym, hallucination_rate, healthbench_professional, healthbench, gray_swan_red_teaming_arenas, securebio_capability_tests, exploitbench, sre_bench, sandbox_bench, irregular_atomic_challenges, kernelgen_1p, nanogpt, posttrainbench, mle_bench, cot_control]
 
   - id: jw_xai_grok_4_7
     organization: "xAI"
     model: "Grok 4.7"
+    release_id: jw_xai_grok_4_7
     document_type: release_post
     published: 2026-09-21
     url: "https://x.ai/news/grok-4-7"
@@ -13649,12 +13910,35 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://x.ai/news/grok-4-7", "https://media.x.ai/v1/website/card4p7-3a96f40b.pdf"]
-    benchmarks: [cursor_bench, deepswe, terminal_bench, frontierswe, eebench, harvey_lab, healthbench_professional, gdpval, aa_briefcase, latchbio, hackerbench, swe_marathon, cadgenbench, cybergym, cvebench, cathedralbench, biosecbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
+    # Split 2026-12-27 (#1698): the import read the post and the model card together.
+    # Kept here: what the post's benchmark charts and text name (read from a full-page
+    # screenshot). The card is xai_grok_4_7_model_card.
+    benchmarks: [cursor_bench, deepswe, terminal_bench, eebench, harvey_lab, healthbench_professional, gdpval, aa_briefcase, latchbio, hackerbench]
     tracker_benchmarks: [gdpval, aa_briefcase]
+
+  - id: xai_grok_4_7_model_card
+    organization: "xAI"
+    model: "Grok 4.7"
+    release_id: jw_xai_grok_4_7
+    document_type: model_card
+    published: 2026-09-21
+    url: "https://media.x.ai/v1/website/card4p7-3a96f40b.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): each benchmark has its own section (2.1 to 11.1; Legal
+    # Agent Benchmark for Harvey LAB, Virology Capabilities Test for SecureBio VCT). It does
+    # not name GDPval or AA-Briefcase, which only the post reports.
+    benchmarks: [cursor_bench, deepswe, terminal_bench, frontierswe, eebench, harvey_lab, healthbench_professional, latchbio, hackerbench, swe_marathon, cadgenbench, cybergym, cvebench, cathedralbench, biosecbench, securebio_vct, biousebench, wmdp, lab_bench, bixbench, strongreject, fortress, mask]
 
   - id: jw_openai_gpt_6_sol_luna
     organization: "OpenAI"
     model: "GPT-6 Sol / Luna"
+    # Not split (#1698), read 2026-12-27: the post names automationbench, deepswe,
+    # agents_last_exam, osworld, frontiercode and factual_error_rate. HealthBench and
+    # HealthBench Professional come from Appendix A (GPT-6 Sol, GPT-6 Luna, added
+    # 2026-09-22) of the GPT-6 Astra system card, which is openai_gpt_6_astra_system_card;
+    # the registry allows one record per document URL, so they stay here. Neither document
+    # names MentalHealthBench; GPT-6 Sol and Luna scores for it appear only as comparison
+    # columns in the GPT-6.1 Sol and GPT-6.1 Terra system cards.
     document_type: release_post
     published: 2026-09-22
     url: "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
@@ -13669,6 +13953,7 @@ model_cards:
   - id: jw_anthropic_claude_opus_5_5
     organization: "Anthropic"
     model: "Claude Opus 5.5"
+    release_id: jw_anthropic_claude_opus_5_5
     document_type: release_post
     published: 2026-09-22
     url: "https://www.anthropic.com/claude-opus-5-5"
@@ -13677,12 +13962,27 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-opus-5-5", "https://www.anthropic.com/claude-opus-5-5-system-card", "https://www.anthropic.com/claude/opus", "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf"]
-    benchmarks: [terminal_bench, frontierswe, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, arxivmath, programbench, draco, benchcad, office_qa_pro, harvey_lab, toolathlon_verified, aa_briefcase, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_opus_5_5_system_card.
+    benchmarks: [terminal_bench, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas]
     tracker_benchmarks: [terminal_bench, cursor_bench]
+
+  - id: anthropic_claude_opus_5_5_system_card
+    organization: "Anthropic"
+    model: "Claude Opus 5.5"
+    release_id: jw_anthropic_claude_opus_5_5
+    document_type: system_card
+    published: 2026-09-22
+    url: "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [terminal_bench, frontierswe, gdpval, cursor_bench, automationbench, terminal_bench_science, frontiercode, hle, osworld, chartography, wandr, gray_swan_red_teaming_arenas, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, arxivmath, programbench, draco, benchcad, office_qa_pro, harvey_lab, toolathlon_verified, aa_briefcase, healthbench, healthbench_professional, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, cobench, bbq, mask, shade_arena, linuxarena]
 
   - id: jw_anthropic_claude_sonnet_5_5
     organization: "Anthropic"
     model: "Claude Sonnet 5.5"
+    release_id: jw_anthropic_claude_sonnet_5_5
     document_type: release_post
     published: 2026-09-28
     url: "https://www.anthropic.com/claude-sonnet-5-5"
@@ -13691,13 +13991,28 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-sonnet-5-5", "https://www.anthropic.com/claude-sonnet-5-5-system-card", "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"]
-    benchmarks: [terminal_bench, frontierswe, frontiercode, hle, chartography, cursor_bench, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, terminal_bench_science, arxivmath, programbench, draco, wandr, benchcad, office_qa_pro, harvey_lab, gdpval, aa_briefcase, toolathlon_verified, automationbench, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_sonnet_5_5_system_card.
+    benchmarks: [terminal_bench, frontiercode, hle, chartography, cursor_bench, osworld, gdpval, aa_briefcase]
     tracker_benchmarks: [terminal_bench, hle, chartography, cursor_bench, osworld]
+
+  - id: anthropic_claude_sonnet_5_5_system_card
+    organization: "Anthropic"
+    model: "Claude Sonnet 5.5"
+    release_id: jw_anthropic_claude_sonnet_5_5
+    document_type: system_card
+    published: 2026-09-28
+    url: "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [terminal_bench, frontierswe, frontiercode, hle, chartography, cursor_bench, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, deepswe, terminal_bench_science, arxivmath, programbench, draco, wandr, benchcad, office_qa_pro, harvey_lab, gdpval, aa_briefcase, toolathlon_verified, automationbench, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, biomysterybench, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, de_novo_binder_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena]
 
   - id: jw_openai_gpt_6_1_sol
     organization: "OpenAI"
     model: "GPT-6.1 Sol"
-    document_type: release_post
+    release_id: jw_openai_gpt_6_1_sol
+    document_type: system_card
     published: 2026-09-29
     url: "https://deploymentsafety.openai.com/gpt-6-1-sol"
     retrieved_at: 2026-12-06
@@ -13705,12 +14020,28 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://deploymentsafety.openai.com/gpt-6-1-sol", "https://developers.openai.com/api/docs/models/gpt-6.1-sol", "https://openai.com/index/introducing-gpt-6-1-sol/", "https://cdn.openai.com/pdf/38e3efcf-545e-44cd-99ec-2b7eb395f4cc/oai_GPT_6_1_Sol.pdf", "https://deploymentsafety.openai.com/gpt-6-1-sol/gpt-6-1-sol.pdf"]
-    benchmarks: [healthbench_professional, healthbench, sec_bench_pro, exploitgym, deepswe, automationbench, osworld, terminal_bench_science, mentalhealthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, aav_capsid_packaging_prediction, exploitbench, internal_research_debugging_evaluation, kernelgen_1p, cot_control]
-    tracker_benchmarks: [healthbench_professional, healthbench, sec_bench_pro, deepswe, automationbench, osworld]
+    # Retyped 2026-12-28 (#1698): this url is the GPT-6.1 Sol system card addendum (dated
+    # 2026-09-29), not a release post. Kept here only where it reports a result (SecureBio VCT as
+    # Multimodal Troubleshooting Virology, LAB-Bench as ProtocolQA Open-Ended). The post is
+    # openai_gpt_6_1_sol_release_post.
+    benchmarks: [healthbench_professional, healthbench, sec_bench_pro, exploitgym, mentalhealthbench, securebio_vct, lab_bench, tacit_knowledge_and_troubleshooting, troubleshootingbench, aav_capsid_packaging_prediction, exploitbench, internal_research_debugging_evaluation, kernelgen_1p, cot_control]
+    tracker_benchmarks: [healthbench_professional, healthbench, sec_bench_pro]
+
+  - id: openai_gpt_6_1_sol_release_post
+    organization: "OpenAI"
+    model: "GPT-6.1 Sol"
+    release_id: jw_openai_gpt_6_1_sol
+    document_type: release_post
+    url: "https://openai.com/index/introducing-gpt-6-1-sol/"
+    retrieved_at: 2026-12-28
+    # Read 2026-12-28 (#1698): what the post's text and default charts name. The page carries
+    # no date, so no published date is recorded; the model's release date is not the post's.
+    benchmarks: [deepswe, automationbench, osworld, terminal_bench_science]
 
   - id: jw_reflection_ai_beam
     organization: "Reflection AI"
     model: "Beam (Beam 1.0, 501B-A23B)"
+    release_id: jw_reflection_ai_beam
     document_type: release_post
     published: 2026-10-05
     url: "https://reflection.ai/blog/introducing-beam"
@@ -13719,7 +14050,25 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://reflection.ai/blog/introducing-beam", "https://reflection.ai/beam-model-card", "https://huggingface.co/reflection/Beam-1.0-501B-A23B"]
-    benchmarks: [swe_bench_pro, terminal_bench, swe_bench_multilingual, swe_bench_verified, deepswe, aime, hle, scicode, critpt, gpqa_diamond, automationbench, mcp_atlas, tau3_bench, browsecomp, deepsearchqa, aa_lcr, longbench, ifbench, aa_omniscience, terminal_bench_science]
+    # Split 2026-12-28 (#1698): the import read the post and the model card together. The card
+    # names 19 of the 20; Terminal-Bench Science is not in it, so it stays here as the import
+    # recorded it. The post itself was not read (its charts did not load in a screenshot), so
+    # this record is not confirmed against it. The card is reflection_beam_model_card.
+    benchmarks: [terminal_bench_science]
+
+  - id: reflection_beam_model_card
+    organization: "Reflection AI"
+    model: "Beam (Beam 1.0, 501B-A23B)"
+    release_id: jw_reflection_ai_beam
+    document_type: model_card
+    published: 2026-10-16
+    url: "https://reflection.ai/beam-model-card"
+    retrieved_at: 2026-12-28
+    # Read 2026-12-28 (#1698) from a saved copy: its benchmark tables name each benchmark here
+    # (Tau3 Banking for tau3-bench, CriPT AA for CritPt). The card carries no date; the release
+    # matrix records that Beam was announced Oct 5 and its weights, model card and Hugging Face
+    # release followed on Oct 16, so the card is dated 2026-10-16.
+    benchmarks: [swe_bench_pro, terminal_bench, swe_bench_multilingual, swe_bench_verified, deepswe, aime, hle, scicode, critpt, gpqa_diamond, automationbench, mcp_atlas, tau3_bench, browsecomp, deepsearchqa, aa_lcr, longbench, ifbench, aa_omniscience]
 
   - id: jw_google_embeddinggemma_2
     organization: "Google"
@@ -13752,6 +14101,7 @@ model_cards:
   - id: jw_anthropic_claude_haiku_5_5
     organization: "Anthropic"
     model: "Claude Haiku 5.5"
+    release_id: jw_anthropic_claude_haiku_5_5
     document_type: release_post
     published: 2026-10-07
     url: "https://www.anthropic.com/claude-haiku-5-5"
@@ -13760,12 +14110,27 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://www.anthropic.com/claude-haiku-5-5", "https://www.anthropic.com/claude-haiku-5-5-system-card", "https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf"]
-    benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, frontierswe, chartography, frontiercode, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench_science, programbench, draco, wandr, benchcad, office_qa_pro, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena, gray_swan_red_teaming_arenas]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its system card
+    # together. Kept here: what the post shows without opening a chart tab (its table,
+    # default charts, text, footnotes and customer quotes). The card is anthropic_claude_haiku_5_5_system_card.
+    benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, chartography, frontiercode, osworld]
     tracker_benchmarks: [terminal_bench, hle, gdpval, aa_briefcase, chartography, osworld]
+
+  - id: anthropic_claude_haiku_5_5_system_card
+    organization: "Anthropic"
+    model: "Claude Haiku 5.5"
+    release_id: jw_anthropic_claude_haiku_5_5
+    document_type: system_card
+    published: 2026-10-07
+    url: "https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698) from the full PDF text: each benchmark is named in the card.
+    benchmarks: [hle, gdpval, aa_briefcase, terminal_bench, frontierswe, chartography, frontiercode, osworld, swe_bench_pro, swe_bench_multilingual, swe_bench_multimodal, terminal_bench_science, programbench, draco, wandr, benchcad, office_qa_pro, healthbench, healthbench_professional, physicianbench, global_mmlu, milu, latchbio, morphology_to_molecule_matching, medicinal_chemistry, protein_design, biomedical_image_analysis, protocols, exploitbench, cyscenariobench, oss_fuzz_binary_exploitation_benchmark, exploitgym, black_box_rna_sequence_modeling_and_design, aav_capsid_packaging_prediction, bbq, mask, shade_arena, linuxarena, gray_swan_red_teaming_arenas]
 
   - id: jw_meta_muse_wonder_muse_wonder_full
     organization: "Meta"
     model: "Muse Wonder / Muse Wonder Full"
+    release_id: jw_meta_muse_wonder_muse_wonder_full
     document_type: release_post
     published: 2026-10-12
     url: "https://research.meta.ai/blog/muse-wonder"
@@ -13774,8 +14139,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://research.meta.ai/blog/muse-wonder", "https://research.meta.ai/static/muse-wonder-model-card", "https://dev.meta.ai/models/muse-wonder/"]
+    # Split 2026-12-28 (#1698): the import read the post and the model card together. Kept here:
+    # what the post's text and its captioned charts name (Harvey's Legal Agent Benchmark for
+    # Harvey LAB, Vals Finance Agent V2, AutomationBench-AA). Its benchmark-table image was not
+    # read (the saved page links it; not available here), so this list may be short of what the
+    # post shows. The card is meta_muse_wonder_model_card.
+    benchmarks: [deepswe, swe_marathon, finance_agent, personal_superintelligence_index, automationbench, memorybench, harvey_lab, aa_intelligence_index]
+    tracker_benchmarks: [swe_marathon, finance_agent, personal_superintelligence_index, automationbench, memorybench]
+
+  - id: meta_muse_wonder_model_card
+    organization: "Meta"
+    model: "Muse Wonder / Muse Wonder Full"
+    release_id: jw_meta_muse_wonder_muse_wonder_full
+    document_type: model_card
+    published: 2026-10-12
+    url: "https://research.meta.ai/static/muse-wonder-model-card"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the card names every benchmark here.
     benchmarks: [deepswe, swe_marathon, finance_agent, gdp_pdf, terminal_bench, healthbench_professional, personal_superintelligence_index, automationbench, osworld, memorybench, jobbench, programbench, harvey_lab, aa_intelligence_index]
-    tracker_benchmarks: [swe_marathon, finance_agent, gdp_pdf, terminal_bench, healthbench_professional, personal_superintelligence_index, automationbench, osworld, memorybench, jobbench, programbench]
 
   - id: jw_z_ai_glm_5_3_flashx_legal
     organization: "Z.ai"
@@ -13889,6 +14270,7 @@ model_cards:
   - id: jw_openai_gpt_6_1_terra
     organization: "OpenAI"
     model: "GPT-6.1 Terra"
+    release_id: jw_openai_gpt_6_1_terra
     document_type: release_post
     published: 2026-10-26
     url: "https://openai.com/index/introducing-gpt-6-1-terra/"
@@ -13897,8 +14279,24 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official+tracker
     source_urls: ["https://openai.com/index/introducing-gpt-6-1-terra/", "https://deploymentsafety.openai.com/gpt-6-1-terra", "https://deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf"]
-    benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science, healthbench_professional, healthbench, mentalhealthbench, securebio_vct, aav_capsid_packaging_prediction, exploitbench, sec_bench_pro, sandbox_bench, internal_research_debugging_evaluation, kernelgen_1p, cot_control, exploitgym]
-    tracker_benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science, healthbench_professional]
+    # Split 2026-12-28 (#1698): the import read the post and the GPT-6.1 Terra system card
+    # addendum together. Kept here: what the post's text and default charts name. The card is
+    # openai_gpt_6_1_terra_system_card.
+    benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science]
+    tracker_benchmarks: [agents_last_exam, mmmu_pro, terminal_bench, osworld, terminal_bench_science]
+
+  - id: openai_gpt_6_1_terra_system_card
+    organization: "OpenAI"
+    model: "GPT-6.1 Terra"
+    release_id: jw_openai_gpt_6_1_terra
+    document_type: system_card
+    url: "https://deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the Addendum to the GPT-6 Astra System Card for GPT-6.1 Terra;
+    # kept here only where it reports a result (SecureBio VCT as Multimodal Troubleshooting
+    # Virology; CoT-Control as CoT Controllability). The PDF carries no date, so no published
+    # date is recorded; the model's release date is not the document's.
+    benchmarks: [healthbench_professional, healthbench, mentalhealthbench, securebio_vct, aav_capsid_packaging_prediction, exploitbench, sec_bench_pro, sandbox_bench, internal_research_debugging_evaluation, kernelgen_1p, cot_control, exploitgym]
 
   - id: jw_google_gemini_4_carbon
     organization: "Google"
@@ -13917,7 +14315,9 @@ model_cards:
   - id: jw_openai_gpt_6_cyber
     organization: "OpenAI"
     model: "GPT-6 Cyber"
-    document_type: release_post
+    # Retyped 2026-12-27 (#1698): the url and its PDF are the GPT-6 Cyber system card
+    # (deploymentsafety.openai.com); the import read no release post for this launch.
+    document_type: system_card
     published: 2026-11-05
     url: "https://deploymentsafety.openai.com/gpt-6-cyber"
     retrieved_at: 2026-12-06
@@ -13931,6 +14331,7 @@ model_cards:
   - id: jw_thinking_machines_lab_inkling_2_small
     organization: "Thinking Machines Lab"
     model: "Inkling 2 Small"
+    release_id: jw_thinking_machines_lab_inkling_2_small
     document_type: release_post
     published: 2026-11-05
     url: "https://thinkingmachines.ai/news/inkling-2-small/"
@@ -13939,7 +14340,23 @@ model_cards:
     compiled_as_of: 2026-11-10
     basis: official
     source_urls: ["https://thinkingmachines.ai/news/inkling-2-small/", "https://thinkingmachines.ai/model-card/inkling-2-small/"]
-    benchmarks: [aa_intelligence_index, vals_index, frontiercode, deepswe, terminal_bench_science, terminal_bench, vibe_code_bench, sudo_l7, swe_marathon, swe_bench_multilingual, swe_bench_multimodal, swe_bench_pro, swe_bench_verified, posttrainbench, pmpp_hard, biomysterybench, browsecomp, deepsearchqa, mcp_atlas, aa_briefcase, gdpval, jobbench, automationbench, enterpriseops_gym, enterprisebench_corecraft, tau3_bench, finance_agent, excel_modeling_benchmark, tax_agent_bench, dayjob, apex_accounting, diligence_bench, harvey_lab, legal_research_bench, vals_legal_index, vals_finance_index, design_arena, code_arena, aa_3d, code2video_aa, perceptionbench, screenspot_pro, humanity_s_sixth_sense, babyvision, gdp_pdf, mmmu_pro, charxiv_reasoning, chartography, mathvision, sage, critpt, hle, gpqa_diamond, matharena_apex_2025, hmmt, aa_lcr, longbench, aa_omniscience, complexconstraints, distressbench, fortress, strongreject, cyberbench, patcheval, honeybench_v0_2_alpha]
+    # Split 2026-12-27 (#1698): the matrix read this launch from the post and its model
+    # card together. Kept here: what the post's text tables and source list name. The
+    # card is thinking_machines_inkling_2_small_model_card. Neither document names
+    # SWE-bench Verified on 2026-12-27; it stays here as the import recorded it.
+    benchmarks: [aa_intelligence_index, vals_index, frontiercode, deepswe, terminal_bench_science, terminal_bench, vibe_code_bench, sudo_l7, swe_marathon, swe_bench_multimodal, swe_bench_pro, swe_bench_verified, posttrainbench, pmpp_hard, biomysterybench, browsecomp, deepsearchqa, mcp_atlas, aa_briefcase, gdpval, jobbench, automationbench, enterpriseops_gym, enterprisebench_corecraft, tau3_bench, finance_agent, excel_modeling_benchmark, tax_agent_bench, dayjob, apex_accounting, diligence_bench, harvey_lab, legal_research_bench, vals_legal_index, vals_finance_index, design_arena, code_arena, aa_3d, code2video_aa, perceptionbench, screenspot_pro, humanity_s_sixth_sense, babyvision, gdp_pdf, mmmu_pro, charxiv_reasoning, chartography, sage, critpt, hle, aa_lcr, longbench, aa_omniscience, complexconstraints, distressbench, fortress, strongreject, cyberbench, patcheval, honeybench_v0_2_alpha]
+
+  - id: thinking_machines_inkling_2_small_model_card
+    organization: "Thinking Machines Lab"
+    model: "Inkling 2 Small"
+    release_id: jw_thinking_machines_lab_inkling_2_small
+    document_type: model_card
+    published: 2026-11-05
+    url: "https://thinkingmachines.ai/model-card/inkling-2-small/"
+    retrieved_at: 2026-12-27
+    # Read 2026-12-27 (#1698): the evaluation tables name each benchmark (AA Index for the
+    # AA Intelligence Index, Apex 2025 for MathArena Apex); dated by its release date.
+    benchmarks: [aa_intelligence_index, vals_index, frontiercode, deepswe, terminal_bench_science, terminal_bench, vibe_code_bench, sudo_l7, swe_marathon, swe_bench_multilingual, swe_bench_multimodal, swe_bench_pro, posttrainbench, pmpp_hard, biomysterybench, browsecomp, deepsearchqa, mcp_atlas, aa_briefcase, gdpval, jobbench, automationbench, enterpriseops_gym, enterprisebench_corecraft, tau3_bench, finance_agent, excel_modeling_benchmark, tax_agent_bench, dayjob, apex_accounting, diligence_bench, harvey_lab, legal_research_bench, design_arena, code_arena, aa_3d, code2video_aa, perceptionbench, screenspot_pro, humanity_s_sixth_sense, babyvision, gdp_pdf, mmmu_pro, charxiv_reasoning, chartography, mathvision, sage, critpt, hle, gpqa_diamond, matharena_apex_2025, hmmt, aa_lcr, longbench, aa_omniscience, complexconstraints, distressbench, fortress, strongreject, cyberbench, patcheval, honeybench_v0_2_alpha]
 
   - id: jw_anthropic_claude_fable_5_2_claude_mythos_5_2
     organization: "Anthropic"

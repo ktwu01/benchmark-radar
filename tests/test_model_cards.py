@@ -1315,4 +1315,101 @@ def test_shipped_registry_records_non_language_kinds_and_multi_document_releases
         "deepseek_v4": ["deepseek_v4_model_card", "deepseek_v4_technical_report"],
         "openai_gpt_5_6": ["openai_gpt_5_6_release", "openai_gpt_5_6_system_card"],
         "zai_glm_5": ["zai_glm_5_model_card", "zai_glm_5_paper"],
+        # Imported launches split into their post and second document (#1698).
+        "jw_anthropic_claude_fable_5_1_claude_mythos_5_1": [
+            "anthropic_claude_fable_5_1_mythos_5_1_system_card",
+            "jw_anthropic_claude_fable_5_1_claude_mythos_5_1",
+        ],
+        "jw_anthropic_claude_haiku_5_5": [
+            "anthropic_claude_haiku_5_5_system_card",
+            "jw_anthropic_claude_haiku_5_5",
+        ],
+        "jw_anthropic_claude_opus_4_6": [
+            "anthropic_claude_opus_4_6_system_card",
+            "jw_anthropic_claude_opus_4_6",
+        ],
+        "jw_anthropic_claude_opus_4_7": [
+            "anthropic_claude_opus_4_7_system_card",
+            "jw_anthropic_claude_opus_4_7",
+        ],
+        "jw_anthropic_claude_opus_4_8": [
+            "anthropic_claude_opus_4_8_system_card",
+            "jw_anthropic_claude_opus_4_8",
+        ],
+        "jw_anthropic_claude_opus_5_5": [
+            "anthropic_claude_opus_5_5_system_card",
+            "jw_anthropic_claude_opus_5_5",
+        ],
+        "jw_anthropic_claude_sonnet_5": [
+            "anthropic_claude_sonnet_5_system_card",
+            "jw_anthropic_claude_sonnet_5",
+        ],
+        "jw_anthropic_claude_sonnet_5_5": [
+            "anthropic_claude_sonnet_5_5_system_card",
+            "jw_anthropic_claude_sonnet_5_5",
+        ],
+        "jw_deepseek_deepseek_ocr_2": [
+            "deepseek_ocr_2_paper",
+            "jw_deepseek_deepseek_ocr_2",
+        ],
+        "jw_google_gemini_3_5_flash": [
+            "google_gemini_3_5_flash_model_card",
+            "jw_google_gemini_3_5_flash",
+        ],
+        "jw_google_gemini_3_7_flash": [
+            "google_gemini_3_7_flash_model_card",
+            "jw_google_gemini_3_7_flash",
+        ],
+        "jw_meta_muse_wonder_muse_wonder_full": [
+            "jw_meta_muse_wonder_muse_wonder_full",
+            "meta_muse_wonder_model_card",
+        ],
+        "jw_nvidia_nemotron_3_ultra": [
+            "jw_nvidia_nemotron_3_ultra",
+            "nvidia_nemotron_3_ultra_model_card",
+        ],
+        "jw_openai_gpt_5_4_gpt_5_4_pro": [
+            "jw_openai_gpt_5_4_gpt_5_4_pro",
+            "openai_gpt_5_4_thinking_system_card",
+        ],
+        "jw_openai_gpt_5_5_gpt_5_5_pro": [
+            "jw_openai_gpt_5_5_gpt_5_5_pro",
+            "openai_gpt_5_5_system_card",
+        ],
+        "jw_openai_gpt_6_1_sol": [
+            "jw_openai_gpt_6_1_sol",
+            "openai_gpt_6_1_sol_release_post",
+        ],
+        "jw_openai_gpt_6_1_terra": [
+            "jw_openai_gpt_6_1_terra",
+            "openai_gpt_6_1_terra_system_card",
+        ],
+        "jw_openai_gpt_6_astra": [
+            "jw_openai_gpt_6_astra",
+            "openai_gpt_6_astra_system_card",
+        ],
+        "jw_reflection_ai_beam": [
+            "jw_reflection_ai_beam",
+            "reflection_beam_model_card",
+        ],
+        "jw_thinking_machines_lab_inkling": [
+            "jw_thinking_machines_lab_inkling",
+            "thinking_machines_inkling_model_card",
+        ],
+        "jw_thinking_machines_lab_inkling_2_small": [
+            "jw_thinking_machines_lab_inkling_2_small",
+            "thinking_machines_inkling_2_small_model_card",
+        ],
+        "jw_thinking_machines_lab_inkling_small": [
+            "jw_thinking_machines_lab_inkling_small",
+            "thinking_machines_inkling_small_model_card",
+        ],
+        "jw_xai_grok_4_6": [
+            "jw_xai_grok_4_6",
+            "xai_grok_4_6_model_card",
+        ],
+        "jw_xai_grok_4_7": [
+            "jw_xai_grok_4_7",
+            "xai_grok_4_7_model_card",
+        ],
     }
