@@ -275,7 +275,7 @@ body.export .all-talks { display: none; }
   display: none; position: absolute; z-index: 30; right: -12px; top: calc(100% + 10px); width: 660px;
   background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(15,23,22,0.2);
   padding: 18px 22px; font-family: var(--font-body); font-style: normal; font-weight: 400; font-size: 19px; line-height: 1.5;
-  color: var(--ink-soft); text-align: left; white-space: normal; letter-spacing: 0;
+  color: var(--ink-soft); text-align: left; white-space: normal; letter-spacing: 0; text-transform: none;
 }
 .src-pop b { color: var(--ink); font-weight: 600; }
 .src-pop a { color: var(--teal); font-weight: 600; word-break: break-all; }
@@ -612,10 +612,78 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org · 数据截至 2026-12-30</span><span class="pg"></span></div>
 </section>
 
-<!-- === 17. SATURATION & HALF-LIFE === -->
+<!-- === 17. GOOD BENCHMARKS: SEVEN QUALITIES IN TENSION (CS329Z) === -->
+<section class="slide" data-title="好 benchmark 的七条标准">
+  <div class="frame">
+    <div class="kicker">第三段 · 门道 · John Yang（SWE-bench 共同作者）· Stanford CS329Z</div>
+    <h2>好考题有七条标准，既互相拉扯，也会随时间变老</h2>
+    <div class="split" style="grid-template-columns:880px 1fr;gap:40px;margin-top:22px;flex:0 1 auto;align-items:stretch">
+      <div style="display:flex;flex-direction:column">
+        <table class="tbl" style="margin-top:0">
+          <thead><tr><th style="width:36%">标准</th><th>考题要做到什么</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:10px 18px"><b>Challenging</b> · 有挑战性</td><td style="padding:10px 18px">留出爬升空间；一发布就考 90%，没人会去爬</td></tr>
+            <tr><td style="padding:10px 18px"><b>Natural</b> · 自然真实</td><td style="padding:10px 18px">来自真实工作流，不是硬凑出来的玩具题</td></tr>
+            <tr><td style="padding:10px 18px"><b>Discriminative</b> · 有区分度</td><td style="padding:10px 18px">拉开强弱模型的差距；全 0 分或全满分都没信息量</td></tr>
+            <tr><td style="padding:10px 18px"><b>Easy to Run</b> · 易运行</td><td style="padding:10px 18px">环境一键跑通；配置太折腾就没人用</td></tr>
+            <tr><td style="padding:10px 18px"><b>Easy to Verify</b> · 易验证</td><td style="padding:10px 18px">自动判分既快又准，不能放过错解</td></tr>
+            <tr><td style="padding:10px 18px"><b>Interpretable</b> · 可解释</td><td style="padding:10px 18px">看得清败在哪一步，方便查轨迹、找原因</td></tr>
+            <tr><td style="padding:10px 18px"><b>Durable</b> · 持久耐用</td><td style="padding:10px 18px">扛得住数据污染、背题和针对性刷榜</td></tr>
+          </tbody>
+        </table>
+        <div class="card" style="margin-top:16px;padding:18px 24px;flex:1">
+          <div class="tag" style="margin-bottom:6px">为什么不能全都要 · 三组天然拉扯</div>
+          <p style="font-size:20px;line-height:1.5"><b>难和真 ↔ 好跑好判：</b>越贴近真实工程，搭环境和判分越重；贪便宜只查文字匹配，又会漏判。<br><b>自然真实 ↔ 可解释 / 区分度：</b>真实长任务步骤多、难归因；硬加难到全员 0 分，反而分不出高低。<br><b>持久耐用 ↔ 社区热度：</b>越好跑、越多人爬的公开榜，刷满和被污染得越快。</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="padding:18px 24px">
+          <div class="tag" style="margin-bottom:4px">SWE-bench：2023 发布时 vs 今天（定性轮廓）<span class="cite"><button class="info" type="button" aria-label="查看来源" aria-expanded="false">i</button><span class="src-pop" role="note"><b>来源：</b> John Yang（SWE-bench 共同作者），Stanford CS329Z 第 12 讲 <i>How to Evaluate AI Agents: Benchmark Design</i>（Stanford Online，2026-11-26，<a href="https://youtu.be/_iVIugwpiUI" target="_blank" rel="noopener">youtu.be/_iVIugwpiUI</a>）；中文笔记见 <a href="https://benchmark-radar.org/blog/stanford-cs329z-benchmark-design/" target="_blank" rel="noopener">benchmark-radar.org/blog/stanford-cs329z-benchmark-design/</a>。雷达图为课程定性示意，不含原始数值分。</span></span></div>
+          <div style="display:grid;grid-template-columns:448px 1fr;gap:14px;align-items:center">
+            <svg viewBox="0 0 464 282" width="448" height="272" role="img" aria-label="SWE-bench 在 2023 年发布时与今天的七维定性雷达图对比：Natural、Easy to Verify、Interpretable 保持稳定，Easy to Run 向外提升，Challenging、Discriminative、Durable 向内收缩">
+              <g fill="none" stroke="rgba(20,33,32,0.14)" stroke-width="1.2">
+                <polygon points="232.0,44.0 313.3,83.2 333.4,171.1 277.1,241.7 186.9,241.7 130.6,171.1 150.7,83.2"/>
+                <polygon points="232.0,78.3 286.5,104.5 299.9,163.5 262.2,210.8 201.8,210.8 164.1,163.5 177.5,104.5"/>
+                <polygon points="232.0,112.6 259.7,126.0 266.5,155.9 247.3,179.9 216.7,179.9 197.5,155.9 204.3,126.0"/>
+                <line x1="232" y1="148" x2="232.0" y2="44.0"/><line x1="232" y1="148" x2="313.3" y2="83.2"/><line x1="232" y1="148" x2="333.4" y2="171.1"/><line x1="232" y1="148" x2="277.1" y2="241.7"/><line x1="232" y1="148" x2="186.9" y2="241.7"/><line x1="232" y1="148" x2="130.6" y2="171.1"/><line x1="232" y1="148" x2="150.7" y2="83.2"/>
+              </g>
+              <polygon points="232.0,49.2 298.7,94.8 274.6,157.7 269.0,224.8 190.5,234.2 159.0,164.7 183.2,109.1" fill="rgba(217,137,43,0.14)" stroke="#d9892b" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="232.0,49.2 268.6,118.8 311.1,166.0 269.0,224.8 218.5,176.1 159.0,164.7 202.7,124.7" fill="rgba(29,107,102,0.18)" stroke="#1d6b66" stroke-width="3.2" stroke-linejoin="round"/>
+              <g fill="#d9892b"><circle cx="232.0" cy="49.2" r="4.2"/><circle cx="298.7" cy="94.8" r="4.2"/><circle cx="274.6" cy="157.7" r="4.2"/><circle cx="269.0" cy="224.8" r="4.2"/><circle cx="190.5" cy="234.2" r="4.2"/><circle cx="159.0" cy="164.7" r="4.2"/><circle cx="183.2" cy="109.1" r="4.2"/></g>
+              <g fill="#1d6b66"><circle cx="232.0" cy="49.2" r="4.2"/><circle cx="268.6" cy="118.8" r="4.2"/><circle cx="311.1" cy="166.0" r="4.2"/><circle cx="269.0" cy="224.8" r="4.2"/><circle cx="218.5" cy="176.1" r="4.2"/><circle cx="159.0" cy="164.7" r="4.2"/><circle cx="202.7" cy="124.7" r="4.2"/></g>
+              <g font-family="JetBrains Mono, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#142120">
+                <text x="232" y="27" text-anchor="middle">Natural</text>
+                <text x="322" y="81" text-anchor="start">Discriminative</text>
+                <text x="342" y="176" text-anchor="start">Easy to Run</text>
+                <text x="282" y="263" text-anchor="start">Easy to Verify</text>
+                <text x="182" y="263" text-anchor="end">Challenging</text>
+                <text x="122" y="176" text-anchor="end">Interpretable</text>
+                <text x="142" y="81" text-anchor="end">Durable</text>
+              </g>
+            </svg>
+            <div style="font-size:19px;line-height:1.45;color:var(--ink-soft)">
+              <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:6px"><span style="width:14px;height:14px;border-radius:50%;background:var(--amber);display:inline-block"></span>2023 发布时</div>
+              <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);margin-bottom:14px"><span style="width:14px;height:14px;border-radius:50%;background:var(--teal);display:inline-block"></span>今天</div>
+              <p style="font-size:19px;line-height:1.45"><b style="color:var(--teal)">留住的强项：</b>真实 issue 与单测判分没变，容器化后反而更好跑。</p>
+              <p style="font-size:19px;line-height:1.45;margin-top:10px"><b style="color:var(--amber)">缩水的三条：</b>模型变强加污染，难度、区分度和耐用性明显内缩。</p>
+            </div>
+          </div>
+        </div>
+        <div class="pillar" style="padding:18px 24px;flex:1;display:flex;flex-direction:column;justify-content:center">
+          <h3 style="font-size:23px;margin-bottom:8px">这也正是我们两项工作要解决的事</h3>
+          <p style="font-size:20px;line-height:1.52"><b>Benchmark Radar</b> 把考题当“活软件”持续追踪：考法协议、饱和曲线与独立审计放在分数旁，看清它还在不在有用窗口。<br><b>BFE（Benchmarks’ First Exam）</b> 在旧题饱和、失去区分度时标出升级方向：从已知答案（L0–L2）往真实长任务与未知问题（L9–L12）走。</p>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px;font-size:24px;max-width:1680px"><b>带走一句话：</b> 没有一套静态 benchmark 能永远“好”——挑榜单要先看它今天还剩多少区分度，出考题要把它当成随模型一起升级的活软件。</div>
+  </div>
+  <div class="footer"><span>benchmark-radar.org/blog/stanford-cs329z-benchmark-design/ · benchmarkfirstexam.com</span><span class="pg"></span></div>
+</section>
+
+<!-- === 18. SATURATION & HALF-LIFE === -->
 <section class="slide" data-title="考题很快就不够用了">
   <div class="frame">
-    <div class="kicker">第三段 · 门道</div>
+    <div class="kicker">考题的寿命</div>
     <h2>题还没出完，上一套已经快考满了</h2>
     <div class="split" style="grid-template-columns:620px 1fr;gap:48px">
       <div class="bar-block" style="gap:20px">
@@ -633,7 +701,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/saturation · ai-benchmark-book.com/zh-CN/ 第 6 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 18. CONTAMINATION === -->
+<!-- === 19. CONTAMINATION === -->
 <section class="slide" data-title="模型是怎么作弊的">
   <div class="frame">
     <div class="kicker">分数涨了，能力不一定涨</div>
@@ -654,7 +722,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 7 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 19. AUDITS I === -->
+<!-- === 20. AUDITS I === -->
 <section class="slide" data-title="考题自己也会出错">
   <div class="frame">
     <div class="kicker">有人把考题重新检查了一遍</div>
@@ -692,7 +760,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>june.kim · arXiv:2611.28477 · benchmark-radar.org</span><span class="pg"></span></div>
 </section>
 
-<!-- === 20. AUDITS II: BENCHMARKS' LAST EXAM === -->
+<!-- === 21. AUDITS II: BENCHMARKS' LAST EXAM === -->
 <section class="slide" data-title="749 道题，336 道没通过检查">
   <div class="frame">
     <div class="kicker">James Zhu &amp; Zekki Cat · Benchmarks’ Last Exam</div>
@@ -711,7 +779,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmarks-last-exam.com · ai-benchmark-book.com/zh-CN/ 第 6 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 21. DISCUSSION === -->
+<!-- === 22. DISCUSSION === -->
 <section class="slide dark discuss" data-title="聊一聊：分数高，一用就不行">
   <div class="frame">
     <div class="kicker">停一下，聊一聊</div>
@@ -722,7 +790,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/talks/ez-2027/</span><span class="pg"></span></div>
 </section>
 
-<!-- === 22. BENCH BOOK OVERVIEW === -->
+<!-- === 23. BENCH BOOK OVERVIEW === -->
 <section class="slide" data-title="《从零到一理解 AI Benchmark》">
   <div class="frame">
     <div class="kicker">踩过的坑，写成了一本开源书</div>
@@ -746,7 +814,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ · github.com/ktwu01/ai-benchmark-book</span><span class="pg"></span></div>
 </section>
 
-<!-- === 23. SAMPLE SIZE === -->
+<!-- === 24. SAMPLE SIZE === -->
 <section class="slide" data-title="300 道题，差 2 分不算赢">
   <div class="frame">
     <div class="kicker">题目够不够多</div>
@@ -782,7 +850,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 4 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 24. PASS@K VS PASS^K === -->
+<!-- === 25. PASS@K VS PASS^K === -->
 <section class="slide" data-title="8 次对 1 次，还是 8 次全对">
   <div class="frame">
     <div class="kicker">考几次才算数</div>
@@ -819,7 +887,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 5 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 25. SPEC OWNERSHIP & JUDGES === -->
+<!-- === 26. SPEC OWNERSHIP & JUDGES === -->
 <section class="slide" data-title="不能让考生自己定评分标准">
   <div class="frame">
     <div class="kicker">谁来判分</div>
@@ -855,7 +923,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 8 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 26. HOW TO WRITE A GOOD TASK === -->
+<!-- === 27. HOW TO WRITE A GOOD TASK === -->
 <section class="slide" data-title="好题从哪儿来">
   <div class="frame">
     <div class="kicker">怎么出一道好题</div>
@@ -888,7 +956,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>ai-benchmark-book.com/zh-CN/ 第 9–10 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 27. PRODUCTION EVALS & PROVENANCE === -->
+<!-- === 28. PRODUCTION EVALS & PROVENANCE === -->
 <section class="slide" data-title="公司自己的考题">
   <div class="frame">
     <div class="kicker">用在自己的产品上</div>
@@ -919,7 +987,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>arXiv:2610.28655 · ai-benchmark-book.com/zh-CN/ 第 11–12 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 28. TAKE HOME === -->
+<!-- === 29. TAKE HOME === -->
 <section class="slide" data-title="带走两张清单">
   <div class="frame">
     <div class="kicker">谁来给 AI 出考题？谁都可以，但考题自己要先过关</div>
@@ -941,7 +1009,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org · ai-benchmark-book.com/zh-CN/ 第 13 章</span><span class="pg"></span></div>
 </section>
 
-<!-- === 29. DISCUSSION === -->
+<!-- === 30. DISCUSSION === -->
 <section class="slide dark discuss" data-title="聊一聊：你这行的考题">
   <div class="frame">
     <div class="kicker">停一下，聊一聊</div>
@@ -952,7 +1020,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/talks/ez-2027/</span><span class="pg"></span></div>
 </section>
 
-<!-- === 30. TOOLS === -->
+<!-- === 31. TOOLS === -->
 <section class="slide" data-title="现在就能用">
   <div class="frame">
     <div class="kicker">现在就能用</div>
@@ -979,7 +1047,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/cli/ · github.com/ktwu01/ai-benchmark-book</span><span class="pg"></span></div>
 </section>
 
-<!-- === 31. GET INVOLVED === -->
+<!-- === 32. GET INVOLVED === -->
 <section class="slide" data-title="一起来做">
   <div class="frame">
     <div class="kicker">都是开源的，欢迎来玩</div>
@@ -1001,7 +1069,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org · huggingface.co/datasets/ktwu01/benchmark-radar</span><span class="pg"></span></div>
 </section>
 
-<!-- === 32. ACKNOWLEDGMENTS & CITATIONS === -->
+<!-- === 33. ACKNOWLEDGMENTS & CITATIONS === -->
 <section class="slide" data-title="致谢">
   <div class="frame">
     <div class="kicker">谢谢大家</div>
@@ -1018,7 +1086,7 @@ body.export .info, body.export .src-pop { display: none !important; }
   <div class="footer"><span>benchmark-radar.org/cite/</span><span class="pg"></span></div>
 </section>
 
-<!-- === 33. Q&A === -->
+<!-- === 34. Q&A === -->
 <section class="slide dark" data-title="Q&amp;A">
   <div class="frame">
     <div class="kicker">Q&amp;A</div>
