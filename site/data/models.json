@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "model_count": 1272,
+  "model_count": 1288,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 529
+    "model_reports": 545
   },
   "multiple_sources": 193,
   "organizations": [
@@ -15,6 +15,7 @@
     "AMAP CV Lab",
     "Ai2",
     "Alibaba",
+    "Allen AI",
     "Allen Institute for AI",
     "Amazon",
     "Andy Zhai et al.",
@@ -40,6 +41,7 @@
     "Databricks",
     "Deep Cogito",
     "DeepSeek",
+    "Dream Labs",
     "EPFL-INL",
     "Fireworks AI",
     "Fixie.ai",
@@ -54,6 +56,7 @@
     "Inception",
     "InclusionAI",
     "Infera-Neuro",
+    "InternRobotics",
     "Jina AI",
     "Jinliang Zheng et al.",
     "KT",
@@ -89,6 +92,7 @@
     "Okubo Lab at CIBR",
     "OmniVinci",
     "OpenAI",
+    "OpenAI and InternRobotics",
     "OpenBMB",
     "OpenChat",
     "OpenGVLab",
@@ -104,8 +108,10 @@
     "RLWRLD",
     "Reflection AI",
     "Reka AI",
+    "Robbyant",
     "SAM 3D",
     "SEIN-LYGWM",
+    "SII Research",
     "SK Telecom",
     "Sakana AI",
     "Sapiens AI",
@@ -418,6 +424,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "allen-ai-molmoact2",
+      "model": "MolmoAct2",
+      "organization": "Allen AI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -1155,7 +1172,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 20
+        "model_reports": 22
       }
     },
     {
@@ -1472,7 +1489,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 164
+        "model_reports": 166
       }
     },
     {
@@ -3240,6 +3257,17 @@
       }
     },
     {
+      "key": "dream-labs-dream-1",
+      "model": "Dream-1",
+      "organization": "Dream Labs",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "elorian-glimpse",
       "model": "Glimpse",
       "organization": "elorian",
@@ -4229,7 +4257,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 43
+        "model_reports": 45
       }
     },
     {
@@ -4262,7 +4290,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 10
+        "model_reports": 12
       }
     },
     {
@@ -5182,6 +5210,17 @@
       }
     },
     {
+      "key": "internrobotics-internvla-a1-5",
+      "model": "InternVLA-A1.5",
+      "organization": "InternRobotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "issen-issen-eot-v1-0",
       "model": "ISSEN-EOT v1.0",
       "organization": "ISSEN",
@@ -5237,6 +5276,17 @@
       }
     },
     {
+      "key": "jinliang-zheng-et-al-x-vla",
+      "model": "X-VLA",
+      "organization": "Jinliang Zheng et al.",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "jinliang-zheng-et-al-x-vla-fine-tuned-on-roboclock",
       "model": "X-VLA (fine-tuned on RoboClock)",
       "organization": "Jinliang Zheng et al.",
@@ -5256,6 +5306,17 @@
       ],
       "source_counts": {
         "model_reports": 6
+      }
+    },
+    {
+      "key": "kevin-black-et-al-0-5",
+      "model": "π0.5",
+      "organization": "Kevin Black et al.",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -8388,6 +8449,39 @@
       }
     },
     {
+      "key": "openai-and-internrobotics-gpt-6-astra-internvla-a1-5-c-h-c",
+      "model": "GPT-6 Astra + InternVLA-A1.5 (C/H/C)",
+      "organization": "OpenAI and InternRobotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "openai-and-internrobotics-gpt-6-astra-internvla-a1-5-c-l",
+      "model": "GPT-6 Astra + InternVLA-A1.5 (C/L/–)",
+      "organization": "OpenAI and InternRobotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "openai-and-internrobotics-gpt-6-astra-internvla-a1-5-l-c",
+      "model": "GPT-6 Astra + InternVLA-A1.5 (–/L/C)",
+      "organization": "OpenAI and InternRobotics",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "openai-chatgpt-4o-latest",
       "model": "ChatGPT-4o Latest",
       "organization": "OpenAI",
@@ -9942,7 +10036,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 22
+        "model_reports": 24
       }
     },
     {
@@ -10008,7 +10102,18 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 219
+        "model_reports": 221
+      }
+    },
+    {
+      "key": "openai-gpt-6-astra-10-rsi-rounds",
+      "model": "GPT-6 Astra (10 RSI rounds)",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -12480,6 +12585,28 @@
       }
     },
     {
+      "key": "robbyant-lingbot-va",
+      "model": "LingBot-VA",
+      "organization": "Robbyant",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "robbyant-lingbot-vla2",
+      "model": "LingBot-VLA2",
+      "organization": "Robbyant",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "sakana-ai-sakana-namazu",
       "model": "Sakana Namazu",
       "organization": "Sakana AI",
@@ -12653,6 +12780,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "sii-research-0-low-level-policy",
+      "model": "τ0 (low-level policy)",
+      "organization": "SII Research",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -12842,6 +12980,17 @@
       ],
       "source_counts": {
         "model_reports": 4
+      }
+    },
+    {
+      "key": "tencent-hy-vla",
+      "model": "HY-VLA",
+      "organization": "Tencent",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -14029,6 +14178,17 @@
       }
     },
     {
+      "key": "xiaomi-xiaomi-robotics-1",
+      "model": "Xiaomi Robotics-1",
+      "organization": "Xiaomi",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "xingyu-miao-et-al-internw0-fine-tuned-on-roboclock",
       "model": "InternW0-Δ (fine-tuned on RoboClock)",
       "organization": "Xingyu Miao et al.",
@@ -14062,6 +14222,17 @@
       }
     },
     {
+      "key": "yicheng-liu-et-al-galaxea-g0-5",
+      "model": "Galaxea G0.5",
+      "organization": "Yicheng Liu et al.",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "yicheng-liu-et-al-galaxea-g0-5-robodojo-checkpoint",
       "model": "Galaxea G0.5 (RoboDojo checkpoint)",
       "organization": "Yicheng Liu et al.",
@@ -14070,6 +14241,17 @@
       ],
       "source_counts": {
         "model_reports": 4
+      }
+    },
+    {
+      "key": "yuran-wang-et-al-openwam-alpha",
+      "model": "OpenWAM-Alpha",
+      "organization": "Yuran Wang et al.",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {

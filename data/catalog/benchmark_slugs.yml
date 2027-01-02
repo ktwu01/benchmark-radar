@@ -5395,6 +5395,8 @@ benchmarks:
   model-reports:roboclock: roboclock
   model-reports:robodojo_sim: robodojo-sim
   model-reports:roborookie: roborookie
+  model-reports:robotagentbench: robotagentbench
+  model-reports:robotagentbench_open_ended: robotagentbench-open-ended
   model-reports:robust_kbench: robust-kbench
   model-reports:rogue: rogue
   model-reports:rsi_bench: rsi-bench

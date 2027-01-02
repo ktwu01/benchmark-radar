@@ -450,6 +450,28 @@ source_documents:
     published: '2026-12-01'
     retrieved_at: '2026-12-10'
 
+  # RobotAgentBench (#1945): the paper's Table 1 (18 entries) and the official
+  # leaderboard's data file at a fixed commit (22 entries: the paper's 18 plus
+  # Dream-1, Codex with GPT-6.2 Astra, Claude Code with Fable 5.2 and
+  # Antigravity CLI with Gemini 4 Carbon). The leaderboard file repeats the
+  # paper's 18 values unchanged.
+  - id: robotagentbench_paper_2610_34649v1
+    name: "RobotAgentBench: Towards Open-world Robot Autonomy (arXiv 2610.34649v1)"
+    publisher: RobotAgentBench authors
+    document_type: benchmark_leaderboard
+    url: https://arxiv.org/pdf/2610.34649v1
+    benchmarks: [robotagentbench, robotagentbench_open_ended]
+    published: 2026-10-26
+    retrieved_at: 2027-01-01
+  - id: robotagentbench_leaderboard_14eb98c
+    name: RobotAgentBench official leaderboard (data file at commit 14eb98c)
+    publisher: RobotAgentBench authors
+    document_type: benchmark_leaderboard
+    url: https://github.com/AetherLabsAI/RobotAgentBench/blob/14eb98c4f38df98a77f800c4262eef39b05a8abb/app.js#L224-L252
+    benchmarks: [robotagentbench, robotagentbench_open_ended]
+    published: 2026-11-19
+    retrieved_at: 2027-01-01
+
   # RIFT's paper (#1532), arXiv 2611.41314v2 (2026-12-02): Table 3 gives the
   # strict Code-Rebuilt Score of six coding agents in their native harnesses
   # and four single-image 3D methods, per simulator.
@@ -3364,6 +3386,39 @@ benchmarks:
       and persona-macro averages have separate protocols. Stage 1
       inference, Rule B process success and persona gaps are different
       metrics and cannot share this benchmark's one metric identity.
+
+  # Requested in #1945 by a co-author. Facts from arXiv 2610.34649v1 and its
+  # evaluation code. Average and Open-Ended are separate metrics, so the
+  # scenario-level score has its own id.
+  - id: robotagentbench
+    name: RobotAgentBench
+    aliases: ["RAB", "RobotAgentBench (RAB)", "RobotAgentBench: Towards Open-world Robot Autonomy"]
+    domain: robotics
+    url: https://arxiv.org/abs/2610.34649
+    released: 2026-10-26
+    caveat: >-
+      Household robot autonomy in Isaac Sim with an AgiBot G1: 50 home
+      layouts, 18 short and 8 long tasks and four open-ended scenarios. The
+      score here is Average, the mean of five task-level scores (manipulation,
+      task discovery, context reasoning, failure recovery, robustness) over 30
+      instances each, with partial credit for physical progress. Standalone
+      VLA and world-action policies and robot agents are scored on the same
+      tasks, but an agent's result depends on which component plans, executes
+      and verifies: compare only rows with the same planner/executor/verifier
+      configuration.
+  - id: robotagentbench_open_ended
+    name: RobotAgentBench Open-Ended
+    aliases: ["RAB Open-Ended", "RobotAgentBench open-ended scenarios"]
+    domain: robotics
+    url: https://arxiv.org/abs/2610.34649
+    released: 2026-10-26
+    caveat: >-
+      RobotAgentBench's scenario-level score: progress across four open-ended
+      household scenarios (preparing dinner, hosting guests, getting ready to
+      go out, tidying the house), where the robot must find the relevant
+      chores itself. An episode ends after 120 simulated seconds without new
+      progress. Reported separately from the task-level Average; compare only
+      rows with the same planner/executor/verifier configuration.
 
   # Requested in #1532 by RIFT's first author. Facts from the paper, arXiv
   # 2611.41314v2 (v1 submitted 2026-12-01), and the project page
