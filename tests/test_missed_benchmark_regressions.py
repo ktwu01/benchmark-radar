@@ -26,7 +26,13 @@ from benchmark_radar.cli import load_config
 from benchmark_radar.pipeline import run_pipeline
 from benchmark_radar.query import QueryPaths, QueryService
 from benchmark_radar.requested_repositories import load_requested_github_repositories
-from benchmark_radar.snapshots import write_snapshot
+from benchmark_radar.search_index import search_haystack
+from benchmark_radar.snapshots import (
+    dashboard_data,
+    dashboard_search_index,
+    load_snapshots,
+    write_snapshot,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 ORACLE = ROOT / "tests" / "fixtures" / "missed_benchmark_regressions.yml"
@@ -107,7 +113,7 @@ def repaired(tmp_path_factory):
             previous_snapshot={"discovery_state": {"github_requested_repositories": answered}},
         )
     write_snapshot(run, root / "data" / "snapshots")
-    return run, QueryService(_empty_catalog(root))
+    return run, QueryService(_empty_catalog(root)), root / "data" / "snapshots"
 
 
 def test_every_case_has_a_reviewed_decision():
@@ -133,7 +139,7 @@ def test_every_included_case_has_a_row_in_its_lane(case):
 
 @pytest.mark.parametrize("case", INCLUDED, ids=_ids(INCLUDED))
 def test_the_repair_keeps_the_real_date_and_is_not_a_release(repaired, case):
-    run, _ = repaired
+    run, _, _ = repaired
     [item] = [
         item
         for item in run.items
@@ -149,7 +155,7 @@ def test_the_repair_keeps_the_real_date_and_is_not_a_release(repaired, case):
 @pytest.mark.parametrize("case", INCLUDED, ids=_ids(INCLUDED))
 @pytest.mark.parametrize("query_field", ["name", "source_id"])
 def test_the_repaired_record_is_found_in_radar_search(repaired, case, query_field):
-    _, service = repaired
+    _, service, _ = repaired
     result = service.search(case[query_field], scope="radar", limit=10)
     matches = [
         row
@@ -162,8 +168,24 @@ def test_the_repaired_record_is_found_in_radar_search(repaired, case, query_fiel
 
 @pytest.mark.parametrize("case", INCLUDED, ids=_ids(INCLUDED))
 def test_the_all_scope_keeps_the_radar_label(repaired, case):
-    _, service = repaired
+    _, service, _ = repaired
     result = service.search(case["name"], scope="all", limit=10)
     [row] = [row for row in result["results"] if row.get("source_id") == case["source_id"]]
     assert row["kind"] == "radar"
     assert row["key"].startswith("radar:")
+
+
+@pytest.mark.parametrize("case", INCLUDED, ids=_ids(INCLUDED))
+def test_the_dashboard_search_text_holds_the_name_and_the_id(repaired, case):
+    # The All dates search indexes exactly this text, and
+    # tests/search_index_parity_harness.mjs holds both browser paths to it.
+    _, _, snapshots = repaired
+    dashboard = dashboard_data(load_snapshots(snapshots))
+    [row] = [
+        row
+        for row in dashboard_search_index(dashboard)["observations"]
+        if row.get("source") == case["source"] and row.get("source_id") == case["source_id"]
+    ]
+    text = search_haystack(row)
+    assert case["name"].lower() in text
+    assert case["source_id"].lower() in text

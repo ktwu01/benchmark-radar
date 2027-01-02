@@ -94,8 +94,15 @@ def _field(item: dict[str, Any], key: str) -> str:
 
 
 def search_haystack(item: dict[str, Any]) -> str:
-    """The text filteredObservations matches a query against."""
-    return f"{_field(item, 'title')} {_field(item, 'summary')} {_field(item, 'source')}".lower()
+    """The text filteredObservations matches a query against.
+
+    The source id comes last, so a reader can paste the arXiv id or GitHub
+    owner/name they reported and find the record (#533).
+    """
+    return (
+        f"{_field(item, 'title')} {_field(item, 'summary')} {_field(item, 'source')}"
+        f" {_field(item, 'source_id')}"
+    ).lower()
 
 
 def record_key(item: dict[str, Any]) -> str:
