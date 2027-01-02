@@ -1216,6 +1216,9 @@ axes:
   "model-reports:weavebench":
     {subject: professional, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
      basis: "WeaveBench (arXiv:2606.09426) tests long-horizon work across GUI, code and CLI interfaces."}
+  "model-reports:limbo":
+    {subject: general, skill: tool_use, modality: text, interaction: agentic, goal: reliability,
+     basis: "LIMBO E1, Sections 3–6 and Table 3. Agents recover from ambiguous tool failures. A ledger checks the final effects of their writes."}
 
 subject:
   # Harbor Hub publishes no labels. These subjects come from the entry's

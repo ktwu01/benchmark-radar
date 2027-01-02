@@ -1221,6 +1221,11 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: limbo
+    metric: exactly_once_success
+    direction: higher_is_better
+    unit: percent
+
 results:
   - benchmark_id: harvey_lab
     instrument: harvey_lab_mercor_1749
@@ -41828,3 +41833,113 @@ results:
     value: 42.1
     read_from: pdf_text
     measurement_kind: reported_self_score
+
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "GPT-6 Astra"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 79
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "GPT-6 Sol"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 77
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "GPT-5.6 Sol"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 75
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 72
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "Gemini 3.8 Flash"
+    organization: "Google"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 69
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "Grok 4.7"
+    organization: "xAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 71
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "MAI-Code-1.1-Flash"
+    organization: "Microsoft"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 63
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "GPT-5.4 mini"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 71
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes, partial
+      coverage (87% of the planned design)
+    model: "GPT-4.1"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 51
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run

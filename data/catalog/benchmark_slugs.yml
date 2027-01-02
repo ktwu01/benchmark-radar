@@ -5139,6 +5139,7 @@ benchmarks:
   model-reports:legal_research_bench: legal-research-bench
   model-reports:libero: libero
   model-reports:lifesci_diamond: lifesci-diamond
+  model-reports:limbo: limbo
   model-reports:lingoqa: lingoqa-2
   model-reports:linuxarena: linuxarena
   model-reports:livebench: livebench-2
