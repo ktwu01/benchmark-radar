@@ -5308,7 +5308,7 @@ function filteredObservations() {
   }
   const matchesQuery = (item) => (indexed
     ? Boolean(indexMatches?.has(item.search_row))
-    : `${item.title} ${item.summary} ${item.source}`.toLowerCase().includes(query));
+    : `${item.title} ${item.summary} ${item.source} ${item.source_id}`.toLowerCase().includes(query));
   const matches = observations.filter((item) => {
     return (
       (state.todayDate === "all" || (range
@@ -14664,7 +14664,7 @@ async function findSearchMatches(index, query) {
       await ensureSearchRows([...candidates], index);
       return new Set([...candidates].filter((row) => {
         const item = index.fullRows.get(row);
-        return `${item.title} ${item.summary} ${item.source}`.toLowerCase().includes(query);
+        return `${item.title} ${item.summary} ${item.source} ${item.source_id}`.toLowerCase().includes(query);
       }));
     }
   }
