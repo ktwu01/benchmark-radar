@@ -546,3 +546,38 @@ snapshots:
     columns:
       benchmark_id: benchmark_id
       benchmark_name: name
+  - id: huggingface_hub_stats_2026-12-29
+    source: Hugging Face Hub
+    source_url: https://huggingface.co/datasets/cfahlgren1/hub-stats/tree/6fb8ff20e2ebf3a96fc291f88c7e9b00de1d3c38
+    crawled_at: "2026-12-29T04:17:44Z"
+    description: >-
+      Hugging Face datasets their authors tagged as a benchmark or evaluation
+      set, from a screen of every public dataset on the Hub (#1849), following
+      BenchAtlas's method (https://otterllm.github.io/BenchAtlas/). The base
+      table is datasets.parquet of cfahlgren1/hub-stats at commit 6fb8ff20
+      (2026-12-27, Apache-2.0, 1,205,008 rows); the Hub API's datasets created
+      or changed since 2026-12-25, and every dataset with the benchmark:official,
+      benchmark:eval-yaml or benchmark tag, replace its rows by repository id.
+      After private, disabled and repeated ids, 1,210,048 datasets were
+      screened and 54,766 kept, each with the evidence that selected it
+      (scripts/export_huggingface_hub_stats.py; card text is read to screen
+      and never kept). A tag decides first. A name or card sign on a
+      repository whose name, tags or card mark one model's run, its outputs or
+      training data is kept as run_output (10,226) to inspect, not imported.
+      scripts/reshape_huggingface_hub_stats.py makes a record of each tagged
+      candidate (official, eval.yaml, benchmark or evaluation-set tag):
+      13,571, less 176 the huggingface_bench snapshot already holds. The other
+      candidates stay in the screen file with their evidence. Records are
+      keyed by Hub id, named by repo name, with no release date (the Hub
+      records repository creation only) and no paper link (arXiv tags name
+      every paper a card cites).
+    benchmark_file: leaderboard_snapshots/huggingface_hub_stats_datasets_2026-12-29.csv
+    benchmark_sha256: 5c9cb83563e627280dd768ff1d8c4cf0e3b41ea3a2ad28822452106b5bf10ab7
+    benchmark_count: 13395
+    score_series_policy: observed_only
+    benchmark_columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name
+    columns:
+      benchmark_id: benchmark_id
+      benchmark_name: name

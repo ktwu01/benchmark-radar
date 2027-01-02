@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -224,6 +225,7 @@ def load_benchmark_slugs(
 def resolve_benchmark_slugs(
     records: list[dict[str, Any]],
     persisted: dict[str, str],
+    reserved: Iterable[str] = (),
 ) -> dict[str, str]:
     """Return immutable slugs for ``records``, preserving every persisted mapping.
 
@@ -232,9 +234,14 @@ def resolve_benchmark_slugs(
     ``migration_sort_key`` and assigned in two passes so a ``-2`` collision
     suffix cannot steal another unassigned benchmark's natural base slug (such
     as ``arc-agi-2``).
+
+    ``reserved`` holds addresses a new record must not take either: the
+    pre-#1537 slugs that forward to another record. A live slug wins over such a
+    redirect, so handing one out would silently move a saved link to a
+    different record (``hle`` forwards to model-reports:hle, #1871).
     """
     assigned: dict[str, str] = {}
-    used: set[str] = set(persisted.values())
+    used: set[str] = set(persisted.values()) | set(reserved)
     unassigned: list[dict[str, Any]] = []
 
     for record in records:

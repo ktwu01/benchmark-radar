@@ -71,6 +71,7 @@ REQUIRED_CATALOG_SOURCES = frozenset(
         "harbor_hub",
         "evalscope",
         "huggingface_bench",
+        "huggingface_hub_stats",
         "llm_stats",
         "model_reports",
         "mteb",

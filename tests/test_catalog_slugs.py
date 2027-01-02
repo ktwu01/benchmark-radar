@@ -108,6 +108,13 @@ def test_retired_key_keeps_its_slug_reserved() -> None:
     assert resolved["source:newcomer"] == "omega-bench-2"
 
 
+def test_a_new_record_does_not_take_an_old_address_that_forwards_elsewhere() -> None:
+    """#1871: a live slug wins over a redirect, so it would move saved links."""
+    records = [{"key": "huggingface-hub-stats:cais/hle", "name": "hle", "artifacts": []}]
+    resolved = resolve_benchmark_slugs(records, {}, reserved=["hle"])
+    assert resolved["huggingface-hub-stats:cais/hle"] == "hle-2"
+
+
 def test_migration_ordering_prefers_paper_then_earliest_and_protects_natural_numbered_slugs() -> (
     None
 ):

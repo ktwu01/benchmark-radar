@@ -55,6 +55,7 @@ SOURCES = {
     "harbor_hub_2026-12-21": ("harbor_hub", "harbor-hub"),
     "evalscope_2026-12-21": ("evalscope", "evalscope"),
     "huggingface_bench_2026-12-26": ("huggingface_bench", "huggingface-bench"),
+    "huggingface_hub_stats_2026-12-29": ("huggingface_hub_stats", "huggingface-hub-stats"),
 }
 # Sources a scheduled refresh re-exports (#1661). Each refresh renames the
 # snapshot after its crawl date, `claire_radar_2026-12-20`, so these are found

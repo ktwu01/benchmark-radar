@@ -494,6 +494,7 @@ def main() -> None:
             [item for result in enriched_normalized for item in result["source_records"]]
             + opencompass["source_records"],
             persisted_slugs,
+            legacy_slugs.values(),
         )
         opencompass["source_records"] = attach_evidence(
             apply_benchmark_slugs(opencompass["source_records"], slug_map, legacy_slugs), [], []
