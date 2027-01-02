@@ -443,3 +443,30 @@ def test_the_committed_file_credits_the_amharic_space_to_its_creator():
             "https://huggingface.co/abdulkerim-nlp",
             "https://github.com/abdulkerim27",
         ]
+
+
+JDBILLIO = ("Hugging Face", "jdbillio/ai-document-review-benchmark")
+EDISCOVERY_REPORT = "https://ediscoverydecoder.com/benchmarks/ai-document-review/"
+
+
+def test_the_committed_file_links_the_document_review_dataset_to_its_report():
+    # #1960: Hugging Face's plain-text description keeps the card's "Read the
+    # benchmark and explore the full results" but drops its link. The author's
+    # link is shown on the record page; the description stays the source's own.
+    [sighting] = [
+        item
+        for item in json.loads(
+            (Path(__file__).parents[1] / "data/snapshots/2026-11-22.json").read_text(
+                encoding="utf-8"
+            )
+        )["evidence_items"]
+        if (item["source"], item["source_id"]) == JDBILLIO
+    ]
+    summary = sighting["summary"]
+    assert "Read the benchmark and explore the full results" in summary
+    apply_author_corrections(sighting)
+    assert [link["url"] for link in sighting["author_links"]] == [EDISCOVERY_REPORT]
+    assert sighting["summary"] == summary
+    assert not sighting.get("summary_corrected")
+    page = page_html("hugging-face/jdbillio/ai-document-review-benchmark", sighting)
+    assert f'href="{EDISCOVERY_REPORT}"' in page

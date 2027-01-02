@@ -322,3 +322,15 @@ records:
       shortcut learning, and uncertainty-aware abstention using BiomedCLIP and
       DenseNet-121, supported by repeated-seed experiments and reproducible
       evaluation pipelines.
+  # Hugging Face's description flattens the dataset card to plain text, so the
+  # card's "Read the benchmark and explore the full results" link to eDiscovery
+  # Decoder's live report, which the card's citation section points readers to,
+  # reached the record as words with no link. Its author asked for the link in
+  # the issue.
+  - source: Hugging Face
+    source_id: jdbillio/ai-document-review-benchmark
+    requested_by: "The dataset's author (GitHub user jdbillio-del, Hugging Face user jdbillio), in the issue"
+    issue: 1960
+    links:
+      - label: "Read the benchmark and explore the full results (eDiscovery Decoder)"
+        url: https://ediscoverydecoder.com/benchmarks/ai-document-review/
