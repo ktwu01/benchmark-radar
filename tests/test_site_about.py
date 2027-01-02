@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from benchmark_radar.feed import SITE_URL
+from benchmark_radar.media import MEDIA_COVERAGE, MEDIA_PUBLIC_VIEWS
 from benchmark_radar.site_about import ALIAS_PATHS, write_about
 
 DASHBOARD = Path("site/index.html")
@@ -98,6 +99,8 @@ def test_media_names_the_contact_for_press(media: str):
     lede = re.search(r'<p class="blog-lede">.*?</p>', media, re.S).group(0)
     assert 'href="mailto:k@benchmark-radar.org"' in lede
     assert "media inquiries" in lede
+    assert MEDIA_PUBLIC_VIEWS in lede
+    assert str(len(MEDIA_COVERAGE)) in lede
     assert f'<link rel="canonical" href="{SITE_URL}/media/">' in media
     assert media.count("<h1>") == 1
     active = re.findall(r'<a class="nav-active"[^>]*href="([^"]+)"', media)
@@ -118,7 +121,7 @@ def test_about_links_out_to_the_project_and_the_build_log(about: str):
 
 def test_about_links_into_the_catalog(about: str):
     """An About page that is a dead end wastes the only prose page on the site."""
-    for path in ("/benchmarks/", "/leaderboard/", "/blog/", "/cite/", "/media/"):
+    for path in ("/benchmarks/", "/leaderboard/", "/blog/", "/publications/", "/media/"):
         assert f'href="{path}"' in about
 
 

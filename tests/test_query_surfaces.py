@@ -2086,13 +2086,8 @@ def test_cli_ends_human_output_with_citation_reminder(tmp_path: Path, capsys) ->
 
     assert exit_code == 0
     assert "please cite it" in output
-    assert (
-        "Wu, K., Zhang, W., Zhou, J., Han, P., Bao, Q., Shang, E., Wang, J., Wang, J., Xu, W., "
-        "Lu, S., Li, Y., Mizrahi Celekli, R., Ravshanov, L., Bian, Y., Han, X., & Shi, L. (2026). "
-        "Benchmark Radar: A living database and search engine for AI benchmarks and evaluation. "
-        "arXiv:2609.11115. https://arxiv.org/abs/2609.11115"
-    ) in output
-    assert "https://benchmark-radar.org/cite/" in output
+    assert apa_citation() in output
+    assert "https://benchmark-radar.org/publications/" in output
 
 
 def test_search_payload_carries_the_paper_for_stdout_only_agents(tmp_path: Path) -> None:

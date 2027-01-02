@@ -44,7 +44,7 @@ def test_every_standalone_page_carries_the_masthead_footer_and_cite_link(pages, 
     assert '<nav class="view-nav"' in page
     assert "<footer>" in page
     footer = re.search(r"<footer>.*?</footer>", page, re.S).group(0)
-    assert 'href="/cite/"' in footer
+    assert 'href="/publications/"' in footer
     assert page.count("<h1>") == 1
 
 

@@ -545,7 +545,9 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
     shard_dir = tmp_path / "shards"
     shard_dir.mkdir()
     for slug in ("alpha-bench", "zeta-bench"):
-        (shard_dir / f"{slug}.json").write_text("{}", encoding="utf-8")
+        # A description makes the page indexable, so it is listed (#1910).
+        shard = {"record": {"description": {"en": f"{slug} tasks."}}}
+        (shard_dir / f"{slug}.json").write_text(json.dumps(shard), encoding="utf-8")
 
     data_output.parent.mkdir(parents=True, exist_ok=True)
     (data_output.parent / "benchmark-index.json").write_text(
@@ -575,17 +577,18 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
         "trends",
         "explore",
         "cli",
-        "cite",
         "rubric",
+        "publications",
         "about",
         "media",
         "faq",
+        "start",
     ):
         assert (tmp_path / "site" / slug / "index.html").exists()
     # The alias paths ship beside /about/ but stay out of the sitemap: they
-    # immediately become /cite/, and a crawler asked to index both gets two
-    # URLs for one page.
-    for alias in ("publications", "publication"):
+    # immediately become /publications/, and a crawler asked to index both gets
+    # two URLs for one page.
+    for alias in ("cite", "publication"):
         assert (tmp_path / "site" / alias / "index.html").exists()
     root = ET.parse(sitemap_output).getroot()
     urls = [node.text for node in root.findall("sm:url/sm:loc", ns)]
@@ -595,7 +598,6 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
         f"{SITE_URL}/leaderboard/",
         f"{SITE_URL}/explore/",
         f"{SITE_URL}/cli/",
-        f"{SITE_URL}/cite/",
         f"{SITE_URL}/rubric/",
         f"{SITE_URL}/benchmarks/",
         f"{SITE_URL}/benchmarks/alpha-bench/",
@@ -606,7 +608,9 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
         f"{SITE_URL}/about/",
         f"{SITE_URL}/media/",
         f"{SITE_URL}/faq/",
+        f"{SITE_URL}/start/",
         f"{SITE_URL}/guides/swe/",
+        f"{SITE_URL}/publications/",
         f"{SITE_URL}/talks/",
         f"{SITE_URL}/bfe/",
         f"{SITE_URL}/fusion/",
@@ -617,11 +621,11 @@ def test_rebuild_writes_the_sitemap_at_the_site_root(tmp_path, site_shell):
     assert (tmp_path / "site" / "levels" / "index.html").exists()
     assert (tmp_path / "site" / "fusion" / "index.html").exists()
     lastmods = [node.text for node in root.findall("sm:url/sm:lastmod", ns)]
-    # The two shards carry no dated evidence, /talks/ changes only when a
-    # talk is added, /guides/swe/ is curated by hand, /bfe/ reads the
-    # frozen v0.18.0 census, and /fusion/ summarizes audited public snapshots,
+    # The two shards carry no dated evidence, /publications/ and /talks/ change
+    # only when an entry is added, /guides/swe/ is curated by hand, /bfe/ reads
+    # the frozen v0.18.0 census, and /fusion/ summarizes audited public snapshots,
     # so those pages claim no lastmod rather than borrowing today's snapshot date.
-    assert lastmods == ["2026-07-27"] * (len(urls) - 6)
+    assert lastmods == ["2026-07-27"] * (len(urls) - 7)
 
 
 def test_rescore_applies_a_new_category_to_older_snapshots(tmp_path):

@@ -108,6 +108,22 @@ state.librarySort = "stars";
 assert.deepEqual(lib.libraryRows().map((row) => row.slug), ["b", "a", "c"]);
 state.librarySort = "stars30";
 assert.deepEqual(lib.libraryRows().map((row) => row.slug), ["a", "b", "c"]);
+// Citation sort (#540): counted papers first, zero is a count, unknown after.
+const cited = (row, count) => ({ ...row, paper_citations: count });
+state.benchmarkIndex = [
+  record("u", "Unknown", null, null),
+  cited(record("z", "Zero", null, null), 0),
+  cited(record("m", "Many", null, null), 120),
+  cited(record("f", "Few", null, null), 3),
+];
+state.librarySort = "cited";
+assert.deepEqual(lib.libraryRows().map((row) => row.slug), ["m", "f", "z", "u"]);
+state.benchmarkIndex = [
+  withStars(record("a", "Alpha", "2026-01-02", ["math"]), 10, 1),
+  withStars(record("b", "Beta", "2026-03-04", ["science"]), 50, null),
+  record("c", "Gamma", null, null),
+];
+state.librarySort = "stars30";
 
 // Followed directions narrow the list to records filed under any of them.
 lib.setLibraryFollowed("science", true);
@@ -143,7 +159,7 @@ console.log("Library filters, sorts, saved list and followed directions passed."
     element: el, t: (text, values = {}) => text.replace("{date}", values.date), formatDate: (value) => value, recordSourceLabel: (row) => row.source,
     libraryArtifactLinks: () => [], metricLabel: (count, one, many) => `${count} ${count === 1 ? one : many}`,
   };
-  const rowNames = ["signedCount", "formatEvidenceCount", "benchmarkEvidenceBadges", "librarySignalFact", "libraryRow"];
+  const rowNames = ["signedCount", "formatEvidenceCount", "benchmarkEvidenceBadges", "librarySignalFact", "libraryCitationFact", "libraryRow"];
   const { libraryRow, librarySignalFact } = new Function("state", ...Object.keys(helpers), `${rowNames.map(fn).join("\n")}\nreturn { libraryRow, librarySignalFact };`)(
     state, ...Object.values(helpers),
   );
@@ -173,3 +189,20 @@ console.log("Library filters, sorts, saved list and followed directions passed."
 assert.equal(lib.signedCount(5), "+5");
 assert.equal(lib.signedCount(-5), "-5");
 assert.equal(lib.signedCount(0), "0");
+
+// A simulator and a physical run in the same paper need not share a camera.
+state.benchmarkIndex = [
+  { name: "Dual", evaluation_profiles: [
+    { environment: ["simulator"], viewpoint: ["exocentric"] },
+    { environment: ["physical_robot"], viewpoint: ["egocentric", "exocentric"] },
+  ] },
+  { name: "Unreviewed" },
+];
+state.libraryQuery = "dual";
+state.evaluationFilters = { environment: "simulator", viewpoint: "egocentric" };
+assert.deepEqual(lib.libraryMatches(), []);
+state.evaluationFilters = { environment: "physical_robot", viewpoint: "egocentric" };
+assert.equal(lib.libraryMatches().length, 1);
+state.libraryQuery = "";
+state.evaluationFilters = {};
+assert.equal(lib.libraryMatches().length, 2);

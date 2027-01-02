@@ -1,5 +1,10 @@
 :root {
   color-scheme: light;
+  /* A strong ease-out for UI feedback, from emil-design-eng (#422): the
+     built-in curves are too weak for a press to read as immediate. Every
+     transition on the site uses it, since each one answers something the
+     reader did (hover, open, press). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --panel: #ffffff;
   --canvas: #f4f6f7;
   --ink: #172026;
@@ -425,16 +430,36 @@ th {
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-decoration: none;
-  transition: border-color 60ms ease, background 60ms ease, color 60ms ease,
-    transform 60ms ease;
+  transition:
+    border-color 60ms var(--ease-out),
+    background 60ms var(--ease-out),
+    color 60ms var(--ease-out),
+    transform 60ms var(--ease-out);
 }
 
-.repo-badge:hover,
 .repo-badge:focus-visible {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--panel);
   transform: translateY(-1px);
+}
+
+/* Touch screens fire a hover on tap and keep it until the next tap
+   elsewhere, so the lifted dark badge and its label stuck on after the
+   language button was tapped. Only a real pointer gets the hover (#422). */
+@media (hover: hover) and (pointer: fine) {
+  .repo-badge:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--panel);
+    transform: translateY(-1px);
+  }
+
+  .repo-badge:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    visibility: visible;
+  }
 }
 
 /* Utility labels should appear with the interaction, not after the browser's
@@ -459,12 +484,11 @@ th {
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -0.2rem);
-  transition: opacity 60ms ease, transform 60ms ease;
+  transition: opacity 60ms var(--ease-out), transform 60ms var(--ease-out);
   visibility: hidden;
   white-space: nowrap;
 }
 
-.repo-badge:hover::after,
 .repo-badge:focus-visible::after {
   opacity: 1;
   transform: translate(-50%, 0);
@@ -483,9 +507,14 @@ th {
   transform: translate(0, -0.2rem);
 }
 
-.masthead-end > .repo-badge:last-child:hover::after,
 .masthead-end > .repo-badge:last-child:focus-visible::after {
   transform: translate(0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .masthead-end > .repo-badge:last-child:hover::after {
+    transform: translate(0, 0);
+  }
 }
 
 /* The language control is a <button>, not an <a>, because it
@@ -597,7 +626,7 @@ button.repo-badge svg {
   letter-spacing: 0.05em;
   text-align: center;
   text-decoration: none;
-  transition: background 140ms ease, color 140ms ease;
+  transition: background 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 
 .view-nav :is(button, a):not(.nav-active):hover {
@@ -617,16 +646,6 @@ button.repo-badge svg {
 }
 
 #cli-nav:not(.nav-active):hover {
-  background: var(--panel);
-}
-
-/* Cite is the same kind of dialog-opener as CLI: a real page path that still
-   opens the familiar panel, so it gets the same inactive-blue treatment. */
-#cite-nav:not(.nav-active) {
-  color: var(--blue-deep);
-}
-
-#cite-nav:not(.nav-active):hover {
   background: var(--panel);
 }
 
@@ -723,8 +742,156 @@ h1 {
   letter-spacing: -0.015em;
 }
 
+/* The homepage tiles (#438): four counts, each a link to the view it comes
+   from. One compact row, so the first result stays on the first screen. */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-stat[hidden] {
+  display: none;
+}
+
+.home-stat:hover,
+.home-stat:focus-visible {
+  border-color: var(--muted);
+}
+
+.home-stat-value {
+  font-size: 1.6rem;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stat-label {
+  font-size: 0.9rem;
+}
+
+.home-stat-detail {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* The section jump bar (#438) shows only where the sidebar stacks under the
+   results; on a wide screen the sidebar is already beside them. One scrolling
+   row, so it never grows past a line on a phone. */
+/* A first visit's pointer to Getting started (#498): one quiet line. */
+.start-hint:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.start-hint a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.start-hint-dismiss {
+  /* Touch target (design.md, "Controls and theme"). */
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.start-hint-dismiss:hover,
+.start-hint-dismiss:focus-visible {
+  color: var(--ink);
+}
+
+.home-jump {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .home-jump:not([hidden]) {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .home-jump a {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    /* Touch targets (design.md, "Controls and theme"). */
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .home-jump a[hidden] {
+    display: none;
+  }
+
+  /* Arrive below the sticky masthead, not under it. */
+  #today-briefing-pane > [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  .home-jump a:hover,
+  .home-jump a:focus-visible {
+    border-color: var(--muted);
+  }
+}
+
+@media (max-width: 560px) {
+  .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .home-stat {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .home-stat-value {
+    font-size: 1.25rem;
+  }
+}
+
 #today-view {
   padding-top: clamp(0.75rem, 1vw, 1.25rem);
+}
+
+.official-site-subhead {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
 }
 
 .today-toolbar {
@@ -836,7 +1003,7 @@ select:focus-visible {
   width: 1px;
   transform: translateX(-50%);
   background: var(--line);
-  transition: background-color 120ms ease, width 120ms ease;
+  transition: background-color 120ms var(--ease-out), width 120ms var(--ease-out);
 }
 
 .content-grid-divider-grip {
@@ -849,7 +1016,7 @@ select:focus-visible {
   margin-top: 2.5rem;
   border-radius: 999px;
   background: var(--edge);
-  transition: background-color 120ms ease, transform 120ms ease;
+  transition: background-color 120ms var(--ease-out), transform 120ms var(--ease-out);
 }
 
 .content-grid-divider:hover::before,
@@ -858,10 +1025,16 @@ select:focus-visible {
   background: var(--blue);
 }
 
-.content-grid-divider:hover .content-grid-divider-grip,
 .content-grid-divider:focus-visible .content-grid-divider-grip {
   background: var(--blue);
   transform: scaleX(1.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .content-grid-divider:hover .content-grid-divider-grip {
+    background: var(--blue);
+    transform: scaleX(1.25);
+  }
 }
 
 .content-grid-divider[data-dragging="true"]::before {
@@ -1337,7 +1510,7 @@ a.answer-source-count,
   font-size: 2.7rem;
   line-height: 1;
   line-height: 1;
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .answer-disclosure[open] > .answer-disclosure-summary::before {
@@ -1372,7 +1545,7 @@ a.answer-source-count,
   padding: 1.25rem 0;
   cursor: pointer;
   list-style: none;
-  transition: background 140ms ease;
+  transition: background 140ms var(--ease-out);
 }
 
 /* Model card rows carry no rank number, so they have three children where a
@@ -1402,9 +1575,9 @@ a.answer-source-count,
   font-size: 1.35rem;
   line-height: 1;
   transition:
-    transform 140ms ease,
-    border-color 140ms ease,
-    background 140ms ease;
+    transform 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    background 140ms var(--ease-out);
 }
 
 .record-summary::-webkit-details-marker {
@@ -2149,7 +2322,7 @@ a.answer-source-count,
   min-width: 64px;
   border: 0;
   background: transparent;
-  transition: opacity 180ms ease;
+  transition: opacity 180ms var(--ease-out);
 }
 
 .series-bars {
@@ -2164,7 +2337,7 @@ a.answer-source-count,
 .attention-volume,
 .bar-segment {
   width: min(10px, 13%);
-  transition: filter 180ms ease;
+  transition: filter 180ms var(--ease-out);
 }
 
 .bar-segment {
@@ -2663,7 +2836,7 @@ td a {
   display: inline-block;
   color: var(--blue-deep);
   font-family: var(--utility);
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .map-insight-card li.insight-row-expandable summary:hover span,
@@ -2777,7 +2950,7 @@ td a {
   font-family: var(--utility);
   font-size: 3rem;
   line-height: 1;
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .evidence-stat[open] > .evidence-stat-summary::after {
@@ -2846,7 +3019,7 @@ td a {
   font-family: var(--utility);
   font-size: 2.7rem;
   line-height: 1;
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .insight-nested[open] > .insight-nested-summary::after {
@@ -2886,7 +3059,7 @@ td a {
   align-self: center;
   color: var(--blue-deep);
   font-family: var(--utility);
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .evidence-thesis-disclosure[open] > summary::after {
@@ -2964,7 +3137,7 @@ td a {
   align-items: center;
   padding: 0.55rem 0.85rem;
   border-bottom: 1px solid var(--line);
-  transition: background 140ms ease;
+  transition: background 140ms var(--ease-out);
 }
 
 .leaderboard-top-row:hover,
@@ -3239,7 +3412,7 @@ td a {
    knowing anything about the CSS. */
 .score-chart-enter .score-point {
   opacity: 0;
-  animation: score-point-reveal 360ms ease-out forwards;
+  animation: score-point-reveal 360ms var(--ease-out) forwards;
   animation-delay: var(--reveal-delay, 0ms);
 }
 
@@ -3470,7 +3643,7 @@ td a {
   fill: var(--panel);
   stroke: var(--blue);
   stroke-width: 2;
-  transition: r 120ms ease;
+  transition: r 120ms var(--ease-out);
 }
 
 .score-point-glyph {
@@ -4133,7 +4306,7 @@ dialog {
   box-shadow: 0 25px 90px rgb(15 29 35 / 35%);
 }
 
-/* The generated /cli/, /cite/ and /rubric/ documents ship their familiar
+/* The generated /cli/ and /rubric/ documents ship their familiar
    dialog already open, so their useful content is visible before app.js runs.
    A non-modal <dialog open> otherwise keeps its document position near the
    footer; pin the seeded first paint inside the viewport. The router promotes
@@ -4177,7 +4350,7 @@ dialog::backdrop {
   line-height: 1.2;
 }
 
-/* On /cli/, /cite/ and /rubric/ the open sheet's title is the page's h1
+/* On /cli/ and /rubric/ the open sheet's title is the page's h1
    (issue #945). This restates the h2 values the global h1 rule changes, at the
    same specificity as a bare h1, so the tag never changes how it looks. */
 h1:where(.detail-title) {
@@ -4296,60 +4469,13 @@ h1:where(.detail-title) {
   word-break: break-all;
 }
 
-/* Shared by the citation panel at /cite/ and the CLI panel at /cli/: blocks of
+/* Used by the CLI panel at /cli/: blocks of
    text a reader came to copy, stacked in one column so each one's label is
    readable before a character of the block itself is. */
 .copy-blocks {
   display: grid;
   gap: 1.5rem;
   margin: 1.5rem 0;
-}
-
-/* The source credit closes the citation card, so it is deliberately quiet: a
-   footnote under the formats a reader came for, not a section competing with
-   them. LLM Stats asks for credit visible to readers with a link back, and a
-   line nobody can find would not honor that, so it stays legible while staying
-   small. */
-.cite-credit {
-  margin: 1.6rem 0 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
-.cite-credit a {
-  color: inherit;
-  text-decoration: underline;
-}
-
-.cite-media {
-  margin-top: 1.6rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
-}
-
-.cite-media-title {
-  margin: 0 0 0.7rem;
-  font-size: 0.95rem;
-}
-
-.cite-media-list {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-
-.cite-media-list a {
-  color: var(--ink);
-}
-
-.cite-media-note {
-  color: var(--muted);
-  font-size: 0.78rem;
 }
 
 .copy-label {
@@ -4634,7 +4760,8 @@ footer {
   color: var(--muted);
 }
 
-.copyright {
+.copyright,
+.official-domain-note {
   margin: 0;
   font-size: 0.72rem;
 }
@@ -4721,8 +4848,8 @@ footer {
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows 0.3s ease,
-    opacity 0.2s ease,
+    grid-template-rows 0.3s var(--ease-out),
+    opacity 0.2s var(--ease-out),
     visibility 0s linear 0.3s;
 }
 
@@ -4731,8 +4858,8 @@ footer {
   opacity: 1;
   visibility: visible;
   transition:
-    grid-template-rows 0.3s ease,
-    opacity 0.25s ease 0.05s,
+    grid-template-rows 0.3s var(--ease-out),
+    opacity 0.25s var(--ease-out) 0.05s,
     visibility 0s;
 }
 
@@ -5533,7 +5660,7 @@ footer {
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease;
+  transition: border-color 140ms var(--ease-out), background 140ms var(--ease-out);
 }
 
 .benchmark-result:hover,
@@ -6830,6 +6957,34 @@ a.library-saved-toggle:not([hidden]) {
   margin: 0 0 0 auto;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+#evaluation-filter {
+  margin-bottom: 1rem;
+}
+
+#evaluation-filter summary {
+  cursor: pointer;
+  padding-block: 0.75rem;
+  font-weight: 600;
+}
+
+#evaluation-filter > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+#evaluation-filter label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+#evaluation-filter select {
+  width: 100%;
 }
 
 .library-layout {
@@ -8148,7 +8303,7 @@ a.radar-source::after {
   #leaderboard-list, #latest-releases-list, #benchmark-search-results, #map-canvas, #trend-chart, #trend-table,
   #direction-trends-table) {
   opacity: 0.45;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s var(--ease-out);
 }
 
 /* An emptied list (the homepage search clears it before the archive arrives)
@@ -8174,11 +8329,16 @@ a.radar-source::after {
   to { transform: translateX(250%); }
 }
 
+/* Slowed rather than stopped, so a reader who asked for less motion can still
+   see the page is loading. !important is needed to win over the site-wide
+   reduced-motion rule, which cuts every animation to one 0.01ms run and would
+   freeze these in place. */
 @media (prefers-reduced-motion: reduce) {
   .data-loading-spinner,
   .data-loading-bar,
   .view[aria-busy="true"] :empty {
-    animation-duration: 3s;
+    animation-duration: 3s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
@@ -8292,4 +8452,17 @@ dialog.share-queue[open] {
   margin-top: var(--space-2, 0.5rem);
   font-family: var(--utility, monospace);
   font-size: 0.75rem;
+}
+
+/* Press feedback (#422, emil-design-eng's button recipe): a pressable
+   element shrinks slightly while held, so a tap visibly lands. `scale` is
+   the standalone property, so it adds to a button's own `transform` rather
+   than replacing it. `:where()` keeps the transition at zero specificity: a
+   button with its own `transition` keeps it and presses without easing. */
+:where(button) {
+  transition: scale 160ms var(--ease-out);
+}
+
+button:not(:disabled, [aria-disabled="true"]):active {
+  scale: 0.97;
 }

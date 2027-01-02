@@ -32,7 +32,7 @@ const lib = new Function(
   "setLibrarySaved", "renderLibrary", "selectFrontier", "setView", "renderSaturation",
   "foldName", "latestMatchingModel", "benchmarkDateLabel", "matchesScoreCutoff", "openSaturation",
   "benchmarkEvidenceBadges", "catalogDocumentBoard", "renderAdoptionFrontier", "renderBenchmarkSearch",
-  "writeUrl",
+  "writeUrl", "libraryCitationFact",
   `let libraryStarPrompt = null;\n${names.map(fn).join("\n")}\nreturn {${names.join(",")}};`,
 )(
   element, (key) => key, () => "Source", () => "Source", () => [], () => null,
@@ -41,6 +41,8 @@ const lib = new Function(
   (value) => String(value || "").toLowerCase(), () => null, () => "Released", () => true, () => {},
   // Evidence badges (#1545) are their own feature; rows here carry none.
   () => null, () => {}, () => {}, () => {}, () => {},
+  // So is the citation fact (#540), tested in library_harness.mjs.
+  () => null,
 );
 
 const records = JSON.parse(process.argv[2]);

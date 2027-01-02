@@ -75,6 +75,16 @@ const evidence = [
   // A template literal prints a null title as "null"; the index must too.
   row("2026-09-02", "null-title", { title: null, summary: "Untitled needle record" }),
 ];
+// A reader pastes the id they reported (#533): neither title nor summary
+// carries it, so only the source id can match.
+const reported = [
+  row("2026-09-01", "2608.23564", {
+    source: "arXiv",
+    title: "SWE Refactor Bench",
+    summary: "Whole-repository stack migrations for coding agents",
+  }),
+  row("2026-09-01", "aiming-lab/RSI-Exam", { title: "RSI-Exam", summary: "Recursive self-improvement tasks" }),
+];
 const attention = [{
   ...row("2026-09-06", "attention", {
     observation_kind: "attention",
@@ -123,7 +133,7 @@ const dashboard = {
   generated_at: "build-1",
   latest_date: "2026-09-06",
   days: [
-    day("2026-09-01", evidence.slice(0, 1)),
+    day("2026-09-01", [...evidence.slice(0, 1), ...reported]),
     day("2026-09-02", [...evidence.slice(1, 2), tieEarly, evidence[5]]),
     day("2026-09-03", evidence.slice(2, 3)),
     day("2026-09-04", [evidence[3], ...sameDay]),
@@ -232,6 +242,11 @@ const cases = [
   { q: "多模态", todayDate: "all" },
   { q: "i̇stanbul", todayDate: "all" },
   { q: "github", todayDate: "all" },
+  // Stable source ids, in full and in part (#533).
+  { q: "2608.23564", todayDate: "all" },
+  { q: "23564", todayDate: "all" },
+  { q: "aiming-lab/rsi-exam", todayDate: "all" },
+  { q: "SWE Refactor Bench", todayDate: "all" },
 ];
 
 // The archive path itself still finds what the cases above expect.
@@ -244,6 +259,11 @@ assert.deepEqual(archiveResults({ q: "needle", todayDate: "all" }), [
 ]);
 assert.deepEqual(archiveResults({ q: "σοφια", todayDate: "all" }), ["evidence:unicode"]);
 assert.deepEqual(archiveResults({ q: "🚀", todayDate: "all" }), ["evidence:unicode"]);
+// A source id finds its record, the same one its name finds (#533). Parity alone
+// would pass if both paths missed it.
+assert.deepEqual(archiveResults({ q: "2608.23564", todayDate: "all" }), ["evidence:2608.23564"]);
+assert.deepEqual(archiveResults({ q: "SWE Refactor Bench", todayDate: "all" }), ["evidence:2608.23564"]);
+assert.deepEqual(archiveResults({ q: "aiming-lab/RSI-Exam", todayDate: "all" }), ["evidence:aiming-lab/RSI-Exam"]);
 
 if (indexDir) {
   for (const filters of cases) {

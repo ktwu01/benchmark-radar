@@ -122,58 +122,24 @@ def test_priority_score_is_reachably_explained():
 def test_citation_formats_are_one_click_away_behind_a_short_link():
     html = Path("site/index.html").read_text(encoding="utf-8")
     script = Path("site/assets/app.js").read_text(encoding="utf-8")
-    styles = Path("site/assets/styles.css").read_text(encoding="utf-8")
     cff = Path("CITATION.cff").read_text(encoding="utf-8")
 
-    # Same pop-out treatment as the rubric, with a first-class path short enough
-    # to paste into a paper or a message.
-    assert 'id="cite-dialog"' in html
-    assert 'id="cite-content"' in html
-    assert 'href="/cite/"' in html
-    assert 'aria-controls="cite-dialog"' in html
-    assert 'state.cite = pathUtility === "cite"' in script
-    assert 'canonical: "/cite/"' in script
-    assert "function openCite(" in script
+    # Publications is a standalone showcase page like /talks/, not a floating dialog.
+    assert 'id="cite-dialog"' not in html
+    assert 'href="/publications/"' in html
+    assert "function openCite(" not in script
+    assert 'window.location.replace("/publications/")' in script
 
-    # Three formats, each copied by clicking the citation itself.
-    assert 'copyBlock("APA", CITE_APA, "Click to copy", false, true)' in script
-    assert 'copyBlock("BibTeX", CITE_BIBTEX, "Click to copy", false, true)' in script
-    assert 'copyBlock("Citation file (.cff)", CITE_CFF_URL, "Click to copy link")' in script
-    assert "navigator.clipboard.writeText(value)" in script
-    assert ".copy-target {" in styles
-
-    # The card draws no data, so a build whose payload never arrives must still
-    # open it and must still close it on Back: both sides of that sit above the
-    # early return in onPopState.
-    pop_state = script.split("async function onPopState() {", 1)[1]
-    cite_sync = pop_state.index('const citeDialog = byId("cite-dialog");')
-    assert cite_sync < pop_state.index("if (!state.data) return;")
-
-    # Opening from the footer pushes an entry carrying its background view.
-    # Closing consumes it, while a directly-opened /cite/ replaces to `/` and
-    # never sends the reader back to an external referrer.
-    assert "citeOwnsHistoryEntry = updateUrl;" in script
-    assert 'finishUtilityClose("cite", owned);' in script
-    assert "benchmarkRadarUtility" in script
-
-    # The rendered citations must agree with the file they claim to mirror, or
-    # the site would hand out a citation the repository does not make.
+    # Highwire metadata on the homepage agrees with CITATION.cff.
     for fragment in (
         "https://arxiv.org/abs/2609.11115",
         "Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation",
     ):
         assert fragment in cff
-        assert fragment in script
+        assert fragment in html
     authors = yaml.safe_load(cff)["preferred-citation"]["authors"]
     assert re.findall(r'<meta name="citation_author" content="([^"]+)">', html) == [
         f"{author['family-names']}, {author['given-names']}" for author in authors
-    ]
-    apa = script.split("const CITE_APA =", 1)[1].split("(2026)", 1)[0]
-    for author in authors:
-        assert f"{author['family-names']}, {author['given-names'][0]}." in apa
-    bibtex = re.search(r"author=\{(.*)\},", script).group(1)
-    assert bibtex.replace("{", "").replace("}", "").split(" and ") == [
-        f"{author['given-names']} {author['family-names']}" for author in authors
     ]
 
 
@@ -220,13 +186,7 @@ def test_offline_cli_route_is_in_the_view_bar_behind_a_short_link():
     # The colour carries that distinction on its own. No nav entry appends an
     # information mark: the row is read at a glance, and a mark on a label as
     # long as Publications costs more width than it explains (issue #593).
-    assert (
-        "::after"
-        not in styles.split("/* CLI has a real page path", 1)[1].split(
-            "/* Cite is the same kind", 1
-        )[0]
-    )
-    assert "#cite-nav::after" not in styles
+    assert "::after" not in styles.split("/* CLI has a real page path", 1)[1].split("main {", 1)[0]
 
     # The card is the README's setup route, not a second one written for the
     # site: the prompt it hands out has to be the prompt the README publishes.
@@ -251,15 +211,14 @@ def test_only_one_sheet_is_open_at_a_time():
     # so every opener has to close the others first or the previous sheet waits
     # underneath and reappears when the new one is dismissed.
     assert "function closeOtherSheets(" in script
-    for keep in ("rubric-dialog", "contact-dialog", "cite-dialog", "cli-dialog"):
+    for keep in ("rubric-dialog", "contact-dialog", "cli-dialog"):
         assert f'closeOtherSheets("{keep}");' in script
     guard = script.split("function closeOtherSheets(", 1)[1].split("\n}", 1)[0]
-    for dialog in ("rubric-dialog", "contact-dialog", "cite-dialog", "cli-dialog"):
+    for dialog in ("rubric-dialog", "contact-dialog", "cli-dialog"):
         assert dialog in guard
     # Dropped before closing, so the sheet being replaced does not step history
     # back through the entry the reader arrived on.
     assert guard.index("rubricOwnsHistoryEntry = false;") < guard.index("other.close();")
-    assert guard.index("citeOwnsHistoryEntry = false;") < guard.index("other.close();")
     assert guard.index("cliOwnsHistoryEntry = false;") < guard.index("other.close();")
 
 
@@ -556,6 +515,7 @@ def test_clean_route_model_migrates_legacy_urls_and_preserves_utility_background
             # readUrl and writeUrl resolve the leaderboard mode and window
             # (issue #530) through these.
             section("const LATEST_WINDOWS =", "function latestReleasesWindowKey("),
+            section("const EVALUATION_FIELDS =", "function renderEvaluationFilters("),
             section("function readUrl()", "// `push` adds a history entry"),
             section("function writeUrl(", "// A pushed entry changes the URL"),
             section("function cliSearchUrl(", "function renderSearchScopeBanner("),
@@ -659,10 +619,6 @@ results.directCliUrl = window.location.pathname + window.location.search;
 install("/cli/");
 readUrl();
 results.plainCliQuery = state.q;
-
-install("/cite/");
-readUrl();
-results.directCite = {{ view: state.view, cite: state.cite }};
 console.log(JSON.stringify(results));
 """
     result = subprocess.run(
@@ -712,14 +668,13 @@ console.log(JSON.stringify(results));
     assert routes["directCliSearch"] == {"query": "RSI & MMLU", "cli": True}
     assert routes["directCliUrl"] == "/cli/?q=RSI+%26+MMLU"
     assert routes["plainCliQuery"] == ""
-    assert routes["directCite"] == {"view": "today", "cite": True}
 
 
 def test_utility_routes_have_distinct_metadata_and_accessible_active_state():
     script = Path("site/assets/app.js").read_text(encoding="utf-8")
     utility_seo = script.split("const UTILITY_SEO = {", 1)[1].split("\n};", 1)[0]
 
-    for utility, path in (("cli", "/cli/"), ("cite", "/cite/"), ("rubric", "/rubric/")):
+    for utility, path in (("cli", "/cli/"), ("rubric", "/rubric/")):
         entry = utility_seo.split(f"  {utility}: {{", 1)[1].split("  },", 1)[0]
         assert "title:" in entry
         assert "description:" in entry
@@ -727,8 +682,6 @@ def test_utility_routes_have_distinct_metadata_and_accessible_active_state():
     assert "applySeo(utility ? UTILITY_SEO[utility]" in script
     assert 'rubricNav.setAttribute("aria-current", "page")' not in script
     assert 'cliNav.setAttribute("aria-current", "page")' in script
-    assert 'citeOpen?.setAttribute("aria-expanded", String(utility === "cite"))' in script
-    assert 'citeOpen?.setAttribute("aria-current", "page")' in script
 
 
 def test_routes_degrade_to_static_pages_and_refresh_the_payload_the_route_needs():
@@ -1239,9 +1192,8 @@ def test_records_expand_inline_without_an_exclusive_accordion_or_record_modal():
     assert script.count(".showModal()") == 3
     assert 'byId("rubric-dialog")' in script
     assert 'byId("contact-dialog")' in script
-    assert 'byId("cite-dialog")' in script
     assert 'byId("cli-dialog")' in script
-    for opener in ("openRubric", "openCite", "openCli"):
+    for opener in ("openRubric", "openCli"):
         body = script.split(f"function {opener}(", 1)[1].split("\n}", 1)[0]
         assert "showModalDialog(dialog);" in body
 
@@ -1376,7 +1328,7 @@ def test_static_html_references_existing_local_assets():
         "explore/",
         "rubric/",
         "cli/",
-        "cite/",
+        "publications/",
         "about/",
         "media/",
         "library/",
@@ -2918,7 +2870,8 @@ def test_heading_outline_and_scale_stay_quiet():
     # heading keeps its words and gives up its pixels (issue #593).
     assert (
         '<h1 class="visually-hidden" '
-        'data-i18n="Search AI, LLM, agent, multimodal, and AI-for-science benchmarks">' in html
+        'data-i18n="The official Benchmark Radar at benchmark-radar.org — '
+        'Search AI, LLM, agent, multimodal, and AI-for-science benchmarks">' in html
     )
     assert '<h2 id="today-heading" class="today-heading" data-i18n="Today\'s radar">' in html
     for heading_id in (

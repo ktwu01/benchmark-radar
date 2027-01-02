@@ -1,0 +1,34 @@
+# Reviewed oracle for missing-benchmark reports (#533). Not a data corpus:
+# each case names the record a reader reported, the stable id it must be found
+# by, the trust layer that owns it, and the inclusion decision.
+#
+# lane says which reviewed repair path carries an included case:
+#   arxiv_backfill               -> data/arxiv_backfill.yml
+#   requested_github_repository  -> data/requested_github_repositories.yml
+# An excluded case records the reviewed reason instead of a lane.
+# tests/test_missed_benchmark_regressions.py checks every case.
+cases:
+  - name: SWE Refactor Bench
+    source: arXiv
+    source_id: "2608.23564"
+    issue: https://github.com/ktwu01/benchmark-radar/issues/379
+    trust_layer: radar
+    decision: included
+    lane: arxiv_backfill
+  - name: RSI-Exam
+    source: GitHub
+    source_id: aiming-lab/RSI-Exam
+    issue: https://github.com/ktwu01/benchmark-radar/issues/408
+    trust_layer: radar
+    decision: included
+    lane: requested_github_repository
+  - name: FORGE
+    source: arXiv
+    source_id: "2506.18795"
+    issue: https://github.com/ktwu01/benchmark-radar/issues/382
+    trust_layer: radar
+    # A smart-contract vulnerability dataset built from 6,454 audit reports,
+    # on which the paper benchmarks 13 security tools: a dataset/evaluation
+    # release, so it is eligible.
+    decision: included
+    lane: arxiv_backfill

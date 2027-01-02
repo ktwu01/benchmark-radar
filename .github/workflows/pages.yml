@@ -45,12 +45,15 @@ on:
       # Labels and reviews behind the five axes of every record (#1815).
       - "data/catalog/axis_lexicon.yml"
       - "data/catalog/axis_reviews.yml"
+      - "data/catalog/evaluation_profiles.yml"
       - "data/catalog/benchmark_slugs.yml"
       - "data/catalog/legacy_benchmark_slugs.yml"
       - "data/catalog/llm_stats_identity_overrides.yml"
       - "data/catalog/opencompass_overrides.yml"
       - "data/catalog/claire_library_categories.json"
       - "data/catalog/claire_library_signals.json"
+      # Citation counts behind the Library's Most cited sort (#540).
+      - "data/catalog/paper_citations.json"
       - "data/catalog/library_direction_reviews.yml"
       # Ties Radar records to the benchmarks of Agent Studies in the direction feeds (#1591).
       - "data/external/agent_studies_cybersecurity_benchmarks.json"
@@ -169,7 +172,7 @@ jobs:
           # the tests only read the built tree and write under tmp_path, so
           # they run side by side. Every test still has to pass to deploy.
           pytest -q -n auto
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       # Runs after pytest, which reads the readable sources. esbuild parses the
@@ -247,7 +250,7 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: site/
 
@@ -522,7 +525,7 @@ jobs:
     steps:
       - name: Create cards writer token
         id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ vars.RADAR_APP_ID }}
           private-key: ${{ secrets.RADAR_APP_PRIVATE_KEY }}

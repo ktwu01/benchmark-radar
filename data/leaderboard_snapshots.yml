@@ -341,9 +341,12 @@ snapshots:
       a0b6b3e8dcb4e3a07690043b623468dfc4f9afeb6f3ea2c6d21def27b5d8d326,
       committed verbatim with its license under benchmark_saturation/). 60
       benchmarks keyed by the study's own IDs, each with its stated release
-      date and its five top-performing models as the study reports them: 297
+      date and its five top-performing models as the study reports them: 236
       score rows. One benchmark lists four, and two values the study marks
-      approximate ("~ 89%") are left out. No protocol is recorded, so the
+      approximate ("~ 89%") are left out. 61 more are left out because the
+      extracted model name drops a qualifier that the study's own annotation
+      gives ("Command R" for "Command R+", "GPT-5" for "GPT-5 (high)"), or the
+      annotation does not show that name with that score (#1084). No protocol is recorded, so the
       silence rule applies. The saturation index is the study's stated value,
       carried as source metadata and never used to rank. Reshaped by
       scripts/reshape_benchmark_saturation.py.
@@ -355,8 +358,8 @@ snapshots:
       benchmark_id: benchmark_id
       benchmark_name: name
     scores_file: leaderboard_snapshots/benchmark_saturation_benchmark_scores_2026-11-04.csv
-    scores_sha256: 762eaf1170549df0eb40aacaf44cb327f7c45cea906fe853a1f169bb782bc0ca
-    score_row_count: 297
+    scores_sha256: 20a8c2c53cb6178691d225ab3aba796a7820d4208cc3d1cc06d80b49c4a84375
+    score_row_count: 236
     columns:
       benchmark_id: benchmark_id
       benchmark_name: benchmark_name

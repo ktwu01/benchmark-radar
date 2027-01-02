@@ -802,6 +802,7 @@ def build_benchmark_index(
     observations: list[dict[str, Any]] | None = None,
     directions_by_key: dict[str, dict[str, Any]] | None = None,
     signals_by_key: dict[str, dict[str, Any]] | None = None,
+    citations_by_key: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     """The small search payload: one entry per source record, never per merge.
 
@@ -813,6 +814,7 @@ def build_benchmark_index(
     series_by_key = series_by_key or {}
     directions_by_key = directions_by_key or {}
     signals_by_key = signals_by_key or {}
+    citations_by_key = citations_by_key or {}
     models_by_key: dict[str, dict[str, dict[str, Any]]] = {}
     for observation in observations or []:
         name = observation.get("model_name")
@@ -929,6 +931,7 @@ def build_benchmark_index(
                 # with the evidence they came from (benchmark_axes.py, #1815).
                 "axes": record.get("axes"),
                 "axes_basis": record.get("axes_basis"),
+                "evaluation_profiles": record.get("evaluation_profiles", []),
                 # A reviewed classification from benchmark-radar.com's Library,
                 # kept apart from the source `categories` that search ranks on
                 # and labelled with its basis and join (library_directions.py).
@@ -937,6 +940,11 @@ def build_benchmark_index(
                 # benchmark-radar.com, labelled with their date and join
                 # (library_signals.py); never a score or a ranking.
                 "attention_signals": signals_by_key.get(record["key"]),
+                # The citation count of the record's arXiv paper
+                # (paper_citations.py, #540); who counted it and on what day
+                # is stated once, as paper_citations_source. An observation of
+                # the paper, never a score; None when unknown.
+                "paper_citations": citations_by_key.get(record["key"]),
             }
         )
     index.sort(key=lambda item: (item["name"].lower(), item["key"]))
@@ -1017,6 +1025,7 @@ def write_benchmark_index(
     *,
     documents: dict[str, Any] | None = None,
     library_taxonomy: dict[str, Any] | None = None,
+    paper_citations_source: dict[str, Any] | None = None,
 ) -> Path:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.with_name("benchmark-search.json").write_text(
@@ -1032,6 +1041,11 @@ def write_benchmark_index(
                 "benchmarks": with_search_order(index),
                 **({"document_registry": documents} if documents is not None else {}),
                 **({"library_taxonomy": library_taxonomy} if library_taxonomy else {}),
+                **(
+                    {"paper_citations_source": paper_citations_source}
+                    if paper_citations_source
+                    else {}
+                ),
             },
             ensure_ascii=False,
             sort_keys=True,

@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "model_count": 1252,
+  "model_count": 1272,
   "source_counts": {
     "aider": 46,
     "artificial_analysis": 595,
     "llm_stats": 339,
-    "model_reports": 503
+    "model_reports": 529
   },
-  "multiple_sources": 188,
+  "multiple_sources": 193,
   "organizations": [
     "4Axiom Robotics",
     "AI21 Labs",
@@ -126,6 +126,7 @@
     "Thinking Machines Lab",
     "Toyota Research Institute",
     "Trillion Labs",
+    "Tsinghua University and Z.ai",
     "Tyler Benster et al.",
     "UC Davis Neuroprosthetics Lab",
     "URDFormer",
@@ -1355,7 +1356,7 @@
       ],
       "source_counts": {
         "llm_stats": 27,
-        "model_reports": 12
+        "model_reports": 16
       }
     },
     {
@@ -1390,7 +1391,7 @@
       ],
       "source_counts": {
         "llm_stats": 17,
-        "model_reports": 13
+        "model_reports": 15
       }
     },
     {
@@ -1425,7 +1426,7 @@
       ],
       "source_counts": {
         "llm_stats": 26,
-        "model_reports": 21
+        "model_reports": 22
       }
     },
     {
@@ -1471,7 +1472,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 164
+        "model_reports": 165
       }
     },
     {
@@ -2105,10 +2106,12 @@
       "model": "Seed 2.0 Pro",
       "organization": "ByteDance",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 6
+        "llm_stats": 6,
+        "model_reports": 16
       }
     },
     {
@@ -2116,10 +2119,12 @@
       "model": "Seed 2.1 Pro",
       "organization": "ByteDance",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 94
+        "llm_stats": 94,
+        "model_reports": 4
       }
     },
     {
@@ -2199,6 +2204,28 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "bytedance-ui-tars-1-5",
+      "model": "UI-TARS-1.5",
+      "organization": "ByteDance",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "bytedance-ui-tars-1-5-7b",
+      "model": "UI-TARS-1.5-7B",
+      "organization": "ByteDance",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -2871,7 +2898,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 119
+        "model_reports": 122
       }
     },
     {
@@ -2883,6 +2910,17 @@
       ],
       "source_counts": {
         "model_reports": 52
+      }
+    },
+    {
+      "key": "deepseek-deepseek-v4-1-flash-1214",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "organization": "DeepSeek",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 3
       }
     },
     {
@@ -3051,7 +3089,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 55
+        "model_reports": 57
       }
     },
     {
@@ -3867,7 +3905,7 @@
       ],
       "source_counts": {
         "llm_stats": 20,
-        "model_reports": 33
+        "model_reports": 34
       }
     },
     {
@@ -4044,7 +4082,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 93
+        "model_reports": 94
       }
     },
     {
@@ -4246,7 +4284,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 38
+        "model_reports": 41
       }
     },
     {
@@ -5100,6 +5138,39 @@
       }
     },
     {
+      "key": "inclusionai-ui-venus-1-5-30b-a3b",
+      "model": "UI-Venus-1.5-30B-A3B",
+      "organization": "InclusionAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
+      }
+    },
+    {
+      "key": "inclusionai-ui-venus-2-27b",
+      "model": "UI-Venus-2-27B",
+      "organization": "InclusionAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 25
+      }
+    },
+    {
+      "key": "inclusionai-ui-venus-2-9b",
+      "model": "UI-Venus-2-9B",
+      "organization": "InclusionAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 26
+      }
+    },
+    {
       "key": "infera-neuro-infera-neuro-submission",
       "model": "Infera-Neuro submission",
       "organization": "Infera-Neuro",
@@ -5640,6 +5711,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "meituan-evocua-8b",
+      "model": "EvoCUA-8B",
+      "organization": "Meituan",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -6219,6 +6301,28 @@
       }
     },
     {
+      "key": "microsoft-fara-1-5-27b",
+      "model": "Fara-1.5-27B",
+      "organization": "Microsoft",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
+      "key": "microsoft-fara-7b",
+      "model": "Fara-7B",
+      "organization": "Microsoft",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 5
+      }
+    },
+    {
       "key": "microsoft-magma-8b",
       "model": "Magma-8B",
       "organization": "Microsoft",
@@ -6234,10 +6338,12 @@
       "model": "MAI-Code-1.1-Flash",
       "organization": "Microsoft",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 2
+        "llm_stats": 2,
+        "model_reports": 1
       }
     },
     {
@@ -6550,10 +6656,12 @@
       "model": "MiniMax-M2.7",
       "organization": "MiniMax",
       "provenance_sources": [
-        "artificial_analysis"
+        "artificial_analysis",
+        "model_reports"
       ],
       "source_counts": {
-        "artificial_analysis": 18
+        "artificial_analysis": 18,
+        "model_reports": 2
       }
     },
     {
@@ -7448,7 +7556,7 @@
       ],
       "source_counts": {
         "llm_stats": 40,
-        "model_reports": 5
+        "model_reports": 7
       }
     },
     {
@@ -7485,7 +7593,7 @@
       "source_counts": {
         "artificial_analysis": 21,
         "llm_stats": 28,
-        "model_reports": 4
+        "model_reports": 16
       }
     },
     {
@@ -8170,6 +8278,17 @@
       }
     },
     {
+      "key": "nvidia-noca-with-opus-4-7",
+      "model": "NOCA with Opus 4.7",
+      "organization": "NVIDIA",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "nvidia-nvidia-nemotron-3-nano-30b-a3b-non-reasoning",
       "model": "NVIDIA Nemotron 3 Nano 30B A3B (Non-reasoning)",
       "organization": "NVIDIA",
@@ -8280,6 +8399,17 @@
       }
     },
     {
+      "key": "openai-computer-use-preview",
+      "model": "computer-use-preview",
+      "organization": "OpenAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
+      }
+    },
+    {
       "key": "openai-gpt-3-5-turbo-01980bfe1c59b0a30a5b43179af678564dd5803680a39da2d2f548e38fe18e15",
       "model": "gpt-3.5-turbo",
       "organization": "OpenAI",
@@ -8338,7 +8468,7 @@
         "aider": 1,
         "artificial_analysis": 13,
         "llm_stats": 29,
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -8442,7 +8572,7 @@
       "source_counts": {
         "aider": 5,
         "llm_stats": 46,
-        "model_reports": 2
+        "model_reports": 6
       }
     },
     {
@@ -8538,7 +8668,7 @@
       ],
       "source_counts": {
         "llm_stats": 34,
-        "model_reports": 6
+        "model_reports": 10
       }
     },
     {
@@ -8911,7 +9041,7 @@
       ],
       "source_counts": {
         "llm_stats": 23,
-        "model_reports": 24
+        "model_reports": 25
       }
     },
     {
@@ -8968,7 +9098,7 @@
       ],
       "source_counts": {
         "llm_stats": 15,
-        "model_reports": 3
+        "model_reports": 4
       }
     },
     {
@@ -9115,7 +9245,7 @@
       ],
       "source_counts": {
         "llm_stats": 28,
-        "model_reports": 35
+        "model_reports": 37
       }
     },
     {
@@ -9352,7 +9482,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 32
+        "model_reports": 33
       }
     },
     {
@@ -9812,7 +9942,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 19
+        "model_reports": 22
       }
     },
     {
@@ -9856,7 +9986,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 22
+        "model_reports": 25
       }
     },
     {
@@ -9878,7 +10008,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 219
+        "model_reports": 220
       }
     },
     {
@@ -9922,7 +10052,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 24
+        "model_reports": 25
       }
     },
     {
@@ -10122,7 +10252,7 @@
         "aider": 2,
         "artificial_analysis": 13,
         "llm_stats": 22,
-        "model_reports": 5
+        "model_reports": 9
       }
     },
     {
@@ -10538,6 +10668,17 @@
       }
     },
     {
+      "key": "qwen-qwen-ui-agent-27b",
+      "model": "Qwen-UI-Agent-27B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 6
+      }
+    },
+    {
       "key": "qwen-qwen1-5-chat-110b",
       "model": "Qwen1.5 Chat 110B",
       "organization": "Qwen",
@@ -10729,6 +10870,39 @@
       }
     },
     {
+      "key": "qwen-qwen2-5-vl-3b",
+      "model": "Qwen2.5-VL-3B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 24
+      }
+    },
+    {
+      "key": "qwen-qwen2-5-vl-72b",
+      "model": "Qwen2.5-VL-72B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 35
+      }
+    },
+    {
+      "key": "qwen-qwen2-5-vl-72b-7b-3b",
+      "model": "Qwen2.5-VL (72B / 7B / 3B)",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 1
+      }
+    },
+    {
       "key": "qwen-qwen2-5-vl-72b-instruct",
       "model": "Qwen2.5 VL 72B Instruct",
       "organization": "Qwen",
@@ -10737,6 +10911,17 @@
       ],
       "source_counts": {
         "llm_stats": 30
+      }
+    },
+    {
+      "key": "qwen-qwen2-5-vl-7b",
+      "model": "Qwen2.5-VL-7B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 25
       }
     },
     {
@@ -11210,10 +11395,12 @@
       "model": "Qwen3.5-27B",
       "organization": "Qwen",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 81
+        "llm_stats": 81,
+        "model_reports": 2
       }
     },
     {
@@ -11305,6 +11492,17 @@
       }
     },
     {
+      "key": "qwen-qwen3-5-397b",
+      "model": "Qwen3.5-397B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "qwen-qwen3-5-397b-a17b",
       "model": "Qwen3.5-397B-A17B",
       "organization": "Qwen",
@@ -11384,7 +11582,7 @@
       ],
       "source_counts": {
         "llm_stats": 25,
-        "model_reports": 12
+        "model_reports": 33
       }
     },
     {
@@ -11463,7 +11661,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 1
+        "model_reports": 23
       }
     },
     {
@@ -11560,11 +11758,13 @@
       "organization": "Qwen",
       "provenance_sources": [
         "artificial_analysis",
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
         "artificial_analysis": 16,
-        "llm_stats": 65
+        "llm_stats": 65,
+        "model_reports": 2
       }
     },
     {
@@ -11614,7 +11814,7 @@
       ],
       "source_counts": {
         "llm_stats": 70,
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -12168,6 +12368,17 @@
       }
     },
     {
+      "key": "qwen-qwen4-35b-a3b",
+      "model": "Qwen4-35B-A3B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 3
+      }
+    },
+    {
       "key": "qwen-qwen4-max",
       "model": "Qwen4 Max",
       "organization": "Qwen",
@@ -12175,7 +12386,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 4
+        "model_reports": 7
       }
     },
     {
@@ -12849,6 +13060,17 @@
       }
     },
     {
+      "key": "tsinghua-university-and-z-ai-scalecua",
+      "model": "ScaleCUA",
+      "organization": "Tsinghua University and Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
+      }
+    },
+    {
       "key": "tyler-benster-et-al-tyler-benster-et-al-submission",
       "model": "Tyler Benster et al. submission",
       "organization": "Tyler Benster et al.",
@@ -13486,7 +13708,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 21
+        "model_reports": 22
       }
     },
     {
@@ -13667,7 +13889,7 @@
       "source_counts": {
         "artificial_analysis": 21,
         "llm_stats": 31,
-        "model_reports": 4
+        "model_reports": 6
       }
     },
     {
@@ -13870,6 +14092,17 @@
       ],
       "source_counts": {
         "model_reports": 6
+      }
+    },
+    {
+      "key": "z-ai-glm-4-1v-9b-thinking",
+      "model": "GLM-4.1V-9B-Thinking",
+      "organization": "Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 4
       }
     },
     {
@@ -14101,7 +14334,7 @@
       ],
       "source_counts": {
         "llm_stats": 18,
-        "model_reports": 12
+        "model_reports": 14
       }
     },
     {
@@ -14193,7 +14426,7 @@
         "model_reports"
       ],
       "source_counts": {
-        "model_reports": 73
+        "model_reports": 76
       }
     },
     {

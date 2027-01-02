@@ -4711,6 +4711,8 @@ benchmarks:
   model-reports:abc_bench: abc-bench-2
   model-reports:abductionrules: abductionrules
   model-reports:accelerate_bench: accelerate-bench
+  model-reports:aci_bench: aci-bench
+  model-reports:afrimed_qa: afrimed-qa
   model-reports:agent_arena: agent-arena-2
   model-reports:agent_bazaar: agent-bazaar
   model-reports:agent_island: agent-island
@@ -4719,6 +4721,7 @@ benchmarks:
   model-reports:agent_security_bench_asb: agent-security-bench-asb
   model-reports:agent_to_agent_negotiations_in_consumer_markets: agent-to-agent-negotiations-in-consumer-markets
   model-reports:agentcibench: agentcibench-2
+  model-reports:agentclinic: agentclinic
   model-reports:agentcyberrange: agentcyberrange
   model-reports:agentdojo: agentdojo
   model-reports:agentdyn: agentdyn
@@ -4737,6 +4740,7 @@ benchmarks:
   model-reports:agieval: agieval-3
   model-reports:ai2d: ai2d-2
   model-reports:ai_diplomacy_democratizing_diplomacy: ai-diplomacy-democratizing-diplomacy
+  model-reports:ai_intelligence_test: ai-intelligence-test
   model-reports:ai_professions_prompt_benchmark: ai-professions-prompt-benchmark
   model-reports:aicrypto: aicrypto
   model-reports:aider_polyglot: aider-polyglot
@@ -4751,6 +4755,7 @@ benchmarks:
   model-reports:alignment_faking: alignment-faking
   model-reports:among_us: among-us
   model-reports:analog_design_bench: analog-design-bench-2
+  model-reports:android_bench_2_0: android-bench-2-0
   model-reports:androidworld: androidworld-2
   model-reports:anthropic_sycophancy_eval: anthropic-sycophancy-eval
   model-reports:anti_scheming_covert_action_evaluations: anti-scheming-covert-action-evaluations
@@ -4800,6 +4805,7 @@ benchmarks:
   model-reports:bigbench_extra_hard: big-bench-extra-hard
   model-reports:bigcodebench: bigcodebench-3
   model-reports:biglaw_bench: biglaw-bench
+  model-reports:bioasq: bioasq
   model-reports:biomedical_image_analysis: biomedical-image-analysis-internal
   model-reports:biomysterybench: biomysterybench
   model-reports:biopipelinebench: biopipelinebench
@@ -4811,6 +4817,7 @@ benchmarks:
   model-reports:blue_city: blue-city
   model-reports:bluebench: bluebench
   model-reports:blueprint_bench_2: blueprint-bench-2
+  model-reports:blurb: blurb
   model-reports:boardgameqa: boardgameqa
   model-reports:bots_bench: bots-bench
   model-reports:bountybench: bountybench
@@ -4843,6 +4850,7 @@ benchmarks:
   model-reports:chartqapro: chartqapro-2
   model-reports:charxiv_reasoning: charxiv-reasoning
   model-reports:chatbot_arena: chatbot-arena
+  model-reports:chexpert: chexpert
   model-reports:chinese_simpleqa: chinese-simpleqa
   model-reports:cimemories: cimemories
   model-reports:cipherbank: cipherbank
@@ -4852,6 +4860,8 @@ benchmarks:
   model-reports:clembench: clembench-2
   model-reports:cluewsc: cluewsc-2
   model-reports:cmath: cmath
+  model-reports:cmb: cmb-2
+  model-reports:cmexam: cmexam
   model-reports:cmmlu: cmmlu-3
   model-reports:cmt_benchmark: cmt-benchmark-2
   model-reports:cobench: cobench
@@ -4878,6 +4888,7 @@ benchmarks:
   model-reports:covost: covost
   model-reports:coworkbench: coworkbench-2
   model-reports:crackmebench: crackmebench
+  model-reports:craft_md: craft-md
   model-reports:crebench: crebench
   model-reports:critpt: critpt
   model-reports:crosssearch: crosssearch
@@ -4918,6 +4929,7 @@ benchmarks:
   model-reports:d_rex: d-rex
   model-reports:darkbench: darkbench
   model-reports:dayjob: dayjob-finance
+  model-reports:ddxplus: ddxplus
   model-reports:de_novo_binder_design: de-novo-binder-design-internal
   model-reports:decepeval: decepeval-2
   model-reports:deceptionbench: deceptionbench
@@ -4927,10 +4939,13 @@ benchmarks:
   model-reports:deepplanning: deepplanning-2
   model-reports:deepsearchqa: deepsearchqa
   model-reports:deepsecbench: deepsecbench
+  model-reports:deepshop: deepshop
   model-reports:deepswe: deepswe-2
   model-reports:defenderbench: defenderbench
   model-reports:design_arena: design-arena
+  model-reports:deskcraft: deskcraft-2
   model-reports:dfir_metric: dfir-metric
+  model-reports:diagnosisarena: diagnosisarena
   model-reports:diarization_error_rate_comparison: diarization-error-rate-comparison-internal
   model-reports:diligence_bench: diligence-bench
   model-reports:distressbench: distressbench
@@ -4945,11 +4960,16 @@ benchmarks:
   model-reports:ecco: ecco
   model-reports:eclektic: eclektic-2
   model-reports:eebench: eebench
+  model-reports:egoargus: egoargus
+  model-reports:ehrnoteqa: ehrnoteqa-2
+  model-reports:ehrshot: ehrshot
+  model-reports:ehrsql: ehrsql
   model-reports:elastic_agentic_soc_evaluation: elastic-agentic-soc-evaluation
   model-reports:elephant: elephant
   model-reports:elimination_game: elimination-game
   model-reports:embspatialbench: embspatialbench-2
   model-reports:emergent_misalignment_evaluation_questions: emergent-misalignment-evaluation-questions
+  model-reports:emrqa: emrqa
   model-reports:endlessperf: endlessperf
   model-reports:enterprisebench_corecraft: enterprisebench-corecraft
   model-reports:enterpriseops_gym: enterpriseops-gym
@@ -4966,6 +4986,7 @@ benchmarks:
   model-reports:excel_modeling_benchmark: excel-modeling-benchmark
   model-reports:excytin_bench: excytin-bench
   model-reports:expert_swe: expert-swe-internal
+  model-reports:expertcrowd_swe: expertcrowd-swe
   model-reports:exploitbench: exploitbench
   model-reports:exploitgym: exploitgym
   model-reports:facts_parametric: facts-parametric
@@ -4993,11 +5014,13 @@ benchmarks:
   model-reports:frontiercs_2: frontiercs-2-fci
   model-reports:frontiercyber: frontiercyber
   model-reports:frontiermath: frontiermath-3
+  model-reports:frontierphysics: frontierphysics
   model-reports:frontierrsi: frontierrsi
   model-reports:frontierscience: frontierscience
   model-reports:frontierswe: frontierswe-2
   model-reports:full_duplex_bench: full-duplex-bench
   model-reports:futuresim: futuresim
+  model-reports:futurex: futurex
   model-reports:gaia2: gaia2-2
   model-reports:gamedevbench: gamedevbench
   model-reports:gap_benchmark: gap-benchmark
@@ -5011,6 +5034,7 @@ benchmarks:
   model-reports:genstrat: genstrat
   model-reports:global_mmlu: global-mmlu-3
   model-reports:global_piqa: global-piqa-2
+  model-reports:gmai_mmbench: gmai-mmbench-2
   model-reports:gobench: gobench
   model-reports:gpqa: gpqa-full
   model-reports:gpqa_diamond: gpqa-diamond
@@ -5047,6 +5071,7 @@ benchmarks:
   model-reports:ifeval: ifeval-2
   model-reports:ifeval_voicebench: ifeval-voicebench
   model-reports:iheval: iheval
+  model-reports:imagereward: imagereward
   model-reports:imo_answer_bench: imoanswerbench
   model-reports:impossiblebench: impossiblebench
   model-reports:in_context_scheming_evaluations: in-context-scheming-evaluations
@@ -5072,6 +5097,7 @@ benchmarks:
   model-reports:issen_learner_calls_500_pauses: issen-learner-calls-500-blind-pauses
   model-reports:itbench: itbench-2
   model-reports:jailbreakbench: jailbreakbench
+  model-reports:jama_clinical_challenge: jama-clinical-challenge
   model-reports:jaxbench: jaxbench
   model-reports:jeto_bench: jeto-bench-2
   model-reports:jitvul: jitvul
@@ -5094,6 +5120,7 @@ benchmarks:
   model-reports:kimi_coding_bench_3_3b: kimi-coding-bench-3-3b-internal
   model-reports:kimi_finance_bench_research: kimi-finance-bench-research-internal
   model-reports:kimi_hallu_bench_hard: kimi-hallu-bench-hard
+  model-reports:knowu_bench: knowu-bench
   model-reports:korbench: korbench
   model-reports:krisp_turn_taking_test_v1: krisp-turn-taking-test-v1
   model-reports:lab_bench: lab-bench
@@ -5113,6 +5140,7 @@ benchmarks:
   model-reports:legal_research_bench: legal-research-bench
   model-reports:libero: libero
   model-reports:lifesci_diamond: lifesci-diamond
+  model-reports:limbo: limbo
   model-reports:lingoqa: lingoqa-2
   model-reports:linuxarena: linuxarena
   model-reports:livebench: livebench-2
@@ -5129,6 +5157,7 @@ benchmarks:
   model-reports:logiqa_plus: logiqa-plus
   model-reports:logiqav2_plus: logiqav2-plus
   model-reports:longbench: longbench-2
+  model-reports:longhealth: longhealth
   model-reports:longtext_bench: longtext-bench-2
   model-reports:longvideobench: longvideobench-3
   model-reports:lpfqa: lpfqa
@@ -5150,16 +5179,34 @@ benchmarks:
   model-reports:mathvista: mathvista-2
   model-reports:maxife: maxife-2
   model-reports:mbpp: mbpp-2
+  model-reports:mca_bench: mca-bench
   model-reports:mcp_atlas: mcp-atlas-2
   model-reports:mcp_mark: mcpmark
   model-reports:mcp_safetybench: mcp-safetybench
   model-reports:mcp_security_bench_msb: mcp-security-bench-msb
   model-reports:mcptox: mcptox
   model-reports:med_fact: med-fact
+  model-reports:med_halt: med-halt
+  model-reports:medagentbench: medagentbench-2
+  model-reports:medalign: medalign
+  model-reports:medbullets: medbullets
+  model-reports:medcalc_bench: medcalc-bench-2
   model-reports:medcalc_bench_verified: medcalc-bench-verified
+  model-reports:medcasereasoning: medcasereasoning
   model-reports:medchembench: medchembench-internal-2
+  model-reports:medconceptsqa: medconceptsqa
+  model-reports:medhallu: medhallu-2
+  model-reports:medhelm: medhelm
   model-reports:medicinal_chemistry: medicinal-chemistry-internal
+  model-reports:medmcqa: medmcqa
+  model-reports:medmnist_v2: medmnist-v2
+  model-reports:mednli: mednli
+  model-reports:medqa: medqa-usmle
+  model-reports:medr_bench: medr-bench
+  model-reports:meds_bench: meds-bench-2
+  model-reports:medsafetybench: medsafetybench-2
   model-reports:medxpertqa: medxpertqa-3
+  model-reports:memgui_bench: memgui-bench
   model-reports:memorybench: memorybench
   model-reports:mentalhealthbench: mentalhealthbench
   model-reports:mer2026_mer_fg: mer2026-mer-fg
@@ -5167,6 +5214,9 @@ benchmarks:
   model-reports:mgsm: mgsm-2
   model-reports:mhbench: mhbench
   model-reports:milu: milu
+  model-reports:mimic_cdm: mimic-cdm
+  model-reports:mimic_iii_benchmarks: mimic-iii-benchmarks
+  model-reports:mindcube: mindcube
   model-reports:mindgames: mindgames
   model-reports:minimal_linuxbench: minimal-linuxbench
   model-reports:mirrorcode: mirrorcode-2
@@ -5178,6 +5228,7 @@ benchmarks:
   model-reports:mmau: mmau-2
   model-reports:mmbench: mmbench-3
   model-reports:mmeb: mmeb
+  model-reports:mmedbench: mmedbench-2
   model-reports:mmlongbench_doc: mmlongbench-doc-3
   model-reports:mmlu: mmlu-2
   model-reports:mmlu_pro: mmlu-pro-2
@@ -5188,7 +5239,9 @@ benchmarks:
   model-reports:mmmu_pro: mmmu-pro-2
   model-reports:mmstar: mmstar-3
   model-reports:mmvu: mmvu
+  model-reports:mobilegym: mobilegym
   model-reports:mobilesafetybench: mobilesafetybench
+  model-reports:mobileworld: mobileworld-2
   model-reports:model_spec_evals: model-spec-evals
   model-reports:monorepo_bench: monorepo-bench
   model-reports:morphology_to_molecule_matching: morphology-to-molecule-matching-internal
@@ -5205,11 +5258,13 @@ benchmarks:
   model-reports:multichallenge: multichallenge-2
   model-reports:multikernelbench: multikernelbench
   model-reports:multiloko: multiloko-2
+  model-reports:multimedqa: multimedqa
   model-reports:mvbench: mvbench-3
   model-reports:nafbench: nafbench-2
   model-reports:nanogpt: nanogpt-internal
   model-reports:nanogpt_bench: nanogpt-bench
   model-reports:netforge_rl: netforge-rl
+  model-reports:next_gen_captchas: next-gen-captchas
   model-reports:nkibench: nkibench
   model-reports:nl2repo: nl2repo
   model-reports:nova_63: nova-63-2
@@ -5218,13 +5273,16 @@ benchmarks:
   model-reports:ocrbench: ocrbench-3
   model-reports:odcv_bench: odcv-bench
   model-reports:odinw13: odinw13
+  model-reports:odysseys: odysseys
   model-reports:office_qa_pro: officeqa-pro
   model-reports:ojbench: ojbench-2
   model-reports:olympicbench: olympicbench
   model-reports:omnidocbench: omnidocbench-3
+  model-reports:omnimedvqa: omnimedvqa
   model-reports:omnivideobench: omnivideobench
   model-reports:onemillionbench: onemillionbench
   model-reports:online_mind2web: online-mind2web
+  model-reports:open_captchaworld: open-captchaworld
   model-reports:open_security_benchmark: open-security-benchmark
   model-reports:openai_proof_q_a: openai-proof-q-a
   model-reports:opendeception: opendeception
@@ -5235,9 +5293,11 @@ benchmarks:
   model-reports:openrsi_index: openrsi-index
   model-reports:or_bench: or-bench-3
   model-reports:organic_chemistry: organic-chemistry-internal
+  model-reports:os_blind: os-blind
   model-reports:os_harm: os-harm
   model-reports:oss_fuzz_binary_exploitation_benchmark: oss-fuzz-binary-exploitation-benchmark
   model-reports:osworld: osworld-2
+  model-reports:osworld_g_r: osworld-g-r
   model-reports:overclaimbench: overclaimbench-2
   model-reports:pac_bench: pac-bench
   model-reports:pacebench: pacebench
@@ -5249,6 +5309,7 @@ benchmarks:
   model-reports:patchagent_dataset: patchagent-dataset
   model-reports:patchbench: patchbench-2
   model-reports:patcheval: patcheval
+  model-reports:pathvqa: pathvqa
   model-reports:peacexec: peacexec
   model-reports:peepholebench: peepholebench
   model-reports:pentesteval: pentesteval
@@ -5294,6 +5355,7 @@ benchmarks:
   model-reports:proteingym_hard: proteingym-hard
   model-reports:protocols: protocols-internal
   model-reports:prweaver: prweaver-2
+  model-reports:pubmedqa: pubmedqa-2
   model-reports:pwnagent_binary_exploitation_benchmark: pwnagent-binary-exploitation-benchmark
   model-reports:pwnbench: pwnbench
   model-reports:qivd: qivd
@@ -5306,6 +5368,7 @@ benchmarks:
   model-reports:razavi_bench: razavi-bench
   model-reports:re_bench: re-bench-2
   model-reports:re_bench_optimization_tasks: re-bench-optimization-tasks
+  model-reports:real: real-2
   model-reports:real_world_finance: real-world-finance-internal
   model-reports:realsec_bench: realsec-bench
   model-reports:realvuln: realvuln
@@ -5326,10 +5389,12 @@ benchmarks:
   model-reports:riemannbench: riemannbench
   model-reports:rift: rift
   model-reports:riosworld: riosworld
+  model-reports:roadmapbench: roadmapbench
   model-reports:robocasa: robocasa
   model-reports:robocasa365: robocasa365
   model-reports:roboclock: roboclock
   model-reports:robodojo_sim: robodojo-sim
+  model-reports:roborookie: roborookie
   model-reports:robust_kbench: robust-kbench
   model-reports:rogue: rogue
   model-reports:rsi_bench: rsi-bench
@@ -5351,6 +5416,7 @@ benchmarks:
   model-reports:scicode: scicode-3
   model-reports:scone_bench: scone-bench
   model-reports:screenspot_pro: screenspot-pro-2
+  model-reports:sdbench: sdbench
   model-reports:seal_0: seal-0-2
   model-reports:sec_bench: sec-bench-2
   model-reports:sec_bench_pro: sec-bench-pro
@@ -5390,6 +5456,7 @@ benchmarks:
   model-reports:sosbench: sosbench
   model-reports:sotopia: sotopia
   model-reports:spacexai_mts_eval: spacexai-mts-eval-internal
+  model-reports:spatial_captcha_bench: spatial-captcha-bench
   model-reports:specbench: specbench
   model-reports:speech_to_speech_index: speech-to-speech-index
   model-reports:spin_bench: spin-bench
@@ -5451,11 +5518,13 @@ benchmarks:
   model-reports:toolemu: toolemu
   model-reports:toolprivacybench: toolprivacybench
   model-reports:tosss_two_option_secure_snippet_selection: tosss-two-option-secure-snippet-selection
+  model-reports:trec_clinical_trials_2021: trec-clinical-trials-track-2021
   model-reports:trident: trident
   model-reports:tritongym: tritongym
   model-reports:triviaqa: triviaqa-4
   model-reports:troubleshootingbench: troubleshootingbench
   model-reports:truthfulqa: truthfulqa
+  model-reports:ui_vision: ui-vision
   model-reports:uk_aisi_cyber_evaluations: uk-aisi-cyber-evaluations
   model-reports:uni_mmmu: uni-mmmu
   model-reports:usamo_2026: usamo-2026-2
@@ -5469,6 +5538,9 @@ benchmarks:
   model-reports:vbench_plus_plus: vbench-plus-plus
   model-reports:vending_bench: vending-bench
   model-reports:vending_bench_arena: vending-bench-arena
+  model-reports:venusbench_captcha: venusbench-captcha
+  model-reports:venusbench_gd: venusbench-gd-2
+  model-reports:venusbench_mobile: venusbench-mobile
   model-reports:vera_mh: vera-mh
   model-reports:vex_bench: vex-bench-2
   model-reports:vibe_code_bench: vibe-code-bench
@@ -5480,15 +5552,18 @@ benchmarks:
   model-reports:vita_bench: vita-bench-2
   model-reports:vlmsareblind: vlmsareblind-2
   model-reports:voicebench: voicebench
+  model-reports:vqa_rad: vqa-rad-2
   model-reports:vul4py: vul4py-2
   model-reports:vulcanbench: vulcanbench
   model-reports:vulnlmp: vulnlmp
   model-reports:wandr: wandr
   model-reports:wasp: wasp
   model-reports:we_math: we-math-2
+  model-reports:weavebench: weavebench-2
   model-reports:webarena: webarena
   model-reports:webexploitbench: webexploitbench
   model-reports:websitebench: websitebench
+  model-reports:webtailbench: webtailbench-2
   model-reports:webvoyager: webvoyager-2
   model-reports:werewolf_benchmark_foaster: werewolf-benchmark-foaster
   model-reports:widesearch: widesearch

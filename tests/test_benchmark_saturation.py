@@ -32,6 +32,66 @@ def test_entries_read_each_model_and_score_as_written():
     ]
 
 
+@pytest.mark.parametrize(
+    ("annotation", "name", "value"),
+    [
+        # The annotation names the same model: the score is attributable.
+        ("o3: 99.2\nGrok-4: 99", "o3", "99.2"),
+        # Spacing, hyphens and case are not part of a name.
+        ("Grok-4: 99.0", "grok 4", "99.0"),
+        # Who made it, or the year a result was cited, does not change the model.
+        ("Claude 3.5 Sonnet (Anthropic): 0.931", "Claude 3.5 Sonnet", "93.1"),
+        ("J. Berman (2025) 79.6", "J. Berman", "79.6"),
+        # SQuAD lines give EM / F1; the earlier score is not part of the name.
+        ("IE-Net (ensemble): 90.939 / 93.214", "IE-Net (ensemble)", "93.214"),
+        # An interval or a link after the score is not a setting.
+        ("o3-2025-04-16        85.9  (-0.8 / +0.9)", "o3-2025-04-16", "85.9"),
+        ("GLM 4.6: 82.9% (https://docs.z.ai/guides/llm/glm-4.6)", "GLM 4.6", "82.9"),
+    ],
+)
+def test_a_name_the_annotation_writes_in_full_is_kept(annotation, name, value):
+    assert reshape.annotation_check(annotation, name, value) is None
+
+
+@pytest.mark.parametrize(
+    ("annotation", "name", "value"),
+    [
+        # #1084's examples: the extracted name lost what told two models apart.
+        ("Command R+ 85.4", "Command R", "85.4"),
+        ("GPT-5 (high): 85.4", "GPT-5", "85.4"),
+        ("Qwen 3 235B- A22B 0.8887", "Qwen 3", "88.87"),
+        ("PaLM-540B (Few-Shot): 89.7\nPaLM-540B (One-Shot): 81.8", "PaLM-540B", "81.8"),
+        # A note right after the score qualifies it.
+        ("Claude 3 opus - 90.2 (1 shot)/ 89.5 (0 shot)", "Claude 3 opus", "90.2"),
+        ("Gemma 3 27B (Google): 0.876 (Incorrect)", "Gemma 3 27B", "87.6"),
+        # A score the annotation never puts after that name cannot be attributed.
+        ("RAPTOR (collapsed tree) + GPT-4 82.6", "RAPTOR + GPT-4", "82.6"),
+        ("Apex2        claude-4-5-sonnet        2025-10-15\n64.5%", "Apex2", "64.5"),
+    ],
+)
+def test_a_name_that_lost_a_qualifier_is_not_attributed(annotation, name, value):
+    assert reshape.annotation_check(annotation, name, value) is not None
+
+
+def test_committed_scores_name_models_as_the_annotation_does():
+    """Every committed score passes the name check against the upstream file,
+    and no two positions of one benchmark share a name and a score."""
+    with UPSTREAM.open(encoding="utf-8", newline="") as handle:
+        rows = {row["ID"].strip(): row for row in csv.DictReader(handle) if row["ID"].strip()}
+    column = next(key for key in next(iter(rows.values())) if key.startswith("Saturation Time"))
+    with reshape.SCORES.open(encoding="utf-8", newline="") as handle:
+        scores = list(csv.DictReader(handle))
+    assert scores
+    for score in scores:
+        annotation = rows[score["benchmark_id"]][column]
+        assert (
+            reshape.annotation_check(annotation, score["model_name"], score["benchmark_score"])
+            is None
+        )
+    pairs = [(s["benchmark_id"], s["model_name"], s["benchmark_score"]) for s in scores]
+    assert len(pairs) == len(set(pairs))
+
+
 def test_a_score_is_kept_only_when_the_text_and_the_column_agree():
     assert reshape.agrees("93.214", "93.2")
     assert reshape.agrees("93.011", "93")
@@ -60,9 +120,11 @@ def test_blank_rows_may_hold_only_spreadsheet_residue(tmp_path):
 
 def test_committed_snapshot_is_the_reshape_of_the_committed_upstream_file(tmp_path):
     benchmarks, scores, dropped = reshape.reshape(UPSTREAM)
-    assert len(benchmarks) == 60 and len(scores) == 297
-    # MMMLU (ID 22) states two scores as approximate ("~ 89%").
-    assert [line.split(" ", 1)[0] for line in dropped] == ["22", "22"]
+    named = [line for line in dropped if "annotation" in line]
+    assert len(benchmarks) == 60 and len(scores) + len(named) == 297
+    # MMMLU (ID 22) states two scores as approximate ("~ 89%"); every other
+    # drop is a name the annotation writes differently (#1084).
+    assert [line.split(" ", 1)[0] for line in dropped if line not in named] == ["22", "22"]
     for rows, path in ((benchmarks, reshape.BENCHMARKS), (scores, reshape.SCORES)):
         with path.open(encoding="utf-8", newline="") as handle:
             assert list(csv.DictReader(handle)) == rows

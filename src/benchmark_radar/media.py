@@ -10,6 +10,10 @@ from __future__ import annotations
 
 MEDIA_CONTACT = "k@benchmark-radar.org"
 
+# Audited lower bound across distinct public Benchmark Radar announcement and
+# paper threads (106,937 displayed post views checked 2026-11-18).
+MEDIA_PUBLIC_VIEWS = "100k+"
+
 # Keep labels factual: a paper listing or social post is not an endorsement.
 MEDIA_COVERAGE: tuple[tuple[str, str, str], ...] = (
     (

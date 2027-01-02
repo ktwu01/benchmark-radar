@@ -172,6 +172,11 @@ Contains {catalog_count:,} normalized benchmark records.
   labels), `labels_and_description`, `same_name` (the same benchmark in another source),
   `reviewed` (set by hand) or `unknown`. Every column holds `unknown` when the source
   says too little
+- `evaluation_profiles`: One object per documented protocol, with evidence and
+  lists of values for observed facets (temporal, spatial, role, viewpoint,
+  placement, visual, observations, views, environment, driving_stage, loop,
+  sensors and system). Match filters within a single object. Missing facets
+  are unknown; an empty list means no reviewed protocol.
 - `languages`: Languages evaluated (e.g. `en`, `zh`)
 - `modality`: Evaluated modality (`text`, `multimodal`, `code`, etc.)
 - `publisher`: Creator organization or research lab
@@ -285,11 +290,16 @@ CC BY-NC-SA 4.0, as stated in the
 @misc{{wu2026benchmarkradarlivingdatabase,
   title={{Benchmark Radar: A Living Database and Search Engine
          for AI Benchmarks and Evaluation}},
-  author={{Wu, Koutian and Zhang, Wenjun and Zhou, Junjie and Han, Pengqian and Bao, Qiming
-          and Shang, Ergan and Wang, Jiayu and Wang, Junkai and Xu, Wanghan
-          and Lu, Songyuanyi and Li, Yixuan and Mizrahi Celekli, Rudy
-          and Ravshanov, Lazizbek and Bian, Yaoliang and Han, Xudong
-          and Shi, Lin}},
+  author={{Wu, Koutian and Zhang, Wenjun and Zhou, Junjie and Han, Pengqian
+          and Bao, Qiming and Shang, Ergan and Wang, Jiayu and Wang, Junkai
+          and Xu, Wanghan and Lu, Songyuanyi and Li, Yixuan
+          and Mizrahi Celekli, Rudy and Ravshanov, Lazizbek and Bian, Yaoliang
+          and Han, Xudong and Khan, Faizan and Yang, Xinmei and Xu, Jiajun
+          and Wu, Chenwei and Chen, Yixiong and Zou, Jiaru and Zhang, Xichong
+          and Gao, Yuan and Liu, Pinxin and Zhang, Jianshu and Lyu, Zhiheng
+          and Yang, Shentao and Yang, Xiyuan and Wu, Zundong and Luo, Tongxu
+          and Jiang, Qi and Zhang, Zongzheng and Shi, Lin and Wu, Yingcheng
+          and Yang, Ling}},
   year={{2026}},
   eprint={{2609.11115}},
   archivePrefix={{arXiv}},
@@ -457,6 +467,7 @@ def export_hf_dataset(
                 "interaction": axes.get("interaction"),
                 "goal": axes.get("goal"),
                 "axes_basis": b.get("axes_basis"),
+                "evaluation_profiles": b.get("evaluation_profiles", []),
                 "languages": b.get("languages", []),
                 "modality": b.get("modality"),
                 "publisher": b.get("publisher"),

@@ -8,7 +8,9 @@ slug, readable with JavaScript disabled. Every benchmark gets its own title,
 description, and structured data. Each page is its own canonical URL and is
 listed in the sitemap, except where several sources' pages are one reviewed
 benchmark: those name one primary page as canonical and only it is listed
-(#1105).
+(#1105). A page with nothing of its own (no description, paper, code, or
+score) is built, served, and linked like any other, but asks search engines
+not to index it and stays out of the sitemap until it gains one (#1910).
 
 The pages derive from the shards exactly as the shards derive from the crawl
 CSVs, so they are generated and gitignored, never committed. The build calls
@@ -27,7 +29,7 @@ import re
 import shutil
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -227,6 +229,8 @@ class CatalogContext:
     bfe_labels: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Every page of a consolidated `equivalent` group -> its group's primary page.
     primary_by_slug: dict[str, str] = field(default_factory=dict)
+    # Primary slugs that have a /saturation/<slug>/ page (#635).
+    saturation_slugs: frozenset[str] = frozenset()
 
 
 def _source_label(record: dict[str, Any]) -> str | None:
@@ -1133,15 +1137,25 @@ def _page_html(
         f"<dt>{_esc(label)}</dt><dd>{_esc(value)}</dd>" for label, value in _facts(record)
     )
     scores = _scores_sections(scores_by_source)
+    saturation_link = (
+        f'<p><a href="{saturation_page_path(context.primary_by_slug.get(slug, slug))}">'
+        f"{_esc(_benchmark_phrase(name))} saturation</a>: "
+        "how close the best reported scores are to its ceiling.</p>"
+        if context.primary_by_slug.get(slug, slug) in context.saturation_slugs
+        else ""
+    )
     if scores:
         scores_html = (
-            f"<section><h2>{_esc(name)} results and reported scores</h2>{scores}"
+            f"<section><h2>{_esc(name)} results and reported scores</h2>{saturation_link}{scores}"
             '<p class="caveat">Scores are partitioned by the source that reported '
             "them and are never merged into a single cross-source ranking, because "
             "the sources measure different things and say so.</p></section>"
         )
     else:
+        # An unscored page of a group still links to the group's saturation
+        # page, so the canonical page is reachable both ways (Codex on #1917).
         scores_html = (
+            f"{saturation_link}"
             '<p class="caveat">No reported scores are on record for this benchmark yet.</p>'
         )
     body = (
@@ -1168,6 +1182,7 @@ def _page_html(
         flags=re.S,
     )
     jsonld = _webpage_jsonld(slug, name, description, title, record, artifacts)
+    robots = "index,follow,max-image-preview:large" if is_indexable(shard) else "noindex,follow"
     interactive = f"{SITE_URL}/saturation/?lfrontier={slug}"
     bfe_css = '<link rel="stylesheet" href="/assets/bfe.css">\n' if "record-bfe" in body else ""
     return f"""<!doctype html>
@@ -1176,7 +1191,7 @@ def _page_html(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{_esc(description)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{robots}">
 <title>{_esc(title)}</title>
 <link rel="canonical" href="{_canonical(context.primary_by_slug.get(slug, slug))}">
 <meta property="og:type" content="website">
@@ -1290,21 +1305,450 @@ def _load_shard(path: Path) -> tuple[str, dict[str, Any]]:
     return slug, shard
 
 
-def benchmark_slugs(shard_dir: Path) -> list[str]:
-    """Stable sorted slugs of every page that is its own canonical, for the sitemap.
+# --- Saturation pages (#635) -------------------------------------------------
+#
+# Someone who searches "<name> benchmark saturation" should land on a page with
+# that title. A benchmark gets one when a single source holds at least
+# SATURATION_MIN_SCORES numeric scores, so every page has a real score history
+# behind it rather than a near-empty shell. Each source keeps its own block, as
+# on the benchmark page: its series summary is shown as the shard states it
+# (the highest or lowest reported value, the stated ceiling, the dates), never
+# merged across sources or recomputed.
+
+SATURATION_MIN_SCORES = 5
+SATURATION_TOP_MODELS = 5
+
+
+def _scored_sources(
+    shard: dict[str, Any], minimum: int = 1
+) -> list[tuple[str, dict[str, Any], list[dict]]]:
+    """Each source whose series holds at least `minimum` numeric scores."""
+    found = []
+    for source in sorted(shard.get("scores_by_source") or {}):
+        entry = (shard.get("scores_by_source") or {})[source] or {}
+        series = entry.get("series") or {}
+        count = (series.get("score_summary") or {}).get("numeric_count")
+        if isinstance(count, int) and count >= minimum:
+            found.append((source, series, entry.get("rows") or []))
+    return found
+
+
+def saturation_sources(shard: dict[str, Any]) -> list[tuple[str, dict[str, Any], list[dict]]]:
+    """Each source long enough to qualify a page. The five-score bar only decides
+    whether a page exists; once it does, every source with a score is shown."""
+    return _scored_sources(shard, SATURATION_MIN_SCORES)
+
+
+def saturation_page_path(slug: str) -> str:
+    return f"/saturation/{slug}/"
+
+
+def _saturation_canonical(slug: str) -> str:
+    return f"{SITE_URL}{saturation_page_path(slug)}"
+
+
+def saturation_groups(
+    loaded: Iterable[tuple[str, dict[str, Any]]], primary_by_slug: dict[str, str]
+) -> dict[str, list[tuple[str, dict[str, Any]]]]:
+    """Primary slug -> every page of its group that holds a numeric score.
+
+    A reviewed `equivalent` group (#1105) is one benchmark, so it gets one
+    saturation page, at its primary's address, when any member has a long
+    enough series (TriviaQA's primary has the paper links, while its long
+    series comes from another source's record). Once the group qualifies,
+    every member's scored sources are shown, short ones included, so no
+    source's results are left off (Codex on #1917). The primary comes first,
+    then the other members by slug.
+    """
+    loaded = list(loaded)
+    qualified = {
+        primary_by_slug.get(slug, slug) for slug, shard in loaded if saturation_sources(shard)
+    }
+    groups: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for slug, shard in loaded:
+        primary = primary_by_slug.get(slug, slug)
+        if primary in qualified and _scored_sources(shard):
+            groups.setdefault(primary, []).append((slug, shard))
+    for primary, members in groups.items():
+        members.sort(key=lambda item: (item[0] != primary, item[0]))
+    return groups
+
+
+def _shown(value: Any) -> str | None:
+    """A value as the source reported it, without float noise digits. Values are
+    never rescaled here: a Brier score of 0.08 stays 0.08, not 8 (Codex on
+    #1917), so the page, its description and the source agree."""
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return None
+    return f"{round(value, 6):g}"
+
+
+# What a row's date is the date of (`date_precision` in the shards). Only the
+# first two date a score; an aggregator's rows carry the model's announcement
+# date as a proxy, which can precede the benchmark itself (Codex on #1917),
+# so those are labelled as model dates and never called score dates.
+_DATE_KINDS = {
+    "measurement": "measured",
+    "document_publication": "published",
+    "model_announcement": "model announced",
+}
+_SCORE_DATE_KINDS = {"measurement", "document_publication"}
+
+
+def _dated(row: dict[str, Any], date: Any = None) -> str:
+    """`published 2026-04-27`, or "" when the date or what it dates is unknown."""
+    value = str(date or row.get("reported_date") or "").strip()
+    kind = _DATE_KINDS.get(str(row.get("date_precision") or ""))
+    return f"{kind} {value}" if value and kind else ""
+
+
+def _reference_row(rows: list[dict], reference: dict[str, Any]) -> dict[str, Any]:
+    wanted = reference.get("obs_id") or reference.get("observation_id")
+    return next((row for row in rows if wanted and row.get("obs_id") == wanted), {})
+
+
+def _saturation_block(source: str, series: dict[str, Any], rows: list[dict]) -> tuple[str, str]:
+    """One source's block, and a short phrase about its extreme for the snippet."""
+    summary = series.get("score_summary") or {}
+    lower = series.get("direction") == "lower_is_better"
+    reference = (
+        summary.get("minimum_source_reference") if lower else summary.get("source_reference")
+    ) or {}
+    raw_best = summary.get("raw_min") if lower else summary.get("raw_max")
+    best = _shown(raw_best)
+    row = _reference_row(rows, reference)
+    facts: list[tuple[str, str]] = [
+        ("Scores on record", str(summary.get("numeric_count"))),
+    ]
+    if isinstance(summary.get("model_count"), int):
+        facts.append(("Models", str(summary["model_count"])))
+    if best is not None:
+        who = ", ".join(
+            part
+            for part in (
+                str(row.get("model_name") or "").strip(),
+                _dated(row, reference.get("reported_date") or reference.get("reported_at")),
+            )
+            if part
+        )
+        facts.append(
+            (
+                "Lowest reported value" if lower else "Highest reported value",
+                f"{best}" + (f" ({who})" if who else ""),
+            )
+        )
+    ceiling = None
+    if not lower and not series.get("max_score_contradicted"):
+        ceiling = _shown(series.get("declared_max"))
+        if ceiling is not None:
+            facts.append(("Stated ceiling", ceiling))
+            gap = _shown(series["declared_max"] - raw_best) if best is not None else None
+            if gap is not None:
+                facts.append(("Headroom left", gap))
+    for kinds, first_label, latest_label in (
+        (_SCORE_DATE_KINDS, "First score", "Latest score"),
+        ({"model_announcement"}, "Earliest model announced", "Latest model announced"),
+    ):
+        dates = sorted(
+            str(item.get("reported_date"))
+            for item in rows
+            if item.get("reported_date") and item.get("date_precision") in kinds
+        )
+        if dates:
+            facts.append((first_label, dates[0]))
+            facts.append((latest_label, dates[-1]))
+    unit = str(series.get("unit") or summary.get("unit") or "").strip()
+    if unit and unit != "score":
+        facts.append(("Unit", unit))
+    label = SOURCE_LABELS.get(source, source.replace("_", " "))
+    numeric = [
+        item
+        for item in rows
+        if isinstance(item.get("value"), int | float) and not isinstance(item.get("value"), bool)
+    ]
+    leaders = sorted(numeric, key=lambda item: item["value"], reverse=not lower)[
+        :SATURATION_TOP_MODELS
+    ]
+    leaders_html = (
+        '<div class="record-table-scroll" tabindex="0" role="region" '
+        'aria-label="Top reported scores"><table><thead><tr><th>Model</th>'
+        "<th>Organization</th><th>Score</th><th>Date</th></tr></thead><tbody>"
+        + "".join(
+            f"<tr><td>{_cell(item.get('model_name'))}</td><td>{_cell(item.get('organization'))}</td>"
+            f"<td>{_cell(_shown(item['value']))}</td>"
+            f"<td>{_cell(_dated(item))}</td></tr>"
+            for item in leaders
+        )
+        + "</tbody></table></div>"
+        if leaders
+        else ""
+    )
+    evidence = reference.get("source_url")
+    evidence_html = (
+        f'<p><a href="{_esc(str(evidence))}" rel="noopener">Evidence for the '
+        f"{'lowest' if lower else 'highest'} reported value</a></p>"
+        if evidence and str(evidence).startswith(("https://", "http://"))
+        else ""
+    )
+    block = (
+        f"<section><h2>{_esc(label)}</h2>"
+        "<dl>" + "".join(f"<dt>{_esc(k)}</dt><dd>{_esc(v)}</dd>" for k, v in facts) + "</dl>"
+        f"{evidence_html}{leaders_html}"
+        '<p class="caveat">Runs in this source can differ in protocol, so the '
+        f"{'lowest' if lower else 'highest'} value is the most extreme reported, "
+        "not a like-for-like ranking. Each run and its protocol is on the benchmark page.</p>"
+        "</section>"
+    )
+    count = summary.get("numeric_count")
+    extreme = "lowest" if lower else "highest"
+    if best is None:
+        phrase = ""
+    elif ceiling is not None:
+        phrase = (
+            f"the highest of {count} reported scores is {best} "
+            f"against a stated ceiling of {ceiling} ({label})"
+        )
+    else:
+        phrase = f"the {extreme} of {count} reported scores is {best} ({label})"
+    return block, phrase
+
+
+def _saturation_breadcrumb_jsonld(slug: str, name: str) -> str:
+    return _json_ld(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "@id": f"{_saturation_canonical(slug)}#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Benchmark Radar",
+                    "item": f"{SITE_URL}/",
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Saturation",
+                    "item": f"{SITE_URL}/saturation/",
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": name,
+                    "item": _saturation_canonical(slug),
+                },
+            ],
+        }
+    )
+
+
+def _saturation_page_html(
+    slug: str,
+    shard: dict[str, Any],
+    members: list[tuple[str, dict[str, Any]]],
+    header: str = "",
+    footer: str = "",
+    group: list[tuple[str, dict[str, Any]]] | None = None,
+) -> str:
+    """`members` are the group's scored pages, for the score blocks and the
+    history link. `group` is every page of the group, scored or not, so facts a
+    record holds without scores (the Benchmark Saturation study's index) are
+    still found (Codex on #1917)."""
+    record = shard.get("record") or {}
+    name = _text(record, "name") or slug
+    phrase = _benchmark_phrase(name)
+    sources = [
+        (source, series, rows)
+        for _, member in members
+        for source, series, rows in _scored_sources(member)
+    ]
+    blocks = [_saturation_block(source, series, rows) for source, series, rows in sources]
+    # The snippet leads with the longest series, the one that qualified the page.
+    counts = [
+        (series.get("score_summary") or {}).get("numeric_count") or 0 for _, series, _ in sources
+    ]
+    lead = next(
+        (
+            phrase_
+            for (_, phrase_), _count in sorted(
+                zip(blocks, counts, strict=True), key=lambda item: -item[1]
+            )
+            if phrase_
+        ),
+        "",
+    )
+    description = _clip(
+        f"{phrase} saturation: {lead}. Scores, dates and evidence links, kept apart by source."
+        if lead
+        else f"{phrase} saturation: reported scores, dates and evidence links, "
+        "kept apart by source."
+    )
+    title = f"{phrase} Saturation | Benchmark Radar"
+    # The interactive history loads one record's shard, so it opens on the
+    # first member that holds scores, which is not always the primary (#1917).
+    history = f"{SITE_URL}/saturation/?lfrontier={members[0][0] if members else slug}"
+    study = next(
+        (
+            fact
+            for fact in (
+                _saturation_index_fact(m.get("record") or {})
+                for _, m in [(slug, shard), *(group or members)]
+            )
+            if fact
+        ),
+        None,
+    )
+    study_html = f"<dl><dt>{_esc(study[0])}</dt><dd>{_esc(study[1])}</dd></dl>" if study else ""
+    canonical = _saturation_canonical(slug)
+    webpage = _json_ld(
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": canonical,
+            "name": title,
+            "url": canonical,
+            "description": description,
+            "inLanguage": ["en", "zh-Hans"],
+            "isPartOf": website_reference(),
+            "about": {"@type": "Dataset", "@id": f"{_canonical(slug)}#dataset", "name": name},
+        }
+    )
+    body = (
+        f'<section><p class="lede">How close reported scores on {_esc(name)} are to the '
+        "benchmark's ceiling, from the score history on record. A benchmark nears "
+        "saturation when its best reported scores approach the highest score it allows.</p>"
+        f"{study_html}"
+        f'<p><a href="{_canonical(slug)}">{_esc(_heading_phrase(name))}: '
+        "what it tests, every run and its protocol</a></p>"
+        "</section>" + "".join(block for block, _ in blocks)
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{_esc(description)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>{_esc(title)}</title>
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Benchmark Radar">
+<meta property="og:title" content="{_esc(title)}">
+<meta property="og:description" content="{_esc(description)}">
+<meta property="og:url" content="{canonical}">
+<script type="application/ld+json">{webpage}</script>
+<script type="application/ld+json">{_saturation_breadcrumb_jsonld(slug, name)}</script>
+<style>@layer legacy {{{_BENCH_CSS}}}</style>
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/design-system.css">
+</head>
+<body class="record-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+{header}
+<main id="main-content" tabindex="-1">
+  <div class="record-heading">
+    <h1>{_esc(phrase)} Saturation</h1>
+    <a class="record-history-link" href="{history}">Explore score history ↗</a>
+  </div>
+  {body}
+</main>
+{footer}
+</body>
+</html>
+"""
+
+
+def write_saturation_pages(
+    loaded: list[tuple[str, dict[str, Any]]],
+    site_dir: Path,
+    primary_by_slug: dict[str, str],
+    header: str = "",
+    footer: str = "",
+) -> int:
+    """Write /saturation/<slug>/ for each eligible benchmark, replacing the last
+    build's pages. /saturation/index.html, the dashboard view, is left alone."""
+    out = site_dir / "saturation"
+    out.mkdir(parents=True, exist_ok=True)
+    for child in out.iterdir():
+        if child.is_dir():
+            shutil.rmtree(child)
+    shards = dict(loaded)
+    groups = saturation_groups(loaded, primary_by_slug)
+    whole: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for slug, shard in loaded:
+        primary = primary_by_slug.get(slug, slug)
+        if primary in groups:
+            whole.setdefault(primary, []).append((slug, shard))
+    for primary in sorted(groups):
+        group = sorted(whole[primary], key=lambda item: (item[0] != primary, item[0]))
+        (out / primary).mkdir(parents=True)
+        (out / primary / "index.html").write_text(
+            _saturation_page_html(
+                primary, shards[primary], groups[primary], header, footer, group=group
+            ),
+            encoding="utf-8",
+        )
+    return len(groups)
+
+
+def saturation_sitemap_entries(shard_dir: Path) -> list[tuple[str, str | None]]:
+    """Saturation page paths for the sitemap, from the same rule that writes them."""
+    if not shard_dir.is_dir():
+        return []
+    loaded = [
+        (path.stem, json.loads(path.read_text(encoding="utf-8")))
+        for path in sorted(shard_dir.glob("*.json"))
+    ]
+    return [
+        (saturation_page_path(slug), None)
+        for slug in sorted(saturation_groups(loaded, primary_slugs(loaded)))
+    ]
+
+
+def is_indexable(shard: dict[str, Any]) -> bool:
+    """True when a benchmark page has something of its own for a searcher (#1910).
+
+    That is its own description, a paper or code link, or a reported score. A
+    page with only a name and a dataset link is still built, served, linked,
+    searchable, and exported; it only asks search engines not to index it, so
+    thousands of near-empty pages do not count against the pages that answer
+    a query. The first build after it gains any of the four lists it again.
+    """
+    record = shard.get("record") or {}
+    if _own_description(record):
+        return True
+    if any(kind in ("paper", "repo") for kind, _, _ in _artifacts(record)):
+        return True
+    return _score_count(shard.get("scores_by_source") or {}) > 0
+
+
+def _primary_shards(shard_dir: Path) -> list[tuple[str, dict[str, Any]]]:
+    """(slug, shard) for every page that is its own canonical, in slug order.
 
     That is every shard except the non-primary pages of a consolidated
     `equivalent` group (#1105), which name their primary as canonical.
     """
     if not shard_dir.is_dir():
         return []
-    paths = sorted(shard_dir.glob("*.json"))
-    # Only the sibling list matters here, so a shard is not validated as a
-    # page would be; one without siblings simply joins no group.
-    primaries = primary_slugs(
-        (path.stem, json.loads(path.read_text(encoding="utf-8"))) for path in paths
+    # Only the sibling list and the indexability fields matter here, so a
+    # shard is not validated as a page would be; one without siblings simply
+    # joins no group.
+    loaded = [
+        (path.stem, json.loads(path.read_text(encoding="utf-8")))
+        for path in sorted(shard_dir.glob("*.json"))
+    ]
+    primaries = primary_slugs(loaded)
+    # Sorted by slug, not by file name: `a-b.json` sorts before `a.json`.
+    return sorted(
+        ((slug, shard) for slug, shard in loaded if primaries.get(slug, slug) == slug),
+        key=lambda item: item[0],
     )
-    return sorted(path.stem for path in paths if primaries.get(path.stem, path.stem) == path.stem)
+
+
+def benchmark_slugs(shard_dir: Path) -> list[str]:
+    """Stable sorted slugs of every page that is its own canonical."""
+    return [slug for slug, _ in _primary_shards(shard_dir)]
 
 
 def _is_calendar_date(value: str) -> bool:
@@ -1329,12 +1773,18 @@ def _is_calendar_date(value: str) -> bool:
 
 
 def benchmark_sitemap_entries(shard_dir: Path) -> list[tuple[str, str | None]]:
-    """Benchmark paths without lastmod until page-change dates are tracked.
+    """Indexable canonical benchmark paths, without lastmod.
 
-    Release and score dates describe the evidence, not the page's last
-    significant change. A rebuild timestamp does not establish that either.
+    Only pages that pass `is_indexable` are listed (#1910); a sitemap entry for
+    a page marked noindex would contradict the page. Release and score dates
+    describe the evidence, not the page's last significant change, and a
+    rebuild timestamp does not establish that either, so no lastmod is given.
     """
-    return [(f"/benchmarks/{slug}/", None) for slug in benchmark_slugs(shard_dir)]
+    return [
+        (f"/benchmarks/{slug}/", None)
+        for slug, shard in _primary_shards(shard_dir)
+        if is_indexable(shard)
+    ]
 
 
 def benchmark_page_urls(shard_dir: Path) -> list[str]:
@@ -1394,6 +1844,10 @@ def write_benchmark_pages(
         categories_by_slug=context.categories_by_slug,
         bfe_labels=labels_by_record(bfe_labels_path),
         primary_by_slug=primary_slugs(loaded),
+    )
+    context = replace(
+        context,
+        saturation_slugs=frozenset(saturation_groups(loaded, context.primary_by_slug)),
     )
 
     from .blog_shell import chrome_i18n_table, extract_site_chrome
@@ -1460,11 +1914,20 @@ def write_benchmark_pages(
 
     entries.sort(key=lambda item: (item[0].lower(), item[1]))
     (staging / "index.html").write_text(_directory_html(entries, header, footer), encoding="utf-8")
+    saturation_count = write_saturation_pages(
+        loaded, output_dir.parent, context.primary_by_slug, *page_chrome("/saturation/")
+    )
 
     if output_dir.exists():
         shutil.rmtree(output_dir)
     staging.rename(output_dir)
-    report: dict[str, Any] = {"page_count": len(shard_paths), "output_dir": output_dir}
+    report: dict[str, Any] = {
+        "page_count": len(shard_paths),
+        # Built and served, but noindex and left out of the sitemap (#1910).
+        "noindex_count": sum(1 for _, shard in loaded if not is_indexable(shard)),
+        "output_dir": output_dir,
+        "saturation_page_count": saturation_count,
+    }
     if card_site_dir is not None:
         from .card_page import write_card_page
 

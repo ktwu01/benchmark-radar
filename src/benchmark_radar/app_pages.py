@@ -53,7 +53,7 @@ from .site_shell import breadcrumb_schema, esc, json_ld, webpage_schema
 
 # Published in this order. "map" is the view key; its path is /explore/.
 APP_VIEWS: tuple[str, ...] = ("library", "models", "leaderboard", "saturation", "trends", "map")
-UTILITY_PAGES: tuple[str, ...] = ("cli", "cite", "rubric")
+UTILITY_PAGES: tuple[str, ...] = ("cli", "rubric")
 UNLISTED_ROUTES = frozenset({"map", "rubric"})
 
 HEAD_SEO_OPEN = "<!-- br:head-seo -->"
@@ -84,7 +84,6 @@ VIEW_LABELS = {
 }
 UTILITY_LABELS = {
     "cli": "CLI",
-    "cite": "Cite",
     "rubric": "Scoring rubric",
 }
 
@@ -311,7 +310,7 @@ def _promote_view_heading(document: str, view: str) -> str:
 
 
 def _promote_utility_title(document: str, page: str) -> str:
-    """Make the open sheet's title the page's one h1 on /cli/, /cite/, /rubric/.
+    """Make the open sheet's title the page's one h1 on /cli/ and /rubric/.
 
     The sheet is what the page is about; the homepage h1 behind it describes
     another page. The title keeps its look in either tag (styles.css).
@@ -348,7 +347,7 @@ def _with_active_attributes(opening_tag: str) -> str:
 def _activate_navigation(document: str, page: str, *, utility: bool = False) -> str:
     """Ship an honest active navigation state before app.js runs."""
     if utility:
-        element_id = {"cli": "cli-nav", "cite": "cite-nav"}[page]
+        element_id = {"cli": "cli-nav"}[page]
         selector = re.compile(rf'<(?:a|button)\b(?=[^>]*\bid="{element_id}")[^>]*>')
     else:
         selector = re.compile(rf'<(?:a|button)\b(?=[^>]*\bdata-view="{page}")[^>]*>')
