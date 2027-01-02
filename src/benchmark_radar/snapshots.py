@@ -65,7 +65,12 @@ from .site_bfe import write_bfe
 from .site_faq import write_faq
 from .site_fusion import write_fusion
 from .site_not_found import write_not_found
-from .site_pages import DEFAULT_SHARD_DIR, SWE_GUIDE_PATH, benchmark_sitemap_entries
+from .site_pages import (
+    DEFAULT_SHARD_DIR,
+    SWE_GUIDE_PATH,
+    benchmark_sitemap_entries,
+    saturation_sitemap_entries,
+)
 from .site_publications import write_publications
 from .site_seo import PUBLICATIONS_PATH, site_lastmod, talk_page_entries, write_sitemap
 from .site_showcase import write_showcase
@@ -2349,7 +2354,11 @@ def rebuild_dashboard(
         if feed_output is not None
         else output.parent / "sitemap.xml"
     )
-    benchmark_entries = benchmark_sitemap_entries(benchmark_shard_dir)
+    # Saturation pages (#635) come from the same shards and the same rule
+    # that writes them, so the sitemap lists exactly the pages that exist.
+    benchmark_entries = benchmark_sitemap_entries(benchmark_shard_dir) + saturation_sitemap_entries(
+        benchmark_shard_dir
+    )
     # A data-only build writes no view pages, so it has no list of published
     # ones, and None asks for every view. That is right rather than empty: this
     # sitemap describes the deployed site, not this build's output directory,

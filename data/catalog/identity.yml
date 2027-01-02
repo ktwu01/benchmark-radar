@@ -89,6 +89,16 @@ equivalent:
     reviewed_at: 2026-09-27
     note: Both records identify ELBench through the ZeroLoss-Lab/ELBench dataset.
 
+  - group_id: weavebench
+    basis: reviewer_asserted
+    members: [arxiv:2606.09426, model-reports:weavebench]
+    anchors: [arxiv:2606.09426]
+    reviewed_by: Codex
+    reviewed_at: 2026-12-28
+    note: >-
+      Both records cite Li et al. (arXiv:2606.09426), the 114-task hybrid-interface
+      benchmark. NOCA Table 16 reports a full-set pass rate on the same tasks.
+
   # The registry's MirrorCode entry and the Claire import are the same
   # benchmark: both cite the introducing paper, arXiv:2606.30182, and the
   # Claire record also carries the epoch-research/MirrorCode repo. Left
@@ -311,6 +321,35 @@ equivalent:
       allenai.org/data/drop). benchmark-saturation:37 quotes the paper's BiDAF
       adversarial annotation setup and March 2019 release; model-reports:drop
       cites allenai.org/data/drop.
+
+  - group_id: deskcraft
+    basis: reviewer_asserted
+    members: [arxiv:2606.03103, model-reports:deskcraft]
+    anchors: [arxiv:2606.03103]
+    reviewed_by: Codex
+    reviewed_at: 2026-12-28
+    note: >-
+      Both refer to the desktop workflow benchmark in arXiv:2606.03103. The UI-Venus-2 protocol
+      records its pooled result across both splits.
+
+  - group_id: real
+    basis: reviewer_asserted
+    members: [opencompass:1755, model-reports:real]
+    anchors: [arxiv:2504.11543]
+    reviewed_by: Codex
+    reviewed_at: 2026-12-28
+    note: >-
+      Both cite the 112 tasks on replicas of 11 websites from Garg et al. (arXiv:2504.11543).
+
+  - group_id: venusbench-gd
+    basis: reviewer_asserted
+    members: [huggingface-bench:inclusionAI/VenusBench-GD, model-reports:venusbench_gd]
+    anchors: [hf:inclusionai/venusbench-gd]
+    reviewed_by: Codex
+    reviewed_at: 2026-12-28
+    note: >-
+      Both link to the official inclusionAI/VenusBench-GD dataset. The score protocol specifies
+      the English instructions.
 
   - group_id: realworldqa
     basis: reviewer_asserted
@@ -895,6 +934,15 @@ equivalent:
 # variants and not `equivalent` groups, they inherit no identity: an llm-stats
 # near-match still reads "publisher not established", now beside a cross-link.
 variants:
+  - of: model-reports:osworld_g_r
+    key: llm-stats:osworld-g
+    relation: split_sibling
+    note: >-
+      The UI-Venus-1.5 report (arXiv:2602.09082) describes OSWorld-G-R as the refined
+      split and gives separate localization results for the two sets.
+    reviewed_by: Codex
+    reviewed_at: 2026-12-28
+
   # RACE ships as two difficulty splits from one paper and one repo. Same
   # source, different question sets: scores from one are not scores from the other.
   - of: opencompass:516        # RACE(High)

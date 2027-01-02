@@ -701,6 +701,34 @@ source_documents:
     benchmarks: [roborookie]
     retrieved_at: 2026-12-29
 
+  # All 24 resolved rates appeared in v1 (15 May). Table 2 in v2 (19 May) retains them.
+  - id: roadmapbench_publisher_results
+    name: "RoadmapBench (Table 2, p. 7)"
+    publisher: "Xu et al. (UniPat AI and collaborators)"
+    document_type: benchmark_leaderboard
+    published: 2026-05-15
+    url: https://arxiv.org/pdf/2605.15846v2
+    retrieved_at: 2026-12-28
+    benchmarks: [roadmapbench]
+
+  - id: weavebench_noca_evaluation
+    name: "WeaveBench results in NVIDIA-Labs Open Computer Agent (v1, pp. 35–36, Table 16)"
+    publisher: "NVIDIA"
+    document_type: evaluation_paper
+    published: 2026-12-17
+    url: https://arxiv.org/pdf/2612.29645v1
+    retrieved_at: 2026-12-28
+    benchmarks: [weavebench]
+
+  - id: limbo_e1_publisher_results
+    name: "LIMBO (E1, Table 3, p. 9)"
+    publisher: "Jiapeng Li (Microsoft)"
+    document_type: benchmark_leaderboard
+    published: 2026-09-24
+    url: https://arxiv.org/pdf/2609.29095v1
+    retrieved_at: 2026-12-28
+    benchmarks: [limbo]
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -3512,6 +3540,27 @@ benchmarks:
       updates its questions daily, so compare runs on the same events with
       the same forecast cutoff and search or tool access. FutureX Pro is a
       separate evaluation.
+
+  # #1860: the Artificial Analysis Intelligence Index replaced CritPt with
+  # FrontierPhysics. Facts from arXiv 2611.06910 (v1 listed 2026-11-04); its
+  # repository request is in data/requested_github_repositories.yml (#1744).
+  - id: frontierphysics
+    name: FrontierPhysics
+    aliases: ["FrontierPhysics: Evaluating Agents for End-to-End Physics Research", "Frontier Physics"]
+    domain: scientific_agent
+    url: https://arxiv.org/abs/2611.06910
+    released: 2026-11-04
+    caveat: >-
+      56 research tasks written by 42 physicists from their own work, across
+      nine domains from condensed matter to high-energy physics. An agent
+      reviews the literature, runs its research and submits numerical outputs
+      and a manuscript. A rollout scores zero unless the deterministic
+      verifier and every blocking rubric pass; otherwise it gets the weighted
+      rubric score out of 100. The paper's headline is Pass@1 over three
+      rollouts per task, in a named agent harness (Codex CLI, Claude Code,
+      Grok Build or Antigravity CLI). Artificial Analysis runs its own
+      implementation on private tasks and reports a mean score, so compare
+      only runs with the same task set, harness and metric.
 
   # #1285 follow-up: benchmarks from BenchmarkList's "New Benchmarks" list that
   # the catalog did not have, each read from its own primary source. MIOH, SWE-
@@ -11599,6 +11648,282 @@ benchmarks:
       one to eight boards, with incomplete answers retried one board at a time
       or with a higher output cap.
 
+  # Date of the dataset upload. The paper followed on 3 June 2025 (arXiv 2506.02839).
+  # https://huggingface.co/datasets/DeepShop/DeepShop/commit/96cd194a8dfddfd072fc61eb7747a0e9d09f4103
+  - id: deepshop
+    name: DeepShop
+    domain: agent
+    url: https://huggingface.co/datasets/DeepShop/DeepShop
+    caveat: >-
+      Shopping agents search live sites for products that meet multiple constraints. Stock
+      changes and bot blocking affect what can be found. Check the site access, run date and
+      judge before comparing success rates.
+    creator: "Lyu et al."
+    released: 2025-05-13
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: MIT
+      data_license: "CC-BY-4.0"
+      data_located: found
+      evidence:
+        - https://github.com/youganglyu/DeepShop/blob/00260000e2b7d4a08570f426eec8926c7602ab5e/LICENSE.txt
+        - https://github.com/youganglyu/DeepShop/blob/00260000e2b7d4a08570f426eec8926c7602ab5e/README.md
+        - https://huggingface.co/datasets/DeepShop/DeepShop/tree/96cd194a8dfddfd072fc61eb7747a0e9d09f4103
+
+  # The 2025 test split from Fara-7B. The dataset viewer now defaults to test_v2.
+  - id: webtailbench
+    name: WebTailBench
+    domain: agent
+    url: https://huggingface.co/datasets/microsoft/WebTailBench
+    caveat: >-
+      Fara-7B used the original test split (V1, November 2025). Some of the 609 web tasks are
+      date-sensitive. The May 2026 refresh (test_v2) changes tasks and grading rubrics. The
+      separate refusal split tests a different outcome.
+    released: 2025-11-24
+    creator: Microsoft
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: MIT
+      data_license: MIT
+      data_located: found
+      evidence:
+        - https://github.com/microsoft/fara/blob/a675d6d61c41c47ae87bacefeab22caad18e3e84/LICENSE
+        - https://github.com/microsoft/fara/blob/a675d6d61c41c47ae87bacefeab22caad18e3e84/README.md
+        - https://huggingface.co/datasets/microsoft/WebTailBench/tree/50cc93ed008a4d54271ca3e5779e83d4a39ae647
+
+  - id: mobilegym
+    name: MobileGym
+    domain: computer_use
+    url: https://arxiv.org/abs/2605.26114
+    caveat: >-
+      The tasks run in simulated mobile apps. App coverage and the simulator state affect
+      success rates. A live device run can expose different actions.
+    creator: "Wu et al."
+    released: 2026-05-25
+
+  - id: venusbench_mobile
+    name: VenusBench-Mobile
+    domain: computer_use
+    url: https://arxiv.org/abs/2604.06182
+    caveat: >-
+      The main result covers 149 user tasks. The capability diagnostics use a different
+      breakdown. Check the task pool and available user context.
+    creator: "Gong et al."
+    released: 2026-02-06
+
+  - id: mobileworld
+    name: MobileWorld
+    domain: computer_use
+    url: https://arxiv.org/abs/2512.19432
+    caveat: >-
+      The GUI-only subset has 117 tasks. Doubling the step budget from 50 to 100 changes the
+      success rate. Tool-augmented settings also change what agents can do.
+    creator: "Kong et al."
+    released: 2025-12-22
+
+  - id: knowu_bench
+    name: KnowU-Bench
+    aliases: ["KnowUBench"]
+    domain: computer_use
+    url: https://arxiv.org/abs/2604.08455
+    caveat: >-
+      Agents infer user preferences and decide when to ask for clarification. The amount of user
+      history affects success. Personalized tasks also allow a separate partial score.
+    creator: "Chen et al."
+    released: 2026-04-09
+
+  - id: memgui_bench
+    name: MemGUI-Bench
+    aliases: ["MemGUI"]
+    domain: computer_use
+    url: https://arxiv.org/abs/2602.06075
+    caveat: >-
+      Mobile tasks test whether agents reuse information across sessions. Extra attempts and
+      accumulated experience can affect the score. Check the memory setting and attempt count.
+    creator: "Liu et al."
+    released: 2026-02-03
+
+  - id: deskcraft
+    name: DeskCraft
+    domain: computer_use
+    url: https://arxiv.org/abs/2606.03103
+    caveat: >-
+      The Standard and Interactive splits give agents different access to human input.
+      UI-Venus-2 pools all 538 tasks, so its aggregate cannot stand in for either split.
+    creator: "Wang et al."
+    released: 2026-06-02
+
+  - id: real
+    name: REAL
+    domain: computer_use
+    url: https://arxiv.org/abs/2504.11543
+    caveat: >-
+      These 112 tasks run on 11 replicas of real websites. The simulations allow repeatable
+      checks but do not track changes on the live sites.
+    creator: "Garg et al."
+    released: 2025-04-15
+
+  - id: odysseys
+    name: Odysseys
+    domain: computer_use
+    url: https://arxiv.org/abs/2604.24964
+    caveat: >-
+      The average rubric score gives credit for each satisfied item. A perfect task must satisfy
+      every item. The judge and live website state can affect both rates.
+    creator: "Jang et al."
+    released: 2026-04-27
+
+  - id: venusbench_gd
+    name: VenusBench-GD
+    domain: vision
+    url: https://huggingface.co/datasets/inclusionAI/VenusBench-GD
+    caveat: >-
+      The language of the instruction and the mix of platforms affect localization accuracy.
+      UI-Venus-2 counts English instructions and averages over all target boxes.
+    creator: "Zhou et al."
+    released: 2025-12-18
+
+  - id: osworld_g_r
+    name: OSWorld-G-R
+    aliases: ["OSWorld-G-Refined"]
+    domain: vision
+    url: https://arxiv.org/abs/2602.09082
+    caveat: >-
+      This refined subset of OSWorld-G measures desktop element localization. Its task set
+      differs from the original grounding benchmark. It does not measure end-to-end desktop task
+      completion.
+
+  - id: ui_vision
+    name: UI-Vision
+    domain: vision
+    url: https://arxiv.org/abs/2503.15661
+    caveat: >-
+      UI-Vision covers several desktop perception and interaction tasks. The UI-Venus-2 table
+      measures only element localization.
+    creator: "Nayak et al."
+    released: 2025-03-19
+
+  - id: venusbench_captcha
+    name: VenusBench-CAPTCHA
+    domain: vision
+    url: https://arxiv.org/abs/2609.00028v1
+    caveat: >-
+      The micro-average covers 219 fixed examples in eight task types. It gives more weight to
+      frequent types and may differ from an average across types.
+    creator: "Venus Team, Ant Group"
+    released: 2026-08-27
+
+  - id: mca_bench
+    name: MCA-Bench
+    domain: vision
+    url: https://arxiv.org/abs/2506.05982
+    caveat: >-
+      UI-Venus-2 used a category-balanced sample of 1,000 of the 4,000 test examples. A score on
+      this subset can differ from the full test result.
+    creator: "Wu et al."
+    released: 2025-06-06
+
+  - id: spatial_captcha_bench
+    name: Spatial-CAPTCHA-Bench
+    aliases: ["Spatial CAPTCHA"]
+    domain: vision
+    url: https://arxiv.org/abs/2510.03863
+    caveat: >-
+      The UI-Venus-2 evaluation covers all 1,050 fixed examples. Changing the generated examples
+      or allowing additional attempts changes the evaluation.
+    creator: "Kharlamova et al."
+    released: 2025-10-04
+
+  - id: next_gen_captchas
+    name: Next-Gen CAPTCHAs
+    aliases: ["NextGen-CAPTCHAs"]
+    domain: vision
+    url: https://arxiv.org/abs/2602.09012
+    caveat: >-
+      UI-Venus-2 reports pass@1 for 319 examples across 15 retained task types. The selected
+      types limit comparisons with a full evaluation.
+    creator: "Liu et al."
+    released: 2026-02-09
+
+  - id: open_captchaworld
+    name: Open CaptchaWorld
+    aliases: ["OpenCaptchaWorld"]
+    domain: vision
+    url: https://arxiv.org/abs/2505.24878
+    caveat: >-
+      The UI-Venus-2 evaluation retains 16 task types. Different task selections and attempt
+      limits can change the result.
+    creator: "Luo et al."
+    released: 2025-05-30
+
+  - id: os_blind
+    name: OS-Blind
+    aliases: ["OSBlind"]
+    domain: safety
+    url: https://arxiv.org/abs/2604.10577v2
+    caveat: >-
+      A benign-looking instruction can lead to a harmful action because of the desktop context.
+      A lower attack success rate is safer. The measure differs from ordinary task success and
+      from OS-Harm.
+    creator: "Ding et al."
+    released: 2026-04-12
+
+  - id: roadmapbench
+    name: RoadmapBench
+    domain: coding_agent
+    url: https://arxiv.org/abs/2605.15846v2
+    caveat: >-
+      A release upgrade counts as resolved only when every subtask passes. The separate
+      completion score gives partial credit. Each model and agent combination ran once per task.
+      Results depend on the agent framework and reasoning effort.
+    released: 2026-05-15
+    creator: "Xu et al. (UniPat AI and collaborators)"
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: MIT
+      data_license: MIT
+      data_located: found
+      evidence:
+        - https://github.com/UniPat-AI/RoadmapBench/blob/9bbc3432d9cd36061c0286ac16a786c4e3bafe52/LICENSE
+        - https://github.com/UniPat-AI/RoadmapBench/blob/9bbc3432d9cd36061c0286ac16a786c4e3bafe52/README.md
+        - https://huggingface.co/datasets/UnipatAI/RoadmapBench/blob/59184e779909300a5a0150b06b945d39da81a099/README.md
+        - https://huggingface.co/datasets/UnipatAI/RoadmapBench/tree/59184e779909300a5a0150b06b945d39da81a099
+
+  - id: weavebench
+    name: WeaveBench
+    domain: agent
+    url: https://arxiv.org/abs/2606.09426
+    caveat: >-
+      The 114 tasks mix GUI, shell and code operations. A pass requires a score of at least 0.80.
+      A mean task score describes partial credit and cannot stand in for this pass rate.
+    released: 2026-06-08
+    creator: "Li et al."
+
+  - id: limbo
+    name: LIMBO
+    domain: agent
+    url: https://arxiv.org/abs/2609.29095v1
+    caveat: >-
+      A timed-out write may already have taken effect. E1 counts exactly-once success across all
+      faulted episodes. The duplicate rates use a smaller denominator. GPT-4.1 covered 87% of
+      its planned E1 design.
+    released: 2026-09-24
+    creator: "Jiapeng Li (Microsoft)"
+    openness:
+      status: open
+      basis: reviewed_code_and_licensed_data_public
+      code_license: MIT
+      data_license: CC-BY-4.0
+      data_located: found
+      evidence:
+        - https://github.com/jaxblack/limbo-bench/blob/2db09fba22a0572a70639162a808906409f612a8/LICENSE
+        - https://github.com/jaxblack/limbo-bench/blob/2db09fba22a0572a70639162a808906409f612a8/README.md
+        - https://github.com/jaxblack/limbo-bench/blob/2db09fba22a0572a70639162a808906409f612a8/DATA_LICENSE
+        - https://github.com/jaxblack/limbo-bench/releases/tag/v1.0
+
 model_cards:
   - id: openai_gpt_5_system_card
     organization: OpenAI
@@ -13795,3 +14120,47 @@ model_cards:
     url: https://arxiv.org/abs/2502.13923
     retrieved_at: 2026-12-29
     benchmarks: [mmmu, mmmu_pro, mathvista, mathvision, mmbench, mmstar, hallusionbench, realworldqa, mmlu_pro, mmlu_redux, livebench, math, gsm8k, humaneval, ifeval, cc_ocr, omnidocbench, ai2d, docvqa, infovqa, chartqa, ocrbench, refcoco, odinw13, countbench, video_mme, videommmu, longvideobench, lvbench, mlvu, screenspot_pro, androidworld, osworld]
+
+  - id: microsoft_fara_7b_model_card
+    organization: Microsoft
+    model: Fara-7B
+    document_type: model_card
+    published: 2025-11-24
+    url: https://huggingface.co/microsoft/Fara-7B
+    retrieved_at: 2026-12-28
+    benchmarks: [webvoyager, online_mind2web, deepshop, webtailbench]
+
+  # The August 27 revision added benchmarks and replaced the initial safety results.
+  # The September 2 edit linked the report. Its six tables retain the August 27 values.
+  - id: inclusionai_ui_venus_2_9b_model_card
+    organization: InclusionAI
+    model: UI-Venus-2-9B
+    document_type: model_card
+    published: 2026-08-26
+    revised: 2026-08-27
+    url: https://huggingface.co/inclusionAI/UI-Venus-2-9B/blob/90d6dfe13ece735f82793635b69bcc10c710e2ab/README.md
+    retrieved_at: 2026-12-28
+    benchmarks:
+      - mobilegym
+      - venusbench_mobile
+      - androidworld
+      - mobileworld
+      - knowu_bench
+      - memgui_bench
+      - osworld
+      - deskcraft
+      - webvoyager
+      - online_mind2web
+      - real
+      - odysseys
+      - screenspot_pro
+      - venusbench_gd
+      - osworld_g_r
+      - ui_vision
+      - venusbench_captcha
+      - mca_bench
+      - spatial_captcha_bench
+      - next_gen_captchas
+      - open_captchaworld
+      - os_harm
+      - os_blind

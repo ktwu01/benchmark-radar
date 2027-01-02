@@ -664,6 +664,9 @@ const I18N = {
     Media: "媒体报道",
     FAQ: "常见问题",
     "Getting started": "新手入门",
+    "New here?": "第一次来？",
+    "Getting started walks through each view": "新手入门逐一介绍每个视图",
+    "Hide this tip": "隐藏此提示",
     "Get benchmark updates by email": "通过邮件获取 benchmark 更新",
     "Email address": "邮箱地址",
     Subscribe: "订阅",
@@ -1269,6 +1272,7 @@ const I18N = {
     "Continue your search for “{query}” with the CLI.": "用命令行继续搜索“{query}”。",
     "Agent prompt": "给编程智能体的提示词",
     "Read the setup guide": "查看安装指南",
+    "Watch the 2-minute video": "观看 2 分钟视频教程",
     "Share Benchmark Radar": "分享 Benchmark Radar",
     "Share card": "分享卡片",
     "Share {name} as a card": "将 {name} 分享为卡片",
@@ -3994,6 +3998,47 @@ function renderHomeStats() {
 // The section jump bar (#438). A link shows when its section is shown and has
 // content, so the bar never points at an empty or hidden card; CSS shows the
 // bar only where the sidebar stacks under the results.
+// A first visit's pointer to /start/ (#498). Shown only where storage works,
+// so a reader who dismissed or followed it never sees it again.
+const START_HINT_KEY = "benchmark-radar:start-hint-done:v1";
+
+function startHintDone() {
+  try {
+    if (window.localStorage.getItem(START_HINT_KEY) === "1") return true;
+    // Readable is not enough: with a full quota a dismissal could not be
+    // written, and the tip would come back on every visit. Probe a write.
+    const probe = `${START_HINT_KEY}:probe`;
+    window.localStorage.setItem(probe, "1");
+    window.localStorage.removeItem(probe);
+    return false;
+  } catch (_) {
+    // Without writable storage the tip could not stay dismissed, so it never shows.
+    return true;
+  }
+}
+
+function markStartHintDone() {
+  try {
+    window.localStorage.setItem(START_HINT_KEY, "1");
+  } catch (_) {
+    // Storage can be unavailable (private browsing, some readers).
+  }
+}
+
+function bindStartHint() {
+  const hint = byId("start-hint");
+  if (!hint) return;
+  hint.hidden = startHintDone();
+  const done = () => {
+    markStartHintDone();
+    hint.hidden = true;
+  };
+  // Hidden as well as remembered, so a page restored by Back from the
+  // back/forward cache does not still show it.
+  byId("start-hint-link")?.addEventListener("click", done);
+  byId("start-hint-dismiss")?.addEventListener("click", done);
+}
+
 function renderHomeJump() {
   const bar = byId("home-jump");
   if (!bar) return;
@@ -5263,7 +5308,7 @@ function filteredObservations() {
   }
   const matchesQuery = (item) => (indexed
     ? Boolean(indexMatches?.has(item.search_row))
-    : `${item.title} ${item.summary} ${item.source}`.toLowerCase().includes(query));
+    : `${item.title} ${item.summary} ${item.source} ${item.source_id}`.toLowerCase().includes(query));
   const matches = observations.filter((item) => {
     return (
       (state.todayDate === "all" || (range
@@ -13563,6 +13608,12 @@ function finishUtilityClose(utility, ownsHistoryEntry) {
 const CLI_SKILL_URL =
   "https://github.com/ktwu01/benchmark-radar/blob/main/skills/benchmark-radar/SKILL.md";
 const CLI_SKILL_INSTALL = "npx skills add ktwu01/benchmark-radar";
+// Mirrors CLI_TUTORIAL in site_video.py. YouTube is blocked in mainland China,
+// so a reader on the Chinese page gets the Bilibili upload.
+const CLI_VIDEO_URL = {
+  en: "https://www.youtube.com/watch?v=yKLfTTwv-CU",
+  zh: "https://www.bilibili.com/video/BV1hr2YzjEHi/",
+};
 
 function cliAgentPrompt(query) {
   return [
@@ -13612,6 +13663,11 @@ function openCli(updateUrl = true) {
       text: t("Read the setup guide"),
       attrs: { href: CLI_SKILL_URL, target: "_blank", rel: "noopener noreferrer" },
     }),
+    element("a", {
+      className: "secondary-link dialog-link",
+      text: t("Watch the 2-minute video"),
+      attrs: { href: CLI_VIDEO_URL[getLang()] ?? CLI_VIDEO_URL.en, target: "_blank", rel: "noopener" },
+    }),
   ]);
   showModalDialog(dialog);
 }
@@ -13629,6 +13685,7 @@ const scheduleLeaderboardRender = debounce(() => {
 
 function bindEvents() {
   bindHomeJump();
+  bindStartHint();
   const compactBrowser = window.matchMedia?.("(max-width: 1050px)");
   if (compactBrowser) {
     const syncBrowser = () => {
@@ -14607,7 +14664,7 @@ async function findSearchMatches(index, query) {
       await ensureSearchRows([...candidates], index);
       return new Set([...candidates].filter((row) => {
         const item = index.fullRows.get(row);
-        return `${item.title} ${item.summary} ${item.source}`.toLowerCase().includes(query);
+        return `${item.title} ${item.summary} ${item.source} ${item.source_id}`.toLowerCase().includes(query);
       }));
     }
   }

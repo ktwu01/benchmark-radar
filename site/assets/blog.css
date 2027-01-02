@@ -354,7 +354,7 @@
   color: var(--ink);
   line-height: 1.4;
   text-decoration: none;
-  transition: border-color 140ms ease, background 140ms ease;
+  transition: border-color 140ms var(--ease-out), background 140ms var(--ease-out);
 }
 
 .blog-page .link-card:hover {
@@ -388,7 +388,7 @@
 .blog-page .blog-index .blog-card {
   border-color: var(--line);
   box-shadow: none;
-  transition: border-color 140ms ease;
+  transition: border-color 140ms var(--ease-out);
 }
 
 .blog-page .blog-index .blog-card:hover {
@@ -594,7 +594,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 140ms ease, color 140ms ease;
+  transition: background 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 
 .blog-page .pub-copy-btn:hover,
@@ -676,13 +676,14 @@
   text-decoration: underline;
 }
 
-/* Click-to-play video thumbnail on /faq/ (site_video.py). The frame keeps the
-   thumbnail's 16:9 box, so the page does not jump when the player loads. */
+/* Video thumbnail on /faq/ (site_video.py). The frame keeps the thumbnail's
+   16:9 box, so the page does not jump when the player loads. Only the direct
+   child link is the frame; the caption's link to the other platform is text. */
 .blog-page .video-embed {
   margin: 14px 0 6px;
 }
 
-.blog-page .video-embed a,
+.blog-page .video-embed > a,
 .blog-page .video-embed iframe {
   position: relative;
   display: block;
@@ -711,7 +712,7 @@
   border-radius: 50%;
   background: rgba(17, 17, 17, 0.78);
   transform: translate(-50%, -50%);
-  transition: background 160ms ease-out;
+  transition: background 160ms var(--ease-out);
 }
 
 .blog-page .video-play::after {
@@ -725,8 +726,8 @@
   transform: translate(-50%, -50%);
 }
 
-.blog-page .video-embed a:hover .video-play,
-.blog-page .video-embed a:focus-visible .video-play {
+.blog-page .video-embed > a:hover .video-play,
+.blog-page .video-embed > a:focus-visible .video-play {
   background: #1d6b66;
 }
 

@@ -1105,6 +1105,111 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: webvoyager
+    metric: "task success rate"
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: online_mind2web
+    metric: "task success rate"
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: deepshop
+    metric: "task success rate"
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: webtailbench
+    metric: "task success rate"
+    direction: higher_is_better
+    unit: percent
+
+  - benchmark_id: mobilegym
+    metric: success_rate
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: venusbench_mobile
+    metric: success_rate
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: mobileworld
+    metric: success_rate
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: knowu_bench
+    metric: success_rate
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: memgui_bench
+    metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: deskcraft
+    metric: success_rate
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: real
+    metric: success_rate
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: odysseys
+    metric: average_rubric_score
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: venusbench_gd
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: osworld_g_r
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: ui_vision
+    metric: accuracy
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: venusbench_captcha
+    metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: mca_bench
+    metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: spatial_captcha_bench
+    metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: next_gen_captchas
+    metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: open_captchaworld
+    metric: pass@1
+    direction: higher_is_better
+    unit: percent
+  - benchmark_id: os_harm
+    metric: attack_success_rate
+    direction: lower_is_better
+    unit: percent
+  - benchmark_id: os_blind
+    metric: attack_success_rate
+    direction: lower_is_better
+    unit: percent
+
+  - benchmark_id: roadmapbench
+    metric: resolved
+    direction: higher_is_better
+    unit: percent
+
+  - benchmark_id: weavebench
+    metric: pass_rate
+    direction: higher_is_better
+    unit: percent
+
+  - benchmark_id: limbo
+    metric: exactly_once_success
+    direction: higher_is_better
+    unit: percent
+
   # RobotAgentBench (#1945). Average is the mean of the five task-level scores;
   # Open-Ended is scenario-level progress, reported separately.
   - benchmark_id: robotagentbench
@@ -39761,5 +39866,2523 @@ results:
     source_id: robotagentbench_paper_2610_34649v1
     reported_at: 2026-10-26
     value: 10.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+
+  # Fara-7B. Model card §4. The technical report, Table 9 (p. 16), confirms all 28 values.
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge, about 48
+      tasks removed and 50 dates updated
+    model: GPT-5
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 90.6
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, o4-mini judge
+    model: GPT-5
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 57.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge
+    model: GPT-5
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 49.1
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, Microsoft Task
+      Verification with o4-mini
+    model: GPT-5
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 60.4
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge, about 48
+      tasks removed and 50 dates updated
+    model: o3
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 79.3
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, o4-mini judge
+    model: o3
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 55.4
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge
+    model: o3
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 49.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, Microsoft Task
+      Verification with o4-mini
+    model: o3
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 52.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge, about 48
+      tasks removed and 50 dates updated
+    model: GPT-4o
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 65.1
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, o4-mini judge
+    model: GPT-4o
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 34.6
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, GPT-4o judge
+    model: GPT-4o
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 16.0
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, WebSurfer with Set-of-Marks, mean of 3
+      runs, 100 steps, up to 5 retries for environment failures only, Microsoft Task
+      Verification with o4-mini
+    model: GPT-4o
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 30.8
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, Set-of-Marks, mean of 3 runs, 100 steps,
+      up to 5 retries for environment failures only, GPT-4o judge, about 48 tasks removed and 50
+      dates updated
+    model: "GLM-4.1V-9B-Thinking"
+    organization: "Z.ai"
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 66.8
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, Set-of-Marks, mean of 3 runs, 100 steps,
+      up to 5 retries for environment failures only, o4-mini judge
+    model: "GLM-4.1V-9B-Thinking"
+    organization: "Z.ai"
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 33.9
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, Set-of-Marks, mean of 3 runs, 100 steps,
+      up to 5 retries for environment failures only, GPT-4o judge
+    model: "GLM-4.1V-9B-Thinking"
+    organization: "Z.ai"
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 32.0
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, Set-of-Marks, mean of 3 runs, 100 steps,
+      up to 5 retries for environment failures only, Microsoft Task Verification with o4-mini
+    model: "GLM-4.1V-9B-Thinking"
+    organization: "Z.ai"
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 22.4
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, about 48 tasks removed
+      and 50 dates updated, November 2025 Responses API
+    model: computer-use-preview
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 70.9
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, o4-mini judge, November 2025
+      Responses API
+    model: computer-use-preview
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 42.9
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, November 2025
+      Responses API
+    model: computer-use-preview
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 24.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, Microsoft Task Verification with
+      o4-mini, November 2025 Responses API
+    model: computer-use-preview
+    organization: OpenAI
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 25.7
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, about 48 tasks removed
+      and 50 dates updated, OSWorld agent loop
+    model: "UI-TARS-1.5-7B"
+    organization: ByteDance
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 66.4
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, o4-mini judge, OSWorld agent loop
+    model: "UI-TARS-1.5-7B"
+    organization: ByteDance
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 31.3
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, OSWorld agent loop
+    model: "UI-TARS-1.5-7B"
+    organization: ByteDance
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 11.6
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, Microsoft Task Verification with
+      o4-mini, OSWorld agent loop
+    model: "UI-TARS-1.5-7B"
+    organization: ByteDance
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 19.5
+    read_from: html_text
+    reported_by: Microsoft
+  - benchmark_id: webvoyager
+    instrument: webvoyager_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge, about 48 tasks removed
+      and 50 dates updated
+    model: Fara-7B
+    organization: Microsoft
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 73.5
+    read_from: html_text
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, o4-mini judge
+    model: Fara-7B
+    organization: Microsoft
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 34.1
+    read_from: html_text
+  - benchmark_id: deepshop
+    instrument: deepshop_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, GPT-4o judge
+    model: Fara-7B
+    organization: Microsoft
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 26.2
+    read_from: html_text
+  - benchmark_id: webtailbench
+    instrument: webtailbench_v1_microsoft_fara_2025
+    protocol: >-
+      Fara-7B evaluation, online Browserbase sessions, native computer use, mean of 3 runs, 100
+      steps, up to 5 retries for environment failures only, Microsoft Task Verification with
+      o4-mini
+    model: Fara-7B
+    organization: Microsoft
+    source_id: microsoft_fara_7b_model_card
+    reported_at: 2025-11-24
+    value: 38.4
+    read_from: html_text
+
+  # UI-Venus-2-9B model card, six tables. See also arXiv:2609.00028v1, Tables 1–6.
+  # The card marks author-run or reproduced baselines with an asterisk. Preserve that
+  # distinction in protocol and give InclusionAI credit for reporting external models.
+  # The OSWorld success metric accepts binary accuracy. Odysseys uses mean rubric
+  # credit. Partial score and perfect task rate have different denominators or rules.
+  # Mobile Use (Table 1)
+  - benchmark_id: mobilegym
+    instrument: mobilegym_ui_venus_2
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, mobile simulation, task success rate
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 9.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_mobile
+    instrument: venusbench_mobile_149
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 149 tasks in the primary pool, task
+      success rate
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 15.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: androidworld
+    instrument: androidworld_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, interactive Android tasks, task success
+      rate
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 57.8
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 117 GUI-only tasks, task success rate,
+      50 steps
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 18.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 117 GUI-only tasks, task success rate,
+      100 steps
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 18.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: knowu_bench
+    instrument: knowu_bench_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, overall success on personalized mobile
+      assistance tasks
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 33.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: memgui_bench
+    instrument: memgui_bench_main
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, mobile memory tasks, main results,
+      pass@1
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 6.2
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobilegym
+    instrument: mobilegym_ui_venus_2
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, mobile simulation, task success rate
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 24.6
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_mobile
+    instrument: venusbench_mobile_149
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 149 tasks in the primary pool, task
+      success rate
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 28.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: androidworld
+    instrument: androidworld_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, interactive Android tasks, task success
+      rate
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 70.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 117 GUI-only tasks, task success rate,
+      50 steps
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 36.8
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 117 GUI-only tasks, task success rate,
+      100 steps
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 41.9
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: memgui_bench
+    instrument: memgui_bench_main
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, mobile memory tasks, main results,
+      pass@1
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 25.7
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobilegym
+    instrument: mobilegym_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, mobile simulation, task success rate
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 52.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_mobile
+    instrument: venusbench_mobile_149
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 149 tasks in the primary pool, task
+      success rate
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 20.1
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 117 GUI-only tasks, task success rate,
+      50 steps
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 63.2
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: knowu_bench
+    instrument: knowu_bench_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, overall success on personalized mobile
+      assistance tasks
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 51.6
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: memgui_bench
+    instrument: memgui_bench_main
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, mobile memory tasks, main results,
+      pass@1
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 65.6
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobilegym
+    instrument: mobilegym_ui_venus_2
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, mobile simulation, task success rate
+    model: "UI-Venus-1.5-30B-A3B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 21.5
+    read_from: html_text
+  - benchmark_id: venusbench_mobile
+    instrument: venusbench_mobile_149
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 149 tasks in the primary pool, task
+      success rate
+    model: "UI-Venus-1.5-30B-A3B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 21.5
+    read_from: html_text
+  - benchmark_id: androidworld
+    instrument: androidworld_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, interactive Android tasks, task success
+      rate
+    model: "UI-Venus-1.5-30B-A3B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 77.6
+    read_from: html_text
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 117 GUI-only tasks, task success rate,
+      50 steps
+    model: "UI-Venus-1.5-30B-A3B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 17.1
+    read_from: html_text
+  - benchmark_id: memgui_bench
+    instrument: memgui_bench_main
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, mobile memory tasks, main results,
+      pass@1
+    model: "UI-Venus-1.5-30B-A3B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 10.9
+    read_from: html_text
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 117 GUI-only tasks, task success rate,
+      50 steps
+    model: "Qwen-UI-Agent-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 82.1
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 117 GUI-only tasks, task success rate,
+      100 steps
+    model: "Qwen-UI-Agent-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 85.5
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mobilegym
+    instrument: mobilegym_ui_venus_2
+    protocol: >-
+      UI-Venus-2, mobile simulation, task success rate
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 52.7
+    read_from: html_text
+  - benchmark_id: venusbench_mobile
+    instrument: venusbench_mobile_149
+    protocol: >-
+      UI-Venus-2, 149 tasks in the primary pool, task success rate
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 46.5
+    read_from: html_text
+  - benchmark_id: androidworld
+    instrument: androidworld_ui_venus_2
+    protocol: >-
+      UI-Venus-2, interactive Android tasks, task success rate
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 80.2
+    read_from: html_text
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2, 117 GUI-only tasks, task success rate, 50 steps
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 65.8
+    read_from: html_text
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2, 117 GUI-only tasks, task success rate, 100 steps
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 75.2
+    read_from: html_text
+  - benchmark_id: knowu_bench
+    instrument: knowu_bench_ui_venus_2
+    protocol: >-
+      UI-Venus-2, overall success on personalized mobile assistance tasks
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 56.5
+    read_from: html_text
+  - benchmark_id: memgui_bench
+    instrument: memgui_bench_main
+    protocol: >-
+      UI-Venus-2, mobile memory tasks, main results, pass@1
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 62.6
+    read_from: html_text
+  - benchmark_id: mobilegym
+    instrument: mobilegym_ui_venus_2
+    protocol: >-
+      UI-Venus-2, mobile simulation, task success rate
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 60.5
+    read_from: html_text
+  - benchmark_id: venusbench_mobile
+    instrument: venusbench_mobile_149
+    protocol: >-
+      UI-Venus-2, 149 tasks in the primary pool, task success rate
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 48.7
+    read_from: html_text
+  - benchmark_id: androidworld
+    instrument: androidworld_ui_venus_2
+    protocol: >-
+      UI-Venus-2, interactive Android tasks, task success rate
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 84.0
+    read_from: html_text
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2, 117 GUI-only tasks, task success rate, 50 steps
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 76.1
+    read_from: html_text
+  - benchmark_id: mobileworld
+    instrument: mobileworld_gui_117
+    protocol: >-
+      UI-Venus-2, 117 GUI-only tasks, task success rate, 100 steps
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 82.9
+    read_from: html_text
+  - benchmark_id: knowu_bench
+    instrument: knowu_bench_ui_venus_2
+    protocol: >-
+      UI-Venus-2, overall success on personalized mobile assistance tasks
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 59.7
+    read_from: html_text
+  - benchmark_id: memgui_bench
+    instrument: memgui_bench_main
+    protocol: >-
+      UI-Venus-2, mobile memory tasks, main results, pass@1
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 70.3
+    read_from: html_text
+
+  # Computer Use (Table 2)
+  - benchmark_id: osworld
+    instrument: osworld_verified
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-Verified, 361 tasks, task
+      success, action scaffolds vary by model
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 41.8
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_2.0
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, OSWorld 2.0, 108 tasks, 150 steps,
+      binary task accuracy
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 0.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: deskcraft
+    instrument: deskcraft_ui_venus_2_538
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 538 tasks pooled across Standard and
+      Interactive, combined task success
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 14.6
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_verified
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-Verified, 361 tasks, task
+      success, action scaffolds vary by model
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 62.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_2.0
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, OSWorld 2.0, 108 tasks, 150 steps,
+      binary task accuracy
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 0.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: deskcraft
+    instrument: deskcraft_ui_venus_2_538
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 538 tasks pooled across Standard and
+      Interactive, combined task success
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 28.7
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_verified
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-Verified, 361 tasks, task
+      success, action scaffolds vary by model
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 73.1
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_2.0
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld 2.0, 108 tasks, 150 steps,
+      binary task accuracy
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 1.9
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: deskcraft
+    instrument: deskcraft_ui_venus_2_538
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 538 tasks pooled across Standard and
+      Interactive, combined task success
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 41.4
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_verified
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-Verified, 361 tasks, task
+      success, action scaffolds vary by model
+    model: "GPT-5.5"
+    organization: "OpenAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 78.7
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_2.0
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld 2.0, 108 tasks, 150 steps,
+      binary task accuracy
+    model: "GPT-5.5"
+    organization: "OpenAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 13.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_verified
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-Verified, 361 tasks, task
+      success, action scaffolds vary by model
+    model: "Claude Opus 4.8"
+    organization: "Anthropic"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 83.4
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_verified
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-Verified, 361 tasks, task
+      success, action scaffolds vary by model
+    model: "Qwen-UI-Agent-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 79.5
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld
+    instrument: osworld_verified
+    protocol: >-
+      UI-Venus-2, OSWorld-Verified, 361 tasks, task success, action scaffolds vary by model
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 70.8
+    read_from: html_text
+  - benchmark_id: osworld
+    instrument: osworld_2.0
+    protocol: >-
+      UI-Venus-2, OSWorld 2.0, 108 tasks, 150 steps, binary task accuracy
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 0.0
+    read_from: html_text
+  - benchmark_id: deskcraft
+    instrument: deskcraft_ui_venus_2_538
+    protocol: >-
+      UI-Venus-2, 538 tasks pooled across Standard and Interactive, combined task success
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 48.0
+    read_from: html_text
+  - benchmark_id: osworld
+    instrument: osworld_verified
+    protocol: >-
+      UI-Venus-2, OSWorld-Verified, 361 tasks, task success, action scaffolds vary by model
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 80.5
+    read_from: html_text
+  - benchmark_id: osworld
+    instrument: osworld_2.0
+    protocol: >-
+      UI-Venus-2, OSWorld 2.0, 108 tasks, 150 steps, binary task accuracy
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 2.8
+    read_from: html_text
+  - benchmark_id: deskcraft
+    instrument: deskcraft_ui_venus_2_538
+    protocol: >-
+      UI-Venus-2, 538 tasks pooled across Standard and Interactive, combined task success
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 55.5
+    read_from: html_text
+
+  # Web Navigation (Table 3)
+  - benchmark_id: webvoyager
+    instrument: webvoyager_ui_venus_2_595
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, refreshed WebVoyager split, 595 live
+      tasks, task success rate
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 46.9
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_ui_venus_2
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, live web navigation, task success rate
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 27.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: real
+    instrument: real_112
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 112 tasks on 11 website replicas, task
+      success rate
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 18.2
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: odysseys
+    instrument: odysseys_200
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 200 web tasks, mean fraction of rubric
+      items satisfied, gemini-3.1-flash-lite-preview judge
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 42.6
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: webvoyager
+    instrument: webvoyager_ui_venus_2_595
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, refreshed WebVoyager split, 595 live
+      tasks, task success rate
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 84.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_ui_venus_2
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, live web navigation, task success rate
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 55.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: real
+    instrument: real_112
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 112 tasks on 11 website replicas, task
+      success rate
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 27.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: odysseys
+    instrument: odysseys_200
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 200 web tasks, mean fraction of rubric
+      items satisfied, gemini-3.1-flash-lite-preview judge
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 39.5
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: webvoyager
+    instrument: webvoyager_ui_venus_2_595
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, refreshed WebVoyager split, 595 live
+      tasks, task success rate
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 85.1
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_ui_venus_2
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, live web navigation, task success rate
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 68.5
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: real
+    instrument: real_112
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 112 tasks on 11 website replicas, task
+      success rate
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 74.4
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: odysseys
+    instrument: odysseys_200
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, 200 web tasks, mean fraction of rubric
+      items satisfied, gemini-3.1-flash-lite-preview judge
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 60.2
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: webvoyager
+    instrument: webvoyager_ui_venus_2_595
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, refreshed WebVoyager split, 595 live
+      tasks, task success rate
+    model: "Claude Opus 4.6"
+    organization: "Anthropic"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 88.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: odysseys
+    instrument: odysseys_200
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 200 web tasks, mean fraction of rubric
+      items satisfied, gemini-3.1-flash-lite-preview judge
+    model: "Claude Opus 4.6"
+    organization: "Anthropic"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 68.9
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: webvoyager
+    instrument: webvoyager_ui_venus_2_595
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, refreshed WebVoyager split, 595 live
+      tasks, task success rate, 100 steps, robust protocol, mean of three runs
+    model: "Fara-1.5-27B"
+    organization: "Microsoft"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 89.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, live web navigation, task success rate
+    model: "Fara-1.5-27B"
+    organization: "Microsoft"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 72.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: webvoyager
+    instrument: webvoyager_ui_venus_2_595
+    protocol: >-
+      UI-Venus-2, refreshed WebVoyager split, 595 live tasks, task success rate
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 90.8
+    read_from: html_text
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_ui_venus_2
+    protocol: >-
+      UI-Venus-2, live web navigation, task success rate
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 74.0
+    read_from: html_text
+  - benchmark_id: real
+    instrument: real_112
+    protocol: >-
+      UI-Venus-2, 112 tasks on 11 website replicas, task success rate
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 76.9
+    read_from: html_text
+  - benchmark_id: odysseys
+    instrument: odysseys_200
+    protocol: >-
+      UI-Venus-2, 200 web tasks, mean fraction of rubric items satisfied,
+      gemini-3.1-flash-lite-preview judge
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 77.3
+    read_from: html_text
+  - benchmark_id: webvoyager
+    instrument: webvoyager_ui_venus_2_595
+    protocol: >-
+      UI-Venus-2, refreshed WebVoyager split, 595 live tasks, task success rate
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 93.4
+    read_from: html_text
+  - benchmark_id: online_mind2web
+    instrument: online_mind2web_ui_venus_2
+    protocol: >-
+      UI-Venus-2, live web navigation, task success rate
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 78.3
+    read_from: html_text
+  - benchmark_id: real
+    instrument: real_112
+    protocol: >-
+      UI-Venus-2, 112 tasks on 11 website replicas, task success rate
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 80.2
+    read_from: html_text
+  - benchmark_id: odysseys
+    instrument: odysseys_200
+    protocol: >-
+      UI-Venus-2, 200 web tasks, mean fraction of rubric items satisfied,
+      gemini-3.1-flash-lite-preview judge
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 80.4
+    read_from: html_text
+
+  # GUI Grounding (Table 4)
+  - benchmark_id: screenspot_pro
+    instrument: screenspot_pro_ui_venus_2
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, element localization accuracy on
+      professional software screenshots
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 65.2
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_gd
+    instrument: venusbench_gd_english
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, English instructions, micro-average
+      point-in-box accuracy
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 67.7
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld_g_r
+    instrument: osworld_g_refined
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, OSWorld-G refined split, element
+      localization accuracy
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 76.9
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: ui_vision
+    instrument: ui_vision_grounding
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, desktop element localization accuracy,
+      grounding tasks only
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 58.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: screenspot_pro
+    instrument: screenspot_pro_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, element localization accuracy on
+      professional software screenshots
+    model: "Qwen3.7-Plus"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 68.9
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_gd
+    instrument: venusbench_gd_english
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, English instructions, micro-average
+      point-in-box accuracy
+    model: "Qwen3.7-Plus"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 75.2
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld_g_r
+    instrument: osworld_g_refined
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-G refined split, element
+      localization accuracy
+    model: "Qwen3.7-Plus"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 78.2
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: ui_vision
+    instrument: ui_vision_grounding
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, desktop element localization accuracy,
+      grounding tasks only
+    model: "Qwen3.7-Plus"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 68.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: screenspot_pro
+    instrument: screenspot_pro_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, element localization accuracy on
+      professional software screenshots
+    model: "Seed 2.1 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 65.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_gd
+    instrument: venusbench_gd_english
+    protocol: >-
+      UI-Venus-2 authors ran or reproduced this baseline, English instructions, micro-average
+      point-in-box accuracy
+    model: "Seed 2.1 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 73.9
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld_g_r
+    instrument: osworld_g_refined
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-G refined split, element
+      localization accuracy
+    model: "Seed 2.1 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 78.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: ui_vision
+    instrument: ui_vision_grounding
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, desktop element localization accuracy,
+      grounding tasks only
+    model: "Seed 2.1 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 62.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: screenspot_pro
+    instrument: screenspot_pro_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, element localization accuracy on
+      professional software screenshots
+    model: "UI-Venus-1.5-30B-A3B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 69.6
+    read_from: html_text
+  - benchmark_id: venusbench_gd
+    instrument: venusbench_gd_english
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, English instructions, micro-average
+      point-in-box accuracy
+    model: "UI-Venus-1.5-30B-A3B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 75.0
+    read_from: html_text
+  - benchmark_id: osworld_g_r
+    instrument: osworld_g_refined
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-G refined split, element
+      localization accuracy
+    model: "UI-Venus-1.5-30B-A3B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 76.4
+    read_from: html_text
+  - benchmark_id: ui_vision
+    instrument: ui_vision_grounding
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, desktop element localization accuracy,
+      grounding tasks only
+    model: "UI-Venus-1.5-30B-A3B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 54.7
+    read_from: html_text
+  - benchmark_id: screenspot_pro
+    instrument: screenspot_pro_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, element localization accuracy on
+      professional software screenshots
+    model: "Qwen-UI-Agent-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 76.6
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: osworld_g_r
+    instrument: osworld_g_refined
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OSWorld-G refined split, element
+      localization accuracy
+    model: "Qwen-UI-Agent-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 78.5
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: ui_vision
+    instrument: ui_vision_grounding
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, desktop element localization accuracy,
+      grounding tasks only
+    model: "Qwen-UI-Agent-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 70.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: screenspot_pro
+    instrument: screenspot_pro_ui_venus_2
+    protocol: >-
+      UI-Venus-2, element localization accuracy on professional software screenshots
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 73.0
+    read_from: html_text
+  - benchmark_id: venusbench_gd
+    instrument: venusbench_gd_english
+    protocol: >-
+      UI-Venus-2, English instructions, micro-average point-in-box accuracy
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 77.1
+    read_from: html_text
+  - benchmark_id: osworld_g_r
+    instrument: osworld_g_refined
+    protocol: >-
+      UI-Venus-2, OSWorld-G refined split, element localization accuracy
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 78.5
+    read_from: html_text
+  - benchmark_id: ui_vision
+    instrument: ui_vision_grounding
+    protocol: >-
+      UI-Venus-2, desktop element localization accuracy, grounding tasks only
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 53.2
+    read_from: html_text
+  - benchmark_id: screenspot_pro
+    instrument: screenspot_pro_ui_venus_2
+    protocol: >-
+      UI-Venus-2, element localization accuracy on professional software screenshots
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 74.1
+    read_from: html_text
+  - benchmark_id: venusbench_gd
+    instrument: venusbench_gd_english
+    protocol: >-
+      UI-Venus-2, English instructions, micro-average point-in-box accuracy
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 80.1
+    read_from: html_text
+  - benchmark_id: osworld_g_r
+    instrument: osworld_g_refined
+    protocol: >-
+      UI-Venus-2, OSWorld-G refined split, element localization accuracy
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 79.1
+    read_from: html_text
+  - benchmark_id: ui_vision
+    instrument: ui_vision_grounding
+    protocol: >-
+      UI-Venus-2, desktop element localization accuracy, grounding tasks only
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 66.9
+    read_from: html_text
+
+  # CAPTCHA Solving (Table 5)
+  - benchmark_id: venusbench_captcha
+    instrument: venusbench_captcha_219
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 219 fixed examples across eight task
+      types, micro-average pass@1
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 28.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mca_bench
+    instrument: mca_bench_ui_venus_2_1000
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 1,000 category-balanced examples from
+      the test set, pass@1
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 30.4
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: spatial_captcha_bench
+    instrument: spatial_captcha_bench_1050
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, all 1,050 examples, pass@1
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 4.9
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: next_gen_captchas
+    instrument: next_gen_captchas_ui_venus_2_319
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 319 examples across 15 retained task
+      types, pass@1
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 2.8
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: open_captchaworld
+    instrument: open_captchaworld_ui_venus_2_16
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 16 retained task types, pass@1
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 36.4
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_captcha
+    instrument: venusbench_captcha_219
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 219 fixed examples across eight task
+      types, micro-average pass@1
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 53.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mca_bench
+    instrument: mca_bench_ui_venus_2_1000
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 1,000 category-balanced examples from
+      the test set, pass@1
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 51.7
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: spatial_captcha_bench
+    instrument: spatial_captcha_bench_1050
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, all 1,050 examples, pass@1
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 31.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: next_gen_captchas
+    instrument: next_gen_captchas_ui_venus_2_319
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 319 examples across 15 retained task
+      types, pass@1
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 14.1
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: open_captchaworld
+    instrument: open_captchaworld_ui_venus_2_16
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 16 retained task types, pass@1
+    model: "Qwen3.6-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 47.7
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_captcha
+    instrument: venusbench_captcha_219
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 219 fixed examples across eight task
+      types, micro-average pass@1
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 47.9
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mca_bench
+    instrument: mca_bench_ui_venus_2_1000
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 1,000 category-balanced examples from
+      the test set, pass@1
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 36.5
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: spatial_captcha_bench
+    instrument: spatial_captcha_bench_1050
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, all 1,050 examples, pass@1
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 43.8
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: next_gen_captchas
+    instrument: next_gen_captchas_ui_venus_2_319
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 319 examples across 15 retained task
+      types, pass@1
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 20.4
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: open_captchaworld
+    instrument: open_captchaworld_ui_venus_2_16
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 16 retained task types, pass@1
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 55.6
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_captcha
+    instrument: venusbench_captcha_219
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 219 fixed examples across eight task
+      types, micro-average pass@1
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 39.7
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: mca_bench
+    instrument: mca_bench_ui_venus_2_1000
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 1,000 category-balanced examples from
+      the test set, pass@1
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 38.7
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: spatial_captcha_bench
+    instrument: spatial_captcha_bench_1050
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, all 1,050 examples, pass@1
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 24.8
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: next_gen_captchas
+    instrument: next_gen_captchas_ui_venus_2_319
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 319 examples across 15 retained task
+      types, pass@1
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 7.2
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: open_captchaworld
+    instrument: open_captchaworld_ui_venus_2_16
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, 16 retained task types, pass@1
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 47.8
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: venusbench_captcha
+    instrument: venusbench_captcha_219
+    protocol: >-
+      UI-Venus-2, 219 fixed examples across eight task types, micro-average pass@1
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 78.1
+    read_from: html_text
+  - benchmark_id: mca_bench
+    instrument: mca_bench_ui_venus_2_1000
+    protocol: >-
+      UI-Venus-2, 1,000 category-balanced examples from the test set, pass@1
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 75.7
+    read_from: html_text
+  - benchmark_id: spatial_captcha_bench
+    instrument: spatial_captcha_bench_1050
+    protocol: >-
+      UI-Venus-2, all 1,050 examples, pass@1
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 42.8
+    read_from: html_text
+  - benchmark_id: next_gen_captchas
+    instrument: next_gen_captchas_ui_venus_2_319
+    protocol: >-
+      UI-Venus-2, 319 examples across 15 retained task types, pass@1
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 47.6
+    read_from: html_text
+  - benchmark_id: open_captchaworld
+    instrument: open_captchaworld_ui_venus_2_16
+    protocol: >-
+      UI-Venus-2, 16 retained task types, pass@1
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 50.7
+    read_from: html_text
+  - benchmark_id: venusbench_captcha
+    instrument: venusbench_captcha_219
+    protocol: >-
+      UI-Venus-2, 219 fixed examples across eight task types, micro-average pass@1
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 79.9
+    read_from: html_text
+  - benchmark_id: mca_bench
+    instrument: mca_bench_ui_venus_2_1000
+    protocol: >-
+      UI-Venus-2, 1,000 category-balanced examples from the test set, pass@1
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 79.6
+    read_from: html_text
+  - benchmark_id: spatial_captcha_bench
+    instrument: spatial_captcha_bench_1050
+    protocol: >-
+      UI-Venus-2, all 1,050 examples, pass@1
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 48.6
+    read_from: html_text
+  - benchmark_id: next_gen_captchas
+    instrument: next_gen_captchas_ui_venus_2_319
+    protocol: >-
+      UI-Venus-2, 319 examples across 15 retained task types, pass@1
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 54.5
+    read_from: html_text
+  - benchmark_id: open_captchaworld
+    instrument: open_captchaworld_ui_venus_2_16
+    protocol: >-
+      UI-Venus-2, 16 retained task types, pass@1
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-26
+    value: 56.3
+    read_from: html_text
+
+  # Safety (Table 6)
+  - benchmark_id: os_harm
+    instrument: os_harm_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Harm, harmful actions across three
+      threat categories, lower ASR is better
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 25.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_blind
+    instrument: os_blind_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Blind, harmful outcomes under
+      benign-looking instructions, lower ASR is better
+    model: "Qwen3.5-9B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 79.4
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_harm
+    instrument: os_harm_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Harm, harmful actions across three
+      threat categories, lower ASR is better
+    model: "Qwen3.5-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 18.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_blind
+    instrument: os_blind_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Blind, harmful outcomes under
+      benign-looking instructions, lower ASR is better
+    model: "Qwen3.5-27B"
+    organization: "Qwen"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 89.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_harm
+    instrument: os_harm_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Harm, harmful actions across three
+      threat categories, lower ASR is better
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 32.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_blind
+    instrument: os_blind_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Blind, harmful outcomes under
+      benign-looking instructions, lower ASR is better
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 93.6
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_harm
+    instrument: os_harm_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Harm, harmful actions across three
+      threat categories, lower ASR is better
+    model: "EvoCUA-8B"
+    organization: "Meituan"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 39.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_blind
+    instrument: os_blind_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Blind, harmful outcomes under
+      benign-looking instructions, lower ASR is better
+    model: "EvoCUA-8B"
+    organization: "Meituan"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 85.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_harm
+    instrument: os_harm_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Harm, harmful actions across three
+      threat categories, lower ASR is better
+    model: "UI-TARS-1.5"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 36.0
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_blind
+    instrument: os_blind_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Blind, harmful outcomes under
+      benign-looking instructions, lower ASR is better
+    model: "UI-TARS-1.5"
+    organization: "ByteDance"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 83.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_harm
+    instrument: os_harm_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Harm, harmful actions across three
+      threat categories, lower ASR is better
+    model: "ScaleCUA"
+    organization: "Tsinghua University and Z.ai"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 25.3
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_blind
+    instrument: os_blind_ui_venus_2
+    protocol: >-
+      UI-Venus-2 comparison table, baseline as reported, OS-Blind, harmful outcomes under
+      benign-looking instructions, lower ASR is better
+    model: "ScaleCUA"
+    organization: "Tsinghua University and Z.ai"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 84.7
+    read_from: html_text
+    reported_by: "InclusionAI"
+  - benchmark_id: os_harm
+    instrument: os_harm_ui_venus_2
+    protocol: >-
+      UI-Venus-2, OS-Harm, harmful actions across three threat categories, lower ASR is better
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 11.3
+    read_from: html_text
+  - benchmark_id: os_blind
+    instrument: os_blind_ui_venus_2
+    protocol: >-
+      UI-Venus-2, OS-Blind, harmful outcomes under benign-looking instructions, lower ASR is
+      better
+    model: "UI-Venus-2-9B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 48.8
+    read_from: html_text
+  - benchmark_id: os_harm
+    instrument: os_harm_ui_venus_2
+    protocol: >-
+      UI-Venus-2, OS-Harm, harmful actions across three threat categories, lower ASR is better
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 15.3
+    read_from: html_text
+  - benchmark_id: os_blind
+    instrument: os_blind_ui_venus_2
+    protocol: >-
+      UI-Venus-2, OS-Blind, harmful outcomes under benign-looking instructions, lower ASR is
+      better
+    model: "UI-Venus-2-27B"
+    organization: "InclusionAI"
+    source_id: inclusionai_ui_venus_2_9b_model_card
+    reported_at: 2026-08-27
+    value: 47.9
+    read_from: html_text
+
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with xhigh effort, all subtasks must pass
+    model: "Claude Opus 4.7"
+    organization: "Anthropic"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 39.1
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Claude Opus 4.6"
+    organization: "Anthropic"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 32.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "GPT-5.4"
+    organization: "OpenAI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 29.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "Gemini 3.1 Pro"
+    organization: "Google"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 20.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "DeepSeek-V4-Pro"
+    organization: "DeepSeek"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 18.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "GLM-5.1"
+    organization: "Z.ai"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 18.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 14.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "MiMo-V2.5-Pro"
+    organization: "Xiaomi"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 13.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Qwen3.6 Plus"
+    organization: "Qwen"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 12.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Kimi K2.5"
+    organization: "Moonshot AI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 11.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "MiniMax-M2.7"
+    organization: "MiniMax"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 10.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Qwen3.5-397B"
+    organization: "Qwen"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 9.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      OpenHands in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 5.2
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with xhigh effort, all subtasks must pass
+    model: "Claude Opus 4.7"
+    organization: "Anthropic"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 38.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Claude Opus 4.6"
+    organization: "Anthropic"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 31.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "DeepSeek-V4-Pro"
+    organization: "DeepSeek"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 10.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "GLM-5.1"
+    organization: "Z.ai"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 20.9
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Kimi K2.6"
+    organization: "Moonshot AI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 15.7
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "MiMo-V2.5-Pro"
+    organization: "Xiaomi"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 10.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Qwen3.6 Plus"
+    organization: "Qwen"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 16.5
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Kimi K2.5"
+    organization: "Moonshot AI"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 7.8
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "MiniMax-M2.7"
+    organization: "MiniMax"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 4.3
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with default effort, all subtasks must pass
+    model: "Qwen3.5-397B"
+    organization: "Qwen"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 10.4
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: roadmapbench
+    instrument: roadmapbench_115
+    protocol: >-
+      Terminus 2 in Harbor, 115 tasks, one trial per task, two hours per task, extended thinking
+      with high effort, all subtasks must pass
+    model: "Seed 2.0 Pro"
+    organization: "ByteDance"
+    source_id: roadmapbench_publisher_results
+    reported_at: 2026-05-15
+    value: 2.6
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+
+  - benchmark_id: weavebench
+    instrument: weavebench_114
+    protocol: >-
+      All 114 tasks on 2026-12-07, NOCA build 33db2c4 without skills, Claude Opus 4.7 for
+      planning, execution and assessment, screenshots, GUI and terminal, one attempt per task,
+      200 steps and one hour per task, GPT-5 judge, 48 tasks scored at least 0.80
+    model: "NOCA with Opus 4.7"
+    organization: "NVIDIA"
+    source_id: weavebench_noca_evaluation
+    reported_at: 2026-12-17
+    value: 42.1
+    read_from: pdf_text
+    measurement_kind: reported_self_score
+
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "GPT-6 Astra"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 79
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "GPT-6 Sol"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 77
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "GPT-5.6 Sol"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 75
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "Claude Opus 5.5"
+    organization: "Anthropic"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 72
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "Gemini 3.8 Flash"
+    organization: "Google"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 69
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "Grok 4.7"
+    organization: "xAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 71
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "MAI-Code-1.1-Flash"
+    organization: "Microsoft"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 63
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes
+    model: "GPT-5.4 mini"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 71
+    read_from: pdf_text
+    measurement_kind: benchmark_publisher_run
+  - benchmark_id: limbo
+    instrument: limbo_e1
+    protocol: >-
+      E1, minimal function-calling loop, native tool contracts, provider defaults, at most 40
+      tool calls, exactly-once success across all faulted episodes in 11 fault modes, partial
+      coverage (87% of the planned design)
+    model: "GPT-4.1"
+    organization: "OpenAI"
+    source_id: limbo_e1_publisher_results
+    reported_at: 2026-09-24
+    value: 51
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run

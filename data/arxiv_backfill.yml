@@ -118,3 +118,23 @@ records:
       evaluation benchmark specifically designed for LLM agents performing
       future prediction tasks.
     requested_in: https://github.com/ktwu01/benchmark-radar/issues/1860
+  - id: "2608.23564"
+    url: https://arxiv.org/abs/2608.23564
+    title: "SWE Refactor Bench: Can Coding Agents Complete a Long-Horizon, Whole-Repository Stack Migration?"
+    published_at: "2026-08-24"
+    updated_at: "2026-08-24"
+    abstract_excerpt: >-
+      Together, these findings position SWE Refactor Bench as a rigorous
+      testbed for developing coding agents for reliable whole-repository
+      migrations.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/379
+  - id: "2506.18795"
+    url: https://arxiv.org/abs/2506.18795
+    title: "FORGE: An LLM-driven Framework for Large-Scale Smart Contract Vulnerability Dataset Construction"
+    published_at: "2025-06-23"
+    updated_at: "2025-06-23"
+    abstract_excerpt: >-
+      High-quality smart contract vulnerability datasets are critical for
+      evaluating security tools and advancing smart contract security
+      research.
+    requested_in: https://github.com/ktwu01/benchmark-radar/issues/382

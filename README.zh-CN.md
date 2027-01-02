@@ -122,6 +122,12 @@ npx skills add ktwu01/benchmark-radar
 
 安装后即可直接向您的 coding agent 查询 benchmark。首次使用时，它会自动安装离线命令行工具并下载本地目录。完整说明见 [安装与使用指南](https://github.com/ktwu01/benchmark-radar/blob/main/skills/benchmark-radar/SKILL.md)。
 
+**2 分钟视频教程：** 把一篇博客交给装了 Benchmark Radar skill 的 agent，它会找出能验证文中想法的 AI4Science benchmark，并给出核对过的清单。周君杰制作，中英文字幕。[在 B 站观看](https://www.bilibili.com/video/BV1hr2YzjEHi/) · [YouTube](https://www.youtube.com/watch?v=yKLfTTwv-CU)
+
+<a href="https://www.bilibili.com/video/BV1hr2YzjEHi/">
+  <img src="site/assets/video/cli-tutorial.jpg" alt="Benchmark Radar 命令行工具视频教程：为研究想法找到可验证的 benchmark" width="480" />
+</a>
+
 ---
 
 ## 更多与参考文档

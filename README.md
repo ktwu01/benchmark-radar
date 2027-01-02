@@ -129,6 +129,12 @@ npx skills add ktwu01/benchmark-radar
 
 Then ask your coding agent about benchmarks. On first use, it installs the offline CLI and downloads the catalog locally. Full behavior and commands are documented in the [setup and usage guide](https://github.com/ktwu01/benchmark-radar/blob/main/skills/benchmark-radar/SKILL.md).
 
+**Watch it work (2 min):** an agent with the Benchmark Radar skill reads a blog post and returns a checked list of AI4Science benchmarks that can test its idea. By Junjie Zhou, in Chinese with English subtitles. [Watch on YouTube](https://www.youtube.com/watch?v=yKLfTTwv-CU) · [Bilibili](https://www.bilibili.com/video/BV1hr2YzjEHi/)
+
+<a href="https://www.youtube.com/watch?v=yKLfTTwv-CU">
+  <img src="site/assets/video/cli-tutorial.jpg" alt="Benchmark Radar CLI walkthrough: finding benchmarks to test a research idea" width="480" />
+</a>
+
 ---
 
 ## More & documentation
