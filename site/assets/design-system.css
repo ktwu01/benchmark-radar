@@ -609,7 +609,7 @@ a.benchmark-resource-link::after {
   text-align: left;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 120ms ease;
+  transition: opacity 120ms var(--ease-out);
 }
 
 /* A tip near the left edge opens to the right. */

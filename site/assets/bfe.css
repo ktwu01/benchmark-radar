@@ -115,7 +115,7 @@
 }
 
 .bfe-dot .bfe-mark {
-  transition: opacity 120ms;
+  transition: opacity 120ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }
 
 .bfe-dot:hover .bfe-mark,

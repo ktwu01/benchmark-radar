@@ -1,7 +1,9 @@
 :root {
   color-scheme: light;
   /* A strong ease-out for UI feedback, from emil-design-eng (#422): the
-     built-in curves are too weak for a press to read as immediate. */
+     built-in curves are too weak for a press to read as immediate. Every
+     transition on the site uses it, since each one answers something the
+     reader did (hover, open, press). */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --panel: #ffffff;
   --canvas: #f4f6f7;
@@ -428,8 +430,11 @@ th {
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-decoration: none;
-  transition: border-color 60ms ease, background 60ms ease, color 60ms ease,
-    transform 60ms ease;
+  transition:
+    border-color 60ms var(--ease-out),
+    background 60ms var(--ease-out),
+    color 60ms var(--ease-out),
+    transform 60ms var(--ease-out);
 }
 
 .repo-badge:focus-visible {
@@ -479,7 +484,7 @@ th {
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -0.2rem);
-  transition: opacity 60ms ease, transform 60ms ease;
+  transition: opacity 60ms var(--ease-out), transform 60ms var(--ease-out);
   visibility: hidden;
   white-space: nowrap;
 }
@@ -621,7 +626,7 @@ button.repo-badge svg {
   letter-spacing: 0.05em;
   text-align: center;
   text-decoration: none;
-  transition: background 140ms ease, color 140ms ease;
+  transition: background 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 
 .view-nav :is(button, a):not(.nav-active):hover {
@@ -998,7 +1003,7 @@ select:focus-visible {
   width: 1px;
   transform: translateX(-50%);
   background: var(--line);
-  transition: background-color 120ms ease, width 120ms ease;
+  transition: background-color 120ms var(--ease-out), width 120ms var(--ease-out);
 }
 
 .content-grid-divider-grip {
@@ -1011,7 +1016,7 @@ select:focus-visible {
   margin-top: 2.5rem;
   border-radius: 999px;
   background: var(--edge);
-  transition: background-color 120ms ease, transform 120ms ease;
+  transition: background-color 120ms var(--ease-out), transform 120ms var(--ease-out);
 }
 
 .content-grid-divider:hover::before,
@@ -1505,7 +1510,7 @@ a.answer-source-count,
   font-size: 2.7rem;
   line-height: 1;
   line-height: 1;
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .answer-disclosure[open] > .answer-disclosure-summary::before {
@@ -1540,7 +1545,7 @@ a.answer-source-count,
   padding: 1.25rem 0;
   cursor: pointer;
   list-style: none;
-  transition: background 140ms ease;
+  transition: background 140ms var(--ease-out);
 }
 
 /* Model card rows carry no rank number, so they have three children where a
@@ -1570,9 +1575,9 @@ a.answer-source-count,
   font-size: 1.35rem;
   line-height: 1;
   transition:
-    transform 140ms ease,
-    border-color 140ms ease,
-    background 140ms ease;
+    transform 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    background 140ms var(--ease-out);
 }
 
 .record-summary::-webkit-details-marker {
@@ -2317,7 +2322,7 @@ a.answer-source-count,
   min-width: 64px;
   border: 0;
   background: transparent;
-  transition: opacity 180ms ease;
+  transition: opacity 180ms var(--ease-out);
 }
 
 .series-bars {
@@ -2332,7 +2337,7 @@ a.answer-source-count,
 .attention-volume,
 .bar-segment {
   width: min(10px, 13%);
-  transition: filter 180ms ease;
+  transition: filter 180ms var(--ease-out);
 }
 
 .bar-segment {
@@ -2831,7 +2836,7 @@ td a {
   display: inline-block;
   color: var(--blue-deep);
   font-family: var(--utility);
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .map-insight-card li.insight-row-expandable summary:hover span,
@@ -2945,7 +2950,7 @@ td a {
   font-family: var(--utility);
   font-size: 3rem;
   line-height: 1;
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .evidence-stat[open] > .evidence-stat-summary::after {
@@ -3014,7 +3019,7 @@ td a {
   font-family: var(--utility);
   font-size: 2.7rem;
   line-height: 1;
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .insight-nested[open] > .insight-nested-summary::after {
@@ -3054,7 +3059,7 @@ td a {
   align-self: center;
   color: var(--blue-deep);
   font-family: var(--utility);
-  transition: transform 140ms ease;
+  transition: transform 140ms var(--ease-out);
 }
 
 .evidence-thesis-disclosure[open] > summary::after {
@@ -3132,7 +3137,7 @@ td a {
   align-items: center;
   padding: 0.55rem 0.85rem;
   border-bottom: 1px solid var(--line);
-  transition: background 140ms ease;
+  transition: background 140ms var(--ease-out);
 }
 
 .leaderboard-top-row:hover,
@@ -3407,7 +3412,7 @@ td a {
    knowing anything about the CSS. */
 .score-chart-enter .score-point {
   opacity: 0;
-  animation: score-point-reveal 360ms ease-out forwards;
+  animation: score-point-reveal 360ms var(--ease-out) forwards;
   animation-delay: var(--reveal-delay, 0ms);
 }
 
@@ -3638,7 +3643,7 @@ td a {
   fill: var(--panel);
   stroke: var(--blue);
   stroke-width: 2;
-  transition: r 120ms ease;
+  transition: r 120ms var(--ease-out);
 }
 
 .score-point-glyph {
@@ -4843,8 +4848,8 @@ footer {
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows 0.3s ease,
-    opacity 0.2s ease,
+    grid-template-rows 0.3s var(--ease-out),
+    opacity 0.2s var(--ease-out),
     visibility 0s linear 0.3s;
 }
 
@@ -4853,8 +4858,8 @@ footer {
   opacity: 1;
   visibility: visible;
   transition:
-    grid-template-rows 0.3s ease,
-    opacity 0.25s ease 0.05s,
+    grid-template-rows 0.3s var(--ease-out),
+    opacity 0.25s var(--ease-out) 0.05s,
     visibility 0s;
 }
 
@@ -5655,7 +5660,7 @@ footer {
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease;
+  transition: border-color 140ms var(--ease-out), background 140ms var(--ease-out);
 }
 
 .benchmark-result:hover,
@@ -8298,7 +8303,7 @@ a.radar-source::after {
   #leaderboard-list, #latest-releases-list, #benchmark-search-results, #map-canvas, #trend-chart, #trend-table,
   #direction-trends-table) {
   opacity: 0.45;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s var(--ease-out);
 }
 
 /* An emptied list (the homepage search clears it before the archive arrives)
@@ -8324,11 +8329,16 @@ a.radar-source::after {
   to { transform: translateX(250%); }
 }
 
+/* Slowed rather than stopped, so a reader who asked for less motion can still
+   see the page is loading. !important is needed to win over the site-wide
+   reduced-motion rule, which cuts every animation to one 0.01ms run and would
+   freeze these in place. */
 @media (prefers-reduced-motion: reduce) {
   .data-loading-spinner,
   .data-loading-bar,
   .view[aria-busy="true"] :empty {
-    animation-duration: 3s;
+    animation-duration: 3s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
