@@ -5387,6 +5387,7 @@ benchmarks:
   model-reports:riemannbench: riemannbench
   model-reports:rift: rift
   model-reports:riosworld: riosworld
+  model-reports:roadmapbench: roadmapbench
   model-reports:robocasa: robocasa
   model-reports:robocasa365: robocasa365
   model-reports:roboclock: roboclock
