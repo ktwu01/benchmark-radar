@@ -1216,6 +1216,11 @@ benchmarks:
     direction: higher_is_better
     unit: percent
 
+  - benchmark_id: weavebench
+    metric: pass_rate
+    direction: higher_is_better
+    unit: percent
+
 results:
   - benchmark_id: harvey_lab
     instrument: harvey_lab_mercor_1749
@@ -41809,3 +41814,17 @@ results:
     value: 2.6
     read_from: pdf_text
     measurement_kind: benchmark_publisher_run
+
+  - benchmark_id: weavebench
+    instrument: weavebench_114
+    protocol: >-
+      All 114 tasks on 2026-12-07, NOCA build 33db2c4 without skills, Claude Opus 4.7 for
+      planning, execution and assessment, screenshots, GUI and terminal, one attempt per task,
+      200 steps and one hour per task, GPT-5 judge, 48 tasks scored at least 0.80
+    model: "NOCA with Opus 4.7"
+    organization: "NVIDIA"
+    source_id: weavebench_noca_evaluation
+    reported_at: 2026-12-17
+    value: 42.1
+    read_from: pdf_text
+    measurement_kind: reported_self_score

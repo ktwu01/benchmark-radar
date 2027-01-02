@@ -1213,6 +1213,9 @@ axes:
   "model-reports:roadmapbench":
     {subject: coding, skill: tool_use, modality: text, interaction: agentic, goal: capability,
      basis: "RoadmapBench Section 4 and Table 2. Coding agents inspect and change 17 repositories to complete 115 version upgrades in sandboxed environments."}
+  "model-reports:weavebench":
+    {subject: professional, skill: tool_use, modality: multimodal, interaction: agentic, goal: capability,
+     basis: "WeaveBench (arXiv:2606.09426) tests long-horizon work across GUI, code and CLI interfaces."}
 
 subject:
   # Harbor Hub publishes no labels. These subjects come from the entry's

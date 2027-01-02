@@ -5557,6 +5557,7 @@ benchmarks:
   model-reports:wandr: wandr
   model-reports:wasp: wasp
   model-reports:we_math: we-math-2
+  model-reports:weavebench: weavebench-2
   model-reports:webarena: webarena
   model-reports:webexploitbench: webexploitbench
   model-reports:websitebench: websitebench

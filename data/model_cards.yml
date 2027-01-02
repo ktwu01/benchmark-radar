@@ -689,6 +689,15 @@ source_documents:
     retrieved_at: 2026-12-28
     benchmarks: [roadmapbench]
 
+  - id: weavebench_noca_evaluation
+    name: "WeaveBench results in NVIDIA-Labs Open Computer Agent (v1, pp. 35–36, Table 16)"
+    publisher: "NVIDIA"
+    document_type: evaluation_paper
+    published: 2026-12-17
+    url: https://arxiv.org/pdf/2612.29645v1
+    retrieved_at: 2026-12-28
+    benchmarks: [weavebench]
+
 benchmarks:
   - id: gobench
     name: GoBench
@@ -11797,6 +11806,16 @@ benchmarks:
         - https://github.com/UniPat-AI/RoadmapBench/blob/9bbc3432d9cd36061c0286ac16a786c4e3bafe52/README.md
         - https://huggingface.co/datasets/UnipatAI/RoadmapBench/blob/59184e779909300a5a0150b06b945d39da81a099/README.md
         - https://huggingface.co/datasets/UnipatAI/RoadmapBench/tree/59184e779909300a5a0150b06b945d39da81a099
+
+  - id: weavebench
+    name: WeaveBench
+    domain: agent
+    url: https://arxiv.org/abs/2606.09426
+    caveat: >-
+      The 114 tasks mix GUI, shell and code operations. A pass requires a score of at least 0.80.
+      A mean task score describes partial credit and cannot stand in for this pass rate.
+    released: 2026-06-08
+    creator: "Li et al."
 
 model_cards:
   - id: openai_gpt_5_system_card
