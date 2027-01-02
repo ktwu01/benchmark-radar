@@ -126,6 +126,7 @@
     "Thinking Machines Lab",
     "Toyota Research Institute",
     "Trillion Labs",
+    "Tsinghua University and Z.ai",
     "Tyler Benster et al.",
     "UC Davis Neuroprosthetics Lab",
     "URDFormer",
@@ -1355,7 +1356,7 @@
       ],
       "source_counts": {
         "llm_stats": 27,
-        "model_reports": 11
+        "model_reports": 13
       }
     },
     {
@@ -1425,7 +1426,7 @@
       ],
       "source_counts": {
         "llm_stats": 26,
-        "model_reports": 20
+        "model_reports": 21
       }
     },
     {
@@ -2105,10 +2106,12 @@
       "model": "Seed 2.0 Pro",
       "organization": "ByteDance",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 6
+        "llm_stats": 6,
+        "model_reports": 14
       }
     },
     {
@@ -2116,10 +2119,12 @@
       "model": "Seed 2.1 Pro",
       "organization": "ByteDance",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 94
+        "llm_stats": 94,
+        "model_reports": 4
       }
     },
     {
@@ -2199,6 +2204,17 @@
       ],
       "source_counts": {
         "model_reports": 1
+      }
+    },
+    {
+      "key": "bytedance-ui-tars-1-5",
+      "model": "UI-TARS-1.5",
+      "organization": "ByteDance",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -5111,6 +5127,39 @@
       }
     },
     {
+      "key": "inclusionai-ui-venus-1-5-30b-a3b",
+      "model": "UI-Venus-1.5-30B-A3B",
+      "organization": "InclusionAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 9
+      }
+    },
+    {
+      "key": "inclusionai-ui-venus-2-27b",
+      "model": "UI-Venus-2-27B",
+      "organization": "InclusionAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 25
+      }
+    },
+    {
+      "key": "inclusionai-ui-venus-2-9b",
+      "model": "UI-Venus-2-9B",
+      "organization": "InclusionAI",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 26
+      }
+    },
+    {
       "key": "infera-neuro-infera-neuro-submission",
       "model": "Infera-Neuro submission",
       "organization": "Infera-Neuro",
@@ -5651,6 +5700,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 12
+      }
+    },
+    {
+      "key": "meituan-evocua-8b",
+      "model": "EvoCUA-8B",
+      "organization": "Meituan",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -6227,6 +6287,17 @@
       ],
       "source_counts": {
         "model_reports": 4
+      }
+    },
+    {
+      "key": "microsoft-fara-1-5-27b",
+      "model": "Fara-1.5-27B",
+      "organization": "Microsoft",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
@@ -7496,7 +7567,7 @@
       "source_counts": {
         "artificial_analysis": 21,
         "llm_stats": 28,
-        "model_reports": 4
+        "model_reports": 14
       }
     },
     {
@@ -9126,7 +9197,7 @@
       ],
       "source_counts": {
         "llm_stats": 28,
-        "model_reports": 35
+        "model_reports": 37
       }
     },
     {
@@ -10549,6 +10620,17 @@
       }
     },
     {
+      "key": "qwen-qwen-ui-agent-27b",
+      "model": "Qwen-UI-Agent-27B",
+      "organization": "Qwen",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 6
+      }
+    },
+    {
       "key": "qwen-qwen1-5-chat-110b",
       "model": "Qwen1.5 Chat 110B",
       "organization": "Qwen",
@@ -11265,10 +11347,12 @@
       "model": "Qwen3.5-27B",
       "organization": "Qwen",
       "provenance_sources": [
-        "llm_stats"
+        "llm_stats",
+        "model_reports"
       ],
       "source_counts": {
-        "llm_stats": 81
+        "llm_stats": 81,
+        "model_reports": 2
       }
     },
     {
@@ -11439,7 +11523,7 @@
       ],
       "source_counts": {
         "llm_stats": 25,
-        "model_reports": 12
+        "model_reports": 33
       }
     },
     {
@@ -11518,7 +11602,7 @@
       ],
       "source_counts": {
         "llm_stats": 44,
-        "model_reports": 1
+        "model_reports": 23
       }
     },
     {
@@ -11669,7 +11753,7 @@
       ],
       "source_counts": {
         "llm_stats": 70,
-        "model_reports": 1
+        "model_reports": 5
       }
     },
     {
@@ -12912,6 +12996,17 @@
       ],
       "source_counts": {
         "artificial_analysis": 10
+      }
+    },
+    {
+      "key": "tsinghua-university-and-z-ai-scalecua",
+      "model": "ScaleCUA",
+      "organization": "Tsinghua University and Z.ai",
+      "provenance_sources": [
+        "model_reports"
+      ],
+      "source_counts": {
+        "model_reports": 2
       }
     },
     {
